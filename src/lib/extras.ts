@@ -9,7 +9,7 @@ type Extras = { papers: YearPaper[]; guides: Guide[] };
 
 const cache = new Map<string, Extras>();
 
-/** Year-by-year past papers and reading guides of a subject (Tamil, Maths), written by scripts/build-content.mjs. */
+/** Year-by-year past papers and reading guides of a subject (Tamil), written by scripts/build-content.mjs. */
 async function loadExtras(subjectId: string): Promise<Extras> {
   if (!/^[a-z0-9-]+$/.test(subjectId)) return { papers: [], guides: [] };
   const hit = cache.get(subjectId);

@@ -2,9 +2,6 @@ import Link from "next/link";
 import React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import "katex/dist/katex.min.css";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
@@ -174,9 +171,9 @@ const components: Components = {
       </a>
     );
   },
-  // Only the site's own pictures are shown (History, Maths, Science, English); their size is in the hash ("…/Fig.webp#640x480").
+  // Only the History textbook pictures are shown; their size is in the hash ("…/Fig.webp#640x480").
   img({ src, alt }) {
-    if (typeof src !== "string" || !/^\/(?:history|maths|science|english)\//.test(src)) return null;
+    if (typeof src !== "string" || !src.startsWith("/history/")) return null;
     const [url, size = ""] = src.split("#");
     const [w, h] = size.split("x").map(Number);
     return (
@@ -190,15 +187,9 @@ const components: Components = {
 };
 
 export function Markdown({ children, className = "", size }: { children: string; className?: string; size?: number }) {
-  // Maths notes are LaTeX ($…$, $$…$$), typeset with KaTeX.
-  const math = children.includes("$");
   return (
     <div className={`prose-sb ${className}`} style={size ? ({ "--fs": `${size}rem` } as React.CSSProperties) : undefined}>
-      <ReactMarkdown
-        remarkPlugins={math ? [remarkGfm, [remarkMath, { singleDollarTextMath: true }]] : [remarkGfm]}
-        rehypePlugins={math ? [[rehypeKatex, { throwOnError: false, strict: false }], rehypeTableLabels, rehypeContentMarkers] : [rehypeTableLabels, rehypeArabicSpans, rehypeContentMarkers]}
-        components={components}
-      >
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeTableLabels, rehypeArabicSpans, rehypeContentMarkers]} components={components}>
         {children}
       </ReactMarkdown>
     </div>

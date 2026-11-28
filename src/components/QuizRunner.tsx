@@ -261,7 +261,7 @@ export function QuizRunner({
             </p>
             {q.explanation &&
               (q.explanation.includes("\n") ? (
-                // Maths: worked steps and why the other options are wrong, one per line.
+                // A multi-line explanation (steps, or why the other options are wrong), one per line.
                 <RichText text={q.explanation} className="mt-1.5 !text-[0.95rem] !text-muted" />
               ) : (
                 <p className="text-[0.95rem] text-muted mt-1.5 leading-relaxed">{withArabic(q.explanation)}</p>

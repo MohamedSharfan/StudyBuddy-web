@@ -5,7 +5,7 @@ import { chapterId } from "./catalog";
 
 export type QuizOption = { key: string; text: string };
 export type WebImage = { src: string; w: number; h: number };
-/** image: a diagram the question is about (Science, English picture questions). */
+/** image: an optional picture the question is about. */
 export type QuizQuestion = { prompt: string; options: QuizOption[]; answer: string; explanation: string; difficulty: string; image?: WebImage };
 export type Flashcard = { front: string; back: string; image?: WebImage };
 export type PastMcq = QuizQuestion & {
