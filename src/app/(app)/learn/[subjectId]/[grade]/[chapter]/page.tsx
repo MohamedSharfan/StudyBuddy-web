@@ -1,4 +1,3 @@
-import { withArabic } from "@/components/ArabicText";
 import Link from "next/link";
 import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
@@ -14,11 +13,11 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
   if (!open) return <LockedPanel chapter={c} viewer={viewer} />;
 
   const doors = [
-    { step: 0, slug: "notes", t: "Notes", sub: `${c.minutes} min read`, icon: BookOpen, coins: REWARDS.lesson },
-    { step: 1, slug: "flashcards", t: "Flashcards", sub: `${c.counts.flashcards} cards`, icon: Layers, coins: REWARDS.flashcards },
-    { step: 2, slug: "quiz", t: "Quiz", sub: `${c.counts.quiz} questions · pass with 80%`, icon: Brain, coins: REWARDS.quiz },
-    { step: 3, slug: "past-papers", t: "Past papers", sub: `${c.counts.mcq} MCQ · ${c.counts.structured} structured`, icon: ScrollText, coins: REWARDS.pastpaper },
-  ].filter((d) => (d.slug !== "past-papers" || hasPastPapers(c)) && (d.slug !== "quiz" || c.counts.quiz > 0));
+    { slug: "notes", t: "Notes", sub: `${c.minutes} min read`, icon: BookOpen, coins: REWARDS.lesson },
+    { slug: "flashcards", t: "Flashcards", sub: `${c.counts.flashcards} cards`, icon: Layers, coins: REWARDS.flashcards },
+    { slug: "quiz", t: "Quiz", sub: `${c.counts.quiz} questions · pass with 80%`, icon: Brain, coins: REWARDS.quiz },
+    { slug: "past-papers", t: "Past papers", sub: `${c.counts.mcq} MCQ · ${c.counts.structured} structured`, icon: ScrollText, coins: REWARDS.pastpaper },
+  ].filter((d) => d.slug !== "past-papers" || hasPastPapers(c));
   const maps = subject.maps ? mapSetsForChapter(c.grade, c.number) : [];
   const en = subject.lang === "en";
   const pictureCount = subject.pictures ? c.counts.pictures ?? 0 : 0;
@@ -29,13 +28,13 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
     : subjectVersions(subject)
         .map((v) => getChapterSummary(v.id, c.grade, c.number))
         .find((x) => x && hasPastPapers(x))?.years;
-  const firstOpen = doors.findIndex((d) => !steps[d.step]);
+  const firstOpen = steps.findIndex((s) => !s);
 
   return (
     <div className="space-y-6">
       <ol className="grid sm:grid-cols-2 gap-3">
         {doors.map((d, i) => {
-          const done = steps[d.step];
+          const done = steps[i];
           const I = d.icon;
           return (
             <li key={d.slug}>
@@ -111,7 +110,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
           <ul className="mt-4 space-y-2.5">
             {c.objectives.map((o) => (
               <li key={o} className="flex gap-3 text-[0.95rem]">
-                <span className="text-muted">•</span> <span>{withArabic(o)}</span>
+                <span className="text-muted">•</span> {o}
               </li>
             ))}
           </ul>

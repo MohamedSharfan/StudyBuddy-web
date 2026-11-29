@@ -20,8 +20,6 @@ const OUT_CHAPTERS = path.join(ROOT, "generated", "chapters");
 const OUT_CATALOG = path.join(ROOT, "src", "generated", "catalog.json");
 const OUT_GUIDES = path.join(ROOT, "generated", "map-guides");
 const OUT_PICTURES = path.join(ROOT, "generated", "pictures");
-const OUT_EXTRAS = path.join(ROOT, "generated", "extras");
-
 
 // Subjects the site knows about. Add a new folder in /content and an entry here.
 // level is "O/L" or "A/L". For A/L subjects, `streams` limits who sees it
@@ -97,26 +95,6 @@ const SUBJECTS = [
     pastPaperNote:
       "Past-paper questions are English renderings of the Sri Lankan O/L History papers from 2016–2025.",
     relatedHeading: "Related questions in other chapters",
-  },
-  // Tamil language & literature: one file per type, split into topics (N00–N34), see readTamil().
-  // The topics aren't split by grade, so they are all listed under grade 10, shown as "Grade 10 & 11".
-  {
-    id: "tamil-ol",
-    dir: "tamil-ol",
-    layout: "tamil",
-    name: "Tamil",
-    nameLocal: "தமிழ் மொழியும் இலக்கியமும்",
-    level: "O/L",
-    streams: [],
-    icon: "languages",
-    medium: "Tamil",
-    tagline: "Grade 10 & 11 · Language and literature",
-    color: "#8B5CF6",
-    freeChapters: 1,
-    lang: "ta",
-    gradeLabels: { 10: "Grade 10 & 11" },
-    pastPaperNote: "Past-paper questions are from the Sri Lankan O/L Tamil Language & Literature papers I, II and III (2016–2025).",
-    relatedHeading: "தொடர்புடைய பிற வினாக்கள்",
   },
 ];
 
@@ -844,324 +822,6 @@ function readGradeFiles(subject, gradeDir, grade) {
   return { chapters, mapGuide, paperPictures };
 }
 
-// ── Shared by subjects whose files cover the whole subject (Tamil) ──
-const EMPTY_PAPERS = () => ({ mcq: [], structured: [], related: "", pattern: "", years: {} });
-const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-
-/** "VIS-GEO-01 — Title", "EQ-001: Title", "CL-SPEED: Title" → "Title". */
-const dropId = (t) => t.replace(/^(?:[A-Z]{2,5}|ENG-[A-Z]+)-[\w-]+\s*(?:[—–:·]|-\s)\s*/, "").trim();
-
-/**
- * Subject-wide reading (pattern mastery, exam tricks, essay bank, …): one guide per file, one section per "## " heading.
- * A very long "## " section with "### " parts (an essay bank, an equation bank) is split into one section per part.
- */
-function guideFrom(slug, md, clean, skip = /^$/, title = "") {
-  const h1 = md.match(/^# (.+)$/m)?.[1] ?? slug;
-  title ||= (/^StudyBuddy\s*[—–-]/.test(h1) ? h1.replace(/^StudyBuddy\s*[—–-]\s*/, "").replace(/^.*·\s*\d+\s+/, "") : h1.replace(/^.*?–\s*/, "")).trim();
-  const heads = [...md.matchAll(/^## (.+)$/gm)];
-  const intro = clean(md.slice(0, heads[0]?.index ?? md.length).replace(/^[\s\S]*?^# .+$/m, "").replace(/^meta:\n(?:- [^\n]*\n)*/m, ""))
-    .replace(/^\*[^*\n]+\*\s*$/m, "")
-    .replace(/^-{3,}\s*$/gm, "")
-    .replace(/^# .*$/gm, "")
-    .trim();
-  const sections = [];
-  const add = (heading, body) => {
-    body = clean(body.replace(/\n-{3,}\s*$/, "")).replace(/^(?:\s*-{3,}\s*\n)+/, "").trim();
-    if (body) sections.push({ slug: String(sections.length + 1), title: dropId(heading), body });
-  };
-  heads.forEach((m, i) => {
-    const heading = plain(m[1]).trim();
-    if (skip.test(heading)) return;
-    const raw = md.slice(m.index + m[0].length, i + 1 < heads.length ? heads[i + 1].index : md.length).replace(/^# .*$/gm, "");
-    const parts = [...raw.matchAll(/^### (.+)$/gm)];
-    if (raw.length < 25000 || parts.length < 2) return add(heading, raw);
-    const lead = raw.slice(0, parts[0].index);
-    if (clean(lead).replace(/^[\s-]*$/gm, "").trim().length > 200) add(heading, lead);
-    parts.forEach((p, j) => add(plain(p[1]), raw.slice(p.index + p[0].length, j + 1 < parts.length ? parts[j + 1].index : raw.length)));
-  });
-  return { slug, title, intro, sections };
-}
-
-// ── Tamil language & literature ──
-// 01_Tamil_Notes.md "## N01 – பேதைமை" · 02 flashcards (tables) · 03 quizzes ("**Q-N01-01** | grade: 10 | unit: N01 …")
-// 04 past papers by year and paper ("## பகுதி 1 – வினாத்தாள் I … – 2019") · 05–08 guides (grammar, essays, writing, literature).
-const TAMIL_GUIDES = [
-  ["05_", "grammar"],
-  ["06_", "essays"],
-  ["07_", "writing"],
-  ["08_", "literature"],
-];
-// Quiz units named after the grammar guide (GR-xx) belong to these topics.
-const TAMIL_GR_TOPIC = { "GR-01": 3, "GR-02": 4, "GR-03": 5, "GR-05": 6, "GR-06": 9, "GR-08": 10, "GR-09": 28, "GR-10": 29, "GR-11": 30, "GR-12": 31, "GR-13": 32, "GR-14": 33 };
-const TAMIL_FILES = {
-  "05_Tamil_Grammar_Mastery.md": "இலக்கணப் பயிற்சி",
-  "06_Tamil_Essay_Bank.md": "கட்டுரைத் தொகுப்பு",
-  "07_Tamil_Writing_Skills.md": "எழுத்துத் திறன்",
-  "08_Tamil_Literature_Mastery.md": "இலக்கியப் பயிற்சி",
-  "01_Tamil_Notes.md": "பாடக் குறிப்புகள்",
-  "04_Tamil_Chapterwise_Past_Papers.md": "கடந்தகால வினாக்கள்",
-};
-
-/** Cleans authoring notes ("File 08 பகுதி B", "id: N01 | grade: 10 …") for students. */
-const tamilClean = (t) =>
-  t
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/^id: [^\n]*\|[^\n]*$/gm, "")
-    .replace(/\bSUGGESTED\b/g, "பரிந்துரை விடை")
-    .replace(/\bOFFICIAL_(?:REPORT|KEY)\b/g, "அதிகாரபூர்வ விடை")
-    .replace(/\b0[1-8]_Tamil_[A-Za-z_]+\.md\b/g, (f) => TAMIL_FILES[f] ?? f)
-    .replace(/\bFile 0([1-8])\b/g, (_, n) => Object.values(TAMIL_FILES)[["5", "6", "7", "8", "1", "4"].indexOf(n)] ?? `File 0${n}`)
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-
-/** "**ID** | key: value | key: value" or "**ID** – prompt" → { id, fields, first }. */
-function tamilHead(line) {
-  const m = line.match(/^\*\*([A-Z][A-Z0-9]*-[^\s*]+)([^*]*)\*\*\s*(.*)$/);
-  if (!m) return null;
-  const fields = {};
-  let first = m[2].replace(/^\s*[–-]\s*/, "").trim();
-  if (m[3].startsWith("|")) {
-    for (const part of m[3].split("|").map((s) => s.trim()).filter(Boolean)) {
-      const kv = part.match(/^([\w_]+):\s*(.*)$/);
-      if (kv) fields[kv[1]] = kv[2].trim();
-    }
-  } else first = [first, m[3].replace(/^[–-]\s*/, "").trim()].filter(Boolean).join(" ");
-  return { id: m[1].trim(), fields, first };
-}
-
-const TAMIL_KEY = /^(question|answer|explanation|marking_guidance|tip|note|status|source|answer_status)(?:\s*\([^)]*\))?:\s*(.*)$/;
-
-/** A "| உப | வினா | … விடை … |" table: one structured question per row. */
-function tamilTableRows(lines) {
-  const rows = lines.filter((l) => l.trim().startsWith("|")).map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
-  if (rows.length < 3 || !/^:?-{2,}/.test(rows[1][0] ?? "")) return [];
-  const head = rows[0];
-  const ans = head.findIndex((h) => /விடை/.test(h));
-  const q = head.findIndex((h, i) => i !== ans && /வினா/.test(h));
-  if (ans < 0 || q < 0) return [];
-  return rows.slice(2).map((r) => ({
-    label: q > 0 ? r[0] : "",
-    question: r[q] ?? "",
-    answer: r[ans] ?? "",
-    note: r.filter((_, i) => i !== ans && i !== q && i !== 0 && r[i]).join(" · "),
-  }));
-}
-
-/** One item's lines → { prompt, options, fields }. "answer: 3 | status: OFFICIAL_KEY" lines carry several fields. */
-function tamilItem(lines) {
-  const fields = {};
-  const prompt = [];
-  let current = null;
-  for (const raw of lines) {
-    const line = raw.trimEnd();
-    const key = line.match(TAMIL_KEY);
-    if (key) {
-      const [first, ...more] = key[2].split(/\s+\|\s+(?=[\w_]+:)/);
-      current = key[1];
-      fields[current] = first.trim();
-      for (const m of more) {
-        const kv = m.match(/^([\w_]+):\s*(.*)$/);
-        if (kv) fields[kv[1]] = kv[2].trim();
-      }
-      continue;
-    }
-    if (current && current !== "question") fields[current] += "\n" + line;
-    else prompt.push(line);
-  }
-  for (const k of Object.keys(fields)) fields[k] = fields[k].trim();
-  let text = [fields.question, prompt.join("\n")].filter(Boolean).join("\n").trim();
-  const options = [];
-  const at = text.search(/\(1\)\s/);
-  if (at >= 0 && /\(2\)\s/.test(text.slice(at))) {
-    for (const o of text.slice(at).matchAll(/\((\d)\)\s*([\s\S]*?)(?=\s*\(\d\)\s|$)/g)) options.push({ key: o[1], text: o[2].replace(/\s+/g, " ").trim() });
-    text = text.slice(0, at).trim();
-  }
-  return { prompt: text, options, fields };
-}
-
-/** Splits a block of Tamil items on their "**ID** | …" heads. Also yields "### heading" chunks (questions described in a heading). */
-function tamilItems(text) {
-  const out = [];
-  let cur = null;
-  for (const line of text.split("\n")) {
-    const head = tamilHead(line);
-    if (head || /^#{3,4} /.test(line) || /^-{3,}\s*$/.test(line)) {
-      if (cur) out.push(cur);
-      cur = head
-        ? { ...head, lines: head.first ? [head.first] : [] }
-        : /^#{3,4} /.test(line)
-          ? { id: "", heading: line.replace(/^#+\s*/, ""), fields: {}, lines: [] }
-          : null;
-      continue;
-    }
-    if (cur) cur.lines.push(line);
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-
-function tamilQuiz(md) {
-  const byUnit = new Map();
-  for (const item of tamilItems(md)) {
-    if (!item.id.startsWith("Q-")) continue;
-    const unit = (item.fields.unit || "").match(/^(N(\d+)|GR-\d+)/);
-    const number = unit ? (unit[2] !== undefined ? Number(unit[2]) : TAMIL_GR_TOPIC[unit[1]]) : undefined;
-    if (number === undefined) continue;
-    const { prompt, options, fields } = tamilItem(item.lines);
-    const answer = (fields.answer || "").match(/\d/)?.[0];
-    if (options.length < 2 || !answer) continue;
-    if (!byUnit.has(number)) byUnit.set(number, []);
-    byUnit.get(number).push({ prompt, options, answer, explanation: fields.explanation || "", difficulty: cap(item.fields.difficulty || "medium") });
-  }
-  return byUnit;
-}
-
-function tamilFlashcards(md) {
-  const byUnit = new Map();
-  for (const row of md.matchAll(/^\|\s*FC-[^|]+\|[^|]*\|\s*N(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$/gm)) {
-    const [, n, front, back, note] = row;
-    const number = Number(n);
-    if (!byUnit.has(number)) byUnit.set(number, []);
-    byUnit.get(number).push({ front: front.trim(), back: [back.trim(), note.trim() && `(${note.trim()})`].filter(Boolean).join("\n") });
-  }
-  return byUnit;
-}
-
-/** One paper (a "## பகுதி" section) → { mcq, structured }, each item tagged with its literature work when given. */
-function tamilPaper(body, yearLabel) {
-  const year = yearOf(yearLabel);
-  const mcq = [];
-  const structured = [];
-  for (const item of tamilItems(body)) {
-    const rows = tamilTableRows(item.lines);
-    if (rows.length) {
-      for (const r of rows)
-        structured.push({
-          heading: item.heading || item.id,
-          year,
-          question: tamilClean(`${r.label ? `**${r.label}** ` : ""}${r.question}`),
-          reference: [item.heading || item.id, r.label].filter(Boolean).join(" · "),
-          marks: "",
-          answer: tamilClean([r.answer, r.note && `(${r.note})`].filter(Boolean).join("\n")),
-          explanation: "",
-          guidance: "",
-          status: "",
-          verification: "",
-          alsoRelevant: "",
-          work: /^(மூலம்|பாடப்பகுதி)/.test(r.note) ? "" : r.note.split(/[(:·]/)[0].trim(),
-        });
-      continue;
-    }
-    const { prompt, options, fields } = tamilItem(item.lines);
-    const f = { ...item.fields, ...fields };
-    const reference = [f.paper && `வினாத்தாள் ${f.paper}`, f.official_q_no ? `வினா ${f.official_q_no}` : item.id, f.topic].filter(Boolean).join(" · ");
-    const answer = tamilClean(f.answer || "");
-    if (options.length >= 2 && /^\d/.test(answer)) {
-      const key = answer.match(/^\d/)[0];
-      mcq.push({
-        prompt,
-        options,
-        answer: key,
-        year,
-        yearLabel,
-        reference,
-        answerText: options.find((o) => o.key === key)?.text ?? "",
-        explanation: tamilClean(f.explanation || ""),
-        status: "",
-        alsoRelevant: "",
-        verification: "",
-        work: f.work || "",
-      });
-    } else if (answer && (prompt || item.heading)) {
-      structured.push({
-        heading: item.id || item.heading,
-        year,
-        question: tamilClean([item.heading && `**${item.heading}**`, prompt].filter(Boolean).join("\n")),
-        reference: item.id ? reference : `${yearLabel}`,
-        marks: f.marks ? `${f.marks} புள்ளிகள்` : "",
-        answer: [answer, f.note && `குறிப்பு: ${f.note}`].filter(Boolean).join("\n"),
-        explanation: tamilClean(f.explanation || ""),
-        guidance: tamilClean([f.marking_guidance, f.tip && `உதவிக்குறிப்பு: ${f.tip}`].filter(Boolean).join("\n")),
-        status: "",
-        verification: "",
-        alsoRelevant: "",
-        work: f.work || "",
-      });
-    }
-  }
-  return { mcq, structured };
-}
-
-function readTamil(subject, dir) {
-  const file = (prefix) => {
-    const f = fs.readdirSync(dir).find((n) => n.startsWith(prefix) && n.endsWith(".md"));
-    return f ? read(path.join(dir, f)) : "";
-  };
-  const notes = new Map();
-  const notesMd = file("01_");
-  const heads = [...notesMd.matchAll(/^## N(\d+)\s*[–-]\s*(.+)$/gm)];
-  heads.forEach((m, i) => {
-    let body = notesMd.slice(m.index + m[0].length, i + 1 < heads.length ? heads[i + 1].index : notesMd.length);
-    const end = body.search(/^## (?!N\d)/m);
-    if (end >= 0) body = body.slice(0, end);
-    notes.set(Number(m[1]), { title: plain(m[2]).trim(), body: tamilClean(body.replace(/\n-{3,}\s*$/, "")) });
-  });
-  const cards = tamilFlashcards(file("02_"));
-  const quiz = tamilQuiz(file("03_"));
-
-  // Past papers, one per "## பகுதி N – … – <year>" section.
-  const papersMd = file("04_");
-  const papers = [];
-  const parts = [...papersMd.matchAll(/^## பகுதி (\d+)\s*[–-]\s*(.+)$/gm)];
-  parts.forEach((m, i) => {
-    const body = papersMd.slice(m.index + m[0].length, i + 1 < parts.length ? parts[i + 1].index : papersMd.length);
-    const title = m[2].trim();
-    const yearLabel = title.match(/20\d\d(?:\(20\d\d\))?/)?.[0] ?? "";
-    const paper = tamilPaper(body.split(/^## /m)[0], yearLabel);
-    if (paper.mcq.length + paper.structured.length)
-      papers.push({ slug: `p${m[1].padStart(2, "0")}`, title: title.replace(/\s+\((?!20\d\d\))[^)]*\)\s*$/, ""), yearLabel, year: yearOf(yearLabel), ...paper });
-  });
-  papers.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.slug.localeCompare(b.slug));
-
-  // Literature questions also go to their topic's past-paper tab ("work: குற்றாலக் குறவஞ்சி").
-  const core = (t) => t.replace(/\s*\([^)]*\)/g, "").replace(/[“”"…]/g, "").trim();
-  const topicOf = (work) => {
-    if (!work) return null;
-    const w = core(work);
-    for (const [number, n] of notes) if (number && (core(n.title).startsWith(w) || w.startsWith(core(n.title)))) return number;
-    return null;
-  };
-  const topicPapers = new Map();
-  for (const p of papers)
-    for (const kind of ["mcq", "structured"])
-      for (const q of p[kind]) {
-        const number = topicOf(q.work);
-        if (!number) continue;
-        if (!topicPapers.has(number)) topicPapers.set(number, EMPTY_PAPERS());
-        topicPapers.get(number)[kind].push(q);
-      }
-
-  const units = [...notes.keys()].sort((a, b) => a - b).map((n, i) => {
-    const note = notes.get(n);
-    const pp = topicPapers.get(n) ?? EMPTY_PAPERS();
-    for (const q of [...pp.mcq, ...pp.structured]) if (q.year) pp.years[q.year] = (pp.years[q.year] || 0) + 1;
-    // "What you'll learn": the "### முக்கியக் கருத்துகள்" (key ideas) list of the topic.
-    const ideas = note.body.match(/^###[^\n]*முக்கிய[^\n]*\n+((?:(?:\d+\.|-)\s[^\n]+\n?)+)/m);
-    const objectives = ideas ? ideas[1].trim().split("\n").map((l) => plain(l.replace(/^(?:\d+\.|-)\s+/, ""))) : [];
-    return {
-      number: i + 1,
-      notes: { ...historyNotes(note.title, note.body), objectives },
-      flashcards: cards.get(n) ?? [],
-      quiz: quiz.get(n) ?? [],
-      pastPapers: pp,
-    };
-  });
-  const guides = TAMIL_GUIDES.map(([prefix, slug]) => [slug, file(prefix)])
-    .filter(([, md]) => md)
-    .map(([slug, md]) => guideFrom(slug, md, tamilClean, /^வரையறை/));
-  return { grades: new Map([[10, units]]), extras: { papers, guides } };
-}
-
 function build() {
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_CATALOG), { recursive: true });
@@ -1172,23 +832,16 @@ function build() {
 
   fs.mkdirSync(OUT_GUIDES, { recursive: true });
   fs.mkdirSync(OUT_PICTURES, { recursive: true });
-  fs.mkdirSync(OUT_EXTRAS, { recursive: true });
-  for (const f of fs.readdirSync(OUT_EXTRAS)) fs.unlinkSync(path.join(OUT_EXTRAS, f));
 
   for (const subject of SUBJECTS) {
     const { dir: dirName = subject.id, layout, ...meta } = subject;
     const dir = path.join(CONTENT, dirName);
     if (!exists(dir)) continue;
     const gradeFiles = layout === "grade-files";
-    // Tamil comes as one file per type for the whole subject; its reader returns every grade at once.
-    const readers = { tamil: readTamil };
-    const whole = readers[layout] ? readers[layout](meta, dir) : null;
-    const grades = whole
-      ? [...whole.grades.keys()].sort((a, b) => a - b).map(String)
-      : fs
-          .readdirSync(dir)
-          .filter((d) => (gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
-          .sort();
+    const grades = fs
+      .readdirSync(dir)
+      .filter((d) => (gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
+      .sort();
     const subjectEntry = { ...meta, grades: [] };
     const guides = {};
     const pictureBook = { textbook: {}, papers: [] };
@@ -1197,9 +850,7 @@ function build() {
       const grade = Number(g.match(/\d+/)[0]);
       const chapters = [];
       let units;
-      if (whole) {
-        units = whole.grades.get(grade).sort((a, b) => a.number - b.number);
-      } else if (gradeFiles) {
+      if (gradeFiles) {
         const parsed = readGradeFiles({ ...subject, dir: dirName }, g, grade);
         units = parsed.chapters;
         if (parsed.mapGuide) guides[grade] = parsed.mapGuide;
@@ -1256,14 +907,6 @@ function build() {
         totals.structured += pastPapers.structured.length;
       }
       subjectEntry.grades.push({ grade, chapters });
-    }
-    if (whole && (whole.extras.papers.length || whole.extras.guides.length)) {
-      // Year-by-year papers and reading guides: full text in generated/extras, a light index in the catalog.
-      fs.writeFileSync(path.join(OUT_EXTRAS, `${subject.id}.json`), JSON.stringify(whole.extras));
-      subjectEntry.extras = {
-        papers: whole.extras.papers.map((p) => ({ slug: p.slug, title: p.title, yearLabel: p.yearLabel, mcq: p.mcq.length, structured: p.structured.length })),
-        guides: whole.extras.guides.map((g) => ({ slug: g.slug, title: g.title, sections: g.sections.map((s) => s.title) })),
-      };
     }
     catalog.subjects.push(subjectEntry);
     if (Object.keys(guides).length) fs.writeFileSync(path.join(OUT_GUIDES, `${subject.id}.json`), JSON.stringify(guides));

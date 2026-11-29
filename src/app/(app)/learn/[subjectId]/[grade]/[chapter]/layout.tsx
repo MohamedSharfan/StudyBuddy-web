@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";
 import { FREE_ACCESS, LOGIN_ENABLED } from "@/lib/config";
-import { chapterHref, gradeName, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, hasPastPapers } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
     <div lang={subject.lang}>
       <div className="flex items-center justify-between gap-3 text-sm">
         <Link href={`/subjects/${subject.id}?grade=${c.grade}`} className="flex items-center gap-1 text-muted hover:text-white font-semibold">
-          <ChevronLeft size={16} /> {subject.name} · {gradeName(subject, c.grade)}
+          <ChevronLeft size={16} /> {subject.name} · Grade {c.grade}
         </Link>
         <div className="flex gap-1">
           {prev && (
@@ -54,7 +54,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
 
       <header className="mt-4">
         <p className="eyebrow">
-          {gradeName(subject, c.grade)} · Chapter {c.number} {c.free && !FREE_ACCESS && <span className="text-gold">· Free</span>}
+          Grade {c.grade} · Chapter {c.number} {c.free && !FREE_ACCESS && <span className="text-gold">· Free</span>}
           {!open && (
             <span className="text-gold">
               {" "}
@@ -67,7 +67,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
         </h1>
         <p className="text-sm text-muted mt-1">
           {LOGIN_ENABLED && `${doneCount}/4 steps done · `}
-          {c.minutes} min read{c.counts.quiz > 0 && ` · ${c.counts.quiz} quiz`}
+          {c.minutes} min read · {c.counts.quiz} quiz
           {papers && ` · ${c.counts.mcq + c.counts.structured} past-paper questions`}
           {pictures && ` · ${c.counts.pictures} pictures`}
           {map && " · map practice"}
@@ -75,11 +75,11 @@ export default async function ChapterLayout({ params, children }: { params: Chap
       </header>
 
       <div className="mt-4 mb-6 border-b border-line">
-        <DoorTabs base={base} steps={steps} pastPapers={papers} quiz={c.counts.quiz > 0} map={map} pictures={pictures} />
+        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} />
       </div>
       {children}
       <div className="mt-8">
-        <AskTeacher context={`${subject.name} (${subject.medium} medium), ${gradeName(subject, c.grade)} Chapter ${c.number}: ${c.title}`} />
+        <AskTeacher context={`${subject.name} (${subject.medium} medium), Grade ${c.grade} Chapter ${c.number}: ${c.title}`} />
       </div>
     </div>
   );

@@ -67,6 +67,7 @@ export const OL_UPCOMING: UpcomingSubject[] = [
   { name: "Mathematics", icon: "sigma" },
   { name: "Science", icon: "atom" },
   { name: "English", icon: "book-a" },
+  { name: "Tamil", icon: "languages" },
 ];
 
 export function isLevel(v: unknown): v is Level {

@@ -16,8 +16,6 @@ export type RunnerQuestion = {
   explanation: string;
   meta?: string[];
   note?: string;
-  /** A diagram or picture the question is about. */
-  image?: { src: string; w: number; h: number };
 };
 
 function Dot({ state, current }: { state: "right" | "wrong" | "todo"; current: boolean }) {
@@ -214,10 +212,6 @@ export function QuizRunner({
         ) : (
           <h2 className="text-lg sm:text-xl font-bold leading-relaxed whitespace-pre-wrap">{withArabic(q.prompt)}</h2>
         )}
-        {q.image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={q.image.src} width={q.image.w} height={q.image.h} alt="" className="block w-auto max-w-full max-h-[360px] h-auto rounded-xl bg-white mt-4" />
-        )}
         <div className="grid gap-3 mt-6" role="radiogroup">
           {q.options.map((o, i) => {
             const chosen = picked === o.key;
@@ -257,15 +251,9 @@ export function QuizRunner({
         {picked && answerVisible && (
           <div className={`mt-6 rounded-2xl p-4 border pop bg-card-2 ${isRight ? "border-gold" : "border-lilac"}`}>
             <p className={`font-extrabold ${isRight ? "text-gold" : "text-lilac"}`}>
-              {isRight ? <><Check size={17} className="inline" /> Correct!</> : <><X size={17} className="inline" /> The answer is {q.answer}{correctOption && <>. {withArabic(correctOption.text)}</>}</>}
+              {isRight ? <><Check size={17} className="inline" /> Correct!</> : <><X size={17} className="inline" /> The answer is {q.answer}{correctOption ? `. ${correctOption.text}` : ""}</>}
             </p>
-            {q.explanation &&
-              (q.explanation.includes("\n") ? (
-                // A multi-line explanation (steps, or why the other options are wrong), one per line.
-                <RichText text={q.explanation} className="mt-1.5 !text-[0.95rem] !text-muted" />
-              ) : (
-                <p className="text-[0.95rem] text-muted mt-1.5 leading-relaxed">{withArabic(q.explanation)}</p>
-              ))}
+            {q.explanation && <p className="text-[0.95rem] text-muted mt-1.5 leading-relaxed">{withArabic(q.explanation)}</p>}
             {q.note && <p className="text-xs text-faint mt-2">{q.note}</p>}
           </div>
         )}
