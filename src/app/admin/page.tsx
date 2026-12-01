@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowRight, Inbox, Unlock, UserPlus, Users } from "lucide-react";
+import { Activity, ArrowRight, ChartColumn, Inbox, Radio, Unlock, UserPlus, Users } from "lucide-react";
 import { RequestRow, type RequestItem } from "@/components/admin/RequestRow";
 import { getChapterSummary, parseChapterId } from "@/lib/catalog";
 import { getDb } from "@/lib/session";
@@ -19,10 +19,12 @@ type Stats = {
 
 export default async function AdminOverview() {
   const supabase = await getDb();
-  const [{ data: statsRaw, error }, { data: reqs }] = await Promise.all([
+  const [{ data: statsRaw, error }, { data: reqs }, { data: liveRaw }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase.from("unlock_requests").select("id, user_id, subject_id, phone, message, status, created_at").eq("status", "pending").order("created_at").limit(5),
+    supabase.rpc("admin_live_visitors"),
   ]);
+  const live = liveRaw as { online: number; today: number; last_30_min: number } | null;
   if (error) return <p className="glass p-6 text-lilac">Could not load stats: {error.message}</p>;
   const s = statsRaw as Stats;
 
@@ -41,6 +43,31 @@ export default async function AdminOverview() {
         <p className="eyebrow">Admin</p>
         <h1 className="display text-4xl font-bold mt-1">Overview</h1>
       </div>
+
+      <Link href="/admin/analytics" className="glass glass-hover p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <p className="font-extrabold flex items-center gap-2">
+          <ChartColumn size={18} className="text-gold" /> Website visitors
+        </p>
+        {live ? (
+          <>
+            <span className="flex items-center gap-2 text-sm">
+              <Radio size={15} className={live.online > 0 ? "text-gold" : "text-faint"} />
+              <b className="text-xl tabular-nums">{live.online}</b> online now
+            </span>
+            <span className="text-sm">
+              <b className="text-xl tabular-nums">{live.last_30_min}</b> in the last 30 min
+            </span>
+            <span className="text-sm">
+              <b className="text-xl tabular-nums">{live.today}</b> today
+            </span>
+          </>
+        ) : (
+          <span className="text-sm text-muted">Set up visitor analytics (run the analytics migration).</span>
+        )}
+        <span className="ml-auto text-sm font-bold text-gold flex items-center gap-1">
+          Open analytics <ArrowRight size={14} />
+        </span>
+      </Link>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookMarked, Inbox, LayoutDashboard, Settings, Users } from "lucide-react";
+import { BookMarked, ChartColumn, Inbox, LayoutDashboard, Settings, Users } from "lucide-react";
 
 const ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/analytics", label: "Analytics", icon: ChartColumn },
   { href: "/admin/students", label: "Students", icon: Users },
   { href: "/admin/requests", label: "Unlock requests", icon: Inbox },
   { href: "/admin/content", label: "Content", icon: BookMarked },

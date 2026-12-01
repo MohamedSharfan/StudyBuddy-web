@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { VisitTracker } from "@/components/VisitTracker";
 import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${jakarta.variable} ${tamil.variable} ${amiri.variable}`}>
       <body>
         {children}
+        <VisitTracker />
       </body>
     </html>
   );

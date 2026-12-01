@@ -37,6 +37,8 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 1. [`20261025000001_studybuddy_web_init.sql`](supabase/migrations/20261025000001_studybuddy_web_init.sql): tables, security rules and functions
 2. [`20261025000002_levels_and_streams.sql`](supabase/migrations/20261025000002_levels_and_streams.sql): O/L / A/L level and A/L stream on profiles
 3. [`20261030000003_islam_english_medium.sql`](supabase/migrations/20261030000003_islam_english_medium.sql): adds O/L Islam in the English medium
+4. [`20261121000004_history.sql`](supabase/migrations/20261121000004_history.sql): adds O/L History (Tamil and English medium)
+5. [`20261201000005_visitor_analytics.sql`](supabase/migrations/20261201000005_visitor_analytics.sql): website visitor analytics (Admin → Analytics)
 
 All files are safe to run more than once.
 
@@ -138,6 +140,18 @@ The images come out of the Word catalogues (in the same order as the `###` entri
 Locked chapters are never sent to the browser. The server checks access before it loads any chapter content.
 
 **Adding a subject:** add `content/<subject-id>/grade-XX/chapter-YY/...`, add an entry to `SUBJECTS` in [`scripts/build-content.mjs`](scripts/build-content.mjs) with its `level` (`"O/L"` or `"A/L"`) and, for A/L, the `streams` that take it. Then insert a row into the `subjects` table with its chapter counts. Remove it from the "coming soon" lists in [`src/lib/levels.ts`](src/lib/levels.ts).
+
+## Visitor analytics
+
+**Admin → Analytics** shows who uses the website. It needs migration `20261201000005_visitor_analytics.sql`.
+
+- **Real time**: visitors online now, pages being viewed, each live visitor's city, device, current page and time on site, and page views per minute. It refreshes every 10 seconds.
+- **For a date range** (today, 7, 30 or 90 days, 12 months): visitors, visits, page views, average visit length, returning visitors and bounce rate, each compared with the period before. Also visitors per day, busiest hours and days, most viewed pages, where visitors come from, countries, cities, medium, devices, browsers, visit length and how often visitors come back.
+- **Latest visits**: open a visit to see every page the visitor opened and how long they stayed on each one.
+
+How it counts: [`VisitTracker`](src/components/VisitTracker.tsx) in the root layout sends a page view on each page, a ping every 30 seconds while the tab is visible, and a "leave" when the tab is hidden. The events go to [`/api/track`](src/app/api/track/route.ts). A **visitor** is one browser, using an anonymous id kept on the device. A **visit** ends after 30 minutes without activity. Bots, `/admin` pages and signed-in admins are not counted. No IP addresses or cookies are used. Country and city come from Vercel's location headers, so they only appear on Vercel.
+
+Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share links with a tag, e.g. `https://YOUR_DOMAIN/?utm_source=whatsapp&utm_campaign=exam-week`.
 
 ## How unlocking works
 
