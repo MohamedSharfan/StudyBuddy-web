@@ -20,39 +20,46 @@ export function VisitList({ visits }: { visits: RecentVisit[] }) {
         return (
           <li key={v.id}>
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-3 py-3 text-sm [&::-webkit-details-marker]:hidden">
-                <I size={16} className="flex-none text-lilac" />
+              <summary className="flex cursor-pointer list-none items-start gap-3 py-3 text-sm [&::-webkit-details-marker]:hidden">
+                <I size={16} className="flex-none text-lilac mt-0.5" />
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <b className="truncate">{placeName(v)}</b>
+                    <b className="min-w-0 break-words">{placeName(v)}</b>
                     {live && <span className="chip !py-0 !text-[10px] chip-active">● Online</span>}
-                    <span className="text-[11px] text-muted">
-                      {v.is_new_visitor ? "First visit" : `Visit #${v.visit_number}`} · {v.source}
-                      {v.medium && ` · ${v.medium}`}
-                      {v.signed_in && " · signed in"}
-                    </span>
+                  </span>
+                  <span className="block text-[11px] text-muted">
+                    {v.is_new_visitor ? "First visit" : `Visit #${v.visit_number}`} · {v.source}
+                    {v.medium && ` · ${v.medium}`}
+                    {v.signed_in && " · signed in"}
                   </span>
                   <span className="block truncate text-xs text-muted">
                     Landed on {landing.label} · {[v.browser, v.os].filter(Boolean).join(" on ")}
                   </span>
+                  {/* Phones: totals under the details */}
+                  <span className="sm:hidden mt-1 block text-xs">
+                    <b className="tabular-nums">
+                      {v.page_count} {v.page_count === 1 ? "page" : "pages"} · {formatDuration(secs)}
+                    </b>
+                    <span className="text-muted"> · {when(v.started_at)}</span>
+                  </span>
                 </span>
-                <span className="text-right text-xs">
-                  <b className="block tabular-nums">
+                <span className="hidden sm:block text-right text-xs flex-none">
+                  <b className="block tabular-nums whitespace-nowrap">
                     {v.page_count} {v.page_count === 1 ? "page" : "pages"} · {formatDuration(secs)}
                   </b>
-                  <span className="text-muted">{when(v.started_at)}</span>
+                  <span className="text-muted whitespace-nowrap">{when(v.started_at)}</span>
                 </span>
-                <ChevronDown size={15} className="flex-none text-faint transition-transform group-open:rotate-180" />
+                <ChevronDown size={15} className="flex-none text-faint transition-transform group-open:rotate-180 mt-0.5" />
               </summary>
-              <ol className="mb-3 ml-7 space-y-1 border-l border-line pl-4">
+              <ol className="mb-3 ml-2 sm:ml-7 space-y-1.5 border-l border-line pl-3 sm:pl-4">
                 {v.pages.map((p, i) => {
                   const d = describePath(p.path);
                   return (
                     <li key={`${p.at}-${i}`} className="flex items-baseline gap-3 text-xs" title={p.path}>
-                      <span className="w-12 flex-none text-faint tabular-nums">
+                      <span className="w-10 sm:w-12 flex-none text-faint tabular-nums">
                         {new Date(p.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Colombo" })}
                       </span>
-                      <span className="min-w-0 flex-1 truncate">
+                      <span className="min-w-0 flex-1 line-clamp-2 sm:truncate break-words">
                         {d.label}
                         {d.detail && (
                           <span lang="ta" className="text-muted">

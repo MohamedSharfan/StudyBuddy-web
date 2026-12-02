@@ -24,13 +24,13 @@ export default async function AdminContent() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Admin</p>
-        <h1 className="display text-4xl font-bold mt-1">Content</h1>
-        <p className="text-sm text-muted mt-1">
+        <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Content</h1>
+        <p className="text-sm text-muted mt-1 break-words">
           Built from the markdown in <code>content/{subject.id}/</code> · last built {new Date(catalog.generatedAt).toLocaleString("en-GB")}
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 min-[480px]:grid-cols-3 md:grid-cols-5 gap-3">
         {[
           ["Chapters", totals.chapters],
           ["Flashcards", totals.flashcards],
@@ -39,13 +39,13 @@ export default async function AdminContent() {
           ["Structured", totals.structured],
         ].map(([l, n]) => (
           <div key={l} className="glass p-4">
-            <p className="display text-3xl font-bold">{n}</p>
+            <p className="display text-2xl sm:text-3xl font-bold">{n}</p>
             <p className="text-xs text-muted font-bold">{String(l).toUpperCase()}</p>
           </div>
         ))}
       </div>
 
-      <div className="glass p-5 sm:p-6 text-sm space-y-2">
+      <div className="glass p-5 sm:p-6 text-sm space-y-2 break-words [&_code]:break-all">
         <p className="font-extrabold">How to update content</p>
         <ol className="list-decimal pl-5 space-y-1 text-muted">
           <li>
@@ -60,9 +60,29 @@ export default async function AdminContent() {
       </div>
 
       {subject.grades.map((g) => (
-        <div key={g.grade} className="glass overflow-x-auto">
-          <p className="font-extrabold px-5 pt-5">Grade {g.grade}</p>
-          <table className="w-full text-sm min-w-[720px] mt-3">
+        <div key={g.grade} className="glass overflow-hidden">
+          <p className="font-extrabold px-4 sm:px-5 pt-5">Grade {g.grade}</p>
+          {/* Phones: compact list */}
+          <ul className="md:hidden mt-3 divide-y divide-line">
+            {g.chapters.map((c) => (
+              <li key={c.id}>
+                <Link href={chapterHref(subject.id, c.grade, c.number)} className="flex items-start gap-3 px-4 py-3 hover:bg-white/[.02]">
+                  <span className="w-6 flex-none text-muted tabular-nums">{c.number}</span>
+                  <span className="min-w-0 flex-1">
+                    <span lang="ta" className="block text-sm break-words">
+                      {c.title} {c.free && <span className="chip !py-0 !text-gold ml-1">free</span>}
+                    </span>
+                    <span className="block text-[11px] text-muted mt-0.5">
+                      {c.counts.flashcards} cards · {c.counts.quiz} quiz · {c.counts.mcq} MCQ · {c.counts.structured} struct. · {Object.keys(c.years).length} yrs
+                    </span>
+                  </span>
+                  <ExternalLink size={14} className="flex-none text-lilac mt-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-sm min-w-[640px] mt-3">
             <thead>
               <tr className="text-left text-xs text-muted border-b border-line">
                 <th className="px-5 py-2">#</th>
@@ -96,13 +116,14 @@ export default async function AdminContent() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       ))}
 
       {verify && (
         <details className="glass p-5 sm:p-6">
-          <summary className="font-extrabold cursor-pointer">Questions to verify with a teacher (from the past-paper analysis)</summary>
-          <div className="mt-4">
+          <summary className="font-extrabold cursor-pointer break-words">Questions to verify with a teacher (from the past-paper analysis)</summary>
+          <div className="mt-4 overflow-x-auto break-words">
             <Markdown>{verify.replace(/^#\s.*\n/, "")}</Markdown>
           </div>
         </details>

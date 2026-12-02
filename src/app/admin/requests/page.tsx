@@ -25,17 +25,17 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
     <div className="space-y-5">
       <div>
         <p className="eyebrow">Admin</p>
-        <h1 className="display text-4xl font-bold mt-1">Unlock requests</h1>
+        <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Unlock requests</h1>
         <p className="text-sm text-muted mt-1">Confirm the student&apos;s payment (WhatsApp / bank), then press Unlock. The request closes automatically.</p>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {["pending", "done", "dismissed"].map((s) => (
           <Link key={s} href={`/admin/requests?status=${s}`} className={`chip capitalize ${st === s ? "chip-active" : ""}`}>
             {s}
           </Link>
         ))}
       </div>
-      <div className="glass px-5">
+      <div className="glass px-4 sm:px-5">
         {items.length === 0 ? (
           <p className="py-10 text-center text-muted">{st === "pending" ? "No pending requests — all caught up." : "Nothing here."}</p>
         ) : (

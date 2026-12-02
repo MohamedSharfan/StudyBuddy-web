@@ -9,6 +9,8 @@ export type Bar = { key: string; label: string; value: number; tip: string[] };
 
 export function BarChart({ bars, height = 176, labelEvery = 1, highlight }: { bars: Bar[]; height?: number; labelEvery?: number; highlight?: string }) {
   const max = Math.max(1, ...bars.map((b) => b.value));
+  // Many bars on a narrow phone: shrink the gaps so the bars stay visible.
+  const gap = bars.length <= 40 ? "gap-[2px]" : bars.length <= 100 ? "gap-px" : "gap-0";
   return (
     <div>
       <div className="relative" style={{ height }}>
@@ -16,14 +18,24 @@ export function BarChart({ bars, height = 176, labelEvery = 1, highlight }: { ba
         <div className="absolute inset-x-0 top-0 border-t border-dashed border-line" />
         <span className="absolute right-0 -top-4 text-[10px] text-faint">{max}</span>
         <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-line/60" />
-        <div className="absolute inset-0 flex items-end gap-[2px]">
-          {bars.map((b) => (
-            <div key={b.key} className="group relative flex-1 h-full flex items-end" aria-label={`${b.label}: ${b.tip.join(", ")}`} role="img">
+        <div className={`absolute inset-0 flex items-end ${gap}`}>
+          {bars.map((b, i) => (
+            <div
+              key={b.key}
+              tabIndex={0}
+              className="group relative flex-1 min-w-0 h-full flex items-end outline-none"
+              aria-label={`${b.label}: ${b.tip.join(", ")}`}
+              role="img"
+            >
               <div
-                className={`w-full rounded-t-[4px] transition-opacity group-hover:opacity-100 ${b.key === highlight ? "bg-gold" : "bg-gradient-to-t from-electric to-neon"}`}
+                className={`w-full ${bars.length <= 40 ? "rounded-t-[4px]" : "rounded-t-[1px]"} transition-opacity group-hover:opacity-100 group-focus:opacity-100 ${b.key === highlight ? "bg-gold" : "bg-gradient-to-t from-electric to-neon"}`}
                 style={{ height: b.value ? `${Math.max(3, (b.value / max) * 100)}%` : "2px", opacity: b.value ? 0.9 : 0.25 }}
               />
-              <div className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--line-strong)] bg-card-2 px-3 py-2 text-xs shadow-xl group-hover:block">
+              <div
+                className={`pointer-events-none absolute bottom-full z-20 mb-2 hidden whitespace-nowrap rounded-xl border border-[var(--line-strong)] bg-card-2 px-3 py-2 text-xs shadow-xl group-hover:block group-focus:block ${
+                  i < bars.length / 4 ? "left-0" : i >= (bars.length * 3) / 4 ? "right-0" : "left-1/2 -translate-x-1/2"
+                }`}
+              >
                 <p className="font-bold">{b.label}</p>
                 {b.tip.map((t) => (
                   <p key={t} className="text-muted">
@@ -35,9 +47,9 @@ export function BarChart({ bars, height = 176, labelEvery = 1, highlight }: { ba
           ))}
         </div>
       </div>
-      <div className="flex gap-[2px] mt-1.5">
+      <div className={`flex ${gap} mt-1.5`}>
         {bars.map((b, i) => (
-          <span key={b.key} className="flex-1 text-center text-[9px] text-faint overflow-visible whitespace-nowrap">
+          <span key={b.key} className="flex-1 min-w-0 text-center text-[9px] text-faint overflow-visible whitespace-nowrap">
             {i % labelEvery === 0 ? b.label : ""}
           </span>
         ))}
@@ -68,7 +80,7 @@ export function Breakdown({
   const max = Math.max(1, ...rows.map((r) => r.count));
   const shown = rows.slice(0, limit);
   return (
-    <div className="glass p-5">
+    <div className="glass p-4 sm:p-5 min-w-0">
       <div className="flex items-center justify-between gap-2">
         <p className="font-extrabold flex items-center gap-2">
           <I size={16} className="text-lilac" /> {title}
@@ -127,12 +139,12 @@ export function Stat({
     }
   }
   return (
-    <div className="glass p-5">
+    <div className="glass p-4 sm:p-5 min-w-0">
       <div className="flex items-center justify-between">
         <I size={20} className={tone} />
         {delta}
       </div>
-      <p className="display text-3xl sm:text-4xl font-bold mt-2 tabular-nums">{value}</p>
+      <p className="display text-2xl min-[400px]:text-3xl sm:text-4xl font-bold mt-2 tabular-nums truncate">{value}</p>
       <p className="text-sm font-bold">{label}</p>
       {sub && <p className="text-xs text-muted">{sub}</p>}
     </div>

@@ -20,11 +20,11 @@ export function RequestRow({ r }: { r: RequestItem }) {
   const subject = getSubject(r.subject_id);
   return (
     <li className="py-4 flex flex-col sm:flex-row sm:items-center gap-3">
-      <Link href={`/admin/students/${r.user_id}`} className="flex items-center gap-3 flex-1 min-w-0">
+      <Link href={`/admin/students/${r.user_id}`} className="flex items-start sm:items-center gap-3 flex-1 min-w-0">
         <Avatar name={r.student?.display_name ?? "?"} url={r.student?.avatar_url} size={42} />
         <span className="min-w-0">
-          <span className="block font-bold truncate">
-            {r.student?.display_name ?? "Unknown"} <span className="text-gold font-mono text-sm">{r.student?.student_code}</span>
+          <span className="block font-bold break-words">
+            {r.student?.display_name ?? "Unknown"} <span className="text-gold font-mono text-sm whitespace-nowrap">{r.student?.student_code}</span>
           </span>
           <span className="block text-xs text-muted">
             {subject ? subjectLabel(subject) : r.subject_id} · G{r.student?.grade} · {new Date(r.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
@@ -32,7 +32,7 @@ export function RequestRow({ r }: { r: RequestItem }) {
           {r.message && <span className="block text-sm mt-1 text-white/90 break-words">“{r.message}”</span>}
         </span>
       </Link>
-      <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex items-center gap-2 flex-wrap sm:justify-end min-[400px]:pl-[54px] sm:pl-0">
         {r.phone && (
           <a href={`https://wa.me/${r.phone.replace(/[^\d]/g, "").replace(/^0/, "94")}`} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
             <Phone size={14} /> {r.phone}

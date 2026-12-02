@@ -41,30 +41,38 @@ export default async function AdminOverview() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Admin</p>
-        <h1 className="display text-4xl font-bold mt-1">Overview</h1>
+        <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Overview</h1>
       </div>
 
-      <Link href="/admin/analytics" className="glass glass-hover p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-        <p className="font-extrabold flex items-center gap-2">
-          <ChartColumn size={18} className="text-gold" /> Website visitors
-        </p>
+      <Link href="/admin/analytics" className="glass glass-hover p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-extrabold flex items-center gap-2">
+            <ChartColumn size={18} className="text-gold" /> Website visitors
+          </p>
+          <span className="md:hidden text-sm font-bold text-gold flex items-center gap-1 whitespace-nowrap">
+            Open <ArrowRight size={14} />
+          </span>
+        </div>
         {live ? (
-          <>
-            <span className="flex items-center gap-2 text-sm">
-              <Radio size={15} className={live.online > 0 ? "text-gold" : "text-faint"} />
-              <b className="text-xl tabular-nums">{live.online}</b> online now
-            </span>
-            <span className="text-sm">
-              <b className="text-xl tabular-nums">{live.last_30_min}</b> in the last 30 min
-            </span>
-            <span className="text-sm">
-              <b className="text-xl tabular-nums">{live.today}</b> today
-            </span>
-          </>
+          <div className="grid grid-cols-3 gap-2 md:flex md:gap-8 text-center md:text-left">
+            {[
+              { v: live.online, l: "online now", live: true },
+              { v: live.last_30_min, l: "last 30 min" },
+              { v: live.today, l: "today" },
+            ].map((x) => (
+              <span key={x.l} className="rounded-xl bg-card-2 md:bg-transparent px-2 py-2 md:p-0 text-sm flex flex-col md:flex-row md:items-center md:gap-2">
+                <b className="text-xl tabular-nums flex items-center justify-center md:justify-start gap-1.5">
+                  {x.live && <Radio size={15} className={live.online > 0 ? "text-gold" : "text-faint"} />}
+                  {x.v}
+                </b>
+                <span className="text-[11px] md:text-sm text-muted md:text-text">{x.l}</span>
+              </span>
+            ))}
+          </div>
         ) : (
           <span className="text-sm text-muted">Set up visitor analytics (run the analytics migration).</span>
         )}
-        <span className="ml-auto text-sm font-bold text-gold flex items-center gap-1">
+        <span className="hidden md:flex ml-auto text-sm font-bold text-gold items-center gap-1 whitespace-nowrap">
           Open analytics <ArrowRight size={14} />
         </span>
       </Link>
@@ -76,9 +84,9 @@ export default async function AdminOverview() {
           { icon: Inbox, label: "Pending requests", value: s.pending_requests, sub: "waiting for you", c: "text-lilac" },
           { icon: Activity, label: "Active today", value: s.active_today, sub: `${s.completions_week} activities this week`, c: "text-gold" },
         ].map(({ icon: I, label, value, sub, c }) => (
-          <div key={label} className="glass p-5">
+          <div key={label} className="glass p-4 sm:p-5">
             <I size={20} className={c} />
-            <p className="display text-4xl font-bold mt-2">{value}</p>
+            <p className="display text-3xl sm:text-4xl font-bold mt-2 tabular-nums">{value}</p>
             <p className="text-sm font-bold">{label}</p>
             <p className="text-xs text-muted">{sub}</p>
           </div>
@@ -127,9 +135,9 @@ export default async function AdminOverview() {
       </div>
 
       <div className="glass p-5 sm:p-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="font-extrabold">Oldest pending unlock requests</p>
-          <Link href="/admin/requests" className="text-sm font-bold text-gold flex items-center gap-1">
+          <Link href="/admin/requests" className="text-sm font-bold text-gold flex items-center gap-1 whitespace-nowrap">
             All requests <ArrowRight size={14} />
           </Link>
         </div>
