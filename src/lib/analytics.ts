@@ -169,13 +169,11 @@ export function formatDuration(secs: number) {
   return `${h}h ${m % 60}m`;
 }
 
-/** "SL" → "🇱🇰 Sri Lanka". */
+/** "LK" → "Sri Lanka". */
 export function countryName(code: string | null | undefined) {
   if (!code || code === "??") return "Unknown";
   try {
-    const name = new Intl.DisplayNames(["en"], { type: "region" }).of(code.toUpperCase()) ?? code;
-    const flag = code.toUpperCase().replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
-    return `${flag} ${name}`;
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {
     return code;
   }

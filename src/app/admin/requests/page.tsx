@@ -1,12 +1,19 @@
-import Link from "next/link";
+import { CircleCheck, Inbox } from "lucide-react";
 import { RequestRow, type RequestItem } from "@/components/admin/RequestRow";
+import { Card, EmptyState, PageHeader, SegmentedLinks } from "@/components/admin/ui";
 import { getDb } from "@/lib/session";
 
 export const metadata = { title: "Unlock requests" };
 
+const TABS = [
+  { id: "pending", label: "Pending" },
+  { id: "done", label: "Unlocked" },
+  { id: "dismissed", label: "Dismissed" },
+];
+
 export default async function AdminRequests({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status = "pending" } = await searchParams;
-  const st = ["pending", "done", "dismissed"].includes(status) ? status : "pending";
+  const st = TABS.some((t) => t.id === status) ? status : "pending";
   const supabase = await getDb();
   const { data: reqs } = await supabase
     .from("unlock_requests")
@@ -22,30 +29,34 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
   const items: RequestItem[] = (reqs ?? []).map((r) => ({ ...r, student: byId.get(r.user_id) ?? null }));
 
   return (
-    <div className="space-y-5">
-      <div>
-        <p className="eyebrow">Admin</p>
-        <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Unlock requests</h1>
-        <p className="text-sm text-muted mt-1">Confirm the student&apos;s payment (WhatsApp / bank), then press Unlock. The request closes automatically.</p>
+    <>
+      <PageHeader
+        title="Unlock requests"
+        description="When a student pays, check the payment on WhatsApp or your bank, then press Unlock. The request closes automatically."
+      />
+      <div className="mb-4">
+        <SegmentedLinks label="Request status" current={st} items={TABS.map((t) => ({ ...t, href: t.id === "pending" ? "/admin/requests" : `/admin/requests?status=${t.id}` }))} />
       </div>
-      <div className="flex flex-wrap gap-2">
-        {["pending", "done", "dismissed"].map((s) => (
-          <Link key={s} href={`/admin/requests?status=${s}`} className={`chip capitalize ${st === s ? "chip-active" : ""}`}>
-            {s}
-          </Link>
-        ))}
-      </div>
-      <div className="glass px-4 sm:px-5">
+      <Card bodyClassName="">
         {items.length === 0 ? (
-          <p className="py-10 text-center text-muted">{st === "pending" ? "No pending requests — all caught up." : "Nothing here."}</p>
+          <EmptyState icon={st === "pending" ? CircleCheck : Inbox} title={st === "pending" ? "You're all caught up" : "Nothing here yet"}>
+            {st === "pending" ? "New requests from students will appear here." : undefined}
+          </EmptyState>
         ) : (
-          <ul className="divide-y divide-line">
-            {items.map((r) => (
-              <RequestRow key={r.id} r={r} />
-            ))}
-          </ul>
+          <>
+            <div className="hidden border-b border-a-border bg-a-subtle px-5 py-2 text-xs font-medium text-a-muted md:grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:gap-5">
+              <span>Student</span>
+              <span>Subject and contact</span>
+              <span className="w-[170px] text-right">{st === "pending" ? "Action" : "Result"}</span>
+            </div>
+            <ul className="divide-y divide-a-border">
+              {items.map((r) => (
+                <RequestRow key={r.id} r={r} />
+              ))}
+            </ul>
+          </>
         )}
-      </div>
-    </div>
+      </Card>
+    </>
   );
 }

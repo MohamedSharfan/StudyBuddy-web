@@ -1,7 +1,16 @@
+import type { Viewport } from "next";
 import { AdminSidebar, AdminTopBar } from "@/components/admin/AdminNav";
 import { requireAdmin, getDb } from "@/lib/session";
+import "./admin.css";
 
 export const metadata = { title: { default: "Admin", template: "%s · Admin · StudyBuddy" }, robots: { index: false } };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#16161b" },
+  ],
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const viewer = await requireAdmin();
@@ -10,10 +19,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const who = { name: viewer.profile?.display_name ?? "Admin", email: viewer.email, avatarUrl: viewer.profile?.avatar_url };
 
   return (
-    <div className="min-h-dvh lg:pl-[250px]">
+    <div className="admin-ui min-h-dvh lg:pl-[240px]">
       <AdminSidebar pending={count ?? 0} who={who} />
       <AdminTopBar pending={count ?? 0} who={who} />
-      <main className="px-4 sm:px-6 lg:px-8 py-5 sm:py-8 max-w-[1250px] min-w-0">{children}</main>
+      <main className="mx-auto w-full max-w-[1280px] min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
     </div>
   );
 }
