@@ -644,3 +644,58 @@ html.focus-mode .app-bottomnav {
 html.focus-mode .app-root {
   padding-left: 0 !important;
 }
+/* No bottom bar in focus mode, so the focus timer sits near the bottom edge. */
+html.focus-mode .focus-timer {
+  bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+}
+
+/* Focus timer panel (components/shell/FocusTimer.tsx) */
+.focus-timer-panel {
+  width: min(320px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 9rem - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.focus-timer-ring {
+  width: 132px;
+  height: 132px;
+}
+.focus-timer-time {
+  font-size: 2rem;
+}
+@media (min-width: 1024px) {
+  .focus-timer-panel {
+    max-height: calc(100dvh - 7rem);
+  }
+}
+/* Short phones */
+@media (max-height: 720px) {
+  .focus-timer-ring {
+    width: 104px;
+    height: 104px;
+  }
+  .focus-timer-time {
+    font-size: 1.6rem;
+  }
+}
+/* Landscape phones and very short windows: a wider panel with two columns. */
+@media (max-height: 480px) {
+  .focus-timer-panel {
+    position: fixed;
+    top: max(0.5rem, env(safe-area-inset-top));
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    right: max(0.5rem, env(safe-area-inset-right));
+    width: min(580px, calc(100vw - 1rem));
+    max-height: none;
+  }
+  /* The panel covers the right edge here, so hide the round button while it is open. */
+  .focus-timer-panel + button {
+    display: none;
+  }
+  .focus-timer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+}
