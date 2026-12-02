@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Globe, MapPin, Monitor, Radio, Smartphone, Tablet } from "lucide-react";
+import { Monitor, Smartphone, Tablet } from "lucide-react";
 import { getLiveVisitors } from "@/app/admin/analytics/actions";
 import type { LiveView } from "@/lib/analytics";
 import { TRACK } from "@/lib/track-config";
+import { InfoTip, LiveDot } from "../ui";
 
 function duration(secs: number) {
   const s = Math.max(0, Math.round(secs));
@@ -14,23 +15,26 @@ function duration(secs: number) {
   return `${Math.floor(m / 60)}h ${m % 60}m`;
 }
 
+const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+
 function place(s: { city: string | null; country: string | null }) {
   let country = s.country ?? "";
   try {
-    if (s.country) country = new Intl.DisplayNames(["en"], { type: "region" }).of(s.country) ?? s.country;
+    if (s.country && regionNames) country = regionNames.of(s.country) ?? s.country;
   } catch {
     // keep the code
   }
-  const flag = s.country ? s.country.toUpperCase().replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0))) : "";
-  return [flag, [s.city, country].filter(Boolean).join(", ") || "Unknown place"].filter(Boolean).join(" ");
+  return [s.city, country].filter(Boolean).join(", ") || "Unknown location";
 }
 
 const DEVICE_ICON = { Mobile: Smartphone, Tablet, Desktop: Monitor } as const;
+const SHOW = 6;
 
-/** "Who is on the site right now" — refreshes every 10 seconds; time-on-site counts up every second. */
+/** Who is on the site right now. Refreshes every 10 seconds; time on site counts up every second. */
 export function LivePanel({ initial }: { initial: LiveView }) {
   const [data, setData] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
   // null until mounted, so server and browser render the same HTML.
   const [now, setNow] = useState<number | null>(null);
 
@@ -59,130 +63,127 @@ export function LivePanel({ initial }: { initial: LiveView }) {
   }, []);
 
   const maxMinute = Math.max(1, ...data.per_minute.map((m) => m.views));
-  const updated = now === null ? 0 : Math.max(0, Math.round((now - new Date(data.at).getTime()) / 1000));
+  const updated = now === null ? null : Math.max(0, Math.round((now - new Date(data.at).getTime()) / 1000));
+  const sessions = all ? data.sessions : data.sessions.slice(0, SHOW);
 
   return (
-    <section className="glass p-4 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-extrabold flex items-center gap-2">
-          <Radio size={17} className="text-gold" /> Real time
+    <section className="a-card min-w-0">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-a-border px-4 py-3 sm:px-5">
+        <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold">
+          <LiveDot on={data.online > 0} /> Realtime
+          <InfoTip text="People with the website open right now (active in the last 75 seconds). This panel refreshes every 10 seconds." />
+        </h2>
+        <p className="text-xs text-a-faint" aria-live="polite">
+          {error ? <span className="text-a-danger">Couldn&apos;t refresh. Retrying…</span> : updated === null ? "Live" : `Updated ${updated}s ago`}
         </p>
-        <p className="text-[11px] text-faint">
-          {error ? (
-            <span className="text-lilac">Couldn&apos;t refresh: {error}</span>
-          ) : (
-            `${now === null ? "Updated just now" : `Updated ${updated}s ago`} · refreshes every ${TRACK.liveRefreshMs / 1000}s`
-          )}
-        </p>
-      </div>
+      </header>
 
-      <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
-        <div className="space-y-4">
-          <div>
-            <p className="flex items-center gap-2 text-sm font-bold text-muted">
-              <span className="relative flex h-2.5 w-2.5">
-                {data.online > 0 && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />}
-                <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${data.online > 0 ? "bg-gold" : "bg-faint"}`} />
-              </span>
-              Online now
-            </p>
-            <p className="display text-5xl sm:text-6xl font-bold tabular-nums mt-1">{data.online}</p>
-            <p className="text-xs text-muted">visitors with the site open right now</p>
-          </div>
-          <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid divide-y divide-a-border md:grid-cols-[minmax(220px,0.8fr)_1fr_1.3fr] md:divide-x md:divide-y-0">
+        {/* Totals */}
+        <div className="p-4 sm:p-5">
+          <p className="text-[0.8125rem] text-a-muted">Visitors online now</p>
+          <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">{data.online}</p>
+          <dl className="mt-4 grid grid-cols-3 gap-3 text-xs md:grid-cols-1 md:gap-2">
             {[
-              { v: data.last_30_min, l: "visitors, 30 min" },
-              { v: data.views_30_min, l: "page views, 30 min" },
-              { v: data.today, l: "visitors today" },
+              { l: "Visitors, last 30 min", v: data.last_30_min },
+              { l: "Page views, last 30 min", v: data.views_30_min },
+              { l: "Visitors today", v: data.today },
             ].map((x) => (
-              <div key={x.l} className="rounded-xl bg-card-2 px-2 py-2.5">
-                <p className="font-extrabold text-lg tabular-nums">{x.v}</p>
-                <p className="text-[10px] leading-tight text-muted">{x.l}</p>
+              <div key={x.l} className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-0.5">
+                <dt className="text-a-muted">{x.l}</dt>
+                <dd className="text-sm font-medium tabular-nums text-a-fg">{x.v}</dd>
               </div>
             ))}
-          </div>
-          <div>
-            <p className="text-[11px] text-muted mb-1.5">Page views per minute · last 30 min</p>
-            <div className="flex items-end gap-[2px] h-14">
-              {data.per_minute.map((m) => {
-                const t = new Date(m.minute).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Colombo" });
-                return (
-                  <div key={m.minute} className="group relative flex-1 h-full flex items-end" title={`${t}: ${m.views} views`}>
-                    <div
-                      className="w-full rounded-t-[3px] bg-gradient-to-t from-electric to-neon"
-                      style={{ height: m.views ? `${Math.max(6, (m.views / maxMinute) * 100)}%` : "2px", opacity: m.views ? 0.95 : 0.25 }}
-                    />
-                  </div>
-                );
-              })}
+          </dl>
+          <div className="mt-4">
+            <div className="flex h-12 items-end gap-[2px]" role="img" aria-label="Page views per minute over the last 30 minutes">
+              {data.per_minute.map((m) => (
+                <div
+                  key={m.minute}
+                  className={`flex-1 rounded-t-[2px] ${m.views ? "bg-a-chart" : "bg-a-border"}`}
+                  style={{ height: m.views ? `${Math.max(8, (m.views / maxMinute) * 100)}%` : "2px" }}
+                  title={`${new Date(m.minute).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Colombo" })} · ${m.views} page views`}
+                />
+              ))}
             </div>
-            <div className="flex justify-between text-[9px] text-faint mt-1">
+            <div className="mt-1 flex justify-between text-[0.6875rem] text-a-faint">
               <span>30 min ago</span>
-              <span>now</span>
+              <span>Now</span>
             </div>
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1fr_1.5fr] min-w-0">
-          <div className="min-w-0">
-            <p className="text-sm font-bold mb-2">Pages being viewed now</p>
-            {data.pages.length === 0 ? (
-              <p className="text-sm text-muted">Nobody is on the site right now.</p>
-            ) : (
-              <ul className="space-y-1.5">
-                {data.pages.slice(0, 10).map((p) => (
-                  <li key={p.path} className="flex items-center gap-2 rounded-lg bg-card-2 px-3 py-2 text-sm" title={p.path}>
-                    <span className="flex-1 min-w-0">
-                      <span className="block truncate font-semibold">{p.label}</span>
-                      {p.detail && (
-                        <span lang="ta" className="block truncate text-[11px] text-muted">
-                          {p.detail}
-                        </span>
-                      )}
-                    </span>
-                    <b className="tabular-nums">{p.visitors}</b>
-                  </li>
-                ))}
-              </ul>
-            )}
+        {/* Active pages */}
+        <div className="min-w-0 p-4 sm:p-5">
+          <div className="mb-2 flex justify-between text-xs text-a-faint">
+            <span>Active pages</span>
+            <span>Visitors</span>
           </div>
+          {data.pages.length === 0 ? (
+            <p className="py-6 text-center text-[0.8125rem] text-a-muted">Nobody is on the site right now.</p>
+          ) : (
+            <ul className="divide-y divide-a-border">
+              {data.pages.slice(0, 8).map((p) => (
+                <li key={p.path} className="flex items-center gap-3 py-2" title={p.path}>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[0.8125rem] text-a-fg">{p.label}</span>
+                    {p.detail && (
+                      <span lang="ta" className="block truncate text-xs text-a-muted">
+                        {p.detail}
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-sm font-medium tabular-nums">{p.visitors}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
-          <div className="min-w-0">
-            <p className="text-sm font-bold mb-2">Live visitors</p>
-            {data.sessions.length === 0 ? (
-              <p className="text-sm text-muted">When someone opens the site, they appear here within a few seconds.</p>
-            ) : (
-              <ul className="space-y-1.5 max-h-[420px] lg:max-h-[360px] overflow-y-auto pr-1">
-                {data.sessions.map((s) => {
-                  const I = DEVICE_ICON[(s.device ?? "Desktop") as keyof typeof DEVICE_ICON] ?? Globe;
+        {/* Active visitors */}
+        <div className="min-w-0 p-4 sm:p-5">
+          <div className="mb-2 flex justify-between text-xs text-a-faint">
+            <span>Active visitors</span>
+            <span>Time on site</span>
+          </div>
+          {data.sessions.length === 0 ? (
+            <p className="py-6 text-center text-[0.8125rem] text-a-muted">New visitors appear here within a few seconds.</p>
+          ) : (
+            <>
+              <ul className="divide-y divide-a-border">
+                {sessions.map((s) => {
+                  const I = DEVICE_ICON[(s.device ?? "Desktop") as keyof typeof DEVICE_ICON] ?? Monitor;
                   return (
-                    <li key={s.id} className="rounded-lg bg-card-2 px-3 py-2 text-xs">
-                      <div className="flex items-center gap-2">
-                        <I size={14} className="text-lilac flex-none" />
-                        <span className="font-bold truncate min-w-0">{place(s)}</span>
-                        <span className="hidden min-[420px]:inline">
-                          <span className={`chip !py-0 !text-[10px] ${s.is_new_visitor ? "" : "chip-active"}`}>{s.is_new_visitor ? "New" : "Returning"}</span>
+                    <li key={s.id} className="flex items-start gap-3 py-2">
+                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-md bg-a-subtle text-a-muted" title={s.device ?? undefined}>
+                        <I size={14} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2">
+                          <span className="truncate text-[0.8125rem] font-medium text-a-fg">{place(s)}</span>
+                          {!s.is_new_visitor && <span className="a-badge !h-[18px] !px-1.5 !text-[0.6875rem]">Returning</span>}
                         </span>
-                        <span className="ml-auto whitespace-nowrap tabular-nums font-bold text-gold" title="Time on site">
-                          {now === null ? "–" : duration((now - new Date(s.started_at).getTime()) / 1000)}
+                        <span className="block truncate text-xs text-a-muted" title={s.current_path}>
+                          {s.page.label}
                         </span>
-                      </div>
-                      <p className="mt-1 line-clamp-2 break-words" title={s.current_path}>
-                        <MapPin size={11} className="inline text-faint" /> {s.page.label}
-                        {s.page.detail && <span lang="ta" className="text-muted"> · {s.page.detail}</span>}
-                      </p>
-                      <p className="mt-0.5 text-muted break-words">
-                        <span className="min-[420px]:hidden">{s.is_new_visitor ? "New" : "Returning"} · </span>
-                        {s.page_count} {s.page_count === 1 ? "page" : "pages"} · from {s.source} · {[s.browser, s.os].filter(Boolean).join(" on ")}
-                        {s.medium && ` · ${s.medium} medium`}
-                        {s.signed_in && " · signed in"}
-                      </p>
+                        <span className="block truncate text-xs text-a-faint">
+                          {s.source} · {[s.browser, s.os].filter(Boolean).join(", ")} · {s.page_count} {s.page_count === 1 ? "page" : "pages"}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-xs font-medium tabular-nums text-a-fg">
+                        {now === null ? "—" : duration((now - new Date(s.started_at).getTime()) / 1000)}
+                      </span>
                     </li>
                   );
                 })}
               </ul>
-            )}
-          </div>
+              {data.sessions.length > SHOW && (
+                <button type="button" onClick={() => setAll((a) => !a)} className="a-btn a-btn-ghost a-btn-sm mt-2 w-full">
+                  {all ? "Show fewer" : `Show all ${data.sessions.length}`}
+                </button>
+              )}
+            </>
+          )}
         </div>
       </div>
     </section>

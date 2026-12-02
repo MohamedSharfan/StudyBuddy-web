@@ -1,127 +1,172 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BookMarked, ChartColumn, Inbox, LayoutDashboard, Menu, Settings, ShieldCheck, Users, X } from "lucide-react";
-import { Avatar } from "@/components/ui/Avatar";
-import { Logo } from "@/components/ui/Logo";
+import { BookOpen, ChartNoAxesColumn, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, Settings, Users, X } from "lucide-react";
+import { Avatar } from "./ui";
 
-const ITEMS: { href: string; label: string; short?: string; icon: typeof Inbox }[] = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/analytics", label: "Analytics", icon: ChartColumn },
-  { href: "/admin/students", label: "Students", icon: Users },
-  { href: "/admin/requests", label: "Unlock requests", short: "Requests", icon: Inbox },
-  { href: "/admin/content", label: "Content", icon: BookMarked },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+type Item = { href: string; label: string; icon: typeof Inbox; badge?: "pending" };
+
+const GROUPS: { label: string; items: Item[] }[] = [
+  {
+    label: "Insights",
+    items: [
+      { href: "/admin", label: "Overview", icon: LayoutGrid },
+      { href: "/admin/analytics", label: "Analytics", icon: ChartNoAxesColumn },
+    ],
+  },
+  {
+    label: "Manage",
+    items: [
+      { href: "/admin/students", label: "Students", icon: Users },
+      { href: "/admin/requests", label: "Unlock requests", icon: Inbox, badge: "pending" },
+      { href: "/admin/content", label: "Content", icon: BookOpen },
+    ],
+  },
+  { label: "System", items: [{ href: "/admin/settings", label: "Settings", icon: Settings }] },
 ];
 
-const isActive = (path: string, href: string) => (href === "/admin" ? path === href : path.startsWith(href));
+const isActive = (path: string, href: string) => (href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`));
 
-function NavLinks({ pending, path }: { pending: number; path: string }) {
+type Who = { name: string; email: string | null; avatarUrl: string | null | undefined };
+
+function Brand() {
   return (
-    <nav className="flex flex-col gap-1.5">
-      {ITEMS.map(({ href, label, icon: I }) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={isActive(path, href) ? "page" : undefined}
-          className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 lg:py-2.5 font-bold text-sm transition-colors ${
-            isActive(path, href) ? "bg-card-2 text-gold shadow-[inset_3px_0_0_var(--gold)]" : "text-muted hover:text-white hover:bg-white/5"
-          }`}
-        >
-          <I size={18} /> {label}
-          {href === "/admin/requests" && pending > 0 && <span className="ml-auto rounded-full bg-lilac text-bg text-[11px] px-2 py-0.5">{pending}</span>}
-        </Link>
+    <Link href="/admin" className="flex items-center gap-2.5 rounded-md">
+      <span className="relative h-7 w-7 overflow-hidden rounded-md border border-a-border">
+        <Image src="/logo.jpg" alt="" fill sizes="28px" className="object-cover scale-[1.35] translate-y-[6%]" />
+      </span>
+      <span className="text-[0.9375rem] font-semibold tracking-tight text-a-fg">StudyBuddy</span>
+      <span className="rounded-md border border-a-border px-1.5 py-px text-[0.6875rem] font-medium text-a-muted">Admin</span>
+    </Link>
+  );
+}
+
+function Nav({ pending, path }: { pending: number; path: string }) {
+  return (
+    <nav aria-label="Admin" className="space-y-5">
+      {GROUPS.map((g) => (
+        <div key={g.label}>
+          <p className="px-2.5 pb-1.5 text-[0.6875rem] font-medium uppercase tracking-wider text-a-faint">{g.label}</p>
+          <ul className="space-y-0.5">
+            {g.items.map(({ href, label, icon: I, badge }) => {
+              const active = isActive(path, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors ${
+                      active ? "bg-a-hover font-medium text-a-fg" : "text-a-muted hover:bg-a-hover hover:text-a-fg"
+                    }`}
+                  >
+                    <I size={16} className={active ? "text-a-fg" : "text-a-faint"} />
+                    <span className="flex-1 truncate">{label}</span>
+                    {badge === "pending" && pending > 0 && (
+                      <span className="rounded-md bg-a-accent-soft px-1.5 text-xs font-medium tabular-nums text-a-accent-text">{pending}</span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       ))}
     </nav>
   );
 }
 
-type Who = { name: string; email: string | null; avatarUrl: string | null | undefined };
-
 function Account({ who }: { who: Who }) {
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <Avatar name={who.name} url={who.avatarUrl} size={36} />
-        <div className="min-w-0">
-          <p className="text-sm font-bold truncate">{who.name}</p>
-          <p className="text-[11px] text-muted truncate">{who.email}</p>
+    <div className="space-y-1 border-t border-a-border pt-3">
+      <a href="/" target="_blank" rel="noreferrer" className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm text-a-muted hover:bg-a-hover hover:text-a-fg">
+        <ExternalLink size={16} className="text-a-faint" /> View website
+      </a>
+      <div className="flex items-center gap-2.5 px-2.5 py-2">
+        <Avatar name={who.name} url={who.avatarUrl} size={30} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-a-fg">{who.name}</p>
+          <p className="truncate text-xs text-a-faint">{who.email}</p>
         </div>
+        <form action="/auth/signout" method="post">
+          <button className="a-btn a-btn-ghost a-btn-sm a-btn-icon !w-8" aria-label="Sign out" title="Sign out">
+            <LogOut size={15} />
+          </button>
+        </form>
       </div>
-      <Link href="/home" className="btn btn-ghost btn-sm w-full">
-        <ArrowLeft size={14} /> Back to app
-      </Link>
     </div>
   );
 }
 
-/** Desktop: fixed sidebar. */
+/** Desktop sidebar. */
 export function AdminSidebar({ pending, who }: { pending: number; who: Who }) {
   const path = usePathname();
   return (
-    <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[250px] border-r border-line bg-bg-2 p-5 flex-col gap-5 z-30">
-      <Logo href="/admin" size={36} />
-      <p className="flex items-center gap-2 text-sm font-bold text-gold">
-        <ShieldCheck size={15} /> Admin panel
-      </p>
-      <NavLinks pending={pending} path={path} />
-      <div className="mt-auto">
-        <Account who={who} />
+    <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-[240px] flex-col border-r border-a-border bg-a-surface px-3 py-4">
+      <div className="px-1.5 pb-5">
+        <Brand />
       </div>
+      <div className="flex-1 overflow-y-auto">
+        <Nav pending={pending} path={path} />
+      </div>
+      <Account who={who} />
     </aside>
   );
 }
 
-/** Phones and tablets: sticky top bar with the current page and a menu that opens every admin page. */
+/** Phones and tablets: top bar with a slide-out menu. */
 export function AdminTopBar({ pending, who }: { pending: number; who: Who }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const current = [...ITEMS].reverse().find((i) => isActive(path, i.href)) ?? ITEMS[0];
 
-  // Close after navigating, and on Escape.
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
   }, [open]);
 
   return (
-    <div className="lg:hidden sticky top-0 z-40">
-      <header className="flex items-center gap-2 border-b border-line bg-bg-2/95 backdrop-blur px-4 h-14">
-        <div className="min-w-0 flex-none">
-          <Logo href="/admin" size={30} />
-        </div>
-        <span className="ml-1 hidden min-[400px]:inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-gold">
-          <ShieldCheck size={12} /> Admin
-        </span>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="admin-menu"
-          className="ml-auto relative flex flex-none items-center gap-2 rounded-xl border border-line px-3 h-10 text-sm font-bold text-muted hover:text-white"
-        >
-          <current.icon size={16} className="text-gold" />
-          <span className="hidden min-[360px]:inline max-w-[90px] truncate">{current.short ?? current.label}</span>
-          {open ? <X size={18} /> : <Menu size={18} />}
-          {pending > 0 && !open && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-lilac" aria-label={`${pending} pending requests`} />}
+    <>
+      <header className="lg:hidden sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-a-border bg-a-surface/90 px-3 backdrop-blur">
+        <button type="button" onClick={() => setOpen(true)} className="a-btn a-btn-ghost a-btn-icon relative" aria-label="Open menu" aria-expanded={open} aria-controls="admin-drawer">
+          <Menu size={20} />
+          {pending > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-a-accent" aria-hidden />}
         </button>
+        <Brand />
       </header>
-      {open && (
-        <>
-          <button type="button" aria-label="Close menu" className="fixed inset-0 top-14 bg-black/50" onClick={() => setOpen(false)} />
-          <div id="admin-menu" className="absolute inset-x-0 top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-line bg-bg-2 p-4 space-y-5 shadow-2xl pop">
-            <NavLinks pending={pending} path={path} />
-            <div className="border-t border-line pt-4">
-              <Account who={who} />
-            </div>
+
+      <div className={`lg:hidden fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} inert={!open}>
+        <div className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpen(false)} />
+        <div
+          id="admin-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Admin menu"
+          className={`absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col bg-a-surface px-3 py-3 shadow-[var(--a-shadow-lg)] transition-transform duration-200 ${
+            open ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between px-1.5 pb-4">
+            <Brand />
+            <button type="button" onClick={() => setOpen(false)} className="a-btn a-btn-ghost a-btn-icon" aria-label="Close menu">
+              <X size={18} />
+            </button>
           </div>
-        </>
-      )}
-    </div>
+          <div className="flex-1 overflow-y-auto">
+            <Nav pending={pending} path={path} />
+          </div>
+          <Account who={who} />
+        </div>
+      </div>
+    </>
   );
 }

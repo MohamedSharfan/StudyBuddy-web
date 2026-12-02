@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Search, ShieldCheck } from "lucide-react";
-import { UnlockToggle } from "@/components/admin/UnlockToggle";
-import { Avatar } from "@/components/ui/Avatar";
+import { ChevronLeft, ChevronRight, Search, ShieldCheck, Users } from "lucide-react";
+import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, SegmentedLinks, shortDate } from "@/components/admin/ui";
 import { catalog } from "@/lib/catalog";
 import type { AdminStudent } from "@/lib/admin-types";
 import { getDb } from "@/lib/session";
 
 export const metadata = { title: "Students" };
-
 
 const FILTERS = [
   { id: "all", label: "All" },
@@ -16,14 +14,26 @@ const FILTERS = [
   { id: "unlocked", label: "Unlocked" },
 ];
 const PAGE = 40;
+const SUBJECTS = catalog.subjects.length;
+
+function Access({ r }: { r: AdminStudent }) {
+  const n = r.unlocked_subjects.length;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5">
+      {n === 0 ? <Badge>Locked</Badge> : <Badge tone="success">{n === SUBJECTS ? "All subjects" : `${n} of ${SUBJECTS} subjects`}</Badge>}
+      {r.pending_requests > 0 && <Badge tone="warning">Requested</Badge>}
+    </span>
+  );
+}
 
 export default async function AdminStudents({ searchParams }: { searchParams: Promise<{ q?: string; filter?: string; page?: string }> }) {
   const { q = "", filter = "all", page = "1" } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
+  const f = FILTERS.some((x) => x.id === filter) ? filter : "all";
   const supabase = await getDb();
   const { data, error } = await supabase.rpc("admin_list_students", {
     p_search: q.trim(),
-    p_filter: FILTERS.some((f) => f.id === filter) ? filter : "all",
+    p_filter: f,
     p_limit: PAGE,
     p_offset: (pageNum - 1) * PAGE,
   });
@@ -31,181 +41,144 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
   const total = rows[0]?.total_count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const href = (over: Record<string, string>) => {
-    const s = new URLSearchParams({ q, filter, page: String(pageNum), ...over });
+    const s = new URLSearchParams({ q, filter: f, page: String(pageNum), ...over });
     if (!s.get("q")) s.delete("q");
     if (s.get("filter") === "all") s.delete("filter");
     if (s.get("page") === "1") s.delete("page");
     const str = s.toString();
     return `/admin/students${str ? `?${str}` : ""}`;
   };
+  const from = (pageNum - 1) * PAGE + 1;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Admin</p>
-          <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Students</h1>
-        </div>
-        <p className="text-sm text-muted">{total} found</p>
+    <>
+      <PageHeader title="Students" description="Everyone with an account. Open a student to see their progress and manage subject access." />
+
+      <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <form className="flex w-full gap-2 xl:max-w-md" action="/admin/students" role="search">
+          {f !== "all" && <input type="hidden" name="filter" value={f} />}
+          <div className="relative min-w-0 flex-1">
+            <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-a-faint" />
+            <input name="q" defaultValue={q} placeholder="Name, email, phone or student code" aria-label="Search students" className="a-input !pl-9" />
+          </div>
+          <button className="a-btn a-btn-secondary">Search</button>
+        </form>
+        <SegmentedLinks label="Filter students" current={f} items={FILTERS.map((x) => ({ ...x, href: href({ filter: x.id, page: "1" }) }))} />
       </div>
 
-      <form className="flex gap-2" action="/admin/students">
-        {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
-        <div className="relative flex-1 min-w-0">
-          <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint" />
-          <input name="q" defaultValue={q} placeholder="Search name, email, phone, @username or SB-code" className="input !pl-10" />
-        </div>
-        <button className="btn flex-none" aria-label="Search">
-          <Search size={16} className="sm:hidden" />
-          <span className="hidden sm:inline">Search</span>
-        </button>
-      </form>
+      <Card bodyClassName="">
+        {error ? (
+          <p className="px-5 py-8 text-center text-a-danger">{error.message}</p>
+        ) : rows.length === 0 ? (
+          <EmptyState icon={Users} title={q ? `No students match “${q}”` : "No students yet"}>
+            {q ? "Try a different name, email, phone number or code." : "Students appear here after they create an account."}
+          </EmptyState>
+        ) : (
+          <>
+            {/* Desktop table */}
+            <div className="hidden overflow-x-auto xl:block">
+              <table className="a-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Contact</th>
+                    <th>Grade</th>
+                    <th className="num">Activities</th>
+                    <th className="num">Coins</th>
+                    <th>Joined</th>
+                    <th>Access</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.id}>
+                      <td>
+                        <Link href={`/admin/students/${r.id}`} className="group flex items-center gap-3">
+                          <Avatar name={r.display_name} url={r.avatar_url} size={32} />
+                          <span className="min-w-0">
+                            <span className="flex items-center gap-1.5 font-medium text-a-fg group-hover:underline">
+                              <span className="max-w-[200px] truncate">{r.display_name}</span>
+                              {r.is_admin && <ShieldCheck size={13} className="shrink-0 text-a-accent" aria-label="Admin" />}
+                            </span>
+                            <span className="font-mono text-xs text-a-muted">{r.student_code}</span>
+                          </span>
+                        </Link>
+                      </td>
+                      <td className="text-[0.8125rem]">
+                        <span className="block max-w-[220px] truncate">{r.email ?? "—"}</span>
+                        <span className="block text-xs text-a-muted">{r.phone ?? "No phone"}</span>
+                      </td>
+                      <td className="whitespace-nowrap">
+                        {r.grade}
+                        {r.province && <span className="block text-xs text-a-muted">{r.province}</span>}
+                      </td>
+                      <td className="num">
+                        {fmt(r.completions)}
+                        <span className="block text-xs text-a-muted">{r.streak_days} day streak</span>
+                      </td>
+                      <td className="num">{fmt(r.coins)}</td>
+                      <td className="whitespace-nowrap text-a-muted">{shortDate(r.created_at)}</td>
+                      <td>
+                        <Access r={r} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-      <div className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <Link key={f.id} href={href({ filter: f.id, page: "1" })} className={`chip ${filter === f.id ? "chip-active" : ""}`}>
-            {f.label}
-          </Link>
-        ))}
-      </div>
-
-      {error ? (
-        <p className="glass p-6 text-lilac">{error.message}</p>
-      ) : rows.length === 0 ? (
-        <p className="glass p-10 text-center text-muted">No students match.</p>
-      ) : (
-        <>
-        {/* Phones and tablets: one card per student */}
-        <ul className="xl:hidden grid md:grid-cols-2 gap-3">
-          {rows.map((r) => (
-            <li key={r.id} className={`glass p-4 space-y-3 ${r.pending_requests > 0 ? "border-l-2 !border-l-gold bg-card-2" : ""}`}>
-              <Link href={`/admin/students/${r.id}`} className="flex items-center gap-3 group">
-                <Avatar name={r.display_name} url={r.avatar_url} size={42} />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-bold group-hover:text-gold truncate">
-                    {r.display_name} {r.is_admin && <ShieldCheck size={13} className="inline text-gold" />}
-                  </span>
-                  <span className="block text-xs text-muted truncate">
-                    <span className="font-mono text-gold/90">{r.student_code}</span> {r.username && `· @${r.username}`} · G{r.grade}
-                    {r.province && ` · ${r.province}`}
-                  </span>
-                </span>
-                <ChevronRight size={16} className="flex-none text-faint" />
-              </Link>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="min-w-0">
-                  <span className="block truncate">{r.email ?? "—"}</span>
-                  <span className="block text-muted">{r.phone ?? "No phone"}</span>
-                </div>
-                <div className="text-right">
-                  <span className="flex items-center justify-end gap-1 font-bold">
-                    <span className="coin" /> {r.coins}
-                  </span>
-                  <span className="text-muted">
-                    {r.completions} activities · {r.streak_days}d streak
-                  </span>
-                </div>
-              </div>
-              <p className="text-[11px] text-muted">
-                Joined {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" })}
-                {r.pending_requests > 0 && <span className="text-lilac font-bold"> · Requested unlock</span>}
-              </p>
-              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 border-t border-line pt-3">
-                {catalog.subjects.map((sub) => (
-                  <div key={sub.id} className="flex items-center justify-between gap-2 rounded-xl bg-white/[.03] px-2.5 py-1.5">
-                    <span className="min-w-0 text-xs leading-tight">
-                      <span className="block font-bold truncate">{sub.name}</span>
-                      <span className="block text-muted">{sub.medium}</span>
-                    </span>
-                    <UnlockToggle userId={r.id} subjectId={sub.id} unlocked={r.unlocked_subjects.includes(sub.id)} compact />
-                  </div>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden xl:block glass overflow-x-auto">
-          <table className="w-full text-sm min-w-[860px]">
-            <thead>
-              <tr className="text-left text-xs text-muted border-b border-line">
-                <th className="px-4 py-3 font-bold">Student</th>
-                <th className="px-4 py-3 font-bold">Contact</th>
-                <th className="px-4 py-3 font-bold">Grade</th>
-                <th className="px-4 py-3 font-bold">Progress</th>
-                <th className="px-4 py-3 font-bold">Joined</th>
-                <th className="px-4 py-3 font-bold text-right">Access</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
+            {/* Phones and tablets */}
+            <ul className="divide-y divide-a-border xl:hidden">
               {rows.map((r) => (
-                <tr key={r.id} className={r.pending_requests > 0 ? "border-l-2 border-gold bg-card-2" : "hover:bg-white/[.02]"}>
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/students/${r.id}`} className="flex items-center gap-3 group">
-                      <Avatar name={r.display_name} url={r.avatar_url} size={38} />
-                      <span className="min-w-0">
-                        <span className="block font-bold group-hover:text-gold truncate max-w-[220px]">
-                          {r.display_name} {r.is_admin && <ShieldCheck size={13} className="inline text-gold" />}
-                        </span>
-                        <span className="block text-xs text-muted">
-                          <span className="font-mono text-gold/90">{r.student_code}</span> {r.username && `· @${r.username}`}
-                        </span>
+                <li key={r.id}>
+                  <Link href={`/admin/students/${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-a-subtle">
+                    <Avatar name={r.display_name} url={r.avatar_url} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5">
+                        <span className="truncate text-sm font-medium">{r.display_name}</span>
+                        {r.is_admin && <ShieldCheck size={13} className="shrink-0 text-a-accent" aria-label="Admin" />}
                       </span>
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-xs">
-                    <span className="block truncate max-w-[220px]">{r.email}</span>
-                    <span className="block text-muted">{r.phone ?? "—"}</span>
-                  </td>
-                  <td className="px-4 py-3">
-                    G{r.grade}
-                    <span className="block text-xs text-muted">{r.province ?? ""}</span>
-                  </td>
-                  <td className="px-4 py-3 text-xs">
-                    <span className="flex items-center gap-1 font-bold">
-                      <span className="coin" /> {r.coins}
+                      <span className="block truncate text-xs text-a-muted">
+                        <span className="font-mono">{r.student_code}</span> · Grade {r.grade} · {fmt(r.completions)} activities
+                      </span>
+                      <span className="mt-1.5 block">
+                        <Access r={r} />
+                      </span>
                     </span>
-                    <span className="text-muted">{r.completions} activities · {r.streak_days} day streak</span>
-                  </td>
-                  <td className="px-4 py-3 text-xs text-muted">
-                    {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" })}
-                    {r.pending_requests > 0 && <span className="block text-lilac font-bold">Requested unlock</span>}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex flex-col items-end gap-1.5">
-                      {catalog.subjects.map((s) => (
-                        <div key={s.id} className="flex items-center gap-2">
-                          <span className="text-xs text-muted">{s.medium}</span>
-                          <UnlockToggle userId={r.id} subjectId={s.id} unlocked={r.unlocked_subjects.includes(s.id)} compact />
-                        </div>
-                      ))}
-                    </div>
-                  </td>
-                </tr>
+                    <ChevronRight size={16} className="shrink-0 text-a-faint" />
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
-        </>
-      )}
+            </ul>
 
-      {pages > 1 && (
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {pageNum > 1 && (
-            <Link href={href({ page: String(pageNum - 1) })} className="btn btn-ghost btn-sm">
-              <ChevronLeft size={14} /> Prev
-            </Link>
-          )}
-          <span className="text-sm text-muted">
-            Page {pageNum} of {pages}
-          </span>
-          {pageNum < pages && (
-            <Link href={href({ page: String(pageNum + 1) })} className="btn btn-ghost btn-sm">
-              Next <ChevronRight size={14} />
-            </Link>
-          )}
-        </div>
-      )}
-    </div>
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-a-border px-4 py-3 sm:px-5">
+              <span className="text-xs text-a-muted">
+                Showing {fmt(from)}–{fmt(from + rows.length - 1)} of {fmt(total)}
+              </span>
+              <div className="flex gap-2">
+                {pageNum > 1 ? (
+                  <Link href={href({ page: String(pageNum - 1) })} className="a-btn a-btn-secondary a-btn-sm">
+                    <ChevronLeft size={14} /> Previous
+                  </Link>
+                ) : (
+                  <span className="a-btn a-btn-secondary a-btn-sm opacity-50" aria-disabled>
+                    <ChevronLeft size={14} /> Previous
+                  </span>
+                )}
+                {pageNum < pages ? (
+                  <Link href={href({ page: String(pageNum + 1) })} className="a-btn a-btn-secondary a-btn-sm">
+                    Next <ChevronRight size={14} />
+                  </Link>
+                ) : (
+                  <span className="a-btn a-btn-secondary a-btn-sm opacity-50" aria-disabled>
+                    Next <ChevronRight size={14} />
+                  </span>
+                )}
+              </div>
+            </footer>
+          </>
+        )}
+      </Card>
+    </>
   );
 }
