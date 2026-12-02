@@ -95,7 +95,7 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <AnalyticsHeader />
-        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap gap-2">
           {RANGES.map((r) => (
             <Link key={r.id} href={href({ range: r.id })} className={`chip ${r.id === range.id ? "chip-active" : ""}`}>
               {r.label}
@@ -106,7 +106,7 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
 
       <LivePanel initial={live} />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <Stat icon={Users} label="Visitors" value={s.visitors} sub="different people (devices)" change={{ now: s.visitors, before: s.prev.visitors }} />
         <Stat icon={Repeat} label="Visits" value={s.sessions} sub="times the site was used" change={{ now: s.sessions, before: s.prev.sessions }} tone="text-gold" />
         <Stat icon={Eye} label="Page views" value={s.page_views} sub={`${s.pages_per_session} pages per visit`} change={{ now: s.page_views, before: s.prev.page_views }} />
@@ -117,12 +117,12 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
         <Stat icon={LogIn} label="Signed in" value={s.signed_in_visitors} sub="visitors with an account" tone="text-gold" />
       </div>
 
-      <div className="glass p-5 sm:p-6">
+      <div className="glass p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <p className="font-extrabold flex items-center gap-2">
             <CalendarDays size={16} className="text-lilac" /> {METRICS.find((m) => m.id === metric)!.label} {range.days === 1 ? "per hour today" : `per day · last ${range.label}`}
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {METRICS.map((m) => (
               <Link key={m.id} href={href({ metric: m.id })} className={`chip ${m.id === metric ? "chip-active" : ""}`} scroll={false}>
                 {m.label}
@@ -131,19 +131,19 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
           </div>
         </div>
         <BarChart bars={bars} labelEvery={labelEvery} />
-        <p className="text-[11px] text-faint mt-3">Hover a bar for visitors, visits and page views. Times are Sri Lanka time.</p>
+        <p className="text-[11px] text-faint mt-3">Tap or hover a bar for visitors, visits and page views. Times are Sri Lanka time.</p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <div className="glass p-5 sm:p-6">
-          <p className="font-extrabold flex items-center gap-2 mb-6">
+        <div className="glass p-4 sm:p-6">
+          <p className="font-extrabold flex flex-wrap items-center gap-x-2 mb-6">
             <Clock size={16} className="text-lilac" /> Busiest hours
             {busiestHour?.sessions > 0 && <span className="text-xs font-semibold text-muted">· peak {String(busiestHour.hour).padStart(2, "0")}:00</span>}
           </p>
           <BarChart bars={hourBars} height={130} labelEvery={3} highlight={busiestHour?.sessions ? String(busiestHour.hour) : undefined} />
         </div>
-        <div className="glass p-5 sm:p-6">
-          <p className="font-extrabold flex items-center gap-2 mb-6">
+        <div className="glass p-4 sm:p-6">
+          <p className="font-extrabold flex flex-wrap items-center gap-x-2 mb-6">
             <CalendarDays size={16} className="text-lilac" /> Busiest days
             {busiestDay?.sessions > 0 && <span className="text-xs font-semibold text-muted">· peak {WEEKDAYS[busiestDay.dow - 1]}</span>}
           </p>
@@ -151,14 +151,39 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
         </div>
       </div>
 
-      <div className="glass p-5 sm:p-6">
+      <div className="glass p-4 sm:p-6">
         <p className="font-extrabold flex items-center gap-2">
           <Layers size={16} className="text-lilac" /> Most viewed pages
         </p>
         {s.top_pages.length === 0 ? (
           <p className="text-sm text-muted mt-3">No page views yet.</p>
         ) : (
-          <div className="overflow-x-auto mt-3">
+          <>
+          {/* Phones: compact list */}
+          <ul className="sm:hidden mt-3 divide-y divide-line">
+            {s.top_pages.map((p) => {
+              const d = describePath(p.path);
+              return (
+                <li key={p.path} className="py-2.5" title={p.path}>
+                  <div className="flex items-start gap-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-sm break-words">{d.label}</span>
+                      {d.detail && (
+                        <span lang="ta" className="block text-xs text-muted truncate">
+                          {d.detail}
+                        </span>
+                      )}
+                    </span>
+                    <b className="tabular-nums text-sm">{p.views}</b>
+                  </div>
+                  <p className="text-[11px] text-muted mt-0.5">
+                    {p.visitors} visitors · avg. {formatDuration(Number(p.avg_secs))}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden sm:block overflow-x-auto mt-3">
             <table className="w-full text-sm min-w-[560px]">
               <thead>
                 <tr className="text-left text-xs text-muted border-b border-line">
@@ -190,10 +215,11 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
         <Breakdown title="Where visitors come from" icon={Compass} rows={rows(s.sources)} unit="visits" />
         <Breakdown title="Referring websites" icon={Link2} rows={rows(s.referrers)} unit="visits" empty="No outside websites yet. WhatsApp and app links usually show as Direct." />
         <Breakdown title="Campaign links (utm)" icon={Megaphone} rows={rows(s.campaigns)} unit="visits" empty="Add ?utm_source=whatsapp to links you share to see them here." />
@@ -209,8 +235,8 @@ export function AnalyticsView({ s, live, visits, range, metric }: { s: Analytics
         <Breakdown title="Exit pages" icon={LogOut} rows={pageRows(s.exit_pages)} unit="visits" />
       </div>
 
-      <div className="glass p-5 sm:p-6">
-        <div className="flex items-center justify-between">
+      <div className="glass p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
           <p className="font-extrabold flex items-center gap-2">
             <Footprints size={16} className="text-lilac" /> Latest visits
           </p>
@@ -236,7 +262,7 @@ export function AnalyticsHeader() {
   return (
     <div>
       <p className="eyebrow">Admin</p>
-      <h1 className="display text-4xl font-bold mt-1">Analytics</h1>
+      <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Analytics</h1>
     </div>
   );
 }

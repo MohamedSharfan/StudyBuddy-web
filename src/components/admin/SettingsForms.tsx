@@ -39,7 +39,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         </label>
       </div>
       <Status state={state} />
-      <button className="btn btn-gold" disabled={pending}>
+      <button className="btn btn-gold w-full sm:w-auto" disabled={pending}>
         {pending && <Loader2 size={16} className="animate-spin" />} Save settings
       </button>
     </form>
@@ -50,9 +50,9 @@ export function AddAdminForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(adminAddAdmin, {});
   return (
     <form action={action} className="space-y-3">
-      <div className="flex gap-2">
-        <input name="email" type="email" required placeholder="Email of a signed-up user" className="input" />
-        <button className="btn" disabled={pending}>
+      <div className="flex flex-col min-[400px]:flex-row gap-2">
+        <input name="email" type="email" required placeholder="Email of a signed-up user" className="input min-w-0 flex-1" />
+        <button className="btn flex-none" disabled={pending}>
           {pending ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />} Add
         </button>
       </div>

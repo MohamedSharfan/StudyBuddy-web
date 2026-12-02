@@ -21,7 +21,7 @@ export default async function AdminSettings() {
     <div className="space-y-6 max-w-[860px]">
       <div>
         <p className="eyebrow">Admin</p>
-        <h1 className="display text-4xl font-bold mt-1">Settings</h1>
+        <h1 className="display text-3xl sm:text-4xl font-bold mt-1">Settings</h1>
       </div>
 
       <div className="glass p-5 sm:p-6">
@@ -37,7 +37,7 @@ export default async function AdminSettings() {
             <li key={p.id} className="flex items-center gap-3 py-3">
               <Avatar name={p.display_name} url={p.avatar_url} size={36} />
               <span className="flex-1 min-w-0">
-                <span className="block font-bold">{p.display_name}</span>
+                <span className="block font-bold truncate">{p.display_name}</span>
                 <span className="block text-xs text-muted truncate">{emailOf.get(p.id)}</span>
               </span>
               {p.id !== viewer?.userId && <RemoveAdminButton userId={p.id} />}

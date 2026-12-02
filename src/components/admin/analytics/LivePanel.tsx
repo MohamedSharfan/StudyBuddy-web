@@ -62,7 +62,7 @@ export function LivePanel({ initial }: { initial: LiveView }) {
   const updated = now === null ? 0 : Math.max(0, Math.round((now - new Date(data.at).getTime()) / 1000));
 
   return (
-    <section className="glass p-5 sm:p-6 space-y-5">
+    <section className="glass p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-extrabold flex items-center gap-2">
           <Radio size={17} className="text-gold" /> Real time
@@ -86,7 +86,7 @@ export function LivePanel({ initial }: { initial: LiveView }) {
               </span>
               Online now
             </p>
-            <p className="display text-6xl font-bold tabular-nums mt-1">{data.online}</p>
+            <p className="display text-5xl sm:text-6xl font-bold tabular-nums mt-1">{data.online}</p>
             <p className="text-xs text-muted">visitors with the site open right now</p>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
@@ -152,24 +152,27 @@ export function LivePanel({ initial }: { initial: LiveView }) {
             {data.sessions.length === 0 ? (
               <p className="text-sm text-muted">When someone opens the site, they appear here within a few seconds.</p>
             ) : (
-              <ul className="space-y-1.5 max-h-[360px] overflow-y-auto pr-1">
+              <ul className="space-y-1.5 max-h-[420px] lg:max-h-[360px] overflow-y-auto pr-1">
                 {data.sessions.map((s) => {
                   const I = DEVICE_ICON[(s.device ?? "Desktop") as keyof typeof DEVICE_ICON] ?? Globe;
                   return (
                     <li key={s.id} className="rounded-lg bg-card-2 px-3 py-2 text-xs">
                       <div className="flex items-center gap-2">
                         <I size={14} className="text-lilac flex-none" />
-                        <span className="font-bold truncate">{place(s)}</span>
-                        <span className={`chip !py-0 !text-[10px] ${s.is_new_visitor ? "" : "chip-active"}`}>{s.is_new_visitor ? "New" : "Returning"}</span>
+                        <span className="font-bold truncate min-w-0">{place(s)}</span>
+                        <span className="hidden min-[420px]:inline">
+                          <span className={`chip !py-0 !text-[10px] ${s.is_new_visitor ? "" : "chip-active"}`}>{s.is_new_visitor ? "New" : "Returning"}</span>
+                        </span>
                         <span className="ml-auto whitespace-nowrap tabular-nums font-bold text-gold" title="Time on site">
                           {now === null ? "–" : duration((now - new Date(s.started_at).getTime()) / 1000)}
                         </span>
                       </div>
-                      <p className="mt-1 truncate" title={s.current_path}>
+                      <p className="mt-1 line-clamp-2 break-words" title={s.current_path}>
                         <MapPin size={11} className="inline text-faint" /> {s.page.label}
                         {s.page.detail && <span lang="ta" className="text-muted"> · {s.page.detail}</span>}
                       </p>
-                      <p className="mt-0.5 text-muted truncate">
+                      <p className="mt-0.5 text-muted break-words">
+                        <span className="min-[420px]:hidden">{s.is_new_visitor ? "New" : "Returning"} · </span>
                         {s.page_count} {s.page_count === 1 ? "page" : "pages"} · from {s.source} · {[s.browser, s.os].filter(Boolean).join(" on ")}
                         {s.medium && ` · ${s.medium} medium`}
                         {s.signed_in && " · signed in"}
