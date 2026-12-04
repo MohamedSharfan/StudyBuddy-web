@@ -1,0 +1,58 @@
+from dsl import *
+
+CH = chapter(
+intro_f="A parallelogram is a four-sided shape whose opposite sides are parallel. It has special properties about its sides, angles and diagonals that help you find unknown values and prove riders.",
+intro_s="Use the properties of a parallelogram (opposite sides, opposite angles, diagonals) in calculations and proofs.",
+pre="Parallel lines never meet. When a line crosses two parallel lines: alternate angles are equal, corresponding angles are equal, and co-interior (allied) angles add up to 180°.",
+concepts=[
+concept("Properties of a parallelogram",
+  f="In parallelogram ABCD: opposite sides are equal, opposite angles are equal, and the diagonals cut each other in half (bisect each other).",
+  rule="AB = DC, AD = BC;  Â = Ĉ, B̂ = D̂;  adjacent angles add to 180°;  diagonals bisect each other;  each diagonal divides it into two congruent triangles.",
+  ex=ex("In parallelogram PQRS, P̂ = 70°. Find Q̂, R̂ and Ŝ.", [
+      ("R̂ = P̂ = 70°.", "Opposite angles are equal."),
+      ("Q̂ = 180° − 70° = 110°.", "Adjacent angles are co-interior angles between parallel lines."),
+      ("Ŝ = Q̂ = 110°.", None)], "Q̂ = 110°, R̂ = 70°, Ŝ = 110°", check="70+110==180"),
+  s="Theorem: opposite sides and angles are equal; diagonals bisect each other. Each diagonal bisects the area.",
+  sx=ex("The diagonals of parallelogram ABCD meet at O. AO = (2x + 1) cm and OC = (x + 4) cm. Find AC.", ["2x + 1 = x + 4 → x = 3", "AO = 7 cm", "AC = 14 cm"], "14 cm", check="2*3+1==3+4 and 2*7==14"),
+  tip="Mark equal sides with ticks and parallel sides with arrows before you start.",
+  mistake="Assuming the diagonals of a parallelogram are equal — that is only true for rectangles.",
+  tf=tr("In parallelogram ABCD, AB = 9 cm and BC = 5 cm. Find its perimeter.", "28 cm", check="2*(9+5)==28"),
+  ts=tr("In parallelogram ABCD, Â = (3x + 10)° and B̂ = (2x + 20)°. Find Â.", "100°", "5x + 30 = 180 → x = 30, Â = 100°.", check="3*30+10+2*30+20==180"),
+  diagram="parallelogram_basic"),
+concept("Proving riders with parallelogram properties",
+  f="A rider asks you to prove something new. Use the properties above as reasons, often together with congruent triangles.",
+  ex=ex("ABCD is a parallelogram. E and F are points on AB and DC with AE = CF. Prove that DE = BF.", [
+      ("In △ADE and △CBF: AD = CB (opposite sides of a parallelogram).", None),
+      ("AE = CF (given).", None),
+      ("DÂE = BĈF (opposite angles of a parallelogram).", None),
+      ("△ADE ≡ △CBF (S.A.S.), so DE = BF.", "Corresponding sides of congruent triangles are equal.")], "DE = BF"),
+  s="Typical reasons: opposite sides of a parallelogram; opposite angles of a parallelogram; diagonals bisect each other; alternate angles (AB ∥ DC).",
+  exam="Write every reason in brackets. A missing reason usually loses a mark.",
+  tf=tr("Which property gives AO = OC when the diagonals of parallelogram ABCD meet at O?", "The diagonals of a parallelogram bisect each other."),
+  ts=tr("ABCD is a parallelogram and the bisector of Â meets DC at E. Prove that DE = DA.", "DÊA = EÂB (alternate, DC ∥ AB) = DÂE (bisector), so △DAE is isosceles and DE = DA.")),
+],
+cards=[
+ ("What is a parallelogram?", "A quadrilateral with both pairs of opposite sides parallel.", "b"),
+ ("Opposite sides of a parallelogram are...", "Equal.", "b"),
+ ("Opposite angles of a parallelogram are...", "Equal.", "b"),
+ ("Adjacent angles of a parallelogram add up to?", "180°", "b"),
+ ("What do the diagonals of a parallelogram do?", "Bisect each other.", "b"),
+ ("Are the diagonals of every parallelogram equal?", "No — only in a rectangle (or square).", "s"),
+ ("Co-interior angles between parallel lines add up to?", "180°", "f"),
+ ("Alternate angles between parallel lines are?", "Equal.", "f"),
+],
+quiz=[
+ q("mcq","E","b","In parallelogram ABCD, Â = 65°. Ĉ =","65°",opts=["115°","25°","130°"],exp="Opposite angles are equal.",check="65==65"),
+ q("mcq","E","b","In parallelogram ABCD, B̂ = 120°. Â =","60°",opts=["120°","240°","30°"],exp="Adjacent angles add to 180°.",check="180-120==60"),
+ q("numeric","E","f","A parallelogram has sides 8 cm and 6 cm. Find its perimeter in cm.","28",check="2*(8+6)==28",exp="2 × (8 + 6).",accept=["28","28 cm"]),
+ q("mcq","I","b","The diagonals of parallelogram PQRS meet at O. PO = 5 cm. PR =","10 cm",opts=["5 cm","2.5 cm","15 cm"],exp="Diagonals bisect each other.",check="2*5==10"),
+ q("numeric","I","s","In parallelogram ABCD, Â = (3x + 10)° and Ĉ = (5x − 30)°. Find x.","20",steps=["Opposite angles: 3x + 10 = 5x − 30","2x = 40, x = 20"],check="3*20+10==5*20-30",exp="Opposite angles are equal.",accept=["20"]),
+ q("true_false","I","b","True or false: a diagonal divides a parallelogram into two congruent triangles.","True",exp="S.S.S. using opposite sides and the common diagonal."),
+ q("short_answer","A","s","ABCD is a parallelogram. The bisector of Â meets DC at E. If AD = 6 cm and AB = 10 cm, find EC.","4 cm",steps=["DÊA = EÂB (alternate) = DÂE (bisector)","So DE = DA = 6 cm","EC = DC − DE = 10 − 6 = 4 cm"],exp="An isosceles triangle appears.",check="10-6==4"),
+],
+formulas=[
+ fm("Sides of a parallelogram","AB = DC, AD = BC",kind="property"),
+ fm("Angles of a parallelogram","Â = Ĉ, B̂ = D̂, Â + B̂ = 180°",kind="property",example="Â = 70° ⇒ B̂ = 110°",check="70+110==180"),
+ fm("Diagonals of a parallelogram","Diagonals bisect each other: AO = OC, BO = OD",kind="property",mistake="Assuming AC = BD."),
+],
+)

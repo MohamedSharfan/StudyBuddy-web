@@ -2,6 +2,7 @@ import "server-only";
 import { notFound, redirect } from "next/navigation";
 import { getChapterSummary, getSubject } from "./catalog";
 import { loadChapter } from "./content";
+import { getPathway } from "./prefs";
 import { chapterSteps, isChapterOpen } from "./progress";
 import { canSeeSubject, completionSet, getViewer, hasSubjectAccess } from "./session";
 
@@ -21,5 +22,7 @@ export async function resolveChapter(params: ChapterParams, withContent = false)
   const steps = chapterSteps(summary, done);
   const content = open && withContent ? await loadChapter(subject.id, summary.grade, summary.number) : null;
   if (open && withContent && !content) notFound();
-  return { subject, summary, viewer, access, open, done, steps, content };
+  // Mathematics: the student's pathway (Foundation / Standard); null for other subjects.
+  const pathway = await getPathway(subject);
+  return { subject, summary, viewer, access, open, done, steps, content, pathway };
 }

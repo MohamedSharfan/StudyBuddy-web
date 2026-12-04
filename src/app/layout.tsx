@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { Amiri, Noto_Sans_Math, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
 import { VisitTracker } from "@/components/VisitTracker";
 import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -8,27 +8,29 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", weight: ["400", "600", "700"], display: "swap" });
 // Arabic is only used inside lesson notes, so it is not preloaded on every page.
 const amiri = Amiri({ subsets: ["arabic"], variable: "--font-amiri", weight: ["400", "700"], display: "swap", preload: false });
+// Maths symbols (√ π θ ∠ △ ∥ ≤ ⇒ ∩ …) for Mathematics pages. Only downloaded when a page shows such a symbol.
+const math = Noto_Sans_Math({ subsets: ["math"], variable: "--font-math", weight: "400", display: "swap", preload: false, adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "O/L Islam & History Past Papers, Notes & Quizzes | StudyBuddy", template: "%s · StudyBuddy" },
+  title: { default: "O/L Islam, History & Maths Past Papers, Notes & Quizzes | StudyBuddy", template: "%s · StudyBuddy" },
   description:
-    "Free Sri Lankan O/L Islam and History past papers, notes, flashcards, quizzes and map-marking practice for Grade 10 and 11 in Tamil and English medium. Practise chapter by chapter with StudyBuddy.",
+    "Free Sri Lankan O/L Islam, History and Mathematics past papers, notes, flashcards, quizzes and map-marking practice for Grade 10 and 11. Practise chapter by chapter with StudyBuddy.",
   icons: { icon: "/logo.jpg", apple: "/logo.jpg" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "StudyBuddy",
-    title: "O/L Islam & History Past Papers, Notes & Quizzes | StudyBuddy",
-    description: "Free Sri Lankan O/L Islam and History study resources for Grade 10 and 11 in Tamil and English medium.",
+    title: "O/L Islam, History & Maths Past Papers, Notes & Quizzes | StudyBuddy",
+    description: "Free Sri Lankan O/L Islam, History and Mathematics study resources for Grade 10 and 11.",
     url: SITE_URL,
     locale: "en_LK",
     images: ["/logo.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "O/L Islam & History Past Papers, Notes & Quizzes | StudyBuddy",
-    description: "Free Sri Lankan O/L Islam and History study resources for Grade 10 and 11 in Tamil and English medium.",
+    title: "O/L Islam, History & Maths Past Papers, Notes & Quizzes | StudyBuddy",
+    description: "Free Sri Lankan O/L Islam, History and Mathematics study resources for Grade 10 and 11.",
     images: ["/logo.jpg"],
   },
 };
@@ -41,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${tamil.variable} ${amiri.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${tamil.variable} ${amiri.variable} ${math.variable}`}>
       <body>
         {children}
         <VisitTracker />

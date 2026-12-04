@@ -1,0 +1,56 @@
+from dsl import *
+
+CH = chapter(
+intro_f="An isosceles triangle has two equal sides. Its special property: the angles opposite those equal sides are also equal — and the opposite is true too.",
+intro_s="Use the isosceles triangle theorem and its converse in calculations and proofs.",
+pre="An isosceles triangle has two equal sides. The angles at the ends of the third side are called base angles.",
+concepts=[
+concept("The isosceles triangle theorem",
+  f="If two sides of a triangle are equal, the two angles opposite them are equal.",
+  life="A roof truss with two equal slanting beams makes equal angles with the horizontal beam.",
+  rule="If AB = AC, then AB̂C = AĈB.",
+  ex=ex("In △ABC, AB = AC and Â = 40°. Find B̂.", [
+      ("B̂ = Ĉ because AB = AC.", "Angles opposite equal sides are equal."),
+      ("B̂ + Ĉ = 180° − 40° = 140°.", None),
+      ("B̂ = 140° ÷ 2 = 70°.", None)], "70°", check="(180-40)/2==70"),
+  s="Equal sides ⇒ equal opposite angles. If the apex angle is a, each base angle is (180° − a)/2.",
+  sx=ex("In △PQR, PQ = PR. RQ is produced to S and the exterior angle PQ̂S = 115°. Find P̂.", ["PQ̂R = 180° − 115° = 65°", "PR̂Q = 65°", "P̂ = 180° − 130° = 50°"], "50°", check="180-2*(180-115)==50"),
+  mistake="Making the wrong pair of angles equal. The equal angles are opposite the equal sides.",
+  tf=tr("In an isosceles triangle the two base angles are 55° each. Find the third angle.", "70°", check="180-110==70"),
+  ts=tr("In a right-angled isosceles triangle, find each of the other angles.", "45°", check="(180-90)/2==45"),
+  diagram="isosceles_triangle"),
+concept("The converse theorem",
+  f="It also works backwards: if two angles of a triangle are equal, the sides opposite them are equal.",
+  rule="If AB̂C = AĈB, then AB = AC.",
+  ex=ex("In △XYZ, X̂ = 50° and Ŷ = 80°. Which two sides are equal?", [
+      ("Ẑ = 180° − 130° = 50°.", None),
+      ("X̂ = Ẑ = 50°.", None),
+      ("Sides opposite X̂ and Ẑ are YZ and XY.", "Opposite a vertex is the side that does not touch it.")], "YZ = XY"),
+  s="Equal angles ⇒ equal opposite sides. Use it to prove a triangle is isosceles.",
+  exam="Reason to write: 'sides opposite equal angles are equal'.",
+  tf=tr("In △ABC, B̂ = Ĉ = 65° and AB = 8 cm. Find AC.", "8 cm"),
+  ts=tr("In △ABC, the bisector of BÂC meets BC at D. A line through D parallel to AC meets AB at E. Show that AE = ED.", "ED̂A = DÂC (alternate angles, ED ∥ AC) and DÂC = EÂD (AD bisects the angle). So ED̂A = EÂD and the sides opposite them are equal: AE = ED.")),
+],
+cards=[
+ ("What is an isosceles triangle?", "A triangle with two equal sides.", "b"),
+ ("In an isosceles triangle, which angles are equal?", "The angles opposite the equal sides.", "b"),
+ ("Converse of the isosceles triangle theorem?", "If two angles are equal, the sides opposite them are equal.", "b"),
+ ("Apex angle 40°. Each base angle?", "70°", "b"),
+ ("Each angle of an equilateral triangle?", "60°", "f"),
+ ("Base angles of a right-angled isosceles triangle?", "45° each.", "s"),
+ ("Reason: AB = AC so B̂ = Ĉ?", "Angles opposite equal sides are equal.", "s"),
+],
+quiz=[
+ q("mcq","E","b","In △ABC, AB = AC and Â = 80°. B̂ =","50°",opts=["80°","100°","40°"],exp="(180 − 80)/2 = 50.",check="(180-80)/2==50"),
+ q("numeric","E","f","The base angles of an isosceles triangle are 70° each. Find the apex angle in degrees.","40",check="180-140==40",exp="180 − 70 − 70 = 40.",accept=["40","40°"]),
+ q("mcq","I","b","In △PQR, P̂ = 50° and Q̂ = 65°. Which sides are equal?","PQ = PR",opts=["PQ = QR","PR = QR","No two sides are equal"],steps=["R̂ = 65°","Q̂ = R̂ so sides opposite them are equal: PR = PQ"],exp="Converse of the isosceles theorem.",check="180-50-65==65"),
+ q("mcq","I","s","In △ABC, AB = AC. BC is produced to D and AĈD = 110°. Find BÂC.","40°",opts=["70°","110°","20°"],steps=["AĈB = 70°","AB̂C = 70°","BÂC = 40°"],exp="Find the base angle from the straight line first.",check="180-2*70==40"),
+ q("true_false","E","f","True or false: in an isosceles triangle, the base angles can both be 95°.","False",exp="Two 95° angles add to more than 180°."),
+ q("short_answer","A","s","In △ABC, AB = AC and D is a point on BC with AD = BD. If B̂ = 40°, find DÂC.","60°",steps=["BÂD = B̂ = 40° (AD = BD)","Ĉ = 40° (AB = AC)","BÂC = 100°","DÂC = 100° − 40° = 60°"],exp="Use the isosceles property twice.",check="180-80-40==60"),
+],
+formulas=[
+ fm("Isosceles triangle theorem","AB = AC ⇒ AB̂C = AĈB",kind="property",f_note="Equal sides face equal angles."),
+ fm("Converse","AB̂C = AĈB ⇒ AB = AC",kind="property",s_note="Use to prove a triangle is isosceles."),
+ fm("Base angle from apex angle","Base angle = (180° − apex angle) ÷ 2",example="Apex 40° ⇒ base angles 70°",check="(180-40)/2==70"),
+],
+)

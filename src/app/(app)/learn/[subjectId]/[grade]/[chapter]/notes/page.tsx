@@ -1,5 +1,6 @@
 import { LockedPanel } from "@/components/LockedPanel";
 import { Markdown, slugify } from "@/components/Markdown";
+import { MathsNotes, conceptId } from "@/components/MathsNotes";
 import { NoteReader } from "@/components/NoteReader";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
@@ -18,8 +19,21 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
 }
 
 export default async function NotesPage({ params }: { params: ChapterParams }) {
-  const { subject, summary: c, viewer, open, content, steps } = await resolveChapter(params, true);
+  const { subject, summary: c, viewer, open, content, steps, pathway } = await resolveChapter(params, true);
   if (!open || !content) return <LockedPanel chapter={c} viewer={viewer} />;
+
+  // Mathematics: structured notes for the student's pathway.
+  if (content.maths && pathway) {
+    const notes = content.maths.notes[pathway.id];
+    if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
+    const headings = notes.concepts.map((k) => ({ depth: 2, text: k.title, id: conceptId(k.title) }));
+    return (
+      <NoteReader itemId={c.id} headings={headings} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
+        <MathsNotes notes={notes} />
+      </NoteReader>
+    );
+  }
+
   const notes = content.notes;
   if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
 

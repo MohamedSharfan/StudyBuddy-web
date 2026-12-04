@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { parseChapterId } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
+import { isRightAnswer } from "@/lib/maths-check";
 import { PROVINCES, type CompletionKind } from "@/lib/gamification";
 import { getStream, gradesFor, isLevel } from "@/lib/levels";
 import { SETTINGS_TAG } from "@/lib/settings";
@@ -44,9 +45,16 @@ export async function awardActivity(kind: CompletionKind, itemId: string, answer
   if (kind === "quiz" || kind === "pastpaper") {
     const chapter = await loadChapter(parsed.subjectId, parsed.grade, parsed.number);
     if (!chapter) return { ok: false, error: "Unknown chapter" };
-    const questions = kind === "quiz" ? chapter.quiz : chapter.pastPapers.mcq;
-    total = questions.length;
-    correct = questions.reduce((n, q, i) => n + (answers?.[i] === q.answer ? 1 : 0), 0);
+    if (chapter.maths && kind === "quiz") {
+      // Mathematics: answers are keyed by the question's place in the chapter's full quiz (one pathway's questions).
+      const marked = Object.entries(answers ?? {}).filter(([i]) => chapter.maths!.quiz[Number(i)]);
+      total = Math.max(marked.length, Math.min(...Object.values(chapter.maths.quizOrder).map((o) => o.length)));
+      correct = marked.filter(([i, v]) => isRightAnswer(chapter.maths!.quiz[Number(i)], v)).length;
+    } else {
+      const questions = kind === "quiz" ? chapter.quiz : chapter.pastPapers.mcq;
+      total = questions.length;
+      correct = questions.reduce((n, q, i) => n + (answers?.[i] === q.answer ? 1 : 0), 0);
+    }
     score = total ? Math.round((correct / total) * 100) : 0;
   }
 

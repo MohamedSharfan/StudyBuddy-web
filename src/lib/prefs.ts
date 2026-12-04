@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { subjectsFor, type SubjectSummary } from "./catalog";
-import { MEDIUM_COOKIE, mediumFromCode } from "./config";
+import { DEFAULT_PATHWAY, MEDIUM_COOKIE, PATHWAY_COOKIE, mediumFromCode } from "./config";
 
 /** The medium the student picked on the start screen (remembered in a cookie), or null. */
 export async function getMedium() {
@@ -21,4 +21,14 @@ export async function studyHref() {
   if (!medium) return "/";
   const subjects = await studySubjects();
   return subjects.length === 1 ? `/subjects/${subjects[0].id}` : "/subjects";
+}
+
+/** The Mathematics pathway the student picked (Foundation by default), checked against the subject's pathways. */
+export async function getPathway(subject: Pick<SubjectSummary, "pathways">) {
+  const ids = subject.pathways?.map((p) => p.id) ?? [];
+  if (!ids.length) return null;
+  const store = await cookies();
+  const saved = store.get(PATHWAY_COOKIE)?.value;
+  const id = saved && ids.includes(saved) ? saved : ids.includes(DEFAULT_PATHWAY) ? DEFAULT_PATHWAY : ids[0];
+  return subject.pathways!.find((p) => p.id === id)!;
 }

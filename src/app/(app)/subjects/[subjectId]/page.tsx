@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronRight, Images, Lock, MapPinned } from "lucide-react";
+import { ChevronRight, Images, Lock, MapPinned, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { FreeOffer } from "@/components/FreeOffer";
+import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
 import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
+import { getPathway } from "@/lib/prefs";
 import { starItems, subjectProgress } from "@/lib/progress";
 import { canonicalUrl, subjectSeo } from "@/lib/seo";
 import { canSeeSubject, completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
@@ -46,10 +48,13 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   const versions = subjectVersions(subject);
   const en = subject.lang === "en";
   const gradeMaps = TEXTBOOK_MAP_SETS.filter((m) => m.grade === grade).length;
+  // Mathematics: Foundation / Standard pathway, remembered on the phone.
+  const pathway = await getPathway(subject);
+  const gradeFormulas = subject.grades.find((g) => g.grade === grade)?.chapters.reduce((n, c) => n + (c.pathwayCounts?.[pathway?.id ?? ""]?.formulas ?? c.counts.formulas ?? 0), 0) ?? 0;
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
-      <div className="min-w-0" lang={subject.lang}>
+      <div className={`min-w-0 ${subject.pathways ? "maths-subject" : ""}`} lang={subject.lang}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">
@@ -95,6 +100,31 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         </div>
 
         <FreeOffer className="mt-4" />
+
+        {pathway && subject.pathways && (
+          <section className="mt-5" aria-labelledby="pathway-heading">
+            <h2 id="pathway-heading" className="font-bold mb-1">
+              Choose your pathway
+            </h2>
+            <p className="text-sm text-muted mb-3">Notes, flashcards, quizzes and past-paper solutions follow the pathway you choose. You can change it any time.</p>
+            <PathwaySwitch pathways={subject.pathways} current={pathway.id} full />
+          </section>
+        )}
+
+        {subject.formulas && (
+          <Link href={`/subjects/${subject.id}/formulas?grade=${grade}`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4 mt-4">
+            <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-gold text-bg">
+              <Sigma size={22} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-bold">Formula bank</span>
+              <span className="block text-sm text-muted">
+                Every formula, rule and theorem of Grade {grade} in one place · {gradeFormulas} entries
+              </span>
+            </span>
+            <ChevronRight size={20} className="text-gold flex-none" />
+          </Link>
+        )}
 
         {subject.maps && (
           <Link href={`/subjects/${subject.id}/maps?grade=${grade}`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4 mt-4">
@@ -171,7 +201,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             ["Flashcards", totals.flashcards],
             ["Quiz questions", totals.quiz],
             ["Past-paper MCQs", totals.mcq],
-            ["Structured questions", totals.structured],
+            [subject.pathways ? "Past-paper questions" : "Structured questions", totals.structured],
           ]
             .filter(([, n]) => n)
             .map(([l, n]) => (

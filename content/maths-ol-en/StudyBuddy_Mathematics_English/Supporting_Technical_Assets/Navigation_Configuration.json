@@ -1,0 +1,3140 @@
+{
+ "schema_version": "1.0.0",
+ "hierarchy": [
+  "subject",
+  "pathway",
+  "learning_section",
+  "grade",
+  "chapter",
+  "content"
+ ],
+ "rules": [
+  "The Mathematics landing page shows exactly the two pathways below, in display_order.",
+  "Each pathway shows exactly the five learning sections below, in display_order.",
+  "Each section shows Grade 10 and Grade 11; each grade lists chapters in official sequence from this file.",
+  "Examination year, paper number and textbook volume are question/chapter metadata only and must never become navigation nodes."
+ ],
+ "subject": {
+  "subject_id": "mathematics",
+  "display_name": "Mathematics",
+  "medium_id": "en",
+  "pathways": [
+   {
+    "pathway_id": "foundation",
+    "display_order": 1,
+    "display_name": "Foundation Pathway",
+    "display_description": "Build your confidence in Mathematics through simple explanations, practical examples and step-by-step guidance.",
+    "learning_sections": [
+     {
+      "section_id": "notes",
+      "display_name": "Notes",
+      "display_order": 1,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Notes.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Notes.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "flashcards",
+      "display_name": "Flashcards",
+      "display_order": 2,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Flashcards.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Flashcards.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "quizzes",
+      "display_name": "Quizzes",
+      "display_order": 3,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Quizzes.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Quizzes.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "past_papers",
+      "display_name": "Past Papers",
+      "display_order": 4,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Past_Papers.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Past_Papers.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "formula_bank",
+      "display_name": "Formula Bank",
+      "display_order": 5,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Formula_Bank.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Formula_Bank.json",
+        "pathway_filter": "foundation",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pathway_id": "standard",
+    "display_order": 2,
+    "display_name": "Standard Pathway",
+    "display_description": "Strengthen your mathematical knowledge, practise effectively and prepare confidently for your examinations.",
+    "learning_sections": [
+     {
+      "section_id": "notes",
+      "display_name": "Notes",
+      "display_order": 1,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Notes.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Notes.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "flashcards",
+      "display_name": "Flashcards",
+      "display_order": 2,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Flashcards.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Flashcards.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "quizzes",
+      "display_name": "Quizzes",
+      "display_order": 3,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Quizzes.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Quizzes.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "past_papers",
+      "display_name": "Past Papers",
+      "display_order": 4,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Past_Papers.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Past_Papers.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "section_id": "formula_bank",
+      "display_name": "Formula Bank",
+      "display_order": 5,
+      "grades": [
+       {
+        "grade_id": "g10",
+        "display_name": "Grade 10",
+        "display_order": 1,
+        "content_file": "Grade_10_English/Mathematics_Grade10_English_Formula_Bank.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g10-c01",
+          "display_name": "Perimeter",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g10-c02",
+          "display_name": "Square Root",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g10-c03",
+          "display_name": "Fractions",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g10-c04",
+          "display_name": "Binomial Expressions",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g10-c05",
+          "display_name": "Congruence of Triangles",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g10-c06",
+          "display_name": "Area",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g10-c07",
+          "display_name": "Factors of Quadratic Expressions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g10-c08",
+          "display_name": "Triangles I",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g10-c09",
+          "display_name": "Triangles II",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g10-c10",
+          "display_name": "Inverse Proportions",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g10-c11",
+          "display_name": "Data Representation",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g10-c12",
+          "display_name": "Least Common Multiple of Algebraic Expressions",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g10-c13",
+          "display_name": "Algebraic Fractions",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g10-c14",
+          "display_name": "Percentages",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g10-c15",
+          "display_name": "Equations",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g10-c16",
+          "display_name": "Parallelograms I",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g10-c17",
+          "display_name": "Parallelograms II",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g10-c18",
+          "display_name": "Sets",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g10-c19",
+          "display_name": "Logarithms I",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g10-c20",
+          "display_name": "Logarithms II",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g10-c21",
+          "display_name": "Graphs",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g10-c22",
+          "display_name": "Rate",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g10-c23",
+          "display_name": "Formulae",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g10-c24",
+          "display_name": "Arithmetic Progressions",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g10-c25",
+          "display_name": "Algebraic Inequalities",
+          "display_order": 25
+         },
+         {
+          "chapter_id": "math-g10-c26",
+          "display_name": "Frequency Distributions",
+          "display_order": 26
+         },
+         {
+          "chapter_id": "math-g10-c27",
+          "display_name": "Chords of a Circle",
+          "display_order": 27
+         },
+         {
+          "chapter_id": "math-g10-c28",
+          "display_name": "Constructions",
+          "display_order": 28
+         },
+         {
+          "chapter_id": "math-g10-c29",
+          "display_name": "Surface Area and Volume",
+          "display_order": 29
+         },
+         {
+          "chapter_id": "math-g10-c30",
+          "display_name": "Probability",
+          "display_order": 30
+         },
+         {
+          "chapter_id": "math-g10-c31",
+          "display_name": "Angles in a Circle",
+          "display_order": 31
+         },
+         {
+          "chapter_id": "math-g10-c32",
+          "display_name": "Scale Diagrams",
+          "display_order": 32
+         }
+        ]
+       },
+       {
+        "grade_id": "g11",
+        "display_name": "Grade 11",
+        "display_order": 2,
+        "content_file": "Grade_11_English/Mathematics_Grade11_English_Formula_Bank.json",
+        "pathway_filter": "standard",
+        "chapters": [
+         {
+          "chapter_id": "math-g11-c01",
+          "display_name": "Real Numbers",
+          "display_order": 1
+         },
+         {
+          "chapter_id": "math-g11-c02",
+          "display_name": "Indices and Logarithms -I",
+          "display_order": 2
+         },
+         {
+          "chapter_id": "math-g11-c03",
+          "display_name": "Indices and Logarithms -II",
+          "display_order": 3
+         },
+         {
+          "chapter_id": "math-g11-c04",
+          "display_name": "Surface Area of Solids",
+          "display_order": 4
+         },
+         {
+          "chapter_id": "math-g11-c05",
+          "display_name": "Volume of Solids",
+          "display_order": 5
+         },
+         {
+          "chapter_id": "math-g11-c06",
+          "display_name": "Binomial Expressions",
+          "display_order": 6
+         },
+         {
+          "chapter_id": "math-g11-c07",
+          "display_name": "Algebraic Fractions",
+          "display_order": 7
+         },
+         {
+          "chapter_id": "math-g11-c08",
+          "display_name": "Areas of Plane Figures between Parallel Lines",
+          "display_order": 8
+         },
+         {
+          "chapter_id": "math-g11-c09",
+          "display_name": "Percentages",
+          "display_order": 9
+         },
+         {
+          "chapter_id": "math-g11-c10",
+          "display_name": "Share Market",
+          "display_order": 10
+         },
+         {
+          "chapter_id": "math-g11-c11",
+          "display_name": "The Midpoint Theorem",
+          "display_order": 11
+         },
+         {
+          "chapter_id": "math-g11-c12",
+          "display_name": "Graphs",
+          "display_order": 12
+         },
+         {
+          "chapter_id": "math-g11-c13",
+          "display_name": "Equations",
+          "display_order": 13
+         },
+         {
+          "chapter_id": "math-g11-c14",
+          "display_name": "Equiangular Triangles",
+          "display_order": 14
+         },
+         {
+          "chapter_id": "math-g11-c15",
+          "display_name": "Data representation and Interpretation",
+          "display_order": 15
+         },
+         {
+          "chapter_id": "math-g11-c16",
+          "display_name": "Geometric Progressions",
+          "display_order": 16
+         },
+         {
+          "chapter_id": "math-g11-c17",
+          "display_name": "Pythagoras' Theorem",
+          "display_order": 17
+         },
+         {
+          "chapter_id": "math-g11-c18",
+          "display_name": "Trigonometry",
+          "display_order": 18
+         },
+         {
+          "chapter_id": "math-g11-c19",
+          "display_name": "Matrices",
+          "display_order": 19
+         },
+         {
+          "chapter_id": "math-g11-c20",
+          "display_name": "Inequalities",
+          "display_order": 20
+         },
+         {
+          "chapter_id": "math-g11-c21",
+          "display_name": "Cyclic Quadrilaterals",
+          "display_order": 21
+         },
+         {
+          "chapter_id": "math-g11-c22",
+          "display_name": "Tangents",
+          "display_order": 22
+         },
+         {
+          "chapter_id": "math-g11-c23",
+          "display_name": "Constructions",
+          "display_order": 23
+         },
+         {
+          "chapter_id": "math-g11-c24",
+          "display_name": "Sets",
+          "display_order": 24
+         },
+         {
+          "chapter_id": "math-g11-c25",
+          "display_name": "Probability",
+          "display_order": 25
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

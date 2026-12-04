@@ -1,0 +1,63 @@
+from dsl import *
+
+CH = chapter(
+intro_f="In Grade 10 you squared binomials like (x + 3)². Now you will cube them: (x + 3)³. A pattern of coefficients 1, 3, 3, 1 makes it quick.",
+intro_s="Expand the cube of a binomial, (a + b)³ and (a − b)³, and use the expansions to evaluate numbers mentally.",
+pre="(a + b)² = a² + 2ab + b².  (a − b)² = a² − 2ab + b².",
+concepts=[
+concept("Cube of a sum",
+  f="(a + b)³ means (a + b)(a + b)(a + b). Multiply two brackets first, then multiply by the third.",
+  rule="(a + b)³ = a³ + 3a²b + 3ab² + b³.",
+  ex=ex("Expand (x + 2)³.", [
+      ("Here a = x and b = 2.", "Match the pattern."),
+      ("x³ + 3 × x² × 2 + 3 × x × 2² + 2³", None),
+      ("= x³ + 6x² + 12x + 8.", None)], "x³ + 6x² + 12x + 8", check="all((x+2)**3==x**3+6*x**2+12*x+8 for x in range(-3,4))"),
+  s="Powers of a go down (3, 2, 1, 0) while powers of b go up (0, 1, 2, 3); coefficients 1, 3, 3, 1.",
+  sx=ex("Expand (2x + 3)³.", ["(2x)³ + 3(2x)²(3) + 3(2x)(3)² + 3³", "= 8x³ + 36x² + 54x + 27"], "8x³ + 36x² + 54x + 27", check="all((2*x+3)**3==8*x**3+36*x**2+54*x+27 for x in range(-3,4))"),
+  mistake="Writing (a + b)³ = a³ + b³.",
+  tf=tr("Expand (x + 1)³.", "x³ + 3x² + 3x + 1", check="all((x+1)**3==x**3+3*x**2+3*x+1 for x in range(-3,4))"),
+  ts=tr("Expand (3a + b)³.", "27a³ + 27a²b + 9ab² + b³", check="all((3*a+b)**3==27*a**3+27*a**2*b+9*a*b**2+b**3 for a in range(-2,3) for b in range(-2,3))")),
+concept("Cube of a difference",
+  f="For (a − b)³ the signs alternate: +, −, +, −.",
+  rule="(a − b)³ = a³ − 3a²b + 3ab² − b³.",
+  ex=ex("Expand (x − 3)³.", [
+      ("x³ − 3 × x² × 3 + 3 × x × 9 − 27", "Signs alternate because b is negative."),
+      ("= x³ − 9x² + 27x − 27.", None)], "x³ − 9x² + 27x − 27", check="all((x-3)**3==x**3-9*x**2+27*x-27 for x in range(-3,4))"),
+  s="Treat (a − b) as (a + (−b)): odd powers of −b are negative.",
+  sx=ex("Expand (1 − 2y)³.", ["1 − 3(2y) + 3(2y)² − (2y)³", "= 1 − 6y + 12y² − 8y³"], "1 − 6y + 12y² − 8y³", check="all((1-2*y)**3==1-6*y+12*y**2-8*y**3 for y in range(-3,4))"),
+  tf=tr("Expand (a − 1)³.", "a³ − 3a² + 3a − 1", check="all((a-1)**3==a**3-3*a**2+3*a-1 for a in range(-3,4))"),
+  ts=tr("Find the coefficient of x in (x − 4)³.", "48", "3 × x × 16 = 48x.", check="3*16==48")),
+concept("Using expansions to evaluate",
+  f="Split a number into an easy part plus a small part: 11 = 10 + 1. Then use the expansion.",
+  rule="Choose a and b so that a is a round number (10, 20, 100) and b is small.",
+  ex=ex("Find 11³ using an expansion.", [
+      ("11³ = (10 + 1)³.", "10 is easy to cube."),
+      ("= 1000 + 300 + 30 + 1 = 1331.", "3a²b = 300 and 3ab² = 30.")], "1331", check="11**3==1331"),
+  s="Use (a − b)³ for numbers just below a round number: 99³ = (100 − 1)³.",
+  sx=ex("Find 19³ using (20 − 1)³.", ["8000 − 3 × 400 × 1 + 3 × 20 × 1 − 1", "= 8000 − 1200 + 60 − 1 = 6859"], "6859", check="19**3==6859"),
+  tf=tr("Find 21³ using (20 + 1)³.", "9261", "8000 + 1200 + 60 + 1.", check="21**3==9261"),
+  ts=tr("Find 98³ using (100 − 2)³.", "941 192", "1 000 000 − 60 000 + 1200 − 8.", check="98**3==941192")),
+],
+cards=[
+ ("(a + b)³ = ?", "a³ + 3a²b + 3ab² + b³", "b"),
+ ("(a − b)³ = ?", "a³ − 3a²b + 3ab² − b³", "b"),
+ ("Coefficients in a binomial cube?", "1, 3, 3, 1", "b"),
+ ("Is (a + b)³ = a³ + b³?", "No.", "f"),
+ ("Expand (x + 1)³.", "x³ + 3x² + 3x + 1", "f"),
+ ("How can 101³ be found mentally?", "Use (100 + 1)³.", "s"),
+ ("Signs in (a − b)³?", "+, −, +, −", "s"),
+],
+quiz=[
+ q("mcq","E","b","Which is the expansion of (a + b)³?","a³ + 3a²b + 3ab² + b³",opts=["a³ + b³","a³ + 3ab + b³","a³ + 2a²b + 2ab² + b³"],exp="Coefficients 1, 3, 3, 1."),
+ q("mcq","E","f","The constant term in (x + 5)³ is","125",opts=["15","25","5"],exp="5³ = 125.",check="5**3==125"),
+ q("mcq","I","b","Expand (x − 2)³.","x³ − 6x² + 12x − 8",opts=["x³ − 8","x³ + 6x² + 12x − 8","x³ − 6x² − 12x − 8"],exp="Signs alternate.",check="all((x-2)**3==x**3-6*x**2+12*x-8 for x in range(-3,4))"),
+ q("numeric","I","b","Find the coefficient of x² in (x + 4)³.","12",check="3*4==12",exp="3 × x² × 4.",accept=["12"]),
+ q("mcq","I","s","The coefficient of x in (2x − 1)³ is","6",opts=["−6","12","−12"],steps=["Term: 3(2x)(−1)² = 6x"],exp="3ab² with a = 2x, b = −1.",check="all((2*x-1)**3==8*x**3-12*x**2+6*x-1 for x in range(-3,4))"),
+ q("mcq","A","s","Using (100 + 3)³, the value of 103³ is","1 092 727",opts=["1 090 027","1 009 027","1 092 709"],steps=["1 000 000 + 90 000 + 2700 + 27"],exp="3a²b = 90 000, 3ab² = 2700.",check="103**3==1092727"),
+ q("short_answer","A","s","Expand and simplify (x + 1)³ − (x − 1)³.","6x² + 2",steps=["(x³ + 3x² + 3x + 1) − (x³ − 3x² + 3x − 1)","= 6x² + 2"],exp="The x³ and x terms cancel.",check="all((x+1)**3-(x-1)**3==6*x**2+2 for x in range(-3,4))"),
+],
+formulas=[
+ fm("Cube of a sum","(a + b)³ = a³ + 3a²b + 3ab² + b³",example="(x + 2)³ = x³ + 6x² + 12x + 8",check="all((x+2)**3==x**3+6*x**2+12*x+8 for x in range(-3,4))"),
+ fm("Cube of a difference","(a − b)³ = a³ − 3a²b + 3ab² − b³",example="(x − 3)³ = x³ − 9x² + 27x − 27",check="all((x-3)**3==x**3-9*x**2+27*x-27 for x in range(-3,4))"),
+],
+)

@@ -31,6 +31,76 @@ export type PastStructured = {
   /** History Part II Q1 (b): the picture the question is about. */
   image?: WebImage;
 };
+// ── Mathematics ──
+export type MathsDiagram = { src: string; alt: string; w: number; h: number };
+export type MathsBlock =
+  | { type: "diagram"; src: string; alt: string; w: number; h: number }
+  | { type: "worked_example"; label: string; question: string; steps: { step: string; reason?: string }[]; answer: string }
+  | { type: "practice"; label: string; question: string; answer: string; solution?: string; hint?: string }
+  | { type: string; label: string; text: string };
+export type MathsNotes = { intro: string; remember: string; concepts: { title: string; blocks: MathsBlock[] }[] };
+export type MathsQuestion = {
+  /** mcq, true_false, numeric, fill_blank, short_answer */
+  type: string;
+  typeLabel: string;
+  difficulty: string;
+  question: string;
+  options?: { key: string; text: string }[];
+  /** Correct option key (mcq, true_false). */
+  answer?: string;
+  /** Correct answer as text. */
+  correct: string;
+  /** Typed answers that count as correct (numeric, fill_blank). */
+  accepted?: string[];
+  hint?: string;
+  steps: string[];
+  explanation: string;
+  diagram?: MathsDiagram;
+};
+export type MathsPaper = {
+  year: number;
+  paper: string;
+  part: string;
+  number: number;
+  subsection?: string;
+  marks: number | null;
+  question: string;
+  /** Words describing the original figure (the figure itself isn't included). */
+  figure?: string;
+  answer: string;
+  steps: Record<string, string[]>;
+  marking: string[];
+  /** Where the wording and answer come from (translation note). */
+  source?: string;
+  /** % of candidates who answered correctly (official evaluation reports). */
+  facility?: number;
+  also: { grade: number; number: number }[];
+};
+export type MathsFormula = {
+  type: string;
+  name: string;
+  formula: string;
+  pathways: string[];
+  symbols?: string[];
+  when?: string;
+  conditions?: string;
+  units?: string;
+  example?: string;
+  mistake?: string;
+  notes?: Record<string, string>;
+};
+export type MathsContent = {
+  subtopics: string[];
+  notes: Record<string, MathsNotes | null>;
+  cards: Flashcard[];
+  cardOrder: Record<string, number[]>;
+  quiz: MathsQuestion[];
+  quizOrder: Record<string, number[]>;
+  papers: MathsPaper[];
+  papersNote: string;
+  formulas: MathsFormula[];
+};
+
 export type ChapterContent = {
   id: string;
   subjectId: string;
@@ -41,6 +111,8 @@ export type ChapterContent = {
   flashcards: Flashcard[];
   quiz: QuizQuestion[];
   pastPapers: { mcq: PastMcq[]; structured: PastStructured[]; related: string; pattern: string; years: Record<string, number> };
+  /** Mathematics only: content for both pathways. */
+  maths?: MathsContent;
 };
 
 const cache = new Map<string, ChapterContent>();

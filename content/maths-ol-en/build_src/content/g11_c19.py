@@ -1,0 +1,57 @@
+from dsl import *
+
+CH = chapter(
+intro_f="A matrix is a rectangle of numbers arranged in rows and columns. Matrices are a neat way to organise data such as prices and quantities, and they can be added and multiplied.",
+intro_s="Identify the order of a matrix, add and subtract matrices, multiply by a scalar, and multiply two matrices (up to 2 × 2 and compatible orders).",
+pre="Rows go across; columns go down.",
+concepts=[
+concept("Matrices, order, addition and subtraction",
+  f="A matrix with 2 rows and 3 columns has order 2 × 3. Matrices of the same order are added by adding the numbers in matching positions.",
+  life="A shop's sales of 3 items over 2 days can be stored in a 2 × 3 matrix.",
+  rule="Order = rows × columns. A + B: add corresponding elements (same order only). kA: multiply every element by k.",
+  ex=ex("Find A + B where A = [2 1; 0 3] and B = [4 −1; 5 2] (rows separated by semicolons).", [
+      ("Add matching positions: 2 + 4 = 6, 1 + (−1) = 0.", "Row 1."),
+      ("0 + 5 = 5, 3 + 2 = 5.", "Row 2."),
+      ("A + B = [6 0; 5 5].", None)], "[6 0; 5 5]", check="[2+4,1-1,0+5,3+2]==[6,0,5,5]"),
+  s="Two matrices are equal only if they have the same order and every corresponding element is equal — use this to find unknowns.",
+  sx=ex("If [x 3; 2 y] + [1 0; 4 2] = [5 3; 6 7], find x and y.", ["x + 1 = 5 → x = 4", "y + 2 = 7 → y = 5"], "x = 4, y = 5", check="4+1==5 and 5+2==7"),
+  mistake="Trying to add matrices of different orders.",
+  tf=tr("Find 3 × [1 −2; 0 4].", "[3 −6; 0 12]", check="[3*1,3*-2,3*0,3*4]==[3,-6,0,12]"),
+  ts=tr("If A = [5 2; 1 3] and B = [2 2; −1 0], find 2A − B.", "[8 2; 3 6]", check="[10-2,4-2,2+1,6-0]==[8,2,3,6]")),
+concept("Multiplying matrices",
+  f="Multiply each row of the first matrix by each column of the second: multiply matching numbers and add.",
+  rule="AB exists when the number of columns of A = the number of rows of B. If A is m × n and B is n × p, then AB is m × p. In general AB ≠ BA.",
+  ex=ex("Find [2 3] × [4; 1] (a 1 × 2 times a 2 × 1).", [
+      ("Row × column: 2 × 4 + 3 × 1.", "Multiply matching numbers, then add."),
+      ("= 8 + 3 = 11.", None),
+      ("Answer: [11], a 1 × 1 matrix.", None)], "[11]", check="2*4+3*1==11"),
+  s="2 × 2 product: [a b; c d][e f; g h] = [ae + bg  af + bh; ce + dg  cf + dh]. The identity I = [1 0; 0 1] satisfies AI = IA = A.",
+  sx=ex("Find [1 2; 3 0][2 1; 1 4].", ["Row 1: 1×2 + 2×1 = 4, 1×1 + 2×4 = 9", "Row 2: 3×2 + 0×1 = 6, 3×1 + 0×4 = 3", "= [4 9; 6 3]"], "[4 9; 6 3]", check="[1*2+2*1,1*1+2*4,3*2+0,3*1+0]==[4,9,6,3]"),
+  mistake="Multiplying matching positions (element by element) instead of row × column.",
+  tf=tr("Find [1 4] × [3; 2].", "[11]", check="1*3+4*2==11"),
+  ts=tr("Find [2 0; 1 3][1; 2].", "[2; 7]", check="[2*1+0*2,1*1+3*2]==[2,7]")),
+],
+cards=[
+ ("Order of a matrix with 3 rows and 2 columns?", "3 × 2", "b"),
+ ("When can two matrices be added?", "When they have the same order.", "b"),
+ ("When can AB be found?", "When the number of columns of A equals the number of rows of B.", "b"),
+ ("Order of AB if A is 2 × 3 and B is 3 × 1?", "2 × 1", "s"),
+ ("Is AB always equal to BA?", "No.", "s"),
+ ("2 × 2 identity matrix?", "[1 0; 0 1]", "s"),
+ ("How do you multiply a matrix by 3?", "Multiply every element by 3.", "f"),
+],
+quiz=[
+ q("mcq","E","b","The order of a matrix with 2 rows and 4 columns is","2 × 4",opts=["4 × 2","8","6"],exp="Rows × columns."),
+ q("mcq","E","f","[1 2] + [3 4] =","[4 6]",opts=["[3 8]","[10]","[4 2]"],exp="Add matching elements.",check="[1+3,2+4]==[4,6]"),
+ q("mcq","I","b","2 × [3 −1; 0 5] =","[6 −2; 0 10]",opts=["[5 1; 2 7]","[6 −1; 0 5]","[6 2; 0 10]"],exp="Every element × 2.",check="[6,-2,0,10]==[2*3,2*-1,0,2*5]"),
+ q("mcq","I","b","[3 1] × [2; 5] =","[11]",opts=["[6 5]","[6; 5]","[17]"],exp="3 × 2 + 1 × 5.",check="3*2+1*5==11"),
+ q("mcq","I","s","If A is 3 × 2 and B is 2 × 2, the order of AB is","3 × 2",opts=["2 × 3","2 × 2","not defined"],exp="(3 × 2)(2 × 2) → 3 × 2."),
+ q("short_answer","A","s","Find [2 1; 0 3][1 −1; 2 4].","[4 2; 6 12]",steps=["Row 1: 2 + 2 = 4, −2 + 4 = 2","Row 2: 0 + 6 = 6, 0 + 12 = 12"],exp="Row × column.",check="[2*1+1*2,2*-1+1*4,0*1+3*2,0*-1+3*4]==[4,2,6,12]"),
+ q("mcq","A","s","If [x 2; 1 0][1; 3] = [10; 1], then x =","4",opts=["10","6","8"],exp="x + 6 = 10.",check="4*1+2*3==10"),
+],
+formulas=[
+ fm("Order of a matrix","rows × columns",example="2 rows, 3 columns → 2 × 3",kind="definition"),
+ fm("Matrix product (2 × 2)","[a b; c d][e f; g h] = [ae + bg  af + bh; ce + dg  cf + dh]",conditions="Columns of first = rows of second",example="[1 2; 3 0][2 1; 1 4] = [4 9; 6 3]",check="[1*2+2*1,1*1+2*4]==[4,9]"),
+ fm("Scalar multiple","kA: multiply every element by k",example="3[1 −2; 0 4] = [3 −6; 0 12]",check="3*-2==-6"),
+],
+)
