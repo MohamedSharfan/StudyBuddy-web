@@ -550,173 +550,96 @@ select.input {
   line-height: 1.45;
 }
 
-/* Maths notes blocks */
-.maths-notes .m-intro {
-  font-size: 1.05em;
-  color: #fff;
-}
-.maths-notes h2 {
-  align-items: center;
-}
-.m-concept-no {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 1.6em;
-  height: 1.6em;
-  border-radius: 0.5em;
-  background: var(--electric);
-  font-size: 0.75em;
-}
-.m-explanation {
-  margin: 0.6em 0;
-}
-.m-block-label {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.35em !important;
-  font-size: 0.8em;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--lilac);
-}
-.m-callout,
-.m-worked,
-.m-practice {
-  margin: 1.1em 0;
-  padding: 0.9rem 1.1rem;
+/* Maths notes blocks: the same card as the other subjects' notes, with no coloured side line */
+.m-box {
+  margin: 1.2em 0;
+  padding: 1rem 1.15rem;
   border-radius: 18px;
   background: var(--card-2);
   border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--violet);
 }
-.m-callout .math-text .m-line:first-child,
-.m-worked .math-text .m-line:first-child,
-.m-practice .math-text .m-line:first-child {
+.m-box > :first-child,
+.m-box .math-text > .m-line:first-child {
   margin-top: 0;
 }
-.m-callout-remember {
+.m-box > :last-child,
+.m-box .math-text > .m-line:last-child {
+  margin-bottom: 0;
+}
+/* The rule is the line to learn: a gold edge all round and larger, bold text */
+.m-box-rule {
   border-color: var(--gold);
 }
-.m-callout-remember .m-block-label,
-.m-callout-rule .m-block-label,
-.m-callout-exam .m-block-label {
-  color: var(--gold);
-}
-/* The rule is the line to learn: make it stand out */
-.m-callout-rule {
-  border-left-color: var(--gold);
-  background: #2b1f52;
-}
-.m-callout-rule .math-text {
-  font-size: 1.08em;
+.m-box-rule .math-text {
   font-weight: 700;
   color: #fff;
 }
-.m-callout-mistake {
-  border-left-color: #f472b6;
-}
-.m-callout-mistake .m-block-label {
-  color: #f9a8d4;
-}
-.m-callout-exam {
-  border-left-color: var(--gold);
-}
-.m-worked {
-  border-left-color: var(--lilac);
-}
-.m-steps {
-  list-style: none;
-  padding: 0 !important;
-  margin: 0.6em 0 0 !important;
-}
-.m-steps li {
+.m-label {
   display: flex;
-  gap: 0.65rem;
-  margin: 0.45em 0;
-  line-height: 1.75;
-}
-.m-step-no {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 1.55em;
-  height: 1.55em;
-  margin-top: 0.15em;
-  border-radius: 999px;
-  background: var(--royal);
-  font-size: 0.8em;
+  align-items: center;
+  margin: 0 0 0.3em !important;
   font-weight: 800;
   color: #fff;
+}
+.m-label .content-marker {
+  vertical-align: 0;
+}
+.prose-sb h3.m-example-title {
+  margin: 0 0 0.3em;
+}
+.m-question {
+  font-weight: 700;
+  color: #fff;
+}
+.m-question .m-line {
+  margin: 0.3em 0;
+}
+.prose-sb ol.m-steps {
+  margin: 0.5em 0 0;
+}
+ol.m-steps {
+  list-style: decimal;
+}
+.m-steps li {
+  margin: 0.35em 0;
+  padding-left: 0.2em;
+}
+.m-steps li::marker {
+  font-weight: 800;
+  color: var(--neon);
 }
 .m-reason {
   display: block;
-  font-size: 0.88em;
+  font-size: 0.9em;
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 .m-answer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 0.8em 0 0 !important;
-  font-weight: 700;
+  margin: 0.7em 0 0 !important;
   color: #fff;
 }
-.m-answer > span:first-child {
-  padding: 0.05em 0.6em;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--bg);
-  font-size: 0.75em;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.m-practice {
-  border-left-color: var(--gold);
-  border-style: dashed;
-  border-left-style: solid;
-}
 .m-reveal {
-  margin-top: 0.7em;
+  flex: 0 1 auto;
+}
+.m-reveal[open] {
+  flex-basis: 100%;
 }
 .m-reveal > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
   list-style: none;
-  padding: 0.35em 0.9em;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-size: 0.85em;
-  font-weight: 700;
-  color: var(--lilac);
 }
 .m-reveal > summary::-webkit-details-marker {
   display: none;
 }
-.m-reveal > summary:hover {
-  color: #fff;
-  border-color: var(--lilac);
-}
-.m-reveal[open] > summary {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-.m-reveal > div {
+.m-reveal-body {
   margin-top: 0.7em;
-  padding: 0.7rem 0.9rem;
-  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid var(--gold);
+  line-height: 1.8;
 }
-.m-reveal-hint {
-  margin-right: 0.4rem;
-  display: inline-block;
+.m-reveal-body .m-line {
+  margin: 0.25em 0;
 }
 /* Diagrams are drawn on white: show them on a white card */
 .m-figure {
