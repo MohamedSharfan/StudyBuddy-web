@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. The first live subject is **O/L Islam, Grade 10 & 11**, in the **Tamil** and **English** mediums; more O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Mathematics** (Grade 10 & 11, **English** medium; Tamil medium next). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -39,6 +39,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 3. [`20261030000003_islam_english_medium.sql`](supabase/migrations/20261030000003_islam_english_medium.sql): adds O/L Islam in the English medium
 4. [`20261121000004_history.sql`](supabase/migrations/20261121000004_history.sql): adds O/L History (Tamil and English medium)
 5. [`20261201000005_visitor_analytics.sql`](supabase/migrations/20261201000005_visitor_analytics.sql): website visitor analytics (Admin → Analytics)
+6. [`20261204000006_maths_english.sql`](supabase/migrations/20261204000006_maths_english.sql): adds O/L Mathematics (English medium)
 
 All files are safe to run more than once.
 
@@ -121,6 +122,27 @@ Past-paper files can use either layout: the Tamil one (`Q1.` … `Correct Answer
 1. Edit or replace the files, keeping the same `Front:/Back:`, `Q1.` / `A.`–`D.` / `Correct Answer:` layout.
 2. Run `npm run content` to check the counts (it prints chapters, questions and cards).
 3. Commit and push. The next deploy publishes it.
+
+### Mathematics (English medium)
+
+Maths comes as a JSON package, not markdown:
+
+```
+content/maths-ol-en/StudyBuddy_Mathematics_English/
+  Grade_10_English/Mathematics_Grade10_English_{Notes,Flashcards,Quizzes,Past_Papers,Formula_Bank}.json
+  Grade_11_English/…
+  Supporting_Technical_Assets/   ← navigation (pathway names), chapter index, diagrams, validation report, schema docs
+content/maths-ol-en/build_src/   ← the generator that writes those JSON files (python -I build_src/build.py, then validate.py)
+public/maths/diagrams/<asset_id>.svg   ← copy of Supporting_Technical_Assets/Diagram_Assets
+```
+
+- **Two pathways.** Every file holds a **Foundation** and a **Standard** pathway. Students pick one on the Maths page (or the switch on any chapter); it's remembered on the phone (`sb_pathway` cookie, Foundation by default). Notes, flashcards, quiz questions, past-paper working and formula notes follow the pathway.
+- **Chapter steps** are the same as other subjects (Notes → Flashcards → Quiz → Past papers), plus a **Formulas** tab, and a **Formula bank** page per grade (`/subjects/maths-ol-en/formulas?grade=10`).
+- **Quiz types:** multiple choice and true/false; typed numbers and fill-in-the-blank (marked against the accepted answers, see `src/lib/maths-check.ts`); problem solving (the student checks the answer and marks themselves). Hints and full working are shown.
+- **Past papers:** 383 real Paper I and II questions (2016–2025) with the official answer, step-by-step working for the pathway, "how marks are awarded" and, where the paper had a figure, a description of it in words.
+- **Maths notation** is plain Unicode (√ π θ ∠ △ x² AB̂C 2̄.3010 [2 8; 0 4]). [`MathText`](src/components/MathText.tsx) draws powers and subscripts, fractions, angle hats, bars and matrices (as grids); symbols use the **Noto Sans Math** font.
+
+To update: replace the JSON files (and the SVGs in `public/maths/diagrams/` if diagrams changed), then `npm run content`. A Tamil-medium package would be a second subject (`maths-ol`) with the same layout.
 
 ### History pictures (picture questions)
 

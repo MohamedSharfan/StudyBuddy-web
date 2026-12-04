@@ -12,8 +12,8 @@ import { canonicalUrl } from "@/lib/seo";
 import { completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
 
 export const metadata = {
-  title: "O/L Subjects · Islam & History · Grade 10 & 11",
-  description: "Browse free Sri Lankan O/L Islam and History for Grade 10 and 11 in Tamil and English medium, with chapter-wise notes, quizzes, past papers and map-marking practice.",
+  title: "O/L Subjects · Islam, History & Mathematics · Grade 10 & 11",
+  description: "Browse free Sri Lankan O/L Islam, History and Mathematics for Grade 10 and 11, with chapter-wise notes, flashcards, quizzes, past papers, a maths formula bank and map-marking practice.",
   alternates: { canonical: canonicalUrl("/subjects") },
 };
 
@@ -25,7 +25,11 @@ export default async function Subjects() {
   const subjects = subjectsFor(p);
   const otherMediums = subjectsForLevel(p).filter((s) => !subjects.includes(s));
   const isAL = p?.education_level === "A/L";
-  const comingSoon = isAL ? (getStream(p?.stream)?.subjects ?? []) : OL_UPCOMING;
+  // Subjects that are live in another medium but not in this one yet (e.g. Mathematics in Tamil medium) are coming soon too.
+  const notInMedium = [...new Set(otherMediums.map((s) => s.name))]
+    .filter((name) => medium && !subjects.some((s) => s.name === name))
+    .map((name) => ({ name: `${name} · ${medium!.name} medium`, icon: otherMediums.find((s) => s.name === name)?.icon ?? "book-open" }));
+  const comingSoon = isAL ? (getStream(p?.stream)?.subjects ?? []) : [...notInMedium, ...OL_UPCOMING];
 
   return (
     <div className="space-y-6">
@@ -61,6 +65,7 @@ export default async function Subjects() {
                       {t.chapters} chapters · {t.quiz} quiz questions
                       {t.mcq + t.structured > 0 && ` · ${t.mcq + t.structured} past-paper questions`}
                       {s.maps && " · map practice"}
+                      {s.formulas && " · formula bank"}
                     </p>
                   </div>
                 </div>

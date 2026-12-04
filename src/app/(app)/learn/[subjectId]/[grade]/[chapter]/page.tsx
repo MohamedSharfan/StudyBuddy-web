@@ -1,23 +1,31 @@
 import Link from "next/link";
-import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText } from "lucide-react";
+import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
 import { ExamRadar } from "@/components/ExamRadar";
-import { chapterHref, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
+import { chapterHref, countsFor, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { LOGIN_ENABLED } from "@/lib/config";
 import { REWARDS } from "@/lib/gamification";
 
 export default async function ChapterHub({ params }: { params: ChapterParams }) {
-  const { subject, summary: c, viewer, open, steps } = await resolveChapter(params);
+  const { subject, summary: c, viewer, open, steps, pathway } = await resolveChapter(params);
   if (!open) return <LockedPanel chapter={c} viewer={viewer} />;
 
+  const n = countsFor(c, pathway?.id);
   const doors = [
-    { slug: "notes", t: "Notes", sub: `${c.minutes} min read`, icon: BookOpen, coins: REWARDS.lesson },
-    { slug: "flashcards", t: "Flashcards", sub: `${c.counts.flashcards} cards`, icon: Layers, coins: REWARDS.flashcards },
-    { slug: "quiz", t: "Quiz", sub: `${c.counts.quiz} questions · pass with 80%`, icon: Brain, coins: REWARDS.quiz },
-    { slug: "past-papers", t: "Past papers", sub: `${c.counts.mcq} MCQ · ${c.counts.structured} structured`, icon: ScrollText, coins: REWARDS.pastpaper },
+    { slug: "notes", t: "Notes", sub: `${n.minutes} min read`, icon: BookOpen, coins: REWARDS.lesson },
+    { slug: "flashcards", t: "Flashcards", sub: `${n.flashcards} cards`, icon: Layers, coins: REWARDS.flashcards },
+    { slug: "quiz", t: "Quiz", sub: `${n.quiz} questions · pass with 80%`, icon: Brain, coins: REWARDS.quiz },
+    {
+      slug: "past-papers",
+      t: "Past papers",
+      sub: pathway ? `${c.counts.structured} questions with official answers` : `${c.counts.mcq} MCQ · ${c.counts.structured} structured`,
+      icon: ScrollText,
+      coins: REWARDS.pastpaper,
+    },
   ].filter((d) => d.slug !== "past-papers" || hasPastPapers(c));
+  const formulas = subject.formulas ? n.formulas ?? 0 : 0;
   const maps = subject.maps ? mapSetsForChapter(c.grade, c.number) : [];
   const en = subject.lang === "en";
   const pictureCount = subject.pictures ? c.counts.pictures ?? 0 : 0;
@@ -68,6 +76,22 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
             </li>
           );
         })}
+        {formulas > 0 && (
+          <li>
+            <Link href={chapterHref(subject.id, c.grade, c.number, "formulas")} className="glass glass-hover flex items-center gap-4 p-4">
+              <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-card-2 text-gold">
+                <Sigma size={20} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-bold">Formula bank</span>
+                <span className="block text-sm text-muted">
+                  {formulas} {formulas === 1 ? "formula" : "formulas"}, rules and examples
+                </span>
+              </span>
+              <ChevronRight size={18} className="text-muted flex-none" />
+            </Link>
+          </li>
+        )}
         {pictureCount + paperPictures > 0 && (
           <li>
             <Link href={chapterHref(subject.id, c.grade, c.number, "pictures")} className="glass glass-hover flex items-center gap-4 p-4">

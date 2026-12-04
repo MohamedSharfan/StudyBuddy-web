@@ -1,0 +1,56 @@
+from dsl import *
+
+CH = chapter(
+intro_f="Two quantities are in inverse proportion when one goes UP and the other goes DOWN in the same ratio. More workers means fewer days to finish a job.",
+intro_s="Identify inverse proportion, write it as xy = k, and solve work–time and similar problems using man-days.",
+pre="Direct proportion: more items → more cost (they increase together). Inverse proportion: more workers → less time.",
+concepts=[
+concept("What inverse proportion means",
+  f="If 2 people take 6 hours to paint a wall, 4 people (double) take 3 hours (half). The product stays the same: 2 × 6 = 4 × 3 = 12 person-hours.",
+  life="A car travelling at 60 km/h takes 2 hours for a journey. At 120 km/h it takes 1 hour. Speed × time stays 120 km.",
+  rule="x and y are inversely proportional if x × y = k (a constant). So x₁y₁ = x₂y₂.",
+  ex=ex("15 men can complete a job in 4 days. How many men are needed to complete it in 3 days?", [
+      ("Amount of work = 15 × 4 = 60 man-days.", "The total work does not change."),
+      ("Men needed = 60 ÷ 3 = 20.", "Fewer days needs more men.")], "20 men", check="15*4/3==20"),
+  s="Inverse proportion: xy = k, or y = k/x. Find k from known values, then use it.",
+  tip="Sense check: if time goes down, the number of workers must go up.",
+  mistake="Using direct proportion (15 × 3/4 ≈ 11 men) — that would mean fewer men finish faster, which is impossible.",
+  tf=tr("6 taps fill a tank in 4 hours. How long will 3 taps take?", "8 hours", "6 × 4 = 24 tap-hours; 24 ÷ 3 = 8 hours.", check="6*4/3==8"),
+  ts=tr("y is inversely proportional to x, and y = 6 when x = 4. Find y when x = 8.", "3", "k = 24, y = 24/8 = 3.", check="24/8==3")),
+concept("Work problems with changes part-way",
+  f="Sometimes workers join or leave during the job. Find the total work, subtract what has been done, then share what is left among the new team.",
+  rule="Work (man-days) = number of workers × number of days.",
+  ex=ex("10 workers can build a wall in 12 days. After 4 days, 6 more workers join. How many more days are needed?", [
+      ("Total work = 10 × 12 = 120 man-days.", None),
+      ("Done in 4 days = 10 × 4 = 40 man-days. Left = 80 man-days.", None),
+      ("Now 16 workers: 80 ÷ 16 = 5 days.", None)], "5 more days", check="(120-40)/16==5"),
+  s="Track man-days: total − completed = remaining; divide by the new workforce.",
+  sx=ex("10 employees make an order in 6 days. Twice the order is needed in 5 days. How many MORE employees are needed?", ["Work = 2 × 10 × 6 = 120 man-days", "Employees = 120 ÷ 5 = 24", "Extra = 24 − 10 = 14"], "14", check="2*10*6/5-10==14"),
+  exam="Write 'Amount of work = … man-days' as your first line — it earns the method mark.",
+  tf=tr("A job needs 30 man-days. How many days will 5 men take?", "6 days", check="30/5==6"),
+  ts=tr("8 men can finish a job in 15 days. After 5 days, 2 men leave. How many more days will the rest take?", "≈ 13.3 days (13⅓ days)", "Total 120, done 40, left 80; 80 ÷ 6 = 13⅓ days.", check="close((120-40)/6,40/3)")),
+],
+cards=[
+ ("What is inverse proportion?", "When one quantity increases, the other decreases in the same ratio; their product is constant.", "b"),
+ ("Write inverse proportion algebraically.", "xy = k (k constant).", "b"),
+ ("What is a man-day?", "The work one person does in one day.", "b"),
+ ("Work = ?", "Number of workers × number of days.", "f"),
+ ("15 men, 4 days. Men for 3 days?", "20", "b"),
+ ("Is 'more workers, less time' direct or inverse?", "Inverse.", "f"),
+ ("If y = k/x and k = 36, find y when x = 9.", "4", "s"),
+],
+quiz=[
+ q("mcq","E","b","Which pair is in inverse proportion?","Number of workers and time to finish a job",opts=["Number of pens and their cost","Distance and time at constant speed","Length of cloth and its price"],exp="More workers → less time."),
+ q("numeric","E","f","One pump empties a pond in 8 hours. How many hours do four such pumps take?","2",exp="8 ÷ 4 = 2.",check="8/4==2",accept=["2","2 hours"]),
+ q("mcq","I","b","9 men complete a job in 8 days. How many men complete it in 6 days?","12",opts=["7","11","14"],exp="72 man-days ÷ 6 = 12. About 7 men is the direct-proportion mistake.",check="9*8/6==12"),
+ q("numeric","I","b","A food supply lasts 20 days for 30 soldiers. How many days for 40 soldiers?","15",steps=["30 × 20 = 600 soldier-days","600 ÷ 40 = 15"],exp="Product stays constant.",check="600/40==15",accept=["15","15 days"]),
+ q("short_answer","A","b","10 workers can finish a job in 12 days. After 4 days, 6 more join. How many more days are needed?","5 days",steps=["Total = 120 man-days","Done = 40","Left = 80","80 ÷ 16 = 5"],exp="Use man-days.",check="(120-40)/16==5"),
+ q("numeric","A","s","10 employees take 6 days for an order. Twice the order must be finished in 5 days. How many additional employees are needed?","14",steps=["2 × 10 × 6 = 120 man-days","120 ÷ 5 = 24","24 − 10 = 14"],exp="Remember to subtract the employees already working.",check="2*10*6/5-10==14"),
+ q("true_false","I","s","True or false: if y is inversely proportional to x and x is doubled, y is halved.","True",exp="xy = k, so doubling x halves y."),
+],
+formulas=[
+ fm("Inverse proportion","x × y = k   (y = k/x)",symbols=["k: constant of proportionality"],example="y = 6 when x = 4 ⇒ k = 24 ⇒ y = 3 when x = 8",check="24/8==3"),
+ fm("Equal products","x₁y₁ = x₂y₂",example="15 men × 4 days = 20 men × 3 days",check="15*4==20*3"),
+ fm("Work","Work (man-days) = workers × days",units="man-days",f_note="First find the total work; it never changes.",s_note="Remaining work = total − done.",example="10 × 12 = 120 man-days",check="10*12==120"),
+],
+)

@@ -1,0 +1,2510 @@
+{
+ "schema_version": "1.0.0",
+ "file_type": "studybuddy_content",
+ "generated_on": "2026-12-03",
+ "subject": {
+  "subject_id": "mathematics",
+  "display_name": "Mathematics"
+ },
+ "medium": {
+  "medium_id": "en",
+  "display_name": "English"
+ },
+ "grade": {
+  "grade_id": "g11",
+  "value": 11,
+  "display_name": "Grade 11"
+ },
+ "learning_section": {
+  "section_id": "formula_bank",
+  "display_name": "Formula Bank"
+ },
+ "pathways": [
+  {
+   "pathway_id": "foundation",
+   "display_order": 1,
+   "display_name": "Foundation Pathway",
+   "display_description": "Build your confidence in Mathematics through simple explanations, practical examples and step-by-step guidance."
+  },
+  {
+   "pathway_id": "standard",
+   "display_order": 2,
+   "display_name": "Standard Pathway",
+   "display_description": "Strengthen your mathematical knowledge, practise effectively and prepare confidently for your examinations."
+  }
+ ],
+ "math_notation": "unicode_plain_text",
+ "chapters": [
+  {
+   "chapter_id": "math-g11-c01",
+   "sequence": 1,
+   "display_name": "Real Numbers",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 14
+   },
+   "subtopics": [
+    "Number sets",
+    "Rational and irrational numbers",
+    "Surds and operations on surds",
+    "Rationalising the denominator"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c01-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Product of surds",
+     "display_formula": "√a × √b = √(ab)",
+     "display_symbols": [
+      "a, b: positive numbers"
+     ],
+     "display_when_to_use": "Multiplying surds.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "√2 × √8 = 4",
+     "display_conditions": "a, b ≥ 0",
+     "display_common_mistake": "Writing √a + √b = √(a + b); the rule is for multiplying only.",
+     "pathway_notes": {
+      "foundation": "Multiply the numbers under the roots, then simplify.",
+      "standard": "Look for a perfect square in the result."
+     },
+     "verification": {
+      "_check_expression": "close(math.sqrt(16),4)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c01-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Quotient of surds",
+     "display_formula": "√a / √b = √(a/b)",
+     "display_symbols": [
+      "a, b: positive numbers (b ≠ 0)"
+     ],
+     "display_when_to_use": "Dividing surds.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "√50/√2 = 5",
+     "display_common_mistake": "Dividing the number outside by the number inside.",
+     "pathway_notes": {
+      "foundation": "Divide the numbers under the roots.",
+      "standard": "Combine with rationalising when the division does not come out exactly."
+     },
+     "verification": {
+      "_check_expression": "close(math.sqrt(50)/math.sqrt(2),5)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c01-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Simplifying a surd",
+     "display_formula": "√(k²m) = k√m",
+     "display_symbols": [
+      "k²: largest perfect-square factor",
+      "m: what is left"
+     ],
+     "display_when_to_use": "Writing a surd in its simplest form.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "√72 = 6√2",
+     "display_common_mistake": "Using a square factor that is not the largest, so the surd can still be simplified.",
+     "pathway_notes": {
+      "foundation": "Split the number into a perfect square times another number, then take the square root of the square.",
+      "standard": "Simplify each surd before adding or subtracting like surds."
+     },
+     "verification": {
+      "_check_expression": "close(math.sqrt(72),6*math.sqrt(2))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c01-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Rationalising",
+     "display_formula": "a/√b = a√b / b",
+     "display_symbols": [
+      "a: numerator",
+      "√b: surd in the denominator"
+     ],
+     "display_when_to_use": "Removing a surd from the denominator.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "6/√3 = 2√3",
+     "display_common_mistake": "Multiplying only the denominator by √b.",
+     "pathway_notes": {
+      "foundation": "Multiply top and bottom by the same surd.",
+      "standard": "Simplify the final fraction if possible."
+     },
+     "verification": {
+      "_check_expression": "close(6/math.sqrt(3),2*math.sqrt(3))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c01-fb05",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Recurring decimal to fraction",
+     "display_formula": "0.aaa... = a/9;  0.ababab... = ab/99",
+     "display_symbols": [
+      "a, b: repeating digits"
+     ],
+     "display_when_to_use": "Changing a recurring decimal into a fraction.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "0.272727... = 27/99 = 3/11",
+     "display_common_mistake": "Using 10 instead of 9 (or 100 instead of 99) as the denominator.",
+     "pathway_notes": {
+      "foundation": "One repeating digit over 9; two repeating digits over 99.",
+      "standard": "Simplify the fraction at the end."
+     },
+     "verification": {
+      "_check_expression": "close(27/99,3/11)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c02",
+   "sequence": 2,
+   "display_name": "Indices and Logarithms -I",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 15,
+    "end_page": 26
+   },
+   "subtopics": [
+    "Fractional indices",
+    "Solving equations with indices",
+    "Laws of logarithms"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c02-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Fractional index",
+     "display_formula": "a^(m/n) = (ⁿ√a)ᵐ",
+     "display_symbols": [
+      "a: base",
+      "m: power",
+      "n: root"
+     ],
+     "display_when_to_use": "Evaluating or simplifying fractional powers.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "8^(2/3) = 4",
+     "display_common_mistake": "Multiplying the base by the fraction.",
+     "pathway_notes": {
+      "foundation": "The bottom of the fraction is the root, the top is the power.",
+      "standard": "Take the root first to keep the numbers small."
+     },
+     "verification": {
+      "_check_expression": "close(8**(2/3),4)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c02-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Negative index",
+     "display_formula": "a^(−n) = 1/aⁿ",
+     "display_symbols": [
+      "a: base",
+      "n: power"
+     ],
+     "display_when_to_use": "Simplifying negative powers.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "4^(−3/2) = 1/8",
+     "display_common_mistake": "Making the answer negative; a negative index gives a reciprocal, not a negative number.",
+     "pathway_notes": {
+      "foundation": "Flip the base to make the power positive.",
+      "standard": "Combine with fractional indices: a^(−m/n) = 1/(ⁿ√a)ᵐ."
+     },
+     "verification": {
+      "_check_expression": "close(4**-1.5,1/8)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c02-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Equal bases",
+     "display_formula": "aˣ = aʸ ⇒ x = y",
+     "display_symbols": [
+      "a: base",
+      "x, y: indices"
+     ],
+     "display_when_to_use": "Solving equations with the unknown in the index.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "2ˣ = 32 ⇒ x = 5",
+     "display_conditions": "a > 0, a ≠ 1",
+     "display_common_mistake": "Equating the indices before the bases are made the same.",
+     "pathway_notes": {
+      "foundation": "Write both sides as powers of the same number.",
+      "standard": "Use index laws to combine terms on one side first."
+     },
+     "verification": {
+      "_check_expression": "2**5==32"
+     }
+    },
+    {
+     "entry_id": "math-g11-c02-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Log equations",
+     "display_formula": "logₐ P = logₐ Q ⇒ P = Q;  logₐ P = k ⇒ P = aᵏ",
+     "display_symbols": [
+      "a: base",
+      "P, Q: positive expressions",
+      "k: number"
+     ],
+     "display_when_to_use": "Solving equations containing logarithms.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "log₃ x = 2 ⇒ x = 9",
+     "display_common_mistake": "Forgetting to change log form to index form at the end.",
+     "pathway_notes": {
+      "foundation": "Make each side one log with the same base, or turn the log into a power.",
+      "standard": "Check the answer gives positive numbers inside every log."
+     },
+     "verification": {
+      "_check_expression": "3**2==9"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c03",
+   "sequence": 3,
+   "display_name": "Indices and Logarithms -II",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 27,
+    "end_page": 49
+   },
+   "subtopics": [
+    "Logarithms of numbers less than one",
+    "Antilog of negative characteristics",
+    "Simplifying with the logarithm table",
+    "Powers and roots using logarithms",
+    "Using a calculator"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c03-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Bar notation",
+     "display_formula": "lg N = n̄.m means −n + 0.m",
+     "display_symbols": [
+      "n̄: negative characteristic",
+      "m: mantissa (positive)"
+     ],
+     "display_when_to_use": "Writing logarithms of numbers less than 1.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "lg 0.0372 = 2̄.5705 = −1.4295",
+     "display_common_mistake": "Treating the mantissa as negative too.",
+     "pathway_notes": {
+      "foundation": "Only the characteristic is negative; the decimal part stays positive.",
+      "standard": "Count zeros after the decimal point: 0.0372 has characteristic 2̄."
+     },
+     "verification": {
+      "_check_expression": "abs(math.log10(0.0372)+1.4295)<0.0001"
+     }
+    },
+    {
+     "entry_id": "math-g11-c03-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Power of a number",
+     "display_formula": "lg aᵏ = k lg a",
+     "display_symbols": [
+      "a: positive number",
+      "k: power"
+     ],
+     "display_when_to_use": "Finding a power with the log table.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "lg 2⁵ = 5 × 0.3010",
+     "display_common_mistake": "Multiplying only the mantissa and not the bar characteristic.",
+     "pathway_notes": {
+      "foundation": "Multiply the log by the power, then take the antilog.",
+      "standard": "With a bar characteristic, multiply the negative and positive parts separately."
+     },
+     "verification": {
+      "_check_expression": "close(5*math.log10(2),math.log10(32))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c03-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Root of a number",
+     "display_formula": "lg ⁿ√a = (lg a)/n",
+     "display_symbols": [
+      "a: positive number",
+      "n: root"
+     ],
+     "display_when_to_use": "Finding a root with the log table.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "½ × 3̄.42 = 2̄.71",
+     "display_common_mistake": "Dividing a bar characteristic that does not divide exactly.",
+     "pathway_notes": {
+      "foundation": "Divide the log by the root number, then take the antilog.",
+      "standard": "Make the characteristic divisible first: 3̄.42 = 4̄ + 1.42."
+     },
+     "verification": {
+      "_check_expression": "close((-3+0.42)/2,-2+0.71)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c04",
+   "sequence": 4,
+   "display_name": "Surface Area of Solids",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 50,
+    "end_page": 62
+   },
+   "subtopics": [
+    "Square based right pyramid",
+    "Right circular cone",
+    "Sphere"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c04-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Square pyramid surface area",
+     "display_formula": "A = a² + 2al",
+     "display_symbols": "a = base edge, l = slant height",
+     "display_when_to_use": "Finding the total surface area of a square-based right pyramid.",
+     "display_units": "cm², m²",
+     "display_example": "a = 6, l = 5 → 96 cm²",
+     "display_common_mistake": "Using perpendicular height instead of slant height.",
+     "pathway_notes": {
+      "foundation": "Square base plus four triangles.",
+      "standard": "Find l from the vertical height with Pythagoras if needed."
+     },
+     "verification": {
+      "_check_expression": "36+2*6*5==96"
+     }
+    },
+    {
+     "entry_id": "math-g11-c04-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cone curved surface",
+     "display_formula": "A = πrl",
+     "display_symbols": "r = base radius, l = slant height",
+     "display_when_to_use": "Finding the curved surface of a cone.",
+     "display_units": "cm², m²",
+     "display_example": "r = 7, l = 10 → 220 cm²",
+     "display_common_mistake": "Using the vertical height h instead of the slant height l.",
+     "pathway_notes": {
+      "foundation": "π × radius × slant height.",
+      "standard": "A sector of radius l rolls up into this cone."
+     },
+     "verification": {
+      "_check_expression": "F(22,7)*70==220"
+     }
+    },
+    {
+     "entry_id": "math-g11-c04-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cone total surface",
+     "display_formula": "A = πr(r + l)",
+     "display_symbols": [
+      "r: base radius",
+      "l: slant height"
+     ],
+     "display_when_to_use": "Finding the total surface of a solid cone.",
+     "display_units": "cm², m²",
+     "display_example": "r = 6, l = 10 → 96π cm²",
+     "display_common_mistake": "Leaving out the circular base.",
+     "pathway_notes": {
+      "foundation": "Curved surface plus the base circle.",
+      "standard": "Factorised form πr(r + l) is quicker."
+     },
+     "verification": {
+      "_check_expression": "6*16==96"
+     }
+    },
+    {
+     "entry_id": "math-g11-c04-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Sphere surface area",
+     "display_formula": "A = 4πr²",
+     "display_symbols": [
+      "r: radius"
+     ],
+     "display_when_to_use": "Finding the surface area of a sphere.",
+     "display_units": "cm², m²",
+     "display_example": "r = 7 → 616 cm²",
+     "display_common_mistake": "Using 4/3 πr³ (volume) instead.",
+     "pathway_notes": {
+      "foundation": "Four times the area of a circle of the same radius.",
+      "standard": "Rearrange: r = √(A/(4π))."
+     },
+     "verification": {
+      "_check_expression": "4*F(22,7)*49==616"
+     }
+    },
+    {
+     "entry_id": "math-g11-c04-fb05",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Hemisphere (solid) total surface",
+     "display_formula": "A = 3πr²",
+     "display_symbols": [
+      "r: radius"
+     ],
+     "display_when_to_use": "Finding the total surface of a solid hemisphere.",
+     "display_units": "cm², m²",
+     "display_example": "r = 14 → 1848 cm²",
+     "display_common_mistake": "Using 2πr² only (that is the curved part) for a solid hemisphere.",
+     "pathway_notes": {
+      "foundation": "Curved part 2πr² plus the flat circle πr².",
+      "standard": "A hollow (open) hemisphere has area 2πr²."
+     },
+     "verification": {
+      "_check_expression": "3*F(22,7)*196==1848"
+     }
+    },
+    {
+     "entry_id": "math-g11-c04-fb06",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cone slant height",
+     "display_formula": "l = √(r² + h²)",
+     "display_symbols": [
+      "l: slant height",
+      "r: base radius",
+      "h: vertical height"
+     ],
+     "display_when_to_use": "Finding the slant height of a cone from its radius and height.",
+     "display_units": "cm, m",
+     "display_example": "r = 6, h = 8 → l = 10",
+     "display_common_mistake": "Adding r and h without squaring.",
+     "pathway_notes": {
+      "foundation": "r, h and l form a right-angled triangle with l the longest side.",
+      "standard": "Rearrange to find h = √(l² − r²)."
+     },
+     "verification": {
+      "_check_expression": "math.sqrt(100)==10"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c05",
+   "sequence": 5,
+   "display_name": "Volume of Solids",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 63,
+    "end_page": 73
+   },
+   "subtopics": [
+    "Volume of a square based right pyramid",
+    "Volume of a right circular cone",
+    "Volume of a sphere"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c05-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Pyramid volume",
+     "display_formula": "V = ⅓Ah",
+     "display_symbols": "A = base area, h = perpendicular height",
+     "display_when_to_use": "Finding the volume of a pyramid.",
+     "display_units": "cm³, m³",
+     "display_example": "A = 36, h = 10 → 120 cm³",
+     "display_common_mistake": "Forgetting the one-third.",
+     "pathway_notes": {
+      "foundation": "One-third of the prism with the same base and height.",
+      "standard": "h is the vertical height, not the slant height."
+     },
+     "verification": {
+      "_check_expression": "F(1,3)*360==120"
+     }
+    },
+    {
+     "entry_id": "math-g11-c05-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cone volume",
+     "display_formula": "V = ⅓πr²h",
+     "display_symbols": [
+      "r: base radius",
+      "h: vertical height"
+     ],
+     "display_when_to_use": "Finding the volume of a cone.",
+     "display_units": "cm³, m³",
+     "display_example": "r = 7, h = 9 → 462 cm³",
+     "display_common_mistake": "Using the slant height.",
+     "pathway_notes": {
+      "foundation": "One-third of the cylinder with the same base and height.",
+      "standard": "Rearrange: h = 3V/(πr²)."
+     },
+     "verification": {
+      "_check_expression": "F(1,3)*F(22,7)*441==462"
+     }
+    },
+    {
+     "entry_id": "math-g11-c05-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Sphere volume",
+     "display_formula": "V = 4/3 πr³",
+     "display_symbols": [
+      "r: radius"
+     ],
+     "display_when_to_use": "Finding the volume of a sphere.",
+     "display_units": "cm³, m³",
+     "display_example": "r = 3 → 36π cm³",
+     "display_common_mistake": "Squaring instead of cubing the radius.",
+     "pathway_notes": {
+      "foundation": "Cube the radius, multiply by π and by 4/3.",
+      "standard": "Rearrange: r³ = 3V/(4π); use logs to find r."
+     },
+     "verification": {
+      "_check_expression": "F(4,3)*27==36"
+     }
+    },
+    {
+     "entry_id": "math-g11-c05-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Hemisphere volume",
+     "display_formula": "V = 2/3 πr³",
+     "display_symbols": [
+      "r: radius"
+     ],
+     "display_when_to_use": "Finding the volume of a hemisphere.",
+     "display_units": "cm³, m³",
+     "display_example": "r = 3 → 18π cm³",
+     "display_common_mistake": "Using 4/3 instead of 2/3.",
+     "pathway_notes": {
+      "foundation": "Half of a sphere.",
+      "standard": "Composite solids: add the volumes of the parts."
+     },
+     "verification": {
+      "_check_expression": "F(2,3)*27==18"
+     }
+    },
+    {
+     "entry_id": "math-g11-c05-fb05",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Melting and recasting",
+     "display_formula": "Number of pieces = original volume ÷ volume of one piece",
+     "display_when_to_use": "A solid is melted and made into smaller solids, or liquid is poured into containers.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "Radius 6 → radius 2 spheres: 27",
+     "display_common_mistake": "Comparing radii or surface areas instead of volumes.",
+     "pathway_notes": {
+      "foundation": "The volume stays the same; divide the big volume by one small volume.",
+      "standard": "Cancel π and common factors before calculating."
+     },
+     "verification": {
+      "_check_expression": "216//8==27"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c06",
+   "sequence": 6,
+   "display_name": "Binomial Expressions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 74,
+    "end_page": 79
+   },
+   "subtopics": [
+    "Cube of a binomial expression"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c06-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cube of a sum",
+     "display_formula": "(a + b)³ = a³ + 3a²b + 3ab² + b³",
+     "display_symbols": [
+      "a, b: the two terms"
+     ],
+     "display_when_to_use": "Expanding the cube of a sum.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "(x + 2)³ = x³ + 6x² + 12x + 8",
+     "display_common_mistake": "Writing (a + b)³ = a³ + b³.",
+     "pathway_notes": {
+      "foundation": "Coefficients 1, 3, 3, 1; powers of a go down while powers of b go up.",
+      "standard": "Useful for cubing numbers like 21 = 20 + 1."
+     },
+     "verification": {
+      "_check_expression": "all((x+2)**3==x**3+6*x**2+12*x+8 for x in range(-3,4))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c06-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cube of a difference",
+     "display_formula": "(a − b)³ = a³ − 3a²b + 3ab² − b³",
+     "display_symbols": [
+      "a, b: the two terms"
+     ],
+     "display_when_to_use": "Expanding the cube of a difference.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "(x − 3)³ = x³ − 9x² + 27x − 27",
+     "display_common_mistake": "Getting the signs wrong; they alternate +, −, +, −.",
+     "pathway_notes": {
+      "foundation": "Same as the sum, but the signs alternate.",
+      "standard": "Replace b by −b in the sum formula."
+     },
+     "verification": {
+      "_check_expression": "all((x-3)**3==x**3-9*x**2+27*x-27 for x in range(-3,4))"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c07",
+   "sequence": 7,
+   "display_name": "Algebraic Fractions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 80,
+    "end_page": 86
+   },
+   "subtopics": [
+    "Multiplying algebraic fractions",
+    "Dividing algebraic fractions"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c07-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Adding algebraic fractions",
+     "display_formula": "a/P + b/Q: factorise, use the LCM, add the numerators",
+     "display_symbols": [
+      "a, b: numerators",
+      "P, Q: denominators"
+     ],
+     "display_when_to_use": "Adding or subtracting fractions with quadratic denominators.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "1/(x + 2) + 3/(x² − 4) = (x + 1)/(x² − 4)",
+     "display_common_mistake": "Not factorising first, giving a needlessly large denominator.",
+     "pathway_notes": {
+      "foundation": "Factorise every denominator before finding the LCM.",
+      "standard": "Simplify the final answer by cancelling common factors."
+     },
+     "verification": {
+      "_check_expression": "all(close(F(1,x+2)+F(3,x*x-4),F(x+1,x*x-4)) for x in [3,5])"
+     }
+    },
+    {
+     "entry_id": "math-g11-c07-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Dividing algebraic fractions",
+     "display_formula": "(a/b) ÷ (c/d) = (a/b) × (d/c)",
+     "display_symbols": [
+      "a, b, c, d: algebraic expressions"
+     ],
+     "display_when_to_use": "Dividing algebraic fractions.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "(x² + 5x + 6)/(x² − 4) ÷ (x + 3)/(x − 2) = 1",
+     "display_common_mistake": "Turning the first fraction upside down instead of the second.",
+     "pathway_notes": {
+      "foundation": "Keep, change to ×, flip the second fraction.",
+      "standard": "Factorise everything, then cancel factors (never terms)."
+     },
+     "verification": {
+      "_check_expression": "close(F(36+30+6,32)/F(9,4),1)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c08",
+   "sequence": 8,
+   "display_name": "Areas of Plane Figures between Parallel Lines",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 87,
+    "end_page": 105
+   },
+   "subtopics": [
+    "Parallelograms on the same base and between the same parallels",
+    "Triangles and parallelograms on the same base",
+    "Triangles on the same base and between the same parallels"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c08-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Parallelograms between parallels",
+     "display_formula": "Same base & same parallels ⇒ equal areas",
+     "display_when_to_use": "Two parallelograms share a base and lie between the same parallel lines.",
+     "display_units": "cm², m²",
+     "display_example": "Both 48 cm² on base 8 cm",
+     "display_common_mistake": "Applying it when the parallelograms are not between the same parallels.",
+     "pathway_notes": {
+      "foundation": "Same base and same height means the same area.",
+      "standard": "Give the full reason in a proof: same base, between the same parallels."
+     },
+     "verification": {
+      "_check_expression": "8*6==48"
+     }
+    },
+    {
+     "entry_id": "math-g11-c08-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Triangle and parallelogram",
+     "display_formula": "Area of triangle = ½ area of parallelogram (same base, same parallels)",
+     "display_when_to_use": "A triangle and a parallelogram share a base and lie between the same parallels.",
+     "display_units": "cm², m²",
+     "display_example": "Parallelogram 60 cm² → triangle 30 cm²",
+     "display_common_mistake": "Making the triangle equal to the whole parallelogram.",
+     "pathway_notes": {
+      "foundation": "The triangle is half the parallelogram.",
+      "standard": "Often combined with 8.3 to find areas in riders."
+     },
+     "verification": {
+      "_check_expression": "60/2==30"
+     }
+    },
+    {
+     "entry_id": "math-g11-c08-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Triangles between parallels",
+     "display_formula": "Same base & same parallels ⇒ equal areas",
+     "display_when_to_use": "Two triangles share a base and lie between the same parallels.",
+     "display_units": "cm², m²",
+     "display_common_mistake": "Using it when the third vertices are not on a line parallel to the base.",
+     "pathway_notes": {
+      "foundation": "Same base and same height means the same area.",
+      "standard": "Subtract a common part to show two other regions are equal."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c09",
+   "sequence": 9,
+   "display_name": "Percentages",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 10
+   },
+   "subtopics": [
+    "Interest on the reducing balance",
+    "Compound interest"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c09-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Reducing balance interest",
+     "display_formula": "Interest = (P/n) × n(n + 1)/2 × (monthly rate/100)",
+     "display_symbols": "P = loan, n = number of monthly instalments",
+     "display_when_to_use": "A loan is repaid in equal monthly instalments and interest is charged on the reducing balance.",
+     "display_units": "rupees",
+     "display_example": "Rs 30 000, 6 months, 18% p.a. → Rs 1575",
+     "display_common_mistake": "Charging interest on the whole loan every month.",
+     "pathway_notes": {
+      "foundation": "Interest on one month's share of the loan, times the total number of month units n(n + 1)/2.",
+      "standard": "The monthly rate is the annual rate divided by 12."
+     },
+     "verification": {
+      "_check_expression": "5000*21*F(15,1000)==1575"
+     }
+    },
+    {
+     "entry_id": "math-g11-c09-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Monthly instalment",
+     "display_formula": "(Loan + total interest) ÷ n",
+     "display_symbols": [
+      "Loan: amount borrowed",
+      "n: number of instalments"
+     ],
+     "display_when_to_use": "Finding each equal instalment on a reducing-balance loan.",
+     "display_units": "rupees",
+     "display_example": "(30 000 + 1575) ÷ 6 = Rs 5262.50",
+     "display_common_mistake": "Dividing only the loan by n and forgetting the interest.",
+     "pathway_notes": {
+      "foundation": "Loan plus interest, shared equally between the months.",
+      "standard": "Subtract any down payment from the price to find the loan."
+     },
+     "verification": {
+      "_check_expression": "close(31575/6,5262.5)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c09-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Compound amount",
+     "display_formula": "A = P(1 + r/100)ⁿ",
+     "display_symbols": [
+      "A: amount after n years",
+      "P: principal",
+      "r: annual rate (%)",
+      "n: number of years"
+     ],
+     "display_when_to_use": "Interest is added to the principal every year.",
+     "display_units": "rupees",
+     "display_example": "20 000 at 10% for 2 years → 24 200",
+     "display_common_mistake": "Using simple interest (adding the same interest each year).",
+     "pathway_notes": {
+      "foundation": "Find each year's interest on the new amount and add it on, year by year.",
+      "standard": "Compound interest = A − P."
+     },
+     "verification": {
+      "_check_expression": "close(20000*1.21,24200)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c09-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Depreciation",
+     "display_formula": "A = P(1 − r/100)ⁿ",
+     "display_symbols": [
+      "A: value after n years",
+      "P: original value",
+      "r: rate of depreciation (%)",
+      "n: number of years"
+     ],
+     "display_when_to_use": "A value goes down by the same percentage every year.",
+     "display_units": "rupees",
+     "display_example": "500 000 at 20% for 3 years → 256 000",
+     "display_common_mistake": "Taking the same amount off each year.",
+     "pathway_notes": {
+      "foundation": "Take r% off the current value each year.",
+      "standard": "Same as compound interest with a minus sign."
+     },
+     "verification": {
+      "_check_expression": "close(500000*0.512,256000)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c10",
+   "sequence": 10,
+   "display_name": "Share Market",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 11,
+    "end_page": 21
+   },
+   "subtopics": [
+    "Shares and dividends",
+    "Trading in the stock market"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c10-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Number of shares",
+     "display_formula": "Shares = investment ÷ market price",
+     "display_symbols": [
+      "investment: money spent",
+      "market price: price of one share"
+     ],
+     "display_when_to_use": "Finding how many shares are bought.",
+     "display_units": "shares",
+     "display_example": "Rs 45 000 at Rs 30 → 1500 shares",
+     "display_common_mistake": "Dividing by the dividend instead of the market price.",
+     "pathway_notes": {
+      "foundation": "Money divided by the price of one share.",
+      "standard": "Brokerage, if given, is added to the cost."
+     },
+     "verification": {
+      "_check_expression": "45000/30==1500"
+     }
+    },
+    {
+     "entry_id": "math-g11-c10-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Annual income",
+     "display_formula": "Income = shares × dividend per share",
+     "display_symbols": [
+      "shares: number held",
+      "dividend per share: paid each year"
+     ],
+     "display_when_to_use": "Finding the yearly dividend income.",
+     "display_units": "rupees",
+     "display_example": "400 × Rs 2.50 = Rs 1000",
+     "display_common_mistake": "Multiplying the investment by the dividend.",
+     "pathway_notes": {
+      "foundation": "Each share earns the dividend.",
+      "standard": "Over several years, multiply by the number of years."
+     },
+     "verification": {
+      "_check_expression": "400*2.5==1000"
+     }
+    },
+    {
+     "entry_id": "math-g11-c10-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Return on investment",
+     "display_formula": "Return % = income ÷ investment × 100",
+     "display_symbols": [
+      "income: annual dividend",
+      "investment: money spent"
+     ],
+     "display_when_to_use": "Comparing a share investment with a bank or another company.",
+     "display_units": "percent",
+     "display_example": "2700/45 000 → 6%",
+     "display_common_mistake": "Dividing by the number of shares instead of the investment.",
+     "pathway_notes": {
+      "foundation": "Income as a percentage of the money invested.",
+      "standard": "Equivalent to dividend per share ÷ market price × 100."
+     },
+     "verification": {
+      "_check_expression": "close(2700/45000*100,6)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c10-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Capital gain",
+     "display_formula": "Gain = shares × (selling price − buying price)",
+     "display_symbols": [
+      "shares: number sold",
+      "selling price, buying price: per share"
+     ],
+     "display_when_to_use": "Shares are sold at a different price from the price paid.",
+     "display_units": "rupees",
+     "display_example": "600 × (26 − 20) = Rs 3600",
+     "display_common_mistake": "Including dividends in the capital gain.",
+     "pathway_notes": {
+      "foundation": "Profit on each share times the number of shares.",
+      "standard": "Total return = capital gain + dividends received."
+     },
+     "verification": {
+      "_check_expression": "600*6==3600"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c11",
+   "sequence": 11,
+   "display_name": "The Midpoint Theorem",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 22,
+    "end_page": 34
+   },
+   "subtopics": [
+    "The midpoint theorem",
+    "Converse of the midpoint theorem"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c11-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Midpoint theorem",
+     "display_formula": "PQ ∥ BC and PQ = ½BC",
+     "display_symbols": [
+      "P, Q: midpoints of AB and AC",
+      "BC: third side"
+     ],
+     "display_when_to_use": "A line joins the midpoints of two sides of a triangle.",
+     "display_units": "cm, m",
+     "display_example": "BC = 14 cm → PQ = 7 cm",
+     "display_conditions": "P, Q midpoints of AB, AC",
+     "display_common_mistake": "Using it when P or Q is not a midpoint.",
+     "pathway_notes": {
+      "foundation": "The midpoint line is parallel to the third side and half as long.",
+      "standard": "Repeated use gives the medial triangle with half the perimeter."
+     },
+     "verification": {
+      "_check_expression": "14/2==7"
+     }
+    },
+    {
+     "entry_id": "math-g11-c11-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Converse of the midpoint theorem",
+     "display_formula": "Line through midpoint of AB, parallel to BC, bisects AC",
+     "display_when_to_use": "A line through a midpoint is parallel to another side.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Using it without the parallel condition.",
+     "pathway_notes": {
+      "foundation": "Start at a midpoint, go parallel to a side, and you reach the other midpoint.",
+      "standard": "Used to prove a point is a midpoint."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c12",
+   "sequence": 12,
+   "display_name": "Graphs",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 35,
+    "end_page": 56
+   },
+   "subtopics": [
+    "Solving simultaneous equations graphically",
+    "Graphs of y = axÂ² + bx + c",
+    "Turning point, axis of symmetry and roots",
+    "Increasing and decreasing intervals"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c12-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Axis of symmetry",
+     "display_formula": "x = −b/(2a)",
+     "display_symbols": [
+      "a: coefficient of x²",
+      "b: coefficient of x"
+     ],
+     "display_when_to_use": "Finding the line of symmetry of a parabola.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "y = x² − 2x − 3 → x = 1",
+     "display_common_mistake": "Leaving out the minus sign.",
+     "pathway_notes": {
+      "foundation": "The axis is halfway between the two roots.",
+      "standard": "Read it from the table: it lies midway between equal y-values."
+     },
+     "verification": {
+      "_check_expression": "2/2==1"
+     }
+    },
+    {
+     "entry_id": "math-g11-c12-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Turning point",
+     "display_formula": "(−b/(2a), value of y there);  y = a(x − h)² + k → (h, k)",
+     "display_symbols": [
+      "(h, k): turning point",
+      "a: coefficient of x²"
+     ],
+     "display_when_to_use": "Finding the maximum or minimum point of a quadratic graph.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "(1, −4)",
+     "display_common_mistake": "Writing (−h, k) for y = a(x − h)² + k.",
+     "pathway_notes": {
+      "foundation": "Find x on the axis of symmetry, then work out y.",
+      "standard": "a > 0 gives a minimum; a < 0 gives a maximum."
+     },
+     "verification": {
+      "_check_expression": "1-2-3==-4"
+     }
+    },
+    {
+     "entry_id": "math-g11-c12-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Graphical solution",
+     "display_formula": "Intersection of the two graphs gives the solution",
+     "display_when_to_use": "Solving simultaneous equations by drawing their graphs.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "y = x + 1, y = 5 − x → (2, 3)",
+     "display_common_mistake": "Reading only the x-value of the crossing point.",
+     "pathway_notes": {
+      "foundation": "Both coordinates of the crossing point are the answer.",
+      "standard": "Roots of a quadratic are where its graph crosses y = 0."
+     },
+     "verification": {
+      "_check_expression": "2+1==5-2"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c13",
+   "sequence": 13,
+   "display_name": "Equations",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 57,
+    "end_page": 75
+   },
+   "subtopics": [
+    "Simultaneous equations with fractional coefficients",
+    "Quadratic equations by factoring",
+    "Completing the square",
+    "The quadratic formula"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c13-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Quadratic formula",
+     "display_formula": "x = [−b ± √(b² − 4ac)] / (2a)",
+     "display_symbols": "a, b, c from ax² + bx + c = 0",
+     "display_when_to_use": "Solving any quadratic equation, especially one that does not factorise.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "x² + 4x − 2 = 0 → x = −2 ± √6",
+     "display_conditions": "a ≠ 0",
+     "display_common_mistake": "Writing −b² instead of b², or dividing only √(…) by 2a.",
+     "pathway_notes": {
+      "foundation": "Write a, b and c first, then substitute carefully.",
+      "standard": "If b² − 4ac < 0 there are no real roots."
+     },
+     "verification": {
+      "_check_expression": "close((-2+math.sqrt(6))**2+4*(-2+math.sqrt(6))-2,0)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c13-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Completing the square",
+     "display_formula": "x² + bx = (x + b/2)² − (b/2)²",
+     "display_symbols": [
+      "b: coefficient of x"
+     ],
+     "display_when_to_use": "Solving a quadratic by completing the square, or finding its turning point.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "x² + 6x = (x + 3)² − 9",
+     "display_common_mistake": "Forgetting to subtract (b/2)².",
+     "pathway_notes": {
+      "foundation": "Halve the x coefficient, square it, add and take away.",
+      "standard": "Divide by a first if the x² coefficient is not 1."
+     },
+     "verification": {
+      "_check_expression": "all(x*x+6*x==(x+3)**2-9 for x in range(-3,4))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c13-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "rule",
+     "display_name": "Zero product rule",
+     "display_formula": "ab = 0 ⇒ a = 0 or b = 0",
+     "display_symbols": [
+      "a, b: factors"
+     ],
+     "display_when_to_use": "Solving a factorised quadratic equation.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Dividing both sides by a bracket and losing a root.",
+     "pathway_notes": {
+      "foundation": "Set each bracket to zero.",
+      "standard": "Make one side zero before factorising."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c14",
+   "sequence": 14,
+   "display_name": "Equiangular Triangles",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 76,
+    "end_page": 99
+   },
+   "subtopics": [
+    "Line parallel to a side divides the other sides proportionally",
+    "The converse theorem",
+    "Equiangular and similar triangles",
+    "Proving riders"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c14-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Equiangular triangles",
+     "display_formula": "AB/PQ = BC/QR = AC/PR",
+     "display_when_to_use": "Two triangles have the same three angles.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "AB = 6, PQ = 9, BC = 8 → QR = 12",
+     "display_conditions": "∠A = ∠P, ∠B = ∠Q, ∠C = ∠R",
+     "display_common_mistake": "Pairing sides that are not opposite equal angles.",
+     "pathway_notes": {
+      "foundation": "Match the sides that sit opposite equal angles, then set up equal ratios.",
+      "standard": "Write the triangles in corresponding order first."
+     },
+     "verification": {
+      "_check_expression": "F(9,6)*8==12"
+     }
+    },
+    {
+     "entry_id": "math-g11-c14-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Parallel line in a triangle",
+     "display_formula": "DE ∥ BC ⇒ AD/DB = AE/EC",
+     "display_symbols": [
+      "D, E: points on AB and AC",
+      "DE: line parallel to BC"
+     ],
+     "display_when_to_use": "A line parallel to one side of a triangle cuts the other two sides.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "3/6 = 4/8",
+     "display_common_mistake": "Using AD/AB = AE/EC (mixing part and whole).",
+     "pathway_notes": {
+      "foundation": "The parallel line cuts both sides in the same ratio.",
+      "standard": "Converse: if the ratios are equal, DE ∥ BC."
+     },
+     "verification": {
+      "_check_expression": "F(3,6)==F(4,8)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c15",
+   "sequence": 15,
+   "display_name": "Data representation and Interpretation",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 100,
+    "end_page": 121
+   },
+   "subtopics": [
+    "Histograms of grouped data",
+    "Frequency polygons",
+    "Cumulative frequency curves",
+    "Quartiles and interquartile range"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c15-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Class midpoint",
+     "display_formula": "(lower limit + upper limit) ÷ 2",
+     "display_when_to_use": "Plotting a frequency polygon or estimating with grouped data.",
+     "display_units": "Same units as the data.",
+     "display_example": "30–40 → 35",
+     "display_common_mistake": "Using the class width instead of the middle.",
+     "pathway_notes": {
+      "foundation": "Add the limits and halve.",
+      "standard": "Plot frequency polygons at these midpoints."
+     },
+     "verification": {
+      "_check_expression": "(30+40)/2==35"
+     }
+    },
+    {
+     "entry_id": "math-g11-c15-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Frequency density",
+     "display_formula": "Bar height = frequency ÷ (class width ÷ standard width)",
+     "display_when_to_use": "Drawing a histogram with unequal class widths.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "20–40, f = 18, standard 10 → 9",
+     "display_common_mistake": "Using the frequency as the bar height when the classes have different widths.",
+     "pathway_notes": {
+      "foundation": "Wider classes get shorter bars so that area shows frequency.",
+      "standard": "Choose the most common width as the standard width."
+     },
+     "verification": {
+      "_check_expression": "18/2==9"
+     }
+    },
+    {
+     "entry_id": "math-g11-c15-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Quartile positions",
+     "display_formula": "Q₁: n/4;  median: n/2;  Q₃: 3n/4",
+     "display_symbols": [
+      "n: total frequency",
+      "Q₁, Q₃: lower and upper quartiles"
+     ],
+     "display_when_to_use": "Finding quartiles from a cumulative frequency curve.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "n = 80 → 20, 40, 60",
+     "display_common_mistake": "Using (n + 1)/4 on a curve; for large grouped data use n/4.",
+     "pathway_notes": {
+      "foundation": "Go across from n/4, n/2 and 3n/4 on the cumulative frequency axis.",
+      "standard": "For small lists of data use positions (n + 1)/4 and 3(n + 1)/4."
+     },
+     "verification": {
+      "_check_expression": "80/4==20"
+     }
+    },
+    {
+     "entry_id": "math-g11-c15-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Interquartile range",
+     "display_formula": "IQR = Q₃ − Q₁",
+     "display_symbols": [
+      "Q₁: lower quartile",
+      "Q₃: upper quartile"
+     ],
+     "display_when_to_use": "Measuring the spread of the middle half of the data.",
+     "display_units": "Same units as the data.",
+     "display_example": "34 − 18 = 16",
+     "display_common_mistake": "Subtracting the positions instead of the values.",
+     "pathway_notes": {
+      "foundation": "Upper quartile value minus lower quartile value.",
+      "standard": "Not affected by extreme values, unlike the range."
+     },
+     "verification": {
+      "_check_expression": "34-18==16"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c16",
+   "sequence": 16,
+   "display_name": "Geometric Progressions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 122,
+    "end_page": 136
+   },
+   "subtopics": [
+    "Identifying geometric progressions",
+    "The nth term Tn = arâ¿â»Â¹",
+    "Sum of the first n terms",
+    "Problem solving"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c16-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "nth term of a GP",
+     "display_formula": "Tₙ = arⁿ⁻¹",
+     "display_symbols": "a = first term, r = common ratio",
+     "display_when_to_use": "Finding a term of a GP or which term has a given value.",
+     "display_units": "Same units as the terms.",
+     "display_example": "2, 6, 18, ... → T₆ = 486",
+     "display_common_mistake": "Using rⁿ instead of rⁿ⁻¹.",
+     "pathway_notes": {
+      "foundation": "Start at a and multiply by r (n − 1) times.",
+      "standard": "To find n, write both sides as powers of r."
+     },
+     "verification": {
+      "_check_expression": "2*3**5==486"
+     }
+    },
+    {
+     "entry_id": "math-g11-c16-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Sum of a GP",
+     "display_formula": "Sₙ = a(rⁿ − 1)/(r − 1)",
+     "display_symbols": [
+      "a: first term",
+      "r: common ratio (r ≠ 1)",
+      "n: number of terms"
+     ],
+     "display_when_to_use": "Adding the first n terms of a GP.",
+     "display_units": "Same units as the terms.",
+     "display_example": "3, 6, 12, ... → S₅ = 93",
+     "display_conditions": "r ≠ 1",
+     "display_common_mistake": "Using it with r = 1, or mixing rⁿ with rⁿ⁻¹.",
+     "pathway_notes": {
+      "foundation": "Substitute a, r and n; work out rⁿ first.",
+      "standard": "For r < 1 use Sₙ = a(1 − rⁿ)/(1 − r)."
+     },
+     "verification": {
+      "_check_expression": "3*(2**5-1)==93"
+     }
+    },
+    {
+     "entry_id": "math-g11-c16-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Common ratio",
+     "display_formula": "r = Tₙ₊₁ ÷ Tₙ",
+     "display_symbols": [
+      "r: common ratio",
+      "Tₙ: nth term"
+     ],
+     "display_when_to_use": "Checking a sequence is a GP, or finding r.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "4, 12 → 3",
+     "display_common_mistake": "Subtracting terms (that gives the AP difference).",
+     "pathway_notes": {
+      "foundation": "Divide a term by the one before it.",
+      "standard": "r can be negative or a fraction."
+     },
+     "verification": {
+      "_check_expression": "12/4==3"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c17",
+   "sequence": 17,
+   "display_name": "Pythagoras' Theorem",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 11
+   },
+   "subtopics": [
+    "Pythagoras' theorem",
+    "Further applications",
+    "Pythagorean triples"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c17-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Pythagoras' theorem",
+     "display_formula": "a² + b² = c²",
+     "display_symbols": "c = hypotenuse",
+     "display_when_to_use": "Two sides of a right-angled triangle are known.",
+     "display_units": "cm, m",
+     "display_example": "6, 8 → 10",
+     "display_common_mistake": "Adding squares when finding a shorter side.",
+     "pathway_notes": {
+      "foundation": "Square the two short sides, add, then take the square root.",
+      "standard": "For a shorter side: a = √(c² − b²)."
+     },
+     "verification": {
+      "_check_expression": "36+64==100"
+     }
+    },
+    {
+     "entry_id": "math-g11-c17-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Diagonal of a rectangle",
+     "display_formula": "d = √(l² + w²)",
+     "display_symbols": [
+      "d: diagonal",
+      "l: length",
+      "w: width"
+     ],
+     "display_when_to_use": "Finding the diagonal of a rectangle.",
+     "display_units": "cm, m",
+     "display_example": "9 × 12 → 15",
+     "display_common_mistake": "Adding the length and width.",
+     "pathway_notes": {
+      "foundation": "The diagonal is the hypotenuse of a right-angled triangle.",
+      "standard": "Rearrange to find a side from the diagonal."
+     },
+     "verification": {
+      "_check_expression": "math.sqrt(81+144)==15"
+     }
+    },
+    {
+     "entry_id": "math-g11-c17-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Space diagonal of a cuboid",
+     "display_formula": "d = √(l² + w² + h²)",
+     "display_symbols": [
+      "d: space diagonal",
+      "l, w, h: length, width, height"
+     ],
+     "display_when_to_use": "Finding the longest straight line inside a cuboid.",
+     "display_units": "cm, m",
+     "display_example": "3 × 4 × 12 → 13",
+     "display_common_mistake": "Using only two of the three dimensions.",
+     "pathway_notes": {
+      "foundation": "Use Pythagoras twice: across the base, then up.",
+      "standard": "A cube of side a has space diagonal a√3."
+     },
+     "verification": {
+      "_check_expression": "math.sqrt(169)==13"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c18",
+   "sequence": 18,
+   "display_name": "Trigonometry",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 12,
+    "end_page": 41
+   },
+   "subtopics": [
+    "Sine, cosine and tangent",
+    "Special angles",
+    "Trigonometric tables",
+    "Angles of elevation and depression",
+    "Angles in a horizontal plane (bearings)"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c18-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Sine",
+     "display_formula": "sin θ = opposite/hypotenuse",
+     "display_symbols": [
+      "θ: the angle",
+      "opposite: side facing θ",
+      "hypotenuse: longest side"
+     ],
+     "display_when_to_use": "Opposite side and hypotenuse are involved.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "3–4–5: sin θ = 3/5",
+     "display_common_mistake": "Using the side next to θ as the opposite side.",
+     "pathway_notes": {
+      "foundation": "SOH: sine = opposite over hypotenuse.",
+      "standard": "sin θ is never more than 1."
+     },
+     "verification": {
+      "_check_expression": "F(3,5)==F(6,10)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c18-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Cosine",
+     "display_formula": "cos θ = adjacent/hypotenuse",
+     "display_symbols": [
+      "θ: the angle",
+      "adjacent: side next to θ (not the hypotenuse)",
+      "hypotenuse: longest side"
+     ],
+     "display_when_to_use": "Adjacent side and hypotenuse are involved.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "cos 60° = ½",
+     "display_common_mistake": "Using the hypotenuse as the adjacent side.",
+     "pathway_notes": {
+      "foundation": "CAH: cosine = adjacent over hypotenuse.",
+      "standard": "Rearrange: adjacent = hypotenuse × cos θ."
+     },
+     "verification": {
+      "_check_expression": "close(math.cos(math.radians(60)),0.5)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c18-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Tangent",
+     "display_formula": "tan θ = opposite/adjacent",
+     "display_symbols": [
+      "θ: the angle",
+      "opposite, adjacent: the two shorter sides"
+     ],
+     "display_when_to_use": "Only the two shorter sides are involved.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "tan 45° = 1",
+     "display_common_mistake": "Putting adjacent over opposite.",
+     "pathway_notes": {
+      "foundation": "TOA: tangent = opposite over adjacent.",
+      "standard": "Used for heights and distances with angles of elevation."
+     },
+     "verification": {
+      "_check_expression": "close(math.tan(math.radians(45)),1)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c18-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "table",
+     "display_name": "Special angles",
+     "display_formula": "sin 30° = cos 60° = ½;  sin 60° = cos 30° = √3/2;  tan 30° = 1/√3;  tan 60° = √3",
+     "display_when_to_use": "Exact values are needed without the table.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Swapping the values of sin 30° and sin 60°.",
+     "pathway_notes": {
+      "foundation": "Draw the half-equilateral triangle (sides 1, √3, 2) to remember them.",
+      "standard": "tan 45° = 1 from the isosceles right-angled triangle."
+     },
+     "verification": {
+      "_check_expression": "close(math.tan(math.radians(60)),math.sqrt(3))"
+     }
+    },
+    {
+     "entry_id": "math-g11-c18-fb05",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Height from elevation",
+     "display_formula": "h = d × tan θ",
+     "display_symbols": [
+      "h: height",
+      "d: horizontal distance",
+      "θ: angle of elevation"
+     ],
+     "display_when_to_use": "Finding a height from a distance and an angle of elevation.",
+     "display_units": "m",
+     "display_example": "50 m at 40° → 42.0 m",
+     "display_common_mistake": "Using sin or cos when the horizontal distance is given.",
+     "pathway_notes": {
+      "foundation": "Height = distance × tan of the angle.",
+      "standard": "Add the observer's eye height if it is given."
+     },
+     "verification": {
+      "_check_expression": "close(50*0.8391,41.955)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c19",
+   "sequence": 19,
+   "display_name": "Matrices",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 42,
+    "end_page": 56
+   },
+   "subtopics": [
+    "Introducing matrices",
+    "Addition and subtraction",
+    "Multiplying by a number",
+    "Multiplying two matrices"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c19-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "definition",
+     "display_name": "Order of a matrix",
+     "display_formula": "rows × columns",
+     "display_when_to_use": "Describing the size of a matrix, or checking whether two matrices can be added or multiplied.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "2 rows, 3 columns → 2 × 3",
+     "display_common_mistake": "Writing columns × rows.",
+     "pathway_notes": {
+      "foundation": "Count rows (across) first, then columns (down).",
+      "standard": "AB exists only when the columns of A equal the rows of B."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    },
+    {
+     "entry_id": "math-g11-c19-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Matrix product (2 × 2)",
+     "display_formula": "[a b; c d][e f; g h] = [ae + bg  af + bh; ce + dg  cf + dh]",
+     "display_symbols": [
+      "a to h: elements"
+     ],
+     "display_when_to_use": "Multiplying two matrices.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "[1 2; 3 0][2 1; 1 4] = [4 9; 6 3]",
+     "display_conditions": "Columns of first = rows of second",
+     "display_common_mistake": "Multiplying matching positions (element by element).",
+     "pathway_notes": {
+      "foundation": "Each answer element is a row of the first times a column of the second, added up.",
+      "standard": "Order matters: AB is usually not BA."
+     },
+     "verification": {
+      "_check_expression": "[1*2+2*1,1*1+2*4]==[4,9]"
+     }
+    },
+    {
+     "entry_id": "math-g11-c19-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Scalar multiple",
+     "display_formula": "kA: multiply every element by k",
+     "display_symbols": [
+      "k: number",
+      "A: matrix"
+     ],
+     "display_when_to_use": "Multiplying a matrix by a number.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "3[1 −2; 0 4] = [3 −6; 0 12]",
+     "display_common_mistake": "Multiplying only the first row or column.",
+     "pathway_notes": {
+      "foundation": "Every element is multiplied by k.",
+      "standard": "Used in equations such as 2A + B = C."
+     },
+     "verification": {
+      "_check_expression": "3*-2==-6"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c20",
+   "sequence": 20,
+   "display_name": "Inequalities",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 57,
+    "end_page": 62
+   },
+   "subtopics": [
+    "Solving ax + b < cx + d",
+    "Problems using inequalities"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c20-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "rule",
+     "display_name": "Reversing the sign",
+     "display_formula": "Multiply or divide by a negative ⇒ reverse the inequality",
+     "display_when_to_use": "Solving an inequality where you multiply or divide by a negative.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "−2x > 6 ⇒ x < −3",
+     "display_common_mistake": "Forgetting to reverse the sign.",
+     "pathway_notes": {
+      "foundation": "Negative multiplier, flip the sign.",
+      "standard": "Collect x terms on the side where they stay positive to avoid this."
+     },
+     "verification": {
+      "_check_expression": "-2*-4>6"
+     }
+    },
+    {
+     "entry_id": "math-g11-c20-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "rule",
+     "display_name": "Boundary lines",
+     "display_formula": "< or > → dashed line;  ≤ or ≥ → solid line",
+     "display_when_to_use": "Drawing the boundary of an inequality region.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Drawing a solid line for < or >.",
+     "pathway_notes": {
+      "foundation": "Dashed: the line is not included; solid: it is.",
+      "standard": "Shade the region that satisfies all the inequalities together."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    },
+    {
+     "entry_id": "math-g11-c20-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Test point method",
+     "display_formula": "Substitute a point (often (0, 0)); if true, shade that side",
+     "display_when_to_use": "Deciding which side of a boundary line to shade.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "y ≥ x + 1: (0, 0) gives 0 ≥ 1, false",
+     "display_common_mistake": "Testing a point that lies on the line.",
+     "pathway_notes": {
+      "foundation": "Put the test point in; if it is true, its side is the region.",
+      "standard": "Use (1, 0) or (0, 1) if the line passes through (0, 0)."
+     },
+     "verification": {
+      "_check_expression": "not (0>=1)"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c21",
+   "sequence": 21,
+   "display_name": "Cyclic Quadrilaterals",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 63,
+    "end_page": 78
+   },
+   "subtopics": [
+    "Opposite angles are supplementary",
+    "Exterior angle equals interior opposite angle",
+    "Converse theorems"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c21-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Opposite angles",
+     "display_formula": "∠A + ∠C = 180°,  ∠B + ∠D = 180°",
+     "display_when_to_use": "Two opposite angles of a cyclic quadrilateral are involved.",
+     "display_units": "degrees",
+     "display_example": "∠A = 75° → ∠C = 105°",
+     "display_common_mistake": "Making opposite angles equal (that is a parallelogram).",
+     "pathway_notes": {
+      "foundation": "Opposite angles add up to 180°.",
+      "standard": "Converse: if opposite angles add to 180°, the points lie on a circle."
+     },
+     "verification": {
+      "_check_expression": "180-75==105"
+     }
+    },
+    {
+     "entry_id": "math-g11-c21-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Exterior angle",
+     "display_formula": "Exterior angle = interior opposite angle",
+     "display_when_to_use": "A side of a cyclic quadrilateral is produced.",
+     "display_units": "degrees",
+     "display_example": "∠SPQ = 82° → ∠SRT = 82°",
+     "display_common_mistake": "Using the interior angle next to it instead of the opposite one.",
+     "pathway_notes": {
+      "foundation": "The outside angle equals the inside angle at the opposite corner.",
+      "standard": "Follows from the opposite-angles theorem."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c22",
+   "sequence": 22,
+   "display_name": "Tangents",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 79,
+    "end_page": 100
+   },
+   "subtopics": [
+    "Tangent perpendicular to the radius",
+    "Tangents from an external point",
+    "Angles in the alternate segment"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c22-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Tangent ⊥ radius",
+     "display_formula": "∠OTP = 90°",
+     "display_symbols": [
+      "O: centre",
+      "T: point of contact",
+      "P: point on the tangent"
+     ],
+     "display_when_to_use": "A radius meets a tangent at the point of contact.",
+     "display_units": "degrees",
+     "display_example": "OT = 5, OP = 13 → PT = 12",
+     "display_common_mistake": "Putting the right angle at the external point.",
+     "pathway_notes": {
+      "foundation": "Radius and tangent meet at 90°, so use Pythagoras.",
+      "standard": "A line through the centre perpendicular to a tangent passes through the point of contact."
+     },
+     "verification": {
+      "_check_expression": "math.sqrt(144)==12"
+     }
+    },
+    {
+     "entry_id": "math-g11-c22-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Equal tangents",
+     "display_formula": "PA = PB from an external point P",
+     "display_symbols": [
+      "P: external point",
+      "A, B: points of contact"
+     ],
+     "display_when_to_use": "Two tangents are drawn from the same outside point.",
+     "display_units": "cm, m",
+     "display_common_mistake": "Making the tangent equal to the distance to the centre.",
+     "pathway_notes": {
+      "foundation": "The two tangent lengths are equal.",
+      "standard": "OP also bisects the angle between the tangents."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    },
+    {
+     "entry_id": "math-g11-c22-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "theorem",
+     "display_name": "Alternate segment theorem",
+     "display_formula": "Tangent–chord angle = angle in the alternate segment",
+     "display_when_to_use": "An angle between a tangent and a chord is involved.",
+     "display_units": "degrees",
+     "display_common_mistake": "Using the angle in the same segment as the tangent angle.",
+     "pathway_notes": {
+      "foundation": "The angle between tangent and chord equals the angle on the circle on the other side of the chord.",
+      "standard": "State the reason: angle in the alternate segment."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c23",
+   "sequence": 23,
+   "display_name": "Constructions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 101,
+    "end_page": 116
+   },
+   "subtopics": [
+    "Constructions with lines and angles",
+    "Circumcircle, incircle and excircles",
+    "Tangents to a circle"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c23-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Tangent length from an external point",
+     "display_formula": "PT = √(OP² − r²)",
+     "display_symbols": [
+      "P: external point",
+      "O: centre",
+      "r: radius",
+      "T: point of contact"
+     ],
+     "display_when_to_use": "Calculating a tangent length to check a construction.",
+     "display_units": "cm, m",
+     "display_example": "OP = 13, r = 5 → 12",
+     "display_common_mistake": "Adding r² instead of subtracting.",
+     "pathway_notes": {
+      "foundation": "Right angle at T, so PT² = OP² − r².",
+      "standard": "Construct the tangent with a circle on OP as diameter."
+     },
+     "verification": {
+      "_check_expression": "math.sqrt(169-25)==12"
+     }
+    },
+    {
+     "entry_id": "math-g11-c23-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Circumcentre",
+     "display_formula": "Intersection of perpendicular bisectors of the sides",
+     "display_when_to_use": "Constructing the circle through all three vertices of a triangle.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Using angle bisectors (those give the incentre).",
+     "pathway_notes": {
+      "foundation": "Bisect two sides at right angles; where they cross is the centre.",
+      "standard": "The radius is the distance from the centre to any vertex."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    },
+    {
+     "entry_id": "math-g11-c23-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "method",
+     "display_name": "Incentre",
+     "display_formula": "Intersection of the angle bisectors",
+     "display_when_to_use": "Constructing the circle that touches all three sides of a triangle.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_common_mistake": "Using the distance to a vertex as the radius.",
+     "pathway_notes": {
+      "foundation": "Bisect two angles; where they cross is the centre.",
+      "standard": "The radius is the perpendicular distance to a side."
+     },
+     "verification": {
+      "_check_expression": null
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c24",
+   "sequence": 24,
+   "display_name": "Sets",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 117,
+    "end_page": 127
+   },
+   "subtopics": [
+    "Regions in a Venn diagram with three sets",
+    "Problems using Venn diagrams"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c24-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Union of three sets",
+     "display_formula": "n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(A ∩ C) + n(A ∩ B ∩ C)",
+     "display_when_to_use": "Counting elements in at least one of three sets.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "53 − 18 + 2 = 37",
+     "display_common_mistake": "Forgetting to add back the triple overlap.",
+     "pathway_notes": {
+      "foundation": "Usually easier to fill a Venn diagram from the centre outwards.",
+      "standard": "Add singles, subtract pairs, add the triple."
+     },
+     "verification": {
+      "_check_expression": "20+18+15-7-6-5+2==37"
+     }
+    },
+    {
+     "entry_id": "math-g11-c24-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Two-only region",
+     "display_formula": "n(A ∩ B ∩ C′) = n(A ∩ B) − n(A ∩ B ∩ C)",
+     "display_symbols": [
+      "C′: not in C"
+     ],
+     "display_when_to_use": "Counting elements in exactly two of the sets.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "12 − 5 = 7",
+     "display_common_mistake": "Using the whole pair overlap as 'only these two'.",
+     "pathway_notes": {
+      "foundation": "Take the centre region away from the pair overlap.",
+      "standard": "Fill the centre first, then the two-only regions."
+     },
+     "verification": {
+      "_check_expression": "12-5==7"
+     }
+    },
+    {
+     "entry_id": "math-g11-c24-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Outside region",
+     "display_formula": "n((A ∪ B ∪ C)′) = n(ε) − n(A ∪ B ∪ C)",
+     "display_symbols": [
+      "ε: universal set"
+     ],
+     "display_when_to_use": "Counting elements in none of the sets.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "50 − 37 = 13",
+     "display_common_mistake": "Subtracting n(A) + n(B) + n(C) directly from ε.",
+     "pathway_notes": {
+      "foundation": "Everything minus what is inside the circles.",
+      "standard": "Find n(A ∪ B ∪ C) by adding the regions."
+     },
+     "verification": {
+      "_check_expression": "50-37==13"
+     }
+    }
+   ]
+  },
+  {
+   "chapter_id": "math-g11-c25",
+   "sequence": 25,
+   "display_name": "Probability",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 128,
+    "end_page": 143
+   },
+   "subtopics": [
+    "Independent and dependent events",
+    "Solving problems using a grid",
+    "Solving problems using tree diagrams"
+   ],
+   "entries": [
+    {
+     "entry_id": "math-g11-c25-fb01",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Independent events",
+     "display_formula": "P(A and B) = P(A) × P(B)",
+     "display_symbols": [
+      "A, B: independent events"
+     ],
+     "display_when_to_use": "One event does not affect the other.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "3/5 × 3/5 = 9/25",
+     "display_common_mistake": "Adding instead of multiplying.",
+     "pathway_notes": {
+      "foundation": "'And' means multiply.",
+      "standard": "Draw a grid or tree to check."
+     },
+     "verification": {
+      "_check_expression": "F(3,5)**2==F(9,25)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c25-fb02",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Mutually exclusive events",
+     "display_formula": "P(A or B) = P(A) + P(B)",
+     "display_symbols": [
+      "A, B: events that cannot happen together"
+     ],
+     "display_when_to_use": "Finding the probability of one event or another that cannot both happen.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "6/25 + 6/25 = 12/25",
+     "display_common_mistake": "Adding when the events can happen together (then subtract the overlap).",
+     "pathway_notes": {
+      "foundation": "'Or' with no overlap means add.",
+      "standard": "Add the probabilities of the separate paths on a tree."
+     },
+     "verification": {
+      "_check_expression": "F(6,25)*2==F(12,25)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c25-fb03",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Dependent events",
+     "display_formula": "P(A then B) = P(A) × P(B | A happened)",
+     "display_symbols": [
+      "P(B | A happened): probability of B after A has happened"
+     ],
+     "display_when_to_use": "Items are taken without replacement.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "3/5 × 2/4 = 3/10",
+     "display_common_mistake": "Keeping the same denominator for the second draw.",
+     "pathway_notes": {
+      "foundation": "After the first draw, one fewer item is left in the bag.",
+      "standard": "Change both the numerator and the denominator as needed on the second branch."
+     },
+     "verification": {
+      "_check_expression": "F(3,5)*F(2,4)==F(3,10)"
+     }
+    },
+    {
+     "entry_id": "math-g11-c25-fb04",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "entry_type": "formula",
+     "display_name": "Complement",
+     "display_formula": "P(not A) = 1 − P(A)",
+     "display_symbols": [
+      "not A: A does not happen"
+     ],
+     "display_when_to_use": "It is easier to find the chance that something does not happen.",
+     "display_units": "No units: the result is a number, an expression or an angle relationship.",
+     "display_example": "1 − 3/10 = 7/10",
+     "display_common_mistake": "Subtracting from 100 instead of 1.",
+     "pathway_notes": {
+      "foundation": "The two probabilities add to 1.",
+      "standard": "'At least one' = 1 − P(none)."
+     },
+     "verification": {
+      "_check_expression": "1-F(3,10)==F(7,10)"
+     }
+    }
+   ]
+  }
+ ]
+}

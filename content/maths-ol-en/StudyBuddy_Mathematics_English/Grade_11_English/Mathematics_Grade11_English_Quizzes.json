@@ -1,0 +1,7025 @@
+{
+ "schema_version": "1.0.0",
+ "file_type": "studybuddy_content",
+ "generated_on": "2026-12-03",
+ "subject": {
+  "subject_id": "mathematics",
+  "display_name": "Mathematics"
+ },
+ "medium": {
+  "medium_id": "en",
+  "display_name": "English"
+ },
+ "grade": {
+  "grade_id": "g11",
+  "value": 11,
+  "display_name": "Grade 11"
+ },
+ "learning_section": {
+  "section_id": "quizzes",
+  "display_name": "Quizzes"
+ },
+ "pathways": [
+  {
+   "pathway_id": "foundation",
+   "display_order": 1,
+   "display_name": "Foundation Pathway",
+   "display_description": "Build your confidence in Mathematics through simple explanations, practical examples and step-by-step guidance."
+  },
+  {
+   "pathway_id": "standard",
+   "display_order": 2,
+   "display_name": "Standard Pathway",
+   "display_description": "Strengthen your mathematical knowledge, practise effectively and prepare confidently for your examinations."
+  }
+ ],
+ "math_notation": "unicode_plain_text",
+ "chapters": [
+  {
+   "chapter_id": "math-g11-c01",
+   "sequence": 1,
+   "display_name": "Real Numbers",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 14
+   },
+   "subtopics": [
+    "Number sets",
+    "Rational and irrational numbers",
+    "Surds and operations on surds",
+    "Rationalising the denominator"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c01-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Which number is irrational?",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2/3"
+      },
+      {
+       "key": "B",
+       "display_text": "√7"
+      },
+      {
+       "key": "C",
+       "display_text": "0.75"
+      },
+      {
+       "key": "D",
+       "display_text": "√49"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "√7",
+     "display_solution_steps": [],
+     "display_explanation": "7 is not a perfect square.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q002",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify √18.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "6√3"
+      },
+      {
+       "key": "B",
+       "display_text": "3√2"
+      },
+      {
+       "key": "C",
+       "display_text": "2√3"
+      },
+      {
+       "key": "D",
+       "display_text": "9√2"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "3√2",
+     "display_solution_steps": [],
+     "display_explanation": "18 = 9 × 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.sqrt(18),3*math.sqrt(2))"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q003",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Find √3 × √12.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "6",
+     "accepted_answers": [
+      "6"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "√36 = 6.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.sqrt(36),6)"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 2√5 + 3√5 − √5.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "√20"
+      },
+      {
+       "key": "B",
+       "display_text": "5√5"
+      },
+      {
+       "key": "C",
+       "display_text": "4√15"
+      },
+      {
+       "key": "D",
+       "display_text": "4√5"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "4√5",
+     "display_solution_steps": [],
+     "display_explanation": "Like surds: 2 + 3 − 1 = 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(2*math.sqrt(5)+3*math.sqrt(5)-math.sqrt(5),4*math.sqrt(5))"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q005",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Write 0.777... as a fraction.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "7/99"
+      },
+      {
+       "key": "B",
+       "display_text": "7/10"
+      },
+      {
+       "key": "C",
+       "display_text": "77/100"
+      },
+      {
+       "key": "D",
+       "display_text": "7/9"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "7/9",
+     "display_solution_steps": [],
+     "display_explanation": "9x = 7.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(7/9,0.7777777)"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Rationalise 12/√6.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "12√6"
+      },
+      {
+       "key": "B",
+       "display_text": "√6/2"
+      },
+      {
+       "key": "C",
+       "display_text": "2√6"
+      },
+      {
+       "key": "D",
+       "display_text": "6√2"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2√6",
+     "display_solution_steps": [],
+     "display_explanation": "12√6/6 = 2√6.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(12/math.sqrt(6),2*math.sqrt(6))"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify √75 − √48 + √27.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "6√3"
+      },
+      {
+       "key": "B",
+       "display_text": "4√3"
+      },
+      {
+       "key": "C",
+       "display_text": "√54"
+      },
+      {
+       "key": "D",
+       "display_text": "2√3"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "4√3",
+     "display_solution_steps": [
+      "5√3 − 4√3 + 3√3",
+      "= 4√3"
+     ],
+     "display_explanation": "Simplify each surd first.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.sqrt(75)-math.sqrt(48)+math.sqrt(27),4*math.sqrt(3))"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q008",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: √5 + √20 is greater than 6.",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [
+      "√5 + 2√5 = 3√5",
+      "3√5 ≈ 3 × 2.24 = 6.7"
+     ],
+     "display_explanation": "Combine like surds, then estimate.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(5)+math.sqrt(20)>6"
+     }
+    },
+    {
+     "question_id": "math-g11-c01-q009",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Expand (3 + √2)(3 − √2).",
+     "chapter_id": "math-g11-c01",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "7"
+      },
+      {
+       "key": "B",
+       "display_text": "9 − √2"
+      },
+      {
+       "key": "C",
+       "display_text": "7 − 6√2"
+      },
+      {
+       "key": "D",
+       "display_text": "11"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "7",
+     "display_solution_steps": [],
+     "display_explanation": "a² − b² = 9 − 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close((3+math.sqrt(2))*(3-math.sqrt(2)),7)"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c01-q001",
+     "math-g11-c01-q002",
+     "math-g11-c01-q003",
+     "math-g11-c01-q004",
+     "math-g11-c01-q005",
+     "math-g11-c01-q008"
+    ],
+    "standard": [
+     "math-g11-c01-q001",
+     "math-g11-c01-q002",
+     "math-g11-c01-q004",
+     "math-g11-c01-q005",
+     "math-g11-c01-q006",
+     "math-g11-c01-q007",
+     "math-g11-c01-q008",
+     "math-g11-c01-q009"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c02",
+   "sequence": 2,
+   "display_name": "Indices and Logarithms -I",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 15,
+    "end_page": 26
+   },
+   "subtopics": [
+    "Fractional indices",
+    "Solving equations with indices",
+    "Laws of logarithms"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c02-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Value of 64^(1/2)?",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "32"
+      },
+      {
+       "key": "B",
+       "display_text": "8"
+      },
+      {
+       "key": "C",
+       "display_text": "4"
+      },
+      {
+       "key": "D",
+       "display_text": "16"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "8",
+     "display_solution_steps": [],
+     "display_explanation": "√64.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(64**0.5,8)"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Value of 5⁰?",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "0"
+      },
+      {
+       "key": "B",
+       "display_text": "50"
+      },
+      {
+       "key": "C",
+       "display_text": "1"
+      },
+      {
+       "key": "D",
+       "display_text": "5"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "1",
+     "display_solution_steps": [],
+     "display_explanation": "Any non-zero number to the power 0 is 1.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Value of 27^(2/3)?",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "9"
+      },
+      {
+       "key": "B",
+       "display_text": "6"
+      },
+      {
+       "key": "C",
+       "display_text": "18"
+      },
+      {
+       "key": "D",
+       "display_text": "3"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "9",
+     "display_solution_steps": [],
+     "display_explanation": "(³√27)² = 3² = 9.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(27**(2/3),9)"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Solve 5ˣ = 125.",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "3",
+     "accepted_answers": [
+      "3",
+      "x = 3"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "125 = 5³.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "5**3==125"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 4^(−3/2).",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "−1/8"
+      },
+      {
+       "key": "B",
+       "display_text": "1/8"
+      },
+      {
+       "key": "C",
+       "display_text": "−8"
+      },
+      {
+       "key": "D",
+       "display_text": "8"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "1/8",
+     "display_solution_steps": [],
+     "display_explanation": "1/(√4)³.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(4**-1.5,1/8)"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve 8^(x) = 4^(x + 1).",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = −2"
+      },
+      {
+       "key": "B",
+       "display_text": "x = 1"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 2"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 4"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "x = 2",
+     "display_solution_steps": [
+      "2^(3x) = 2^(2x + 2)",
+      "3x = 2x + 2"
+     ],
+     "display_explanation": "Common base 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "8**2==4**3"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Solve lg x − lg 3 = lg 4.",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "12",
+     "accepted_answers": [
+      "12",
+      "x = 12"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "x/3 = 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.log10(12)-math.log10(3),math.log10(4))"
+     }
+    },
+    {
+     "question_id": "math-g11-c02-q008",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: 9^(1/2) = 4.5.",
+     "chapter_id": "math-g11-c02",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "False",
+     "display_solution_steps": [],
+     "display_explanation": "9^(1/2) = √9 = 3.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c02-q001",
+     "math-g11-c02-q002",
+     "math-g11-c02-q003",
+     "math-g11-c02-q004",
+     "math-g11-c02-q008",
+     "math-g11-c02-q007"
+    ],
+    "standard": [
+     "math-g11-c02-q001",
+     "math-g11-c02-q003",
+     "math-g11-c02-q004",
+     "math-g11-c02-q005",
+     "math-g11-c02-q006",
+     "math-g11-c02-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c03",
+   "sequence": 3,
+   "display_name": "Indices and Logarithms -II",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 27,
+    "end_page": 49
+   },
+   "subtopics": [
+    "Logarithms of numbers less than one",
+    "Antilog of negative characteristics",
+    "Simplifying with the logarithm table",
+    "Powers and roots using logarithms",
+    "Using a calculator"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c03-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The characteristic of lg 0.0063 is",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1̄"
+      },
+      {
+       "key": "B",
+       "display_text": "3"
+      },
+      {
+       "key": "C",
+       "display_text": "3̄"
+      },
+      {
+       "key": "D",
+       "display_text": "2̄"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "3̄",
+     "display_solution_steps": [],
+     "display_explanation": "0.0063 = 6.3 × 10⁻³.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "int(math.floor(math.log10(0.0063)))==-3"
+     }
+    },
+    {
+     "question_id": "math-g11-c03-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "lg 0.01 =",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1̄.0000"
+      },
+      {
+       "key": "B",
+       "display_text": "0.2"
+      },
+      {
+       "key": "C",
+       "display_text": "2"
+      },
+      {
+       "key": "D",
+       "display_text": "2̄.0000"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "2̄.0000",
+     "display_solution_steps": [],
+     "display_explanation": "0.01 = 10⁻².",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.log10(0.01),-2)"
+     }
+    },
+    {
+     "question_id": "math-g11-c03-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 1̄.7 + 2̄.5.",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1̄.2"
+      },
+      {
+       "key": "B",
+       "display_text": "3̄.2"
+      },
+      {
+       "key": "C",
+       "display_text": "2̄.2"
+      },
+      {
+       "key": "D",
+       "display_text": "3̄.12"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2̄.2",
+     "display_solution_steps": [
+      "0.7 + 0.5 = 1.2 → .2, carry 1",
+      "−1 − 2 + 1 = −2"
+     ],
+     "display_explanation": "Carry from the mantissa.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close((-1+0.7)+(-2+0.5),-2+0.2)"
+     }
+    },
+    {
+     "question_id": "math-g11-c03-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 2̄.4 − 1̄.8.",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1̄.4"
+      },
+      {
+       "key": "B",
+       "display_text": "1̄.6"
+      },
+      {
+       "key": "C",
+       "display_text": "2̄.6"
+      },
+      {
+       "key": "D",
+       "display_text": "3̄.4"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2̄.6",
+     "display_solution_steps": [
+      "0.4 − 0.8: borrow → 1.4 − 0.8 = 0.6",
+      "−2 − 1 − (−1) = −2"
+     ],
+     "display_explanation": "Borrow 1 from the characteristic.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close((-2+0.4)-(-1+0.8),-2+0.6)"
+     }
+    },
+    {
+     "question_id": "math-g11-c03-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "3 × 2̄.6 =",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4̄.8"
+      },
+      {
+       "key": "B",
+       "display_text": "6̄.8"
+      },
+      {
+       "key": "C",
+       "display_text": "6̄.18"
+      },
+      {
+       "key": "D",
+       "display_text": "5̄.8"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "5̄.8",
+     "display_solution_steps": [
+      "3 × 0.6 = 1.8",
+      "3 × (−2) + 1 = −5"
+     ],
+     "display_explanation": "Multiply then carry.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(3*(-2+0.6),-5+0.8)"
+     }
+    },
+    {
+     "question_id": "math-g11-c03-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Given lg 0.722 = 1̄.8585, lg 65.2 = 1.8142, lg 3.06 = 0.4857, find lg[(√65.2 × 0.722) ÷ 3.06].",
+     "chapter_id": "math-g11-c03",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "0.2799",
+     "display_solution_steps": [
+      "½(1.8142) = 0.9071",
+      "0.9071 + 1̄.8585 = 0.7656",
+      "0.7656 − 0.4857 = 0.2799"
+     ],
+     "display_explanation": "Halve for the square root, add for ×, subtract for ÷.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "abs(math.log10(math.sqrt(65.2)*0.722/3.06)-0.2799)<0.0002"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c03-q001",
+     "math-g11-c03-q002",
+     "math-g11-c03-q003"
+    ],
+    "standard": [
+     "math-g11-c03-q001",
+     "math-g11-c03-q003",
+     "math-g11-c03-q004",
+     "math-g11-c03-q005",
+     "math-g11-c03-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c04",
+   "sequence": 4,
+   "display_name": "Surface Area of Solids",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 50,
+    "end_page": 62
+   },
+   "subtopics": [
+    "Square based right pyramid",
+    "Right circular cone",
+    "Sphere"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c04-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The surface area of a sphere of radius r is",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "πr²"
+      },
+      {
+       "key": "B",
+       "display_text": "4/3 πr³"
+      },
+      {
+       "key": "C",
+       "display_text": "2πr²"
+      },
+      {
+       "key": "D",
+       "display_text": "4πr²"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "4πr²",
+     "display_solution_steps": [],
+     "display_explanation": "Four times the area of a great circle.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Find the area of one triangular face of a square pyramid with base edge 10 cm and slant height 9 cm (in cm²).",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "45",
+     "accepted_answers": [
+      "45",
+      "45 cm²"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "½ × 10 × 9.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "0.5*10*9==45"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The curved surface area of a cone with radius 7 cm and slant height 12 cm is (π = 22/7)",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "264 cm²"
+      },
+      {
+       "key": "B",
+       "display_text": "528 cm²"
+      },
+      {
+       "key": "C",
+       "display_text": "154 cm²"
+      },
+      {
+       "key": "D",
+       "display_text": "418 cm²"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "264 cm²",
+     "display_solution_steps": [],
+     "display_explanation": "22/7 × 7 × 12.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(22,7)*7*12==264"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A square pyramid has base edge 5 cm and slant height 8 cm. Its total surface area is",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "80 cm²"
+      },
+      {
+       "key": "B",
+       "display_text": "65 cm²"
+      },
+      {
+       "key": "C",
+       "display_text": "105 cm²"
+      },
+      {
+       "key": "D",
+       "display_text": "185 cm²"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "105 cm²",
+     "display_solution_steps": [
+      "Base = 25",
+      "Triangles = 4 × 20 = 80",
+      "Total = 105"
+     ],
+     "display_explanation": "Base plus four triangles.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "25+4*0.5*5*8==105"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A cone has radius 5 cm and height 12 cm. Its slant height is",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "17 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "7 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "11 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "13 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "13 cm",
+     "display_solution_steps": [],
+     "display_explanation": "√(25 + 144).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(25+144)==13"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The total surface area of a solid hemisphere of radius 14 cm is (π = 22/7)",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1848 cm²"
+      },
+      {
+       "key": "B",
+       "display_text": "1232 cm²"
+      },
+      {
+       "key": "C",
+       "display_text": "2464 cm²"
+      },
+      {
+       "key": "D",
+       "display_text": "616 cm²"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "1848 cm²",
+     "display_solution_steps": [
+      "3πr² = 3 × 22/7 × 196",
+      "= 1848"
+     ],
+     "display_explanation": "Curved part 2πr² plus flat circle πr².",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3*F(22,7)*196==1848"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "A sector of radius 21 cm and angle 240° is folded to form a cone. Find the radius of the base of the cone.",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "14 cm",
+     "display_solution_steps": [
+      "Arc length = (240/360) × 2π × 21",
+      "2πr = arc length",
+      "r = (240/360) × 21 = 14"
+     ],
+     "display_explanation": "The arc becomes the base circumference.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(240,360)*21==14"
+     }
+    },
+    {
+     "question_id": "math-g11-c04-q008",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: when a hemisphere is fixed on a cylinder, the joined circular face is part of the total surface area.",
+     "chapter_id": "math-g11-c04",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "False",
+     "display_solution_steps": [],
+     "display_explanation": "Hidden joined faces are not on the outside.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c04-q001",
+     "math-g11-c04-q002",
+     "math-g11-c04-q003",
+     "math-g11-c04-q004",
+     "math-g11-c04-q008"
+    ],
+    "standard": [
+     "math-g11-c04-q001",
+     "math-g11-c04-q003",
+     "math-g11-c04-q004",
+     "math-g11-c04-q005",
+     "math-g11-c04-q008",
+     "math-g11-c04-q006",
+     "math-g11-c04-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c05",
+   "sequence": 5,
+   "display_name": "Volume of Solids",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 63,
+    "end_page": 73
+   },
+   "subtopics": [
+    "Volume of a square based right pyramid",
+    "Volume of a right circular cone",
+    "Volume of a sphere"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c05-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The volume of a cone is",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "⅓πr²h"
+      },
+      {
+       "key": "B",
+       "display_text": "4/3 πr³"
+      },
+      {
+       "key": "C",
+       "display_text": "πr²h"
+      },
+      {
+       "key": "D",
+       "display_text": "πrl"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "⅓πr²h",
+     "display_solution_steps": [],
+     "display_explanation": "One third of a cylinder.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Find the volume of a square pyramid of base edge 5 cm and height 6 cm (in cm³).",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "50",
+     "accepted_answers": [
+      "50",
+      "50 cm³"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "⅓ × 25 × 6.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(1,3)*25*6==50"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The volume of a sphere of radius 6 cm, in terms of π, is",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "864π cm³"
+      },
+      {
+       "key": "B",
+       "display_text": "288π cm³"
+      },
+      {
+       "key": "C",
+       "display_text": "48π cm³"
+      },
+      {
+       "key": "D",
+       "display_text": "144π cm³"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "288π cm³",
+     "display_solution_steps": [],
+     "display_explanation": "4/3 × 216.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(4,3)*216==288"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A cone of radius 14 cm and height 6 cm has volume (π = 22/7)",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3696 cm³"
+      },
+      {
+       "key": "B",
+       "display_text": "616 cm³"
+      },
+      {
+       "key": "C",
+       "display_text": "2464 cm³"
+      },
+      {
+       "key": "D",
+       "display_text": "1232 cm³"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "1232 cm³",
+     "display_solution_steps": [],
+     "display_explanation": "⅓ × 22/7 × 196 × 6.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(1,3)*F(22,7)*196*6==1232"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A pyramid has volume 80 cm³ and base area 24 cm². Its height is",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "10 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "3.3 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "20 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "5 cm"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "10 cm",
+     "display_solution_steps": [],
+     "display_explanation": "80 = ⅓ × 24 × h.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(1,3)*24*10==80"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "A solid metal sphere of radius 6 cm is melted and recast into a cylinder of radius 4 cm. Find the height of the cylinder.",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "18 cm",
+     "display_solution_steps": [
+      "Sphere: 4/3 π × 216 = 288π",
+      "Cylinder: π × 16 × h",
+      "16h = 288, h = 18"
+     ],
+     "display_explanation": "Equal volumes.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(4,3)*216==16*18"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "How many spheres of radius 2 cm can be made by melting a sphere of radius 6 cm?",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3"
+      },
+      {
+       "key": "B",
+       "display_text": "9"
+      },
+      {
+       "key": "C",
+       "display_text": "81"
+      },
+      {
+       "key": "D",
+       "display_text": "27"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "27",
+     "display_solution_steps": [],
+     "display_explanation": "(6/2)³ = 27.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "(6//2)**3==27"
+     }
+    },
+    {
+     "question_id": "math-g11-c05-q008",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A container is a hemisphere of radius 21 cm. How many litres of water can it hold? (π = 22/7)",
+     "chapter_id": "math-g11-c05",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "38.808 litres"
+      },
+      {
+       "key": "B",
+       "display_text": "19.404 litres"
+      },
+      {
+       "key": "C",
+       "display_text": "1.386 litres"
+      },
+      {
+       "key": "D",
+       "display_text": "9.702 litres"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "19.404 litres",
+     "display_solution_steps": [
+      "2/3 × 22/7 × 21³ = 19 404 cm³",
+      "÷ 1000 = 19.404 litres"
+     ],
+     "display_explanation": "Hemisphere volume, then convert.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(2,3)*F(22,7)*21**3==19404"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c05-q001",
+     "math-g11-c05-q002",
+     "math-g11-c05-q003",
+     "math-g11-c05-q004",
+     "math-g11-c05-q008"
+    ],
+    "standard": [
+     "math-g11-c05-q001",
+     "math-g11-c05-q003",
+     "math-g11-c05-q004",
+     "math-g11-c05-q005",
+     "math-g11-c05-q006",
+     "math-g11-c05-q007",
+     "math-g11-c05-q008"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c06",
+   "sequence": 6,
+   "display_name": "Binomial Expressions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 74,
+    "end_page": 79
+   },
+   "subtopics": [
+    "Cube of a binomial expression"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c06-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Which is the expansion of (a + b)³?",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "a³ + 2a²b + 2ab² + b³"
+      },
+      {
+       "key": "B",
+       "display_text": "a³ + b³"
+      },
+      {
+       "key": "C",
+       "display_text": "a³ + 3a²b + 3ab² + b³"
+      },
+      {
+       "key": "D",
+       "display_text": "a³ + 3ab + b³"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "a³ + 3a²b + 3ab² + b³",
+     "display_solution_steps": [],
+     "display_explanation": "Coefficients 1, 3, 3, 1.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The constant term in (x + 5)³ is",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "5"
+      },
+      {
+       "key": "B",
+       "display_text": "125"
+      },
+      {
+       "key": "C",
+       "display_text": "25"
+      },
+      {
+       "key": "D",
+       "display_text": "15"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "125",
+     "display_solution_steps": [],
+     "display_explanation": "5³ = 125.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "5**3==125"
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Expand (x − 2)³.",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x³ − 6x² + 12x − 8"
+      },
+      {
+       "key": "B",
+       "display_text": "x³ + 6x² + 12x − 8"
+      },
+      {
+       "key": "C",
+       "display_text": "x³ − 8"
+      },
+      {
+       "key": "D",
+       "display_text": "x³ − 6x² − 12x − 8"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "x³ − 6x² + 12x − 8",
+     "display_solution_steps": [],
+     "display_explanation": "Signs alternate.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all((x-2)**3==x**3-6*x**2+12*x-8 for x in range(-3,4))"
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Find the coefficient of x² in (x + 4)³.",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "12",
+     "accepted_answers": [
+      "12"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "3 × x² × 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3*4==12"
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The coefficient of x in (2x − 1)³ is",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "12"
+      },
+      {
+       "key": "B",
+       "display_text": "−12"
+      },
+      {
+       "key": "C",
+       "display_text": "−6"
+      },
+      {
+       "key": "D",
+       "display_text": "6"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "6",
+     "display_solution_steps": [
+      "Term: 3(2x)(−1)² = 6x"
+     ],
+     "display_explanation": "3ab² with a = 2x, b = −1.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all((2*x-1)**3==8*x**3-12*x**2+6*x-1 for x in range(-3,4))"
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Using (100 + 3)³, the value of 103³ is",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1 092 727"
+      },
+      {
+       "key": "B",
+       "display_text": "1 092 709"
+      },
+      {
+       "key": "C",
+       "display_text": "1 090 027"
+      },
+      {
+       "key": "D",
+       "display_text": "1 009 027"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "1 092 727",
+     "display_solution_steps": [
+      "1 000 000 + 90 000 + 2700 + 27"
+     ],
+     "display_explanation": "3a²b = 90 000, 3ab² = 2700.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "103**3==1092727"
+     }
+    },
+    {
+     "question_id": "math-g11-c06-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Expand and simplify (x + 1)³ − (x − 1)³.",
+     "chapter_id": "math-g11-c06",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "6x² + 2",
+     "display_solution_steps": [
+      "(x³ + 3x² + 3x + 1) − (x³ − 3x² + 3x − 1)",
+      "= 6x² + 2"
+     ],
+     "display_explanation": "The x³ and x terms cancel.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all((x+1)**3-(x-1)**3==6*x**2+2 for x in range(-3,4))"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c06-q001",
+     "math-g11-c06-q002",
+     "math-g11-c06-q003",
+     "math-g11-c06-q004"
+    ],
+    "standard": [
+     "math-g11-c06-q001",
+     "math-g11-c06-q003",
+     "math-g11-c06-q004",
+     "math-g11-c06-q005",
+     "math-g11-c06-q006",
+     "math-g11-c06-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c07",
+   "sequence": 7,
+   "display_name": "Algebraic Fractions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 80,
+    "end_page": 86
+   },
+   "subtopics": [
+    "Multiplying algebraic fractions",
+    "Dividing algebraic fractions"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c07-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 2x/6.",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2x"
+      },
+      {
+       "key": "B",
+       "display_text": "3x"
+      },
+      {
+       "key": "C",
+       "display_text": "x/6"
+      },
+      {
+       "key": "D",
+       "display_text": "x/3"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "x/3",
+     "display_solution_steps": [],
+     "display_explanation": "Divide top and bottom by 2.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The LCM of x and 3x is",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4x"
+      },
+      {
+       "key": "B",
+       "display_text": "3x"
+      },
+      {
+       "key": "C",
+       "display_text": "x"
+      },
+      {
+       "key": "D",
+       "display_text": "3x²"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "3x",
+     "display_solution_steps": [],
+     "display_explanation": "3x is a multiple of both.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 1/(x − 3) + 1/(x + 3).",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2/(2x)"
+      },
+      {
+       "key": "B",
+       "display_text": "2/(x² − 9)"
+      },
+      {
+       "key": "C",
+       "display_text": "2x/(x² − 9)"
+      },
+      {
+       "key": "D",
+       "display_text": "1/(x² − 9)"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2x/(x² − 9)",
+     "display_solution_steps": [],
+     "display_explanation": "[(x + 3) + (x − 3)]/(x² − 9).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(close(F(1,x-3)+F(1,x+3),F(2*x,x*x-9)) for x in [4,5,7])"
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify (x² − 16)/(x + 4).",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x² − 4"
+      },
+      {
+       "key": "B",
+       "display_text": "x + 4"
+      },
+      {
+       "key": "C",
+       "display_text": "x − 4"
+      },
+      {
+       "key": "D",
+       "display_text": "x − 16"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "x − 4",
+     "display_solution_steps": [],
+     "display_explanation": "Factorise the difference of squares.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(close(F(x*x-16,x+4),x-4) for x in [1,2,5])"
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 3/(x + 1) − 2/(x + 2).",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "(x + 4)/[(x + 1)(x + 2)]"
+      },
+      {
+       "key": "B",
+       "display_text": "(5x + 8)/[(x + 1)(x + 2)]"
+      },
+      {
+       "key": "C",
+       "display_text": "(x + 8)/[(x + 1)(x + 2)]"
+      },
+      {
+       "key": "D",
+       "display_text": "1/[(x + 1)(x + 2)]"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "(x + 4)/[(x + 1)(x + 2)]",
+     "display_solution_steps": [
+      "3(x + 2) − 2(x + 1)",
+      "= x + 4"
+     ],
+     "display_explanation": "Expand with care.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(close(F(3,x+1)-F(2,x+2),F(x+4,(x+1)*(x+2))) for x in [1,2,5])"
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Simplify (x² − x − 6)/(x² − 9) × (x + 3)/(x + 2).",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "1",
+     "display_solution_steps": [
+      "(x − 3)(x + 2)/[(x − 3)(x + 3)] × (x + 3)/(x + 2)",
+      "All factors cancel"
+     ],
+     "display_explanation": "Factorise each quadratic.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(close(F(x*x-x-6,x*x-9)*F(x+3,x+2),1) for x in [4,5,7])"
+     }
+    },
+    {
+     "question_id": "math-g11-c07-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Simplify 2/(x² − 1) − 1/(x² − x).",
+     "chapter_id": "math-g11-c07",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1/(x − 1)"
+      },
+      {
+       "key": "B",
+       "display_text": "(x + 1)/[x(x − 1)]"
+      },
+      {
+       "key": "C",
+       "display_text": "1/[x(x + 1)]"
+      },
+      {
+       "key": "D",
+       "display_text": "1/[x(x − 1)]"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "1/[x(x + 1)]",
+     "display_solution_steps": [
+      "LCM = x(x + 1)(x − 1)",
+      "2x − (x + 1) = x − 1",
+      "Cancel (x − 1): 1/[x(x + 1)]"
+     ],
+     "display_explanation": "Factorise, find the LCM, then simplify fully.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(close(F(2,x*x-1)-F(1,x*x-x),F(1,x*(x+1))) for x in [2,3,5])"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c07-q001",
+     "math-g11-c07-q002",
+     "math-g11-c07-q003",
+     "math-g11-c07-q004"
+    ],
+    "standard": [
+     "math-g11-c07-q001",
+     "math-g11-c07-q003",
+     "math-g11-c07-q004",
+     "math-g11-c07-q005",
+     "math-g11-c07-q006",
+     "math-g11-c07-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c08",
+   "sequence": 8,
+   "display_name": "Areas of Plane Figures between Parallel Lines",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part I",
+    "volume": "Part I",
+    "medium": "English",
+    "start_page": 87,
+    "end_page": 105
+   },
+   "subtopics": [
+    "Parallelograms on the same base and between the same parallels",
+    "Triangles and parallelograms on the same base",
+    "Triangles on the same base and between the same parallels"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c08-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Two parallelograms are on the same base and between the same parallels. Their areas are",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "equal"
+      },
+      {
+       "key": "B",
+       "display_text": "different"
+      },
+      {
+       "key": "C",
+       "display_text": "always 100 cm²"
+      },
+      {
+       "key": "D",
+       "display_text": "in the ratio 1 : 2"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "equal",
+     "display_solution_steps": [],
+     "display_explanation": "Same base and same height.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c08-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "A parallelogram has area 50 cm². A triangle on the same base and between the same parallels has area (cm²)",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "25",
+     "accepted_answers": [
+      "25",
+      "25 cm²"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "Half.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "50/2==25"
+     }
+    },
+    {
+     "question_id": "math-g11-c08-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Triangles ABC and ABD are on base AB and between the same parallels. Area ABC = 24 cm². Area ABD =",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "36 cm²"
+      },
+      {
+       "key": "B",
+       "display_text": "12 cm²"
+      },
+      {
+       "key": "C",
+       "display_text": "24 cm²"
+      },
+      {
+       "key": "D",
+       "display_text": "48 cm²"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "24 cm²",
+     "display_solution_steps": [],
+     "display_explanation": "Equal areas.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c08-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Parallelogram ABCD has AB = 12 cm and area 96 cm². The perpendicular distance between AB and DC is",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "8 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "12 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "6 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "4 cm"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "8 cm",
+     "display_solution_steps": [],
+     "display_explanation": "96 ÷ 12.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "96/12==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c08-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "ABCD is a parallelogram. X is a point on AD. Show that area △XBC = ½ area ABCD, and find it if AB = 7 cm and the distance between AD and BC is 6 cm with BC = 10 cm.",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "30 cm²",
+     "display_solution_steps": [
+      "△XBC and ABCD share base BC, between AD ∥ BC",
+      "Area ABCD = 10 × 6 = 60",
+      "△XBC = 30 cm²"
+     ],
+     "display_explanation": "Use base BC with the matching height.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "10*6/2==30"
+     }
+    },
+    {
+     "question_id": "math-g11-c08-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: in trapezium ABCD with AB ∥ DC, triangles ADC and BDC have equal areas.",
+     "chapter_id": "math-g11-c08",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [],
+     "display_explanation": "Same base DC, between AB ∥ DC.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c08-q001",
+     "math-g11-c08-q002",
+     "math-g11-c08-q003",
+     "math-g11-c08-q006"
+    ],
+    "standard": [
+     "math-g11-c08-q001",
+     "math-g11-c08-q003",
+     "math-g11-c08-q004",
+     "math-g11-c08-q005",
+     "math-g11-c08-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c09",
+   "sequence": 9,
+   "display_name": "Percentages",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 10
+   },
+   "subtopics": [
+    "Interest on the reducing balance",
+    "Compound interest"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c09-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "18% per year is the same as",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1.5% per month"
+      },
+      {
+       "key": "B",
+       "display_text": "18% per month"
+      },
+      {
+       "key": "C",
+       "display_text": "1.8% per month"
+      },
+      {
+       "key": "D",
+       "display_text": "2% per month"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "1.5% per month",
+     "display_solution_steps": [],
+     "display_explanation": "18 ÷ 12.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "18/12==1.5"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Rs 10 000 earns 10% compound interest per year. Find the amount after 1 year (Rs).",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "11000",
+     "accepted_answers": [
+      "11000",
+      "11 000",
+      "Rs 11 000"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "Interest Rs 1000.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "10000*1.1==11000"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Rs 10 000 at 10% compound interest per year amounts after 2 years to",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Rs 12 210"
+      },
+      {
+       "key": "B",
+       "display_text": "Rs 11 000"
+      },
+      {
+       "key": "C",
+       "display_text": "Rs 12 100"
+      },
+      {
+       "key": "D",
+       "display_text": "Rs 12 000"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "Rs 12 100",
+     "display_solution_steps": [],
+     "display_explanation": "11 000 × 1.1.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(10000*1.1**2,12100)"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "For a loan repaid in 8 equal monthly instalments, the number of monthly units is",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "36"
+      },
+      {
+       "key": "B",
+       "display_text": "8"
+      },
+      {
+       "key": "C",
+       "display_text": "64"
+      },
+      {
+       "key": "D",
+       "display_text": "28"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "36",
+     "display_solution_steps": [],
+     "display_explanation": "8 × 9 / 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "8*9//2==36"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A loan of Rs 24 000 is repaid in 8 monthly instalments at 12% per year on the reducing balance. The total interest is",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Rs 960"
+      },
+      {
+       "key": "B",
+       "display_text": "Rs 1080"
+      },
+      {
+       "key": "C",
+       "display_text": "Rs 2880"
+      },
+      {
+       "key": "D",
+       "display_text": "Rs 1920"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "Rs 1080",
+     "display_solution_steps": [
+      "Part = 3000",
+      "Units = 36",
+      "36 × 3000 × 1% = 1080"
+     ],
+     "display_explanation": "Reducing balance.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "36*3000*F(1,100)==1080"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "A loan of Rs 36 000 is repaid in 12 equal monthly instalments. The total interest on the reducing balance is Rs 3510. Find the annual interest rate.",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "18%",
+     "display_solution_steps": [
+      "Units = 12 × 13 ÷ 2 = 78, principal part = 3000",
+      "Monthly rate = 3510 ÷ (78 × 3000) × 100 = 1.5%",
+      "Annual rate = 1.5 × 12 = 18%"
+     ],
+     "display_explanation": "Find the monthly rate, then multiply by 12.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(3510/(78*3000)*100*12,18)"
+     }
+    },
+    {
+     "question_id": "math-g11-c09-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A vehicle worth Rs 2 000 000 depreciates by 10% per year. Its value after 2 years is",
+     "chapter_id": "math-g11-c09",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Rs 1 800 000"
+      },
+      {
+       "key": "B",
+       "display_text": "Rs 1 600 000"
+      },
+      {
+       "key": "C",
+       "display_text": "Rs 1 620 000"
+      },
+      {
+       "key": "D",
+       "display_text": "Rs 1 580 000"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "Rs 1 620 000",
+     "display_solution_steps": [],
+     "display_explanation": "2 000 000 × 0.9².",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(2000000*0.81,1620000)"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c09-q001",
+     "math-g11-c09-q002",
+     "math-g11-c09-q003",
+     "math-g11-c09-q004",
+     "math-g11-c09-q007"
+    ],
+    "standard": [
+     "math-g11-c09-q001",
+     "math-g11-c09-q003",
+     "math-g11-c09-q004",
+     "math-g11-c09-q005",
+     "math-g11-c09-q006",
+     "math-g11-c09-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c10",
+   "sequence": 10,
+   "display_name": "Share Market",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 11,
+    "end_page": 21
+   },
+   "subtopics": [
+    "Shares and dividends",
+    "Trading in the stock market"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c10-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The cost of 200 shares at Rs 15 each is",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Rs 215"
+      },
+      {
+       "key": "B",
+       "display_text": "Rs 30 000"
+      },
+      {
+       "key": "C",
+       "display_text": "Rs 3000"
+      },
+      {
+       "key": "D",
+       "display_text": "Rs 300"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "Rs 3000",
+     "display_solution_steps": [],
+     "display_explanation": "200 × 15.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "200*15==3000"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "A company pays a dividend of Rs 2 per share. Find the annual income from 350 shares (Rs).",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "700",
+     "accepted_answers": [
+      "700",
+      "Rs 700"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "350 × 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "350*2==700"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Rs 24 000 buys shares at Rs 48 each. The number of shares is",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "500"
+      },
+      {
+       "key": "B",
+       "display_text": "50"
+      },
+      {
+       "key": "C",
+       "display_text": "480"
+      },
+      {
+       "key": "D",
+       "display_text": "1152"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "500",
+     "display_solution_steps": [],
+     "display_explanation": "24 000 ÷ 48.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "24000/48==500"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "900 shares bought at Rs 12 are sold at Rs 15. The capital gain is",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Rs 2700"
+      },
+      {
+       "key": "B",
+       "display_text": "Rs 13 500"
+      },
+      {
+       "key": "C",
+       "display_text": "Rs 1800"
+      },
+      {
+       "key": "D",
+       "display_text": "Rs 3000"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "Rs 2700",
+     "display_solution_steps": [],
+     "display_explanation": "900 × 3.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "900*3==2700"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Shares priced at Rs 50 pay a dividend of Rs 4 per share. The percentage return on investment is",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "12.5%"
+      },
+      {
+       "key": "B",
+       "display_text": "4%"
+      },
+      {
+       "key": "C",
+       "display_text": "8%"
+      },
+      {
+       "key": "D",
+       "display_text": "20%"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "8%",
+     "display_solution_steps": [],
+     "display_explanation": "4 ÷ 50 × 100.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "4/50*100==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Sunil invests Rs 60 000 in shares at Rs 40 each. The dividend is Rs 3 per share. After receiving one year's dividend he sells all the shares at Rs 46. Find his total gain (dividend + capital gain).",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "Rs 13 500",
+     "display_solution_steps": [
+      "Shares = 1500",
+      "Dividend = 1500 × 3 = 4500",
+      "Capital gain = 1500 × 6 = 9000",
+      "Total = Rs 13 500"
+     ],
+     "display_explanation": "Add income and capital gain.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "1500*3+1500*6==13500"
+     }
+    },
+    {
+     "question_id": "math-g11-c10-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Which investment gives the higher return: Company A (price Rs 25, dividend Rs 2) or Company B (price Rs 40, dividend Rs 3)?",
+     "chapter_id": "math-g11-c10",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "Company A (8%)"
+      },
+      {
+       "key": "B",
+       "display_text": "Company B (7.5%)"
+      },
+      {
+       "key": "C",
+       "display_text": "Both give the same"
+      },
+      {
+       "key": "D",
+       "display_text": "Company B (8%)"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "Company A (8%)",
+     "display_solution_steps": [],
+     "display_explanation": "A: 2/25 = 8%. B: 3/40 = 7.5%.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "2/25>3/40"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c10-q001",
+     "math-g11-c10-q002",
+     "math-g11-c10-q003",
+     "math-g11-c10-q004"
+    ],
+    "standard": [
+     "math-g11-c10-q001",
+     "math-g11-c10-q003",
+     "math-g11-c10-q004",
+     "math-g11-c10-q005",
+     "math-g11-c10-q006",
+     "math-g11-c10-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c11",
+   "sequence": 11,
+   "display_name": "The Midpoint Theorem",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 22,
+    "end_page": 34
+   },
+   "subtopics": [
+    "The midpoint theorem",
+    "Converse of the midpoint theorem"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c11-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "P and Q are midpoints of AB and AC. BC = 16 cm. PQ =",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "8 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "32 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "16 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "4 cm"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "8 cm",
+     "display_solution_steps": [],
+     "display_explanation": "Half of BC.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "16/2==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c11-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The line joining the midpoints of two sides of a triangle is ___ to the third side.",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "twice"
+      },
+      {
+       "key": "B",
+       "display_text": "equal"
+      },
+      {
+       "key": "C",
+       "display_text": "parallel"
+      },
+      {
+       "key": "D",
+       "display_text": "perpendicular"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "parallel",
+     "display_solution_steps": [],
+     "display_explanation": "Midpoint theorem.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c11-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "The midpoint line of a triangle is 6.5 cm. Find the length of the third side (cm).",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "13",
+     "accepted_answers": [
+      "13",
+      "13 cm"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "Double.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "6.5*2==13"
+     }
+    },
+    {
+     "question_id": "math-g11-c11-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A triangle has sides 8 cm, 9 cm and 13 cm. The perimeter of the triangle joining the midpoints of its sides is",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "15 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "60 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "30 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "10 cm"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "15 cm",
+     "display_solution_steps": [],
+     "display_explanation": "Half of 30.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "(8+9+13)/2==15"
+     }
+    },
+    {
+     "question_id": "math-g11-c11-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "ABCD is a quadrilateral with diagonals AC = 10 cm and BD = 14 cm. P, Q, R, S are the midpoints of AB, BC, CD, DA. Find the perimeter of PQRS.",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "24 cm",
+     "display_solution_steps": [
+      "PQ = SR = ½ AC = 5",
+      "QR = PS = ½ BD = 7",
+      "Perimeter = 24 cm"
+     ],
+     "display_explanation": "Midpoint theorem in four triangles.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "2*5+2*7==24"
+     }
+    },
+    {
+     "question_id": "math-g11-c11-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: a line through the midpoint of one side of a triangle, parallel to a second side, meets the third side at its midpoint.",
+     "chapter_id": "math-g11-c11",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [],
+     "display_explanation": "Converse of the midpoint theorem.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c11-q001",
+     "math-g11-c11-q002",
+     "math-g11-c11-q003",
+     "math-g11-c11-q006"
+    ],
+    "standard": [
+     "math-g11-c11-q001",
+     "math-g11-c11-q003",
+     "math-g11-c11-q004",
+     "math-g11-c11-q005",
+     "math-g11-c11-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c12",
+   "sequence": 12,
+   "display_name": "Graphs",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 35,
+    "end_page": 56
+   },
+   "subtopics": [
+    "Solving simultaneous equations graphically",
+    "Graphs of y = axÂ² + bx + c",
+    "Turning point, axis of symmetry and roots",
+    "Increasing and decreasing intervals"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c12-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The graph of y = x² has a",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "maximum point at (0, 0)"
+      },
+      {
+       "key": "B",
+       "display_text": "minimum point at (0, 0)"
+      },
+      {
+       "key": "C",
+       "display_text": "minimum point at (1, 1)"
+      },
+      {
+       "key": "D",
+       "display_text": "straight-line shape"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "minimum point at (0, 0)",
+     "display_solution_steps": [],
+     "display_explanation": "a = 1 > 0.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The axis of symmetry of y = x² − 4x + 1 is",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = −2"
+      },
+      {
+       "key": "B",
+       "display_text": "x = 2"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 1"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 4"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "x = 2",
+     "display_solution_steps": [],
+     "display_explanation": "−(−4)/2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "4/2==2"
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The minimum value of y = (x − 2)² + 5 is",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2"
+      },
+      {
+       "key": "B",
+       "display_text": "5"
+      },
+      {
+       "key": "C",
+       "display_text": "−5"
+      },
+      {
+       "key": "D",
+       "display_text": "−2"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "5",
+     "display_solution_steps": [],
+     "display_explanation": "The squared part is never negative.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The roots of the equation x² − x − 6 = 0, read from a graph, are",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "−6 and 1"
+      },
+      {
+       "key": "B",
+       "display_text": "−2 and 3"
+      },
+      {
+       "key": "C",
+       "display_text": "6 and −1"
+      },
+      {
+       "key": "D",
+       "display_text": "2 and −3"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "−2 and 3",
+     "display_solution_steps": [],
+     "display_explanation": "(x + 2)(x − 3) = 0.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "4+2-6==0 and 9-3-6==0"
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The maximum point of y = −x² + 6x − 5 is",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "(3, 4)"
+      },
+      {
+       "key": "B",
+       "display_text": "(3, −4)"
+      },
+      {
+       "key": "C",
+       "display_text": "(6, −5)"
+      },
+      {
+       "key": "D",
+       "display_text": "(−3, 4)"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "(3, 4)",
+     "display_solution_steps": [
+      "x = 3",
+      "y = −9 + 18 − 5 = 4"
+     ],
+     "display_explanation": "Use x = −b/(2a).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "-9+18-5==4"
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "For y = x² − 4x, find the interval of x for which y < 0.",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "0 < x < 4",
+     "display_solution_steps": [
+      "Roots: x(x − 4) = 0 → 0 and 4",
+      "Curve below axis between roots"
+     ],
+     "display_explanation": "a > 0.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "all(x*x-4*x<0 for x in [1,2,3])"
+     }
+    },
+    {
+     "question_id": "math-g11-c12-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The line y = k touches the curve y = x² − 2x − 3 at exactly one point when k =",
+     "chapter_id": "math-g11-c12",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "−4"
+      },
+      {
+       "key": "B",
+       "display_text": "−3"
+      },
+      {
+       "key": "C",
+       "display_text": "4"
+      },
+      {
+       "key": "D",
+       "display_text": "0"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "−4",
+     "display_solution_steps": [],
+     "display_explanation": "The line must pass through the minimum point.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "1-2-3==-4"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c12-q001",
+     "math-g11-c12-q002",
+     "math-g11-c12-q003",
+     "math-g11-c12-q004"
+    ],
+    "standard": [
+     "math-g11-c12-q001",
+     "math-g11-c12-q003",
+     "math-g11-c12-q004",
+     "math-g11-c12-q005",
+     "math-g11-c12-q006",
+     "math-g11-c12-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c13",
+   "sequence": 13,
+   "display_name": "Equations",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 57,
+    "end_page": 75
+   },
+   "subtopics": [
+    "Simultaneous equations with fractional coefficients",
+    "Quadratic equations by factoring",
+    "Completing the square",
+    "The quadratic formula"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c13-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve (x − 4)(x + 1) = 0.",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = 4 or x = 1"
+      },
+      {
+       "key": "B",
+       "display_text": "x = −4 or x = 1"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 4 only"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 4 or x = −1"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "x = 4 or x = −1",
+     "display_solution_steps": [],
+     "display_explanation": "Each bracket = 0.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve x/3 = 4.",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = 12"
+      },
+      {
+       "key": "B",
+       "display_text": "x = 4/3"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 7"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 1"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "x = 12",
+     "display_solution_steps": [],
+     "display_explanation": "Multiply by 3.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "12/3==4"
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The solutions of x² − x − 12 = 0 are",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = −4 or x = 3"
+      },
+      {
+       "key": "B",
+       "display_text": "x = 4 or x = −3"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 6 or x = −2"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 12 or x = −1"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "x = 4 or x = −3",
+     "display_solution_steps": [],
+     "display_explanation": "(x − 4)(x + 3).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "16-4-12==0 and 9+3-12==0"
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve x/2 + y = 5 and x − y = 4.",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x = 4, y = 0"
+      },
+      {
+       "key": "B",
+       "display_text": "x = 6, y = 2"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 2, y = 6"
+      },
+      {
+       "key": "D",
+       "display_text": "x = 8, y = 1"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "x = 6, y = 2",
+     "display_solution_steps": [],
+     "display_explanation": "x + 2y = 10 and x − y = 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "6/2+2==5 and 6-2==4"
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In x² + 8x + c = (x + 4)², c =",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4"
+      },
+      {
+       "key": "B",
+       "display_text": "64"
+      },
+      {
+       "key": "C",
+       "display_text": "8"
+      },
+      {
+       "key": "D",
+       "display_text": "16"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "16",
+     "display_solution_steps": [],
+     "display_explanation": "(8/2)² = 16.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "(8//2)**2==16"
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Solve 2x² − 3x − 4 = 0, giving answers to 2 decimal places.",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "x ≈ 2.35 or x ≈ −0.85",
+     "display_solution_steps": [
+      "b² − 4ac = 9 + 32 = 41",
+      "x = (3 ± √41)/4"
+     ],
+     "display_explanation": "Use the formula.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "abs((3+math.sqrt(41))/4-2.35)<0.005 and abs((3-math.sqrt(41))/4+0.85)<0.005"
+     }
+    },
+    {
+     "question_id": "math-g11-c13-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "The product of two consecutive positive integers is 132. Find them.",
+     "chapter_id": "math-g11-c13",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "11 and 12",
+     "display_solution_steps": [
+      "n(n + 1) = 132",
+      "n² + n − 132 = 0 → (n + 12)(n − 11) = 0",
+      "n = 11"
+     ],
+     "display_explanation": "Reject the negative root.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "11*12==132"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c13-q001",
+     "math-g11-c13-q002",
+     "math-g11-c13-q003",
+     "math-g11-c13-q004",
+     "math-g11-c13-q007"
+    ],
+    "standard": [
+     "math-g11-c13-q001",
+     "math-g11-c13-q003",
+     "math-g11-c13-q004",
+     "math-g11-c13-q005",
+     "math-g11-c13-q006",
+     "math-g11-c13-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c14",
+   "sequence": 14,
+   "display_name": "Equiangular Triangles",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 76,
+    "end_page": 99
+   },
+   "subtopics": [
+    "Line parallel to a side divides the other sides proportionally",
+    "The converse theorem",
+    "Equiangular and similar triangles",
+    "Proving riders"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c14-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Two triangles with all three angles equal are called",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "right triangles"
+      },
+      {
+       "key": "B",
+       "display_text": "isosceles triangles"
+      },
+      {
+       "key": "C",
+       "display_text": "equiangular triangles"
+      },
+      {
+       "key": "D",
+       "display_text": "congruent triangles"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "equiangular triangles",
+     "display_solution_steps": [],
+     "display_explanation": "Same angles, possibly different sizes.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c14-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Equiangular triangles have matching sides 3 cm and 6 cm. A side of 5 cm in the small triangle matches a side of (cm)",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "10",
+     "accepted_answers": [
+      "10",
+      "10 cm"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "Scale factor 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "5*2==10"
+     }
+    },
+    {
+     "question_id": "math-g11-c14-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In △ABC, DE ∥ BC, AD = 4, DB = 2, AE = 6. EC =",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4"
+      },
+      {
+       "key": "B",
+       "display_text": "3"
+      },
+      {
+       "key": "C",
+       "display_text": "12"
+      },
+      {
+       "key": "D",
+       "display_text": "2"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "3",
+     "display_solution_steps": [],
+     "display_explanation": "4/2 = 6/EC.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(4,2)==F(6,3)"
+     }
+    },
+    {
+     "question_id": "math-g11-c14-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A 2 m pole casts a 3 m shadow. A building casts a 27 m shadow at the same time. The building's height is",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "24 m"
+      },
+      {
+       "key": "B",
+       "display_text": "40.5 m"
+      },
+      {
+       "key": "C",
+       "display_text": "13.5 m"
+      },
+      {
+       "key": "D",
+       "display_text": "18 m"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "18 m",
+     "display_solution_steps": [],
+     "display_explanation": "2/3 × 27.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(2,3)*27==18"
+     }
+    },
+    {
+     "question_id": "math-g11-c14-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "In △PQR, ST ∥ QR with S on PQ and T on PR. PS = 6 cm, SQ = 4 cm, QR = 15 cm. Find ST.",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "9 cm",
+     "display_solution_steps": [
+      "PQ = 10",
+      "△PST ~ △PQR (equiangular)",
+      "ST/15 = 6/10 → ST = 9"
+     ],
+     "display_explanation": "Use the whole side PQ, not SQ.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(6,10)*15==9"
+     }
+    },
+    {
+     "question_id": "math-g11-c14-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: if two angles of one triangle equal two angles of another, the triangles are equiangular.",
+     "chapter_id": "math-g11-c14",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [],
+     "display_explanation": "The third angles are then equal too (angle sum 180°).",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c14-q001",
+     "math-g11-c14-q002",
+     "math-g11-c14-q003",
+     "math-g11-c14-q006"
+    ],
+    "standard": [
+     "math-g11-c14-q001",
+     "math-g11-c14-q003",
+     "math-g11-c14-q004",
+     "math-g11-c14-q005",
+     "math-g11-c14-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c15",
+   "sequence": 15,
+   "display_name": "Data representation and Interpretation",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 100,
+    "end_page": 121
+   },
+   "subtopics": [
+    "Histograms of grouped data",
+    "Frequency polygons",
+    "Cumulative frequency curves",
+    "Quartiles and interquartile range"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c15-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The midpoint of the class 40–50 is",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "50"
+      },
+      {
+       "key": "B",
+       "display_text": "90"
+      },
+      {
+       "key": "C",
+       "display_text": "40"
+      },
+      {
+       "key": "D",
+       "display_text": "45"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "45",
+     "display_solution_steps": [],
+     "display_explanation": "(40 + 50) ÷ 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "(40+50)/2==45"
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Frequencies 3, 6, 9 give cumulative frequencies",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3, 6, 9"
+      },
+      {
+       "key": "B",
+       "display_text": "3, 9, 18"
+      },
+      {
+       "key": "C",
+       "display_text": "18, 15, 9"
+      },
+      {
+       "key": "D",
+       "display_text": "3, 9, 15"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "3, 9, 18",
+     "display_solution_steps": [],
+     "display_explanation": "Running total.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3+6==9 and 9+9==18"
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "For 60 values, the median is read at cumulative frequency",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "60"
+      },
+      {
+       "key": "B",
+       "display_text": "45"
+      },
+      {
+       "key": "C",
+       "display_text": "15"
+      },
+      {
+       "key": "D",
+       "display_text": "30"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "30",
+     "display_solution_steps": [],
+     "display_explanation": "60 ÷ 2.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Q₁ = 25 and Q₃ = 41. The interquartile range is",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "33"
+      },
+      {
+       "key": "B",
+       "display_text": "66"
+      },
+      {
+       "key": "C",
+       "display_text": "8"
+      },
+      {
+       "key": "D",
+       "display_text": "16"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "16",
+     "display_solution_steps": [],
+     "display_explanation": "41 − 25.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "41-25==16"
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Standard width 5. A class 10–25 has frequency 30. Its histogram bar height is",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "30"
+      },
+      {
+       "key": "B",
+       "display_text": "6"
+      },
+      {
+       "key": "C",
+       "display_text": "15"
+      },
+      {
+       "key": "D",
+       "display_text": "10"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "10",
+     "display_solution_steps": [],
+     "display_explanation": "Width is 3 standard widths: 30 ÷ 3.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "30/3==10"
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Frequencies 6, 10, 14, 7, 3 belong to classes 0–20, 20–40, 40–60, 60–80, 80–100. Find the third quartile.",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "60",
+     "display_solution_steps": [
+      "n = 40, so Q₃ is at cumulative frequency 3 × 40 ÷ 4 = 30",
+      "Cumulative frequencies: 6, 16, 30, 37, 40",
+      "A cumulative frequency of 30 is reached exactly at the upper boundary 60"
+     ],
+     "display_explanation": "Q₃ is the value at cumulative frequency 30, which is the point (60, 30) on the ogive.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "sum([6,10,14,7,3])==40 and 6+10+14==30"
+     }
+    },
+    {
+     "question_id": "math-g11-c15-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: the interquartile range is affected by one very large value in the data.",
+     "chapter_id": "math-g11-c15",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "False",
+     "display_solution_steps": [],
+     "display_explanation": "It uses only the middle half of the data.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c15-q001",
+     "math-g11-c15-q002",
+     "math-g11-c15-q003",
+     "math-g11-c15-q004",
+     "math-g11-c15-q007"
+    ],
+    "standard": [
+     "math-g11-c15-q001",
+     "math-g11-c15-q003",
+     "math-g11-c15-q004",
+     "math-g11-c15-q005",
+     "math-g11-c15-q006",
+     "math-g11-c15-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c16",
+   "sequence": 16,
+   "display_name": "Geometric Progressions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part II",
+    "volume": "Part II",
+    "medium": "English",
+    "start_page": 122,
+    "end_page": 136
+   },
+   "subtopics": [
+    "Identifying geometric progressions",
+    "The nth term Tn = arâ¿â»Â¹",
+    "Sum of the first n terms",
+    "Problem solving"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c16-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The common ratio of 4, 12, 36, ... is",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4"
+      },
+      {
+       "key": "B",
+       "display_text": "3"
+      },
+      {
+       "key": "C",
+       "display_text": "8"
+      },
+      {
+       "key": "D",
+       "display_text": "1/3"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "3",
+     "display_solution_steps": [],
+     "display_explanation": "12 ÷ 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "12/4==3"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The next term of 2, 10, 50, ... is",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "100"
+      },
+      {
+       "key": "B",
+       "display_text": "90"
+      },
+      {
+       "key": "C",
+       "display_text": "250"
+      },
+      {
+       "key": "D",
+       "display_text": "500"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "250",
+     "display_solution_steps": [],
+     "display_explanation": "× 5.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "50*5==250"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The 7th term of 1, 2, 4, ... is",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "128"
+      },
+      {
+       "key": "B",
+       "display_text": "64"
+      },
+      {
+       "key": "C",
+       "display_text": "14"
+      },
+      {
+       "key": "D",
+       "display_text": "32"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "64",
+     "display_solution_steps": [],
+     "display_explanation": "2⁶.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "2**6==64"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Find the sum of the first 4 terms of 5, 15, 45, ...",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "200",
+     "accepted_answers": [
+      "200"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "5(3⁴ − 1)/2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "5+15+45+135==200"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In a GP, a = 5 and T₄ = 40. The common ratio is",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3"
+      },
+      {
+       "key": "B",
+       "display_text": "2"
+      },
+      {
+       "key": "C",
+       "display_text": "35/3"
+      },
+      {
+       "key": "D",
+       "display_text": "8"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "2",
+     "display_solution_steps": [],
+     "display_explanation": "r³ = 8.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "5*2**3==40"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "The 3rd term of a GP is 18 and the 6th term is 486. Find the first term and the common ratio.",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "a = 2, r = 3",
+     "display_solution_steps": [
+      "ar² = 18, ar⁵ = 486",
+      "r³ = 27 → r = 3",
+      "a = 18 ÷ 9 = 2"
+     ],
+     "display_explanation": "Divide the equations.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "2*3**2==18 and 2*3**5==486"
+     }
+    },
+    {
+     "question_id": "math-g11-c16-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "How many terms of 2, 4, 8, ... must be added to give 254?",
+     "chapter_id": "math-g11-c16",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "6"
+      },
+      {
+       "key": "B",
+       "display_text": "8"
+      },
+      {
+       "key": "C",
+       "display_text": "127"
+      },
+      {
+       "key": "D",
+       "display_text": "7"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "7",
+     "display_solution_steps": [
+      "2(2ⁿ − 1) = 254",
+      "2ⁿ = 128",
+      "n = 7"
+     ],
+     "display_explanation": "Use Sₙ.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "2*(2**7-1)==254"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c16-q001",
+     "math-g11-c16-q002",
+     "math-g11-c16-q003",
+     "math-g11-c16-q004"
+    ],
+    "standard": [
+     "math-g11-c16-q001",
+     "math-g11-c16-q003",
+     "math-g11-c16-q004",
+     "math-g11-c16-q005",
+     "math-g11-c16-q006",
+     "math-g11-c16-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c17",
+   "sequence": 17,
+   "display_name": "Pythagoras' Theorem",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 1,
+    "end_page": 11
+   },
+   "subtopics": [
+    "Pythagoras' theorem",
+    "Further applications",
+    "Pythagorean triples"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c17-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The sides of a right-angled triangle are 3 cm and 4 cm. The hypotenuse is",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "12 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "25 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "7 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "5 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "5 cm",
+     "display_solution_steps": [],
+     "display_explanation": "√(9 + 16).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(25)==5"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Which is a Pythagorean triple?",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2, 3, 4"
+      },
+      {
+       "key": "B",
+       "display_text": "4, 5, 6"
+      },
+      {
+       "key": "C",
+       "display_text": "8, 15, 17"
+      },
+      {
+       "key": "D",
+       "display_text": "5, 10, 15"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "8, 15, 17",
+     "display_solution_steps": [],
+     "display_explanation": "64 + 225 = 289.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "64+225==289"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "The hypotenuse is 25 cm and one side is 7 cm. Find the other side (cm).",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "24",
+     "accepted_answers": [
+      "24",
+      "24 cm"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "√(625 − 49).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(625-49)==24"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A ladder 10 m long has its foot 6 m from a wall. How high up the wall does it reach?",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "4 m"
+      },
+      {
+       "key": "B",
+       "display_text": "16 m"
+      },
+      {
+       "key": "C",
+       "display_text": "11.7 m"
+      },
+      {
+       "key": "D",
+       "display_text": "8 m"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "8 m",
+     "display_solution_steps": [],
+     "display_explanation": "√(100 − 36).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(64)==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The diagonal of a rectangle is 17 cm and its length is 15 cm. The width is",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "22.7 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "2 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "32 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "8 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "8 cm",
+     "display_solution_steps": [],
+     "display_explanation": "√(289 − 225).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(289-225)==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "An isosceles triangle has equal sides 13 cm and base 10 cm. Find its area.",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "60 cm²",
+     "display_solution_steps": [
+      "h² = 169 − 25 = 144, h = 12",
+      "Area = ½ × 10 × 12 = 60"
+     ],
+     "display_explanation": "Split into two right triangles.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(144)==12 and 0.5*10*12==60"
+     }
+    },
+    {
+     "question_id": "math-g11-c17-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: a triangle with sides 6, 7 and 9 cm is right-angled.",
+     "chapter_id": "math-g11-c17",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "False",
+     "display_solution_steps": [],
+     "display_explanation": "36 + 49 = 85 ≠ 81.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "36+49!=81"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c17-q001",
+     "math-g11-c17-q002",
+     "math-g11-c17-q003",
+     "math-g11-c17-q004",
+     "math-g11-c17-q007"
+    ],
+    "standard": [
+     "math-g11-c17-q001",
+     "math-g11-c17-q003",
+     "math-g11-c17-q004",
+     "math-g11-c17-q005",
+     "math-g11-c17-q006",
+     "math-g11-c17-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c18",
+   "sequence": 18,
+   "display_name": "Trigonometry",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 12,
+    "end_page": 41
+   },
+   "subtopics": [
+    "Sine, cosine and tangent",
+    "Special angles",
+    "Trigonometric tables",
+    "Angles of elevation and depression",
+    "Angles in a horizontal plane (bearings)"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c18-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In a right-angled triangle, tan θ =",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "opposite ÷ hypotenuse"
+      },
+      {
+       "key": "B",
+       "display_text": "opposite ÷ adjacent"
+      },
+      {
+       "key": "C",
+       "display_text": "adjacent ÷ opposite"
+      },
+      {
+       "key": "D",
+       "display_text": "hypotenuse ÷ adjacent"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "opposite ÷ adjacent",
+     "display_solution_steps": [],
+     "display_explanation": "TOA.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "sin 30° =",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "½"
+      },
+      {
+       "key": "B",
+       "display_text": "√3/2"
+      },
+      {
+       "key": "C",
+       "display_text": "1"
+      },
+      {
+       "key": "D",
+       "display_text": "2"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "½",
+     "display_solution_steps": [],
+     "display_explanation": "Special value.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.sin(math.radians(30)),0.5)"
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The hypotenuse is 8 cm and an angle is 30°. The side opposite 30° is",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "6.9 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "16 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "8 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "4 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "4 cm",
+     "display_solution_steps": [],
+     "display_explanation": "8 × ½.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(8*math.sin(math.radians(30)),4)"
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "From 20 m away, the angle of elevation of the top of a tree is 45°. The height of the tree is",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "28.3 m"
+      },
+      {
+       "key": "B",
+       "display_text": "10 m"
+      },
+      {
+       "key": "C",
+       "display_text": "14.1 m"
+      },
+      {
+       "key": "D",
+       "display_text": "20 m"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "20 m",
+     "display_solution_steps": [],
+     "display_explanation": "tan 45° = 1.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(20*math.tan(math.radians(45)),20)"
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "If cos θ = 0.6 (θ acute), then tan θ =",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3/4"
+      },
+      {
+       "key": "B",
+       "display_text": "4/3"
+      },
+      {
+       "key": "C",
+       "display_text": "0.8"
+      },
+      {
+       "key": "D",
+       "display_text": "5/3"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "4/3",
+     "display_solution_steps": [
+      "adj = 3, hyp = 5 → opp = 4",
+      "tan θ = 4/3"
+     ],
+     "display_explanation": "Build a 3–4–5 triangle.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(math.tan(math.acos(0.6)),4/3)"
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "A ladder makes an angle of 70° with the ground and reaches 9.4 m up a wall. Find the length of the ladder (sin 70° = 0.9397) to the nearest 0.1 m.",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "10.0 m",
+     "display_solution_steps": [
+      "sin 70° = 9.4/L",
+      "L = 9.4 ÷ 0.9397 = 10.003"
+     ],
+     "display_explanation": "Rearrange sin.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "abs(9.4/0.9397-10.0)<0.05"
+     }
+    },
+    {
+     "question_id": "math-g11-c18-q007",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "From the top of a 60 m tower, the angle of depression of a car is 30°. The distance of the car from the foot of the tower is",
+     "chapter_id": "math-g11-c18",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "120 m"
+      },
+      {
+       "key": "B",
+       "display_text": "20√3 m"
+      },
+      {
+       "key": "C",
+       "display_text": "30 m"
+      },
+      {
+       "key": "D",
+       "display_text": "60√3 m"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "60√3 m",
+     "display_solution_steps": [
+      "tan 30° = 60/d",
+      "d = 60 ÷ (1/√3) = 60√3"
+     ],
+     "display_explanation": "Depression = elevation from the car.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(60/math.tan(math.radians(30)),60*math.sqrt(3))"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c18-q001",
+     "math-g11-c18-q002",
+     "math-g11-c18-q003",
+     "math-g11-c18-q004",
+     "math-g11-c18-q007"
+    ],
+    "standard": [
+     "math-g11-c18-q001",
+     "math-g11-c18-q003",
+     "math-g11-c18-q004",
+     "math-g11-c18-q005",
+     "math-g11-c18-q006",
+     "math-g11-c18-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c19",
+   "sequence": 19,
+   "display_name": "Matrices",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 42,
+    "end_page": 56
+   },
+   "subtopics": [
+    "Introducing matrices",
+    "Addition and subtraction",
+    "Multiplying by a number",
+    "Multiplying two matrices"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c19-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The order of a matrix with 2 rows and 4 columns is",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "8"
+      },
+      {
+       "key": "B",
+       "display_text": "6"
+      },
+      {
+       "key": "C",
+       "display_text": "2 × 4"
+      },
+      {
+       "key": "D",
+       "display_text": "4 × 2"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2 × 4",
+     "display_solution_steps": [],
+     "display_explanation": "Rows × columns.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "[1 2] + [3 4] =",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "[3 8]"
+      },
+      {
+       "key": "B",
+       "display_text": "[4 2]"
+      },
+      {
+       "key": "C",
+       "display_text": "[10]"
+      },
+      {
+       "key": "D",
+       "display_text": "[4 6]"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "[4 6]",
+     "display_solution_steps": [],
+     "display_explanation": "Add matching elements.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "[1+3,2+4]==[4,6]"
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "2 × [3 −1; 0 5] =",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "[6 2; 0 10]"
+      },
+      {
+       "key": "B",
+       "display_text": "[6 −1; 0 5]"
+      },
+      {
+       "key": "C",
+       "display_text": "[6 −2; 0 10]"
+      },
+      {
+       "key": "D",
+       "display_text": "[5 1; 2 7]"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "[6 −2; 0 10]",
+     "display_solution_steps": [],
+     "display_explanation": "Every element × 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "[6,-2,0,10]==[2*3,2*-1,0,2*5]"
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "[3 1] × [2; 5] =",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "[6; 5]"
+      },
+      {
+       "key": "B",
+       "display_text": "[6 5]"
+      },
+      {
+       "key": "C",
+       "display_text": "[17]"
+      },
+      {
+       "key": "D",
+       "display_text": "[11]"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "[11]",
+     "display_solution_steps": [],
+     "display_explanation": "3 × 2 + 1 × 5.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3*2+1*5==11"
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "If A is 3 × 2 and B is 2 × 2, the order of AB is",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "not defined"
+      },
+      {
+       "key": "B",
+       "display_text": "2 × 2"
+      },
+      {
+       "key": "C",
+       "display_text": "2 × 3"
+      },
+      {
+       "key": "D",
+       "display_text": "3 × 2"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "3 × 2",
+     "display_solution_steps": [],
+     "display_explanation": "(3 × 2)(2 × 2) → 3 × 2.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Find [2 1; 0 3][1 −1; 2 4].",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "[4 2; 6 12]",
+     "display_solution_steps": [
+      "Row 1: 2 + 2 = 4, −2 + 4 = 2",
+      "Row 2: 0 + 6 = 6, 0 + 12 = 12"
+     ],
+     "display_explanation": "Row × column.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "[2*1+1*2,2*-1+1*4,0*1+3*2,0*-1+3*4]==[4,2,6,12]"
+     }
+    },
+    {
+     "question_id": "math-g11-c19-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "If [x 2; 1 0][1; 3] = [10; 1], then x =",
+     "chapter_id": "math-g11-c19",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "6"
+      },
+      {
+       "key": "B",
+       "display_text": "10"
+      },
+      {
+       "key": "C",
+       "display_text": "8"
+      },
+      {
+       "key": "D",
+       "display_text": "4"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "4",
+     "display_solution_steps": [],
+     "display_explanation": "x + 6 = 10.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "4*1+2*3==10"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c19-q001",
+     "math-g11-c19-q002",
+     "math-g11-c19-q003",
+     "math-g11-c19-q004"
+    ],
+    "standard": [
+     "math-g11-c19-q001",
+     "math-g11-c19-q003",
+     "math-g11-c19-q004",
+     "math-g11-c19-q005",
+     "math-g11-c19-q006",
+     "math-g11-c19-q007"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c20",
+   "sequence": 20,
+   "display_name": "Inequalities",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 57,
+    "end_page": 62
+   },
+   "subtopics": [
+    "Solving ax + b < cx + d",
+    "Problems using inequalities"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c20-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve x + 4 < 9.",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x > 5"
+      },
+      {
+       "key": "B",
+       "display_text": "x < 13"
+      },
+      {
+       "key": "C",
+       "display_text": "x = 5"
+      },
+      {
+       "key": "D",
+       "display_text": "x < 5"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "x < 5",
+     "display_solution_steps": [],
+     "display_explanation": "Subtract 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "4+4<9"
+     }
+    },
+    {
+     "question_id": "math-g11-c20-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The boundary line for y ≤ 3x is drawn",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "solid"
+      },
+      {
+       "key": "B",
+       "display_text": "vertical"
+      },
+      {
+       "key": "C",
+       "display_text": "not drawn"
+      },
+      {
+       "key": "D",
+       "display_text": "dashed"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "solid",
+     "display_solution_steps": [],
+     "display_explanation": "≤ includes the line.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c20-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Solve −3x ≥ 12.",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "x ≤ −4"
+      },
+      {
+       "key": "B",
+       "display_text": "x ≤ 4"
+      },
+      {
+       "key": "C",
+       "display_text": "x ≥ 4"
+      },
+      {
+       "key": "D",
+       "display_text": "x ≥ −4"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "x ≤ −4",
+     "display_solution_steps": [],
+     "display_explanation": "Divide by −3 and reverse.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "-3*-4>=12 and not -3*-3>=12"
+     }
+    },
+    {
+     "question_id": "math-g11-c20-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Which point lies in the region y > x + 2?",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "(0, 3)"
+      },
+      {
+       "key": "B",
+       "display_text": "(1, 3)"
+      },
+      {
+       "key": "C",
+       "display_text": "(2, 3)"
+      },
+      {
+       "key": "D",
+       "display_text": "(0, 0)"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "(0, 3)",
+     "display_solution_steps": [],
+     "display_explanation": "3 > 2.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3>0+2 and not 3>2+2"
+     }
+    },
+    {
+     "question_id": "math-g11-c20-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The integer values of x satisfying 1 < 3x − 2 ≤ 10 are",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1, 2, 3, 4"
+      },
+      {
+       "key": "B",
+       "display_text": "2, 3"
+      },
+      {
+       "key": "C",
+       "display_text": "2, 3, 4"
+      },
+      {
+       "key": "D",
+       "display_text": "1, 2, 3"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "2, 3, 4",
+     "display_solution_steps": [],
+     "display_explanation": "1 < x ≤ 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "[x for x in range(-3,8) if 1<3*x-2<=10]==[2,3,4]"
+     }
+    },
+    {
+     "question_id": "math-g11-c20-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "Find the number of integer points (x, y) with x ≥ 1, y ≥ 1, and x + 2y ≤ 6.",
+     "chapter_id": "math-g11-c20",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "6",
+     "display_solution_steps": [
+      "y = 1: x ≤ 4 → x = 1, 2, 3, 4 (4 points)",
+      "y = 2: x ≤ 2 → x = 1, 2 (2 points)",
+      "y = 3: x ≤ 0 → no points",
+      "Total = 4 + 2 = 6"
+     ],
+     "display_explanation": "List by rows.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "len([(x,y) for x in range(1,7) for y in range(1,4) if x+2*y<=6])==6"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c20-q001",
+     "math-g11-c20-q002",
+     "math-g11-c20-q003",
+     "math-g11-c20-q004"
+    ],
+    "standard": [
+     "math-g11-c20-q001",
+     "math-g11-c20-q003",
+     "math-g11-c20-q004",
+     "math-g11-c20-q005",
+     "math-g11-c20-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c21",
+   "sequence": 21,
+   "display_name": "Cyclic Quadrilaterals",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 63,
+    "end_page": 78
+   },
+   "subtopics": [
+    "Opposite angles are supplementary",
+    "Exterior angle equals interior opposite angle",
+    "Converse theorems"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c21-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In a cyclic quadrilateral, ∠A = 100°. The opposite angle ∠C is",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "260°"
+      },
+      {
+       "key": "B",
+       "display_text": "90°"
+      },
+      {
+       "key": "C",
+       "display_text": "100°"
+      },
+      {
+       "key": "D",
+       "display_text": "80°"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "80°",
+     "display_solution_steps": [],
+     "display_explanation": "Supplementary.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "180-100==80"
+     }
+    },
+    {
+     "question_id": "math-g11-c21-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "Opposite angle to 58° in a cyclic quadrilateral (degrees)?",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "122",
+     "accepted_answers": [
+      "122",
+      "122°"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "180 − 58.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "180-58==122"
+     }
+    },
+    {
+     "question_id": "math-g11-c21-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In cyclic quadrilateral PQRS, an exterior angle at R is 96°. ∠P =",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "48°"
+      },
+      {
+       "key": "B",
+       "display_text": "84°"
+      },
+      {
+       "key": "C",
+       "display_text": "192°"
+      },
+      {
+       "key": "D",
+       "display_text": "96°"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "96°",
+     "display_solution_steps": [],
+     "display_explanation": "Exterior angle = interior opposite angle.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c21-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "In cyclic quadrilateral ABCD, ∠B = 3x and ∠D = 2x + 20°. x =",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "20°"
+      },
+      {
+       "key": "B",
+       "display_text": "40°"
+      },
+      {
+       "key": "C",
+       "display_text": "36°"
+      },
+      {
+       "key": "D",
+       "display_text": "32°"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "32°",
+     "display_solution_steps": [],
+     "display_explanation": "5x + 20 = 180.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "3*32+2*32+20==180"
+     }
+    },
+    {
+     "question_id": "math-g11-c21-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "ABCD is a cyclic quadrilateral and AB is a diameter. ∠ABD = 28°. Find ∠BCD.",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "118°",
+     "display_solution_steps": [
+      "∠ADB = 90° (semicircle)",
+      "∠BAD = 180° − 90° − 28° = 62°",
+      "∠BCD = 180° − 62° = 118°"
+     ],
+     "display_explanation": "Combine semicircle and cyclic quadrilateral theorems.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "180-(180-90-28)==118"
+     }
+    },
+    {
+     "question_id": "math-g11-c21-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: every rectangle is a cyclic quadrilateral.",
+     "chapter_id": "math-g11-c21",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [],
+     "display_explanation": "Opposite angles 90° + 90° = 180°.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c21-q001",
+     "math-g11-c21-q002",
+     "math-g11-c21-q003",
+     "math-g11-c21-q006"
+    ],
+    "standard": [
+     "math-g11-c21-q001",
+     "math-g11-c21-q003",
+     "math-g11-c21-q004",
+     "math-g11-c21-q005",
+     "math-g11-c21-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c22",
+   "sequence": 22,
+   "display_name": "Tangents",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 79,
+    "end_page": 100
+   },
+   "subtopics": [
+    "Tangent perpendicular to the radius",
+    "Tangents from an external point",
+    "Angles in the alternate segment"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c22-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The angle between a tangent and the radius at the point of contact is",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "90°"
+      },
+      {
+       "key": "B",
+       "display_text": "60°"
+      },
+      {
+       "key": "C",
+       "display_text": "180°"
+      },
+      {
+       "key": "D",
+       "display_text": "45°"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "90°",
+     "display_solution_steps": [],
+     "display_explanation": "Tangent ⊥ radius.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c22-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Two tangents PA and PB are drawn from P. If PA = 9 cm, then PB =",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "3 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "18 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "4.5 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "9 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "9 cm",
+     "display_solution_steps": [],
+     "display_explanation": "Equal tangents.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c22-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "OT = 8 cm is a radius and PT is a tangent with PT = 15 cm. OP =",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "7 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "17 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "12.7 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "23 cm"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "17 cm",
+     "display_solution_steps": [],
+     "display_explanation": "√(64 + 225).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(64+225)==17"
+     }
+    },
+    {
+     "question_id": "math-g11-c22-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The tangent at A makes 38° with chord AB. The angle subtended by AB in the alternate segment is",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "76°"
+      },
+      {
+       "key": "B",
+       "display_text": "52°"
+      },
+      {
+       "key": "C",
+       "display_text": "142°"
+      },
+      {
+       "key": "D",
+       "display_text": "38°"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "38°",
+     "display_solution_steps": [],
+     "display_explanation": "Alternate segment theorem.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c22-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "PA and PB are tangents from P to a circle with centre O. ∠APB = 44°. Find ∠OAB.",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "22°",
+     "display_solution_steps": [
+      "∠PAB = ∠PBA = (180° − 44°)/2 = 68°",
+      "∠OAP = 90°",
+      "∠OAB = 90° − 68° = 22°"
+     ],
+     "display_explanation": "Isosceles triangle PAB with equal tangents.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "90-(180-44)/2==22"
+     }
+    },
+    {
+     "question_id": "math-g11-c22-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: a tangent can cut a circle at two points.",
+     "chapter_id": "math-g11-c22",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "False",
+     "display_solution_steps": [],
+     "display_explanation": "A tangent touches at exactly one point.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c22-q001",
+     "math-g11-c22-q002",
+     "math-g11-c22-q003",
+     "math-g11-c22-q006"
+    ],
+    "standard": [
+     "math-g11-c22-q001",
+     "math-g11-c22-q003",
+     "math-g11-c22-q004",
+     "math-g11-c22-q005",
+     "math-g11-c22-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c23",
+   "sequence": 23,
+   "display_name": "Constructions",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 101,
+    "end_page": 116
+   },
+   "subtopics": [
+    "Constructions with lines and angles",
+    "Circumcircle, incircle and excircles",
+    "Tangents to a circle"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c23-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The tangent at T is constructed perpendicular to",
+     "chapter_id": "math-g11-c23",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "the diameter"
+      },
+      {
+       "key": "B",
+       "display_text": "any chord"
+      },
+      {
+       "key": "C",
+       "display_text": "the radius OT"
+      },
+      {
+       "key": "D",
+       "display_text": "the circle"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "the radius OT",
+     "display_solution_steps": [],
+     "display_explanation": "Tangent ⊥ radius.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c23-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The circle through all three vertices of a triangle is the",
+     "chapter_id": "math-g11-c23",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "incircle"
+      },
+      {
+       "key": "B",
+       "display_text": "semicircle"
+      },
+      {
+       "key": "C",
+       "display_text": "tangent circle"
+      },
+      {
+       "key": "D",
+       "display_text": "circumcircle"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "circumcircle",
+     "display_solution_steps": [],
+     "display_explanation": "It goes around the triangle.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c23-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The incentre of a triangle is found using",
+     "chapter_id": "math-g11-c23",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "angle bisectors"
+      },
+      {
+       "key": "B",
+       "display_text": "perpendicular bisectors"
+      },
+      {
+       "key": "C",
+       "display_text": "altitudes"
+      },
+      {
+       "key": "D",
+       "display_text": "medians"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "angle bisectors",
+     "display_solution_steps": [],
+     "display_explanation": "It is equidistant from all three sides.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c23-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A circle of radius 6 cm; P is 10 cm from the centre. The tangent length from P is",
+     "chapter_id": "math-g11-c23",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "11.7 cm"
+      },
+      {
+       "key": "B",
+       "display_text": "4 cm"
+      },
+      {
+       "key": "C",
+       "display_text": "16 cm"
+      },
+      {
+       "key": "D",
+       "display_text": "8 cm"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "8 cm",
+     "display_solution_steps": [],
+     "display_explanation": "√(100 − 36).",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "math.sqrt(64)==8"
+     }
+    },
+    {
+     "question_id": "math-g11-c23-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "true_false",
+     "display_question_type": "True or false",
+     "display_question": "True or false: the circumcentre of an obtuse-angled triangle lies outside the triangle.",
+     "chapter_id": "math-g11-c23",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "True"
+      },
+      {
+       "key": "B",
+       "display_text": "False"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "True",
+     "display_solution_steps": [],
+     "display_explanation": "The perpendicular bisectors meet outside an obtuse triangle.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c23-q001",
+     "math-g11-c23-q002",
+     "math-g11-c23-q003"
+    ],
+    "standard": [
+     "math-g11-c23-q001",
+     "math-g11-c23-q003",
+     "math-g11-c23-q004",
+     "math-g11-c23-q005"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c24",
+   "sequence": 24,
+   "display_name": "Sets",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 117,
+    "end_page": 127
+   },
+   "subtopics": [
+    "Regions in a Venn diagram with three sets",
+    "Problems using Venn diagrams"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c24-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The region common to A, B and C is",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "A ∪ (B ∩ C)"
+      },
+      {
+       "key": "B",
+       "display_text": "A ∪ B ∪ C"
+      },
+      {
+       "key": "C",
+       "display_text": "A′ ∩ B′ ∩ C′"
+      },
+      {
+       "key": "D",
+       "display_text": "A ∩ B ∩ C"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "A ∩ B ∩ C",
+     "display_solution_steps": [],
+     "display_explanation": "∩ means 'and'.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c24-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "If n(A ∩ B) = 9 and n(A ∩ B ∩ C) = 4, the number in A and B but not C is",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "9"
+      },
+      {
+       "key": "B",
+       "display_text": "13"
+      },
+      {
+       "key": "C",
+       "display_text": "5"
+      },
+      {
+       "key": "D",
+       "display_text": "4"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "5",
+     "display_solution_steps": [],
+     "display_explanation": "9 − 4.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "9-4==5"
+     }
+    },
+    {
+     "question_id": "math-g11-c24-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The region outside all three sets is",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "A ∩ B ∩ C"
+      },
+      {
+       "key": "B",
+       "display_text": "A′ ∪ B′"
+      },
+      {
+       "key": "C",
+       "display_text": "A ∪ B ∪ C"
+      },
+      {
+       "key": "D",
+       "display_text": "(A ∪ B ∪ C)′"
+      }
+     ],
+     "correct_option_key": "D",
+     "display_correct_answer": "(A ∪ B ∪ C)′",
+     "display_solution_steps": [],
+     "display_explanation": "Complement of the union.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c24-q004",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "numeric",
+     "display_question_type": "Numerical answer",
+     "display_question": "n(A) = 15, n(B) = 12, n(C) = 10, each pair overlaps in 4, and all three in 1. Find n(A ∪ B ∪ C).",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "26",
+     "accepted_answers": [
+      "26"
+     ],
+     "display_solution_steps": [],
+     "display_explanation": "37 − 12 + 1.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "15+12+10-4-4-4+1==26"
+     }
+    },
+    {
+     "question_id": "math-g11-c24-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "In a group of 40 students, 20 study Art, 18 Music, 15 Dance; 8 Art and Music, 6 Music and Dance, 5 Art and Dance; 3 all three. How many study none of these?",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "3",
+     "display_solution_steps": [
+      "n(union) = 53 − 19 + 3 = 37",
+      "Students in no set = 40 − 37 = 3"
+     ],
+     "display_explanation": "Inclusion–exclusion.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "40-(20+18+15-8-6-5+3)==3"
+     }
+    },
+    {
+     "question_id": "math-g11-c24-q006",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Using the data in the previous question, how many study Art only?",
+     "chapter_id": "math-g11-c24",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "20"
+      },
+      {
+       "key": "B",
+       "display_text": "7"
+      },
+      {
+       "key": "C",
+       "display_text": "10"
+      },
+      {
+       "key": "D",
+       "display_text": "12"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "10",
+     "display_solution_steps": [
+      "Art & Music only = 5, Art & Dance only = 2, all three = 3",
+      "Art only = 20 − 5 − 2 − 3 = 10"
+     ],
+     "display_explanation": "Subtract every overlap region inside Art.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "20-(8-3)-(5-3)-3==10"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c24-q001",
+     "math-g11-c24-q002",
+     "math-g11-c24-q003",
+     "math-g11-c24-q006"
+    ],
+    "standard": [
+     "math-g11-c24-q001",
+     "math-g11-c24-q003",
+     "math-g11-c24-q004",
+     "math-g11-c24-q005",
+     "math-g11-c24-q006"
+    ]
+   }
+  },
+  {
+   "chapter_id": "math-g11-c25",
+   "sequence": 25,
+   "display_name": "Probability",
+   "textbook_reference": {
+    "title": "Mathematics Grade 11 — Part III",
+    "volume": "Part III",
+    "medium": "English",
+    "start_page": 128,
+    "end_page": 143
+   },
+   "subtopics": [
+    "Independent and dependent events",
+    "Solving problems using a grid",
+    "Solving problems using tree diagrams"
+   ],
+   "questions": [
+    {
+     "question_id": "math-g11-c25-q001",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A fair coin is tossed twice. P(two tails) =",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1/2"
+      },
+      {
+       "key": "B",
+       "display_text": "2/4"
+      },
+      {
+       "key": "C",
+       "display_text": "1/4"
+      },
+      {
+       "key": "D",
+       "display_text": "1/3"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "1/4",
+     "display_solution_steps": [],
+     "display_explanation": "½ × ½.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(1,2)**2==F(1,4)"
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q002",
+     "pathways": [
+      "foundation"
+     ],
+     "difficulty": "easy",
+     "display_difficulty": "Easy",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Along a branch of a tree diagram, probabilities are",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "added"
+      },
+      {
+       "key": "B",
+       "display_text": "multiplied"
+      },
+      {
+       "key": "C",
+       "display_text": "subtracted"
+      },
+      {
+       "key": "D",
+       "display_text": "divided"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "multiplied",
+     "display_solution_steps": [],
+     "display_explanation": "Multiply along, add across.",
+     "verification": {
+      "method": "manual_review",
+      "_check_expression": null
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q003",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A bag has 2 green and 3 yellow balls. One is drawn and replaced, then another. P(both green) =",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "2/5"
+      },
+      {
+       "key": "B",
+       "display_text": "4/25"
+      },
+      {
+       "key": "C",
+       "display_text": "4/10"
+      },
+      {
+       "key": "D",
+       "display_text": "1/10"
+      }
+     ],
+     "correct_option_key": "B",
+     "display_correct_answer": "4/25",
+     "display_solution_steps": [],
+     "display_explanation": "2/5 × 2/5.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(2,5)**2==F(4,25)"
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q004",
+     "pathways": [
+      "foundation",
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "Two dice are rolled. P(total of 7) =",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "7/36"
+      },
+      {
+       "key": "B",
+       "display_text": "1/12"
+      },
+      {
+       "key": "C",
+       "display_text": "1/6"
+      },
+      {
+       "key": "D",
+       "display_text": "1/36"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "1/6",
+     "display_solution_steps": [],
+     "display_explanation": "6 favourable outcomes out of 36.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(6,36)==F(1,6)"
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q005",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "intermediate",
+     "display_difficulty": "Intermediate",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "A bag has 4 red and 6 white beads. Two are drawn without replacement. P(both white) =",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "1/3"
+      },
+      {
+       "key": "B",
+       "display_text": "3/10"
+      },
+      {
+       "key": "C",
+       "display_text": "1/2"
+      },
+      {
+       "key": "D",
+       "display_text": "9/25"
+      }
+     ],
+     "correct_option_key": "A",
+     "display_correct_answer": "1/3",
+     "display_solution_steps": [],
+     "display_explanation": "6/10 × 5/9 = 30/90.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(6,10)*F(5,9)==F(1,3)"
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q006",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "short_answer",
+     "display_question_type": "Problem solving",
+     "display_question": "A bag has 5 red and 3 black counters. Two are drawn without replacement. Find P(one of each colour).",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "display_correct_answer": "15/28",
+     "display_solution_steps": [
+      "P(RB) = 5/8 × 3/7 = 15/56",
+      "P(BR) = 3/8 × 5/7 = 15/56",
+      "Total = 30/56 = 15/28"
+     ],
+     "display_explanation": "Add the two paths.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "F(5,8)*F(3,7)*2==F(15,28)"
+     }
+    },
+    {
+     "question_id": "math-g11-c25-q007",
+     "pathways": [
+      "standard"
+     ],
+     "difficulty": "advanced",
+     "display_difficulty": "Advanced",
+     "question_type": "mcq",
+     "display_question_type": "Multiple choice",
+     "display_question": "The probability that it rains on a given day is 0.3, independently each day. P(no rain on two days) =",
+     "chapter_id": "math-g11-c25",
+     "source_type": "original_studybuddy_practice",
+     "options": [
+      {
+       "key": "A",
+       "display_text": "0.09"
+      },
+      {
+       "key": "B",
+       "display_text": "0.51"
+      },
+      {
+       "key": "C",
+       "display_text": "0.49"
+      },
+      {
+       "key": "D",
+       "display_text": "0.4"
+      }
+     ],
+     "correct_option_key": "C",
+     "display_correct_answer": "0.49",
+     "display_solution_steps": [],
+     "display_explanation": "0.7 × 0.7.",
+     "verification": {
+      "method": "automated_numeric_check",
+      "_check_expression": "close(0.7*0.7,0.49)"
+     }
+    }
+   ],
+   "pathway_question_order": {
+    "foundation": [
+     "math-g11-c25-q001",
+     "math-g11-c25-q002",
+     "math-g11-c25-q003",
+     "math-g11-c25-q004"
+    ],
+    "standard": [
+     "math-g11-c25-q001",
+     "math-g11-c25-q003",
+     "math-g11-c25-q004",
+     "math-g11-c25-q005",
+     "math-g11-c25-q006",
+     "math-g11-c25-q007"
+    ]
+   }
+  }
+ ]
+}

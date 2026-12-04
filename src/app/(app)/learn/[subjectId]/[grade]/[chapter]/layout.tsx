@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";
 import { FREE_ACCESS, LOGIN_ENABLED } from "@/lib/config";
-import { chapterHref, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, countsFor, hasPastPapers } from "@/lib/catalog";
+import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
 }
 
 export default async function ChapterLayout({ params, children }: { params: ChapterParams; children: React.ReactNode }) {
-  const { subject, summary: c, open, steps } = await resolveChapter(params);
+  const { subject, summary: c, open, steps, pathway } = await resolveChapter(params);
   const grade = subject.grades.find((g) => g.grade === c.grade)!;
   const idx = grade.chapters.findIndex((x) => x.number === c.number);
   const prev = grade.chapters[idx - 1];
@@ -31,9 +32,11 @@ export default async function ChapterLayout({ params, children }: { params: Chap
   const papers = hasPastPapers(c);
   const map = Boolean(subject.maps) && mapSetsForChapter(c.grade, c.number).length > 0;
   const pictures = Boolean(subject.pictures) && (c.counts.pictures ?? 0) + (c.counts.paperPictures ?? 0) > 0;
+  const n = countsFor(c, pathway?.id);
+  const formulas = Boolean(subject.formulas) && (n.formulas ?? 0) > 0;
 
   return (
-    <div lang={subject.lang}>
+    <div lang={subject.lang} className={pathway ? "maths-subject" : undefined}>
       <div className="flex items-center justify-between gap-3 text-sm">
         <Link href={`/subjects/${subject.id}?grade=${c.grade}`} className="flex items-center gap-1 text-muted hover:text-white font-semibold">
           <ChevronLeft size={16} /> {subject.name} · Grade {c.grade}
@@ -67,15 +70,22 @@ export default async function ChapterLayout({ params, children }: { params: Chap
         </h1>
         <p className="text-sm text-muted mt-1">
           {LOGIN_ENABLED && `${doneCount}/4 steps done · `}
-          {c.minutes} min read · {c.counts.quiz} quiz
+          {n.minutes} min read · {n.quiz} quiz
           {papers && ` · ${c.counts.mcq + c.counts.structured} past-paper questions`}
+          {formulas && ` · ${n.formulas} formulas`}
           {pictures && ` · ${c.counts.pictures} pictures`}
           {map && " · map practice"}
         </p>
+        {pathway && subject.pathways && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-muted">Pathway</span>
+            <PathwaySwitch pathways={subject.pathways} current={pathway.id} />
+          </div>
+        )}
       </header>
 
       <div className="mt-4 mb-6 border-b border-line">
-        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} />
+        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} />
       </div>
       {children}
       <div className="mt-8">
