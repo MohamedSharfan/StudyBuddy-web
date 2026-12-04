@@ -1,6 +1,6 @@
 /** Marking typed Mathematics quiz answers. Client-safe (used by the quiz and by the server when awarding). */
 
-type Markable = { options?: { key: string }[]; answer?: string; accepted?: string[] };
+type Markable = { options?: { key: string }[]; answer?: string; accepted?: string[]; tolerance?: number };
 
 /** "Rs. 11,000" → "rs11000", "x = 5" → "x=5", "25 cm²" → "25cm2", "−3" → "-3". */
 export function normalizeAnswer(s: string) {
@@ -15,9 +15,11 @@ export function normalizeAnswer(s: string) {
     .replace(/\.$/, "");
 }
 
-/** A plain number ("0.7", "-3", "7/10") as a value, else null. */
+/** A plain number ("0.7", "0,7", "-3", "7/10", "x = 4") as a value, else null. */
 function numberOf(s: string) {
-  const t = normalizeAnswer(s);
+  const t = normalizeAnswer(s)
+    .replace(/^[a-z]=/, "")
+    .replace(/^(-?\d+),(\d{1,2}|\d{4,})$/, "$1.$2");
   if (/^-?\d*\.?\d+$/.test(t)) return Number(t);
   const f = t.match(/^(-?\d+)\/(\d+)$/);
   return f && Number(f[2]) !== 0 ? Number(f[1]) / Number(f[2]) : null;
@@ -36,9 +38,10 @@ export function isRightAnswer(q: Markable, value: string | undefined) {
   const typed = normalizeAnswer(value);
   if (!typed) return false;
   const n = numberOf(value);
+  const within = Math.max(q.tolerance ?? 0, 0) + 1e-9;
   return (q.accepted ?? []).some((a) => {
     if (normalizeAnswer(a) === typed) return true;
     const m = numberOf(a);
-    return n !== null && m !== null && Math.abs(n - m) < 1e-9;
+    return n !== null && m !== null && Math.abs(n - m) <= within;
   });
 }

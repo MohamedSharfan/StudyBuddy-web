@@ -310,7 +310,7 @@ export function MathsQuizRunner({
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder={q.type === "numeric" ? "Type your answer, e.g. 22" : "Type the missing part"}
+              placeholder={q.type === "numeric" ? "Type your answer, e.g. 22" : q.type === "fill_blank" ? "Type the missing part" : "Type your answer"}
               className="input math-text flex-1 !text-lg"
             />
             {!picked && (

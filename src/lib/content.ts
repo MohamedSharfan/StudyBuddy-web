@@ -35,9 +35,9 @@ export type PastStructured = {
 export type MathsDiagram = { src: string; alt: string; w: number; h: number };
 export type MathsBlock =
   | { type: "diagram"; src: string; alt: string; w: number; h: number }
-  | { type: "worked_example"; label: string; question: string; steps: { step: string; reason?: string }[]; answer: string }
+  | { type: "worked_example"; label: string; question: string; steps: { step: string; reason?: string }[]; answer: string; table?: string[][] }
   | { type: "practice"; label: string; question: string; answer: string; solution?: string; hint?: string }
-  | { type: string; label: string; text: string };
+  | { type: string; label: string; text?: string; math?: string; items?: string[]; table?: string[][] };
 export type MathsNotes = { intro: string; remember: string; concepts: { title: string; blocks: MathsBlock[] }[] };
 export type MathsQuestion = {
   /** mcq, true_false, numeric, fill_blank, short_answer */
@@ -50,8 +50,10 @@ export type MathsQuestion = {
   answer?: string;
   /** Correct answer as text. */
   correct: string;
-  /** Typed answers that count as correct (numeric, fill_blank). */
+  /** Typed answers that count as correct (numeric, fill_blank, short_typed). */
   accepted?: string[];
+  /** Numeric answers: how far from an accepted value still counts as correct. */
+  tolerance?: number;
   hint?: string;
   steps: string[];
   explanation: string;
@@ -59,6 +61,14 @@ export type MathsQuestion = {
 };
 export type MathsPaper = {
   year: number;
+  /** Exam session when it differs from the year, e.g. "2021 (2022)". */
+  yearLabel?: string;
+  /** Tamil medium: an original practice question on the same skill as the official one (the official wording isn't shown). */
+  variant?: boolean;
+  /** What the official question tests (Tamil medium). */
+  skill?: string;
+  /** A note shown on the question, e.g. that it is based on a translated paper. */
+  note?: string;
   paper: string;
   part: string;
   number: number;
@@ -87,6 +97,8 @@ export type MathsFormula = {
   units?: string;
   example?: string;
   mistake?: string;
+  /** Important note / remember (Tamil medium). */
+  note?: string;
   notes?: Record<string, string>;
 };
 export type MathsContent = {

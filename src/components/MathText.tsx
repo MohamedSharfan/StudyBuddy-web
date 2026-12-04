@@ -7,7 +7,7 @@ import { Check, X } from "lucide-react";
  *  - superscripts and subscripts (² ⁿ ₁ ₙ …) become real <sup>/<sub>, so x² and x⁴ look the same
  *  - fractions such as ½ ⅓ ⅝ are drawn the same way, whatever the font has
  *  - an angle hat (B̂, Ĉ) and a bar (2̄, x̄) sit exactly over their letter
- *  - matrices "[a b; c d]" become a grid with brackets
+ *  - matrices "[a b; c d]" and "(a b ; c d)" become a grid with square or round brackets
  *  - ① ② ③, ✓ and ✗ are drawn so they never fall back to a missing glyph
  * Symbols such as √ π θ ∠ △ ∥ ≤ ⇒ use the Noto Sans Math font (see .math-text in globals.css).
  */
@@ -105,9 +105,9 @@ function matrixRows(inner: string, allowRow: boolean): string[][] | null {
   return cells;
 }
 
-function Matrix({ rows, k }: { rows: string[][]; k: string }) {
+function Matrix({ rows, k, round }: { rows: string[][]; k: string; round: boolean }) {
   return (
-    <span className="m-matrix" role="math" aria-label={`matrix [${rows.map((r) => r.join(" ")).join("; ")}]`}>
+    <span className={`m-matrix ${round ? "m-matrix-round" : ""}`} role="math" aria-label={`matrix [${rows.map((r) => r.join(" ")).join("; ")}]`}>
       <span className="m-matrix-grid" style={{ gridTemplateColumns: `repeat(${rows[0].length}, auto)` }}>
         {rows.flatMap((r, ri) => r.map((c, ci) => <span key={`${k}-${ri}-${ci}`}>{inline(c, `${k}-${ri}-${ci}`)}</span>))}
       </span>
@@ -115,18 +115,25 @@ function Matrix({ rows, k }: { rows: string[][]; k: string }) {
   );
 }
 
+/** Bracketed groups: "[a b; c d]" (English medium) and "(a b ; c d)" (Tamil medium). */
+const GROUP = /\[([^[\]()]+)\]|\(([^[\]()]+)\)/g;
+/** Does the line hold a real matrix (with rows), not just a bracket that has a semicolon in it? */
+const hasMatrix = (text: string) => [...text.matchAll(GROUP)].some((m) => (m[1] ?? m[2]).includes(";") && matrixRows(m[1] ?? m[2], false));
+
 /** One line → nodes, with matrices drawn as grids. */
 function line(text: string, key: string): ReactNode[] {
   // Row matrices "[3 1]" only count when the same line has a real matrix ("[3 1] × [2; 5]").
-  const hasMatrix = /\[[^[\]]*;[^[\]]*\]/.test(text);
+  const allowRow = hasMatrix(text);
   const out: ReactNode[] = [];
   let last = 0;
-  for (const m of text.matchAll(/\[([^[\]]+)\]/g)) {
-    const rows = matrixRows(m[1], hasMatrix);
+  for (const m of text.matchAll(GROUP)) {
+    // A round-bracket row of numbers only ("(4 7) − (1 9)") is a matrix too; "(20 m)" is not.
+    const numbersOnly = m[2] !== undefined && /^[−-]?\d+(?:\.\d+)?(?: +[−-]?\d+(?:\.\d+)?)+$/.test(m[2].trim());
+    const rows = matrixRows(m[1] ?? m[2], allowRow || numbersOnly);
     if (!rows) continue;
     const at = m.index ?? 0;
     if (at > last) out.push(...inline(text.slice(last, at), `${key}-t${at}`));
-    out.push(<Matrix key={`${key}-m${at}`} rows={rows} k={`${key}-m${at}`} />);
+    out.push(<Matrix key={`${key}-m${at}`} rows={rows} k={`${key}-m${at}`} round={m[2] !== undefined} />);
     last = at + m[0].length;
   }
   if (last < text.length) out.push(...inline(text.slice(last), `${key}-t${last}`));
@@ -135,7 +142,7 @@ function line(text: string, key: string): ReactNode[] {
 
 /** Once matrices are drawn as grids, the authoring hint "(rows separated by semicolons)" is no longer needed. */
 function dropRowHint(text: string) {
-  return /\[[^[\]]*;[^[\]]*\]/.test(text) ? text.replace(/\s*\(rows separated by (?:a )?semicolons?\)/g, "") : text;
+  return hasMatrix(text) ? text.replace(/\s*\(rows separated by (?:a )?semicolons?\)/g, "") : text;
 }
 
 /**
