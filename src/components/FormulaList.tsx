@@ -1,4 +1,4 @@
-import { AlertTriangle, Calculator, Lightbulb, Ruler, Tag } from "lucide-react";
+import { AlertTriangle, Calculator, Info, Lightbulb, Ruler, Tag } from "lucide-react";
 import type { MathsFormula } from "@/lib/content";
 import { MathText } from "@/components/MathText";
 
@@ -72,6 +72,11 @@ export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pat
             {e.example && (
               <Row icon={Calculator} label="Example">
                 <MathText text={e.example} />
+              </Row>
+            )}
+            {e.note && (
+              <Row icon={Info} label="Note">
+                <MathText text={e.note} />
               </Row>
             )}
             {e.mistake && (

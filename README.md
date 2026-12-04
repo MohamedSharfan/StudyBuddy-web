@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Mathematics** (Grade 10 & 11, **English** medium; Tamil medium next). More O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -40,6 +40,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 4. [`20261121000004_history.sql`](supabase/migrations/20261121000004_history.sql): adds O/L History (Tamil and English medium)
 5. [`20261201000005_visitor_analytics.sql`](supabase/migrations/20261201000005_visitor_analytics.sql): website visitor analytics (Admin → Analytics)
 6. [`20261204000006_maths_english.sql`](supabase/migrations/20261204000006_maths_english.sql): adds O/L Mathematics (English medium)
+7. [`20261204000007_maths_tamil.sql`](supabase/migrations/20261204000007_maths_tamil.sql): adds O/L Mathematics (Tamil medium)
 
 All files are safe to run more than once.
 
@@ -142,7 +143,27 @@ public/maths/diagrams/<asset_id>.svg   ← copy of Supporting_Technical_Assets/D
 - **Past papers:** 383 real Paper I and II questions (2016–2025) with the official answer, step-by-step working for the pathway, "how marks are awarded" and, where the paper had a figure, a description of it in words.
 - **Maths notation** is plain Unicode (√ π θ ∠ △ x² AB̂C 2̄.3010 [2 8; 0 4]). [`MathText`](src/components/MathText.tsx) draws powers and subscripts, fractions, angle hats, bars and matrices (as grids); symbols use the **Noto Sans Math** font.
 
-To update: replace the JSON files (and the SVGs in `public/maths/diagrams/` if diagrams changed), then `npm run content`. A Tamil-medium package would be a second subject (`maths-ol`) with the same layout.
+To update: replace the JSON files (and the SVGs in `public/maths/diagrams/` if diagrams changed), then `npm run content`.
+
+### Mathematics (Tamil medium)
+
+The Tamil medium is a separate subject (`maths-ol`) from its own JSON package, which uses a **different schema** from the English one (see its `Content_Schema_Documentation_Tamil.md`):
+
+```
+content/maths-ol/StudyBuddy_Mathematics_Tamil/
+  Grade_10_Tamil/Mathematics_Grade10_Tamil_{Notes,Flashcards,Quizzes,Past_Papers,Formula_Bank}.json
+  Grade_11_Tamil/…
+  Supporting_Technical_Assets/   ← navigation, chapter index, glossary, diagrams, validation report, schema docs
+public/maths/ta/<file>.svg      ← copy of Supporting_Technical_Assets/Diagram_Assets
+```
+
+`readMathsGradeTa()` in `scripts/build-content.mjs` turns it into the same shape as the English package, so both mediums use the same pages, design and fonts (Noto Sans Tamil for the text, Noto Sans Math for symbols). Differences:
+
+- **Past papers are practice questions**, not the official wording: each shows the official reference (session, paper, part, question, marks), the **skill tested** and an original StudyBuddy question on that skill with its answer and working. The required notice is shown at the top of every Past papers page, and the 2021 (2022) Paper I entries say they are based on a translation of the English-medium paper.
+- **Quiz:** numerical answers are marked with the package's tolerance (a decimal comma is accepted), short answers like `x = 4` or `(3x + 2)(3x − 2)` are marked automatically, and worded answers (proofs, reasons) are self-marked.
+- Matrices are written `(a b ; c d)` and drawn as grids with round brackets.
+
+To update: replace the JSON files (and the SVGs in `public/maths/ta/`), then `npm run content`.
 
 ### History pictures (picture questions)
 

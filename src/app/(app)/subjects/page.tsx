@@ -25,7 +25,7 @@ export default async function Subjects() {
   const subjects = subjectsFor(p);
   const otherMediums = subjectsForLevel(p).filter((s) => !subjects.includes(s));
   const isAL = p?.education_level === "A/L";
-  // Subjects that are live in another medium but not in this one yet (e.g. Mathematics in Tamil medium) are coming soon too.
+  // Subjects that are live in another medium but not in this one yet (e.g. a new subject that only has its English medium so far) are coming soon too.
   const notInMedium = [...new Set(otherMediums.map((s) => s.name))]
     .filter((name) => medium && !subjects.some((s) => s.name === name))
     .map((name) => ({ name: `${name} · ${medium!.name} medium`, icon: otherMediums.find((s) => s.name === name)?.icon ?? "book-open" }));

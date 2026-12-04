@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0.0",
+  "medium": "ta",
+  "hierarchy": [
+    "subject",
+    "pathway",
+    "section",
+    "grade",
+    "chapter",
+    "content"
+  ],
+  "rules": [
+    "Mathematics shows exactly two children: Foundation Pathway and Standard Pathway.",
+    "Each pathway shows exactly five sections in this order: Notes, Flashcards, Quizzes, Past Papers, Formula Bank.",
+    "Each section shows Grade 10 and Grade 11.",
+    "Each grade lists chapters from Chapter_Index_Tamil.json ordered by chapter_sequence, using chapter_title as the visible name.",
+    "Never build navigation from exam years, paper numbers, textbook volumes, file names or headings inside content.",
+    "Exam year / paper / question number are attributes of a past-paper question only."
+  ],
+  "root": {
+    "key": "mathematics",
+    "label": "Mathematics",
+    "children": [
+      {
+        "key": "foundation",
+        "label": "Foundation Pathway",
+        "description": "Build your confidence in Mathematics through simple explanations, practical examples and step-by-step guidance.",
+        "children": [
+          {
+            "key": "notes",
+            "label": "Notes",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Notes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Notes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              }
+            ]
+          },
+          {
+            "key": "flashcards",
+            "label": "Flashcards",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Flashcards.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Flashcards.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              }
+            ]
+          },
+          {
+            "key": "quizzes",
+            "label": "Quizzes",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Quizzes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Quizzes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              }
+            ]
+          },
+          {
+            "key": "past_papers",
+            "label": "Past Papers",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Past_Papers.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Past_Papers.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              }
+            ]
+          },
+          {
+            "key": "formula_bank",
+            "label": "Formula Bank",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Formula_Bank.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Formula_Bank.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "foundation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "standard",
+        "label": "Standard Pathway",
+        "description": "Strengthen your mathematical knowledge, practise effectively and prepare confidently for your examinations.",
+        "children": [
+          {
+            "key": "notes",
+            "label": "Notes",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Notes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Notes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              }
+            ]
+          },
+          {
+            "key": "flashcards",
+            "label": "Flashcards",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Flashcards.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Flashcards.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              }
+            ]
+          },
+          {
+            "key": "quizzes",
+            "label": "Quizzes",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Quizzes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Quizzes.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              }
+            ]
+          },
+          {
+            "key": "past_papers",
+            "label": "Past Papers",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Past_Papers.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Past_Papers.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              }
+            ]
+          },
+          {
+            "key": "formula_bank",
+            "label": "Formula Bank",
+            "children": [
+              {
+                "key": "grade-10",
+                "label": "Grade 10",
+                "grade": 10,
+                "content_file": "Grade_10_Tamil/Mathematics_Grade10_Tamil_Formula_Bank.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              },
+              {
+                "key": "grade-11",
+                "label": "Grade 11",
+                "grade": 11,
+                "content_file": "Grade_11_Tamil/Mathematics_Grade11_Tamil_Formula_Bank.json",
+                "chapter_source": "Chapter_Index_Tamil.json",
+                "pathway_filter": "standard"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

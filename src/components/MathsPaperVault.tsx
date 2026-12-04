@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, CalendarDays, ChevronDown, Eye, EyeOff, Info, Link2, Shapes, Target, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Crosshair, Eye, EyeOff, Info, Languages, Link2, Shapes, Target, Users } from "lucide-react";
 import type { MathsPaper } from "@/lib/content";
 import { MathText } from "@/components/MathText";
 
@@ -23,7 +23,7 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
     <li className="glass p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2 mb-3">
         <span className="chip !text-gold !border-gold/40">
-          <CalendarDays size={14} /> {q.year}
+          <CalendarDays size={14} /> {q.yearLabel ?? q.year}
         </span>
         <span className="chip">
           {sectionOf(q)} · Q{q.number}
@@ -35,8 +35,24 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
           </span>
         ) : null}
       </div>
-      <p className="text-xs font-bold text-muted mb-1">Q{n}</p>
+      {q.skill && (
+        <div className="mb-3 rounded-2xl border border-line bg-card-2 p-3.5 text-[0.95rem]">
+          <p className="text-xs font-bold text-lilac flex items-center gap-1.5 mb-1">
+            <Crosshair size={14} /> Skill tested
+          </p>
+          <MathText text={q.skill} block className="text-white" />
+        </div>
+      )}
+      <p className="text-xs font-bold text-muted mb-1">
+        Q{n}
+        {q.variant && " · Practice question"}
+      </p>
       <MathText text={q.question} block className="font-semibold text-white text-[1.02rem] leading-[1.85]" />
+      {q.note && (
+        <p className="mt-2 text-xs text-muted flex gap-1.5">
+          <Languages size={14} className="flex-none mt-0.5 text-lilac" /> {q.note}
+        </p>
+      )}
 
       {q.figure && (
         <div className="mt-3 rounded-2xl border border-line bg-card-2 p-3.5 text-[0.95rem]">

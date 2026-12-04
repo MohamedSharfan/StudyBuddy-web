@@ -1,4 +1,4 @@
-import { AlertTriangle, BookMarked, Eye, GraduationCap, Lightbulb, PencilLine, Puzzle, Sparkles, Target } from "lucide-react";
+import { AlertTriangle, BookMarked, BookOpen, Calculator, Eye, GraduationCap, Info, KeyRound, Lightbulb, ListChecks, PencilLine, Puzzle, Shapes, Sigma, Sparkles, Target } from "lucide-react";
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
 import { MathText } from "@/components/MathText";
 import { slugify } from "@/components/Markdown";
@@ -14,7 +14,43 @@ const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: bool
   tip: { icon: Lightbulb, label: "Tip" },
   common_mistake: { icon: AlertTriangle, label: "Common mistake" },
   exam_tip: { icon: GraduationCap, label: "Exam tip" },
+  formula: { icon: Sigma, label: "Formula", strong: true },
+  theorem: { icon: Shapes, label: "Theorem", strong: true },
+  definition: { icon: BookOpen, label: "Definition" },
+  concept: { icon: KeyRound, label: "Key concept" },
+  note: { icon: Info, label: "Important note" },
+  key_points: { icon: ListChecks, label: "Key points" },
+  summary: { icon: ListChecks, label: "Summary" },
+  example: { icon: Calculator, label: "Example" },
+  box: { icon: ListChecks, label: "" },
 };
+
+/** A small table from the notes: the first cell of each row is that row's heading. */
+function NoteTable({ rows }: { rows: string[][] }) {
+  return (
+    <div className="table-wrap">
+      <table>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, k) =>
+                k === 0 ? (
+                  <th key={k} scope="row">
+                    <MathText text={c} />
+                  </th>
+                ) : (
+                  <td key={k}>
+                    <MathText text={c} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function Label({ icon: I, children }: { icon: typeof Lightbulb; children: React.ReactNode }) {
   return (
@@ -43,6 +79,7 @@ function Block({ b }: { b: MathsBlock }) {
       <div className="m-box">
         <h3 className="m-example-title">{b.label || "Example"}</h3>
         <MathText text={b.question} block className="m-question" />
+        {b.table && <NoteTable rows={b.table} />}
         <ol className="m-steps">
           {b.steps.map((s, i) => (
             <li key={i}>
@@ -93,14 +130,29 @@ function Block({ b }: { b: MathsBlock }) {
       </div>
     );
 
-  if ("text" in b) {
-    if (b.type === "explanation") return <MathText text={b.text} block />;
+  if (!("steps" in b) && ("text" in b || "math" in b || "items" in b || "table" in b)) {
     const box = BOX[b.type];
-    if (!box) return <MathText text={b.text} block />;
+    const body = (
+      <>
+        {b.math && <MathText text={b.math} block className="m-formula" />}
+        {b.text && <MathText text={b.text} block />}
+        {b.items && (
+          <ul>
+            {b.items.map((it, i) => (
+              <li key={i}>
+                <MathText text={it} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {b.table && <NoteTable rows={b.table} />}
+      </>
+    );
+    if (b.type === "explanation" || !box) return body;
     return (
       <div className={`m-box ${box.strong ? "m-box-rule" : ""}`}>
-        <Label icon={box.icon}>{b.label || box.label}</Label>
-        <MathText text={b.text} block />
+        {(b.label || box.label) && <Label icon={box.icon}>{b.label || box.label}</Label>}
+        {body}
       </div>
     );
   }

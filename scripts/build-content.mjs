@@ -99,6 +99,24 @@ const SUBJECTS = [
   },
   // Mathematics comes as JSON (one file per grade and section), with a Foundation and a Standard pathway — see readMathsGrade().
   {
+    id: "maths-ol",
+    dir: "maths-ol/StudyBuddy_Mathematics_Tamil",
+    layout: "maths-json-ta",
+    name: "Mathematics",
+    nameLocal: "கணிதம்",
+    level: "O/L",
+    streams: [],
+    icon: "sigma",
+    medium: "Tamil",
+    tagline: "Grade 10 & 11 · Tamil medium",
+    color: "#8B5CF6",
+    freeChapters: 1,
+    lang: "ta",
+    pastPaperNote:
+      "Practice questions are original StudyBuddy variants of official G.C.E. O/L questions (2016–2025): different numbers, the same skill. The official papers © Department of Examinations, Sri Lanka.",
+    relatedHeading: "தொடர்புடைய பிற வினாக்கள்",
+  },
+  {
     id: "maths-ol-en",
     dir: "maths-ol-en/StudyBuddy_Mathematics_English",
     layout: "maths-json",
@@ -1062,6 +1080,270 @@ function mathsPathways(subject) {
     .map((p) => ({ id: p.pathway_id, name: p.display_name, description: p.display_description }));
 }
 
+// ── Mathematics, Tamil medium (JSON, a different schema from the English package) ──
+// content/maths-ol/StudyBuddy_Mathematics_Tamil/Grade_<g>_Tamil/Mathematics_Grade<g>_Tamil_<Section>.json
+// See its Supporting_Technical_Assets/Content_Schema_Documentation_Tamil.md. Everything is turned into the same
+// shape as the English package, so both mediums use the same pages and design. Labels are English, content Tamil.
+// Diagrams are copied to public/maths/ta/<file>.svg.
+
+const MATHS_TA_DIAGRAMS = path.join(ROOT, "public", "maths", "ta");
+
+/** English block label → the block type the notes page styles. */
+const TA_BLOCK_TYPE = {
+  Explanation: "explanation",
+  Remember: "foundation_reminder",
+  "Real-Life Example": "real_life_example",
+  Rule: "rule",
+  Formula: "formula",
+  Theorem: "theorem",
+  "Useful Tip": "tip",
+  "Common Mistake": "common_mistake",
+  "Exam Tip": "exam_tip",
+  "Basic Concept": "concept",
+  "Key Concept": "concept",
+  Definition: "definition",
+  "Important Note": "note",
+  "Key Points": "key_points",
+  Summary: "summary",
+  Example: "example",
+};
+const TA_PRACTICE = new Set(["Try It Yourself", "Quick Practice", "Check Your Understanding", "Application"]);
+
+const textOf = (v) => (typeof v === "string" ? v : v?.text || "");
+/** A worked step: the working (math) first, with the instruction under it, like the English steps. */
+const taStep = (s) => (s.math ? { step: s.math, ...(s.text?.trim() ? { reason: s.text } : {}) } : { step: s.text || "" });
+const taStepText = (s) => [s.text, s.math].filter((x) => x?.trim()).join(" : ");
+
+function taDiagram(ref, caption) {
+  const name = path.basename(ref || "");
+  const file = path.join(MATHS_TA_DIAGRAMS, name);
+  if (!name || !exists(file)) {
+    console.warn(`  ! maths (Tamil) diagram missing: ${ref}`);
+    return null;
+  }
+  const box = read(file).match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/);
+  return { src: `/maths/ta/${name}`, alt: caption || "", w: box ? Number(box[1]) : 360, h: box ? Number(box[2]) : 300 };
+}
+
+function taBlock(b) {
+  const label = b.label || "";
+  if (b.diagram_ref) {
+    const image = taDiagram(b.diagram_ref, b.caption);
+    return image ? { type: "diagram", ...image } : null;
+  }
+  if (b.steps)
+    return {
+      type: "worked_example",
+      label,
+      question: b.question || "",
+      steps: b.steps.map(taStep).filter((s) => s.step.trim()),
+      answer: textOf(b.answer),
+      ...(b.table ? { table: b.table } : {}),
+    };
+  if (b.question)
+    return {
+      type: "practice",
+      label,
+      question: b.question,
+      answer: textOf(b.answer),
+      ...(b.answer?.solution ? { solution: b.answer.solution } : {}),
+      ...(b.hint ? { hint: textOf(b.hint) } : {}),
+    };
+  if (TA_PRACTICE.has(label)) return null;
+  const out = { type: TA_BLOCK_TYPE[label] || "box", label };
+  if (b.math) out.math = b.math;
+  if (b.text) out.text = b.text;
+  if (b.items?.length) out.items = b.items;
+  if (b.table?.length) out.table = b.table;
+  return out.math || out.text || out.items || out.table ? out : null;
+}
+
+function taNotes(sections) {
+  if (!sections?.length) return null;
+  return { intro: "", remember: "", concepts: sections.map((s) => ({ title: s.title, blocks: (s.blocks || []).map(taBlock).filter(Boolean) })) };
+}
+
+/** Plain text of a pathway's notes (Tamil): reading time and the AI tutor's search. */
+function taNotesText(n) {
+  if (!n) return "";
+  const parts = [];
+  for (const c of n.concepts) {
+    parts.push(`## ${c.title}`);
+    for (const b of c.blocks)
+      parts.push(
+        b.math,
+        b.text,
+        ...(b.items || []),
+        ...(b.table || []).map((r) => r.join(" | ")),
+        b.question,
+        ...(b.steps || []).map((s) => `${s.step} ${s.reason || ""}`),
+        b.answer,
+        b.solution,
+      );
+  }
+  return parts.filter(Boolean).join("\n\n");
+}
+
+/** Short typed answers are marked automatically; long or worded ones (proofs, Tamil sentences) are self-marked. */
+const taSelfMarked = (a) => /[஀-௿]|[;⇒≡∥]/.test(a) || a.length > 28;
+const TA_QUIZ_TYPE = { mcq: ["mcq", "Multiple choice"], truefalse: ["true_false", "True or false"], numeric: ["numeric", "Numerical answer"] };
+
+function taQuestion(q) {
+  const keys = "ABCDEFGH";
+  const base = {
+    difficulty: q.difficulty || "",
+    question: q.question,
+    correct: q.correct_answer || "",
+    ...(q.hint ? { hint: textOf(q.hint) } : {}),
+    steps: (q.solution?.steps || []).map(taStepText).filter(Boolean),
+    explanation: [textOf(q.explanation), q.common_mistake ? `${q.common_mistake.label || "Common mistake"}: ${textOf(q.common_mistake)}` : ""]
+      .filter(Boolean)
+      .join("\n"),
+  };
+  if (q.options?.length)
+    return {
+      type: TA_QUIZ_TYPE[q.type]?.[0] || "mcq",
+      typeLabel: TA_QUIZ_TYPE[q.type]?.[1] || "Multiple choice",
+      ...base,
+      options: q.options.map((text, i) => ({ key: keys[i], text })),
+      answer: keys[q.correct_option_index],
+    };
+  const accepted = [...new Set([q.correct_answer, ...(q.accepted_answers || []), ...(typeof q.numeric_value === "number" ? [String(q.numeric_value)] : [])].filter(Boolean))];
+  const tolerance = q.tolerance > 0 ? { tolerance: q.tolerance } : {};
+  if (q.type === "numeric") return { type: "numeric", typeLabel: "Numerical answer", ...base, accepted, ...tolerance };
+  if (typeof q.numeric_value === "number" || q.accepted_answers?.length || !taSelfMarked(q.correct_answer || ""))
+    return { type: "short_typed", typeLabel: "Short answer", ...base, accepted, ...tolerance };
+  return { type: "short_answer", typeLabel: "Problem solving", ...base };
+}
+
+const TA_TRANSLATED_NOTE = "Based on a translation of the English-medium paper (the official Tamil-medium paper was not available).";
+
+function taPaper(q) {
+  const year = Number(String(q.year).match(/\d{4}/)?.[0]);
+  const stepsOf = (p) => (q.solution?.[p]?.steps || []).map(taStepText).filter(Boolean);
+  return {
+    year,
+    ...(String(q.year) !== String(year) ? { yearLabel: String(q.year) } : {}),
+    paper: String(q.paper_label || "").replace(/^Paper\s*/i, "") || "I",
+    part: String(q.part || "").replace(/^Part\s*/i, "") || "A",
+    number: q.question_number,
+    marks: q.marks ?? null,
+    variant: true,
+    ...(q.skill_tested ? { skill: q.skill_tested } : {}),
+    question: q.question,
+    answer: q.answer || "",
+    steps: Object.fromEntries(PATHWAYS.map((p) => [p, stepsOf(p)])),
+    marking: q.exam_tip ? [textOf(q.exam_tip)] : [],
+    ...(q.translation_status === "practice_variant_of_translated_paper" ? { note: TA_TRANSLATED_NOTE } : {}),
+    also: (q.secondary_chapters || [])
+      .map((cid) => cid.match(/G(\d+)-C(\d+)$/i))
+      .filter(Boolean)
+      .map((m) => ({ grade: Number(m[1]), number: Number(m[2]) })),
+  };
+}
+
+function taFormula(e) {
+  const fo = textOf(e.explanation_foundation);
+  const st = textOf(e.explanation_standard);
+  const note = [textOf(e.note), textOf(e.remember)].filter(Boolean).join("\n");
+  return {
+    type: "formula",
+    name: e.name,
+    formula: e.formula || "",
+    pathways: e.pathways?.length ? e.pathways : PATHWAYS,
+    ...(e.symbols?.length ? { symbols: e.symbols.map((s) => `${s.symbol} = ${s.meaning}`) } : {}),
+    ...(e.application ? { when: textOf(e.application) } : {}),
+    ...(e.units ? { units: e.units } : {}),
+    ...(e.example ? { example: textOf(e.example) } : {}),
+    ...(e.common_mistake ? { mistake: textOf(e.common_mistake) } : {}),
+    ...(note ? { note } : {}),
+    ...(fo || st ? { notes: { foundation: fo || st, standard: st || fo } } : {}),
+  };
+}
+
+/** Item positions for each pathway, in the order of the chapter's pathway_index. */
+function taOrder(ch, list) {
+  const index = new Map(list.map((x, i) => [x.content_id, i]));
+  return Object.fromEntries(
+    PATHWAYS.map((p) => [
+      p,
+      (ch?.pathway_index?.[p] ?? list.filter((x) => x.pathways?.includes(p)).map((x) => x.content_id)).map((id) => index.get(id)).filter((i) => i !== undefined),
+    ]),
+  );
+}
+
+function readMathsGradeTa(subject, grade) {
+  const dir = path.join(CONTENT, subject.dir, `Grade_${grade}_Tamil`);
+  const load = (section) => JSON.parse(read(path.join(dir, `Mathematics_Grade${grade}_Tamil_${section}.json`)));
+  const notes = load("Notes");
+  const byId = (file) => new Map(file.chapters.map((c) => [c.chapter_id, c]));
+  const cardsBy = byId(load("Flashcards"));
+  const quizBy = byId(load("Quizzes"));
+  const papersBy = byId(load("Past_Papers"));
+  const formulasBy = byId(load("Formula_Bank"));
+
+  return [...notes.chapters]
+    .sort((a, b) => a.chapter_sequence - b.chapter_sequence)
+    .map((ch) => {
+      const id = ch.chapter_id;
+      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, taNotes(ch.pathways?.[p])]));
+      const cardList = cardsBy.get(id)?.cards ?? [];
+      const cardOrder = taOrder(cardsBy.get(id), cardList);
+      const quizList = quizBy.get(id)?.questions ?? [];
+      const quizOrder = taOrder(quizBy.get(id), quizList);
+      const paperList = [...(papersBy.get(id)?.questions ?? [])]
+        .map(taPaper)
+        .sort((a, b) => a.paper.localeCompare(b.paper) || a.part.localeCompare(b.part) || a.year - b.year || a.number - b.number);
+      const years = {};
+      for (const q of paperList) years[q.year] = (years[q.year] || 0) + 1;
+      const formulaList = (formulasBy.get(id)?.entries ?? []).map(taFormula);
+
+      const maths = {
+        subtopics: ch.subtopics || [],
+        notes: pathwayNotes,
+        cards: cardList.map((c) => ({ front: c.question, back: c.answer })),
+        cardOrder,
+        quiz: quizList.map(taQuestion),
+        quizOrder,
+        papers: paperList,
+        papersNote: "",
+        formulas: formulaList,
+      };
+      const count = (p) => ({
+        minutes: minutesOf(taNotesText(pathwayNotes[p])),
+        flashcards: cardOrder[p].length,
+        quiz: quizOrder[p].length,
+        formulas: formulaList.filter((e) => e.pathways.includes(p)).length,
+      });
+      const body = taNotesText(pathwayNotes.standard || pathwayNotes.foundation);
+      return {
+        number: ch.chapter_sequence,
+        title: ch.chapter_title,
+        notes: {
+          title: ch.chapter_title,
+          body,
+          objectives: ch.subtopics || [],
+          headings: (pathwayNotes.standard?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
+          minutes: minutesOf(body),
+        },
+        flashcards: [],
+        quiz: [],
+        pastPapers: { mcq: [], structured: [], related: "", pattern: "", years },
+        maths,
+        formulas: formulaList.length,
+        mathsCards: cardList.length,
+        mathsQuiz: quizList.length,
+        pathwayCounts: Object.fromEntries(PATHWAYS.map((p) => [p, count(p)])),
+      };
+    });
+}
+
+/** Pathway names and descriptions from the Tamil package's navigation file. */
+function mathsPathwaysTa(subject) {
+  const nav = JSON.parse(read(path.join(CONTENT, subject.dir, "Supporting_Technical_Assets", "Navigation_Configuration_Tamil.json")));
+  return nav.root.children.map((p) => ({ id: p.key, name: p.label, description: p.description }));
+}
+
 function build() {
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_CATALOG), { recursive: true });
@@ -1078,14 +1360,15 @@ function build() {
     const dir = path.join(CONTENT, dirName);
     if (!exists(dir)) continue;
     const gradeFiles = layout === "grade-files";
-    const mathsJson = layout === "maths-json";
+    const mathsJson = layout === "maths-json" || layout === "maths-json-ta";
+    const tamilMaths = layout === "maths-json-ta";
     const grades = fs
       .readdirSync(dir)
-      .filter((d) => (mathsJson ? /^Grade_\d+_English$/ : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
+      .filter((d) => (mathsJson ? (tamilMaths ? /^Grade_\d+_Tamil$/ : /^Grade_\d+_English$/) : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
       .sort();
     const subjectEntry = { ...meta, grades: [] };
     if (mathsJson) {
-      subjectEntry.pathways = mathsPathways({ ...subject, dir: dirName });
+      subjectEntry.pathways = (tamilMaths ? mathsPathwaysTa : mathsPathways)({ ...subject, dir: dirName });
       subjectEntry.formulas = true;
     }
     const guides = {};
@@ -1096,7 +1379,7 @@ function build() {
       const chapters = [];
       let units;
       if (mathsJson) {
-        units = readMathsGrade({ ...subject, dir: dirName }, grade);
+        units = (tamilMaths ? readMathsGradeTa : readMathsGrade)({ ...subject, dir: dirName }, grade);
       } else if (gradeFiles) {
         const parsed = readGradeFiles({ ...subject, dir: dirName }, g, grade);
         units = parsed.chapters;

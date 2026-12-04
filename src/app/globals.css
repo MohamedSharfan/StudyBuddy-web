@@ -542,6 +542,13 @@ select.input {
   right: 0;
   border-left: 0;
 }
+/* Tamil-medium matrices are written in round brackets */
+.m-matrix-round::before {
+  border-radius: 0.5em 0 0 0.5em;
+}
+.m-matrix-round::after {
+  border-radius: 0 0.5em 0.5em 0;
+}
 .m-matrix-grid {
   display: inline-grid;
   column-gap: 0.9em;
@@ -574,6 +581,11 @@ select.input {
   font-weight: 700;
   color: #fff;
 }
+/* A formula box with an explanation under the formula: only the formula is bold */
+.m-box-rule .m-formula ~ .math-text {
+  font-weight: 400;
+  color: inherit;
+}
 .m-label {
   display: flex;
   align-items: center;
@@ -586,6 +598,18 @@ select.input {
 }
 .prose-sb h3.m-example-title {
   margin: 0 0 0.3em;
+}
+/* A formula line in the notes: larger and bold, so it stands out from the explanation */
+.m-formula {
+  font-size: 1.08em;
+  font-weight: 700;
+  color: #fff;
+}
+.maths-notes ul {
+  list-style: disc;
+}
+.m-box .table-wrap {
+  margin: 0.7em 0;
 }
 .m-question {
   font-weight: 700;
