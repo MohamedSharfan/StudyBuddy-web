@@ -30,10 +30,9 @@ function Working({ q }: { q: MathsQuestion }) {
   return (
     <div className="mt-3 space-y-2">
       {q.steps.length > 0 && (
-        <ol className="m-steps !mt-1 text-[0.95rem]">
+        <ol className="m-steps list-decimal pl-6 text-[0.95rem] leading-[1.8]">
           {q.steps.map((s, i) => (
             <li key={i}>
-              <span className="m-step-no">{i + 1}</span>
               <MathText text={s} />
             </li>
           ))}

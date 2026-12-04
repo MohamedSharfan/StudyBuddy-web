@@ -26,10 +26,10 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
   if (content.maths && pathway) {
     const notes = content.maths.notes[pathway.id];
     if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
-    const headings = notes.concepts.map((k) => ({ depth: 2, text: k.title, id: conceptId(k.title) }));
+    const headings = notes.concepts.map((k, i) => ({ depth: 2, text: `${c.number}.${i + 1} ${k.title}`, id: conceptId(k.title) }));
     return (
       <NoteReader itemId={c.id} headings={headings} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
-        <MathsNotes notes={notes} />
+        <MathsNotes notes={notes} chapter={c.number} />
       </NoteReader>
     );
   }

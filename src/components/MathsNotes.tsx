@@ -1,4 +1,4 @@
-import { AlertTriangle, BookMarked, Eye, GraduationCap, Lightbulb, ListChecks, NotebookPen, PencilLine, Puzzle, Sparkles, Target } from "lucide-react";
+import { AlertTriangle, BookMarked, Eye, GraduationCap, Lightbulb, PencilLine, Puzzle, Sparkles, Target } from "lucide-react";
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
 import { MathText } from "@/components/MathText";
 import { slugify } from "@/components/Markdown";
@@ -6,14 +6,24 @@ import { slugify } from "@/components/Markdown";
 /** id of a concept heading (used by the reader's contents list). */
 export const conceptId = (title: string) => slugify(title);
 
-const STYLE: Record<string, { icon: typeof Lightbulb; cls: string; label: string }> = {
-  foundation_reminder: { icon: BookMarked, cls: "m-callout m-callout-remember", label: "Remember first" },
-  real_life_example: { icon: Sparkles, cls: "m-callout", label: "Real-life example" },
-  rule: { icon: Target, cls: "m-callout m-callout-rule", label: "Rule" },
-  tip: { icon: Lightbulb, cls: "m-callout m-callout-tip", label: "Tip" },
-  common_mistake: { icon: AlertTriangle, cls: "m-callout m-callout-mistake", label: "Common mistake" },
-  exam_tip: { icon: GraduationCap, cls: "m-callout m-callout-exam", label: "Exam tip" },
+/** Boxes in the notes, styled like the other subjects' notes: one card style, a gold icon and a bold label. */
+const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: boolean }> = {
+  foundation_reminder: { icon: BookMarked, label: "Remember" },
+  real_life_example: { icon: Sparkles, label: "Real-life example" },
+  rule: { icon: Target, label: "Rule", strong: true },
+  tip: { icon: Lightbulb, label: "Tip" },
+  common_mistake: { icon: AlertTriangle, label: "Common mistake" },
+  exam_tip: { icon: GraduationCap, label: "Exam tip" },
 };
+
+function Label({ icon: I, children }: { icon: typeof Lightbulb; children: React.ReactNode }) {
+  return (
+    <p className="m-label">
+      <I size={17} className="content-marker" aria-hidden />
+      {children}
+    </p>
+  );
+}
 
 export function MathsFigure({ d }: { d: MathsDiagram }) {
   return (
@@ -30,29 +40,24 @@ function Block({ b }: { b: MathsBlock }) {
 
   if (b.type === "worked_example" && "steps" in b)
     return (
-      <div className="m-worked">
-        <p className="m-block-label">
-          <NotebookPen size={16} /> {b.label || "Worked example"}
-        </p>
-        <MathText text={b.question} block className="font-semibold text-white" />
+      <div className="m-box">
+        <h3 className="m-example-title">{b.label || "Example"}</h3>
+        <MathText text={b.question} block className="m-question" />
         <ol className="m-steps">
           {b.steps.map((s, i) => (
             <li key={i}>
-              <span className="m-step-no">{i + 1}</span>
-              <span className="min-w-0">
-                <MathText text={s.step} />
-                {s.reason && (
-                  <span className="m-reason">
-                    <MathText text={s.reason} />
-                  </span>
-                )}
-              </span>
+              <MathText text={s.step} />
+              {s.reason && (
+                <span className="m-reason">
+                  <MathText text={s.reason} />
+                </span>
+              )}
             </li>
           ))}
         </ol>
         {b.answer && (
           <p className="m-answer">
-            <span>Answer</span> <MathText text={b.answer} />
+            <strong>Answer:</strong> <MathText text={b.answer} />
           </p>
         )}
       </div>
@@ -60,48 +65,41 @@ function Block({ b }: { b: MathsBlock }) {
 
   if (b.type === "practice" && "question" in b)
     return (
-      <div className="m-practice">
-        <p className="m-block-label">
-          <PencilLine size={16} /> {b.label || "Try it yourself"}
-        </p>
-        <MathText text={b.question} block className="font-semibold text-white" />
-        {b.hint && (
-          <details className="m-reveal m-reveal-hint">
-            <summary>
-              <Puzzle size={15} /> Show a hint
+      <div className="m-box">
+        <Label icon={PencilLine}>{b.label || "Try it yourself"}</Label>
+        <MathText text={b.question} block className="m-question" />
+        <div className="flex flex-wrap gap-2 items-start mt-3">
+          {b.hint && (
+            <details className="m-reveal">
+              <summary className="btn btn-sm btn-ghost">
+                <Puzzle size={15} /> Hint
+              </summary>
+              <div className="m-reveal-body">
+                <MathText text={b.hint} block />
+              </div>
+            </details>
+          )}
+          <details className="m-reveal">
+            <summary className="btn btn-sm">
+              <Eye size={15} /> Show answer
             </summary>
-            <div>
-              <MathText text={b.hint} block />
+            <div className="m-reveal-body">
+              <p className="text-xs font-bold text-gold !m-0">Answer</p>
+              <MathText text={b.answer} block className="font-bold text-white" />
+              {b.solution && <MathText text={b.solution} block className="mt-1" />}
             </div>
           </details>
-        )}
-        <details className="m-reveal">
-          <summary>
-            <Eye size={15} /> Work it out first, then show the answer
-          </summary>
-          <div>
-            <p className="m-answer !mt-0">
-              <span>Answer</span> <MathText text={b.answer} />
-            </p>
-            {b.solution && (
-              <div className="mt-2 text-muted">
-                <MathText text={b.solution} block />
-              </div>
-            )}
-          </div>
-        </details>
+        </div>
       </div>
     );
 
   if ("text" in b) {
-    if (b.type === "explanation") return <MathText text={b.text} block className="m-explanation" />;
-    const st = STYLE[b.type] ?? { icon: ListChecks, cls: "m-callout", label: "" };
-    const I = st.icon;
+    if (b.type === "explanation") return <MathText text={b.text} block />;
+    const box = BOX[b.type];
+    if (!box) return <MathText text={b.text} block />;
     return (
-      <div className={st.cls}>
-        <p className="m-block-label">
-          <I size={16} /> {b.label || st.label}
-        </p>
+      <div className={`m-box ${box.strong ? "m-box-rule" : ""}`}>
+        <Label icon={box.icon}>{b.label || box.label}</Label>
         <MathText text={b.text} block />
       </div>
     );
@@ -109,23 +107,22 @@ function Block({ b }: { b: MathsBlock }) {
   return null;
 }
 
-/** A chapter's notes for one pathway: introduction, "remember first", then each concept with its blocks. */
-export function MathsNotes({ notes }: { notes: Notes }) {
+/** A chapter's notes for one pathway, laid out like the other subjects: numbered headings (1.1, 1.2 …), text, boxes and pictures. */
+export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }) {
   return (
     <div className="prose-sb maths-notes">
-      {notes.intro && <MathText text={notes.intro} block className="m-intro" />}
+      {notes.intro && <MathText text={notes.intro} block />}
       {notes.remember && (
-        <div className="m-callout m-callout-remember">
-          <p className="m-block-label">
-            <BookMarked size={16} /> What to remember first
-          </p>
+        <div className="m-box">
+          <Label icon={BookMarked}>Remember first</Label>
           <MathText text={notes.remember} block />
         </div>
       )}
       {notes.concepts.map((c, i) => (
         <section key={i}>
+          {i > 0 && <hr />}
           <h2 id={conceptId(c.title)}>
-            <span className="m-concept-no">{i + 1}</span> {c.title}
+            {chapter}.{i + 1} {c.title}
           </h2>
           {c.blocks.map((b, k) => (
             <Block key={k} b={b} />

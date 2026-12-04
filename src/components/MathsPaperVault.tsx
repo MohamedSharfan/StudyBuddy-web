@@ -60,10 +60,9 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
           {steps.length > 0 && (
             <div className="rounded-2xl p-4 bg-card-2 border border-lilac/60">
               <p className="text-xs font-bold text-lilac mb-1">Step-by-step working</p>
-              <ol className="m-steps !mt-1 text-[0.97rem]">
+              <ol className="m-steps list-decimal pl-6 text-[0.97rem] leading-[1.8]">
                 {steps.map((s, i) => (
                   <li key={i}>
-                    <span className="m-step-no">{i + 1}</span>
                     <MathText text={s} />
                   </li>
                 ))}
