@@ -5,10 +5,10 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
 - Chapter list with progress for each step, and a chart of how often each chapter came up in past papers, so students know what to revise first
-- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app
-- **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set)
+- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app. *Ranks are switched off for now (`RANKS_ENABLED` in `src/lib/config.ts`).*
+- **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set). *Switched off for now (`PANDA_ENABLED` in `src/lib/config.ts`).*
 - **Focus timer** (pomodoro), a focus reader for notes, and keyboard shortcuts in quizzes and flashcards
-- Leaderboard for each level, with province and grade filters, public profiles, study-friend connections
+- Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
 - **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, stats, settings, admins
 - **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
 

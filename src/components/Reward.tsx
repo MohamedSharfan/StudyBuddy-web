@@ -6,6 +6,7 @@ import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
 import { awardActivity, type AwardResult } from "@/app/actions";
 import { useLaunch } from "@/components/premium/PremiumProvider";
+import { RANKS_ENABLED } from "@/lib/config";
 import { BADGES, type CompletionKind } from "@/lib/gamification";
 import { Panda } from "@/components/ui/Panda";
 
@@ -46,13 +47,13 @@ export function useAward(kind: CompletionKind, itemId: string) {
 
 export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { kind: CompletionKind; result: AwardResult | null; onClose: () => void; nextHref?: string; nextLabel?: string }) {
   if (!result) return null;
-  const badges = BADGES.filter((b) => result.newBadges?.includes(b.code));
+  const badges = BADGES.filter((b) => result.newBadges?.includes(b.code) && (RANKS_ENABLED || b.code !== "gold_rank"));
   let title = TITLES[kind];
   let body: React.ReactNode = null;
 
   if (!result.ok && result.needsLogin) {
     title = "Nice work!";
-    body = <p className="text-muted">Sign in to save this and earn coins, streaks and ranks.</p>;
+    body = <p className="text-muted">Sign in to save this and earn coins and streaks.</p>;
   } else if (!result.ok) {
     title = "Couldn't save";
     body = <p className="text-muted">{result.error}</p>;
@@ -86,7 +87,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
           <span className="coin" /> +{result.coinsAwarded}
         </p>
         <p className="text-sm text-muted mt-2">
-          {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak · {result.rank}
+          {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak{RANKS_ENABLED && result.rank ? ` · ${result.rank}` : ""}
         </p>
       </>
     );

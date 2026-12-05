@@ -3,6 +3,7 @@ import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, subjectsFor } from "@/lib/catalog";
+import { RANKS_ENABLED } from "@/lib/config";
 import { nextRank, rankFor } from "@/lib/gamification";
 import { OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { STEP_KINDS, STEP_LABELS, chapterSteps, isChapterOpen, nextChapter, subjectProgress } from "@/lib/progress";
@@ -40,17 +41,19 @@ export default async function Home() {
         </p>
         <p className="text-2xl font-bold mt-1">{p.streak_days}</p>
       </div>
-      <Link href="/leaderboard" className="glass glass-hover p-4 col-span-2">
-        <div className="flex items-center justify-between text-sm">
-          <span className="font-bold" style={{ color: rank.color }}>
-            {rank.name} rank
-          </span>
-          <span className="text-muted">{upcoming ? `${upcoming.min - p.coins} coins to ${upcoming.name}` : "Top rank"}</span>
-        </div>
-        <div className="bar mt-3">
-          <span style={{ width: `${rankPct}%` }} />
-        </div>
-      </Link>
+      {RANKS_ENABLED && (
+        <Link href="/leaderboard" className="glass glass-hover p-4 col-span-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="font-bold" style={{ color: rank.color }}>
+              {rank.name} rank
+            </span>
+            <span className="text-muted">{upcoming ? `${upcoming.min - p.coins} coins to ${upcoming.name}` : "Top rank"}</span>
+          </div>
+          <div className="bar mt-3">
+            <span style={{ width: `${rankPct}%` }} />
+          </div>
+        </Link>
+      )}
     </div>
   );
 

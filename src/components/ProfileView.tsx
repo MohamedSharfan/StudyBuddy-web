@@ -1,6 +1,7 @@
 import { BookOpen, Flame, MapPin, Trophy } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
+import { RANKS_ENABLED } from "@/lib/config";
 import { BADGES, RANKS, nextRank, rankFor } from "@/lib/gamification";
 
 export type PublicProfile = {
@@ -31,9 +32,11 @@ export function ProfileHeader({ p, actions }: { p: PublicProfile; actions?: Reac
             {p.username && <span>@{p.username}</span>} {p.headline && <span>· {p.headline}</span>}
           </p>
           <div className="flex flex-wrap gap-2 mt-2">
-            <span className="chip font-bold" style={{ color: rank.color }}>
-              {rank.name}
-            </span>
+            {RANKS_ENABLED && (
+              <span className="chip font-bold" style={{ color: rank.color }}>
+                {rank.name}
+              </span>
+            )}
             <span className="chip">
               {p.grade >= 12 ? "A/L" : "O/L"} · Grade {p.grade}
             </span>
@@ -55,8 +58,8 @@ export function ProfileStats({ p, lessons, quizzes }: { p: PublicProfile; lesson
   const rank = rankFor(p.coins);
   const up = nextRank(p.coins);
   return (
-    <div className="grid lg:grid-cols-[1fr_1fr] gap-5">
-      <div className="grid grid-cols-2 gap-3">
+    <div className={RANKS_ENABLED ? "grid lg:grid-cols-[1fr_1fr] gap-5" : ""}>
+      <div className={`grid grid-cols-2 gap-3 ${RANKS_ENABLED ? "" : "sm:grid-cols-4"}`}>
         {[
           [<span key="c" className="coin" />, p.coins.toLocaleString(), "Coins"],
           [<Flame key="f" size={20} className="text-gold" />, p.streak_days, "Day streak"],
@@ -70,37 +73,42 @@ export function ProfileStats({ p, lessons, quizzes }: { p: PublicProfile; lesson
           </div>
         ))}
       </div>
-      <div className="glass p-5">
-        <p className="font-extrabold">Rank ladder</p>
-        <ol className="mt-4 flex items-end gap-2 h-32">
-          {RANKS.map((r, i) => {
-            const reached = p.coins >= r.min;
-            const current = r.name === rank.name;
-            return (
-              <li key={r.name} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
-                <div
-                  className={`arch w-full ${current ? "ring-2 ring-gold" : ""}`}
-                  style={{ height: `${30 + i * 17}%`, background: reached ? r.color : "rgba(255,255,255,.06)" }}
-                />
-                <span className={`text-[10px] font-bold ${current ? "text-white" : "text-muted"}`}>{r.name}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="text-xs text-muted mt-3">{up ? `${up.min - p.coins} coins to ${up.name}` : "Champion, the top rank!"}</p>
-      </div>
+      {RANKS_ENABLED && (
+        <div className="glass p-5">
+          <p className="font-extrabold">Rank ladder</p>
+          <ol className="mt-4 flex items-end gap-2 h-32">
+            {RANKS.map((r, i) => {
+              const reached = p.coins >= r.min;
+              const current = r.name === rank.name;
+              return (
+                <li key={r.name} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                  <div
+                    className={`arch w-full ${current ? "ring-2 ring-gold" : ""}`}
+                    style={{ height: `${30 + i * 17}%`, background: reached ? r.color : "rgba(255,255,255,.06)" }}
+                  />
+                  <span className={`text-[10px] font-bold ${current ? "text-white" : "text-muted"}`}>{r.name}</span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="text-xs text-muted mt-3">{up ? `${up.min - p.coins} coins to ${up.name}` : "Champion, the top rank!"}</p>
+        </div>
+      )}
     </div>
   );
 }
 
-export function BadgeGrid({ codes }: { codes: string[] }) {
+export function BadgeGrid({ codes: all }: { codes: string[] }) {
+  // The Gold Rank badge is hidden while ranks are switched off.
+  const shown = BADGES.filter((b) => RANKS_ENABLED || b.code !== "gold_rank");
+  const codes = all.filter((c) => shown.some((b) => b.code === c));
   return (
     <div className="glass p-5 sm:p-6">
       <p className="font-extrabold">
-        Badges <span className="text-muted font-semibold">· {codes.length}/{BADGES.length}</span>
+        Badges <span className="text-muted font-semibold">· {codes.length}/{shown.length}</span>
       </p>
-      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-4 mt-5">
-        {BADGES.map((b) => {
+      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-4 mt-5">
+        {shown.map((b) => {
           const got = codes.includes(b.code);
           return (
             <div key={b.code} className={`text-center ${got ? "" : "opacity-35 grayscale"}`} title={b.description}>

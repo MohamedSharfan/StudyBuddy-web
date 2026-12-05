@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { RANKS_ENABLED } from "@/lib/config";
 import { Flame, Medal } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { PROVINCES, rankFor } from "@/lib/gamification";
@@ -19,6 +21,7 @@ type Row = {
 };
 
 export default async function Leaderboard({ searchParams }: { searchParams: Promise<{ province?: string; grade?: string }> }) {
+  if (!RANKS_ENABLED) redirect("/home");
   const viewer = await requireViewer("/leaderboard");
   const { province, grade } = await searchParams;
   const me = viewer.profile!;
