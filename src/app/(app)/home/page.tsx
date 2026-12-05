@@ -216,7 +216,7 @@ export default async function Home() {
                         Grade {c.grade} · Ch {c.number} · {y} of 10 papers
                       </span>
                     </span>
-                    {finished ? <span className="text-gold text-sm">✓</span> : !open && <Lock size={14} className="text-faint" />}
+                    {finished ? <span className="text-gold text-sm">✓</span> : !open && <Lock size={14} className="text-gold" />}
                   </Link>
                 </li>
               );

@@ -32,7 +32,7 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
             >
               <span
                 className={`grid place-items-center w-10 h-10 rounded-xl flex-none font-bold ${
-                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-line text-faint" : "bg-card-2 text-white"
+                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-gold/10 text-gold border border-gold/50" : "bg-card-2 text-white"
                 }`}
               >
                 {it.state === "done" ? <Check size={18} strokeWidth={3} /> : locked ? <Lock size={16} /> : c.number}
@@ -41,7 +41,7 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
                 <span className="flex items-center gap-2 text-xs text-muted">
                   Chapter {c.number}
                   {it.free && <span className="text-gold font-semibold">Free</span>}
-                  {locked && <span className="text-faint font-semibold">Premium</span>}
+                  {locked && <span className="text-gold font-semibold">Premium</span>}
                   {showProgress && it.next && <span className="text-gold font-semibold">Up next</span>}
                 </span>
                 <span className={`block font-semibold leading-snug truncate ${locked ? "text-muted" : ""}`}>
