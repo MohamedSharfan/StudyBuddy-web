@@ -143,7 +143,7 @@ const SUBJECTS = [
     nameLocal: "",
     level: "O/L",
     streams: [],
-    icon: "flask",
+    icon: "science",
     medium: "English",
     tagline: "Grade 10 & 11 · English medium",
     color: "#8B5CF6",
