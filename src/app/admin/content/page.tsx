@@ -5,6 +5,8 @@ import { ExternalLink } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 import { Badge, Card, fmt, PageHeader, SegmentedLinks, StatCard } from "@/components/admin/ui";
 import { catalog, chapterHref, getSubject, subjectTotals } from "@/lib/catalog";
+import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Content" };
 
@@ -34,6 +36,8 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
   const subject = (wanted && getSubject(wanted)) || catalog.subjects[0];
   const totals = subjectTotals(subject.id);
   const verify = await readVerifyList(subject.id);
+  // Free while Premium is on (Admin → Settings → Premium package).
+  const freeUpTo = (await getSettings()).freeChapters[subject.id] ?? DEFAULT_FREE_CHAPTERS;
 
   return (
     <>
@@ -88,7 +92,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                         <span lang={subject.lang} className="mr-2">
                           {c.title}
                         </span>
-                        {c.free && <Badge tone="accent">Free</Badge>}
+                        {c.number <= freeUpTo && <Badge tone="accent">Free</Badge>}
                       </td>
                       <td className="num">{c.counts.flashcards}</td>
                       <td className="num">{c.counts.quiz}</td>
@@ -118,7 +122,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                         {c.counts.flashcards} flashcards · {c.counts.quiz} quiz · {c.counts.mcq + c.counts.structured} past-paper
                       </span>
                     </span>
-                    {c.free && <Badge tone="accent">Free</Badge>}
+                    {c.number <= freeUpTo && <Badge tone="accent">Free</Badge>}
                   </Link>
                 </li>
               ))}

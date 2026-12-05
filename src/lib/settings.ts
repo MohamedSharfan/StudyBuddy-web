@@ -2,10 +2,15 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { createClient as createAnonClient } from "@supabase/supabase-js";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase/env";
+import { DEFAULT_PACKAGE, type PremiumPackage } from "./premium";
 
 export type SiteSettings = {
   contact: { whatsapp: string; message: string };
   announcement: { text: string; active: boolean };
+  /** The Premium package. While `enabled` is false the whole website is free and accounts are off. */
+  premium: PremiumPackage;
+  /** Free chapters per grade for each subject (admins set these). Missing until the premium migration runs. */
+  freeChapters: Record<string, number>;
 };
 
 export const SETTINGS_TAG = "site-settings";
@@ -13,6 +18,8 @@ export const SETTINGS_TAG = "site-settings";
 const DEFAULTS: SiteSettings = {
   contact: { whatsapp: "", message: "Hi! I would like to unlock a subject on StudyBuddy. My student code is" },
   announcement: { text: "", active: false },
+  premium: DEFAULT_PACKAGE,
+  freeChapters: {},
 };
 
 /**
@@ -23,15 +30,20 @@ export const getSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     if (!isSupabaseConfigured) return DEFAULTS;
     const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
-    const { data } = await supabase.from("site_settings").select("key, value");
+    const [{ data }, { data: subjects }] = await Promise.all([
+      supabase.from("site_settings").select("key, value"),
+      supabase.from("subjects").select("id, free_chapters"),
+    ]);
     const out = structuredClone(DEFAULTS);
     for (const row of data ?? []) {
       if (row.key === "contact") out.contact = { ...out.contact, ...(row.value as object) };
       if (row.key === "announcement") out.announcement = { ...out.announcement, ...(row.value as object) };
+      if (row.key === "premium") out.premium = { ...out.premium, ...(row.value as object) };
     }
+    for (const s of (subjects ?? []) as { id: string; free_chapters: number }[]) out.freeChapters[s.id] = s.free_chapters;
     return out;
   },
-  ["site-settings"],
+  ["site-settings-v2"],
   { tags: [SETTINGS_TAG], revalidate: 600 },
 );
 

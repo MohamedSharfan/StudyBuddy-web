@@ -3,10 +3,12 @@
 import { useState, useTransition } from "react";
 import { Check, Loader2, LockOpen } from "lucide-react";
 import { adminSetUnlock } from "@/app/actions";
+import { useAdminRefresh } from "./useAdminRefresh";
 
 /** Unlock / lock a subject for one student, with an optional payment note. */
 export function UnlockToggle({ userId, subjectId, unlocked, subjectName }: { userId: string; subjectId: string; unlocked: boolean; subjectName?: string; compact?: boolean }) {
   const [pending, start] = useTransition();
+  const refresh = useAdminRefresh();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -19,6 +21,7 @@ export function UnlockToggle({ userId, subjectId, unlocked, subjectName }: { use
       else {
         setOpen(false);
         setNote("");
+        await refresh();
       }
     });
 

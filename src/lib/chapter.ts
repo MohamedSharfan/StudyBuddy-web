@@ -4,7 +4,7 @@ import { getChapterSummary, getSubject } from "./catalog";
 import { loadChapter } from "./content";
 import { getPathway } from "./prefs";
 import { chapterSteps, isChapterOpen } from "./progress";
-import { canSeeSubject, completionSet, getViewer, hasSubjectAccess } from "./session";
+import { canSeeSubject, completionSet, getViewer, subjectAccess } from "./session";
 
 export type ChapterParams = Promise<{ subjectId: string; grade: string; chapter: string }>;
 
@@ -16,7 +16,7 @@ export async function resolveChapter(params: ChapterParams, withContent = false)
   if (!subject || !summary) notFound();
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
   const open = isChapterOpen(summary, access);
   const done = completionSet(viewer);
   const steps = chapterSteps(summary, done);

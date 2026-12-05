@@ -4,12 +4,14 @@ import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { formulaNames, subjectTotals, subjectsFor, subjectsForLevel } from "@/lib/catalog";
-import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
+import { MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
 import { subjectProgress } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
+import { ALL_FREE } from "@/lib/premium";
+import { completionSet, getViewer, subjectAccess } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = {
   title: "O/L Subjects · Islam, History, Mathematics & Science · Grade 10 & 11",
@@ -18,9 +20,10 @@ export const metadata = {
 };
 
 export default async function Subjects() {
-  const [viewer, medium] = await Promise.all([getViewer(), getMedium()]);
-  // Free launch: no accounts, so use the medium picked on the start screen.
-  const p = LOGIN_ENABLED ? viewer?.profile : { education_level: "O/L", stream: null, medium: medium?.name, grade: 10 };
+  const [viewer, medium, settings] = await Promise.all([getViewer(), getMedium(), getSettings()]);
+  // Signed-in students (Premium on) see their own level; everyone else uses the medium picked on the start screen.
+  const tracked = settings.premium.enabled && Boolean(viewer?.profile);
+  const p = tracked ? viewer?.profile : { education_level: "O/L", stream: null, medium: medium?.name, grade: 10 };
   const done = completionSet(viewer);
   const subjects = subjectsFor(p);
   const otherMediums = subjectsForLevel(p).filter((s) => !subjects.includes(s));
@@ -36,7 +39,7 @@ export default async function Subjects() {
       <div>
         <h1 className="display text-3xl font-bold">Subjects</h1>
         <p className="text-muted mt-1">
-          {LOGIN_ENABLED && viewer?.profile ? levelLabel(viewer.profile) : `O/L · Grade 10 & 11${medium ? ` · ${medium.name} medium` : ""}`}
+          {tracked && viewer?.profile ? levelLabel(viewer.profile) : `O/L · Grade 10 & 11${medium ? ` · ${medium.name} medium` : ""}`}
         </p>
       </div>
 
@@ -46,10 +49,9 @@ export default async function Subjects() {
 
       {subjects.length > 0 ? (
         <div className="grid md:grid-cols-2 gap-4">
-          {subjects.map((s) => {
+          {(await Promise.all(subjects.map(async (s) => ({ s, access: await subjectAccess(viewer, s.id) })))).map(({ s, access }) => {
             const t = subjectTotals(s.id);
             const prog = subjectProgress(s, done);
-            const access = hasSubjectAccess(viewer, s.id);
             return (
               <Link key={s.id} href={`/subjects/${s.id}`} className="glass glass-hover p-5">
                 <div className="flex items-start gap-4">
@@ -70,20 +72,20 @@ export default async function Subjects() {
                   </div>
                 </div>
                 <div className="mt-4 flex items-center justify-between text-sm">
-                  {LOGIN_ENABLED ? (
+                  {tracked ? (
                     <span>
                       <b>{prog.percent}%</b> <span className="text-muted">complete</span>
                     </span>
                   ) : (
                     <span className="font-semibold text-gold">Start studying →</span>
                   )}
-                  {!LOGIN_ENABLED ? (
+                  {!access.premium || access.free >= ALL_FREE ? (
                     <span className="chip !text-gold !border-gold">Free</span>
-                  ) : access ? (
+                  ) : access.all ? (
                     <span className="chip !text-gold !border-gold">Unlocked</span>
                   ) : (
                     <span className="chip !text-gold !border-gold/40">
-                      <Lock size={12} /> Chapter 1 free
+                      <Lock size={12} /> {access.free === 1 ? "Chapter 1" : `${access.free} chapters`} free
                     </span>
                   )}
                 </div>
@@ -105,7 +107,7 @@ export default async function Subjects() {
             {otherMediums.map((s) => (
               <a
                 key={s.id}
-                href={LOGIN_ENABLED ? `/subjects/${s.id}` : `/choose?medium=${MEDIUMS.find((m) => m.name === s.medium)?.code ?? ""}&subject=${encodeURIComponent(s.name)}`}
+                href={tracked ? `/subjects/${s.id}` : `/choose?medium=${MEDIUMS.find((m) => m.name === s.medium)?.code ?? ""}&subject=${encodeURIComponent(s.name)}`}
                 className="chip hover:!text-white"
               >
                 <Icon name={s.icon ?? "book-open"} size={13} /> {s.name} · {s.medium} medium

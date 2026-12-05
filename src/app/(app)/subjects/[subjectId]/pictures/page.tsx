@@ -5,7 +5,7 @@ import { chapterHref, getSubject, subjectVersions } from "@/lib/catalog";
 import { loadPictureBook } from "@/lib/pictures";
 import { isChapterOpen } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer, hasSubjectAccess } from "@/lib/session";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string }>;
 
@@ -28,7 +28,7 @@ export default async function PicturesHub({ params, searchParams }: { params: Pa
   if (!subject?.pictures) notFound();
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
   const en = subject.lang === "en";
   const requested = Number((await searchParams).grade);
   const grades = requested === 11 ? [11, 10] : [10, 11];

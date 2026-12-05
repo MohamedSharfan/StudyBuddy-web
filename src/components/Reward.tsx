@@ -5,7 +5,7 @@ import Link from "next/link";
 import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
 import { awardActivity, type AwardResult } from "@/app/actions";
-import { LOGIN_ENABLED } from "@/lib/config";
+import { useLaunch } from "@/components/premium/PremiumProvider";
 import { BADGES, type CompletionKind } from "@/lib/gamification";
 import { Panda } from "@/components/ui/Panda";
 
@@ -25,11 +25,13 @@ const TITLES: Record<CompletionKind, string> = {
 export function useAward(kind: CompletionKind, itemId: string) {
   const [result, setResult] = useState<AwardResult | null>(null);
   const [pending, start] = useTransition();
+  const { accounts, signedIn } = useLaunch();
+  const tracked = accounts && signedIn;
   const claim = useCallback(
     (answers?: Record<number, string>) =>
       new Promise<AwardResult>((resolve) => {
-        // Free launch: nothing is saved to an account, so finish locally without a server call or popup.
-        if (!LOGIN_ENABLED) return resolve({ ok: true, passed: true });
+        // Not signed in (or accounts off): nothing is saved to an account, so finish locally without a server call or popup.
+        if (!tracked) return resolve({ ok: true, passed: true });
         start(async () => {
           const r = await awardActivity(kind, itemId, answers);
           setResult(r);
@@ -37,7 +39,7 @@ export function useAward(kind: CompletionKind, itemId: string) {
           resolve(r);
         });
       }),
-    [kind, itemId],
+    [kind, itemId, tracked],
   );
   return { result, pending, claim, clear: () => setResult(null) };
 }

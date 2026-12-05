@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";
-import { FREE_ACCESS, LOGIN_ENABLED } from "@/lib/config";
 import { chapterHref, countsFor, formulaNames, hasPastPapers } from "@/lib/catalog";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
+import { isFreeChapter } from "@/lib/progress";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: ChapterParams }) {
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
 }
 
 export default async function ChapterLayout({ params, children }: { params: ChapterParams; children: React.ReactNode }) {
-  const { subject, summary: c, open, steps, pathway } = await resolveChapter(params);
+  const { subject, summary: c, viewer, access, open, steps, pathway } = await resolveChapter(params);
+  const tracked = access.premium && Boolean(viewer);
   const grade = subject.grades.find((g) => g.grade === c.grade)!;
   const idx = grade.chapters.findIndex((x) => x.number === c.number);
   const prev = grade.chapters[idx - 1];
@@ -57,7 +58,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
 
       <header className="mt-4">
         <p className="eyebrow">
-          Grade {c.grade} · Chapter {c.number} {c.free && !FREE_ACCESS && <span className="text-gold">· Free</span>}
+          Grade {c.grade} · Chapter {c.number} {isFreeChapter(c, access) && <span className="text-gold">· Free</span>}
           {!open && (
             <span className="text-gold">
               {" "}
@@ -69,7 +70,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
           {c.title}
         </h1>
         <p className="text-sm text-muted mt-1">
-          {LOGIN_ENABLED && `${doneCount}/4 steps done · `}
+          {tracked && `${doneCount}/4 steps done · `}
           {n.minutes} min read · {n.quiz} quiz
           {papers && ` · ${c.counts.mcq + c.counts.structured} past-paper questions`}
           {formulas && (subject.formulaLabel ? ` · ${n.formulas} revision items` : ` · ${n.formulas} formulas`)}

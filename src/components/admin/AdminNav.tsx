@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartNoAxesColumn, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, Settings, Users, X } from "lucide-react";
+import { BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, Settings, Users, X } from "lucide-react";
 import { Avatar } from "./ui";
 
 type Item = { href: string; label: string; icon: typeof Inbox; badge?: "pending" };
@@ -20,6 +20,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Manage",
     items: [
+      { href: "/admin/premium", label: "Premium", icon: Crown },
       { href: "/admin/students", label: "Students", icon: Users },
       { href: "/admin/requests", label: "Unlock requests", icon: Inbox, badge: "pending" },
       { href: "/admin/content", label: "Content", icon: BookOpen },

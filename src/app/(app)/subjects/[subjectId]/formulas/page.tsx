@@ -9,7 +9,7 @@ import { loadChapter } from "@/lib/content";
 import { getPathway } from "@/lib/prefs";
 import { isChapterOpen } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer, hasSubjectAccess } from "@/lib/session";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string }>;
 type Search = Promise<{ grade?: string }>;
@@ -45,7 +45,7 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
   const grade = grades.includes(requested) ? requested : grades[0];
   const pathway = await getPathway(subject);
   const names = formulaNames(subject);
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
   const chapters = subject.grades.find((g) => g.grade === grade)?.chapters.filter((c) => (c.counts.formulas ?? 0) > 0) ?? [];
   const loaded = await Promise.all(
     chapters.map(async (c) => ({ c, open: isChapterOpen(c, access), content: isChapterOpen(c, access) ? await loadChapter(subject.id, c.grade, c.number) : null })),

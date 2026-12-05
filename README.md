@@ -9,24 +9,22 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set)
 - **Focus timer** (pomodoro), a focus reader for notes, and keyboard shortcuts in quizzes and flashcards
 - Leaderboard for each level, with province and grade filters, public profiles, study-friend connections
-- **Admin panel**: students, search, unlock/lock subjects, unlock requests, stats, settings, admins
-- Chapter 1 of each grade is free. Everything else unlocks when an admin unlocks the subject for the student
+- **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, stats, settings, admins
+- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
 
 Built with Next.js 15 (App Router), Tailwind CSS 4 and Supabase (Postgres, Auth and RLS).
 
-## Free launch mode (current)
+## Free mode and Premium mode
 
-The site is free (marketing line: "Enjoy 100% FREE access throughout your 2026 O/L preparation.", `FREE_OFFER` in config) and needs no account. The switches are in [`src/lib/config.ts`](src/lib/config.ts):
+One switch decides how the website works: **Admin → Settings → Premium package → Premium on**. No redeploy is needed.
 
-| Setting | Now | What it does |
+| | Premium **off** (free mode) | Premium **on** |
 |---|---|---|
-| `LOGIN_ENABLED` | `false` | Hides sign-in, coins, ranks, profiles, AI Panda and the unlock page. Those pages lead back to the start screen. |
-| `FREE_ACCESS` | `true` | Every chapter is open. |
-| `AL_ENABLED` | `false` | A/L shows as "coming soon". |
+| Chapters | Every chapter is open | The free chapters of each grade (3 by default; Islam all) are open. The rest show a lock and the Premium offer |
+| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Sign in with Google or email. Signed-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
+| Banner | "Enjoy 100% FREE access…" (`FREE_OFFER` in [`src/lib/config.ts`](src/lib/config.ts)) | "Exams Are Almost Here!" Premium banner |
 
-Students choose **O/L** then **Tamil or English medium** on the start screen; the choice is remembered on their phone (`sb_medium` cookie) and they go straight to Islam. An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in.
-
-Admins can still sign in at `/login` and use `/admin`. To switch accounts and paid unlocks back on, set `LOGIN_ENABLED = true` and `FREE_ACCESS = false`.
+Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login` and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
 
 ---
 
@@ -42,6 +40,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 6. [`20261204000006_maths_english.sql`](supabase/migrations/20261204000006_maths_english.sql): adds O/L Mathematics (English medium)
 7. [`20261204000007_maths_tamil.sql`](supabase/migrations/20261204000007_maths_tamil.sql): adds O/L Mathematics (Tamil medium)
 8. [`20261205000008_science_english.sql`](supabase/migrations/20261205000008_science_english.sql): adds O/L Science (English medium)
+9. [`20261206000009_premium.sql`](supabase/migrations/20261206000009_premium.sql): StudyBuddy Premium (package setting, purchases, audit log, expiring unlocks, free chapters per subject). Premium starts **off**
 
 All files are safe to run more than once.
 
@@ -220,19 +219,35 @@ How it counts: [`VisitTracker`](src/components/VisitTracker.tsx) in the root lay
 
 Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share links with a tag, e.g. `https://YOUR_DOMAIN/?utm_source=whatsapp&utm_campaign=exam-week`.
 
-## How unlocking works
+## StudyBuddy Premium
 
-1. A student signs up and gets a **student code** (e.g. `SB-7KQ2MX`), shown on their profile and on the Unlock page.
-2. They contact you on WhatsApp (set the number in **Admin → Settings**) or send an unlock request from the site.
-3. You confirm payment, open **Admin → Students** (or **Unlock requests**), search the name, email, phone or code, and press **Unlock**. You can add a payment note.
-4. The subject opens for them straight away. Every unlock and lock is logged on the student's admin page.
+**Switching it on** (once): run migration 9, then in **Admin → Settings**:
 
-Each medium is a separate subject (`islam-ol` = Tamil, `islam-ol-en` = English), so it is unlocked separately. The Students list has an unlock button for each medium.
+1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
+2. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
+3. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.
+
+In Supabase → Authentication, enable **Google** and add the redirect URLs (section 2). Turning off **Confirm email** (Providers → Email) lets students who sign up with email continue straight away.
+
+**How a student gets Premium**
+
+1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
+2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
+3. They get a **Reference ID** (e.g. `SBP-7KQ2MX`) and **Continue on WhatsApp** opens a ready-made message with their name, mobile, reference and package. Opening WhatsApp unlocks nothing.
+4. You send the payment details on WhatsApp (copy the quick reply on **Admin → Premium**; bank details are never on the website).
+5. When the receipt comes, open **Admin → Premium**, search the name, mobile, email or reference, open the student, type the bank reference and press **Verify payment & activate**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the activation message from the same page with one tap.
+
+On **Admin → Premium** you can also filter by payment status (Unpaid, Pending verification, Verified, Rejected), access (Free, Active, Expired, Revoked) and registration date; change one student's access date or everyone's at once; revoke; add notes. A bank reference already used by another student is refused until you tick "Allow a used payment reference". Everything is written to the student's audit log.
+
+When the access date passes, the premium chapters lock again on their own (no job to run); progress, coins and badges stay, and the student sees "Your Premium Access Has Ended".
+
+**Unlocking one subject by hand** still works: **Admin → Students** → the student → **Unlock** next to a subject. While Premium is on, a hand unlock lasts until the package's access date.
 
 ## Security model (Supabase RLS)
 
 - Students can edit only safe profile fields. Coins, rank, streak and badges change only through the `award_activity()` function, which also checks chapter access.
-- `subject_unlocks` can only be written by admins, through `admin_set_unlock()`.
+- `subject_unlocks` can only be written by admins, through `admin_set_unlock()` and the `admin_premium_*` functions. Chapter access (`can_access_chapter()`) checks the free chapters, the unlock's grades and its expiry on the server, so locked notes, quizzes and past papers are never sent to the browser.
+- Students can read their own Premium purchase (reference and status) but not the admin notes or bank reference, and can only create one through `premium_start()`, which needs their mobile number. Only admins verify, activate, extend or revoke.
 - Emails and phone numbers live in `student_private`, readable only by the student themselves and by admins.
 - Admin functions check `is_admin()` on the server.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { saveProfile, type FormState } from "@/app/actions";
 import { PROVINCES } from "@/lib/gamification";
@@ -56,7 +56,15 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
   const ready = level === "O/L" || (level === "A/L" && Boolean(stream));
 
   return (
-    <form action={action} className="space-y-6">
+    <form
+      // Submit without React's automatic form reset, so a mistake (e.g. a mistyped mobile number) keeps what was typed.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="space-y-6"
+    >
       {next && <input type="hidden" name="next" value={next} />}
 
       <fieldset>
@@ -153,9 +161,22 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
 
           <div>
             <label className="label" htmlFor="phone">
-              WhatsApp / phone <span className="text-faint font-normal">(optional, helps us match your payment)</span>
+              Mobile number (WhatsApp)
             </label>
-            <input id="phone" name="phone" type="tel" defaultValue={initial.phone ?? ""} placeholder="07X XXX XXXX" className="input" />
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              defaultValue={initial.phone ?? ""}
+              placeholder="07X XXX XXXX"
+              className="input"
+            />
+            <p className="text-xs text-muted mt-1.5">
+              A parent&apos;s number is fine. Only our tutors see it: we use it to match your payment and activate Premium.
+            </p>
           </div>
 
           {full && (

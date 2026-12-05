@@ -118,6 +118,7 @@ const STATIC: Record<string, string> = {
   "/profile": "Profile",
   "/rewards": "Rewards",
   "/unlock": "Unlock",
+  "/premium": "Premium",
   "/panda": "AI Panda",
   "/onboarding": "Onboarding",
 };

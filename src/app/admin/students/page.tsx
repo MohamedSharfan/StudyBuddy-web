@@ -12,6 +12,7 @@ const FILTERS = [
   { id: "requested", label: "Requested unlock" },
   { id: "locked", label: "Locked" },
   { id: "unlocked", label: "Unlocked" },
+  { id: "premium", label: "Premium" },
 ];
 const PAGE = 40;
 const SUBJECTS = catalog.subjects.length;
@@ -20,8 +21,16 @@ function Access({ r }: { r: AdminStudent }) {
   const n = r.unlocked_subjects.length;
   return (
     <span className="flex flex-wrap items-center gap-1.5">
-      {n === 0 ? <Badge>Locked</Badge> : <Badge tone="success">{n === SUBJECTS ? "All subjects" : `${n} of ${SUBJECTS} subjects`}</Badge>}
-      {r.pending_requests > 0 && <Badge tone="warning">Requested</Badge>}
+      {r.premium_status === "active" ? (
+        <Badge tone="success">Premium</Badge>
+      ) : n === 0 ? (
+        <Badge>Locked</Badge>
+      ) : (
+        <Badge tone="success">{n === SUBJECTS ? "All subjects" : `${n} of ${SUBJECTS} subjects`}</Badge>
+      )}
+      {r.premium_status === "expired" && <Badge>Premium ended</Badge>}
+      {r.premium_status === "revoked" && <Badge tone="danger">Revoked</Badge>}
+      {(r.pending_requests > 0 || r.premium_status === "requested") && <Badge tone="warning">Requested</Badge>}
     </span>
   );
 }

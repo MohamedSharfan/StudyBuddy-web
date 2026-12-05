@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
 import { retrieve } from "@/lib/panda";
-import { getViewer, hasSubjectAccess } from "@/lib/session";
+import { getViewer, subjectAccess, type Access } from "@/lib/session";
+import { isChapterOpen } from "@/lib/progress";
 
 export const runtime = "nodejs";
 
@@ -49,11 +50,13 @@ export async function POST(req: Request) {
 
   // Only the student's own subjects (their level and medium), and only chapters they can open.
   const mySubjects = new Set(subjectsFor(viewer.profile).map((s) => s.id));
+  const access = new Map<string, Access>(await Promise.all([...mySubjects].map(async (id) => [id, await subjectAccess(viewer, id)] as const)));
   const canRead = (chapterId: string) => {
     const p = parseChapterId(chapterId);
     if (!p || !mySubjects.has(p.subjectId)) return false;
     const s = p && getChapterSummary(p.subjectId, p.grade, p.number);
-    return Boolean(s && (s.free || hasSubjectAccess(viewer, p.subjectId)));
+    const a = access.get(p.subjectId);
+    return Boolean(s && a && isChapterOpen(s, a));
   };
   const snippets = await retrieve(history.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" "), canRead);
   const notes = snippets.length

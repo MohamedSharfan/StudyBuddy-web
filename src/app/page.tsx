@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Check, ChevronLeft, MapPinned, MessageCircle } from "lucide-react";
-import { FreeOffer } from "@/components/FreeOffer";
+import { ArrowRight, Check, ChevronLeft, LogIn, MapPinned, MessageCircle } from "lucide-react";
+import { FreeBanner } from "@/components/FreeOffer";
+import { PremiumBanner } from "@/components/premium/PremiumBanner";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { catalog } from "@/lib/catalog";
 import { FREE_OFFER, MEDIUMS, teacherWhatsAppLink } from "@/lib/config";
 import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
+import { offerOpen, rupees } from "@/lib/premium";
+import { packageLines } from "@/lib/premium-offer";
+import { getSettings } from "@/lib/settings";
 import { canonicalUrl } from "@/lib/seo";
 
 const SHARE_TEXT = `Free Sri Lankan O/L Islam, History, Mathematics and Science past papers, notes, flashcards, quizzes, a maths formula bank, a science revision bank and map-marking practice for Grade 10 and 11. ${FREE_OFFER}`;
@@ -33,8 +37,9 @@ export const metadata = {
  */
 export default async function Start({ searchParams }: { searchParams: Promise<{ step?: string; change?: string }> }) {
   const { step, change } = await searchParams;
-  const medium = await getMedium();
+  const [medium, settings] = await Promise.all([getMedium(), getSettings()]);
   if (medium && !change && !step) redirect(await studyHref());
+  const premium = settings.premium.enabled;
 
   const pickMedium = step === "medium";
 
@@ -42,16 +47,27 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
     <div className="min-h-dvh flex flex-col">
       <header className="flex items-center justify-between gap-3 px-4 h-16 max-w-[640px] w-full mx-auto">
         <Logo href="/?change=1" size={36} />
-        <a href={teacherWhatsAppLink()} target="_blank" rel="noreferrer" className="btn btn-tutor btn-sm">
-          <MessageCircle size={16} /> Ask a tutor
-        </a>
+        <div className="flex items-center gap-2">
+          <a href={teacherWhatsAppLink()} target="_blank" rel="noreferrer" className="btn btn-tutor btn-sm">
+            <MessageCircle size={16} /> Ask a tutor
+          </a>
+          {premium && (
+            <Link href="/login" className="btn btn-sm" aria-label="Sign in">
+              <LogIn size={16} /> <span className="hidden sm:inline">Sign in</span>
+            </Link>
+          )}
+        </div>
       </header>
 
       <main className="flex-1 px-4 pb-10 max-w-[640px] w-full mx-auto">
         <div className="mt-4 sm:mt-10">
-          <FreeOffer />
+          {!premium ? (
+            <FreeBanner />
+          ) : (
+            offerOpen(settings.premium) && <PremiumBanner priceLabel={rupees(settings.premium.price)} subjects={packageLines(settings.premium).subjects} />
+          )}
           <h1 className="display text-[1.9rem] sm:text-4xl font-bold leading-tight mt-5">
-            {pickMedium ? "Choose your medium" : "Free O/L Islam, History & Maths past papers, notes and quizzes"}
+            {pickMedium ? "Choose your medium" : `${premium ? "" : "Free "}O/L Islam, History & Maths past papers, notes and quizzes`}
           </h1>
           <p className="text-muted mt-2">
             {pickMedium
