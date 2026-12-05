@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { formulaNames, subjectTotals, subjectsFor, subjectsForLevel } from "@/lib/catalog";
+import { formulaNames, subjectGroups, subjectTotals } from "@/lib/catalog";
 import { MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
@@ -21,48 +21,44 @@ export const metadata = {
 
 export default async function Subjects() {
   const [viewer, medium, settings] = await Promise.all([getViewer(), getMedium(), getSettings()]);
-  // Signed-in students (Premium on) see their own level; everyone else uses the medium picked on the start screen.
+  // Signed-in students (Premium on) see their own level; everyone else sees O/L.
   const tracked = settings.premium.enabled && Boolean(viewer?.profile);
   const p = tracked ? viewer?.profile : { education_level: "O/L", stream: null, medium: medium?.name, grade: 10 };
   const done = completionSet(viewer);
-  const subjects = subjectsFor(p);
-  const otherMediums = subjectsForLevel(p).filter((s) => !subjects.includes(s));
+  // Every subject once, whatever the medium: the card opens it in the student's medium when there is one,
+  // and the subject page has the Tamil / English switch.
+  const groups = subjectGroups(p, p?.medium);
   const isAL = p?.education_level === "A/L";
-  // Subjects that are live in another medium but not in this one yet (e.g. a new subject that only has its English medium so far) are coming soon too.
-  const notInMedium = [...new Set(otherMediums.map((s) => s.name))]
-    .filter((name) => medium && !subjects.some((s) => s.name === name))
-    .map((name) => ({ name: `${name} · ${medium!.name} medium`, icon: otherMediums.find((s) => s.name === name)?.icon ?? "book-open" }));
-  const comingSoon = isAL ? (getStream(p?.stream)?.subjects ?? []) : [...notInMedium, ...OL_UPCOMING];
+  const comingSoon = isAL ? (getStream(p?.stream)?.subjects ?? []) : OL_UPCOMING;
+  const cards = await Promise.all(groups.map(async (g) => ({ ...g, access: await subjectAccess(viewer, g.main.id) })));
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="display text-3xl font-bold">Subjects</h1>
-        <p className="text-muted mt-1">
-          {tracked && viewer?.profile ? levelLabel(viewer.profile) : `O/L · Grade 10 & 11${medium ? ` · ${medium.name} medium` : ""}`}
-        </p>
+        <p className="text-muted mt-1">{tracked && viewer?.profile ? levelLabel(viewer.profile) : "O/L · Grade 10 & 11 · Tamil & English medium"}</p>
       </div>
 
       <div className="space-y-2">
         <FreeOffer />
       </div>
 
-      {subjects.length > 0 ? (
-        <div className="grid md:grid-cols-2 gap-4">
-          {(await Promise.all(subjects.map(async (s) => ({ s, access: await subjectAccess(viewer, s.id) })))).map(({ s, access }) => {
+      {cards.length > 0 ? (
+        <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+          {cards.map(({ name, main: s, versions, access }) => {
             const t = subjectTotals(s.id);
             const prog = subjectProgress(s, done);
             return (
-              <Link key={s.id} href={`/subjects/${s.id}`} className="glass glass-hover p-5">
-                <div className="flex items-start gap-4">
-                  <ProgressRing value={prog.percent} size={72}>
-                    <Icon name={s.icon ?? "book-open"} size={26} ringSize={72 - 14} className="text-lilac" />
+              <Link key={name} href={`/subjects/${s.id}`} className="glass glass-hover p-4 sm:p-5 flex flex-col">
+                <div className="flex items-start gap-3.5 sm:gap-4">
+                  <ProgressRing value={prog.percent} size={64}>
+                    <Icon name={s.icon ?? "book-open"} size={24} ringSize={64 - 14} className="text-lilac" />
                   </ProgressRing>
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-xl font-bold">
-                      {s.name} {s.nameLocal && <span className="text-muted font-normal text-base">{s.nameLocal}</span>}
-                    </h2>
-                    <p className="text-sm text-muted">{s.tagline}</p>
+                    <h2 className="text-lg sm:text-xl font-bold">{name}</h2>
+                    <p className="text-sm text-muted">
+                      {s.level} · Grade {s.grades.map((g) => g.grade).join(" & ")}
+                    </p>
                     <p className="text-sm text-muted mt-2">
                       {t.chapters} chapters · {t.quiz} quiz questions
                       {t.mcq + t.structured > 0 && ` · ${t.mcq + t.structured} past-paper questions`}
@@ -71,7 +67,18 @@ export default async function Subjects() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between text-sm">
+                <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Mediums">
+                  {MEDIUMS.map((m) => {
+                    const has = versions.some((v) => v.medium === m.name);
+                    return (
+                      <span key={m.code} className={`chip !text-xs ${has ? "!text-white" : "!text-faint !border-dashed"}`}>
+                        {m.name}
+                        {!has && " · soon"}
+                      </span>
+                    );
+                  })}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-3 text-sm">
                   {tracked ? (
                     <span>
                       <b>{prog.percent}%</b> <span className="text-muted">complete</span>
@@ -97,23 +104,6 @@ export default async function Subjects() {
         <div className="glass p-6">
           <p className="font-bold">Your subjects are coming soon</p>
           <p className="text-sm text-muted mt-1">We&apos;re launching O/L first. These will open here as soon as they&apos;re ready.</p>
-        </div>
-      )}
-
-      {otherMediums.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-muted mb-3">Also available in another medium</h2>
-          <div className="flex flex-wrap gap-2">
-            {otherMediums.map((s) => (
-              <a
-                key={s.id}
-                href={tracked ? `/subjects/${s.id}` : `/choose?medium=${MEDIUMS.find((m) => m.name === s.medium)?.code ?? ""}&subject=${encodeURIComponent(s.name)}`}
-                className="chip hover:!text-white"
-              >
-                <Icon name={s.icon ?? "book-open"} size={13} /> {s.name} · {s.medium} medium
-              </a>
-            ))}
-          </div>
         </div>
       )}
 

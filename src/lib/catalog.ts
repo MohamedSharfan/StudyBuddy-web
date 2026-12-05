@@ -72,6 +72,19 @@ export function subjectsFor(profile: StudentLevel) {
   return mine.length ? mine : forLevel;
 }
 
+/**
+ * Every subject of a level once (Islam, History, …), whatever the medium, with its versions in each medium.
+ * `main` is the version in the preferred medium, or the first one there is (e.g. Science is English only).
+ */
+export function subjectGroups(profile: StudentLevel, preferredMedium?: string | null) {
+  const names = [...new Set(subjectsForLevel(profile).map((s) => s.name))];
+  return names.map((name) => {
+    const versions = subjectsForLevel(profile).filter((s) => s.name === name);
+    const main = versions.find((v) => v.medium === preferredMedium) ?? versions[0];
+    return { name, main, versions };
+  });
+}
+
 /** "History O/L · English medium" — distinguishes the same subject in different mediums. */
 export function subjectLabel(s: Pick<SubjectSummary, "name" | "level" | "medium">) {
   return `${s.name} ${s.level} · ${s.medium} medium`;
