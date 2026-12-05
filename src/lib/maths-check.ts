@@ -1,13 +1,14 @@
 /** Marking typed Mathematics quiz answers. Client-safe (used by the quiz and by the server when awarding). */
 
-type Markable = { options?: { key: string }[]; answer?: string; accepted?: string[]; tolerance?: number };
+type Markable = { options?: { key: string }[]; answer?: string; answers?: string[]; accepted?: string[]; tolerance?: number };
 
-/** "Rs. 11,000" → "rs11000", "x = 5" → "x=5", "25 cm²" → "25cm2", "−3" → "-3". */
+/** "Rs. 11,000" → "rs11000", "x = 5" → "x=5", "25 cm²" → "25cm2", "−3" → "-3", "3 × 10²³" → "3x1023". */
 export function normalizeAnswer(s: string) {
   return s
     .normalize("NFKC")
     .toLowerCase()
     .replace(/[−–—]/g, "-")
+    .replace(/[×✕]/g, "x")
     .replace(/\^/g, "")
     .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
     .replace(/\brs\.?/g, "rs")
@@ -34,7 +35,7 @@ export function isRightAnswer(q: Markable, value: string | undefined) {
   if (!value) return false;
   if (value === SELF_RIGHT) return true;
   if (value === SELF_WRONG) return false;
-  if (q.options?.length) return value === q.answer;
+  if (q.options?.length) return value === q.answer || Boolean(q.answers?.includes(value));
   const typed = normalizeAnswer(value);
   if (!typed) return false;
   const n = numberOf(value);

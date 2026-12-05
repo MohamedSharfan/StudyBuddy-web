@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -26,7 +26,11 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
   if (content.maths && pathway) {
     const notes = content.maths.notes[pathway.id];
     if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
-    const headings = notes.concepts.map((k, i) => ({ depth: 2, text: `${c.number}.${i + 1} ${k.title}`, id: conceptId(k.title) }));
+    const headings = [
+      ...(notes.before?.length ? [{ depth: 2, text: "Before you begin", id: "before-you-begin" }] : []),
+      ...notes.concepts.map((k, i) => ({ depth: 2, text: `${k.number ?? `${c.number}.${i + 1}`} ${k.title}`, id: conceptId(k.title) })),
+      ...(notes.summary ? [{ depth: 2, text: "Chapter summary", id: "chapter-summary" }] : []),
+    ];
     return (
       <NoteReader itemId={c.id} headings={headings} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
         <MathsNotes notes={notes} chapter={c.number} />

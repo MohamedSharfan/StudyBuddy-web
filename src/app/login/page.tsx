@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <li>Coins, streaks and ranks to keep you going</li>
           </ul>
         </div>
-        <p className="text-sm text-muted">Play · Learn · Level up</p>
+        <p className="text-sm text-muted">Your virtual learning partner</p>
       </div>
       <div className="flex items-center justify-center p-5">
         <div className="w-full max-w-[420px]">

@@ -134,6 +134,25 @@ const SUBJECTS = [
       "Questions are from the Sri Lankan O/L Mathematics Paper I and Paper II from 2016–2025, with answers from the official marking schemes and evaluation reports.",
     relatedHeading: "Related questions in other chapters",
   },
+  // Science comes as ten JSON packages (grade × category) with Foundation / Standard pathways — see readScienceGrade().
+  {
+    id: "science-ol-en",
+    dir: "science-ol-en",
+    layout: "science-json",
+    name: "Science",
+    nameLocal: "",
+    level: "O/L",
+    streams: [],
+    icon: "flask",
+    medium: "English",
+    tagline: "Grade 10 & 11 · English medium",
+    color: "#8B5CF6",
+    freeChapters: 1,
+    lang: "en",
+    pastPaperNote:
+      "Questions are from the Sri Lankan O/L Science Paper I (MCQ) and Paper II from 2016–2025, with answers from the official marking schemes. The papers © Department of Examinations, Sri Lanka.",
+    relatedHeading: "Related questions in other chapters",
+  },
 ];
 
 // Also drops the authoring note ("> Source: `…` (Tamil). English rendering.") under some titles.
@@ -1344,6 +1363,410 @@ function mathsPathwaysTa(subject) {
   return nav.root.children.map((p) => ({ id: p.key, name: p.label, description: p.description }));
 }
 
+// ── Science (JSON, schema 1.1.0) ──
+// content/science-ol-en/Science_G<g>_EN_<Category>/data/Science_G<g>_EN_<Category>.json, Category = Notes, Flashcards,
+// Quizzes, PastPapers, RevisionBank. See any docs/SCHEMA.md. Turned into the same shape as Mathematics (pathways,
+// notes blocks, quiz), plus Paper I MCQs (scored practice) and a revision bank. Images: public/science/<relative path>.
+
+const SCIENCE_PUBLIC = path.join(ROOT, "public", "science");
+
+/** asset_id → { src, alt, w, h }, from every image manifest of the subject. */
+function scienceImages(subject) {
+  const map = new Map();
+  const base = path.join(CONTENT, subject.dir);
+  for (const pkg of fs.readdirSync(base)) {
+    const manifest = path.join(base, pkg, "assets", "images", "image_manifest.json");
+    if (!exists(manifest)) continue;
+    for (const a of JSON.parse(read(manifest)).assets) {
+      const rel = a.relative_path.replace(/^assets\/images\//, "");
+      const file = path.join(SCIENCE_PUBLIC, rel);
+      if (!exists(file)) {
+        console.warn(`  ! science image missing: ${rel}`);
+        continue;
+      }
+      let w = 360, h = 300;
+      if (/\.svg$/i.test(file)) {
+        const svg = read(file);
+        const box = svg.match(/viewBox="[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/);
+        if (box) [w, h] = [Number(box[1]), Number(box[2])];
+      } else {
+        const buf = fs.readFileSync(file);
+        if (buf.toString("ascii", 12, 16) === "IHDR") [w, h] = [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+      }
+      map.set(a.asset_id, { src: `/science/${rel}`, alt: a.alt_text || a.description || "", w: Math.round(w), h: Math.round(h) });
+    }
+  }
+  return map;
+}
+
+const SCI_TEXT_CALLOUT = {
+  did_you_know: ["did_you_know", "Did you know?"],
+  science_around_you: ["science_around_you", "Science around you"],
+  observe_it: ["observe_it", "Observe it"],
+  remember_this: ["foundation_reminder", "Remember this"],
+  common_mistake: ["common_mistake", "Common mistake"],
+  exam_tip: ["exam_tip", "Exam tip"],
+};
+const SCI_REVEAL_CALLOUT = { think_about_it: "Think about it", quick_check: "Quick check", try_it_yourself: "Try it yourself" };
+
+function sciBlocks(b, img) {
+  const pic = (ref, caption) => {
+    const i = img.get(ref);
+    if (!i) {
+      if (ref) console.warn(`  ! science image not in a manifest: ${ref}`);
+      return null;
+    }
+    return { type: "diagram", ...i, alt: caption || i.alt };
+  };
+  switch (b.type) {
+    case "text":
+      return [{ type: "explanation", label: "", text: b.text }];
+    case "bullets":
+      return [b.title ? { type: "box", label: b.title, items: b.items } : { type: "explanation", label: "", items: b.items }];
+    case "definition":
+      return [{ type: "definition", label: "Definition", text: [`**${b.term}**: ${b.definition}`, b.simple_explanation].filter(Boolean).join("\n") }];
+    case "table":
+      return [{ type: "explanation", label: "", head: b.headers, table: b.rows, ...(b.caption ? { caption: b.caption } : {}) }];
+    case "image":
+      return [pic(b.image_ref, b.caption)];
+    case "formula":
+      return [
+        {
+          type: "formula",
+          label: b.name || "Formula",
+          math: b.expression,
+          items: (b.symbols || []).map((s) => `${s.symbol} = ${s.meaning}${s.unit ? ` (${s.unit})` : ""}`),
+          ...(b.rearrangements?.length ? { text: `Rearranged: ${b.rearrangements.join(";  ")}` } : {}),
+        },
+      ];
+    case "vocabulary":
+      return [{ type: "box", label: "Words to know", items: b.items.map((v) => `**${v.term}**: ${v.simple_meaning}${v.example ? ` (e.g. ${v.example})` : ""}`) }];
+    case "chemical_equation":
+      return [{ type: "equation", label: b.title || "Equation", math: b.equation || b.word_equation, text: [b.equation ? b.word_equation : "", b.explanation].filter(Boolean).join("\n") }];
+    case "worked_example":
+      return [
+        b.image_ref ? pic(b.image_ref) : null,
+        {
+          type: "worked_example",
+          label: b.title ? `Example: ${b.title}` : "Worked example",
+          question: [b.problem, b.given?.length ? `Given: ${b.given.join(";  ")}` : "", b.required ? `Find: ${b.required}` : ""].filter(Boolean).join("\n"),
+          steps: (b.steps || []).map((s) => ({ step: s.working || s.explanation, ...(s.working && s.explanation ? { reason: s.explanation } : {}) })),
+          answer: b.final_answer || "",
+        },
+        b.common_mistake ? { type: "common_mistake", label: "Common mistake", text: b.common_mistake } : null,
+      ];
+    case "experiment":
+      return [
+        {
+          type: "experiment",
+          label: b.title || "Experiment",
+          aim: b.aim || "",
+          materials: b.materials || [],
+          safety: b.safety || [],
+          steps: b.steps || [],
+          observations: b.observations || "",
+          conclusion: b.conclusion || "",
+          ...(b.explanation ? { explanation: b.explanation } : {}),
+          ...(b.precautions?.length ? { precautions: b.precautions } : {}),
+          ...(b.exam_tip ? { tip: b.exam_tip } : {}),
+          ...(b.image_ref && img.get(b.image_ref) ? { image: img.get(b.image_ref) } : {}),
+        },
+      ];
+    case "callout": {
+      if (SCI_REVEAL_CALLOUT[b.callout_type] || b.question)
+        return [
+          {
+            type: "practice",
+            label: SCI_REVEAL_CALLOUT[b.callout_type] || "Try it yourself",
+            question: b.question,
+            answer: b.answer || "",
+            ...(b.explanation ? { solution: b.explanation } : {}),
+          },
+        ];
+      const [type, label] = SCI_TEXT_CALLOUT[b.callout_type] || ["box", ""];
+      return [{ type, label, text: b.text }];
+    }
+    default:
+      console.warn(`  ! science notes block type not shown: ${b.type}`);
+      return [];
+  }
+}
+
+function sciNotes(p, topicNumbers, img) {
+  if (!p) return null;
+  const blocks = (list) => (list || []).flatMap((b) => sciBlocks(b, img)).filter(Boolean);
+  const intro = p.introduction || {};
+  const sum = p.chapter_summary || {};
+  return {
+    intro: [intro.why_it_matters, intro.after_this_chapter].filter(Boolean).join("\n"),
+    remember: "",
+    before: blocks(p.before_you_begin),
+    concepts: [...(p.topics || [])]
+      .sort((a, b) => a.display_order - b.display_order)
+      .map((t) => ({ title: t.title, ...(topicNumbers.get(t.topic_id) ? { number: topicNumbers.get(t.topic_id) } : {}), blocks: blocks(t.blocks) })),
+    summary: {
+      points: sum.summary || [],
+      formulae: sum.key_formulae || [],
+      exam: sum.essential_exam_points || [],
+      checklist: sum.learning_checklist || [],
+    },
+  };
+}
+
+function sciNotesText(n) {
+  if (!n) return "";
+  const parts = [n.intro];
+  const add = (b) =>
+    parts.push(
+      b.math, b.text, ...(b.items || []), ...(b.table || []).map((r) => r.join(" | ")), b.question,
+      ...(b.steps || []).map((s) => (typeof s === "string" ? s : `${s.step} ${s.reason || ""}`)), b.answer, b.solution, b.aim, b.observations, b.conclusion,
+    );
+  (n.before || []).forEach(add);
+  for (const c of n.concepts) {
+    parts.push(`## ${c.title}`);
+    c.blocks.forEach(add);
+  }
+  parts.push(...(n.summary?.points || []));
+  return parts.filter(Boolean).join("\n\n");
+}
+
+const SCI_DIFFICULTY = { foundation: "Easy", intermediate: "Intermediate", exam: "Exam level" };
+/** Short answers ("Nitrogen", "2.5 m s⁻²") are typed and marked; longer ones are self-marked. */
+const sciTyped = (a) => a.length <= 24 && a.split(/\s+/).length <= 4 && !/[;,]|\band\b/.test(a);
+
+/**
+ * Typed answers that also count: the number without its unit ("5 m s⁻¹" → "5"; not "3.011 × 10²³"),
+ * and a name without its bracketed formula ("Carbon monoxide (CO)" → "Carbon monoxide", "CO").
+ */
+function sciAccepted(a) {
+  const out = [a];
+  const unit = a.match(/^([−-]?\d[\d ]*(?:\.\d+)?)\s*([A-Za-z°%][A-Za-z°%\s⁻⁰¹²³⁴⁵⁶⁷⁸⁹/]*)$/);
+  if (unit) out.push(unit[1].replace(/\s/g, ""));
+  const named = a.match(/^(.+?)\s+\(([^()]+)\)$/);
+  if (named) out.push(named[1], named[2]);
+  return out;
+}
+
+function sciQuestion(q, img) {
+  const base = {
+    difficulty: SCI_DIFFICULTY[q.difficulty] || q.difficulty || "",
+    question: q.question,
+    correct: q.correct_answer || "",
+    steps: q.working || [],
+    explanation: q.explanation || "",
+    ...(q.image_ref && img.get(q.image_ref) ? { diagram: img.get(q.image_ref) } : {}),
+  };
+  if (q.options?.length) {
+    const right = q.options.find((o) => o.key === q.correct_answer);
+    return {
+      type: q.question_type === "true_false" ? "true_false" : "mcq",
+      typeLabel: q.question_type === "true_false" ? "True or false" : "Multiple choice",
+      ...base,
+      correct: right ? right.text : base.correct,
+      options: q.options.map((o) => ({ key: o.key, text: o.text })),
+      answer: q.correct_answer,
+    };
+  }
+  const label = q.question_type === "calculation" ? "Calculation" : "Short answer";
+  if (sciTyped(q.correct_answer || "")) return { type: q.question_type === "calculation" ? "numeric" : "short_typed", typeLabel: label, ...base, accepted: sciAccepted(q.correct_answer) };
+  return { type: "short_answer", typeLabel: label, ...base };
+}
+
+const sciYearLabel = (q) => q.source_reference?.match(/^(\d{4}(?:\(\d{4}\))?)/)?.[1] || String(q.exam_year);
+const SCI_ANSWER_SOURCE = {
+  official_scheme_translated_from_sinhala: "Answer from the English translation of the Sinhala-medium marking scheme.",
+  independently_derived: "StudyBuddy answer (not official): this part can't be read in the marking scheme.",
+};
+
+/** Paper I item → a quiz question for the scored MCQ practice. "All" / two-answer scheme items accept those keys. */
+function sciPaperMcq(q, img) {
+  const official = q.answer.official_answer || "";
+  const keys = [...official.matchAll(/\((\d)\)/g)].map((m) => m[1]);
+  const all = /\ball\b/i.test(official);
+  const accept = all ? q.options.map((o) => o.key) : keys;
+  const first = keys[0] || q.options[0].key;
+  const year = sciYearLabel(q);
+  return {
+    type: "mcq",
+    typeLabel: `Paper I · Q${q.question_number}`,
+    difficulty: year,
+    question: q.question_text,
+    options: q.options.map((o) => ({ key: o.key, text: o.text })),
+    answer: first,
+    ...(accept.length > 1 ? { answers: accept } : {}),
+    correct: all && !keys.length ? "All answers accepted" : keys.map((k) => `(${k}) ${q.options.find((o) => o.key === k)?.text ?? ""}`).join(" or ") + (all && keys.length ? " (the scheme accepts every answer)" : ""),
+    steps: q.explanation?.working || [],
+    explanation: [q.explanation?.text, SCI_ANSWER_SOURCE[q.answer.answer_source]].filter(Boolean).join("\n"),
+    ...((q.image_refs || []).some((r) => img.get(r)) ? { images: q.image_refs.map((r) => img.get(r)).filter(Boolean) } : {}),
+  };
+}
+
+function sciPaper(q, img) {
+  const n = Number(q.question_number);
+  const working = q.explanation?.working || [];
+  return {
+    year: q.exam_year,
+    ...(sciYearLabel(q) !== String(q.exam_year) ? { yearLabel: sciYearLabel(q) } : {}),
+    paper: "II",
+    part: n <= 4 ? "A" : "B",
+    number: n,
+    ...(q.sub_question ? { subsection: q.sub_question } : {}),
+    marks: q.marks ?? null,
+    ...(q.context ? { context: q.context } : {}),
+    question: q.question_text,
+    ...((q.image_refs || []).some((r) => img.get(r)) ? { images: q.image_refs.map((r) => img.get(r)).filter(Boolean) } : {}),
+    answer: q.answer.official_answer || "",
+    ...(q.answer.answer_image_ref && img.get(q.answer.answer_image_ref) ? { answerImage: img.get(q.answer.answer_image_ref) } : {}),
+    ...(SCI_ANSWER_SOURCE[q.answer.answer_source] ? { answerNote: SCI_ANSWER_SOURCE[q.answer.answer_source] } : {}),
+    steps: Object.fromEntries(PATHWAYS.map((p) => [p, working])),
+    marking: (q.answer.mark_breakdown || []).map((m) => `${m.criterion} (${m.marks} ${m.marks === 1 ? "mark" : "marks"})`),
+    ...(q.answer.marking_note ? { markingNote: q.answer.marking_note } : {}),
+    ...(q.explanation?.text ? { explanation: q.explanation.text } : {}),
+    also: (q.related_chapter_ids || [])
+      .map((cid) => cid.match(/_g(\d+)_c(\d+)$/))
+      .filter(Boolean)
+      .map((m) => ({ grade: Number(m[1]), number: Number(m[2]) })),
+  };
+}
+
+const SCI_REVISION_ITEM = {
+  formulae: (it) => ({
+    heading: it.name,
+    math: it.formula,
+    lines: [
+      ["Where", (it.symbols || []).map((s) => `${s.symbol} = ${s.meaning}${s.unit ? ` (${s.unit})` : ""}`).join(" · ")],
+      ["Unit", it.unit],
+      ["Rearranged", (it.rearrangements || []).join(";  ")],
+      ["Example", it.worked_example],
+      ["Common mistake", it.common_mistake],
+    ],
+  }),
+  symbols: (it) => ({ heading: it.name || it.symbol, math: it.formula || it.symbol, lines: [["Meaning", it.meaning], ["Valency", it.valency], ["Note", it.note]] }),
+  units: (it) => ({ heading: it.quantity, lines: [["Unit", it.unit || [it.unit_symbol, it.unit_name ? `(${it.unit_name})` : ""].filter(Boolean).join(" ")], ["Meaning", it.meaning], ["Note", it.note]] }),
+  conversions: (it) => ({ heading: `${it.from} → ${it.to}`, lines: [["Rule", it.rule], ["Example", it.example]] }),
+  definitions: (it) => ({ heading: it.term, lines: [["", it.definition]] }),
+  diagrams: (it) => ({ heading: it.caption, image: it.image_ref, lines: [["Key point", it.key_point]] }),
+  equations: (it) => ({ heading: it.title, math: it.equation || it.symbol, lines: [["Word equation", it.word], ["Note", it.note]] }),
+  experiments: (it) => ({ heading: it.name, lines: [["Reagent", it.reagent], ["Positive result", it.positive], ["Method", it.method], ["Result", it.result]] }),
+  common_mistakes: (it) => ({ heading: it.area, lines: [["Mistake", it.mistake], ["Correct", it.correct]] }),
+};
+
+function sciRevision(sections, img) {
+  return (sections || [])
+    .map((s) => ({
+      type: s.section_type,
+      title: s.title,
+      items: s.items
+        .map((it) => {
+          const make = SCI_REVISION_ITEM[s.section_type];
+          if (!make) return null;
+          const { image, lines, ...rest } = make(it);
+          return {
+            ...rest,
+            ...(image && img.get(image) ? { image: img.get(image) } : {}),
+            lines: lines.filter(([, v]) => v && String(v).trim()).map(([label, text]) => ({ label, text: String(text) })),
+          };
+        })
+        .filter(Boolean),
+    }))
+    .filter((s) => s.items.length);
+}
+
+function readScienceGrade(subject, grade, img) {
+  const load = (cat) => JSON.parse(read(path.join(CONTENT, subject.dir, `Science_G${grade}_EN_${cat}`, "data", `Science_G${grade}_EN_${cat}.json`)));
+  const notes = load("Notes");
+  const byId = (file) => new Map(file.chapters.map((c) => [c.chapter_id, c]));
+  const cardsBy = byId(load("Flashcards"));
+  const quizBy = byId(load("Quizzes"));
+  const papersBy = byId(load("PastPapers"));
+  const revisionBy = byId(load("RevisionBank"));
+  const orderOf = (list, key) =>
+    Object.fromEntries(PATHWAYS.map((p) => [p, list.map((x, i) => [x, i]).filter(([x]) => (x.pathways || PATHWAYS).includes(p)).sort((a, b) => a[0].display_order - b[0].display_order).map(([, i]) => i)]));
+
+  return [...notes.chapters]
+    .filter((ch) => ch.content_status !== "pending")
+    .sort((a, b) => a.display_order - b.display_order)
+    .map((ch) => {
+      const id = ch.chapter_id;
+      const topicNumbers = new Map((ch.topics || []).map((t) => [t.topic_id, t.topic_number]));
+      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, sciNotes(ch.pathways?.[p], topicNumbers, img)]));
+      const cardList = cardsBy.get(id)?.flashcards ?? [];
+      const quizList = quizBy.get(id)?.questions ?? [];
+      const ppList = [...(papersBy.get(id)?.questions ?? [])].sort((a, b) => a.display_order - b.display_order);
+      const mcqList = ppList.filter((q) => q.paper === "I" && q.options?.length).sort((a, b) => a.exam_year - b.exam_year || Number(a.question_number) - Number(b.question_number));
+      const paperList = ppList
+        .filter((q) => !(q.paper === "I" && q.options?.length))
+        .map((q) => sciPaper(q, img))
+        .sort((a, b) => a.year - b.year || a.number - b.number || String(a.subsection || "").localeCompare(String(b.subsection || ""), "en", { numeric: true }));
+      const years = {};
+      for (const q of ppList) years[q.exam_year] = (years[q.exam_year] || 0) + 1;
+      const revision = sciRevision(revisionBy.get(id)?.sections, img);
+      const revisionCount = revision.reduce((n, s) => n + s.items.length, 0);
+      const cardOrder = orderOf(cardList);
+      const quizOrder = orderOf(quizList);
+
+      const maths = {
+        subtopics: (ch.topics || []).map((t) => t.title),
+        notes: pathwayNotes,
+        cards: cardList.map((c) => ({
+          front: c.front,
+          back: [c.back, c.explanation].filter(Boolean).join("\n"),
+          ...(c.image_ref && img.get(c.image_ref) ? { image: img.get(c.image_ref) } : {}),
+        })),
+        cardOrder,
+        quiz: quizList.map((q) => sciQuestion(q, img)),
+        quizOrder,
+        papers: paperList,
+        paperMcq: mcqList.map((q) => sciPaperMcq(q, img)),
+        papersNote: "",
+        formulas: [],
+        revision,
+      };
+      const count = (p) => ({
+        minutes: minutesOf(sciNotesText(pathwayNotes[p])),
+        flashcards: cardOrder[p].length,
+        quiz: quizOrder[p].length,
+        formulas: revisionCount,
+      });
+      const body = sciNotesText(pathwayNotes.standard || pathwayNotes.foundation);
+      const learn = ch.pathways?.standard?.introduction?.what_you_will_learn || ch.pathways?.foundation?.introduction?.what_you_will_learn;
+      return {
+        number: ch.chapter_number,
+        title: ch.chapter_name,
+        notes: {
+          title: ch.chapter_name,
+          body,
+          objectives: learn?.length ? learn : (ch.topics || []).map((t) => t.title),
+          headings: (pathwayNotes.standard?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
+          minutes: minutesOf(body),
+        },
+        flashcards: [],
+        quiz: [],
+        pastPapers: { mcq: [], structured: [], related: "", pattern: "", years },
+        maths,
+        formulas: revisionCount,
+        mathsCards: cardList.length,
+        mathsQuiz: quizList.length,
+        paperItems: ppList.length,
+        mcqItems: mcqList.length,
+        pathwayCounts: Object.fromEntries(PATHWAYS.map((p) => [p, count(p)])),
+      };
+    });
+}
+
+const SCIENCE_PATHWAYS = [
+  {
+    id: "foundation",
+    name: "Foundation Pathway",
+    description: "Build your confidence in Science through simple explanations, everyday examples and step-by-step guidance.",
+  },
+  {
+    id: "standard",
+    name: "Standard Pathway",
+    description: "Go deeper with more experiments, worked examples and exam-level questions, and prepare confidently for your examinations.",
+  },
+];
+
 function build() {
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_CATALOG), { recursive: true });
@@ -1362,14 +1785,22 @@ function build() {
     const gradeFiles = layout === "grade-files";
     const mathsJson = layout === "maths-json" || layout === "maths-json-ta";
     const tamilMaths = layout === "maths-json-ta";
+    const science = layout === "science-json";
+    const sciImages = science ? scienceImages({ ...subject, dir: dirName }) : null;
     const grades = fs
       .readdirSync(dir)
-      .filter((d) => (mathsJson ? (tamilMaths ? /^Grade_\d+_Tamil$/ : /^Grade_\d+_English$/) : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
+      .filter((d) => (science ? /^Science_G\d+_EN_Notes$/ : mathsJson ? (tamilMaths ? /^Grade_\d+_Tamil$/ : /^Grade_\d+_English$/) : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
       .sort();
     const subjectEntry = { ...meta, grades: [] };
     if (mathsJson) {
       subjectEntry.pathways = (tamilMaths ? mathsPathwaysTa : mathsPathways)({ ...subject, dir: dirName });
       subjectEntry.formulas = true;
+    }
+    if (science) {
+      subjectEntry.pathways = SCIENCE_PATHWAYS;
+      subjectEntry.formulas = true;
+      subjectEntry.formulaLabel = "Revision bank";
+      subjectEntry.formulaTab = "Revision";
     }
     const guides = {};
     const pictureBook = { textbook: {}, papers: [] };
@@ -1378,7 +1809,9 @@ function build() {
       const grade = Number(g.match(/\d+/)[0]);
       const chapters = [];
       let units;
-      if (mathsJson) {
+      if (science) {
+        units = readScienceGrade({ ...subject, dir: dirName }, grade, sciImages);
+      } else if (mathsJson) {
         units = (tamilMaths ? readMathsGradeTa : readMathsGrade)({ ...subject, dir: dirName }, grade);
       } else if (gradeFiles) {
         const parsed = readGradeFiles({ ...subject, dir: dirName }, g, grade);
@@ -1420,7 +1853,13 @@ function build() {
           objectives: notes?.objectives?.slice(0, 6) ?? [],
           minutes: notes?.minutes ?? 0,
           counts: maths
-            ? { flashcards: extra.mathsCards, quiz: extra.mathsQuiz, mcq: 0, structured: maths.papers.length, formulas: extra.formulas }
+            ? {
+                flashcards: extra.mathsCards,
+                quiz: extra.mathsQuiz,
+                mcq: maths.paperMcq?.length ?? 0,
+                structured: maths.papers.length,
+                formulas: extra.formulas,
+              }
             : {
                 flashcards: flashcards.length,
                 quiz: quiz.length,

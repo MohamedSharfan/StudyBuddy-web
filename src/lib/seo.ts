@@ -25,7 +25,7 @@ export function subjectSeo(subjectId: string, grade: number) {
   const availableGrade = subject.grades.some((g) => g.grade === grade) ? grade : subject.grades[0]?.grade ?? 10;
   const path = `/subjects/${subjectId}?grade=${availableGrade}`;
   const title = `O/L ${subject.name} Grade ${availableGrade} · ${subject.medium} Medium`;
-  const description = `Study Sri Lankan O/L ${subject.name} Grade ${availableGrade} in ${subject.medium}. Free chapter-wise notes, flashcards, quizzes${subject.grades.some((g) => g.chapters.some((c) => c.counts.mcq + c.counts.structured)) ? " and past-paper questions" : ""}${subject.maps ? ", plus map-marking practice" : ""}${subject.pictures ? " and picture questions" : ""}${subject.formulas ? ", plus a formula bank" : ""}.`;
+  const description = `Study Sri Lankan O/L ${subject.name} Grade ${availableGrade} in ${subject.medium}. Free chapter-wise notes, flashcards, quizzes${subject.grades.some((g) => g.chapters.some((c) => c.counts.mcq + c.counts.structured)) ? " and past-paper questions" : ""}${subject.maps ? ", plus map-marking practice" : ""}${subject.pictures ? " and picture questions" : ""}${subject.formulas ? `, plus a ${(subject.formulaLabel ?? "formula bank").toLowerCase()}` : ""}.`;
   return {
     title,
     description,
@@ -54,7 +54,7 @@ export function chapterSeo(subjectId: string, grade: number, chapter: number, su
             : suffix === "/pictures"
               ? `${s} Picture Questions Grade ${grade}, Chapter ${chapter} · ${lang}`
               : suffix === "/formulas"
-                ? `${s} Formulas Grade ${grade}, Chapter ${chapter}: ${summary.title}`
+                ? `${s} ${subject.formulaTab === "Revision" ? "Revision" : "Formulas"} Grade ${grade}, Chapter ${chapter}: ${summary.title}`
                 : `${s} Grade ${grade}, Chapter ${chapter}: ${summary.title}`;
   const section = suffix === "/past-papers"
     ? `Practice chapter-wise MCQs and structured questions from Sri Lankan ${s} past papers (2016–2025).`
@@ -69,7 +69,9 @@ export function chapterSeo(subjectId: string, grade: number, chapter: number, su
             : suffix === "/pictures"
               ? `Learn the textbook pictures of ${s} Grade ${grade}, Chapter ${chapter} and practise the past-paper picture questions.`
               : suffix === "/formulas"
-                ? `Every formula and rule of ${s} Grade ${grade}, Chapter ${chapter} (${summary.title}) with examples and common mistakes.`
+                ? subject.formulaTab === "Revision"
+                  ? `The formulae, equations, definitions, units and diagrams of ${s} Grade ${grade}, Chapter ${chapter} (${summary.title}), with common mistakes.`
+                  : `Every formula and rule of ${s} Grade ${grade}, Chapter ${chapter} (${summary.title}) with examples and common mistakes.`
                 : `Free ${s} Grade ${grade} ${lang} medium study resources for Chapter ${chapter}: ${summary.title}.`;
   return {
     title,

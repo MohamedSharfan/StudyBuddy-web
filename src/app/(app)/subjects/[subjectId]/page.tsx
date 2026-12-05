@@ -6,7 +6,7 @@ import { ChapterList } from "@/components/ChapterList";
 import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
+import { formulaNames, getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
 import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
 import { getPathway } from "@/lib/prefs";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "website", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "website", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -117,9 +117,10 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
               <Sigma size={22} />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block font-bold">Formula bank</span>
+              <span className="block font-bold">{formulaNames(subject).label}</span>
               <span className="block text-sm text-muted">
-                Every formula, rule and theorem of Grade {grade} in one place · {gradeFormulas} entries
+                {subject.formulaLabel ? "Every formula, equation, definition and unit" : "Every formula, rule and theorem"} of Grade {grade} in one place ·{" "}
+                {gradeFormulas} entries
               </span>
             </span>
             <ChevronRight size={20} className="text-gold flex-none" />

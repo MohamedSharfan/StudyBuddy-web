@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronLeft, Lock } from "lucide-react";
 import { FormulaList } from "@/components/FormulaList";
+import { RevisionBank } from "@/components/RevisionBank";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
-import { chapterHref, getSubject } from "@/lib/catalog";
+import { chapterHref, formulaNames, getSubject } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
 import { getPathway } from "@/lib/prefs";
 import { isChapterOpen } from "@/lib/progress";
@@ -15,16 +16,20 @@ type Search = Promise<{ grade?: string }>;
 
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }) {
   const s = getSubject((await params).subjectId);
-  if (!s?.formulas) return { title: "Formula bank" };
+  if (!s?.formulas) return { title: "Revision" };
   const grade = Number((await searchParams).grade) === 11 ? 11 : 10;
-  const title = `O/L ${s.name} Formula Bank Grade ${grade} · ${s.medium} Medium`;
-  const description = `Every O/L ${s.name} Grade ${grade} formula, rule and theorem in one place, chapter by chapter, with what each letter means, when to use it, an example and the common mistake.`;
+  const { label } = formulaNames(s);
+  const revision = s.formulaLabel !== undefined;
+  const title = `O/L ${s.name} ${label.replace(/\b\w/g, (x) => x.toUpperCase())} Grade ${grade} · ${s.medium} Medium`;
+  const description = revision
+    ? `Every O/L ${s.name} Grade ${grade} formula, equation, definition, unit, test and diagram in one place, chapter by chapter, with the common mistakes.`
+    : `Every O/L ${s.name} Grade ${grade} formula, rule and theorem in one place, chapter by chapter, with what each letter means, when to use it, an example and the common mistake.`;
   const path = `/subjects/${s.id}/formulas?grade=${grade}`;
   return {
     title,
     description,
     alternates: { canonical: canonicalUrl(path) },
-    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(path), images: ["/logo.jpg"] },
+    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -39,6 +44,7 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
   const requested = Number((await searchParams).grade);
   const grade = grades.includes(requested) ? requested : grades[0];
   const pathway = await getPathway(subject);
+  const names = formulaNames(subject);
   const access = hasSubjectAccess(viewer, subject.id);
   const chapters = subject.grades.find((g) => g.grade === grade)?.chapters.filter((c) => (c.counts.formulas ?? 0) > 0) ?? [];
   const loaded = await Promise.all(
@@ -54,8 +60,14 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
         <p className="eyebrow">
           {subject.level} · Grade {grade} · {subject.medium} medium
         </p>
-        <h1 className="display text-3xl font-bold mt-1">{subject.name} formula bank</h1>
-        <p className="text-muted mt-2 max-w-[760px]">Every formula, rule and theorem of Grade {grade}, chapter by chapter. Revise them here before a test.</p>
+        <h1 className="display text-3xl font-bold mt-1">
+          {subject.name} {names.label.toLowerCase()}
+        </h1>
+        <p className="text-muted mt-2 max-w-[760px]">
+          {subject.formulaLabel
+            ? `Every formula, equation, definition, unit, test and diagram of Grade ${grade}, chapter by chapter. Revise them here before a test.`
+            : `Every formula, rule and theorem of Grade ${grade}, chapter by chapter. Revise them here before a test.`}
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -97,11 +109,13 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
               Open chapter →
             </Link>
           </div>
-          {open && content?.maths && pathway ? (
+          {open && content?.maths?.revision ? (
+            <RevisionBank sections={content.maths.revision} />
+          ) : open && content?.maths && pathway ? (
             <FormulaList entries={content.maths.formulas} pathway={pathway.id} />
           ) : (
             <p className="glass p-4 text-sm text-muted flex items-center gap-2">
-              <Lock size={15} className="text-gold" /> Unlock the subject to see this chapter&apos;s formulas.
+              <Lock size={15} className="text-gold" /> Unlock the subject to see this chapter&apos;s {names.tab.toLowerCase()}.
             </p>
           )}
         </section>

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";
 import { FREE_ACCESS, LOGIN_ENABLED } from "@/lib/config";
-import { chapterHref, countsFor, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, countsFor, formulaNames, hasPastPapers } from "@/lib/catalog";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -72,7 +72,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
           {LOGIN_ENABLED && `${doneCount}/4 steps done · `}
           {n.minutes} min read · {n.quiz} quiz
           {papers && ` · ${c.counts.mcq + c.counts.structured} past-paper questions`}
-          {formulas && ` · ${n.formulas} formulas`}
+          {formulas && (subject.formulaLabel ? ` · ${n.formulas} revision items` : ` · ${n.formulas} formulas`)}
           {pictures && ` · ${c.counts.pictures} pictures`}
           {map && " · map practice"}
         </p>
@@ -85,7 +85,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
       </header>
 
       <div className="mt-4 mb-6 border-b border-line">
-        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} />
+        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} formulasLabel={formulaNames(subject).tab} />
       </div>
       {children}
       <div className="mt-8">

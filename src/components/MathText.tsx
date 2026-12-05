@@ -120,8 +120,16 @@ const GROUP = /\[([^[\]()]+)\]|\(([^[\]()]+)\)/g;
 /** Does the line hold a real matrix (with rows), not just a bracket that has a semicolon in it? */
 const hasMatrix = (text: string) => [...text.matchAll(GROUP)].some((m) => (m[1] ?? m[2]).includes(";") && matrixRows(m[1] ?? m[2], false));
 
-/** One line → nodes, with matrices drawn as grids. */
+/** One line → nodes: **bold** parts (Science notes use them) become <strong>, the rest goes through mathsLine. */
 function line(text: string, key: string): ReactNode[] {
+  if (!text.includes("**")) return mathsLine(text, key);
+  return text.split(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g).flatMap<ReactNode>((part, i) =>
+    i % 2 ? [<strong key={`${key}-b${i}`}>{mathsLine(part, `${key}-b${i}`)}</strong>] : part ? mathsLine(part, `${key}-p${i}`) : [],
+  );
+}
+
+/** One line → nodes, with matrices drawn as grids. */
+function mathsLine(text: string, key: string): ReactNode[] {
   // Row matrices "[3 1]" only count when the same line has a real matrix ("[3 1] × [2; 5]").
   const allowRow = hasMatrix(text);
   const out: ReactNode[] = [];

@@ -1,4 +1,26 @@
-import { AlertTriangle, BookMarked, BookOpen, Calculator, Eye, GraduationCap, Info, KeyRound, Lightbulb, ListChecks, PencilLine, Puzzle, Shapes, Sigma, Sparkles, Target } from "lucide-react";
+import {
+  AlertTriangle,
+  BookMarked,
+  BookOpen,
+  Calculator,
+  CheckSquare,
+  Earth,
+  Eye,
+  FlaskConical,
+  GraduationCap,
+  Info,
+  KeyRound,
+  Lightbulb,
+  ListChecks,
+  Microscope,
+  PencilLine,
+  Puzzle,
+  Shapes,
+  ShieldAlert,
+  Sigma,
+  Sparkles,
+  Target,
+} from "lucide-react";
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
 import { MathText } from "@/components/MathText";
 import { slugify } from "@/components/Markdown";
@@ -23,23 +45,43 @@ const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: bool
   summary: { icon: ListChecks, label: "Summary" },
   example: { icon: Calculator, label: "Example" },
   box: { icon: ListChecks, label: "" },
+  did_you_know: { icon: Lightbulb, label: "Did you know?" },
+  science_around_you: { icon: Earth, label: "Science around you" },
+  observe_it: { icon: Microscope, label: "Observe it" },
+  equation: { icon: FlaskConical, label: "Equation", strong: true },
 };
 
-/** A small table from the notes: the first cell of each row is that row's heading. */
-function NoteTable({ rows }: { rows: string[][] }) {
+/**
+ * A table from the notes. With head (Science), the first row is the column headings, and tables of 3+ columns
+ * become cards on phones (like the other subjects' tables). Without it (Mathematics), the first cell of each row is
+ * that row's heading.
+ */
+function NoteTable({ rows, head, caption }: { rows: string[][]; head?: string[]; caption?: string }) {
   return (
     <div className="table-wrap">
-      <table>
+      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})}>
+        {caption && <caption className="m-table-caption">{caption}</caption>}
+        {head && (
+          <thead>
+            <tr>
+              {head.map((h, k) => (
+                <th key={k} scope="col">
+                  <MathText text={h} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
               {r.map((c, k) =>
-                k === 0 ? (
+                k === 0 && !head ? (
                   <th key={k} scope="row">
                     <MathText text={c} />
                   </th>
                 ) : (
-                  <td key={k}>
+                  <td key={k} {...(head?.[k] ? { "data-label": head[k] } : {})}>
                     <MathText text={c} />
                   </td>
                 ),
@@ -51,6 +93,28 @@ function NoteTable({ rows }: { rows: string[][] }) {
     </div>
   );
 }
+
+/** A list with a small heading inside an experiment. */
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="m-exp-part">
+      <p className="m-exp-title">{title}</p>
+      {children}
+    </div>
+  );
+}
+const List = ({ items, ordered }: { items: string[]; ordered?: boolean }) => {
+  const T = ordered ? "ol" : "ul";
+  return (
+    <T className={ordered ? "m-steps" : ""}>
+      {items.map((x, i) => (
+        <li key={i}>
+          <MathText text={x} />
+        </li>
+      ))}
+    </T>
+  );
+};
 
 function Label({ icon: I, children }: { icon: typeof Lightbulb; children: React.ReactNode }) {
   return (
@@ -73,6 +137,62 @@ export function MathsFigure({ d }: { d: MathsDiagram }) {
 
 function Block({ b }: { b: MathsBlock }) {
   if (b.type === "diagram" && "src" in b) return <MathsFigure d={b} />;
+
+  if (b.type === "experiment" && "aim" in b)
+    return (
+      <div className="m-box m-experiment">
+        <h3 className="m-example-title flex items-center gap-1.5">
+          <FlaskConical size={18} className="text-gold flex-none" aria-hidden /> {b.label}
+        </h3>
+        <p className="!mt-1">
+          <strong>Aim:</strong> <MathText text={b.aim} />
+        </p>
+        {b.image && <MathsFigure d={b.image} />}
+        {b.materials.length > 0 && (
+          <Part title="You need">
+            <List items={b.materials} />
+          </Part>
+        )}
+        {b.safety.length > 0 && (
+          <Part title="Stay safe">
+            <p className="m-exp-safety">
+              <ShieldAlert size={16} className="flex-none mt-1 text-gold" aria-hidden />
+              <MathText text={b.safety.join(" ")} />
+            </p>
+          </Part>
+        )}
+        {b.steps.length > 0 && (
+          <Part title="What to do">
+            <List items={b.steps} ordered />
+          </Part>
+        )}
+        {b.precautions && b.precautions.length > 0 && (
+          <Part title="Take care to">
+            <List items={b.precautions} />
+          </Part>
+        )}
+        {b.observations && (
+          <Part title="What you see">
+            <MathText text={b.observations} block />
+          </Part>
+        )}
+        {b.conclusion && (
+          <Part title="Conclusion">
+            <MathText text={b.conclusion} block />
+          </Part>
+        )}
+        {b.explanation && (
+          <Part title="Why">
+            <MathText text={b.explanation} block />
+          </Part>
+        )}
+        {b.tip && (
+          <Part title="Exam tip">
+            <MathText text={b.tip} block />
+          </Part>
+        )}
+      </div>
+    );
 
   if (b.type === "worked_example" && "steps" in b)
     return (
@@ -130,7 +250,7 @@ function Block({ b }: { b: MathsBlock }) {
       </div>
     );
 
-  if (!("steps" in b) && ("text" in b || "math" in b || "items" in b || "table" in b)) {
+  if (!("steps" in b) && !("aim" in b) && ("text" in b || "math" in b || "items" in b || "table" in b)) {
     const box = BOX[b.type];
     const body = (
       <>
@@ -145,7 +265,7 @@ function Block({ b }: { b: MathsBlock }) {
             ))}
           </ul>
         )}
-        {b.table && <NoteTable rows={b.table} />}
+        {b.table && <NoteTable rows={b.table} head={"head" in b ? b.head : undefined} caption={"caption" in b ? b.caption : undefined} />}
       </>
     );
     if (b.type === "explanation" || !box) return body;
@@ -159,7 +279,21 @@ function Block({ b }: { b: MathsBlock }) {
   return null;
 }
 
-/** A chapter's notes for one pathway, laid out like the other subjects: numbered headings (1.1, 1.2 …), text, boxes and pictures. */
+/** A list box of the chapter summary. */
+function SummaryBox({ icon, label, items }: { icon: typeof Lightbulb; label: string; items: string[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="m-box">
+      <Label icon={icon}>{label}</Label>
+      <List items={items} />
+    </div>
+  );
+}
+
+/**
+ * A chapter's notes for one pathway, laid out like the other subjects: numbered headings (1.1, 1.2 …), text, boxes
+ * and pictures. Science adds "Before you begin" and a chapter summary.
+ */
 export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }) {
   return (
     <div className="prose-sb maths-notes">
@@ -170,17 +304,35 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
           <MathText text={notes.remember} block />
         </div>
       )}
+      {notes.before && notes.before.length > 0 && (
+        <section>
+          <h2 id="before-you-begin">Before you begin</h2>
+          {notes.before.map((b, k) => (
+            <Block key={k} b={b} />
+          ))}
+        </section>
+      )}
       {notes.concepts.map((c, i) => (
         <section key={i}>
-          {i > 0 && <hr />}
+          {(i > 0 || (notes.before?.length ?? 0) > 0) && <hr />}
           <h2 id={conceptId(c.title)}>
-            {chapter}.{i + 1} {c.title}
+            {c.number ?? `${chapter}.${i + 1}`} {c.title}
           </h2>
           {c.blocks.map((b, k) => (
             <Block key={k} b={b} />
           ))}
         </section>
       ))}
+      {notes.summary && (
+        <section>
+          <hr />
+          <h2 id="chapter-summary">Chapter summary</h2>
+          <SummaryBox icon={ListChecks} label="Key points" items={notes.summary.points} />
+          <SummaryBox icon={Sigma} label="Key formulae" items={notes.summary.formulae} />
+          <SummaryBox icon={GraduationCap} label="For the exam" items={notes.summary.exam} />
+          <SummaryBox icon={CheckSquare} label="Can you do these?" items={notes.summary.checklist} />
+        </section>
+      )}
     </div>
   );
 }

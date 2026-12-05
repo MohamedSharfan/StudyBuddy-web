@@ -34,5 +34,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo.jpg|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|studybuddy-logo.jpg|apple-touch-icon.png|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?)$).*)"],
 };
