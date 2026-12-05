@@ -3,6 +3,7 @@ import { getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
 import { retrieve } from "@/lib/panda";
 import { getViewer, subjectAccess, type Access } from "@/lib/session";
 import { isChapterOpen } from "@/lib/progress";
+import { PANDA_ENABLED } from "@/lib/config";
 
 export const runtime = "nodejs";
 
@@ -31,6 +32,7 @@ function rateLimited(id: string) {
 }
 
 export async function POST(req: Request) {
+  if (!PANDA_ENABLED) return new Response("Not found", { status: 404 });
   const viewer = await getViewer();
   if (!viewer) return new Response("Please sign in to chat with Panda.", { status: 401 });
   if (rateLimited(viewer.userId)) return new Response("Panda needs a short break — try again in a little while. 🐼", { status: 429 });

@@ -142,7 +142,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
           </ul>
           {access.premium && !viewer && (
             <p className="mt-5 text-sm rounded-xl border border-line p-3">
-              <Lock size={13} className="inline -mt-0.5 mr-1" />
+              <Lock size={13} className="inline -mt-0.5 mr-1 text-gold" />
               <Link href="/login" className="font-bold text-lilac underline">
                 Sign in
               </Link>{" "}

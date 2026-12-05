@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bot, House, LayoutGrid, ShieldCheck, Trophy, UserRound } from "lucide-react";
+import { PANDA_ENABLED, RANKS_ENABLED } from "@/lib/config";
 
 const ITEMS = [
   { href: "/home", label: "Home", icon: House, match: ["/home"] },
@@ -10,7 +11,7 @@ const ITEMS = [
   { href: "/leaderboard", label: "Ranks", icon: Trophy, match: ["/leaderboard"] },
   { href: "/panda", label: "AI Panda", icon: Bot, match: ["/panda"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile", "/rewards", "/u/"] },
-];
+].filter((i) => (i.href !== "/leaderboard" || RANKS_ENABLED) && (i.href !== "/panda" || PANDA_ENABLED));
 
 function useActive() {
   const path = usePathname();

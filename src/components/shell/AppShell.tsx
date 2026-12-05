@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { rankFor } from "@/lib/gamification";
 import type { Viewer } from "@/lib/session";
 import type { SiteSettings } from "@/lib/settings";
-import { TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
+import { RANKS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
 import { lastDay, premiumState } from "@/lib/premium";
 import { PremiumNotices } from "@/components/premium/PremiumNotices";
 import { FocusTimer } from "./FocusTimer";
@@ -52,9 +52,11 @@ export function Hud({ viewer, settings }: { viewer: Viewer | null; settings: Sit
       <Link href="/rewards" className="chip !text-white" title="Coins">
         <span className="coin" /> {p.coins.toLocaleString()}
       </Link>
-      <span className="chip !hidden sm:!inline-flex font-bold" style={{ color: rank.color }} title="Rank">
-        {rank.name}
-      </span>
+      {RANKS_ENABLED && (
+        <span className="chip !hidden sm:!inline-flex font-bold" style={{ color: rank.color }} title="Rank">
+          {rank.name}
+        </span>
+      )}
       <Link href="/profile" aria-label="Your profile" className="ml-1">
         <Avatar name={p.display_name} url={p.avatar_url} size={36} />
       </Link>
@@ -168,7 +170,7 @@ export function AppShell({
           ) : (
             <>
               <p className="text-sm font-bold">Save your progress</p>
-              <p className="text-xs text-muted mt-1 mb-3">Sign in to earn coins, streaks and ranks.</p>
+              <p className="text-xs text-muted mt-1 mb-3">Sign in to earn coins and keep your streak.</p>
               <Link href="/login" className="btn btn-sm w-full">
                 Sign in
               </Link>

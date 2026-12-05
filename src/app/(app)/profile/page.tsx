@@ -131,7 +131,7 @@ export default async function ProfilePage() {
             </div>
           )}
           {connected.length === 0 ? (
-            <p className="text-sm text-muted mt-3">Find classmates on the leaderboard and connect to study together.</p>
+            <p className="text-sm text-muted mt-3">Connect with classmates to study together.</p>
           ) : (
             <ul className="mt-3 space-y-2">
               {connected.map((c) => {

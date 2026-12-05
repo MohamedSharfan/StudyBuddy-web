@@ -44,7 +44,7 @@ export const PROVINCES = [
 export const REWARD_SHOP = [
   { title: "Scholar Panda Outfit", description: "Equip a study look", cost: 450, icon: "shirt" },
   { title: "Cool Violet Theme", description: "Premium purple glow", cost: 800, icon: "palette" },
-  { title: "Gold Profile Frame", description: "Shine on the ranks", cost: 650, icon: "frame" },
+  { title: "Gold Profile Frame", description: "Shine on your profile", cost: 650, icon: "frame" },
   { title: "Exam Coach Stickers", description: "Chat flair pack", cost: 300, icon: "sticker" },
 ] as const;
 

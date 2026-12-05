@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <ul className="text-muted mt-6 space-y-2.5">
             <li>Notes, flashcards and quizzes for every chapter</li>
             <li>10 years of past-paper questions, sorted by chapter</li>
-            <li>Coins, streaks and ranks to keep you going</li>
+            <li>Coins and day streaks to keep you going</li>
           </ul>
         </div>
         <p className="text-sm text-muted">Your virtual learning partner</p>

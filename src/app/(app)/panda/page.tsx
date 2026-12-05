@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { PANDA_ENABLED } from "@/lib/config";
 import { PandaChat } from "@/components/PandaChat";
 import { subjectsFor } from "@/lib/catalog";
 import { requireViewer } from "@/lib/session";
@@ -6,6 +8,7 @@ import { requireViewer } from "@/lib/session";
 export const metadata = { title: "AI Panda" };
 
 export default async function PandaPage() {
+  if (!PANDA_ENABLED) redirect("/home");
   const viewer = await requireViewer("/panda");
   const p = viewer.profile!;
   if (subjectsFor(p).length === 0)
