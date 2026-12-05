@@ -5,7 +5,9 @@ import { TrendChart, type TrendPoint } from "@/components/admin/analytics/TrendC
 import { Avatar, BarList, Card, EmptyState, fmt, LiveDot, PageHeader, relativeTime, StatCard } from "@/components/admin/ui";
 import { describePath, type AnalyticsSummary } from "@/lib/analytics";
 import { getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
+import type { AdminPremiumStats } from "@/lib/admin-types";
 import { getDb } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Overview" };
 
@@ -14,6 +16,8 @@ type Stats = {
   new_this_week: number;
   unlocked_students: number;
   pending_requests: number;
+  /** Students with Premium now (after the Premium migration). */
+  premium_active?: number;
   active_today: number;
   completions_week: number;
   signups_by_day: { day: string; count: number }[];
@@ -22,12 +26,15 @@ type Stats = {
 
 export default async function AdminOverview() {
   const supabase = await getDb();
-  const [{ data: statsRaw, error }, { data: reqs }, { data: liveRaw }, { data: trafficRaw }] = await Promise.all([
+  const [{ data: statsRaw, error }, { data: reqs }, { data: liveRaw }, { data: trafficRaw }, settings, { data: premiumRaw }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase.from("unlock_requests").select("id, user_id, subject_id, created_at").eq("status", "pending").order("created_at").limit(5),
     supabase.rpc("admin_live_visitors"),
     supabase.rpc("admin_analytics", { p_days: 14 }),
+    getSettings(),
+    supabase.rpc("admin_premium_stats"),
   ]);
+  const premium = premiumRaw as AdminPremiumStats | null;
 
   if (error) {
     return (
@@ -101,18 +108,34 @@ export default async function AdminOverview() {
             value={fmt(s.students)}
             footer={<span className="text-xs text-a-faint">+{fmt(s.new_this_week)} this week</span>}
           />
-          <StatCard
-            label="Pending requests"
-            href="/admin/requests"
-            value={fmt(s.pending_requests)}
-            footer={
-              s.pending_requests > 0 ? (
-                <span className="text-xs font-medium text-a-warning">Waiting for your review</span>
-              ) : (
-                <span className="text-xs text-a-success">All caught up</span>
-              )
-            }
-          />
+          {settings.premium.enabled && premium ? (
+            <StatCard
+              label="Premium students"
+              href="/admin/premium"
+              info="Students with StudyBuddy Premium now."
+              value={fmt(s.premium_active ?? premium.active)}
+              footer={
+                premium.requested > 0 ? (
+                  <span className="text-xs font-medium text-a-warning">{fmt(premium.requested)} waiting to activate</span>
+                ) : (
+                  <span className="text-xs text-a-success">All caught up</span>
+                )
+              }
+            />
+          ) : (
+            <StatCard
+              label="Pending requests"
+              href="/admin/requests"
+              value={fmt(s.pending_requests)}
+              footer={
+                s.pending_requests > 0 ? (
+                  <span className="text-xs font-medium text-a-warning">Waiting for your review</span>
+                ) : (
+                  <span className="text-xs text-a-success">All caught up</span>
+                )
+              }
+            />
+          )}
         </div>
 
         <div className="grid gap-4 sm:gap-5 xl:grid-cols-3">
