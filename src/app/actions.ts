@@ -45,7 +45,12 @@ export async function awardActivity(kind: CompletionKind, itemId: string, answer
   if (kind === "quiz" || kind === "pastpaper") {
     const chapter = await loadChapter(parsed.subjectId, parsed.grade, parsed.number);
     if (!chapter) return { ok: false, error: "Unknown chapter" };
-    if (chapter.maths && kind === "quiz") {
+    if (chapter.maths?.paperMcq?.length && kind === "pastpaper") {
+      // Science: Paper I practice, marked by the question's place in the chapter's MCQ list.
+      const list = chapter.maths.paperMcq;
+      total = list.length;
+      correct = list.filter((q, i) => isRightAnswer(q, answers?.[i])).length;
+    } else if (chapter.maths && kind === "quiz") {
       // Mathematics: answers are keyed by the question's place in the chapter's full quiz (one pathway's questions).
       const marked = Object.entries(answers ?? {}).filter(([i]) => chapter.maths!.quiz[Number(i)]);
       total = Math.max(marked.length, Math.min(...Object.values(chapter.maths.quizOrder).map((o) => o.length)));

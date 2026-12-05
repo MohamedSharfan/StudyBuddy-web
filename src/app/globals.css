@@ -611,6 +611,33 @@ select.input {
 .m-box .table-wrap {
   margin: 0.7em 0;
 }
+/* Science experiments: small headings for each part */
+.m-exp-part {
+  margin-top: 0.7em;
+}
+.m-exp-title {
+  margin: 0 0 0.15em !important;
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--lilac);
+}
+.m-exp-part ul,
+.m-exp-part ol {
+  margin: 0.2em 0 !important;
+}
+.m-exp-safety {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0 !important;
+}
+.m-table-caption {
+  caption-side: top;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: left;
+  color: var(--lilac);
+}
 .m-question {
   font-weight: 700;
   color: #fff;

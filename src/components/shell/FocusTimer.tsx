@@ -175,7 +175,7 @@ export function FocusTimer() {
         chime();
         if (prefs.notify && canNotify() && Notification.permission === "granted" && document.visibilityState !== "visible") {
           try {
-            new Notification("Time's up", { body: "Your focus session is complete. Take a short break.", icon: "/logo.jpg", tag: "sb-focus" });
+            new Notification("Time's up", { body: "Your focus session is complete. Take a short break.", icon: "/studybuddy-icon-192.png", tag: "sb-focus" });
           } catch {}
         }
       };

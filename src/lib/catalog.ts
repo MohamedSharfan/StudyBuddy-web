@@ -42,6 +42,10 @@ export type SubjectSummary = {
   pathways?: { id: string; name: string; description: string }[];
   /** Mathematics: has a formula bank. */
   formulas?: boolean;
+  /** Name of that page: "Formula bank" (Mathematics) or "Revision bank" (Science). */
+  formulaLabel?: string;
+  /** Chapter tab for it: "Formulas" or "Revision". */
+  formulaTab?: string;
   grades: GradeSummary[];
 };
 
@@ -79,6 +83,12 @@ export function subjectVersions(s: Pick<SubjectSummary, "name" | "level">) {
 }
 
 /** Does this chapter have past-paper questions? (English-medium History has none yet.) */
+/** "Formula bank" / "Formulas" for Mathematics, "Revision bank" / "Revision" for Science. */
+export const formulaNames = (s: Pick<SubjectSummary, "formulaLabel" | "formulaTab">) => ({
+  label: s.formulaLabel ?? "Formula bank",
+  tab: s.formulaTab ?? "Formulas",
+});
+
 export function hasPastPapers(c: Pick<ChapterSummary, "counts">) {
   return c.counts.mcq + c.counts.structured > 0;
 }

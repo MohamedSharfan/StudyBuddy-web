@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     title,
     description,
     alternates: { canonical: canonicalUrl(`/subjects/${s.id}/pictures/past/${year}`) },
-    openGraph: { type: "article", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/pictures/past/${year}`), images: ["/logo.jpg"] },
+    openGraph: { type: "article", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/pictures/past/${year}`), images: ["/studybuddy-logo.jpg"] },
   };
 }
 

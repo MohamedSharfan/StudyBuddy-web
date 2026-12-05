@@ -23,6 +23,7 @@ export function DoorTabs({
   map = false,
   pictures = false,
   formulas = false,
+  formulasLabel = "Formulas",
 }: {
   base: string;
   steps: boolean[];
@@ -30,6 +31,8 @@ export function DoorTabs({
   map?: boolean;
   pictures?: boolean;
   formulas?: boolean;
+  /** Label of the formulas tab ("Revision" for Science). */
+  formulasLabel?: string;
 }) {
   const path = usePathname();
   const tabs = TABS.filter((t) =>
@@ -50,7 +53,7 @@ export function DoorTabs({
               active ? "border-gold text-white" : "border-transparent text-muted hover:text-white"
             }`}
           >
-            {label}
+            {slug === "formulas" ? formulasLabel : label}
             {done && <Check size={14} strokeWidth={3} className="text-gold" />}
           </Link>
         );

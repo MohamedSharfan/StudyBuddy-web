@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, Crosshair, Eye, EyeOff, Info, Languages, Link2, Shapes, Target, Users } from "lucide-react";
 import type { MathsPaper } from "@/lib/content";
 import { MathText } from "@/components/MathText";
+import { MathsFigure } from "@/components/MathsNotes";
 
 export type PaperLink = { href: string; label: string };
 
@@ -27,7 +28,7 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
         </span>
         <span className="chip">
           {sectionOf(q)} · Q{q.number}
-          {q.subsection ? ` (${q.subsection})` : ""}
+          {q.subsection ? ` ${q.subsection.startsWith("(") ? q.subsection : `(${q.subsection})`}` : ""}
         </span>
         {q.marks ? (
           <span className="chip">
@@ -47,7 +48,13 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
         Q{n}
         {q.variant && " · Practice question"}
       </p>
+      {q.context && <MathText text={q.context} block className="text-muted mb-2 leading-[1.8]" />}
       <MathText text={q.question} block className="font-semibold text-white text-[1.02rem] leading-[1.85]" />
+      {q.images?.map((d, k) => (
+        <div key={k} className="maths-notes mt-3">
+          <MathsFigure d={d} />
+        </div>
+      ))}
       {q.note && (
         <p className="mt-2 text-xs text-muted flex gap-1.5">
           <Languages size={14} className="flex-none mt-0.5 text-lilac" /> {q.note}
@@ -72,7 +79,19 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
           <div className="rounded-2xl p-4 bg-card-2 border border-gold/60">
             <p className="text-xs font-bold text-gold mb-1">Answer</p>
             <MathText text={q.answer} block className="font-bold text-white" />
+            {q.answerImage && (
+              <div className="maths-notes mt-3">
+                <MathsFigure d={q.answerImage} />
+              </div>
+            )}
+            {q.answerNote && <p className="mt-2 text-xs text-muted">{q.answerNote}</p>}
           </div>
+          {q.explanation && (
+            <div className="rounded-2xl p-4 bg-card-2 border border-line">
+              <p className="text-xs font-bold text-lilac mb-1">Why</p>
+              <MathText text={q.explanation} block className="text-[0.97rem] leading-[1.8]" />
+            </div>
+          )}
           {steps.length > 0 && (
             <div className="rounded-2xl p-4 bg-card-2 border border-lilac/60">
               <p className="text-xs font-bold text-lilac mb-1">Step-by-step working</p>
@@ -98,6 +117,7 @@ function PaperCard({ q, n, pathway, also }: { q: MathsPaper; n: number; pathway:
                   </li>
                 ))}
               </ul>
+              {q.markingNote && <p className="mt-2 text-xs text-faint">{q.markingNote}</p>}
             </details>
           )}
           {typeof q.facility === "number" && (

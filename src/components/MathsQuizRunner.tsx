@@ -57,8 +57,11 @@ export function MathsQuizRunner({
   done,
   nextHref,
   nextLabel,
+  kind = "quiz",
 }: {
   questions: RunnerMathsQuestion[];
+  /** "pastpaper": Science Paper I practice, which completes the Past papers step. */
+  kind?: "quiz" | "pastpaper";
   itemId: string;
   done: boolean;
   nextHref?: string;
@@ -73,7 +76,7 @@ export function MathsQuizRunner({
   const [shown, setShown] = useState(false); // problem solving: answer revealed, waiting for self-mark
   const [finished, setFinished] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { result, pending, claim, clear } = useAward("quiz", itemId);
+  const { result, pending, claim, clear } = useAward(kind, itemId);
 
   const qi = order[pos];
   const q = questions[qi];
@@ -199,7 +202,7 @@ export function MathsQuizRunner({
             </ol>
           </div>
         )}
-        <RewardModal kind="quiz" result={order.length === questions.length ? result : null} onClose={clear} nextHref={nextHref} nextLabel={nextLabel} />
+        <RewardModal kind={kind} result={order.length === questions.length ? result : null} onClose={clear} nextHref={nextHref} nextLabel={nextLabel} />
       </div>
     );
   }
@@ -233,6 +236,7 @@ export function MathsQuizRunner({
           <MathText text={q.question} />
         </h2>
         {q.diagram && <MathsFigure d={q.diagram} />}
+        {q.images?.map((d) => <MathsFigure key={d.src} d={d} />)}
 
         {q.hint && !picked && !shown && (
           <div className="mt-4">
@@ -255,8 +259,9 @@ export function MathsQuizRunner({
           <div className="grid gap-3 mt-6" role="radiogroup">
             {q.options.map((o, i) => {
               const chosen = picked === o.key;
-              const correct = picked && o.key === q.answer;
-              const wrong = chosen && o.key !== q.answer;
+              const isKey = o.key === q.answer || Boolean(q.answers?.includes(o.key));
+              const correct = picked && isKey;
+              const wrong = chosen && !isKey;
               return (
                 <button
                   key={o.key}
@@ -357,7 +362,7 @@ export function MathsQuizRunner({
               {isRight ? <Check size={17} className="flex-none mt-1" /> : <X size={17} className="flex-none mt-1" />}
               <span>
                 {isRight ? "Correct! " : "The answer is "}
-                {(!isRight || !q.options?.length) && <MathText text={correctOption ? `${correctOption.key}. ${correctOption.text}` : q.correct} />}
+                {(!isRight || !q.options?.length) && <MathText text={correctOption && !(q.answers && q.answers.length > 1) ? `${correctOption.key}. ${correctOption.text}` : q.correct} />}
               </span>
             </p>
             {!isRight && typed(q) && (

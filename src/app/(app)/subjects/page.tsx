@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { subjectTotals, subjectsFor, subjectsForLevel } from "@/lib/catalog";
+import { formulaNames, subjectTotals, subjectsFor, subjectsForLevel } from "@/lib/catalog";
 import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
@@ -12,8 +12,8 @@ import { canonicalUrl } from "@/lib/seo";
 import { completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
 
 export const metadata = {
-  title: "O/L Subjects · Islam, History & Mathematics · Grade 10 & 11",
-  description: "Browse free Sri Lankan O/L Islam, History and Mathematics for Grade 10 and 11, with chapter-wise notes, flashcards, quizzes, past papers, a maths formula bank and map-marking practice.",
+  title: "O/L Subjects · Islam, History, Mathematics & Science · Grade 10 & 11",
+  description: "Browse free Sri Lankan O/L Islam, History, Mathematics and Science for Grade 10 and 11, with chapter-wise notes, flashcards, quizzes, past papers, a maths formula bank, a science revision bank and map-marking practice.",
   alternates: { canonical: canonicalUrl("/subjects") },
 };
 
@@ -65,7 +65,7 @@ export default async function Subjects() {
                       {t.chapters} chapters · {t.quiz} quiz questions
                       {t.mcq + t.structured > 0 && ` · ${t.mcq + t.structured} past-paper questions`}
                       {s.maps && " · map practice"}
-                      {s.formulas && " · formula bank"}
+                      {s.formulas && ` · ${formulaNames(s).label.toLowerCase()}`}
                     </p>
                   </div>
                 </div>

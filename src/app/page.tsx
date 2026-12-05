@@ -10,7 +10,7 @@ import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
 import { canonicalUrl } from "@/lib/seo";
 
-const SHARE_TEXT = `Free Sri Lankan O/L Islam, History and Mathematics past papers, notes, flashcards, quizzes, a maths formula bank and map-marking practice for Grade 10 and 11. ${FREE_OFFER}`;
+const SHARE_TEXT = `Free Sri Lankan O/L Islam, History, Mathematics and Science past papers, notes, flashcards, quizzes, a maths formula bank, a science revision bank and map-marking practice for Grade 10 and 11. ${FREE_OFFER}`;
 
 // One entry per live subject (Islam, History, …), with its Tamil and English versions.
 const LIVE = [...new Set(catalog.subjects.filter((s) => s.level === "O/L").map((s) => s.name))].map((name) => {
@@ -20,11 +20,11 @@ const LIVE = [...new Set(catalog.subjects.filter((s) => s.level === "O/L").map((
 
 // Also used for link previews when the site is shared on WhatsApp / Facebook.
 export const metadata = {
-  title: { absolute: "O/L Islam, History & Maths Past Papers, Notes & Quizzes in Sri Lanka | StudyBuddy" },
+  title: { absolute: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes in Sri Lanka | StudyBuddy" },
   description: SHARE_TEXT,
   alternates: { canonical: canonicalUrl("/") },
-  openGraph: { type: "website", siteName: "StudyBuddy", title: "O/L Islam, History & Maths Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, url: canonicalUrl("/"), locale: "en_LK", images: ["/logo.jpg"] },
-  twitter: { card: "summary_large_image", title: "O/L Islam, History & Maths Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, images: ["/logo.jpg"] },
+  openGraph: { type: "website", siteName: "StudyBuddy", title: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, url: canonicalUrl("/"), locale: "en_LK", images: ["/studybuddy-logo.jpg"] },
+  twitter: { card: "summary_large_image", title: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, images: ["/studybuddy-logo.jpg"] },
 };
 
 /**
@@ -56,7 +56,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
           <p className="text-muted mt-2">
             {pickMedium
               ? "Choose Tamil or English medium for Grade 10 and 11 notes, flashcards, quizzes, past papers and map practice."
-              : "Study Sri Lankan Grade 10 and 11 Islam, History and Mathematics with chapter-wise notes, flashcards, quizzes, past-paper questions from 2016–2025, a maths formula bank and map-marking practice."}
+              : "Study Sri Lankan Grade 10 and 11 Islam, History, Mathematics and Science with chapter-wise notes, flashcards, quizzes, past-paper questions from 2016–2025, a maths formula bank, a science revision bank and map-marking practice."}
           </p>
         </div>
 

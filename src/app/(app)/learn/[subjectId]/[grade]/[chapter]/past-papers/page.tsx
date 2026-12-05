@@ -2,9 +2,10 @@ import { ExamRadar } from "@/components/ExamRadar";
 import { ExamVault } from "@/components/ExamVault";
 import { LockedPanel } from "@/components/LockedPanel";
 import { MathsPaperVault } from "@/components/MathsPaperVault";
+import { SciencePapers } from "@/components/SciencePapers";
 import { Markdown } from "@/components/Markdown";
 import { redirect } from "next/navigation";
-import { chapterHref, getChapterSummary, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, formulaNames, getChapterSummary, hasPastPapers } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -34,6 +35,9 @@ export default async function PastPapersPage({ params }: { params: ChapterParams
         .map(({ a, s }) => ({ href: chapterHref(subject.id, a.grade, a.number), label: `Grade ${a.grade} · ${s!.title}` })),
     );
     const formulas = (c.counts.formulas ?? 0) > 0;
+    const nextHref = formulas ? chapterHref(subject.id, c.grade, c.number, "formulas") : `/subjects/${subject.id}?grade=${c.grade}`;
+    const nextLabel = formulas ? `Next: ${formulaNames(subject).label}` : "Back to chapters";
+    const mcq = content.maths.paperMcq ?? [];
     return (
       <div className="space-y-6">
         <div className="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
@@ -42,19 +46,28 @@ export default async function PastPapersPage({ params }: { params: ChapterParams
               O/L {subject.name} Grade {c.grade} Chapter {c.number} past-paper questions
             </h2>
             <p className="text-sm text-muted mt-2">
-              {subject.pastPaperNote} Try each question on paper first, then check the answer and the working ({pathway.name.replace(/\s*Pathway$/, "")} pathway).
+              {subject.pastPaperNote}{" "}
+              {mcq.length
+                ? "Score 80% in the MCQ practice to complete this step. Try the structured questions on paper first, then check the answer."
+                : `Try each question on paper first, then check the answer and the working (${pathway.name.replace(/\s*Pathway$/, "")} pathway).`}
             </p>
           </div>
           <ExamRadar years={c.years} compact />
         </div>
-        <MathsPaperVault
-          key={pathway.id}
-          papers={papers}
-          pathway={pathway.id}
-          also={also}
-          nextHref={formulas ? chapterHref(subject.id, c.grade, c.number, "formulas") : `/subjects/${subject.id}?grade=${c.grade}`}
-          nextLabel={formulas ? "Next: Formula bank" : "Back to chapters"}
-        />
+        {content.maths.paperMcq ? (
+          <SciencePapers
+            mcq={mcq}
+            papers={papers}
+            pathway={pathway.id}
+            also={also}
+            itemId={c.id}
+            done={steps[3]}
+            nextHref={nextHref}
+            nextLabel={nextLabel}
+          />
+        ) : (
+          <MathsPaperVault key={pathway.id} papers={papers} pathway={pathway.id} also={also} nextHref={nextHref} nextLabel={nextLabel} />
+        )}
       </div>
     );
   }

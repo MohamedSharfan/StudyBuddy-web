@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
 import { ExamRadar } from "@/components/ExamRadar";
-import { chapterHref, countsFor, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
+import { chapterHref, countsFor, formulaNames, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { LOGIN_ENABLED } from "@/lib/config";
@@ -83,9 +83,11 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
                 <Sigma size={20} />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block font-bold">Formula bank</span>
+                <span className="block font-bold">{formulaNames(subject).label}</span>
                 <span className="block text-sm text-muted">
-                  {formulas} {formulas === 1 ? "formula" : "formulas"}, rules and examples
+                  {subject.formulaLabel
+                    ? `${formulas} formulae, definitions, units and diagrams to revise`
+                    : `${formulas} ${formulas === 1 ? "formula" : "formulas"}, rules and examples`}
                 </span>
               </span>
               <ChevronRight size={18} className="text-muted flex-none" />

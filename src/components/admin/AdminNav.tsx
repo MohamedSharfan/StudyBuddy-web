@@ -36,7 +36,7 @@ function Brand() {
   return (
     <Link href="/admin" className="flex items-center gap-2.5 rounded-md">
       <span className="relative h-7 w-7 overflow-hidden rounded-md border border-a-border">
-        <Image src="/logo.jpg" alt="" fill sizes="28px" className="object-cover scale-[1.35] translate-y-[6%]" />
+        <Image src="/studybuddy-logo.jpg" alt="" fill sizes="28px" className="object-cover scale-[1.35] translate-y-[6%]" />
       </span>
       <span className="text-[0.9375rem] font-semibold tracking-tight text-a-fg">StudyBuddy</span>
       <span className="rounded-md border border-a-border px-1.5 py-px text-[0.6875rem] font-medium text-a-muted">Admin</span>

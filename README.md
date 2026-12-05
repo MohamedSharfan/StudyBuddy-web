@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **English** medium). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -41,6 +41,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 5. [`20261201000005_visitor_analytics.sql`](supabase/migrations/20261201000005_visitor_analytics.sql): website visitor analytics (Admin → Analytics)
 6. [`20261204000006_maths_english.sql`](supabase/migrations/20261204000006_maths_english.sql): adds O/L Mathematics (English medium)
 7. [`20261204000007_maths_tamil.sql`](supabase/migrations/20261204000007_maths_tamil.sql): adds O/L Mathematics (Tamil medium)
+8. [`20261205000008_science_english.sql`](supabase/migrations/20261205000008_science_english.sql): adds O/L Science (English medium)
 
 All files are safe to run more than once.
 
@@ -164,6 +165,29 @@ public/maths/ta/<file>.svg      ← copy of Supporting_Technical_Assets/Diagram_
 - Matrices are written `(a b ; c d)` and drawn as grids with round brackets.
 
 To update: replace the JSON files (and the SVGs in `public/maths/ta/`), then `npm run content`.
+
+### Science (English medium)
+
+Science (`science-ol-en`) comes as ten JSON packages, one per grade and type, each with its own `docs/SCHEMA.md` and image manifest:
+
+```
+content/science-ol-en/Science_G{10,11}_EN_{Notes,Flashcards,Quizzes,PastPapers,RevisionBank}/
+  data/*.json                         ← one file per chapter (past papers: by year)
+  assets/images/image_manifest.json   ← asset id → file
+  docs/SCHEMA.md
+public/science/<relative_path>        ← the images (SVG/PNG), at the manifest's path without assets/images/
+```
+
+`readScienceGrade()` in `scripts/build-content.mjs` turns it into the same shape as Mathematics, so Science uses the same pages, pathway switch (Foundation / Standard) and design. Differences:
+
+- **Notes** add "Before you begin", experiments (aim, materials, safety, method, observations, conclusion), chemical equations, vocabulary and a chapter summary.
+- **Past papers** have two tabs: **MCQ practice** (Paper I, 2016–2025, marked automatically; 80% completes the step) and **Structured** (Paper II, with the official answer, mark breakdown and figures).
+- **Revision bank** instead of a formula bank: formulae, equations, definitions, units, conversions, food tests, diagrams and common mistakes, per chapter (`Revision` tab) and per grade (`/subjects/science-ol-en/formulas?grade=10`).
+- **Quiz:** typed answers accept the number without its unit (`20 N` → `20`) and a name without its bracket (`Carbon monoxide (CO)` → `CO`); long answers are self-marked.
+
+The past papers are © Department of Examinations, Sri Lanka. Check you have permission to reuse them before a public release (see `content/science-ol-en/REPORT.md`).
+
+To update: replace the JSON files and the images in `public/science/`, then `npm run content`.
 
 ### History pictures (picture questions)
 
