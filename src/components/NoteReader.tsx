@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, ListTree, Loader2, Minus, Plus } from "lucide-react";
 import { withArabic } from "@/components/ArabicText";
 import { RewardModal, useAward } from "@/components/Reward";
-import { LOGIN_ENABLED } from "@/lib/config";
+import { useLaunch } from "@/components/premium/PremiumProvider";
 
 type Heading = { depth: number; text: string; id: string };
 
@@ -29,6 +29,8 @@ export function NoteReader({
   const [tocOpen, setTocOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { result, pending, claim, clear } = useAward("lesson", itemId);
+  const launch = useLaunch();
+  const tracked = launch.accounts && launch.signedIn;
   const [claimed, setClaimed] = useState(done);
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export function NoteReader({
           </div>
 
           <div className="mt-12 rounded-2xl p-6 text-center border border-line bg-card">
-            {!LOGIN_ENABLED ? (
+            {!tracked ? (
               <>
                 <p className="display text-2xl font-bold">Finished reading?</p>
                 <p className="text-sm text-muted mt-1">Next: test your memory with flashcards.</p>

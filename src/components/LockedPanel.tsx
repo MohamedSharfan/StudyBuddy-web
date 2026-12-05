@@ -1,42 +1,60 @@
 import Link from "next/link";
-import { BookOpen, Lock } from "lucide-react";
+import { BookOpen, Clock, Lock } from "lucide-react";
+import { PremiumOffer } from "@/components/premium/PremiumOffer";
 import type { ChapterSummary } from "@/lib/catalog";
+import { buildOffer } from "@/lib/premium-offer";
 import type { Viewer } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
-export function LockedPanel({ chapter, viewer }: { chapter: ChapterSummary; viewer: Viewer | null }) {
+/** A locked chapter: what's inside, and the StudyBuddy Premium offer to unlock it. */
+export async function LockedPanel({ chapter, viewer }: { chapter: ChapterSummary; viewer: Viewer | null }) {
+  const settings = await getSettings();
+  const offer = buildOffer(settings, viewer);
+  const subjectHref = `/subjects/${chapter.id.replace(/-\d{2}-\d{2}$/, "")}?grade=${chapter.grade}`;
+  const pastPapers = chapter.counts.mcq + chapter.counts.structured;
+
   return (
-    <div className="glass p-6 sm:p-10 text-center max-w-[640px] mx-auto">
-      <span className="mx-auto grid place-items-center w-12 h-12 rounded-full bg-card-2 text-gold border border-gold">
-        <Lock size={22} />
-      </span>
-      <h2 className="display text-2xl font-bold mt-4">This chapter is locked</h2>
-      <p className="text-muted mt-3">
-        Chapter {chapter.number} has {chapter.counts.flashcards} flashcards, {chapter.counts.quiz} quiz questions and{" "}
-        {chapter.counts.mcq + chapter.counts.structured} past-paper questions waiting for you.
-      </p>
-      {chapter.objectives.length > 0 && (
-        <ul className="mt-5 text-left mx-auto w-fit space-y-1.5 text-sm text-muted">
-          {chapter.objectives.slice(0, 4).map((o) => (
-            <li key={o} className="flex gap-2">
-              <span>•</span> {o}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="flex flex-wrap justify-center gap-3 mt-8">
-        {viewer ? (
-          <Link href="/unlock" className="btn btn-gold">
-            Unlock the full subject
-          </Link>
-        ) : (
-          <Link href="/login?next=/unlock" className="btn btn-gold">
-            Sign in to unlock
-          </Link>
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_460px] gap-5 items-start max-w-[1040px] mx-auto">
+      <div className="glass p-6 sm:p-8">
+        <span className="grid place-items-center w-12 h-12 rounded-full bg-card-2 text-gold border border-gold">
+          <Lock size={22} />
+        </span>
+        <h2 className="display text-2xl font-bold mt-4">This chapter is part of StudyBuddy Premium</h2>
+        <p className="text-muted mt-3">
+          Chapter {chapter.number} has {chapter.counts.flashcards} flashcards, {chapter.counts.quiz} quiz questions
+          {pastPapers > 0 && <> and {pastPapers} past-paper questions</>} waiting for you.
+        </p>
+        {chapter.objectives.length > 0 && (
+          <ul className="mt-5 space-y-1.5 text-sm text-muted">
+            {chapter.objectives.slice(0, 4).map((o) => (
+              <li key={o} className="flex gap-2">
+                <span>•</span> {o}
+              </li>
+            ))}
+          </ul>
         )}
-        <Link href={`/learn/${chapter.id.replace(/-\d{2}-\d{2}$/, "")}/${chapter.grade}/1`} className="btn btn-ghost">
-          <BookOpen size={16} /> Try the free chapter
+        <Link href={subjectHref} className="btn btn-ghost mt-6">
+          <BookOpen size={16} /> Back to the free chapters
         </Link>
       </div>
+      {offer ? (
+        <div className="glass !p-0 overflow-hidden">
+          {offer.waiting && (
+            <p className="flex items-center gap-2 px-6 sm:px-8 pt-6 text-sm font-semibold text-gold">
+              <Clock size={15} /> Waiting for your payment to be verified
+            </p>
+          )}
+          <PremiumOffer offer={offer} freeHref={subjectHref} />
+        </div>
+      ) : (
+        <div className="glass p-6 sm:p-8">
+          <p className="font-bold">This chapter isn&apos;t open for your account.</p>
+          <p className="text-sm text-muted mt-2">Ask our tutor on WhatsApp if you think it should be.</p>
+          <Link href="/premium" className="btn btn-sm mt-4">
+            Your Premium
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

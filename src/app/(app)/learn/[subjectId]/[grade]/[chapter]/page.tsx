@@ -5,12 +5,12 @@ import { ExamRadar } from "@/components/ExamRadar";
 import { chapterHref, countsFor, formulaNames, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
-import { LOGIN_ENABLED } from "@/lib/config";
 import { REWARDS } from "@/lib/gamification";
 
 export default async function ChapterHub({ params }: { params: ChapterParams }) {
-  const { subject, summary: c, viewer, open, steps, pathway } = await resolveChapter(params);
+  const { subject, summary: c, viewer, access, open, steps, pathway } = await resolveChapter(params);
   if (!open) return <LockedPanel chapter={c} viewer={viewer} />;
+  const tracked = access.premium && Boolean(viewer);
 
   const n = countsFor(c, pathway?.id);
   const doors = [
@@ -64,7 +64,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
                     <span className="text-gold">Done</span>
                   ) : i === firstOpen ? (
                     <span className="text-gold">Start here</span>
-                  ) : LOGIN_ENABLED ? (
+                  ) : tracked ? (
                     <span className="text-muted flex items-center gap-1.5">
                       <span className="coin" /> +{d.coins}
                     </span>
@@ -140,7 +140,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
               </li>
             ))}
           </ul>
-          {LOGIN_ENABLED && !viewer && (
+          {access.premium && !viewer && (
             <p className="mt-5 text-sm rounded-xl border border-line p-3">
               <Lock size={13} className="inline -mt-0.5 mr-1" />
               <Link href="/login" className="font-bold text-lilac underline">

@@ -1,13 +1,13 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { parseChapterId } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
 import { isRightAnswer } from "@/lib/maths-check";
 import { PROVINCES, type CompletionKind } from "@/lib/gamification";
 import { getStream, gradesFor, isLevel } from "@/lib/levels";
-import { SETTINGS_TAG } from "@/lib/settings";
+import { normalizePhone } from "@/lib/premium";
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 
 export type AwardResult = {
@@ -100,7 +100,7 @@ function cleanUsername(v: FormDataEntryValue | null) {
     .replace(/^@/, "");
 }
 
-export type FormState = { error?: string; ok?: boolean; message?: string };
+export type FormState = { error?: string; ok?: boolean; message?: string; at?: number };
 
 export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
   const supabase = await createClient();
@@ -126,7 +126,9 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   if (level === "A/L" && !getStream(stream)) return { error: "Choose your A/L stream." };
   if (!gradesFor(level).includes(grade)) return { error: "Choose your grade." };
   if (province && !PROVINCES.includes(province as (typeof PROVINCES)[number])) return { error: "Choose a province." };
-  if (phone && !/^[+\d\s-]{7,20}$/.test(phone)) return { error: "Phone number looks wrong." };
+  const mobile = normalizePhone(phone);
+  if (!phone) return { error: "Please enter a mobile number (a parent's number is fine)." };
+  if (!mobile) return { error: "That mobile number looks wrong. Use 07X XXX XXXX, or +country code for a number outside Sri Lanka." };
 
   const { error } = await supabase
     .from("profiles")
@@ -149,35 +151,11 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
     if (error.message.includes("stream")) return { error: "Please ask the admin to run the latest database update (levels and streams)." };
     return { error: error.message };
   }
-  await supabase.from("student_private").update({ phone: phone || null }).eq("user_id", user.id);
+  await supabase.from("student_private").update({ phone: mobile }).eq("user_id", user.id);
 
   revalidatePath("/", "layout");
   if (next) redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/home");
   return { ok: true, message: "Profile saved" };
-}
-
-// ─────────── unlock requests ───────────
-
-export async function requestUnlock(_: FormState, form: FormData): Promise<FormState> {
-  const supabase = await createClient();
-  if (!supabase) return { error: "Not configured" };
-  const user = await getAuthUser(supabase);
-  if (!user) return { error: "Please sign in first." };
-  const subjectId = String(form.get("subject_id") ?? "islam-ol");
-  const phone = String(form.get("phone") ?? "").trim();
-  const message = String(form.get("message") ?? "")
-    .trim()
-    .slice(0, 500);
-  if (phone && !/^[+\d\s-]{7,20}$/.test(phone)) return { error: "Phone number looks wrong." };
-
-  const { error } = await supabase.from("unlock_requests").insert({ user_id: user.id, subject_id: subjectId, phone: phone || null, message });
-  if (error) {
-    if (error.code === "23505") return { ok: true, message: "Your request is already with us — we'll unlock it soon." };
-    return { error: error.message };
-  }
-  if (phone) await supabase.from("student_private").update({ phone }).eq("user_id", user.id);
-  revalidatePath("/unlock");
-  return { ok: true, message: "Request sent! An admin will unlock your subject after confirming payment." };
 }
 
 // ─────────── connections ───────────
@@ -213,6 +191,8 @@ export async function disconnect(targetId: string) {
 }
 
 // ─────────── admin ───────────
+// These don't revalidate: revalidating from an admin server action could leave the button spinning. The admin
+// components refresh the page themselves (components/admin/useAdminRefresh.ts).
 
 async function adminClient() {
   const supabase = await createClient();
@@ -226,7 +206,6 @@ export async function adminSetUnlock(userId: string, subjectId: string, unlock: 
   const supabase = await adminClient();
   const { error } = await supabase.rpc("admin_set_unlock", { p_user: userId, p_subject: subjectId, p_unlock: unlock, p_note: note });
   if (error) return { error: error.message };
-  revalidatePath("/admin", "layout");
   return { ok: true };
 }
 
@@ -234,7 +213,6 @@ export async function adminResolveRequest(id: number, status: "done" | "dismisse
   const supabase = await adminClient();
   const { error } = await supabase.from("unlock_requests").update({ status, resolved_at: new Date().toISOString() }).eq("id", id);
   if (error) return { error: error.message };
-  revalidatePath("/admin", "layout");
   return { ok: true };
 }
 
@@ -243,8 +221,7 @@ export async function adminAddAdmin(_: FormState, form: FormData): Promise<FormS
     const supabase = await adminClient();
     const { error } = await supabase.rpc("admin_add_admin", { p_email: String(form.get("email") ?? "") });
     if (error) return { error: error.message };
-    revalidatePath("/admin/settings");
-    return { ok: true, message: "Admin added" };
+    return { ok: true, message: "Admin added", at: Date.now() };
   } catch (e) {
     return { error: (e as Error).message };
   }
@@ -254,14 +231,15 @@ export async function adminRemoveAdmin(userId: string) {
   const supabase = await adminClient();
   const { error } = await supabase.rpc("admin_remove_admin", { p_user: userId });
   if (error) return { error: error.message };
-  revalidatePath("/admin/settings");
   return { ok: true };
 }
 
 export async function adminSaveSettings(_: FormState, form: FormData): Promise<FormState> {
   try {
     const supabase = await adminClient();
-    const whatsapp = String(form.get("whatsapp") ?? "").replace(/[^\d+]/g, "");
+    const whatsappRaw = String(form.get("whatsapp") ?? "").trim();
+    const whatsapp = whatsappRaw ? normalizePhone(whatsappRaw)?.replace(/^\+/, "") : "";
+    if (whatsapp === undefined) return { error: "The WhatsApp number looks wrong. Use 07X XXX XXXX, or + and the country code." };
     const message = String(form.get("message") ?? "").slice(0, 300);
     const announcement = String(form.get("announcement") ?? "").slice(0, 200);
     const active = form.get("announcement_active") === "on";
@@ -270,9 +248,7 @@ export async function adminSaveSettings(_: FormState, form: FormData): Promise<F
       { key: "announcement", value: { text: announcement, active }, updated_at: new Date().toISOString() },
     ]);
     if (error) return { error: error.message };
-    revalidateTag(SETTINGS_TAG);
-    revalidatePath("/", "layout");
-    return { ok: true, message: "Settings saved" };
+    return { ok: true, message: "Settings saved", at: Date.now() };
   } catch (e) {
     return { error: (e as Error).message };
   }

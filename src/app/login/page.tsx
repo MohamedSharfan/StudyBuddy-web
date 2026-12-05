@@ -11,6 +11,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/home";
   const viewer = await getViewer();
   if (viewer) redirect(safeNext);
+  const premium = safeNext.startsWith("/premium");
 
   return (
     <div className="min-h-dvh grid lg:grid-cols-2">
@@ -32,8 +33,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <Logo />
           </div>
           <div className="glass p-6 sm:p-8">
-            <h2 className="display text-2xl font-bold">Sign in</h2>
-            <p className="text-sm text-muted mt-1 mb-6">New here? Signing in creates your free account.</p>
+            <h2 className="display text-2xl font-bold">{premium ? "Sign in to unlock Premium" : "Sign in"}</h2>
+            <p className="text-sm text-muted mt-1 mb-6">
+              {premium
+                ? "Sign in with Google or your email, or create an account with your email. Then message our tutor on WhatsApp to activate StudyBuddy Premium."
+                : "New here? Signing in creates your free account."}
+            </p>
             {error && <p className="mb-4 rounded-xl bg-card-2 border border-lilac px-3 py-2 text-sm">Sign-in failed: {error}</p>}
             {isSupabaseConfigured ? (
               <LoginForm next={safeNext} />

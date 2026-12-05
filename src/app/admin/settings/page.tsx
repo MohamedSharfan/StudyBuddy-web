@@ -1,4 +1,7 @@
+import { PremiumPackageForm } from "@/components/admin/PremiumForms";
 import { AddAdminForm, RemoveAdminButton, SettingsForm } from "@/components/admin/SettingsForms";
+import { catalog } from "@/lib/catalog";
+import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
 import { Avatar, Badge, PageHeader } from "@/components/admin/ui";
 import { getViewer, getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
@@ -31,9 +34,26 @@ export default async function AdminSettings() {
 
   return (
     <>
-      <PageHeader title="Settings" description="Contact details students see, the announcement banner, and who can use this admin panel." />
+      <PageHeader title="Settings" description="StudyBuddy Premium, contact details students see, the announcement banner, and who can use this admin panel." />
       <div className="max-w-5xl">
-        <Section title="Contact and announcement" description="Students see the WhatsApp button on the Unlock page. The announcement shows as a banner across the student app.">
+        <Section
+          title="Premium package"
+          description="What StudyBuddy Premium costs, what it unlocks and until when. While Premium is off the whole website stays free. Bank details are never shown on the website: send them on WhatsApp."
+        >
+          <PremiumPackageForm
+            pkg={settings.premium}
+            subjects={catalog.subjects
+              .filter((s) => s.level === "O/L")
+              .map((s) => ({
+                id: s.id,
+                label: `${s.name} · ${s.medium}`,
+                free: settings.freeChapters[s.id] ?? DEFAULT_FREE_CHAPTERS,
+                chapters: s.grades.map((g) => `Grade ${g.grade}: ${g.chapters.length} chapters`).join(" · "),
+              }))}
+          />
+        </Section>
+
+        <Section title="Contact and announcement" description="Students' Premium WhatsApp messages go to this number. The announcement shows as a banner across the student app.">
           <SettingsForm settings={settings} />
         </Section>
 

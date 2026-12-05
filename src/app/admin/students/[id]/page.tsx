@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import { Mail, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Crown, Mail, MessageCircle } from "lucide-react";
 import { UnlockToggle } from "@/components/admin/UnlockToggle";
-import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, shortDate } from "@/components/admin/ui";
+import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, PremiumBadge, shortDate } from "@/components/admin/ui";
 import { catalog, getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
 import { subjectProgress } from "@/lib/progress";
 import type { AdminStudent } from "@/lib/admin-types";
@@ -92,7 +93,25 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
           </dl>
         </section>
 
-        <Card title="Subject access" description="Unlocking a subject opens every chapter for this student." bodyClassName="mt-3">
+        {!s.is_admin && (
+          <section className="a-card flex flex-wrap items-center gap-3 p-4 sm:p-5">
+            <Crown size={18} className="text-a-accent" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium">StudyBuddy Premium</p>
+              <p className="text-xs text-a-muted">Verify the payment, activate, extend or revoke Premium.</p>
+            </div>
+            <PremiumBadge status={s.premium_status} />
+            <Link href={`/admin/premium/${s.id}`} className="a-btn a-btn-primary a-btn-sm">
+              Manage Premium
+            </Link>
+          </section>
+        )}
+
+        <Card
+          title="Subject access"
+          description="Unlock one subject by hand (outside Premium). While Premium is on, a hand unlock lasts until the package's access date."
+          bodyClassName="mt-3"
+        >
           <ul className="divide-y divide-a-border border-t border-a-border">
             {catalog.subjects.map((sub) => {
               const prog = subjectProgress(sub, done);

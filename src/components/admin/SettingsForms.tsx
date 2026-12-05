@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useTransition } from "react";
+import { useActionState, useEffect, useTransition } from "react";
 import { CircleAlert, CircleCheck, Loader2 } from "lucide-react";
 import { adminAddAdmin, adminRemoveAdmin, adminSaveSettings, type FormState } from "@/app/actions";
 import type { SiteSettings } from "@/lib/settings";
+import { useAdminRefresh } from "./useAdminRefresh";
 
 function Status({ state }: { state: FormState }) {
   if (state.error)
@@ -23,6 +24,10 @@ function Status({ state }: { state: FormState }) {
 
 export function SettingsForm({ settings }: { settings: SiteSettings }) {
   const [state, action, pending] = useActionState<FormState, FormData>(adminSaveSettings, {});
+  const refresh = useAdminRefresh();
+  useEffect(() => {
+    if (state.at) void refresh({ settings: true });
+  }, [state.at, refresh]);
   return (
     <form action={action}>
       <div className="space-y-4 p-4 sm:p-5">
@@ -32,7 +37,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
               WhatsApp number
             </label>
             <input id="whatsapp" name="whatsapp" defaultValue={settings.contact.whatsapp} placeholder="+94 77 123 4567" className="a-input" inputMode="tel" />
-            <p className="a-help">Include the country code. Students tap this to contact you about unlocking.</p>
+            <p className="a-help">The official StudyBuddy WhatsApp. Students’ Premium messages go to this number (empty: the tutor’s number).</p>
           </div>
           <div>
             <label className="a-label" htmlFor="message">
@@ -65,6 +70,10 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
 export function AddAdminForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(adminAddAdmin, {});
+  const refresh = useAdminRefresh();
+  useEffect(() => {
+    if (state.at) void refresh();
+  }, [state.at, refresh]);
   return (
     <form action={action} className="space-y-3">
       <label className="a-label" htmlFor="new-admin">
@@ -83,13 +92,14 @@ export function AddAdminForm() {
 
 export function RemoveAdminButton({ userId, name }: { userId: string; name?: string }) {
   const [pending, start] = useTransition();
+  const refresh = useAdminRefresh();
   return (
     <button
       type="button"
       className="a-btn a-btn-danger a-btn-sm"
       disabled={pending}
       onClick={() => {
-        if (confirm(`Remove admin access for ${name ?? "this person"}?`)) start(() => adminRemoveAdmin(userId).then(() => undefined));
+        if (confirm(`Remove admin access for ${name ?? "this person"}?`)) start(() => adminRemoveAdmin(userId).then(() => refresh()));
       }}
     >
       {pending && <Loader2 size={13} className="animate-spin" />} Remove

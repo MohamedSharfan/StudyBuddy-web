@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { LogOut, Pencil, ShieldCheck, Store } from "lucide-react";
+import { Crown, LogOut, Pencil, ShieldCheck, Store } from "lucide-react";
 import { ConnectButton } from "@/components/ConnectButton";
 import { BadgeGrid, ProfileHeader, ProfileStats } from "@/components/ProfileView";
 import { Avatar } from "@/components/ui/Avatar";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { parseChapterId, getChapterSummary, chapterHref } from "@/lib/catalog";
+import { PAYMENT_LABEL, lastDay, premiumState } from "@/lib/premium";
 import { requireViewer, getDb } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Profile" };
 
@@ -15,6 +17,20 @@ export default async function ProfilePage() {
   const viewer = await requireViewer("/profile");
   const p = viewer.profile!;
   const supabase = await getDb();
+  const settings = await getSettings();
+  const purchase = viewer.purchases.find((x) => x.package_code === settings.premium.code) ?? null;
+  const pState = premiumState(purchase);
+  const premiumLine = viewer.isAdmin
+    ? "Admins can open every chapter."
+    : pState === "active"
+      ? `Active until ${lastDay(purchase?.expires_at)}`
+      : pState === "waiting"
+        ? `Waiting for payment · ${PAYMENT_LABEL[purchase!.payment_status]} · ${purchase!.reference}`
+        : pState === "expired"
+          ? "Your Premium access has ended. The free chapters stay open."
+          : pState === "revoked"
+            ? "Not active"
+            : "Free chapters · unlock everything with Premium";
 
   const { data: conns } = await supabase.from("student_connections").select("from_user_id, to_user_id, status").or(`from_user_id.eq.${p.id},to_user_id.eq.${p.id}`);
   const otherIds = [...new Set((conns ?? []).map((c) => (c.from_user_id === p.id ? c.to_user_id : c.from_user_id)))];
@@ -47,13 +63,17 @@ export default async function ProfilePage() {
         <div>
           <p className="text-sm text-muted">Your student code</p>
           <p className="text-2xl font-bold tracking-wider text-gold font-mono">{p.student_code}</p>
-          <p className="text-xs text-muted">Send this code to us when you unlock a subject.</p>
+          <p className="text-sm mt-2 flex items-center gap-1.5">
+            <Crown size={15} className="text-gold" /> <b>{settings.premium.name}:</b> <span className="text-muted">{premiumLine}</span>
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <CopyButton text={p.student_code} label="Copy code" />
-          <Link href="/unlock" className="btn btn-gold btn-sm">
-            Unlock subjects
-          </Link>
+          {!viewer.isAdmin && pState !== "active" && (
+            <Link href="/premium" className="btn btn-gold btn-sm">
+              {pState === "waiting" ? "Activate Premium" : "Premium"}
+            </Link>
+          )}
         </div>
       </div>
 

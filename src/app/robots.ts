@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/api/", "/auth/", "/login", "/onboarding", "/profile", "/home", "/leaderboard", "/rewards", "/unlock", "/panda", "/choose"],
+      disallow: ["/admin/", "/api/", "/auth/", "/login", "/onboarding", "/profile", "/home", "/leaderboard", "/rewards", "/unlock", "/premium", "/panda", "/choose"],
     },
     sitemap: canonicalUrl("/sitemap.xml"),
     host: "https://studybuddy.com.lk",

@@ -6,7 +6,7 @@ import { getSubject } from "@/lib/catalog";
 import { loadPictureBook } from "@/lib/pictures";
 import { isChapterOpen } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer, hasSubjectAccess } from "@/lib/session";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string; grade: string }>;
 
@@ -31,7 +31,7 @@ export default async function GradePicturesPage({ params }: { params: Params }) 
   if (!subject?.pictures?.textbook[grade]) notFound();
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
   const en = subject.lang === "en";
   const book = await loadPictureBook(subject.id);
   const summaries = subject.grades.find((g) => g.grade === grade)?.chapters ?? [];

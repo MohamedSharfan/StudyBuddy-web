@@ -7,12 +7,15 @@ import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { formulaNames, getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
-import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
+import { OfferButton } from "@/components/premium/PremiumProvider";
+import { MEDIUMS } from "@/lib/config";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
 import { getPathway } from "@/lib/prefs";
 import { starItems, subjectProgress } from "@/lib/progress";
 import { canonicalUrl, subjectSeo } from "@/lib/seo";
-import { canSeeSubject, completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
+import { ALL_FREE } from "@/lib/premium";
+import { canSeeSubject, completionSet, getViewer, subjectAccess } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ subjectId: string }>; searchParams: Promise<{ grade?: string }> }) {
   const s = getSubject((await params).subjectId);
@@ -32,10 +35,14 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   const { subjectId } = await params;
   const subject = getSubject(subjectId);
   if (!subject) notFound();
-  const viewer = await getViewer();
+  const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
+  // Accounts are on while Premium is on; progress is shown to signed-in students.
+  const accounts = settings.premium.enabled;
+  const tracked = accounts && Boolean(viewer);
   const done = completionSet(viewer);
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
+  const preview = access.premium && !access.all && access.free < ALL_FREE;
   const grades = subject.grades.map((g) => g.grade);
   const requested = Number((await searchParams).grade);
   const grade = grades.includes(requested) ? requested : grades.includes(viewer?.profile?.grade ?? 0) ? viewer!.profile!.grade : grades[0];
@@ -71,7 +78,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
                 const current = v.id === subject.id;
                 const cls = `px-4 py-1.5 rounded-lg font-semibold text-sm ${current ? "bg-card-2 text-white" : "text-muted hover:text-white"}`;
                 // Free launch: switching medium goes through /choose (remembers it), so use a plain link.
-                return LOGIN_ENABLED || !code ? (
+                return tracked || !code ? (
                   <Link key={v.id} href={`/subjects/${v.id}?grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
                     {v.medium}
                   </Link>
@@ -162,14 +169,14 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         )}
 
         <p className="text-muted mt-4 mb-3 text-sm">
-          {LOGIN_ENABLED ? `${gradeDone} of ${items.length} chapters done` : `${items.length} chapters · tap a chapter to start`}
+          {tracked ? `${gradeDone} of ${items.length} chapters done` : `${items.length} chapters · tap a chapter to start`}
         </p>
-        <ChapterList items={items} showProgress={LOGIN_ENABLED} />
+        <ChapterList items={items} showProgress={tracked} />
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-24">
         <AskTeacher context={`${subject.name} (${subject.medium} medium), Grade ${grade}`} />
-        {LOGIN_ENABLED && (
+        {tracked && (
           <div className="glass p-5 flex items-center gap-4">
             <ProgressRing value={prog.percent} size={70}>
               <span className="font-bold">{prog.percent}%</span>
@@ -182,17 +189,18 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </div>
           </div>
         )}
-        {!access && (
+        {preview && (
           <div className="glass p-5 !border-gold/40">
             <p className="font-bold flex items-center gap-2">
               <Lock size={16} className="text-gold" /> Free preview
             </p>
             <p className="text-sm text-muted mt-2">
-              Chapter 1 of each grade is open. Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper.
+              {access.grades
+                ? `Grade ${access.grades.join(" & ")} is unlocked. `
+                : `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade ${access.free === 1 ? "is" : "are"} free. `}
+              Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper with StudyBuddy Premium.
             </p>
-            <Link href={viewer ? "/unlock" : "/login?next=/unlock"} className="btn btn-gold btn-sm w-full mt-4">
-              How to unlock
-            </Link>
+            <OfferButton className="btn btn-gold btn-sm w-full mt-4">Unlock Premium</OfferButton>
           </div>
         )}
         <div className="glass p-5 text-sm space-y-2">
@@ -212,7 +220,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </div>
           ))}
         </div>
-        {LOGIN_ENABLED && !viewer && (
+        {accounts && !viewer && (
           <div className="glass p-5 text-sm">
             <p className="font-bold">Save your progress</p>
             <p className="text-muted mt-1 mb-3">Sign in to track the chapters you finish.</p>

@@ -132,6 +132,15 @@ export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "acce
   return <span className={`a-badge ${tone === "neutral" ? "" : `a-badge-${tone}`}`}>{children}</span>;
 }
 
+/** A student's Premium for the current package (requested | active | expired | revoked | free). */
+export function PremiumBadge({ status }: { status: string | null }) {
+  if (status === "active") return <Badge tone="success">Premium active</Badge>;
+  if (status === "requested") return <Badge tone="warning">Premium requested</Badge>;
+  if (status === "expired") return <Badge>Premium ended</Badge>;
+  if (status === "revoked") return <Badge tone="danger">Premium revoked</Badge>;
+  return <Badge>Free</Badge>;
+}
+
 export function EmptyState({ icon: I, title, children }: { icon?: React.ComponentType<{ size?: number; className?: string }>; title: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
