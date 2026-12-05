@@ -118,8 +118,8 @@ function StudyShell({ settings, studyHref, mediumName, children }: { settings: S
               O/L{mediumName ? ` · ${mediumName}` : ""}
             </Link>
             {settings.premium.enabled && (
-              <Link href="/login" className="btn btn-sm">
-                <LogIn size={16} /> Sign in
+              <Link href="/login" className="btn btn-sm" aria-label="Sign in">
+                <LogIn size={16} /> <span className="max-sm:sr-only">Sign in</span>
               </Link>
             )}
           </div>

@@ -62,8 +62,8 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
       <div className={`min-w-0 ${subject.pathways ? "maths-subject" : ""}`} lang={subject.lang}>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
+          <div className="min-w-0">
             <p className="eyebrow">
               {subject.level} · Grade 10 &amp; 11 · {subject.medium} medium
             </p>
@@ -71,25 +71,30 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
           </div>
-          {versions.length > 1 && (
-            <div className="flex rounded-xl border border-line p-1" aria-label="Medium">
-              {versions.map((v) => {
-                const code = MEDIUMS.find((m) => m.name === v.medium)?.code;
-                const current = v.id === subject.id;
-                const cls = `px-4 py-1.5 rounded-lg font-semibold text-sm ${current ? "bg-card-2 text-white" : "text-muted hover:text-white"}`;
-                // Free launch: switching medium goes through /choose (remembers it), so use a plain link.
-                return tracked || !code ? (
-                  <Link key={v.id} href={`/subjects/${v.id}?grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
-                    {v.medium}
-                  </Link>
-                ) : (
-                  <a key={v.id} href={`/choose?medium=${code}&subject=${encodeURIComponent(v.name)}&grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
-                    {v.medium}
-                  </a>
+          {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out. */}
+          <div className="grid grid-cols-2 w-full sm:w-auto rounded-xl border border-line p-1" role="group" aria-label="Medium">
+            {MEDIUMS.map((m) => {
+              const v = versions.find((x) => x.medium === m.name);
+              const current = v?.id === subject.id;
+              const cls = `text-center px-5 py-2 rounded-lg font-semibold text-sm whitespace-nowrap ${current ? "bg-electric text-white" : "text-muted hover:text-white"}`;
+              if (!v)
+                return (
+                  <span key={m.code} aria-disabled="true" title={`${subject.name} in ${m.name} medium is coming soon`} className="text-center px-5 py-2 rounded-lg font-semibold text-sm whitespace-nowrap text-faint cursor-not-allowed">
+                    {m.name} <span className="text-xs font-normal">· soon</span>
+                  </span>
                 );
-              })}
-            </div>
-          )}
+              // Signed-in students switch directly; guests go through /choose, which remembers the medium.
+              return tracked || current ? (
+                <Link key={m.code} href={`/subjects/${v.id}?grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
+                  {m.name}
+                </Link>
+              ) : (
+                <a key={m.code} href={`/choose?medium=${m.code}&subject=${encodeURIComponent(v.name)}&grade=${grade}`} className={cls}>
+                  {m.name}
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2 mt-5" role="tablist" aria-label="Grade">
