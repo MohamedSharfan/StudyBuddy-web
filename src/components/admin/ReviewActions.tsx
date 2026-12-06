@@ -19,7 +19,7 @@ export function ReviewActions({ id, status }: { id: string; status: string }) {
     start(async () => {
       const r = await reviewAction(id, op).catch((e: Error) => ({ error: e.message }));
       if (r.error) setError(r.error);
-      else await refresh({ reviews: true });
+      else await refresh();
       setDoing(null);
     });
   };
