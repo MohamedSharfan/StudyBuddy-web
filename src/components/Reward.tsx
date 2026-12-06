@@ -6,7 +6,7 @@ import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
 import { awardActivity, type AwardResult } from "@/app/actions";
 import { useLaunch } from "@/components/premium/PremiumProvider";
-import { RANKS_ENABLED } from "@/lib/config";
+import { RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { BADGES, type CompletionKind } from "@/lib/gamification";
 import { Panda } from "@/components/ui/Panda";
 
@@ -47,13 +47,13 @@ export function useAward(kind: CompletionKind, itemId: string) {
 
 export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { kind: CompletionKind; result: AwardResult | null; onClose: () => void; nextHref?: string; nextLabel?: string }) {
   if (!result) return null;
-  const badges = BADGES.filter((b) => result.newBadges?.includes(b.code) && (RANKS_ENABLED || b.code !== "gold_rank"));
+  const badges = REWARDS_ENABLED ? BADGES.filter((b) => result.newBadges?.includes(b.code) && (RANKS_ENABLED || b.code !== "gold_rank")) : [];
   let title = TITLES[kind];
   let body: React.ReactNode = null;
 
   if (!result.ok && result.needsLogin) {
     title = "Nice work!";
-    body = <p className="text-muted">Sign in to save this and earn coins and streaks.</p>;
+    body = <p className="text-muted">Sign in to save your progress.</p>;
   } else if (!result.ok) {
     title = "Couldn't save";
     body = <p className="text-muted">{result.error}</p>;
@@ -61,7 +61,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
     title = "Almost there!";
     body = (
       <p className="text-muted">
-        You scored <b className="text-white">{result.score}%</b> ({result.correct}/{result.total}). Score 80% or higher to pass and earn coins.
+        You scored <b className="text-white">{result.score}%</b> ({result.correct}/{result.total}). Score 80% or higher to pass.
       </p>
     );
   } else if (result.already) {
@@ -72,7 +72,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
             You scored <b className="text-white">{result.score}%</b>.{" "}
           </>
         )}
-        Coins for this one were already collected — great revision!
+        {REWARDS_ENABLED ? "Coins for this one were already collected — great revision!" : "You finished this one before — great revision!"}
       </p>
     );
   } else {
@@ -83,12 +83,18 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
             {result.correct}/{result.total} correct · <b className="text-white">{result.score}%</b>
           </p>
         )}
-        <p className="text-4xl font-bold text-gold flex items-center justify-center gap-3 mt-3">
-          <span className="coin" /> +{result.coinsAwarded}
-        </p>
-        <p className="text-sm text-muted mt-2">
-          {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak{RANKS_ENABLED && result.rank ? ` · ${result.rank}` : ""}
-        </p>
+        {REWARDS_ENABLED ? (
+          <>
+            <p className="text-4xl font-bold text-gold flex items-center justify-center gap-3 mt-3">
+              <span className="coin" /> +{result.coinsAwarded}
+            </p>
+            <p className="text-sm text-muted mt-2">
+              {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak{RANKS_ENABLED && result.rank ? ` · ${result.rank}` : ""}
+            </p>
+          </>
+        ) : (
+          <p className="text-gold font-semibold mt-2">Saved to your progress ✓</p>
+        )}
       </>
     );
   }

@@ -53,7 +53,6 @@ function ActionForm({ op, user, tone, label, children }: { op: string; user: str
       <input type="hidden" name="op" value={op} />
       <input type="hidden" name="user" value={user} />
       {children}
-      {state.duplicate && <Check2 name="allow_duplicate">Allow a used payment reference (I checked the bank statement)</Check2>}
       <Status state={state} />
       <Submit pending={pending} tone={tone}>
         {label}
@@ -62,15 +61,7 @@ function ActionForm({ op, user, tone, label, children }: { op: string; user: str
   );
 }
 
-const RefInput = ({ id, value }: { id: string; value?: string | null }) => (
-  <div>
-    <label className="a-label" htmlFor={id}>
-      Bank / payment reference <span className="font-normal text-a-faint">(from the receipt)</span>
-    </label>
-    <input id={id} name="payment_ref" defaultValue={value ?? ""} placeholder="e.g. FT2412345678" className="a-input font-mono" maxLength={80} />
-  </div>
-);
-const NoteInput = ({ id, placeholder = "Optional note for the audit log" }: { id: string; placeholder?: string }) => (
+const NoteInput = ({ id, placeholder = "Optional note" }: { id: string; placeholder?: string }) => (
   <div>
     <label className="a-label" htmlFor={id}>
       Note
@@ -79,42 +70,17 @@ const NoteInput = ({ id, placeholder = "Optional note for the audit log" }: { id
   </div>
 );
 
-export function ActivateForm({ user, paymentRef, defaultExpiry, again }: { user: string; paymentRef: string | null; defaultExpiry: string | null; again?: boolean }) {
+export function ActivateForm({ user, defaultExpiry, again }: { user: string; defaultExpiry: string | null; again?: boolean }) {
   return (
-    <ActionForm op="activate" user={user} label={again ? "Activate again" : "Verify payment & activate"}>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <RefInput id="act-ref" value={paymentRef} />
-        <div>
-          <label className="a-label" htmlFor="act-exp">
-            Access until (last day)
-          </label>
-          <input id="act-exp" name="expires" type="date" defaultValue={defaultExpiry ?? ""} className="a-input" />
-          <p className="a-help">Leave as is to use the package date.</p>
-        </div>
+    <ActionForm op="activate" user={user} label={again ? "Unlock again" : "Unlock Premium"}>
+      <div>
+        <label className="a-label" htmlFor="act-exp">
+          Access until (last day)
+        </label>
+        <input id="act-exp" name="expires" type="date" defaultValue={defaultExpiry ?? ""} className="a-input sm:max-w-[220px]" />
+        <p className="a-help">Leave as is to use the package date.</p>
       </div>
-      <NoteInput id="act-note" />
-    </ActionForm>
-  );
-}
-
-export function PaymentForm({ user, status, paymentRef }: { user: string; status: string; paymentRef: string | null }) {
-  return (
-    <ActionForm op="payment" user={user} tone="secondary" label="Update payment">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className="a-label" htmlFor="pay-status">
-            Payment status
-          </label>
-          <select id="pay-status" name="status" defaultValue={status} className="a-input">
-            <option value="unpaid">Unpaid</option>
-            <option value="pending">Pending verification</option>
-            <option value="verified">Verified</option>
-            <option value="rejected">Rejected</option>
-          </select>
-        </div>
-        <RefInput id="pay-ref" value={paymentRef} />
-      </div>
-      <NoteInput id="pay-note" />
+      <NoteInput id="act-note" placeholder="Optional note, e.g. paid by parent" />
     </ActionForm>
   );
 }
@@ -136,8 +102,8 @@ export function ExpiryForm({ user, current }: { user: string; current: string | 
 
 export function RevokeForm({ user }: { user: string }) {
   return (
-    <ActionForm op="revoke" user={user} tone="danger" label="Revoke Premium">
-      <NoteInput id="rev-note" placeholder="Reason (for the audit log)" />
+    <ActionForm op="revoke" user={user} tone="danger" label="Lock again">
+      <NoteInput id="rev-note" placeholder="Reason (for the history)" />
       <Check2 name="confirm">Yes, lock the premium chapters for this student now</Check2>
     </ActionForm>
   );
@@ -146,7 +112,7 @@ export function RevokeForm({ user }: { user: string }) {
 export function NoteForm({ user }: { user: string }) {
   return (
     <ActionForm op="note" user={user} tone="secondary" label="Add note">
-      <textarea name="note" rows={2} required maxLength={500} placeholder="e.g. Paid by parent, receipt on WhatsApp" className="a-input" aria-label="Note" />
+      <textarea name="note" rows={2} required maxLength={500} placeholder="e.g. Paid by parent" className="a-input" aria-label="Note" />
     </ActionForm>
   );
 }
@@ -206,7 +172,7 @@ export function PremiumPackageForm({ pkg, subjects }: { pkg: PremiumPackage; sub
       <div className="space-y-5 p-4 sm:p-5">
         <div className="rounded-lg border border-a-border bg-a-subtle p-3">
           <Check2 name="enabled" defaultChecked={pkg.enabled}>
-            <b>Premium on</b>: lock the premium chapters, turn on sign-in, progress and coins
+            <b>Premium on</b>: lock the premium chapters and turn on sign-in and progress
           </Check2>
           <p className="a-help !mt-1.5 pl-6">Off: the whole website is free and works without accounts (as it is now). Needs the access expiry date.</p>
         </div>

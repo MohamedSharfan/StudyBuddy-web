@@ -5,7 +5,7 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
 - Chapter list with progress for each step, and a chart of how often each chapter came up in past papers, so students know what to revise first
-- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app. *Ranks are switched off for now (`RANKS_ENABLED` in `src/lib/config.ts`).*
+- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app. *Switched off for now (`REWARDS_ENABLED` and `RANKS_ENABLED` in `src/lib/config.ts`): students just study, and chapter progress is still saved.*
 - **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set). *Switched off for now (`PANDA_ENABLED` in `src/lib/config.ts`).*
 - **Focus timer** (pomodoro), a focus reader for notes, and keyboard shortcuts in quizzes and flashcards
 - Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
@@ -233,13 +233,13 @@ In Supabase → Authentication, enable **Google** and add the redirect URLs (sec
 
 1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
 2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
-3. They get a **Reference ID** (e.g. `SBP-7KQ2MX`) and **Continue on WhatsApp** opens a ready-made message with their name, mobile, reference and package. Opening WhatsApp unlocks nothing.
+3. **Message the tutor on WhatsApp** opens a ready-made message with their name, mobile number and email. There are no codes to copy, and opening WhatsApp unlocks nothing.
 4. You send the payment details on WhatsApp (copy the quick reply on **Admin → Premium**; bank details are never on the website).
-5. When the receipt comes, open **Admin → Premium**, search the name, mobile, email or reference, open the student, type the bank reference and press **Verify payment & activate**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the activation message from the same page with one tap.
+5. When they have paid, open **Admin → Premium** (students who asked are at the top, and on the Overview), search their name, mobile number or email and press **Unlock**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the "unlocked" message from the same page with one tap.
 
-On **Admin → Premium** you can also filter by payment status (Unpaid, Pending verification, Verified, Rejected), access (Free, Active, Expired, Revoked) and registration date; change one student's access date or everyone's at once; revoke; add notes. A bank reference already used by another student is refused until you tick "Allow a used payment reference". Everything is written to the student's audit log.
+On **Admin → Premium** you can also change one student's access date or everyone's at once, lock a student again, and add notes. Everything is written to the student's history.
 
-When the access date passes, the premium chapters lock again on their own (no job to run); progress, coins and badges stay, and the student sees "Your Premium Access Has Ended".
+When the access date passes, the premium chapters lock again on their own (no job to run); progress stays, and the student sees "Your Premium Access Has Ended".
 
 **Unlocking one subject by hand** still works: **Admin → Students** → the student → **Unlock** next to a subject. While Premium is on, a hand unlock lasts until the package's access date.
 

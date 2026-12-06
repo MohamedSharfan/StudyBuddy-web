@@ -12,13 +12,13 @@ export function lastDayInput(expiresAt: string | null | undefined) {
 }
 
 const ACTIONS: Record<string, string> = {
-  created: "Asked for Premium",
-  whatsapp: "Opened the WhatsApp step",
+  created: "Asked to unlock",
+  whatsapp: "Opened WhatsApp",
   payment: "Payment status changed",
-  activate: "Premium activated",
+  activate: "Premium unlocked",
   extend: "Access extended",
   expiry: "Access date changed",
-  revoke: "Premium revoked",
+  revoke: "Locked again",
   note: "Note",
 };
 
@@ -29,9 +29,6 @@ export function describeEvent(action: string, d: Record<string, unknown> | null)
   if (action === "payment") bits.push(`${x.from ?? "?"} → ${x.to ?? "?"}`);
   if (action === "activate" && x.expires_on) bits.push(`until ${lastDay(new Date(new Date(`${x.expires_on}T00:00:00+05:30`).getTime() + 864e5).toISOString())}`);
   if ((action === "extend" || action === "expiry") && x.to) bits.push(`${x.from ? `${lastDay(String(x.from))} → ` : ""}${lastDay(String(x.to))}${x.bulk ? " (all students)" : ""}`);
-  if (x.payment_reference) bits.push(`ref ${x.payment_reference}`);
-  if (x.duplicate_allowed) bits.push("used reference allowed");
-  if (x.reference && action === "created") bits.push(String(x.reference));
   if (x.created_by_admin) bits.push("by an admin");
   return { title: ACTIONS[action] ?? action, detail: bits.join(" · "), note: typeof x.note === "string" ? x.note : "" };
 }

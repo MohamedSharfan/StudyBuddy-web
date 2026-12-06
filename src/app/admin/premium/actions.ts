@@ -5,7 +5,7 @@ import { ALL_FREE, DEFAULT_PACKAGE, type PremiumPackage } from "@/lib/premium";
 import { getSettings } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
 
-export type PremiumFormState = { error?: string; ok?: boolean; message?: string; duplicate?: boolean; at?: number };
+export type PremiumFormState = { error?: string; ok?: boolean; message?: string; at?: number };
 
 // Admin and student pages are rendered per request, so these actions don't revalidate paths: the form refreshes
 // the page itself on success (revalidatePath here could leave the form spinning in some browsers).
@@ -24,41 +24,31 @@ const day = (v: FormDataEntryValue | null) => {
 };
 const text = (v: FormDataEntryValue | null, max = 500) => String(v ?? "").trim().slice(0, max);
 
-/** Every Premium action on one student: payment status, activate, change expiry, revoke, notes. */
+/** Every Premium action on one student: unlock, change the last day, lock again, notes. */
 export async function premiumAction(_: PremiumFormState, form: FormData): Promise<PremiumFormState> {
   const op = String(form.get("op") ?? "");
   const user = String(form.get("user") ?? "");
   const note = text(form.get("note"));
-  const ref = text(form.get("payment_ref"), 80) || null;
-  const allow = form.get("allow_duplicate") === "on";
   try {
     const supabase = await adminClient();
     let res: { error: { message: string } | null } = { error: null };
     let message = "Saved";
-    if (op === "payment") {
-      const status = String(form.get("status") ?? "");
-      res = await supabase.rpc("admin_premium_set_payment", { p_user: user, p_status: status, p_payment_ref: ref, p_allow_duplicate: allow, p_note: note });
-      message = "Payment status updated";
-    } else if (op === "activate") {
-      res = await supabase.rpc("admin_premium_activate", { p_user: user, p_payment_ref: ref, p_expires: day(form.get("expires")), p_allow_duplicate: allow, p_note: note });
-      message = "Premium activated. Send the activation message on WhatsApp.";
+    if (op === "activate") {
+      res = await supabase.rpc("admin_premium_activate", { p_user: user, p_payment_ref: null, p_expires: day(form.get("expires")), p_allow_duplicate: true, p_note: note });
+      message = "Premium unlocked. Let the student know on WhatsApp.";
     } else if (op === "expiry") {
       res = await supabase.rpc("admin_premium_set_expiry", { p_user: user, p_expires: day(form.get("expires")), p_note: note });
       message = "Access date updated";
     } else if (op === "revoke") {
       if (form.get("confirm") !== "on") return { error: "Tick the box to confirm." };
       res = await supabase.rpc("admin_premium_revoke", { p_user: user, p_note: note });
-      message = "Premium revoked";
+      message = "Premium chapters locked again";
     } else if (op === "note") {
       if (!note) return { error: "Write a note first." };
       res = await supabase.rpc("admin_premium_note", { p_user: user, p_note: note });
       message = "Note saved";
     } else return { error: "Unknown action" };
-    if (res.error) {
-      const m = res.error.message;
-      if (m.startsWith("DUPLICATE_REF:")) return { error: m.replace("DUPLICATE_REF:", "").trim(), duplicate: true };
-      return { error: m };
-    }
+    if (res.error) return { error: res.error.message };
     return { ok: true, message, at: Date.now() };
   } catch (e) {
     return { error: (e as Error).message };

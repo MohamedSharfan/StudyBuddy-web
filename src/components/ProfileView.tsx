@@ -1,7 +1,7 @@
 import { BookOpen, Flame, MapPin, Trophy } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
-import { RANKS_ENABLED } from "@/lib/config";
+import { RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { BADGES, RANKS, nextRank, rankFor } from "@/lib/gamification";
 
 export type PublicProfile = {
@@ -59,10 +59,14 @@ export function ProfileStats({ p, lessons, quizzes }: { p: PublicProfile; lesson
   const up = nextRank(p.coins);
   return (
     <div className={RANKS_ENABLED ? "grid lg:grid-cols-[1fr_1fr] gap-5" : ""}>
-      <div className={`grid grid-cols-2 gap-3 ${RANKS_ENABLED ? "" : "sm:grid-cols-4"}`}>
+      <div className={`grid grid-cols-2 gap-3 ${RANKS_ENABLED || !REWARDS_ENABLED ? "" : "sm:grid-cols-4"}`}>
         {[
-          [<span key="c" className="coin" />, p.coins.toLocaleString(), "Coins"],
-          [<Flame key="f" size={20} className="text-gold" />, p.streak_days, "Day streak"],
+          ...(REWARDS_ENABLED
+            ? [
+                [<span key="c" className="coin" />, p.coins.toLocaleString(), "Coins"],
+                [<Flame key="f" size={20} className="text-gold" />, p.streak_days, "Day streak"],
+              ]
+            : []),
           [<BookOpen key="book" size={20} className="text-lilac" />, lessons, "Lessons read"],
           [<Trophy key="trophy" size={20} className="text-gold" />, quizzes, "Quizzes passed"],
         ].map(([icon, n, l], i) => (

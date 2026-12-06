@@ -15,7 +15,9 @@ export const viewport: Viewport = {
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const viewer = await requireAdmin();
   const supabase = await getDb();
-  const { count } = await supabase.from("unlock_requests").select("id", { count: "exact", head: true }).eq("status", "pending");
+  // Badge on Premium: students who asked to unlock and aren't unlocked yet.
+  const { data: premiumStats } = await supabase.rpc("admin_premium_stats");
+  const count = (premiumStats as { requested?: number } | null)?.requested ?? 0;
   const who = { name: viewer.profile?.display_name ?? "Admin", email: viewer.email, avatarUrl: viewer.profile?.avatar_url };
 
   return (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, RotateCcw, Shuffle, X } from "lucide-react";
+import { REWARDS_ENABLED } from "@/lib/config";
 import type { CompletionKind } from "@/lib/gamification";
 import { withArabic } from "@/components/ArabicText";
 import { RichText } from "@/components/RichText";
@@ -144,7 +145,7 @@ export function QuizRunner({
               </button>
             )}
           </div>
-          {order.length < questions.length && <p className="text-xs text-faint mt-3">Coins are awarded for a full run of all questions.</p>}
+          {order.length < questions.length && <p className="text-xs text-faint mt-3">{REWARDS_ENABLED ? "Coins are awarded for a full run of all questions." : "Your progress is saved for a full run of all questions."}</p>}
         </div>
         {wrong.length > 0 && (
           <div className="glass p-5 sm:p-6">

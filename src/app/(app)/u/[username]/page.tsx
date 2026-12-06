@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { ConnectButton } from "@/components/ConnectButton";
 import { BadgeGrid, ProfileHeader, ProfileStats, type PublicProfile } from "@/components/ProfileView";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { requireViewer, getDb } from "@/lib/session";
 
 export async function generateMetadata({ params }: { params: Promise<{ username: string }> }) {
@@ -9,6 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
 
 export default async function PublicProfilePage({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
+  if (!REWARDS_ENABLED) redirect("/profile");
   const viewer = await requireViewer(`/u/${username}`);
   const supabase = await getDb();
   const { data } = await supabase

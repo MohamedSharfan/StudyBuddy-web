@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { ChevronLeft, ChevronRight, Search, ShieldCheck, Users } from "lucide-react";
 import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, SegmentedLinks, shortDate } from "@/components/admin/ui";
 import { catalog } from "@/lib/catalog";
@@ -68,7 +69,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
           {f !== "all" && <input type="hidden" name="filter" value={f} />}
           <div className="relative min-w-0 flex-1">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-a-faint" />
-            <input name="q" defaultValue={q} placeholder="Name, email, phone or student code" aria-label="Search students" className="a-input !pl-9" />
+            <input name="q" defaultValue={q} placeholder="Name, email or mobile number" aria-label="Search students" className="a-input !pl-9" />
           </div>
           <button className="a-btn a-btn-secondary">Search</button>
         </form>
@@ -93,7 +94,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                     <th>Contact</th>
                     <th>Grade</th>
                     <th className="num">Activities</th>
-                    <th className="num">Coins</th>
+                    {REWARDS_ENABLED && <th className="num">Coins</th>}
                     <th>Joined</th>
                     <th>Access</th>
                   </tr>
@@ -109,7 +110,6 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                               <span className="max-w-[200px] truncate">{r.display_name}</span>
                               {r.is_admin && <ShieldCheck size={13} className="shrink-0 text-a-accent" aria-label="Admin" />}
                             </span>
-                            <span className="font-mono text-xs text-a-muted">{r.student_code}</span>
                           </span>
                         </Link>
                       </td>
@@ -123,9 +123,9 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                       </td>
                       <td className="num">
                         {fmt(r.completions)}
-                        <span className="block text-xs text-a-muted">{r.streak_days} day streak</span>
+                        {REWARDS_ENABLED && <span className="block text-xs text-a-muted">{r.streak_days} day streak</span>}
                       </td>
-                      <td className="num">{fmt(r.coins)}</td>
+                      {REWARDS_ENABLED && <td className="num">{fmt(r.coins)}</td>}
                       <td className="whitespace-nowrap text-a-muted">{shortDate(r.created_at)}</td>
                       <td>
                         <Access r={r} />
@@ -148,7 +148,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                         {r.is_admin && <ShieldCheck size={13} className="shrink-0 text-a-accent" aria-label="Admin" />}
                       </span>
                       <span className="block truncate text-xs text-a-muted">
-                        <span className="font-mono">{r.student_code}</span> · Grade {r.grade} · {fmt(r.completions)} activities
+                        {r.phone || r.email || "No contact"} · Grade {r.grade}
                       </span>
                       <span className="mt-1.5 block">
                         <Access r={r} />

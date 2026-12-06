@@ -20,9 +20,8 @@ const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Manage",
     items: [
-      { href: "/admin/premium", label: "Premium", icon: Crown },
+      { href: "/admin/premium", label: "Premium", icon: Crown, badge: "pending" },
       { href: "/admin/students", label: "Students", icon: Users },
-      { href: "/admin/requests", label: "Unlock requests", icon: Inbox, badge: "pending" },
       { href: "/admin/content", label: "Content", icon: BookOpen },
     ],
   },
