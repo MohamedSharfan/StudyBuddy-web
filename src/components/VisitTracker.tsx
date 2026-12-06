@@ -42,7 +42,8 @@ function write(key: string, value: string) {
 let memoryVisitor: string | null = null;
 let memoryVisit: Visit | null = null;
 
-function visitorId() {
+/** The anonymous visitor id for this browser (also used to ask for a review only once per device). */
+export function visitorId() {
   const v = read(VISITOR_KEY) ?? memoryVisitor ?? uuid();
   memoryVisitor = v;
   write(VISITOR_KEY, v);

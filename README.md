@@ -9,7 +9,8 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set). *Switched off for now (`PANDA_ENABLED` in `src/lib/config.ts`).*
 - **Focus timer** (pomodoro), a focus reader for notes, and keyboard shortcuts in quizzes and flashcards
 - Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
-- **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, stats, settings, admins
+- **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, **reviews**, stats, settings, admins
+- **Reviews**: students give StudyBuddy a star rating and a short review in a pop-up (once per device). Approved reviews show on the website as "StudyBuddy learner" reviews
 - **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
 
 Built with Next.js 15 (App Router), Tailwind CSS 4 and Supabase (Postgres, Auth and RLS).
@@ -44,6 +45,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 10. [`20261206000010_live_students.sql`](supabase/migrations/20261206000010_live_students.sql): names and details of signed-in students online now (Admin → Analytics). Optional: without it the admin pages read them another way
 11. [`20261206000011_level_only_signup.sql`](supabase/migrations/20261206000011_level_only_signup.sql): lets A/L students sign up without a stream (sign-up only asks O/L or A/L)
 12. [`20261206000012_private_bank_details.sql`](supabase/migrations/20261206000012_private_bank_details.sql): keeps the bank details (Admin → Settings → Bank details) readable by admins only. **Run it before you type the bank details**
+13. [`20261206000013_reviews.sql`](supabase/migrations/20261206000013_reviews.sql): student reviews and star ratings (Admin → Reviews). Until it runs, students aren't asked for reviews
 
 All files are safe to run more than once.
 
@@ -265,6 +267,15 @@ On **Admin → Premium** you can also change one student's access date or everyo
 When the access date passes, the premium chapters lock again on their own (no job to run); progress stays, and the student sees "Your Premium Access Has Ended".
 
 **Unlocking one subject by hand** still works: **Admin → Students** → the student → **Unlock** next to a subject. While Premium is on, a hand unlock lasts until the package's access date.
+
+## Reviews
+
+Needs migration `20261206000013_reviews.sql`.
+
+- **When students are asked:** a pop-up asks "Give a review to StudyBuddy": 1 to 5 stars, plus an optional review and name. It appears once per device (browser), on the student's **second visit** (after 30 minutes away), 12 seconds after a page opens. It never appears on the first visit, on sign-in pages, in the middle of a quiz, flashcards or map practice, or over another pop-up. Whether the student sends a review or taps **Maybe later**, that device is never asked again. Students can still use the **Write a review** button in the reviews section.
+- **Admin → Reviews** (the menu shows how many are waiting): **Approve** shows a review on the website, **Don't show** keeps it off, **Delete** removes it. You can hide an approved review again later. Reviews from signed-in students show who wrote them; the website never does.
+- **On the website:** approved reviews with words appear under "What StudyBuddy learners say" on the start page and the Subjects page, with the average rating, and all of them on `/reviews`. Each shows the stars, the review and the name the student typed (or "StudyBuddy learner"). Approved star-only ratings count in the average. Changes show within a few seconds of approving.
+- One review per device, and at most 60 new reviews an hour across the website, so nobody can flood it.
 
 ## Security model (Supabase RLS)
 

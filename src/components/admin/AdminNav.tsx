@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, Settings, Users, X } from "lucide-react";
+import { BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, MessageSquareQuote, Settings, Users, X } from "lucide-react";
 import { Avatar } from "./ui";
 
-type Item = { href: string; label: string; icon: typeof Inbox; badge?: "pending" };
+type Item = { href: string; label: string; icon: typeof Inbox; badge?: "pending" | "reviews" };
 
 const GROUPS: { label: string; items: Item[] }[] = [
   {
@@ -22,6 +22,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
     items: [
       { href: "/admin/premium", label: "Premium", icon: Crown, badge: "pending" },
       { href: "/admin/students", label: "Students", icon: Users },
+      { href: "/admin/reviews", label: "Reviews", icon: MessageSquareQuote, badge: "reviews" },
       { href: "/admin/content", label: "Content", icon: BookOpen },
     ],
   },
@@ -44,7 +45,7 @@ function Brand() {
   );
 }
 
-function Nav({ pending, path }: { pending: number; path: string }) {
+function Nav({ pending, reviews, path }: { pending: number; reviews: number; path: string }) {
   return (
     <nav aria-label="Admin" className="space-y-5">
       {GROUPS.map((g) => (
@@ -64,8 +65,8 @@ function Nav({ pending, path }: { pending: number; path: string }) {
                   >
                     <I size={16} className={active ? "text-a-fg" : "text-a-faint"} />
                     <span className="flex-1 truncate">{label}</span>
-                    {badge === "pending" && pending > 0 && (
-                      <span className="rounded-md bg-a-accent-soft px-1.5 text-xs font-medium tabular-nums text-a-accent-text">{pending}</span>
+                    {badge && (badge === "pending" ? pending : reviews) > 0 && (
+                      <span className="rounded-md bg-a-accent-soft px-1.5 text-xs font-medium tabular-nums text-a-accent-text">{badge === "pending" ? pending : reviews}</span>
                     )}
                   </Link>
                 </li>
@@ -101,7 +102,7 @@ function Account({ who }: { who: Who }) {
 }
 
 /** Desktop sidebar. */
-export function AdminSidebar({ pending, who }: { pending: number; who: Who }) {
+export function AdminSidebar({ pending, reviews = 0, who }: { pending: number; reviews?: number; who: Who }) {
   const path = usePathname();
   return (
     <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-[240px] flex-col border-r border-a-border bg-a-surface px-3 py-4">
@@ -109,7 +110,7 @@ export function AdminSidebar({ pending, who }: { pending: number; who: Who }) {
         <Brand />
       </div>
       <div className="flex-1 overflow-y-auto">
-        <Nav pending={pending} path={path} />
+        <Nav pending={pending} reviews={reviews} path={path} />
       </div>
       <Account who={who} />
     </aside>
@@ -117,7 +118,7 @@ export function AdminSidebar({ pending, who }: { pending: number; who: Who }) {
 }
 
 /** Phones and tablets: top bar with a slide-out menu. */
-export function AdminTopBar({ pending, who }: { pending: number; who: Who }) {
+export function AdminTopBar({ pending, reviews = 0, who }: { pending: number; reviews?: number; who: Who }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -139,7 +140,7 @@ export function AdminTopBar({ pending, who }: { pending: number; who: Who }) {
       <header className="lg:hidden sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-a-border bg-a-surface/90 px-3 backdrop-blur">
         <button type="button" onClick={() => setOpen(true)} className="a-btn a-btn-ghost a-btn-icon relative" aria-label="Open menu" aria-expanded={open} aria-controls="admin-drawer">
           <Menu size={20} />
-          {pending > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-a-accent" aria-hidden />}
+          {pending + reviews > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-a-accent" aria-hidden />}
         </button>
         <Brand />
       </header>
@@ -162,7 +163,7 @@ export function AdminTopBar({ pending, who }: { pending: number; who: Who }) {
             </button>
           </div>
           <div className="flex-1 overflow-y-auto">
-            <Nav pending={pending} path={path} />
+            <Nav pending={pending} reviews={reviews} path={path} />
           </div>
           <Account who={who} />
         </div>

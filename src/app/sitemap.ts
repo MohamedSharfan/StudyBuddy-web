@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: canonicalUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: canonicalUrl("/subjects"), changeFrequency: "weekly", priority: 0.9 },
+    { url: canonicalUrl("/reviews"), changeFrequency: "weekly", priority: 0.5 },
   ];
 
   for (const subject of catalog.subjects) {
