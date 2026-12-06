@@ -3,7 +3,8 @@ import { REWARDS_ENABLED } from "@/lib/config";
 import Link from "next/link";
 import { Crown, Mail, MessageCircle } from "lucide-react";
 import { UnlockToggle } from "@/components/admin/UnlockToggle";
-import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, PremiumBadge, shortDate } from "@/components/admin/ui";
+import { Avatar, Badge, Card, EmptyState, fmt, LiveDot, PageHeader, PremiumBadge, relativeTime, shortDate } from "@/components/admin/ui";
+import { describePath } from "@/lib/analytics";
 import { catalog, getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
 import { subjectProgress } from "@/lib/progress";
 import type { AdminStudent } from "@/lib/admin-types";
@@ -27,11 +28,15 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await getDb();
-  const [{ data: priv }, { data: prof }, { data: detailRaw }] = await Promise.all([
+  const [{ data: priv }, { data: prof }, { data: detailRaw }, { data: lastVisit }] = await Promise.all([
     supabase.from("student_private").select("email, phone").eq("user_id", id).maybeSingle(),
     supabase.from("profiles").select("student_code").eq("id", id).maybeSingle(),
     supabase.rpc("admin_student_detail", { p_user: id }),
+    supabase.from("site_sessions").select("last_seen_at, is_open, current_path").eq("user_id", id).order("last_seen_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  // Same rule as the Realtime panel: tab open and seen in the last 75 seconds.
+  const nowMs = Date.now();
+  const online = !!lastVisit && lastVisit.is_open && nowMs - new Date(lastVisit.last_seen_at).getTime() < 75_000;
   // Students who signed up with a mobile number have no email: find them by phone or student code.
   const search = priv?.email || priv?.phone || prof?.student_code || id;
   const { data: list } = await supabase.rpc("admin_list_students", { p_search: search, p_filter: "all", p_limit: 5, p_offset: 0 });
@@ -62,6 +67,13 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {s.is_admin && <Badge tone="accent">Admin</Badge>}
+                {online ? (
+                  <Badge tone="success">
+                    <LiveDot on /> Online now · {describePath(lastVisit!.current_path).label}
+                  </Badge>
+                ) : (
+                  lastVisit && <Badge>Last seen {relativeTime(lastVisit.last_seen_at)}</Badge>
+                )}
                 {s.pending_requests > 0 && <Badge tone="warning">Unlock requested</Badge>}
                 <Badge>Joined {shortDate(s.created_at)}</Badge>
                 {s.last_activity_day && <Badge>Last active {shortDate(`${s.last_activity_day}T12:00:00Z`)}</Badge>}

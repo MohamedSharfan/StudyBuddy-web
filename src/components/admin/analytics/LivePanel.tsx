@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Monitor, Smartphone, Tablet } from "lucide-react";
 import { getLiveVisitors } from "@/app/admin/analytics/actions";
 import type { LiveView } from "@/lib/analytics";
 import { TRACK } from "@/lib/track-config";
 import { InfoTip, LiveDot } from "../ui";
-
-function duration(secs: number) {
-  const s = Math.max(0, Math.round(secs));
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60);
-  if (m < 60) return `${m}m ${String(s % 60).padStart(2, "0")}s`;
-  return `${Math.floor(m / 60)}h ${m % 60}m`;
-}
+import { duration, OnlineStudentList } from "./OnlineStudents";
 
 const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
 
@@ -83,8 +77,14 @@ export function LivePanel({ initial }: { initial: LiveView }) {
         <div className="p-4 sm:p-5">
           <p className="text-[0.8125rem] text-a-muted">Visitors online now</p>
           <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">{data.online}</p>
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-xs md:grid-cols-1 md:gap-2">
+          <dl className="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-3 md:grid-cols-1 md:gap-2">
             {[
+              ...(data.hasStudents
+                ? [
+                    { l: "Signed-in students", v: data.signed_in_online ?? 0 },
+                    { l: "With Premium", v: data.premium_online ?? 0 },
+                  ]
+                : []),
               { l: "Visitors, last 30 min", v: data.last_30_min },
               { l: "Page views, last 30 min", v: data.views_30_min },
               { l: "Visitors today", v: data.today },
@@ -160,9 +160,22 @@ export function LivePanel({ initial }: { initial: LiveView }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
-                          <span className="truncate text-[0.8125rem] font-medium text-a-fg">{place(s)}</span>
-                          {!s.is_new_visitor && <span className="a-badge !h-[18px] !px-1.5 !text-[0.6875rem]">Returning</span>}
+                          {s.user_id && s.name ? (
+                            <Link href={`/admin/students/${s.user_id}`} className="truncate text-[0.8125rem] font-semibold text-a-fg hover:underline">
+                              {s.name}
+                            </Link>
+                          ) : (
+                            <span className="truncate text-[0.8125rem] font-medium text-a-fg">{place(s)}</span>
+                          )}
+                          {s.premium === "active" ? (
+                            <span className="a-badge a-badge-success !h-[18px] !px-1.5 !text-[0.6875rem]">Premium</span>
+                          ) : s.signed_in ? (
+                            <span className="a-badge a-badge-accent !h-[18px] !px-1.5 !text-[0.6875rem]">Signed in</span>
+                          ) : (
+                            <span className="a-badge !h-[18px] !px-1.5 !text-[0.6875rem]">{s.is_new_visitor ? "Guest" : "Returning guest"}</span>
+                          )}
                         </span>
+                        {s.user_id && s.name && <span className="block truncate text-xs text-a-muted">{place(s)}</span>}
                         <span className="block truncate text-xs text-a-muted" title={s.current_path}>
                           {s.page.label}
                         </span>
@@ -186,6 +199,16 @@ export function LivePanel({ initial }: { initial: LiveView }) {
           )}
         </div>
       </div>
+
+      {data.hasStudents && (
+        <div className="border-t border-a-border p-4 sm:p-5">
+          <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[0.8125rem] font-semibold text-a-fg">Students online now</h3>
+            <span className="text-xs text-a-faint">Signed-in students, with their details. Open a name to see their progress.</span>
+          </div>
+          <OnlineStudentList students={data.students} now={now} />
+        </div>
+      )}
     </section>
   );
 }
