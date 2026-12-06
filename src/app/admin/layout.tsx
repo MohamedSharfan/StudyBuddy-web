@@ -16,14 +16,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const viewer = await requireAdmin();
   const supabase = await getDb();
   // Badge on Premium: students who asked to unlock and aren't unlocked yet.
-  const { data: premiumStats } = await supabase.rpc("admin_premium_stats");
+  // Badge on Reviews: reviews waiting for approval (0 until the reviews migration runs).
+  const [{ data: premiumStats }, { count: reviews }] = await Promise.all([
+    supabase.rpc("admin_premium_stats"),
+    supabase.from("reviews").select("id", { count: "exact", head: true }).eq("status", "pending"),
+  ]);
   const count = (premiumStats as { requested?: number } | null)?.requested ?? 0;
   const who = { name: viewer.profile?.display_name ?? "Admin", email: viewer.email, avatarUrl: viewer.profile?.avatar_url };
 
   return (
     <div className="admin-ui min-h-dvh lg:pl-[240px]">
-      <AdminSidebar pending={count ?? 0} who={who} />
-      <AdminTopBar pending={count ?? 0} who={who} />
+      <AdminSidebar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
+      <AdminTopBar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
       <main className="mx-auto w-full max-w-[1280px] min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
     </div>
   );

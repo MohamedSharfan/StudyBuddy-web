@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ArrowRight, Check, ChevronLeft, LogIn, MapPinned, MessageCircle } from "lucide-react";
 import { FreeBanner } from "@/components/FreeOffer";
 import { PremiumBanner } from "@/components/premium/PremiumBanner";
+import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { catalog } from "@/lib/catalog";
@@ -11,6 +12,7 @@ import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
 import { offerOpen, rupees } from "@/lib/premium";
 import { packageLines } from "@/lib/premium-offer";
+import { getPublicReviews } from "@/lib/reviews";
 import { getSettings } from "@/lib/settings";
 import { canonicalUrl } from "@/lib/seo";
 
@@ -37,7 +39,7 @@ export const metadata = {
  */
 export default async function Start({ searchParams }: { searchParams: Promise<{ step?: string; change?: string }> }) {
   const { step, change } = await searchParams;
-  const [medium, settings] = await Promise.all([getMedium(), getSettings()]);
+  const [medium, settings, reviews] = await Promise.all([getMedium(), getSettings(), getPublicReviews()]);
   if (medium && !change && !step) redirect(await studyHref());
   const premium = settings.premium.enabled;
 
@@ -126,6 +128,8 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
             ))}
           </div>
         </section>
+
+        <ReviewsSection data={reviews} className="mt-10" />
 
         {LIVE.map((subject) => (
           <section key={subject.name} className="mt-6 glass p-5 sm:p-6">

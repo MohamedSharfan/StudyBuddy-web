@@ -3,11 +3,13 @@ import { Lock } from "lucide-react";
 import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
+import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { formulaNames, subjectGroups, subjectTotals } from "@/lib/catalog";
 import { AL_ENABLED, MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
 import { subjectProgress } from "@/lib/progress";
+import { getPublicReviews } from "@/lib/reviews";
 import { canonicalUrl } from "@/lib/seo";
 import { ALL_FREE } from "@/lib/premium";
 import { completionSet, getViewer, subjectAccess } from "@/lib/session";
@@ -20,7 +22,7 @@ export const metadata = {
 };
 
 export default async function Subjects() {
-  const [viewer, medium, settings] = await Promise.all([getViewer(), getMedium(), getSettings()]);
+  const [viewer, medium, settings, reviews] = await Promise.all([getViewer(), getMedium(), getSettings(), getPublicReviews()]);
   // Signed-in students (Premium on) see their own level; everyone else sees O/L.
   const tracked = settings.premium.enabled && Boolean(viewer?.profile);
   const p = tracked ? viewer?.profile : { education_level: "O/L", stream: null, medium: medium?.name, grade: 10 };
@@ -140,6 +142,8 @@ export default async function Subjects() {
           </div>
         </div>
       )}
+
+      <ReviewsSection data={reviews} className="pt-2" />
     </div>
   );
 }
