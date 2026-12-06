@@ -5,6 +5,7 @@ import { Check, Loader2 } from "lucide-react";
 import { saveProfile, type FormState } from "@/app/actions";
 import { AL_ENABLED, MEDIUMS, REWARDS_ENABLED } from "@/lib/config";
 import { PROVINCES } from "@/lib/gamification";
+import { prettyPhone } from "@/lib/premium";
 import { AL_STREAMS, LEVELS, gradesFor, type Level } from "@/lib/levels";
 
 type Initial = {
@@ -184,7 +185,7 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
               inputMode="tel"
               autoComplete="tel"
               required
-              defaultValue={initial.phone ?? ""}
+              defaultValue={prettyPhone(initial.phone)}
               placeholder="07X XXX XXXX"
               className="input"
             />

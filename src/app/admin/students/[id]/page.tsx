@@ -27,11 +27,14 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await getDb();
-  const [{ data: priv }, { data: detailRaw }] = await Promise.all([
-    supabase.from("student_private").select("email").eq("user_id", id).maybeSingle(),
+  const [{ data: priv }, { data: prof }, { data: detailRaw }] = await Promise.all([
+    supabase.from("student_private").select("email, phone").eq("user_id", id).maybeSingle(),
+    supabase.from("profiles").select("student_code").eq("id", id).maybeSingle(),
     supabase.rpc("admin_student_detail", { p_user: id }),
   ]);
-  const { data: list } = await supabase.rpc("admin_list_students", { p_search: priv?.email ?? id, p_filter: "all", p_limit: 5, p_offset: 0 });
+  // Students who signed up with a mobile number have no email: find them by phone or student code.
+  const search = priv?.email || priv?.phone || prof?.student_code || id;
+  const { data: list } = await supabase.rpc("admin_list_students", { p_search: search, p_filter: "all", p_limit: 5, p_offset: 0 });
   const s = ((list ?? []) as AdminStudent[]).find((r) => r.id === id);
   if (!s) notFound();
   const d = (detailRaw ?? { completions: [], events: [], requests: [] }) as Detail;

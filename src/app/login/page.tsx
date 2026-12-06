@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getViewer } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Sign in" };
@@ -9,8 +10,9 @@ export const metadata = { title: "Sign in" };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; mode?: string }> }) {
   const { next = "/home", error, mode } = await searchParams;
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/home";
-  const viewer = await getViewer();
+  const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (viewer) redirect(safeNext);
+  const phoneLogin = settings.auth.phone;
   const premium = safeNext.startsWith("/premium");
 
   return (
@@ -38,11 +40,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <p className="text-sm text-muted mt-1 mb-6">
               {premium
                 ? "Sign in, or create a free account. Then message our tutor on WhatsApp to unlock StudyBuddy Premium."
-                : "Sign in, or create a free account to save your progress. Continue with Google works for both."}
+                : phoneLogin
+                  ? "Sign in, or create a free account. No email? Just use your mobile number."
+                  : "Sign in, or create a free account to save your progress. Continue with Google works for both."}
             </p>
             {error && <p className="mb-4 rounded-xl bg-card-2 border border-lilac px-3 py-2 text-sm">Sign-in didn&apos;t work ({error}). Please try again.</p>}
             {isSupabaseConfigured ? (
-              <LoginForm next={safeNext} initialMode={mode === "signup" ? "signup" : "signin"} />
+              <LoginForm next={safeNext} initialMode={mode === "signup" ? "signup" : "signin"} phoneLogin={phoneLogin} />
             ) : (
               <p className="text-sm rounded-xl bg-card-2 border border-gold p-3">
                 Supabase isn&apos;t configured yet. Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}

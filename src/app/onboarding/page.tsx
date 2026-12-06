@@ -44,7 +44,7 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
             medium: p?.medium ?? "Tamil",
             bio: p?.bio ?? "",
             headline: p?.headline ?? "",
-            phone: priv?.phone ?? null,
+            phone: priv?.phone ?? viewer.phone ?? null,
           }}
         />
       </div>
