@@ -7,6 +7,7 @@ import { Avatar, BarList, Card, EmptyState, fmt, LiveDot, PageHeader, relativeTi
 import { describePath, toLiveView, type AnalyticsSummary, type LiveData } from "@/lib/analytics";
 import { getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
 import type { AdminPremiumRow, AdminPremiumStats } from "@/lib/admin-types";
+import { withLiveStudents } from "@/lib/live-students";
 import { getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 
@@ -51,7 +52,8 @@ export default async function AdminOverview() {
   }
 
   const s = statsRaw as Stats;
-  const live = liveRaw ? toLiveView(liveRaw as LiveData) : null;
+  const liveData = await withLiveStudents(supabase, liveRaw as LiveData | null);
+  const live = liveData ? toLiveView(liveData) : null;
   const traffic = trafficRaw as AnalyticsSummary | null;
 
   // Students who tapped Unlock Premium and aren't unlocked yet (the list puts them first).

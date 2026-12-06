@@ -2,6 +2,7 @@ import { CircleAlert } from "lucide-react";
 import { AnalyticsHeader, AnalyticsView, RANGES } from "@/components/admin/analytics/AnalyticsView";
 import { Card, EmptyState } from "@/components/admin/ui";
 import { toLiveView, type AnalyticsSummary, type LiveData, type RecentVisit } from "@/lib/analytics";
+import { withLiveStudents } from "@/lib/live-students";
 import { getDb } from "@/lib/session";
 
 export const metadata = { title: "Analytics" };
@@ -41,7 +42,7 @@ export default async function AdminAnalytics({ searchParams }: { searchParams: P
   return (
     <AnalyticsView
       s={summaryRes.data as AnalyticsSummary}
-      live={toLiveView(liveRes.data as LiveData)}
+      live={toLiveView((await withLiveStudents(supabase, liveRes.data as LiveData))!)}
       visits={(visitsRes.data ?? []) as RecentVisit[]}
       range={range}
     />
