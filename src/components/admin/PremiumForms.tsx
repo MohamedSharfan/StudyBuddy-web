@@ -164,7 +164,7 @@ export function CopyBlock({ title, text, hint }: { title: string; text: string; 
 
 type SubjectOption = { id: string; label: string; free: number; chapters: string };
 
-export function PremiumPackageForm({ pkg, subjects }: { pkg: PremiumPackage; subjects: SubjectOption[] }) {
+export function PremiumPackageForm({ pkg, subjects, phoneLogin }: { pkg: PremiumPackage; subjects: SubjectOption[]; phoneLogin: boolean }) {
   const [state, action, pending] = useActionState<PremiumFormState, FormData>(savePremiumPackage, {});
   useRefreshOnSuccess(state, true);
   return (
@@ -175,6 +175,16 @@ export function PremiumPackageForm({ pkg, subjects }: { pkg: PremiumPackage; sub
             <b>Premium on</b>: lock the premium chapters and turn on sign-in and progress
           </Check2>
           <p className="a-help !mt-1.5 pl-6">Off: the whole website is free and works without accounts (as it is now). Needs the access expiry date.</p>
+        </div>
+
+        <div className="rounded-lg border border-a-border p-3">
+          <Check2 name="phone_login" defaultChecked={phoneLogin}>
+            <b>Sign in with a mobile number</b>: students get a 6-digit code by SMS, no email needed
+          </Check2>
+          <p className="a-help !mt-1.5 pl-6">
+            Turn this on only after setting up SMS in Supabase (Authentication → Sign In / Providers → Phone, with an SMS provider such as Twilio). Each code is one
+            SMS, charged by the provider. Google and email sign-in always stay available.
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

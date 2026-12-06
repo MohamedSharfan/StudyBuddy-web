@@ -11,6 +11,8 @@ export type SiteSettings = {
   premium: PremiumPackage;
   /** Free chapters per grade for each subject (admins set these). Missing until the premium migration runs. */
   freeChapters: Record<string, number>;
+  /** Sign-in options. `phone`: sign in with a mobile number and an SMS code (needs an SMS provider in Supabase). */
+  auth: { phone: boolean };
 };
 
 export const SETTINGS_TAG = "site-settings";
@@ -20,6 +22,7 @@ const DEFAULTS: SiteSettings = {
   announcement: { text: "", active: false },
   premium: DEFAULT_PACKAGE,
   freeChapters: {},
+  auth: { phone: false },
 };
 
 /**
@@ -39,6 +42,7 @@ export const getSettings = unstable_cache(
       if (row.key === "contact") out.contact = { ...out.contact, ...(row.value as object) };
       if (row.key === "announcement") out.announcement = { ...out.announcement, ...(row.value as object) };
       if (row.key === "premium") out.premium = { ...out.premium, ...(row.value as object) };
+      if (row.key === "auth") out.auth = { ...out.auth, ...(row.value as object) };
     }
     for (const s of (subjects ?? []) as { id: string; free_chapters: number }[]) out.freeChapters[s.id] = s.free_chapters;
     return out;

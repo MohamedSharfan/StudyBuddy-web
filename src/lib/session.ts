@@ -39,6 +39,8 @@ export type Unlock = { subject_id: string; expires_at: string | null; grades: nu
 export type Viewer = {
   userId: string;
   email: string | null;
+  /** The mobile number the student signed in with (+94…), when they used an SMS code. */
+  phone: string | null;
   profile: Profile | null;
   isAdmin: boolean;
   /** Subjects unlocked right now (ended unlocks left out). */
@@ -86,6 +88,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   return {
     userId: user.id,
     email: user.email,
+    phone: user.phone,
     profile: profileRow,
     isAdmin: Boolean(admin.data),
     unlocked: unlocks.map((u) => u.subject_id),

@@ -69,6 +69,20 @@ In Supabase → **Authentication**:
    - Site URL: your live domain, e.g. `https://studybuddy.lk`
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR_DOMAIN/auth/callback`
 
+### Sign in with a mobile number (SMS code)
+
+Many O/L students have no email, so they can sign up and sign in with their mobile number instead. They type
+`07X XXX XXXX`, get a 6-digit code by SMS and type it in. The first code creates the account, and later codes
+sign them back in. The number is filled in for them on the "About you" step.
+
+1. Supabase → **Authentication → Sign In / Providers → Phone**: turn it on, choose an SMS provider (Twilio,
+   MessageBird, Vonage or Textlocal) and paste its keys. Each SMS costs money on the provider's side. Check that
+   the provider can send to Sri Lankan (+94) numbers. While you test, you can add test numbers with a fixed code there.
+2. Website **Admin → Settings → Premium**: tick **Sign in with a mobile number** and save.
+
+Until both are done the sign-in page only shows Google and email. Turn the tick off again if SMS stops working.
+Supabase makes a student wait 60 seconds before it sends another code to the same number.
+
 ## 3. Environment variables
 
 Copy `.env.example` to `.env.local` and fill it in:

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Mail } from "lucide-react";
+import { Loader2, Mail, Smartphone } from "lucide-react";
 import { getBrowserClient } from "@/lib/supabase/client";
+import { PhoneLogin } from "./PhoneLogin";
 
 function GoogleMark() {
   return (
@@ -28,8 +29,18 @@ function friendly(message: string, mode: "signin" | "signup") {
   return mode === "signin" ? `Couldn't sign in: ${message}` : `Couldn't create the account: ${message}`;
 }
 
-export function LoginForm({ next, initialMode = "signin" }: { next: string; initialMode?: "signin" | "signup" }) {
+export function LoginForm({
+  next,
+  initialMode = "signin",
+  phoneLogin = false,
+}: {
+  next: string;
+  initialMode?: "signin" | "signup";
+  /** Admin switched on "Sign in with a mobile number" (needs an SMS provider in Supabase). */
+  phoneLogin?: boolean;
+}) {
   const router = useRouter();
+  const [method, setMethod] = useState<"phone" | "email">(phoneLogin ? "phone" : "email");
   const [mode, setMode] = useState<"signin" | "signup">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -90,51 +101,100 @@ export function LoginForm({ next, initialMode = "signin" }: { next: string; init
     </button>
   );
 
+  const googleButton = (
+    <button onClick={google} disabled={busy !== null} className="btn btn-ghost w-full !bg-white !text-[#1f1f1f] !border-0">
+      {busy === "google" ? <Loader2 size={18} className="animate-spin" /> : <GoogleMark />} Continue with Google
+    </button>
+  );
+
+  const emailForm = (
+    <form onSubmit={submit} className="space-y-3">
+      <div>
+        <label className="label" htmlFor="email">
+          Email
+        </label>
+        <input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div>
+        <label className="label" htmlFor="password">
+          Password
+        </label>
+        <input
+          id="password"
+          type="password"
+          required
+          minLength={6}
+          autoComplete={mode === "signin" ? "current-password" : "new-password"}
+          className="input"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {mode === "signup" && <p className="text-xs text-muted mt-1.5">At least 6 characters.</p>}
+      </div>
+      {msg && (
+        <p role={msg.type === "error" ? "alert" : "status"} className={`text-sm rounded-xl px-3 py-2 bg-card-2 border ${msg.type === "error" ? "border-lilac" : "border-gold"}`}>
+          {msg.text}
+        </p>
+      )}
+      <button className="btn w-full" disabled={busy !== null}>
+        {busy === "email" ? <Loader2 size={18} className="animate-spin" /> : <Mail size={18} />}
+        {mode === "signin" ? "Sign in with email" : "Create account with email"}
+      </button>
+    </form>
+  );
+
+  const tabs = (
+    <div className="flex rounded-xl border border-line p-1 mb-5" role="tablist" aria-label="Sign in or create an account">
+      {tab("signin", "Sign in")}
+      {tab("signup", "Create account")}
+    </div>
+  );
+
+  if (!phoneLogin)
+    return (
+      <div>
+        {tabs}
+        {googleButton}
+        <div className="flex items-center gap-3 my-5 text-xs text-faint">
+          <span className="h-px flex-1 bg-line" /> or use email <span className="h-px flex-1 bg-line" />
+        </div>
+        {emailForm}
+      </div>
+    );
+
+  const pick = (m: "phone" | "email", label: string, Icon: typeof Mail) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={method === m}
+      onClick={() => {
+        setMethod(m);
+        setMsg(null);
+      }}
+      className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold ${method === m ? "bg-electric text-white" : "text-muted hover:text-white"}`}
+    >
+      <Icon size={16} /> {label}
+    </button>
+  );
+
   return (
     <div>
-      <div className="flex rounded-xl border border-line p-1 mb-5" role="tablist" aria-label="Sign in or create an account">
-        {tab("signin", "Sign in")}
-        {tab("signup", "Create account")}
+      <div className="flex rounded-xl border border-line p-1 mb-5" role="tablist" aria-label="Sign in with a mobile number or email">
+        {pick("phone", "Mobile number", Smartphone)}
+        {pick("email", "Email", Mail)}
       </div>
-      <button onClick={google} disabled={busy !== null} className="btn btn-ghost w-full !bg-white !text-[#1f1f1f] !border-0">
-        {busy === "google" ? <Loader2 size={18} className="animate-spin" /> : <GoogleMark />} Continue with Google
-      </button>
+      {method === "phone" ? (
+        <PhoneLogin next={next} />
+      ) : (
+        <>
+          {tabs}
+          {emailForm}
+        </>
+      )}
       <div className="flex items-center gap-3 my-5 text-xs text-faint">
-        <span className="h-px flex-1 bg-line" /> or use email <span className="h-px flex-1 bg-line" />
+        <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
       </div>
-      <form onSubmit={submit} className="space-y-3">
-        <div>
-          <label className="label" htmlFor="email">
-            Email
-          </label>
-          <input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div>
-          <label className="label" htmlFor="password">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            required
-            minLength={6}
-            autoComplete={mode === "signin" ? "current-password" : "new-password"}
-            className="input"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          {mode === "signup" && <p className="text-xs text-muted mt-1.5">At least 6 characters.</p>}
-        </div>
-        {msg && (
-          <p className={`text-sm rounded-xl px-3 py-2 ${msg.type === "error" ? "bg-card-2 border border-lilac" : "bg-card-2 border border-gold"}`}>
-            {msg.text}
-          </p>
-        )}
-        <button className="btn w-full" disabled={busy !== null}>
-          {busy === "email" ? <Loader2 size={18} className="animate-spin" /> : <Mail size={18} />}
-          {mode === "signin" ? "Sign in with email" : "Create account with email"}
-        </button>
-      </form>
+      {googleButton}
     </div>
   );
 }
