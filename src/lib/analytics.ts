@@ -242,10 +242,48 @@ export type LiveSession = {
   city: string | null;
   medium: string | null;
   signed_in: boolean;
+  /** The signed-in student (after migration 20261206000010_live_students.sql). */
+  user_id?: string | null;
+  name?: string | null;
+  avatar_url?: string | null;
+  grade?: number | null;
+  phone?: string | null;
+  premium?: LivePremium | null;
+};
+
+/** free | requested (asked to unlock) | active | expired | revoked */
+export type LivePremium = "free" | "requested" | "active" | "expired" | "revoked";
+
+/** A signed-in student with the website open now (one row per student, from their newest tab). */
+export type LiveStudent = {
+  user_id: string;
+  session_id: string;
+  started_at: string;
+  last_seen_at: string;
+  current_path: string;
+  page_count: number;
+  device: string | null;
+  browser: string | null;
+  os: string | null;
+  city: string | null;
+  country: string | null;
+  name: string;
+  avatar_url: string | null;
+  grade: number | null;
+  student_medium: string | null;
+  student_code: string | null;
+  email: string | null;
+  phone: string | null;
+  premium: LivePremium;
+  premium_until: string | null;
 };
 
 export type LiveData = {
   online: number;
+  /** Missing until migration 20261206000010_live_students.sql is run. */
+  signed_in_online?: number;
+  premium_online?: number;
+  students?: LiveStudent[];
   last_30_min: number;
   views_30_min: number;
   today: number;
@@ -255,8 +293,11 @@ export type LiveData = {
 };
 
 /** LiveData with readable page names, ready for the client panel. */
-export type LiveView = Omit<LiveData, "pages" | "sessions"> & {
+export type LiveView = Omit<LiveData, "pages" | "sessions" | "students"> & {
   pages: { path: string; label: string; detail: string | null; visitors: number }[];
+  students: (LiveStudent & { page: { label: string; detail: string | null } })[];
+  /** False until the live-students migration is run (then names can't be shown). */
+  hasStudents: boolean;
   sessions: (LiveSession & { page: { label: string; detail: string | null } })[];
   at: string;
 };
@@ -266,6 +307,8 @@ export function toLiveView(d: LiveData): LiveView {
     ...d,
     pages: d.pages.map((p) => ({ ...p, ...describePath(p.path) })),
     sessions: d.sessions.map((s) => ({ ...s, page: describePath(s.current_path) })),
+    students: (d.students ?? []).map((s) => ({ ...s, page: describePath(s.current_path) })),
+    hasStudents: Array.isArray(d.students),
     at: new Date().toISOString(),
   };
 }

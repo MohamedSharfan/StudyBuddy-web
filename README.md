@@ -226,6 +226,7 @@ Locked chapters are never sent to the browser. The server checks access before i
 **Admin → Analytics** shows who uses the website. It needs migration `20261201000005_visitor_analytics.sql`.
 
 - **Real time**: visitors online now, pages being viewed, each live visitor's city, device, current page and time on site, and page views per minute. It refreshes every 10 seconds.
+- **Students online now** (in Real time, and on the Overview page): every signed-in student with the website open, by name, with their grade, medium, mobile number (tap it to open WhatsApp), email, Premium status, the page they're on and how long they've been on the site. Visitors who aren't signed in show as guests. A student's own admin page says "Online now" or "Last seen …". This needs migration `20261206000010_live_students.sql` (run it after the Premium migration).
 - **For a date range** (today, 7, 30 or 90 days, 12 months): visitors, visits, page views, average visit length, returning visitors and bounce rate, each compared with the period before. Also visitors per day, busiest hours and days, most viewed pages, where visitors come from, countries, cities, medium, devices, browsers, visit length and how often visitors come back.
 - **Latest visits**: open a visit to see every page the visitor opened and how long they stayed on each one.
 

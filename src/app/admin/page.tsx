@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, CircleAlert, CircleCheck } from "lucide-react";
 import { ColumnChart } from "@/components/admin/analytics/Charts";
+import { OnlineStudentsCard } from "@/components/admin/analytics/OnlineStudents";
 import { TrendChart, type TrendPoint } from "@/components/admin/analytics/TrendChart";
 import { Avatar, BarList, Card, EmptyState, fmt, LiveDot, PageHeader, relativeTime, StatCard } from "@/components/admin/ui";
-import { describePath, type AnalyticsSummary } from "@/lib/analytics";
+import { describePath, toLiveView, type AnalyticsSummary, type LiveData } from "@/lib/analytics";
 import { getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
 import type { AdminPremiumRow, AdminPremiumStats } from "@/lib/admin-types";
 import { getDb } from "@/lib/session";
@@ -50,7 +51,7 @@ export default async function AdminOverview() {
   }
 
   const s = statsRaw as Stats;
-  const live = liveRaw as { online: number; today: number; last_30_min: number } | null;
+  const live = liveRaw ? toLiveView(liveRaw as LiveData) : null;
   const traffic = trafficRaw as AnalyticsSummary | null;
 
   // Students who tapped Unlock Premium and aren't unlocked yet (the list puts them first).
@@ -91,7 +92,11 @@ export default async function AdminOverview() {
                 {live?.online ?? "—"} <LiveDot on={(live?.online ?? 0) > 0} />
               </span>
             }
-            footer={<span className="text-xs text-a-faint">{live ? `${fmt(live.last_30_min)} in the last 30 min` : "Analytics not set up"}</span>}
+            footer={
+              <span className="text-xs text-a-faint">
+                {!live ? "Analytics not set up" : live.hasStudents ? `${fmt(live.signed_in_online ?? 0)} signed in · ${fmt(live.premium_online ?? 0)} Premium` : `${fmt(live.last_30_min)} in the last 30 min`}
+              </span>
+            }
           />
           <StatCard
             label="Visitors today"
@@ -121,6 +126,8 @@ export default async function AdminOverview() {
             }
           />
         </div>
+
+        {live && <OnlineStudentsCard initial={live} />}
 
         <div className="grid gap-4 sm:gap-5 xl:grid-cols-3">
           <Card title="Website traffic" description="Last 14 days" className="xl:col-span-2">
