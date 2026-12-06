@@ -8,21 +8,25 @@ import { visitorId } from "@/components/VisitTracker";
 import { TRACK } from "@/lib/track-config";
 
 /**
- * Asks for a star rating and a short review, once per device, on the visitor's second visit (the first visit
- * is for looking around). "Write a review" buttons on the website open the same form with `openReviewForm()`.
+ * Asks for a star rating and a short review, once per device:
+ *   - existing users (this device used StudyBuddy before reviews came in, or a signed-in student): on their
+ *     next visit, straight away (after a few seconds on a page);
+ *   - brand-new visitors: not on their first visit (that's for looking around), but on their next one.
+ * "Write a review" buttons on the website open the same form with `openReviewForm()`.
  *
- * localStorage "sb_review": { last: when this device was last on the website, asked: the pop-up has been
- * shown, sent: a review was sent }. A visit is new after 30 minutes away, the same rule as the analytics.
+ * localStorage "sb_review": { first: when this device was first seen, existing: an existing user, last: when
+ * it was last on the website, asked: the pop-up has been shown, sent: a review was sent }. A visit is new
+ * after 30 minutes away, the same rule as the analytics.
  */
 
 const KEY = "sb_review";
 const ARMED = "sb_review_armed";
 const OPEN_EVENT = "sb:review";
-/** How long a returning visitor is on a page before the pop-up shows. */
+/** How long a visitor is on a page before the pop-up shows. */
 const SHOW_AFTER_MS = 12_000;
 const LABELS = ["Poor", "Okay", "Good", "Very good", "Excellent"];
 
-type Saved = { last?: number; asked?: boolean; sent?: boolean };
+type Saved = { first?: number; existing?: boolean; last?: number; asked?: boolean; sent?: boolean };
 
 /** Pages that never show the pop-up: sign-in, admin, and practice the student is in the middle of. */
 const quietPath = (p: string) =>
@@ -44,8 +48,8 @@ function save(patch: Saved) {
   }
 }
 
-// When this device was last here, read before the visit tracker updates it: devices that used the website
-// before reviews existed count as returning visitors straight away.
+// When this device was last here, read before the visit tracker updates it: a device that used the website
+// before reviews existed is an existing user.
 let earlierVisit: number | null = null;
 if (typeof window !== "undefined") {
   try {
@@ -53,6 +57,15 @@ if (typeof window !== "undefined") {
     earlierVisit = typeof v?.last === "number" ? v.last : null;
   } catch {
     earlierVisit = null;
+  }
+}
+
+/** A signed-in student (their Supabase session cookie is there): an existing user on any device. */
+function signedIn() {
+  try {
+    return /(?:^|;\s*)sb-[^=]+-auth-token/.test(document.cookie);
+  } catch {
+    return false;
   }
 }
 
@@ -71,23 +84,34 @@ export function ReviewPrompt() {
   const [open, setOpen] = useState(false);
   const armed = useRef(false);
 
-  // Once per page load: is this a return visit? Keep "last seen" fresh while the website is open.
+  // Once per page load: should this device be asked? Keep "last seen" fresh while the website is open.
   useEffect(() => {
     const now = Date.now();
     const saved = load();
-    const last = saved?.last ?? earlierVisit;
+    const info: Saved = saved
+      ? // A device seen by the first version of reviews (no "first"): it was already using StudyBuddy.
+        saved.first == null
+        ? { first: saved.last ?? now, existing: true }
+        : {}
+      : { first: now, existing: earlierVisit != null };
+    if (signedIn()) info.existing = true;
+    const existing = info.existing ?? saved?.existing ?? false;
+    const returning = Boolean(saved?.last && now - saved.last > TRACK.sessionTimeoutMs);
     try {
       if (sessionStorage.getItem(ARMED)) armed.current = true;
-      else if (last && now - last > TRACK.sessionTimeoutMs && !saved?.asked && !saved?.sent) {
+      else if (!saved?.asked && !saved?.sent && (existing || returning)) {
         armed.current = true;
         sessionStorage.setItem(ARMED, "1");
       }
     } catch {
       // sessionStorage blocked
     }
-    save({ last: now });
+    save({ ...info, last: now });
     const keepFresh = window.setInterval(() => document.visibilityState === "visible" && save({ last: Date.now() }), 60_000);
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      save({ asked: true });
+      setOpen(true);
+    };
     window.addEventListener(OPEN_EVENT, onOpen);
     return () => {
       window.clearInterval(keepFresh);
