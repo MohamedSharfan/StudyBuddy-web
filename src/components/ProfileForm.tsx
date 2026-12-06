@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { saveProfile, type FormState } from "@/app/actions";
+import { AL_ENABLED, MEDIUMS, REWARDS_ENABLED } from "@/lib/config";
 import { PROVINCES } from "@/lib/gamification";
 import { AL_STREAMS, LEVELS, gradesFor, type Level } from "@/lib/levels";
 
@@ -42,9 +43,11 @@ function Choice({ name, value, checked, onChange, title, sub }: { name: string; 
 
 export function ProfileForm({ initial, next, full = false, submitLabel = "Save" }: { initial: Initial; next?: string; full?: boolean; submitLabel?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveProfile, {});
-  const [level, setLevel] = useState<Level | null>(initial.education_level);
+  // Only O/L is open for now: no level question, every student is O/L.
+  const [level, setLevel] = useState<Level | null>(AL_ENABLED ? initial.education_level : "O/L");
   const [stream, setStream] = useState<string | null>(initial.stream);
   const [grade, setGrade] = useState<number | null>(initial.grade);
+  const [medium, setMedium] = useState(initial.medium === "Sinhala" || MEDIUMS.some((m) => m.name === initial.medium) ? initial.medium : "Tamil");
 
   const grades = level ? gradesFor(level) : [];
   const pickLevel = (l: Level) => {
@@ -67,16 +70,19 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
     >
       {next && <input type="hidden" name="next" value={next} />}
 
-      <fieldset>
-        <legend className="font-bold text-lg">Which exam are you preparing for?</legend>
-        <div className="grid grid-cols-2 gap-3 mt-3">
-          {LEVELS.map((l) => (
-            <Choice key={l.id} name="education_level" value={l.id} checked={level === l.id} onChange={() => pickLevel(l.id)} title={l.name} sub={l.blurb} />
-          ))}
-        </div>
-      </fieldset>
+      {!AL_ENABLED && <input type="hidden" name="education_level" value="O/L" />}
+      {AL_ENABLED && (
+        <fieldset>
+          <legend className="font-bold text-lg">Which exam are you preparing for?</legend>
+          <div className="grid grid-cols-2 gap-3 mt-3">
+            {LEVELS.map((l) => (
+              <Choice key={l.id} name="education_level" value={l.id} checked={level === l.id} onChange={() => pickLevel(l.id)} title={l.name} sub={l.blurb} />
+            ))}
+          </div>
+        </fieldset>
+      )}
 
-      {level === "A/L" && (
+      {AL_ENABLED && level === "A/L" && (
         <fieldset>
           <legend className="font-bold text-lg">Your A/L stream</legend>
           <div className="grid sm:grid-cols-2 gap-3 mt-3">
@@ -98,7 +104,7 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
       {ready && (
         <>
           <fieldset>
-            <legend className="font-bold text-lg">Grade</legend>
+            <legend className="font-bold text-lg">{AL_ENABLED ? "Grade" : "Your O/L grade"}</legend>
             <div className="grid grid-cols-2 gap-3 mt-3">
               {grades.map((g) => (
                 <Choice key={g} name="grade" value={String(g)} checked={grade === g} onChange={() => setGrade(g)} title={`Grade ${g}`} />
@@ -106,37 +112,54 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
             </div>
           </fieldset>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <fieldset>
+            <legend className="font-bold text-lg">Your medium</legend>
+            <div className="grid grid-cols-2 gap-3 mt-3">
+              {[...MEDIUMS.map((m) => m.name as string), ...(initial.medium === "Sinhala" ? ["Sinhala"] : [])].map((m) => (
+                <Choice key={m} name="medium" value={m} checked={medium === m} onChange={() => setMedium(m)} title={m} />
+              ))}
+            </div>
+          </fieldset>
+
+          <div className={REWARDS_ENABLED ? "grid sm:grid-cols-2 gap-4" : ""}>
             <div>
               <label className="label" htmlFor="display_name">
                 Your name
               </label>
-              <input id="display_name" name="display_name" required maxLength={60} defaultValue={initial.display_name} className="input" />
+              <input id="display_name" name="display_name" required maxLength={60} defaultValue={initial.display_name} placeholder="Your full name" autoComplete="name" className="input" />
             </div>
-            <div>
-              <label className="label" htmlFor="username">
-                Username
-              </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint">@</span>
-                <input
-                  id="username"
-                  name="username"
-                  required
-                  pattern="[a-zA-Z0-9_]{3,20}"
-                  title="3–20 letters, numbers or _"
-                  defaultValue={initial.username ?? ""}
-                  className="input !pl-8"
-                  autoCapitalize="off"
-                />
+            {REWARDS_ENABLED ? (
+              <div>
+                <label className="label" htmlFor="username">
+                  Username
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint">@</span>
+                  <input
+                    id="username"
+                    name="username"
+                    required
+                    pattern="[a-zA-Z0-9_]{3,20}"
+                    title="3–20 letters, numbers or _"
+                    defaultValue={initial.username ?? ""}
+                    className="input !pl-8"
+                    autoCapitalize="off"
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <>
+                {/* No username to choose while public profiles are off: the server makes one. */}
+                <input type="hidden" name="username" value={initial.username ?? ""} />
+                <input type="hidden" name="auto_username" value="1" />
+              </>
+            )}
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          {REWARDS_ENABLED && (
             <div>
               <label className="label" htmlFor="province">
-                Province
+                Province <span className="text-faint font-normal">(optional)</span>
               </label>
               <select id="province" name="province" defaultValue={initial.province ?? ""} className="input">
                 <option value="">Choose province</option>
@@ -147,17 +170,8 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
                 ))}
               </select>
             </div>
-            <div>
-              <label className="label" htmlFor="medium">
-                Medium <span className="text-faint font-normal">(your subjects are shown in this medium)</span>
-              </label>
-              <select id="medium" name="medium" defaultValue={initial.medium} className="input">
-                <option>Tamil</option>
-                <option>Sinhala</option>
-                <option>English</option>
-              </select>
-            </div>
-          </div>
+          )}
+          {!REWARDS_ENABLED && initial.province && <input type="hidden" name="province" value={initial.province} />}
 
           <div>
             <label className="label" htmlFor="phone">
@@ -175,11 +189,11 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
               className="input"
             />
             <p className="text-xs text-muted mt-1.5">
-              A parent&apos;s number is fine. Only our tutors see it: we use it to match your payment and activate Premium.
+              A parent&apos;s number is fine. Only our tutor sees it, to find you when you unlock Premium.
             </p>
           </div>
 
-          {full && (
+          {full && REWARDS_ENABLED && (
             <>
               <div>
                 <label className="label" htmlFor="headline">

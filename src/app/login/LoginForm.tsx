@@ -16,9 +16,21 @@ function GoogleMark() {
   );
 }
 
-export function LoginForm({ next }: { next: string }) {
+/** Supabase's messages in plain words. */
+function friendly(message: string, mode: "signin" | "signup") {
+  const m = message.toLowerCase();
+  if (m.includes("invalid login credentials"))
+    return "Wrong email or password. New to StudyBuddy? Tap \u201cCreate account\u201d above.";
+  if (m.includes("email not confirmed")) return "Please confirm your email first: open the link we sent you, then sign in.";
+  if (m.includes("already registered") || m.includes("already been registered")) return "This email already has an account. Tap \u201cSign in\u201d above.";
+  if (m.includes("password") && m.includes("6")) return "Use a password with at least 6 characters.";
+  if (m.includes("rate limit") || m.includes("too many")) return "Too many tries. Please wait a minute and try again.";
+  return mode === "signin" ? `Couldn't sign in: ${message}` : `Couldn't create the account: ${message}`;
+}
+
+export function LoginForm({ next, initialMode = "signin" }: { next: string; initialMode?: "signin" | "signup" }) {
   const router = useRouter();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"google" | "email" | null>(null);
@@ -44,15 +56,17 @@ export function LoginForm({ next }: { next: string }) {
     setBusy("email");
     setMsg(null);
     if (mode === "signin") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setMsg({ type: "error", text: error.message });
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) setMsg({ type: "error", text: friendly(error.message, mode) });
       else {
         router.replace(next);
         router.refresh();
       }
     } else {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo() } });
-      if (error) setMsg({ type: "error", text: error.message });
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: redirectTo() } });
+      if (error) setMsg({ type: "error", text: friendly(error.message, mode) });
+      // With "Confirm email" on, Supabase answers an already-used email with a user that has no identities.
+      else if (data.user && !data.session && data.user.identities?.length === 0) setMsg({ type: "error", text: friendly("already registered", mode) });
       else if (data.session) {
         router.replace(`/onboarding?next=${encodeURIComponent(next)}`);
         router.refresh();
@@ -61,8 +75,27 @@ export function LoginForm({ next }: { next: string }) {
     setBusy(null);
   };
 
+  const tab = (m: "signin" | "signup", label: string) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={mode === m}
+      onClick={() => {
+        setMode(m);
+        setMsg(null);
+      }}
+      className={`flex-1 rounded-lg py-2 text-sm font-semibold ${mode === m ? "bg-electric text-white" : "text-muted hover:text-white"}`}
+    >
+      {label}
+    </button>
+  );
+
   return (
     <div>
+      <div className="flex rounded-xl border border-line p-1 mb-5" role="tablist" aria-label="Sign in or create an account">
+        {tab("signin", "Sign in")}
+        {tab("signup", "Create account")}
+      </div>
       <button onClick={google} disabled={busy !== null} className="btn btn-ghost w-full !bg-white !text-[#1f1f1f] !border-0">
         {busy === "google" ? <Loader2 size={18} className="animate-spin" /> : <GoogleMark />} Continue with Google
       </button>
@@ -90,6 +123,7 @@ export function LoginForm({ next }: { next: string }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          {mode === "signup" && <p className="text-xs text-muted mt-1.5">At least 6 characters.</p>}
         </div>
         {msg && (
           <p className={`text-sm rounded-xl px-3 py-2 ${msg.type === "error" ? "bg-card-2 border border-lilac" : "bg-card-2 border border-gold"}`}>
@@ -98,15 +132,9 @@ export function LoginForm({ next }: { next: string }) {
         )}
         <button className="btn w-full" disabled={busy !== null}>
           {busy === "email" ? <Loader2 size={18} className="animate-spin" /> : <Mail size={18} />}
-          {mode === "signin" ? "Sign in with email" : "Create account"}
+          {mode === "signin" ? "Sign in with email" : "Create account with email"}
         </button>
       </form>
-      <p className="text-sm text-muted text-center mt-5">
-        {mode === "signin" ? "No account yet? " : "Already have an account? "}
-        <button type="button" className="text-lilac font-bold hover:underline" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
-          {mode === "signin" ? "Create one" : "Sign in"}
-        </button>
-      </p>
     </div>
   );
 }

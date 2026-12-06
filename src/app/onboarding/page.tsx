@@ -13,6 +13,7 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   const supabase = await getDb();
   const { data: priv } = await supabase.from("student_private").select("phone").eq("user_id", viewer.userId).maybeSingle();
 
+  const emailName = viewer.email?.split("@")[0] ?? "";
   const suggested =
     p?.username ??
     (p?.display_name ?? "student")
@@ -26,13 +27,15 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
       <Logo />
       <div className="glass w-full max-w-[620px] p-5 sm:p-8 mt-8">
         <h1 className="display text-2xl sm:text-3xl font-bold">Welcome to StudyBuddy</h1>
-        <p className="text-muted mt-1 mb-6">Tell us what you&apos;re studying so we show you the right subjects.</p>
+        <p className="text-muted mt-1 mb-6">Just a few details so we show you the right subjects. It takes a minute.</p>
         <ProfileForm
           next={next.startsWith("/") ? next : "/home"}
           submitLabel="Start learning"
           initial={{
             username: suggested.length >= 3 ? suggested : null,
-            display_name: p?.display_name ?? "Student",
+            // A new account's placeholder name is left blank so the student types their own.
+            // (for email sign-ups that's the start of the email address; a Google name is kept).
+            display_name: p?.onboarded || (p?.display_name && p.display_name !== "Student" && p.display_name !== emailName) ? (p?.display_name ?? "") : "",
             // Ask every new student, even though the database defaults to O/L.
             education_level: p?.onboarded ? p.education_level : null,
             stream: p?.stream ?? null,
