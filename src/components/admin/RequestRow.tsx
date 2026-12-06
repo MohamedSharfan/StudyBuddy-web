@@ -31,7 +31,7 @@ export function RequestRow({ r }: { r: RequestItem }) {
             <span className="font-mono text-xs text-a-muted">{r.student?.student_code}</span>
           </span>
           <span className="block text-xs text-a-muted">
-            Grade {r.student?.grade ?? "–"} · <span title={shortDate(r.created_at, true)}>{relativeTime(r.created_at)}</span>
+            {r.student ? (r.student.grade >= 12 ? "A/L" : "O/L") : "–"} · <span title={shortDate(r.created_at, true)}>{relativeTime(r.created_at)}</span>
           </span>
           {r.message && <span className="mt-1.5 block break-words text-[0.8125rem] text-a-muted">“{r.message}”</span>}
         </span>

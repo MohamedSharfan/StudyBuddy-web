@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { AL_ENABLED } from "./config";
 import { DEFAULT_FREE_CHAPTERS, type PurchaseStatus } from "./premium";
 import { getSettings } from "./settings";
 import { createClient, getAuthUser } from "./supabase/server";
@@ -149,6 +150,8 @@ export function completionSet(viewer: Viewer | null) {
 export function canSeeSubject(viewer: Viewer | null, subject: { level: string; streams?: string[] }) {
   const p = viewer?.profile;
   if (!p || viewer.isAdmin) return true;
+  // While A/L is off, A/L students use the O/L lessons.
+  if (!AL_ENABLED) return subject.level === "O/L";
   if (subject.level !== p.education_level) return false;
   return !subject.streams?.length || (p.stream !== null && subject.streams.includes(p.stream));
 }

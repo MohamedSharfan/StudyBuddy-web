@@ -7,12 +7,25 @@ import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Sign in" };
 
+/** Codes from /auth/callback, in plain words. */
+const ERRORS: Record<string, { text: string; tone: "error" | "info" }> = {
+  confirmed_sign_in: { text: "Your email is confirmed. Sign in below with your email and password.", tone: "info" },
+  link_expired: { text: "That link has expired or was already used. Sign in below, or ask for a new link.", tone: "error" },
+  reset_other_browser: {
+    text: "Please open the reset link on the same phone or computer where you asked for it, or ask for a new link below.",
+    tone: "error",
+  },
+  missing_code: { text: "Sign-in didn't finish. Please try again.", tone: "error" },
+  failed: { text: "Sign-in didn't work. Please try again.", tone: "error" },
+};
+
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; mode?: string }> }) {
   const { next = "/home", error, mode } = await searchParams;
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/home";
   const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (viewer) redirect(safeNext);
   const phoneLogin = settings.auth.phone;
+  const notice = error ? (Object.hasOwn(ERRORS, error) ? ERRORS[error] : ERRORS.failed) : null;
   const premium = safeNext.startsWith("/premium");
 
   return (
@@ -44,9 +57,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                   ? "Sign in, or create a free account. No email? Just use your mobile number."
                   : "Sign in, or create a free account to save your progress. Continue with Google works for both."}
             </p>
-            {error && <p className="mb-4 rounded-xl bg-card-2 border border-lilac px-3 py-2 text-sm">Sign-in didn&apos;t work ({error}). Please try again.</p>}
+            {notice && (
+              <p role={notice.tone === "error" ? "alert" : "status"} className={`mb-4 rounded-xl bg-card-2 border px-3 py-2 text-sm ${notice.tone === "error" ? "border-lilac" : "border-gold"}`}>
+                {notice.text}
+              </p>
+            )}
             {isSupabaseConfigured ? (
-              <LoginForm next={safeNext} initialMode={mode === "signup" ? "signup" : "signin"} phoneLogin={phoneLogin} />
+              <LoginForm next={safeNext} initialMode={mode === "signup" ? "signup" : mode === "forgot" ? "forgot" : "signin"} phoneLogin={phoneLogin} />
             ) : (
               <p className="text-sm rounded-xl bg-card-2 border border-gold p-3">
                 Supabase isn&apos;t configured yet. Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}

@@ -1,12 +1,13 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Check, Loader2 } from "lucide-react";
 import { saveProfile, type FormState } from "@/app/actions";
-import { AL_ENABLED, MEDIUMS, REWARDS_ENABLED } from "@/lib/config";
+import { AL_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { PROVINCES } from "@/lib/gamification";
 import { prettyPhone } from "@/lib/premium";
-import { AL_STREAMS, LEVELS, gradesFor, type Level } from "@/lib/levels";
+import { AL_STREAMS, LEVELS, type Level } from "@/lib/levels";
 
 type Initial = {
   username: string | null;
@@ -44,20 +45,22 @@ function Choice({ name, value, checked, onChange, title, sub }: { name: string; 
 
 export function ProfileForm({ initial, next, full = false, submitLabel = "Save" }: { initial: Initial; next?: string; full?: boolean; submitLabel?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveProfile, {});
-  // Only O/L is open for now: no level question, every student is O/L.
-  const [level, setLevel] = useState<Level | null>(AL_ENABLED ? initial.education_level : "O/L");
+  const router = useRouter();
+  // After a save: open the next page (sign-up) or stay, and refresh so the new name shows everywhere.
+  useEffect(() => {
+    if (!state.ok) return;
+    if (state.next) router.replace(state.next);
+    router.refresh();
+  }, [state, router]);
+  // Only O/L or A/L is asked: no grade or medium (every subject has its own Tamil / English switch).
+  const [level, setLevel] = useState<Level | null>(initial.education_level);
   const [stream, setStream] = useState<string | null>(initial.stream);
-  const [grade, setGrade] = useState<number | null>(initial.grade);
-  const [medium, setMedium] = useState(initial.medium === "Sinhala" || MEDIUMS.some((m) => m.name === initial.medium) ? initial.medium : "Tamil");
-
-  const grades = level ? gradesFor(level) : [];
   const pickLevel = (l: Level) => {
     setLevel(l);
-    if (!gradesFor(l).includes(grade ?? 0)) setGrade(null);
     if (l === "O/L") setStream(null);
   };
-  // Show the rest of the form once the student has told us what they study.
-  const ready = level === "O/L" || (level === "A/L" && Boolean(stream));
+  // A/L streams are only asked once A/L subjects are open.
+  const ready = level === "O/L" || (level === "A/L" && (!AL_ENABLED || Boolean(stream)));
 
   return (
     <form
@@ -71,17 +74,19 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
     >
       {next && <input type="hidden" name="next" value={next} />}
 
-      {!AL_ENABLED && <input type="hidden" name="education_level" value="O/L" />}
-      {AL_ENABLED && (
-        <fieldset>
-          <legend className="font-bold text-lg">Which exam are you preparing for?</legend>
-          <div className="grid grid-cols-2 gap-3 mt-3">
-            {LEVELS.map((l) => (
-              <Choice key={l.id} name="education_level" value={l.id} checked={level === l.id} onChange={() => pickLevel(l.id)} title={l.name} sub={l.blurb} />
-            ))}
-          </div>
-        </fieldset>
-      )}
+      <fieldset>
+        <legend className="font-bold text-lg">Which exam are you studying for?</legend>
+        <div className="grid grid-cols-2 gap-3 mt-3">
+          {LEVELS.map((l) => (
+            <Choice key={l.id} name="education_level" value={l.id} checked={level === l.id} onChange={() => pickLevel(l.id)} title={l.name} sub={l.blurb} />
+          ))}
+        </div>
+        {level === "A/L" && !AL_ENABLED && (
+          <p className="text-sm text-muted mt-3 rounded-xl border border-gold/50 bg-card-2 px-3 py-2">
+            A/L lessons are on the way. Until then you can use every O/L lesson.
+          </p>
+        )}
+      </fieldset>
 
       {AL_ENABLED && level === "A/L" && (
         <fieldset>
@@ -104,24 +109,6 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
 
       {ready && (
         <>
-          <fieldset>
-            <legend className="font-bold text-lg">{AL_ENABLED ? "Grade" : "Your O/L grade"}</legend>
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              {grades.map((g) => (
-                <Choice key={g} name="grade" value={String(g)} checked={grade === g} onChange={() => setGrade(g)} title={`Grade ${g}`} />
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className="font-bold text-lg">Your medium</legend>
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              {[...MEDIUMS.map((m) => m.name as string), ...(initial.medium === "Sinhala" ? ["Sinhala"] : [])].map((m) => (
-                <Choice key={m} name="medium" value={m} checked={medium === m} onChange={() => setMedium(m)} title={m} />
-              ))}
-            </div>
-          </fieldset>
-
           <div className={REWARDS_ENABLED ? "grid sm:grid-cols-2 gap-4" : ""}>
             <div>
               <label className="label" htmlFor="display_name">
@@ -214,7 +201,7 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
           {state.error && <p className="text-sm rounded-xl px-3 py-2 bg-card-2 border border-lilac">{state.error}</p>}
           {state.ok && state.message && <p className="text-sm rounded-xl px-3 py-2 bg-card-2 border border-gold">{state.message}</p>}
 
-          <button className="btn btn-gold w-full sm:w-auto" disabled={pending || !grade}>
+          <button className="btn btn-gold w-full sm:w-auto" disabled={pending || !ready}>
             {pending && <Loader2 size={18} className="animate-spin" />} {submitLabel}
           </button>
         </>

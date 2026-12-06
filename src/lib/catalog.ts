@@ -1,4 +1,5 @@
 import catalogJson from "@/generated/catalog.json";
+import { AL_ENABLED } from "./config";
 
 export type ChapterSummary = {
   id: string;
@@ -53,9 +54,10 @@ export const catalog = catalogJson as unknown as { generatedAt: string; subjects
 
 type StudentLevel = { education_level: string; stream?: string | null; medium?: string } | null | undefined;
 
-/** Every live subject for a student's level (A/L subjects can also be limited to streams), in any medium. */
+/** Every live subject for a student's level (A/L subjects can also be limited to streams), in any medium.
+ *  While A/L is off, A/L students use the O/L lessons. */
 export function subjectsForLevel(profile: StudentLevel) {
-  if (!profile) return catalog.subjects.filter((s) => s.level === "O/L");
+  if (!profile || !AL_ENABLED) return catalog.subjects.filter((s) => s.level === "O/L");
   return catalog.subjects.filter(
     (s) => s.level === profile.education_level && (!s.streams?.length || Boolean(profile.stream && s.streams.includes(profile.stream))),
   );
