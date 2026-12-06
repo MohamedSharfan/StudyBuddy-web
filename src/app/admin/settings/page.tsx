@@ -1,4 +1,6 @@
-import { PremiumPackageForm } from "@/components/admin/PremiumForms";
+import { BankDetailsForm, PremiumPackageForm } from "@/components/admin/PremiumForms";
+import { getBankDetails } from "@/lib/bank";
+import { packageLines } from "@/lib/premium-offer";
 import { AddAdminForm, RemoveAdminButton, SettingsForm } from "@/components/admin/SettingsForms";
 import { catalog } from "@/lib/catalog";
 import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
@@ -22,7 +24,12 @@ function Section({ title, description, children }: { title: string; description:
 
 export default async function AdminSettings() {
   const supabase = await getDb();
-  const [settings, viewer, { data: admins }] = await Promise.all([getSettings(), getViewer(), supabase.from("admin_users").select("user_id, created_at")]);
+  const [settings, viewer, { data: admins }, bank] = await Promise.all([
+    getSettings(),
+    getViewer(),
+    supabase.from("admin_users").select("user_id, created_at"),
+    getBankDetails(supabase),
+  ]);
   const ids = (admins ?? []).map((a) => a.user_id);
   const [{ data: people }, { data: emails }] = ids.length
     ? await Promise.all([
@@ -38,7 +45,7 @@ export default async function AdminSettings() {
       <div className="max-w-5xl">
         <Section
           title="Premium package"
-          description="What StudyBuddy Premium costs, what it unlocks and until when. While Premium is off the whole website stays free. Bank details are never shown on the website: send them on WhatsApp."
+          description="What StudyBuddy Premium costs, what it unlocks and until when. While Premium is off the whole website stays free."
         >
           <PremiumPackageForm
             pkg={settings.premium}
@@ -52,6 +59,13 @@ export default async function AdminSettings() {
                 chapters: s.grades.map((g) => `Grade ${g.grade}: ${g.chapters.length} chapters`).join(" · "),
               }))}
           />
+        </Section>
+
+        <Section
+          title="Bank details"
+          description="Where students pay for Premium. They fill in the payment message you copy from the Premium pages and send on WhatsApp. Only admins can see them: they're never shown on the website."
+        >
+          <BankDetailsForm bank={bank} pkg={settings.premium} subjectsLine={packageLines(settings.premium).subjects} />
         </Section>
 
         <Section title="Contact and announcement" description="Students' Premium WhatsApp messages go to this number. The announcement shows as a banner across the student app.">

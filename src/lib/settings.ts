@@ -34,7 +34,8 @@ export const getSettings = unstable_cache(
     if (!isSupabaseConfigured) return DEFAULTS;
     const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
     const [{ data }, { data: subjects }] = await Promise.all([
-      supabase.from("site_settings").select("key, value"),
+      // 'payment' (the bank details) is for admins only: see lib/bank.ts.
+      supabase.from("site_settings").select("key, value").neq("key", "payment"),
       supabase.from("subjects").select("id, free_chapters"),
     ]);
     const out = structuredClone(DEFAULTS);

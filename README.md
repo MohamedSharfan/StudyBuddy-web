@@ -2,7 +2,7 @@
 
 The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **English** medium). More O/L subjects and the A/L streams come next.
 
-- At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
+- At sign-up, students only choose **O/L or A/L** (no grade or medium question; the medium they picked on the start screen is kept). Until A/L lessons launch (`AL_ENABLED` in `src/lib/config.ts`), A/L students use every O/L lesson and see a short "A/L lessons are on the way" note. When A/L is switched on, A/L students also pick their **stream**.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
 - Chapter list with progress for each step, and a chart of how often each chapter came up in past papers, so students know what to revise first
 - Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app. *Switched off for now (`REWARDS_ENABLED` and `RANKS_ENABLED` in `src/lib/config.ts`): students just study, and chapter progress is still saved.*
@@ -41,6 +41,9 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 7. [`20261204000007_maths_tamil.sql`](supabase/migrations/20261204000007_maths_tamil.sql): adds O/L Mathematics (Tamil medium)
 8. [`20261205000008_science_english.sql`](supabase/migrations/20261205000008_science_english.sql): adds O/L Science (English medium)
 9. [`20261206000009_premium.sql`](supabase/migrations/20261206000009_premium.sql): StudyBuddy Premium (package setting, purchases, audit log, expiring unlocks, free chapters per subject). Premium starts **off**
+10. [`20261206000010_live_students.sql`](supabase/migrations/20261206000010_live_students.sql): names and details of signed-in students online now (Admin → Analytics). Optional: without it the admin pages read them another way
+11. [`20261206000011_level_only_signup.sql`](supabase/migrations/20261206000011_level_only_signup.sql): lets A/L students sign up without a stream (sign-up only asks O/L or A/L)
+12. [`20261206000012_private_bank_details.sql`](supabase/migrations/20261206000012_private_bank_details.sql): keeps the bank details (Admin → Settings → Bank details) readable by admins only. **Run it before you type the bank details**
 
 All files are safe to run more than once.
 
@@ -69,7 +72,11 @@ In Supabase → **Authentication**:
    - Site URL: your live domain, e.g. `https://studybuddy.lk`
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR_DOMAIN/auth/callback`
 
+**Email accounts.** When **Confirm email** is on (Providers → Email), a new student gets a confirmation email; the sign-in page tells them to check their spam folder and has a **Send the email again** button. Opening the link signs them in (or, if they open it in another browser or the email app, tells them their email is confirmed and to sign in). **Forgot password?** on the sign-in page emails a reset link that opens `/reset-password`, where they choose a new password. Old or already used links explain what happened and offer a new one. Supabase waits 60 seconds between emails to the same address, and its built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
+
 ### Sign in with a mobile number (SMS code)
+
+*Not used for now: the tick stays off, so the sign-in page shows only Google and email.*
 
 Many O/L students have no email, so they can sign up and sign in with their mobile number instead. They type
 `07X XXX XXXX`, get a 6-digit code by SMS and type it in. The first code creates the account, and later codes
@@ -226,7 +233,7 @@ Locked chapters are never sent to the browser. The server checks access before i
 **Admin → Analytics** shows who uses the website. It needs migration `20261201000005_visitor_analytics.sql`.
 
 - **Real time**: visitors online now, pages being viewed, each live visitor's city, device, current page and time on site, and page views per minute. It refreshes every 10 seconds.
-- **Students online now** (in Real time, and on the Overview page): every signed-in student with the website open, by name, with their grade, medium, mobile number (tap it to open WhatsApp), email, Premium status, the page they're on and how long they've been on the site. Visitors who aren't signed in show as guests. A student's own admin page says "Online now" or "Last seen …". This needs migration `20261206000010_live_students.sql` (run it after the Premium migration).
+- **Students online now** (in Real time, and on the Overview page): every signed-in student with the website open, by name, with O/L or A/L, their mobile number (tap it to open WhatsApp), email, Premium status, the page they're on and how long they've been on the site. Visitors who aren't signed in show as guests. A student's own admin page says "Online now" or "Last seen …". Migration `20261206000010_live_students.sql` (run it after the Premium migration) makes this faster; without it the names still show.
 - **For a date range** (today, 7, 30 or 90 days, 12 months): visitors, visits, page views, average visit length, returning visitors and bounce rate, each compared with the period before. Also visitors per day, busiest hours and days, most viewed pages, where visitors come from, countries, cities, medium, devices, browsers, visit length and how often visitors come back.
 - **Latest visits**: open a visit to see every page the visitor opened and how long they stayed on each one.
 
@@ -239,8 +246,9 @@ Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share lin
 **Switching it on** (once): run migration 9, then in **Admin → Settings**:
 
 1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
-2. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
-3. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.
+2. **Bank details** (run migration 12 first): bank, account name, account number and branch. Only admins can see them. They fill in the payment message you copy on the Premium pages.
+3. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
+4. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.
 
 In Supabase → Authentication, enable **Google** and add the redirect URLs (section 2). Turning off **Confirm email** (Providers → Email) lets students who sign up with email continue straight away.
 
@@ -249,7 +257,7 @@ In Supabase → Authentication, enable **Google** and add the redirect URLs (sec
 1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
 2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
 3. **Message the tutor on WhatsApp** opens a ready-made message with their name, mobile number and email. There are no codes to copy, and opening WhatsApp unlocks nothing.
-4. You send the payment details on WhatsApp (copy the quick reply on **Admin → Premium**; bank details are never on the website).
+4. You send the payment details on WhatsApp: press **Copy** on the payment message (on **Admin → Premium** and on each student's Premium page). It has the price, subjects, access date and your bank details from Settings. Students never see the bank details on the website.
 5. When they have paid, open **Admin → Premium** (students who asked are at the top, and on the Overview), search their name, mobile number or email and press **Unlock**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the "unlocked" message from the same page with one tap.
 
 On **Admin → Premium** you can also change one student's access date or everyone's at once, lock a student again, and add notes. Everything is written to the student's history.

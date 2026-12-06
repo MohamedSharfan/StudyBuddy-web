@@ -24,7 +24,8 @@ export function duration(secs: number) {
 const whatsapp = (phone: string) => `https://wa.me/${phone.replace(/[^\d]/g, "").replace(/^0/, "94")}`;
 
 function gradeLine(s: Student) {
-  return [s.grade ? `Grade ${s.grade}` : null, s.student_medium ? `${s.student_medium} medium` : null].filter(Boolean).join(" · ");
+  // Students are asked only O/L or A/L now (grade 12/13 means A/L).
+  return s.grade ? `${s.grade >= 12 ? "A/L" : "O/L"} student` : "";
 }
 
 /** Signed-in students with the website open now: who they are, how to reach them, and what they're looking at. */

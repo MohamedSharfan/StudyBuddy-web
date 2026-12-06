@@ -61,7 +61,7 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
             <div className="min-w-0 flex-1">
               <h2 className="break-words text-lg font-semibold">{s.display_name}</h2>
               <p className="mt-0.5 text-[0.8125rem] text-a-muted">
-                Grade {s.grade}
+                {s.grade >= 12 ? "A/L" : "O/L"} student
                 {s.username && ` · @${s.username}`}
                 {s.province && ` · ${s.province}`}
               </p>

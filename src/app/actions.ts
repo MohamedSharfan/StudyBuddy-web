@@ -1,13 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { parseChapterId } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
 import { isRightAnswer } from "@/lib/maths-check";
 import { PROVINCES, type CompletionKind } from "@/lib/gamification";
-import { getStream, gradesFor, isLevel } from "@/lib/levels";
-import { AL_ENABLED } from "@/lib/config";
+import { getStream, gradesFor, isLevel, type Level } from "@/lib/levels";
+import { AL_ENABLED, MEDIUM_COOKIE, mediumFromCode } from "@/lib/config";
 import { normalizePhone } from "@/lib/premium";
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 
@@ -101,7 +101,7 @@ function cleanUsername(v: FormDataEntryValue | null) {
     .replace(/^@/, "");
 }
 
-export type FormState = { error?: string; ok?: boolean; message?: string; at?: number };
+export type FormState = { error?: string; ok?: boolean; message?: string; at?: number; /** Page to open after saving (the form opens it). */ next?: string };
 
 export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
   const supabase = await createClient();
@@ -112,12 +112,10 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   const autoUsername = form.get("auto_username") === "1";
   let username = cleanUsername(form.get("username"));
   const displayName = String(form.get("display_name") ?? "").trim();
-  // Only O/L is open for now: every student is O/L, whatever the form sends.
-  const level = AL_ENABLED ? form.get("education_level") : "O/L";
-  const stream = level === "A/L" ? String(form.get("stream") ?? "") : null;
-  const grade = Number(form.get("grade") ?? 0);
+  const level = form.get("education_level");
+  // A/L streams are only asked once A/L subjects are open.
+  const stream = level === "A/L" && AL_ENABLED ? String(form.get("stream") ?? "") : null;
   const province = String(form.get("province") ?? "");
-  const medium = String(form.get("medium") ?? "Tamil");
   const bio = String(form.get("bio") ?? "").trim();
   const headline = String(form.get("headline") ?? "").trim();
   const phone = String(form.get("phone") ?? "").trim();
@@ -136,12 +134,20 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   if (autoUsername && !/^[a-z0-9_]{3,20}$/.test(username)) username = makeUsername();
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return { error: "Username: 3–20 letters, numbers or _" };
   if (!isLevel(level)) return { error: "Choose O/L or A/L." };
-  if (level === "A/L" && !getStream(stream)) return { error: "Choose your A/L stream." };
-  if (!gradesFor(level).includes(grade)) return { error: "Choose your grade." };
+  if (level === "A/L" && AL_ENABLED && !getStream(stream)) return { error: "Choose your A/L stream." };
   if (province && !PROVINCES.includes(province as (typeof PROVINCES)[number])) return { error: "Choose a province." };
   const mobile = normalizePhone(phone);
   if (!phone) return { error: "Please enter a mobile number (a parent's number is fine)." };
   if (!mobile) return { error: "That mobile number looks wrong. Use 07X XXX XXXX, or +country code for a number outside Sri Lanka." };
+
+  // Grade and medium aren't asked: keep the grade if it fits the level (else its first grade), and take the medium
+  // picked on the start screen (every subject also has its own Tamil / English switch).
+  const { data: current } = await supabase.from("profiles").select("grade").eq("id", user.id).maybeSingle();
+  const gradeFor = (l: Level) => (gradesFor(l).includes(current?.grade ?? 0) ? current!.grade : gradesFor(l)[0]);
+  const picked = mediumFromCode((await cookies()).get(MEDIUM_COOKIE)?.value)?.name;
+  const formMedium = form.get("medium");
+  const medium = typeof formMedium === "string" && formMedium ? formMedium : picked;
+  let saveLevel: Level = level;
 
   const update = () =>
     supabase
@@ -149,11 +155,11 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
       .update({
         username,
         display_name: displayName.slice(0, 60),
-        education_level: level,
-        stream,
-        grade,
+        education_level: saveLevel,
+        stream: saveLevel === "A/L" ? stream : null,
+        grade: gradeFor(saveLevel),
         province: province || null,
-        medium,
+        ...(medium ? { medium } : {}),
         // Headline and bio are only on the form while public profiles are on: keep what's there otherwise.
         ...(form.has("bio") ? { bio: bio.slice(0, 280) } : {}),
         ...(form.has("headline") ? { headline: headline.slice(0, 80) } : {}),
@@ -162,6 +168,13 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
       })
       .eq("id", user.id);
   let { error } = await update();
+  // Before migration 20261206000011 the database only takes A/L students with a stream: save them as O/L
+  // for now (they use the O/L lessons anyway) rather than stop them signing up.
+  if (error?.code === "23514" && saveLevel === "A/L" && !stream) {
+    console.warn("A/L without a stream was refused: run migration 20261206000011_level_only_signup.sql");
+    saveLevel = "O/L";
+    ({ error } = await update());
+  }
   // A made-up username can clash with someone else's: try a few others.
   for (let i = 0; autoUsername && error?.code === "23505" && i < 5; i++) {
     username = makeUsername();
@@ -174,9 +187,9 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   }
   await supabase.from("student_private").update({ phone: mobile }).eq("user_id", user.id);
 
-  revalidatePath("/", "layout");
-  if (next) redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/home");
-  return { ok: true, message: "Profile saved" };
+  // No revalidatePath() or redirect() here: in this action they could leave the browser spinning forever after the
+  // save went through. The form refreshes the page and opens `next` itself.
+  return { ok: true, message: "Profile saved", at: Date.now(), ...(next ? { next: next.startsWith("/") && !next.startsWith("//") ? next : "/home" } : {}) };
 }
 
 // ─────────── connections ───────────

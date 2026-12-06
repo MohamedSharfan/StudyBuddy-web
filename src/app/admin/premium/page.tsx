@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Crown, Search, Settings } from "lucide-react
 import { BulkExpiryForm, CopyBlock } from "@/components/admin/PremiumForms";
 import { Avatar, Card, EmptyState, fmt, PageHeader, PremiumBadge, premiumStatusOf, StatCard, shortDate } from "@/components/admin/ui";
 import type { AdminPremiumRow, AdminPremiumStats } from "@/lib/admin-types";
-import { activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees } from "@/lib/premium";
+import { activationReply, hasBankDetails, lastDay, longDate, paymentReply, prettyPhone, rupees } from "@/lib/premium";
+import { getBankDetails } from "@/lib/bank";
 import { packageLines } from "@/lib/premium-offer";
 import { canonicalUrl } from "@/lib/seo";
 import { getDb } from "@/lib/session";
@@ -42,7 +43,7 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
   const supabase = await getDb();
   const settings = await getSettings();
   const pkg = settings.premium;
-  const [{ data, error }, { data: statsRaw }] = await Promise.all([
+  const [{ data, error }, { data: statsRaw }, bank] = await Promise.all([
     supabase.rpc("admin_premium_list", {
       p_search: q,
       p_payment: payment,
@@ -53,6 +54,7 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
       p_offset: (pageNum - 1) * PAGE,
     }),
     supabase.rpc("admin_premium_stats"),
+    getBankDetails(supabase),
   ]);
   const rows = (data ?? []) as AdminPremiumRow[];
   const stats = (statsRaw ?? { requested: 0, pending: 0, active: 0, expired: 0, revoked: 0, revenue: 0 }) as AdminPremiumStats;
@@ -220,9 +222,13 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
       </Card>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <Card title="WhatsApp quick replies" description="Save these as quick replies in WhatsApp Business. Type your bank details there: they are never shown on the website.">
+        <Card title="WhatsApp quick replies" description="Copy these into WhatsApp, or save them as quick replies in WhatsApp Business.">
           <div className="space-y-3">
-            <CopyBlock title="1. Payment details" text={paymentReply(pkg, lines.subjects)} />
+            <CopyBlock
+              title="1. Payment details"
+              text={paymentReply(pkg, lines.subjects, bank)}
+              hint={hasBankDetails(bank) ? "Your bank details from Settings are filled in." : "Add your bank details in Settings → Bank details to fill them in here."}
+            />
             <CopyBlock title="2. Unlocked" text={activationReply(pkg, lines.subjects, until, canonicalUrl("/").replace(/\/$/, ""))} hint="Each student's page has this message ready to send with one tap." />
           </div>
         </Card>

@@ -5,7 +5,8 @@ import { ActivateForm, CopyBlock, ExpiryForm, NoteForm, RevokeForm } from "@/com
 import { Avatar, Card, EmptyState, PageHeader, PremiumBadge, premiumStatusOf, shortDate } from "@/components/admin/ui";
 import type { AdminPremiumEvent, AdminPremiumRow, AdminPurchase } from "@/lib/admin-types";
 import { getSubject } from "@/lib/catalog";
-import { ACCESS_LABEL, activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees, waLink } from "@/lib/premium";
+import { ACCESS_LABEL, activationReply, hasBankDetails, lastDay, longDate, paymentReply, prettyPhone, rupees, waLink } from "@/lib/premium";
+import { getBankDetails } from "@/lib/bank";
 import { describeEvent, lastDayInput } from "@/lib/premium-admin";
 import { packageLines } from "@/lib/premium-offer";
 import { canonicalUrl } from "@/lib/seo";
@@ -48,7 +49,9 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
   const phoneDigits = (r.phone ?? "").replace(/[^\d]/g, "");
   const activeNow = r.access_status === "active";
   const waActivated = phoneDigits ? waLink(phoneDigits, activationReply(pkg, lines.subjects, untilLabel, site)) : null;
-  const waPayment = phoneDigits ? waLink(phoneDigits, paymentReply(pkg, lines.subjects)) : null;
+  const bank = await getBankDetails(supabase);
+  const payment = paymentReply(pkg, lines.subjects, bank);
+  const waPayment = phoneDigits ? waLink(phoneDigits, payment) : null;
   const subjects = (purchase?.subjects ?? pkg.subjects).map((id) => {
     const s = getSubject(id);
     return s ? `${s.name} (${s.medium})` : id;
@@ -139,7 +142,11 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
               ) : (
                 <p className="text-[0.8125rem] text-a-muted">No mobile number yet.</p>
               )}
-              {!activeNow && <CopyBlock title="Payment details" text={paymentReply(pkg, lines.subjects)} hint="Fill in the bank details in WhatsApp before sending." />}
+              {!activeNow && <CopyBlock
+                  title="Payment details"
+                  text={payment}
+                  hint={hasBankDetails(bank) ? "Your bank details from Settings are filled in." : "Add your bank details in Settings → Bank details to fill them in here."}
+                />}
               {activeNow && <CopyBlock title="Unlocked" text={activationReply(pkg, lines.subjects, untilLabel, site)} />}
             </div>
           </Card>

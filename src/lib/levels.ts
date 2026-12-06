@@ -80,8 +80,8 @@ export function getStream(id: string | null | undefined) {
   return AL_STREAMS.find((s) => s.id === id) ?? null;
 }
 
-/** "O/L · Grade 10" or "A/L · Commerce · Grade 12" */
-export function levelLabel(p: { education_level: string; stream?: string | null; grade: number }) {
+/** "O/L" or "A/L · Commerce" (the grade isn't asked any more). */
+export function levelLabel(p: { education_level: string; stream?: string | null }) {
   const stream = p.education_level === "A/L" ? getStream(p.stream)?.name : null;
-  return [p.education_level, stream, `Grade ${p.grade}`].filter(Boolean).join(" · ");
+  return [p.education_level, stream].filter(Boolean).join(" · ");
 }

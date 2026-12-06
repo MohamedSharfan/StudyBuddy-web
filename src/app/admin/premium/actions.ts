@@ -126,3 +126,23 @@ export async function savePremiumPackage(_: PremiumFormState, form: FormData): P
     return { error: (e as Error).message };
   }
 }
+
+/** Bank details for the payment message (Admin → Settings). Only admins can read them back. */
+export async function saveBankDetails(_: PremiumFormState, form: FormData): Promise<PremiumFormState> {
+  try {
+    const supabase = await adminClient();
+    const value = {
+      bank: text(form.get("bank"), 80),
+      account_name: text(form.get("account_name"), 80),
+      account_number: text(form.get("account_number"), 40),
+      branch: text(form.get("branch"), 80),
+    };
+    const filled = [value.bank, value.account_name, value.account_number].filter(Boolean).length;
+    if (filled > 0 && filled < 3) return { error: "Fill in the bank, the account name and the account number (the branch is optional)." };
+    const { error } = await supabase.from("site_settings").upsert({ key: "payment", value, updated_at: new Date().toISOString() });
+    if (error) return { error: error.message };
+    return { ok: true, message: filled ? "Bank details saved" : "Bank details removed", at: Date.now() };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+}

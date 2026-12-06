@@ -138,9 +138,22 @@ export function prettyPhone(p: string | null | undefined) {
   return m ? `+94 ${m[1]} ${m[2]} ${m[3]}` : p;
 }
 
-/** The two WhatsApp Business replies the admin sends (bank details are typed in WhatsApp, never on the website). */
-export function paymentReply(pkg: PremiumPackage, subjectsLine: string) {
+/** Where students pay. Saved in Admin → Settings and only ever shown to admins (never on a student page). */
+export type BankDetails = { bank: string; account_name: string; account_number: string; branch: string };
+
+export const EMPTY_BANK: BankDetails = { bank: "", account_name: "", account_number: "", branch: "" };
+
+export function hasBankDetails(b: BankDetails | null | undefined): b is BankDetails {
+  return Boolean(b && b.bank && b.account_name && b.account_number);
+}
+
+/** The two WhatsApp Business replies the admin sends. The bank details come from Admin → Settings. */
+export function paymentReply(pkg: PremiumPackage, subjectsLine: string, bank?: BankDetails | null) {
   const until = longDate(pkg.expires_on) ?? "[Expiry Date]";
+  const b = hasBankDetails(bank) ? bank : null;
+  const bankLines = b
+    ? [`Bank: *${b.bank}*`, "", `Account Name: *${b.account_name}*`, "", `Account Number: *${b.account_number}*`, "", ...(b.branch ? [`Branch: ${b.branch}`, ""] : [])]
+    : ["Bank: [Bank Name]", "", "Account Name: [Account Holder Name]", "", "Account Number: [Account Number]", "", "Branch: [Branch, if applicable]", ""];
   return [
     "Welcome to StudyBuddy! 💜",
     "",
@@ -150,14 +163,7 @@ export function paymentReply(pkg: PremiumPackage, subjectsLine: string) {
     "",
     "*Payment Details*",
     "",
-    "Bank: [Bank Name]",
-    "",
-    "Account Name: [Account Holder Name]",
-    "",
-    "Account Number: [Account Number]",
-    "",
-    "Branch: [Branch, if applicable]",
-    "",
+    ...bankLines,
     `Amount: ${rupees(pkg.price)}`,
     "",
     "After completing the payment, please send us your payment receipt.",

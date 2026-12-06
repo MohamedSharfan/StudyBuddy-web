@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useTransition } from "react";
 import { CircleAlert, CircleCheck, Loader2 } from "lucide-react";
 import { adminAddAdmin, adminRemoveAdmin, adminSaveSettings, type FormState } from "@/app/actions";
 import type { SiteSettings } from "@/lib/settings";
@@ -29,7 +29,14 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
     if (state.at) void refresh({ settings: true });
   }, [state.at, refresh]);
   return (
-    <form action={action}>
+    // Submitted by hand so a refused save keeps what was typed (React resets forms that use action={…}).
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+    >
       <div className="space-y-4 p-4 sm:p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

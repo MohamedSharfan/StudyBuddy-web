@@ -38,7 +38,7 @@ export function ProfileHeader({ p, actions }: { p: PublicProfile; actions?: Reac
               </span>
             )}
             <span className="chip">
-              {p.grade >= 12 ? "A/L" : "O/L"} · Grade {p.grade}
+              {p.grade >= 12 ? "A/L" : "O/L"}
             </span>
             {p.province && (
               <span className="chip">

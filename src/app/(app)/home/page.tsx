@@ -3,7 +3,7 @@ import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, subjectsFor } from "@/lib/catalog";
-import { RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
+import { AL_ENABLED, RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { nextRank, rankFor } from "@/lib/gamification";
 import { OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { STEP_KINDS, STEP_LABELS, chapterSteps, isChapterOpen, nextChapter, subjectProgress } from "@/lib/progress";
@@ -25,7 +25,9 @@ export default async function Home() {
   const today = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Colombo" }).format(new Date());
   const firstName = p.display_name.split(" ")[0];
   const stream = getStream(p.stream);
-  const comingSoon = p.education_level === "A/L" ? (stream?.subjects ?? []) : OL_UPCOMING;
+  const comingSoon = AL_ENABLED && p.education_level === "A/L" ? (stream?.subjects ?? []) : OL_UPCOMING;
+  // A/L students use the O/L lessons until A/L opens.
+  const alWaiting = !AL_ENABLED && p.education_level === "A/L";
 
   const chaptersDone = subjects.reduce((n, s) => n + subjectProgress(s, done).completedChapters, 0);
   const stats = !REWARDS_ENABLED ? (
@@ -138,6 +140,11 @@ export default async function Home() {
   return (
     <div className="space-y-5">
       {header}
+      {alWaiting && (
+        <p className="glass !border-gold/50 px-4 py-3 text-sm">
+          <b>A/L lessons are on the way.</b> <span className="text-muted">Until then you can use every O/L lesson below.</span>
+        </p>
+      )}
 
       <section className="grid lg:grid-cols-[1.4fr_1fr] gap-5">
         <div className="glass p-5 sm:p-7">

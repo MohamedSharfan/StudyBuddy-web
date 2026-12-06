@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { useAdminRefresh } from "./useAdminRefresh";
 import { Check, CircleAlert, CircleCheck, Copy, Loader2 } from "lucide-react";
-import { premiumAction, premiumBulkExpiry, savePremiumPackage, type PremiumFormState } from "@/app/admin/premium/actions";
-import type { PremiumPackage } from "@/lib/premium";
+import { premiumAction, premiumBulkExpiry, saveBankDetails, savePremiumPackage, type PremiumFormState } from "@/app/admin/premium/actions";
+import { paymentReply, type BankDetails, type PremiumPackage } from "@/lib/premium";
 
 /** After a successful save, re-render the page with the new data (the actions don't revalidate paths). */
 function useRefreshOnSuccess(state: PremiumFormState, settings = false) {
@@ -168,7 +168,15 @@ export function PremiumPackageForm({ pkg, subjects, phoneLogin }: { pkg: Premium
   const [state, action, pending] = useActionState<PremiumFormState, FormData>(savePremiumPackage, {});
   useRefreshOnSuccess(state, true);
   return (
-    <form action={action}>
+    // Submitted by hand so a refused save (e.g. no expiry date) keeps every change typed (React resets
+    // forms that use action={…}).
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+    >
       <div className="space-y-5 p-4 sm:p-5">
         <div className="rounded-lg border border-a-border bg-a-subtle p-3">
           <Check2 name="enabled" defaultChecked={pkg.enabled}>
@@ -294,6 +302,51 @@ export function PremiumPackageForm({ pkg, subjects, phoneLogin }: { pkg: Premium
       <div className="flex justify-end rounded-b-xl border-t border-a-border bg-a-subtle px-4 py-3 sm:px-5">
         <Submit pending={pending}>Save Premium package</Submit>
       </div>
+    </form>
+  );
+}
+
+/** Admin → Settings: where students pay. Fills in the payment message on the Premium pages. */
+export function BankDetailsForm({ bank, pkg, subjectsLine }: { bank: BankDetails; pkg: PremiumPackage; subjectsLine: string }) {
+  const [state, action, pending] = useActionState<PremiumFormState, FormData>(saveBankDetails, {});
+  useRefreshOnSuccess(state);
+  const [draft, setDraft] = useState(bank);
+  const field = (name: keyof BankDetails, label: string, placeholder: string, optional = false) => (
+    <div>
+      <label className="a-label" htmlFor={`bank-${name}`}>
+        {label} {optional && <span className="font-normal text-a-faint">(optional)</span>}
+      </label>
+      <input
+        id={`bank-${name}`}
+        name={name}
+        value={draft[name]}
+        placeholder={placeholder}
+        className="a-input"
+        maxLength={name === "account_number" ? 40 : 80}
+        autoComplete="off"
+        // Controlled, so a refused save (React resets forms after each submit) keeps what was typed.
+        onChange={(e) => setDraft((d) => ({ ...d, [name]: e.target.value }))}
+      />
+    </div>
+  );
+  return (
+    <form action={action} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {field("bank", "Bank", "e.g. Bank of Ceylon")}
+        {field("account_name", "Account name", "Name on the account")}
+        {field("account_number", "Account number", "Account number")}
+        {field("branch", "Branch", "e.g. Kandy", true)}
+      </div>
+      <CopyBlock
+        title="Payment message (preview)"
+        text={paymentReply(pkg, subjectsLine, {
+          bank: draft.bank.trim(),
+          account_name: draft.account_name.trim(),
+          account_number: draft.account_number.trim(),
+          branch: draft.branch.trim(),
+        })} hint="The same message, ready to copy, is on the Premium page and on each student's page." />
+      <Status state={state} />
+      <Submit pending={pending}>Save bank details</Submit>
     </form>
   );
 }

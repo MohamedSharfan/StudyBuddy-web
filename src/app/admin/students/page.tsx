@@ -92,7 +92,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                   <tr>
                     <th>Student</th>
                     <th>Contact</th>
-                    <th>Grade</th>
+                    <th>Exam</th>
                     <th className="num">Activities</th>
                     {REWARDS_ENABLED && <th className="num">Coins</th>}
                     <th>Joined</th>
@@ -118,7 +118,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                         <span className="block text-xs text-a-muted">{r.phone ?? "No phone"}</span>
                       </td>
                       <td className="whitespace-nowrap">
-                        {r.grade}
+                        {r.grade >= 12 ? "A/L" : "O/L"}
                         {r.province && <span className="block text-xs text-a-muted">{r.province}</span>}
                       </td>
                       <td className="num">
@@ -148,7 +148,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                         {r.is_admin && <ShieldCheck size={13} className="shrink-0 text-a-accent" aria-label="Admin" />}
                       </span>
                       <span className="block truncate text-xs text-a-muted">
-                        {r.phone || r.email || "No contact"} · Grade {r.grade}
+                        {r.phone || r.email || "No contact"} · {r.grade >= 12 ? "A/L" : "O/L"}
                       </span>
                       <span className="mt-1.5 block">
                         <Access r={r} />

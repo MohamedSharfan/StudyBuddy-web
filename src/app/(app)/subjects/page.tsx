@@ -4,7 +4,7 @@ import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { formulaNames, subjectGroups, subjectTotals } from "@/lib/catalog";
-import { MEDIUMS } from "@/lib/config";
+import { AL_ENABLED, MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
 import { subjectProgress } from "@/lib/progress";
@@ -28,7 +28,9 @@ export default async function Subjects() {
   // Every subject once, whatever the medium: the card opens it in the student's medium when there is one,
   // and the subject page has the Tamil / English switch.
   const groups = subjectGroups(p, p?.medium);
-  const isAL = p?.education_level === "A/L";
+  const isAL = AL_ENABLED && p?.education_level === "A/L";
+  // A/L students use the O/L lessons until A/L opens.
+  const alWaiting = !AL_ENABLED && tracked && p?.education_level === "A/L";
   const comingSoon = isAL ? (getStream(p?.stream)?.subjects ?? []) : OL_UPCOMING;
   const cards = await Promise.all(groups.map(async (g) => ({ ...g, access: await subjectAccess(viewer, g.main.id) })));
 
@@ -36,8 +38,14 @@ export default async function Subjects() {
     <div className="space-y-6">
       <div>
         <h1 className="display text-3xl font-bold">Subjects</h1>
-        <p className="text-muted mt-1">{tracked && viewer?.profile ? levelLabel(viewer.profile) : "O/L · Grade 10 & 11 · Tamil & English medium"}</p>
+        <p className="text-muted mt-1">{AL_ENABLED && tracked && viewer?.profile ? levelLabel(viewer.profile) : "O/L · Grade 10 & 11 · Tamil & English medium"}</p>
       </div>
+
+      {alWaiting && (
+        <p className="glass !border-gold/50 px-4 py-3 text-sm">
+          <b>A/L lessons are on the way.</b> <span className="text-muted">Until then you can use every O/L lesson.</span>
+        </p>
+      )}
 
       <div className="space-y-2">
         <FreeOffer />
