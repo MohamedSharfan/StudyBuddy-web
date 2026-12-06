@@ -7,6 +7,7 @@ import { loadChapter } from "@/lib/content";
 import { isRightAnswer } from "@/lib/maths-check";
 import { PROVINCES, type CompletionKind } from "@/lib/gamification";
 import { getStream, gradesFor, isLevel } from "@/lib/levels";
+import { AL_ENABLED } from "@/lib/config";
 import { normalizePhone } from "@/lib/premium";
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 
@@ -108,9 +109,11 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   const user = await getAuthUser(supabase);
   if (!user) return { error: "Please sign in again." };
 
-  const username = cleanUsername(form.get("username"));
+  const autoUsername = form.get("auto_username") === "1";
+  let username = cleanUsername(form.get("username"));
   const displayName = String(form.get("display_name") ?? "").trim();
-  const level = form.get("education_level");
+  // Only O/L is open for now: every student is O/L, whatever the form sends.
+  const level = AL_ENABLED ? form.get("education_level") : "O/L";
   const stream = level === "A/L" ? String(form.get("stream") ?? "") : null;
   const grade = Number(form.get("grade") ?? 0);
   const province = String(form.get("province") ?? "");
@@ -120,8 +123,18 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   const phone = String(form.get("phone") ?? "").trim();
   const next = String(form.get("next") ?? "");
 
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) return { error: "Username: 3–20 letters, numbers or _" };
   if (!displayName) return { error: "Please enter your name." };
+  // Usernames are only chosen while public profiles are on; otherwise one is made from the name.
+  const makeUsername = () =>
+    `${
+      displayName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 12) || "student"
+    }${Math.floor(1000 + Math.random() * 9000)}`;
+  if (autoUsername && !/^[a-z0-9_]{3,20}$/.test(username)) username = makeUsername();
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) return { error: "Username: 3–20 letters, numbers or _" };
   if (!isLevel(level)) return { error: "Choose O/L or A/L." };
   if (level === "A/L" && !getStream(stream)) return { error: "Choose your A/L stream." };
   if (!gradesFor(level).includes(grade)) return { error: "Choose your grade." };
@@ -130,22 +143,30 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   if (!phone) return { error: "Please enter a mobile number (a parent's number is fine)." };
   if (!mobile) return { error: "That mobile number looks wrong. Use 07X XXX XXXX, or +country code for a number outside Sri Lanka." };
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({
-      username,
-      display_name: displayName.slice(0, 60),
-      education_level: level,
-      stream,
-      grade,
-      province: province || null,
-      medium,
-      bio: bio.slice(0, 280),
-      headline: headline.slice(0, 80),
-      onboarded: true,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", user.id);
+  const update = () =>
+    supabase
+      .from("profiles")
+      .update({
+        username,
+        display_name: displayName.slice(0, 60),
+        education_level: level,
+        stream,
+        grade,
+        province: province || null,
+        medium,
+        // Headline and bio are only on the form while public profiles are on: keep what's there otherwise.
+        ...(form.has("bio") ? { bio: bio.slice(0, 280) } : {}),
+        ...(form.has("headline") ? { headline: headline.slice(0, 80) } : {}),
+        onboarded: true,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", user.id);
+  let { error } = await update();
+  // A made-up username can clash with someone else's: try a few others.
+  for (let i = 0; autoUsername && error?.code === "23505" && i < 5; i++) {
+    username = makeUsername();
+    ({ error } = await update());
+  }
   if (error) {
     if (error.code === "23505") return { error: "That username is taken — try another." };
     if (error.message.includes("stream")) return { error: "Please ask the admin to run the latest database update (levels and streams)." };
