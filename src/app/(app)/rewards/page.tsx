@@ -2,11 +2,14 @@ import { Icon } from "@/components/ui/Icon";
 import { Panda } from "@/components/ui/Panda";
 import { BookOpen, Brain, Flame, Layers, ScrollText } from "lucide-react";
 import { REWARD_SHOP, REWARDS } from "@/lib/gamification";
+import { redirect } from "next/navigation";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { requireViewer } from "@/lib/session";
 
 export const metadata = { title: "Reward shop" };
 
 export default async function Rewards() {
+  if (!REWARDS_ENABLED) redirect("/profile");
   const viewer = await requireViewer("/rewards");
   const coins = viewer.profile!.coins;
   return (

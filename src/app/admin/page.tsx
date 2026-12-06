@@ -5,7 +5,7 @@ import { TrendChart, type TrendPoint } from "@/components/admin/analytics/TrendC
 import { Avatar, BarList, Card, EmptyState, fmt, LiveDot, PageHeader, relativeTime, StatCard } from "@/components/admin/ui";
 import { describePath, type AnalyticsSummary } from "@/lib/analytics";
 import { getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
-import type { AdminPremiumStats } from "@/lib/admin-types";
+import type { AdminPremiumRow, AdminPremiumStats } from "@/lib/admin-types";
 import { getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 
@@ -28,7 +28,7 @@ export default async function AdminOverview() {
   const supabase = await getDb();
   const [{ data: statsRaw, error }, { data: reqs }, { data: liveRaw }, { data: trafficRaw }, settings, { data: premiumRaw }] = await Promise.all([
     supabase.rpc("admin_stats"),
-    supabase.from("unlock_requests").select("id, user_id, subject_id, created_at").eq("status", "pending").order("created_at").limit(5),
+    supabase.rpc("admin_premium_list", { p_search: "", p_payment: "all", p_access: "free", p_from: null, p_to: null, p_limit: 6, p_offset: 0 }),
     supabase.rpc("admin_live_visitors"),
     supabase.rpc("admin_analytics", { p_days: 14 }),
     getSettings(),
@@ -53,9 +53,8 @@ export default async function AdminOverview() {
   const live = liveRaw as { online: number; today: number; last_30_min: number } | null;
   const traffic = trafficRaw as AnalyticsSummary | null;
 
-  const ids = [...new Set((reqs ?? []).map((r) => r.user_id))];
-  const { data: people } = ids.length ? await supabase.from("profiles").select("id, display_name, avatar_url").in("id", ids) : { data: [] };
-  const byId = new Map((people ?? []).map((p) => [p.id, p]));
+  // Students who tapped Unlock Premium and aren't unlocked yet (the list puts them first).
+  const asked = ((reqs ?? []) as AdminPremiumRow[]).filter((r) => r.purchase_id !== null).slice(0, 5);
 
   const points: TrendPoint[] = (traffic?.series ?? []).map((d) => {
     const date = new Date(`${d.label}T00:00:00Z`);
@@ -108,34 +107,19 @@ export default async function AdminOverview() {
             value={fmt(s.students)}
             footer={<span className="text-xs text-a-faint">+{fmt(s.new_this_week)} this week</span>}
           />
-          {settings.premium.enabled && premium ? (
-            <StatCard
-              label="Premium students"
-              href="/admin/premium"
-              info="Students with StudyBuddy Premium now."
-              value={fmt(s.premium_active ?? premium.active)}
-              footer={
-                premium.requested > 0 ? (
-                  <span className="text-xs font-medium text-a-warning">{fmt(premium.requested)} waiting to activate</span>
-                ) : (
-                  <span className="text-xs text-a-success">All caught up</span>
-                )
-              }
-            />
-          ) : (
-            <StatCard
-              label="Pending requests"
-              href="/admin/requests"
-              value={fmt(s.pending_requests)}
-              footer={
-                s.pending_requests > 0 ? (
-                  <span className="text-xs font-medium text-a-warning">Waiting for your review</span>
-                ) : (
-                  <span className="text-xs text-a-success">All caught up</span>
-                )
-              }
-            />
-          )}
+          <StatCard
+            label="Premium students"
+            href="/admin/premium"
+            info={settings.premium.enabled ? "Students with StudyBuddy Premium unlocked now." : "Premium is off: the whole website is free."}
+            value={fmt(s.premium_active ?? premium?.active ?? 0)}
+            footer={
+              (premium?.requested ?? 0) > 0 ? (
+                <span className="text-xs font-medium text-a-warning">{fmt(premium!.requested)} asked to unlock</span>
+              ) : (
+                <span className="text-xs text-a-success">All caught up</span>
+              )
+            }
+          />
         </div>
 
         <div className="grid gap-4 sm:gap-5 xl:grid-cols-3">
@@ -149,40 +133,34 @@ export default async function AdminOverview() {
 
           <Card
             title="Needs your attention"
-            description="Oldest unlock requests first"
+            description="Students who asked to unlock Premium"
             bodyClassName="px-2 pb-2 pt-2"
             action={
-              s.pending_requests > 0 && (
-                <Link href="/admin/requests" className="a-btn a-btn-ghost a-btn-sm">
+              asked.length > 0 && (
+                <Link href="/admin/premium?access=free" className="a-btn a-btn-ghost a-btn-sm">
                   View all
                 </Link>
               )
             }
           >
-            {(reqs ?? []).length === 0 ? (
-              <EmptyState icon={CircleCheck} title="No pending requests">
-                New unlock requests from students will appear here.
+            {asked.length === 0 ? (
+              <EmptyState icon={CircleCheck} title="Nobody is waiting">
+                Students who tap &ldquo;Unlock Premium&rdquo; will appear here.
               </EmptyState>
             ) : (
               <ul>
-                {(reqs ?? []).map((r) => {
-                  const p = byId.get(r.user_id);
-                  const subj = getSubject(r.subject_id);
-                  return (
-                    <li key={r.id}>
-                      <Link href="/admin/requests" className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-a-subtle">
-                        <Avatar name={p?.display_name ?? "?"} url={p?.avatar_url} size={32} />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[0.8125rem] font-medium">{p?.display_name ?? "Unknown student"}</span>
-                          <span className="block truncate text-xs text-a-muted">
-                            {subj ? `${subj.name} · ${subj.medium} medium` : r.subject_id}
-                          </span>
-                        </span>
-                        <span className="shrink-0 text-xs text-a-faint">{relativeTime(r.created_at)}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {asked.map((r) => (
+                  <li key={r.user_id}>
+                    <Link href={`/admin/premium/${r.user_id}`} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-a-subtle">
+                      <Avatar name={r.display_name} url={r.avatar_url} size={32} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[0.8125rem] font-medium">{r.display_name}</span>
+                        <span className="block truncate text-xs text-a-muted">{r.phone ?? r.email ?? "No contact"}</span>
+                      </span>
+                      <span className="shrink-0 text-xs text-a-faint">{relativeTime(r.updated_at)}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )}
           </Card>

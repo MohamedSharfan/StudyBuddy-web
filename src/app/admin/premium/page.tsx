@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Crown, Search, Settings } from "lucide-react";
 import { BulkExpiryForm, CopyBlock } from "@/components/admin/PremiumForms";
-import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, StatCard, shortDate } from "@/components/admin/ui";
+import { Avatar, Card, EmptyState, fmt, PageHeader, PremiumBadge, premiumStatusOf, StatCard, shortDate } from "@/components/admin/ui";
 import type { AdminPremiumRow, AdminPremiumStats } from "@/lib/admin-types";
-import { ACCESS_LABEL, PAYMENT_LABEL, activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees } from "@/lib/premium";
-import { ACCESS_TONE, PAYMENT_TONE } from "@/lib/premium-admin";
+import { activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees } from "@/lib/premium";
 import { packageLines } from "@/lib/premium-offer";
 import { canonicalUrl } from "@/lib/seo";
 import { getDb } from "@/lib/session";
@@ -15,13 +14,19 @@ export const metadata = { title: "Premium" };
 const PAGE = 40;
 const PAYMENTS = ["all", "unpaid", "pending", "verified", "rejected"] as const;
 const ACCESS = ["all", "free", "active", "expired", "revoked"] as const;
+const ACCESS_FILTER: Record<string, string> = { free: "Not unlocked yet", active: "Unlocked", expired: "Ended", revoked: "Locked again" };
 
-function Row({ r }: { r: AdminPremiumRow }) {
-  return (
-    <span className="flex flex-wrap items-center gap-1.5">
-      <Badge tone={PAYMENT_TONE[r.payment_status]}>{PAYMENT_LABEL[r.payment_status]}</Badge>
-      <Badge tone={ACCESS_TONE[r.access_status]}>{ACCESS_LABEL[r.access_status]}</Badge>
-    </span>
+const Row = ({ r }: { r: AdminPremiumRow }) => <PremiumBadge status={premiumStatusOf(r.access_status, r.purchase_id !== null)} />;
+
+function Action({ r }: { r: AdminPremiumRow }) {
+  return r.access_status === "active" ? (
+    <Link href={`/admin/premium/${r.user_id}`} className="a-btn a-btn-secondary a-btn-sm">
+      Manage
+    </Link>
+  ) : (
+    <Link href={`/admin/premium/${r.user_id}`} className="a-btn a-btn-primary a-btn-sm">
+      Unlock
+    </Link>
   );
 }
 
@@ -76,6 +81,11 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
         }
       />
 
+      <p className="mb-4 rounded-lg border border-a-border bg-a-subtle px-4 py-3 text-[0.8125rem]">
+        <b>How it works:</b> a student taps &ldquo;Unlock Premium&rdquo; and messages you on WhatsApp with their name, mobile number and email. Send them
+        the payment details. When they have paid, search for them below and press <b>Unlock</b>: every premium chapter opens on their account.
+      </p>
+
       {!pkg.enabled && (
         <p className="mb-4 rounded-lg border border-a-border bg-a-subtle px-4 py-3 text-[0.8125rem]">
           <b>Premium is off.</b> The whole website is free and students don&apos;t need accounts. Switch it on in{" "}
@@ -86,40 +96,29 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
         </p>
       )}
 
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-        <StatCard label="Waiting" value={fmt(stats.requested)} info="Asked for Premium and not activated yet." href={href({ access: "free", payment: "all", page: "1" })} />
-        <StatCard label="To verify" value={fmt(stats.pending)} info="Sent a receipt: check the bank, then activate." href={href({ payment: "pending", access: "all", page: "1" })} />
-        <StatCard label="Active" value={fmt(stats.active)} href={href({ access: "active", payment: "all", page: "1" })} />
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <StatCard label="Asked to unlock" value={fmt(stats.requested)} info="Tapped Unlock Premium and not unlocked yet. They're at the top of the list." href={href({ access: "free", payment: "all", page: "1" })} />
+        <StatCard label="Unlocked" value={fmt(stats.active)} href={href({ access: "active", payment: "all", page: "1" })} />
         <StatCard label="Ended" value={fmt(stats.expired)} href={href({ access: "expired", payment: "all", page: "1" })} />
-        <StatCard label="Revoked" value={fmt(stats.revoked)} href={href({ access: "revoked", payment: "all", page: "1" })} />
-        <StatCard label="Verified payments" value={rupees(stats.revenue)} />
+        <StatCard label="Locked again" value={fmt(stats.revoked)} href={href({ access: "revoked", payment: "all", page: "1" })} />
+        <StatCard label="Paid in total" value={rupees(stats.revenue)} info="The package price for every student you unlocked." />
       </div>
 
-      <form action="/admin/premium" role="search" className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))_auto]">
+      <form action="/admin/premium" role="search" className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_220px_auto]">
         <div className="relative min-w-0">
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-a-faint" />
-          <input name="q" defaultValue={q} placeholder="Name, mobile, email, code or reference" aria-label="Search" className="a-input !pl-9" />
+          <input name="q" defaultValue={q} placeholder="Name, mobile number or email" aria-label="Search" className="a-input !pl-9" />
         </div>
-        <select name="payment" defaultValue={payment} aria-label="Payment status" className="a-input">
-          <option value="all">Any payment</option>
-          {PAYMENTS.slice(1).map((p) => (
-            <option key={p} value={p}>
-              {PAYMENT_LABEL[p]}
-            </option>
-          ))}
-        </select>
-        <select name="access" defaultValue={access} aria-label="Access status" className="a-input">
-          <option value="all">Any access</option>
+        <select name="access" defaultValue={access} aria-label="Status" className="a-input">
+          <option value="all">Every student</option>
           {ACCESS.slice(1).map((a) => (
             <option key={a} value={a}>
-              {ACCESS_LABEL[a]}
+              {ACCESS_FILTER[a]}
             </option>
           ))}
         </select>
-        <input name="from" type="date" defaultValue={from} aria-label="Registered from" title="Registered from" className="a-input" />
-        <input name="to" type="date" defaultValue={to} aria-label="Registered until" title="Registered until" className="a-input" />
         <div className="flex gap-2">
-          <button className="a-btn a-btn-secondary flex-1">Filter</button>
+          <button className="a-btn a-btn-secondary flex-1">Search</button>
           {filtered && (
             <Link href="/admin/premium" className="a-btn a-btn-ghost">
               Clear
@@ -135,7 +134,7 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
           </p>
         ) : rows.length === 0 ? (
           <EmptyState icon={Crown} title={filtered ? "No students match" : "No students yet"}>
-            {filtered ? "Try different filters." : "Students appear here after they create an account."}
+            {filtered ? "Try their name, mobile number or email." : "Students appear here after they create an account."}
           </EmptyState>
         ) : (
           <>
@@ -145,7 +144,6 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
                   <tr>
                     <th>Student</th>
                     <th>Mobile</th>
-                    <th>Reference</th>
                     <th>Status</th>
                     <th>Access until</th>
                     <th>Registered</th>
@@ -160,24 +158,18 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
                           <Avatar name={r.display_name} url={r.avatar_url} size={32} />
                           <span className="min-w-0">
                             <span className="block max-w-[200px] truncate font-medium text-a-fg group-hover:underline">{r.display_name}</span>
-                            <span className="block max-w-[200px] truncate text-xs text-a-muted">{r.email ?? r.student_code}</span>
+                            <span className="block max-w-[240px] truncate text-xs text-a-muted">{r.email ?? "No email"}</span>
                           </span>
                         </Link>
                       </td>
                       <td className="whitespace-nowrap text-[0.8125rem]">{r.phone ? prettyPhone(r.phone) : <span className="text-a-faint">—</span>}</td>
-                      <td className="font-mono text-[0.8125rem]">
-                        {r.reference ?? <span className="text-a-faint">—</span>}
-                        {r.payment_reference && <span className="block text-xs text-a-muted">{r.payment_reference}</span>}
-                      </td>
                       <td>
                         <Row r={r} />
                       </td>
                       <td className="whitespace-nowrap text-[0.8125rem]">{r.expires_at ? lastDay(r.expires_at) : <span className="text-a-faint">—</span>}</td>
                       <td className="whitespace-nowrap text-a-muted">{shortDate(r.registered_at)}</td>
                       <td>
-                        <Link href={`/admin/premium/${r.user_id}`} className="a-btn a-btn-secondary a-btn-sm">
-                          Manage
-                        </Link>
+                        <Action r={r} />
                       </td>
                     </tr>
                   ))}
@@ -194,7 +186,7 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
                       <span className="block truncate text-sm font-medium">{r.display_name}</span>
                       <span className="block truncate text-xs text-a-muted">
                         {r.phone ? prettyPhone(r.phone) : "No mobile"}
-                        {r.reference && <span className="font-mono"> · {r.reference}</span>}
+                        {r.email && ` · ${r.email}`}
                       </span>
                       <span className="mt-1.5 block">
                         <Row r={r} />
@@ -231,10 +223,10 @@ export default async function AdminPremium({ searchParams }: { searchParams: Pro
         <Card title="WhatsApp quick replies" description="Save these as quick replies in WhatsApp Business. Type your bank details there: they are never shown on the website.">
           <div className="space-y-3">
             <CopyBlock title="1. Payment details" text={paymentReply(pkg, lines.subjects)} />
-            <CopyBlock title="2. Activated" text={activationReply(pkg, lines.subjects, until, canonicalUrl("/").replace(/\/$/, ""))} hint="Each student's page has this message ready to send with one tap." />
+            <CopyBlock title="2. Unlocked" text={activationReply(pkg, lines.subjects, until, canonicalUrl("/").replace(/\/$/, ""))} hint="Each student's page has this message ready to send with one tap." />
           </div>
         </Card>
-        <Card title="Change everyone's access date" description="If the exam dates change, move the last day for every active student at once.">
+        <Card title="Change everyone's access date" description="If the exam dates change, move the last day for every unlocked student at once.">
           <BulkExpiryForm current={pkg.expires_on} />
         </Card>
       </div>

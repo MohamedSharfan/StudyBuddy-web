@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
-import { ActivateForm, CopyBlock, ExpiryForm, NoteForm, PaymentForm, RevokeForm } from "@/components/admin/PremiumForms";
-import { Avatar, Badge, Card, EmptyState, PageHeader, shortDate } from "@/components/admin/ui";
+import { ActivateForm, CopyBlock, ExpiryForm, NoteForm, RevokeForm } from "@/components/admin/PremiumForms";
+import { Avatar, Card, EmptyState, PageHeader, PremiumBadge, premiumStatusOf, shortDate } from "@/components/admin/ui";
 import type { AdminPremiumEvent, AdminPremiumRow, AdminPurchase } from "@/lib/admin-types";
 import { getSubject } from "@/lib/catalog";
-import { ACCESS_LABEL, PAYMENT_LABEL, activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees, waLink } from "@/lib/premium";
-import { ACCESS_TONE, PAYMENT_TONE, describeEvent, lastDayInput } from "@/lib/premium-admin";
+import { ACCESS_LABEL, activationReply, lastDay, longDate, paymentReply, prettyPhone, rupees, waLink } from "@/lib/premium";
+import { describeEvent, lastDayInput } from "@/lib/premium-admin";
 import { packageLines } from "@/lib/premium-offer";
 import { canonicalUrl } from "@/lib/seo";
 import { getDb } from "@/lib/session";
@@ -64,12 +64,9 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
               <Avatar name={r.display_name} url={r.avatar_url} size={52} />
               <div className="min-w-0 flex-1">
                 <h2 className="break-words text-lg font-semibold">{r.display_name}</h2>
-                <p className="mt-0.5 text-[0.8125rem] text-a-muted">
-                  <span className="font-mono">{r.student_code}</span> · Registered {shortDate(r.registered_at)}
-                </p>
+                <p className="mt-0.5 text-[0.8125rem] text-a-muted">Registered {shortDate(r.registered_at)}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  <Badge tone={PAYMENT_TONE[r.payment_status]}>Payment: {PAYMENT_LABEL[r.payment_status]}</Badge>
-                  <Badge tone={ACCESS_TONE[r.access_status]}>Access: {ACCESS_LABEL[r.access_status]}</Badge>
+                  <PremiumBadge status={premiumStatusOf(r.access_status, r.purchase_id !== null)} />
                 </div>
               </div>
               <Link href={`/admin/students/${r.user_id}`} className="a-btn a-btn-secondary a-btn-sm">
@@ -80,17 +77,14 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
               {[
                 { l: "Mobile", v: r.phone ? prettyPhone(r.phone) : "—" },
                 { l: "Email", v: r.email ?? "—" },
-                { l: "Reference ID", v: r.reference ?? "Not asked yet", mono: true },
-                { l: "Bank / payment reference", v: r.payment_reference ?? "—", mono: true },
                 { l: "Package", v: `${purchase?.package_name ?? pkg.name} · ${rupees(purchase?.price ?? pkg.price)}` },
                 { l: "Access until", v: untilLabel ?? "—" },
-                { l: "Asked on", v: purchase ? shortDate(purchase.created_at, true) : "—" },
-                { l: "WhatsApp step opened", v: r.whatsapp_opened_at ? shortDate(r.whatsapp_opened_at, true) : "—" },
-                { l: "Activated", v: r.activated_at ? shortDate(r.activated_at, true) : "—" },
+                { l: "Asked to unlock", v: purchase ? shortDate(purchase.created_at, true) : "Not yet" },
+                { l: "Unlocked", v: r.activated_at ? shortDate(r.activated_at, true) : "—" },
               ].map((x) => (
                 <div key={x.l} className="min-w-0">
                   <dt className="text-xs text-a-muted">{x.l}</dt>
-                  <dd className={`mt-0.5 truncate text-[0.8125rem] font-medium ${x.mono ? "font-mono" : ""}`} title={x.v}>
+                  <dd className="mt-0.5 truncate text-[0.8125rem] font-medium" title={x.v}>
                     {x.v}
                   </dd>
                 </div>
@@ -102,12 +96,11 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
 
           {(r.access_status === "free" || r.access_status === "revoked" || r.access_status === "expired") && (
             <Card
-              title={r.access_status === "free" ? "Activate Premium" : "Activate again"}
-              description="Check the receipt against the bank statement first. Activation marks the payment verified and unlocks every subject in the package."
+              title={r.access_status === "free" ? "Unlock Premium" : "Unlock again"}
+              description="When the student has paid on WhatsApp, press Unlock. Every premium chapter opens on their account straight away."
             >
               <ActivateForm
                 user={r.user_id}
-                paymentRef={r.payment_reference}
                 defaultExpiry={pkg.expires_on}
                 again={r.access_status !== "free"}
               />
@@ -120,12 +113,8 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
             </Card>
           )}
 
-          <Card title="Payment status" description="Track the payment while you check it. Changing it doesn't unlock anything: use Activate.">
-            <PaymentForm user={r.user_id} status={r.payment_status} paymentRef={r.payment_reference} />
-          </Card>
-
           {activeNow && (
-            <Card title="Revoke" description="Locks the premium chapters again straight away. Progress, coins and badges stay.">
+            <Card title="Lock again" description="Locks the premium chapters again straight away. The student's progress stays.">
               <RevokeForm user={r.user_id} />
             </Card>
           )}
@@ -143,7 +132,7 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
                   )}
                   {waActivated && activeNow && (
                     <a href={waActivated} target="_blank" rel="noreferrer" className="a-btn a-btn-primary a-btn-sm">
-                      <MessageCircle size={14} /> Send activation message
+                      <MessageCircle size={14} /> Send &ldquo;unlocked&rdquo; message
                     </a>
                   )}
                 </div>
@@ -151,7 +140,7 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
                 <p className="text-[0.8125rem] text-a-muted">No mobile number yet.</p>
               )}
               {!activeNow && <CopyBlock title="Payment details" text={paymentReply(pkg, lines.subjects)} hint="Fill in the bank details in WhatsApp before sending." />}
-              {activeNow && <CopyBlock title="Activated" text={activationReply(pkg, lines.subjects, untilLabel, site)} />}
+              {activeNow && <CopyBlock title="Unlocked" text={activationReply(pkg, lines.subjects, untilLabel, site)} />}
             </div>
           </Card>
 
@@ -159,7 +148,7 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
             <NoteForm user={r.user_id} />
           </Card>
 
-          <Card title="Audit log" bodyClassName="">
+          <Card title="History" bodyClassName="">
             {detail.events.length === 0 ? (
               <EmptyState title="Nothing yet" />
             ) : (
@@ -187,7 +176,7 @@ export default async function AdminPremiumStudent({ params }: { params: Promise<
               <ul className="space-y-1 text-[0.8125rem]">
                 {older.map((p) => (
                   <li key={p.id}>
-                    {p.package_name} · <span className="font-mono">{p.reference}</span> · {PAYMENT_LABEL[p.payment_status]} · {ACCESS_LABEL[p.access_status]}
+                    {p.package_name} · {ACCESS_LABEL[p.access_status]} · {shortDate(p.created_at)}
                   </li>
                 ))}
               </ul>

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { REWARDS_ENABLED } from "@/lib/config";
 import Link from "next/link";
 import { Crown, Mail, MessageCircle } from "lucide-react";
 import { UnlockToggle } from "@/components/admin/UnlockToggle";
@@ -52,8 +53,8 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
             <div className="min-w-0 flex-1">
               <h2 className="break-words text-lg font-semibold">{s.display_name}</h2>
               <p className="mt-0.5 text-[0.8125rem] text-a-muted">
-                <span className="font-mono">{s.student_code}</span>
-                {s.username && ` · @${s.username}`} · Grade {s.grade}
+                Grade {s.grade}
+                {s.username && ` · @${s.username}`}
                 {s.province && ` · ${s.province}`}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -80,8 +81,8 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
             {[
               { l: "Email", v: s.email ?? "—" },
               { l: "Phone", v: s.phone ?? "—" },
-              { l: "Coins", v: fmt(s.coins) },
-              { l: "Activities completed", v: `${fmt(s.completions)} · ${s.streak_days} day streak` },
+              ...(REWARDS_ENABLED ? [{ l: "Coins", v: fmt(s.coins) }] : []),
+              { l: "Activities completed", v: REWARDS_ENABLED ? `${fmt(s.completions)} · ${s.streak_days} day streak` : fmt(s.completions) },
             ].map((x) => (
               <div key={x.l} className="min-w-0">
                 <dt className="text-xs text-a-muted">{x.l}</dt>

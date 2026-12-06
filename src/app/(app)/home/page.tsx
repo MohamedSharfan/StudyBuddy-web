@@ -3,7 +3,7 @@ import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, subjectsFor } from "@/lib/catalog";
-import { RANKS_ENABLED } from "@/lib/config";
+import { RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { nextRank, rankFor } from "@/lib/gamification";
 import { OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { STEP_KINDS, STEP_LABELS, chapterSteps, isChapterOpen, nextChapter, subjectProgress } from "@/lib/progress";
@@ -27,7 +27,19 @@ export default async function Home() {
   const stream = getStream(p.stream);
   const comingSoon = p.education_level === "A/L" ? (stream?.subjects ?? []) : OL_UPCOMING;
 
-  const stats = (
+  const chaptersDone = subjects.reduce((n, s) => n + subjectProgress(s, done).completedChapters, 0);
+  const stats = !REWARDS_ENABLED ? (
+    <div className="grid grid-cols-2 gap-3">
+      <div className="glass p-4">
+        <p className="text-sm text-muted">Chapters finished</p>
+        <p className="text-2xl font-bold mt-1">{chaptersDone}</p>
+      </div>
+      <div className="glass p-4">
+        <p className="text-sm text-muted">Steps done</p>
+        <p className="text-2xl font-bold mt-1">{viewer.completions.length}</p>
+      </div>
+    </div>
+  ) : (
     <div className="grid grid-cols-2 gap-3">
       <div className="glass p-4">
         <p className="text-sm text-muted flex items-center gap-2">

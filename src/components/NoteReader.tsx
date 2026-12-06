@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, ListTree, Loader2, Minus, Plus } from "lucide-react";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { withArabic } from "@/components/ArabicText";
 import { RewardModal, useAward } from "@/components/Reward";
 import { useLaunch } from "@/components/premium/PremiumProvider";
@@ -147,7 +148,7 @@ export function NoteReader({
                 <p className="display text-2xl font-bold">Finished reading?</p>
                 <p className="text-sm text-muted mt-1">Mark it as read to complete step 1 of this chapter.</p>
                 <button onClick={finish} disabled={pending} className="btn btn-gold mt-4">
-                  {pending ? <Loader2 size={16} className="animate-spin" /> : <span className="coin" />} Mark as read · +1
+                  {pending ? <Loader2 size={16} className="animate-spin" /> : REWARDS_ENABLED ? <span className="coin" /> : <Check size={16} />} Mark as read{REWARDS_ENABLED && " · +1"}
                 </button>
               </>
             )}

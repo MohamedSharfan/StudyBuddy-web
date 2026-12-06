@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { rankFor } from "@/lib/gamification";
 import type { Viewer } from "@/lib/session";
 import type { SiteSettings } from "@/lib/settings";
-import { RANKS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
+import { RANKS_ENABLED, REWARDS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
 import { lastDay, premiumState } from "@/lib/premium";
 import { PremiumNotices } from "@/components/premium/PremiumNotices";
 import { FocusTimer } from "./FocusTimer";
@@ -46,12 +46,16 @@ export function Hud({ viewer, settings }: { viewer: Viewer | null; settings: Sit
   return (
     <div className="flex items-center gap-2">
       <PremiumChip viewer={viewer} settings={settings} />
-      <span className="chip !text-white" title="Day streak">
-        <Flame size={15} className="text-orange" /> {p.streak_days}
-      </span>
-      <Link href="/rewards" className="chip !text-white" title="Coins">
-        <span className="coin" /> {p.coins.toLocaleString()}
-      </Link>
+      {REWARDS_ENABLED && (
+        <>
+        <span className="chip !text-white" title="Day streak">
+          <Flame size={15} className="text-orange" /> {p.streak_days}
+        </span>
+        <Link href="/rewards" className="chip !text-white" title="Coins">
+          <span className="coin" /> {p.coins.toLocaleString()}
+        </Link>
+        </>
+      )}
       {RANKS_ENABLED && (
         <span className="chip !hidden sm:!inline-flex font-bold" style={{ color: rank.color }} title="Rank">
           {rank.name}
@@ -65,7 +69,7 @@ export function Hud({ viewer, settings }: { viewer: Viewer | null; settings: Sit
 }
 
 function SidebarPremium({ viewer, settings }: { viewer: Viewer; settings: SiteSettings }) {
-  if (viewer.isAdmin) return <p className="text-xs text-muted mt-1">Admins can open every chapter.</p>;
+  if (viewer.isAdmin) return <p className="text-xs mt-1">Admins can open every chapter.</p>;
   const { purchase, state } = ownPremium(viewer, settings);
   if (state === "active")
     return (
@@ -75,7 +79,7 @@ function SidebarPremium({ viewer, settings }: { viewer: Viewer; settings: SiteSe
     );
   return (
     <Link href="/premium" className="btn btn-sm w-full mt-3">
-      <Crown size={15} /> {state === "waiting" ? "Activate Premium" : "Get Premium"}
+      <Crown size={15} /> {state === "waiting" ? "Message the tutor" : "Unlock Premium"}
     </Link>
   );
 }
@@ -163,14 +167,13 @@ export function AppShell({
         <div className="mt-auto rounded-xl border border-line p-4">
           {viewer?.profile ? (
             <>
-              <p className="text-xs text-muted">Your student code</p>
-              <p className="text-lg font-bold tracking-wider text-gold font-mono">{viewer.profile.student_code}</p>
+              <p className="text-xs text-muted">{settings.premium.name}</p>
               <SidebarPremium viewer={viewer} settings={settings} />
             </>
           ) : (
             <>
               <p className="text-sm font-bold">Save your progress</p>
-              <p className="text-xs text-muted mt-1 mb-3">Sign in to earn coins and keep your streak.</p>
+              <p className="text-xs text-muted mt-1 mb-3">Sign in to save the chapters you finish.</p>
               <Link href="/login" className="btn btn-sm w-full">
                 Sign in
               </Link>

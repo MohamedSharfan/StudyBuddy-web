@@ -10,8 +10,15 @@ export const AL_ENABLED = false;
 /** AI Panda chat (/panda). Switched off for now: hidden from the menu, and the page and API are closed. */
 export const PANDA_ENABLED = false;
 
-/** Ranks (Bronze … Champion) and the leaderboard. Switched off for now; coins and streaks stay. */
+/** Ranks (Bronze … Champion) and the leaderboard. Switched off for now. */
 export const RANKS_ENABLED = false;
+
+/**
+ * Coins, day streaks, badges, the reward shop, study friends and public profiles. Switched off for now: students
+ * just study and unlock Premium through the tutor. Chapter progress is still saved (the database keeps counting
+ * coins in the background, so turning this back on shows them straight away).
+ */
+export const REWARDS_ENABLED = false;
 
 /** Marketing line shown on the start screen and subject pages while the website is free for everyone. */
 export const FREE_OFFER = "Enjoy 100% FREE access throughout your 2026 O/L preparation.";

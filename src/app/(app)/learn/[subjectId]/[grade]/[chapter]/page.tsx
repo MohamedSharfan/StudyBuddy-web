@@ -5,6 +5,7 @@ import { ExamRadar } from "@/components/ExamRadar";
 import { chapterHref, countsFor, formulaNames, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { REWARDS } from "@/lib/gamification";
 
 export default async function ChapterHub({ params }: { params: ChapterParams }) {
@@ -64,7 +65,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
                     <span className="text-gold">Done</span>
                   ) : i === firstOpen ? (
                     <span className="text-gold">Start here</span>
-                  ) : tracked ? (
+                  ) : tracked && REWARDS_ENABLED ? (
                     <span className="text-muted flex items-center gap-1.5">
                       <span className="coin" /> +{d.coins}
                     </span>
@@ -146,7 +147,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
               <Link href="/login" className="font-bold text-lilac underline">
                 Sign in
               </Link>{" "}
-              to save progress and earn coins.
+              to save your progress.
             </p>
           )}
         </div>

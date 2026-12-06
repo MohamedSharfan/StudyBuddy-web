@@ -95,24 +95,21 @@ export function whatsappNumber(configured: string | null | undefined) {
   return (configured || TEACHER_PHONE).replace(/[^\d]/g, "");
 }
 
-/** The message a student sends to ask for Premium. Their details are filled in for them. */
-export function premiumMessage(pkg: Pick<PremiumPackage, "name" | "price">, s: { name: string; phone: string; reference: string }) {
+/**
+ * The message a student sends to ask for Premium. Their details are filled in for them, so the tutor can find
+ * their account in Admin → Premium by name, mobile number or email: no codes to copy.
+ */
+export function premiumMessage(pkg: Pick<PremiumPackage, "name" | "price">, s: { name: string; phone: string; email?: string | null }) {
   return [
     "Hi StudyBuddy! 👋",
     "",
-    `I would like to activate ${pkg.name} for ${rupees(pkg.price)}.`,
+    `I would like to unlock ${pkg.name} (${rupees(pkg.price)}).`,
     "",
-    `Student Name: ${s.name}`,
+    `Name: ${s.name}`,
+    `Mobile: ${s.phone}`,
+    ...(s.email ? [`Email: ${s.email}`] : []),
     "",
-    `Registered Mobile Number: ${s.phone}`,
-    "",
-    `Reference ID: ${s.reference}`,
-    "",
-    `Package: ${pkg.name}`,
-    "",
-    "Please send me the payment details.",
-    "",
-    "Thank you!",
+    "Please send me the payment details. Thank you!",
   ].join("\n");
 }
 

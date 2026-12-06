@@ -4,8 +4,9 @@ import { ConnectButton } from "@/components/ConnectButton";
 import { BadgeGrid, ProfileHeader, ProfileStats } from "@/components/ProfileView";
 import { Avatar } from "@/components/ui/Avatar";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { parseChapterId, getChapterSummary, chapterHref } from "@/lib/catalog";
-import { PAYMENT_LABEL, lastDay, premiumState } from "@/lib/premium";
+import { lastDay, premiumState } from "@/lib/premium";
 import { requireViewer, getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 
@@ -25,7 +26,9 @@ export default async function ProfilePage() {
     : pState === "active"
       ? `Active until ${lastDay(purchase?.expires_at)}`
       : pState === "waiting"
-        ? `Waiting for payment · ${PAYMENT_LABEL[purchase!.payment_status]} · ${purchase!.reference}`
+        ? purchase!.payment_status === "pending" || purchase!.payment_status === "verified"
+          ? "Payment received · the tutor will unlock your chapters soon"
+          : "Message the tutor on WhatsApp to unlock"
         : pState === "expired"
           ? "Your Premium access has ended. The free chapters stay open."
           : pState === "revoked"
@@ -54,33 +57,31 @@ export default async function ProfilePage() {
             <Link href="/profile/edit" className="btn btn-sm">
               <Pencil size={14} /> Edit
             </Link>
-            {p.username && <CopyButton text={`/u/${p.username}`} label="Share" />}
+            {REWARDS_ENABLED && p.username && <CopyButton text={`/u/${p.username}`} label="Share" />}
           </>
         }
       />
 
       <div className="glass p-5 flex flex-wrap items-center gap-4 justify-between">
         <div>
-          <p className="text-sm text-muted">Your student code</p>
-          <p className="text-2xl font-bold tracking-wider text-gold font-mono">{p.student_code}</p>
-          <p className="text-sm mt-2 flex items-center gap-1.5">
-            <Crown size={15} className="text-gold" /> <b>{settings.premium.name}:</b> <span className="text-muted">{premiumLine}</span>
+          <p className="font-bold flex items-center gap-1.5">
+            <Crown size={16} className="text-gold" /> {settings.premium.name}
           </p>
+          <p className="text-sm text-muted mt-1">{premiumLine}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <CopyButton text={p.student_code} label="Copy code" />
           {!viewer.isAdmin && pState !== "active" && (
             <Link href="/premium" className="btn btn-gold btn-sm">
-              {pState === "waiting" ? "Activate Premium" : "Premium"}
+              {pState === "waiting" ? "Message the tutor" : "Unlock Premium"}
             </Link>
           )}
         </div>
       </div>
 
       <ProfileStats p={p} lessons={lessons} quizzes={quizzes} />
-      <BadgeGrid codes={p.badge_codes} />
+      {REWARDS_ENABLED && <BadgeGrid codes={p.badge_codes} />}
 
-      <div className="grid lg:grid-cols-2 gap-5">
+      <div className={REWARDS_ENABLED ? "grid lg:grid-cols-2 gap-5" : ""}>
         <div className="glass p-5">
           <p className="font-extrabold">Recent activity</p>
           {recent.length === 0 ? (
@@ -111,53 +112,57 @@ export default async function ProfilePage() {
           )}
         </div>
 
-        <div className="glass p-5">
-          <p className="font-extrabold">Study friends</p>
-          {incoming.length > 0 && (
-            <div className="mt-3 space-y-2">
-              <p className="text-xs text-gold font-bold">REQUESTS</p>
-              {incoming.map((c) => {
-                const o = byId.get(c.from_user_id);
-                return o ? (
-                  <div key={o.id} className="flex items-center gap-3">
-                    <Avatar name={o.display_name} url={o.avatar_url} size={36} />
-                    <Link href={o.username ? `/u/${o.username}` : "#"} className="flex-1 font-bold text-sm truncate">
-                      {o.display_name}
-                    </Link>
-                    <ConnectButton targetId={o.id} status="incoming" />
-                  </div>
-                ) : null;
-              })}
-            </div>
-          )}
-          {connected.length === 0 ? (
-            <p className="text-sm text-muted mt-3">Connect with classmates to study together.</p>
-          ) : (
-            <ul className="mt-3 space-y-2">
-              {connected.map((c) => {
-                const o = byId.get(c.from_user_id === p.id ? c.to_user_id : c.from_user_id);
-                return o ? (
-                  <li key={o.id}>
-                    <Link href={o.username ? `/u/${o.username}` : "#"} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-white/5">
+        {REWARDS_ENABLED && (
+          <div className="glass p-5">
+            <p className="font-extrabold">Study friends</p>
+            {incoming.length > 0 && (
+              <div className="mt-3 space-y-2">
+                <p className="text-xs text-gold font-bold">REQUESTS</p>
+                {incoming.map((c) => {
+                  const o = byId.get(c.from_user_id);
+                  return o ? (
+                    <div key={o.id} className="flex items-center gap-3">
                       <Avatar name={o.display_name} url={o.avatar_url} size={36} />
-                      <span className="flex-1 font-bold text-sm truncate">{o.display_name}</span>
-                      <span className="text-xs text-gold font-bold flex items-center gap-1">
-                        <span className="coin" /> {o.coins}
-                      </span>
-                    </Link>
-                  </li>
-                ) : null;
-              })}
-            </ul>
-          )}
-        </div>
+                      <Link href={o.username ? `/u/${o.username}` : "#"} className="flex-1 font-bold text-sm truncate">
+                        {o.display_name}
+                      </Link>
+                      <ConnectButton targetId={o.id} status="incoming" />
+                    </div>
+                  ) : null;
+                })}
+              </div>
+            )}
+            {connected.length === 0 ? (
+              <p className="text-sm text-muted mt-3">Connect with classmates to study together.</p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {connected.map((c) => {
+                  const o = byId.get(c.from_user_id === p.id ? c.to_user_id : c.from_user_id);
+                  return o ? (
+                    <li key={o.id}>
+                      <Link href={o.username ? `/u/${o.username}` : "#"} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-white/5">
+                        <Avatar name={o.display_name} url={o.avatar_url} size={36} />
+                        <span className="flex-1 font-bold text-sm truncate">{o.display_name}</span>
+                        <span className="text-xs text-gold font-bold flex items-center gap-1">
+                          <span className="coin" /> {o.coins}
+                        </span>
+                      </Link>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-3 justify-between">
         <div className="flex flex-wrap gap-3">
-          <Link href="/rewards" className="btn btn-ghost">
-            <Store size={16} /> Reward shop
-          </Link>
+          {REWARDS_ENABLED && (
+            <Link href="/rewards" className="btn btn-ghost">
+              <Store size={16} /> Reward shop
+            </Link>
+          )}
           {viewer.isAdmin && (
             <Link href="/admin" className="btn btn-ghost !text-gold !border-gold/40">
               <ShieldCheck size={16} /> Admin panel

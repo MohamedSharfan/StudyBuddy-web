@@ -134,11 +134,16 @@ export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "acce
 
 /** A student's Premium for the current package (requested | active | expired | revoked | free). */
 export function PremiumBadge({ status }: { status: string | null }) {
-  if (status === "active") return <Badge tone="success">Premium active</Badge>;
-  if (status === "requested") return <Badge tone="warning">Premium requested</Badge>;
+  if (status === "active") return <Badge tone="success">Premium unlocked</Badge>;
+  if (status === "requested") return <Badge tone="warning">Asked to unlock</Badge>;
   if (status === "expired") return <Badge>Premium ended</Badge>;
-  if (status === "revoked") return <Badge tone="danger">Premium revoked</Badge>;
-  return <Badge>Free</Badge>;
+  if (status === "revoked") return <Badge tone="danger">Locked again</Badge>;
+  return <Badge>Free chapters</Badge>;
+}
+
+/** The same, from a Premium list row: access (free | active | expired | revoked) and whether they asked. */
+export function premiumStatusOf(access: string, asked: boolean) {
+  return access === "free" ? (asked ? "requested" : "free") : access;
 }
 
 export function EmptyState({ icon: I, title, children }: { icon?: React.ComponentType<{ size?: number; className?: string }>; title: string; children?: React.ReactNode }) {
