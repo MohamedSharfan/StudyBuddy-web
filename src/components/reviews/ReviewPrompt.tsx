@@ -95,6 +95,21 @@ export function ReviewPrompt() {
     };
   }, []);
 
+  // A shared link with ?review=1 (e.g. studybuddy.com.lk/reviews?review=1 on WhatsApp) opens the form straight away.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("review")) return;
+    url.searchParams.delete("review");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    void reviewsOpen()
+      .catch(() => false)
+      .then((ready) => {
+        if (!ready) return;
+        save({ asked: true });
+        setOpen(true);
+      });
+  }, [pathname]);
+
   // On a return visit, show it after a while on a calm page, when no other pop-up is open.
   useEffect(() => {
     if (!armed.current || quietPath(pathname)) return;

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type ReviewOp = "approve" | "hide" | "pending" | "delete";
 
-/** Approve, hide or delete a review. The page refreshes itself and clears the website's cached reviews. */
+/** Approve, hide or delete a review. The website reads reviews fresh, so the change shows at once. */
 export async function reviewAction(id: string, op: ReviewOp): Promise<{ ok?: boolean; error?: string }> {
   const supabase = await createClient();
   if (!supabase) return { error: "Not configured" };

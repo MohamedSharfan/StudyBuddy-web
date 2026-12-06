@@ -29,7 +29,7 @@ export function ReviewCard({ review, full = false }: { review: PublicReview; ful
 
 /** Approved reviews: the average and the newest few, with a link to all of them. */
 export function ReviewsSection({ data, limit = 4, className = "" }: { data: ReviewSummary | null; limit?: number; className?: string }) {
-  if (!data || data.count === 0 || data.reviews.length === 0) return null;
+  if (!data) return null;
   const shown = data.reviews.slice(0, limit);
   return (
     <section className={className} aria-labelledby="reviews-title">
@@ -38,7 +38,7 @@ export function ReviewsSection({ data, limit = 4, className = "" }: { data: Revi
           <h2 id="reviews-title" className="display text-xl sm:text-2xl font-bold">
             What StudyBuddy learners say
           </h2>
-          {data.average != null && (
+          {data.average != null && data.count > 0 ? (
             <p className="mt-1 flex items-center gap-2 text-sm text-muted">
               <b className="text-white text-base">{data.average.toFixed(1)}</b>
               <Stars rating={data.average} size={15} />
@@ -46,15 +46,21 @@ export function ReviewsSection({ data, limit = 4, className = "" }: { data: Revi
                 from {data.count} {data.count === 1 ? "review" : "reviews"}
               </span>
             </p>
+          ) : (
+            <p className="mt-1 text-sm text-muted">Tell us what you think of StudyBuddy. It helps us improve.</p>
           )}
         </div>
         <WriteReviewButton />
       </div>
-      <div className="grid sm:grid-cols-2 gap-3 mt-4">
-        {shown.map((r) => (
-          <ReviewCard key={r.id} review={r} />
-        ))}
-      </div>
+      {shown.length > 0 ? (
+        <div className="grid sm:grid-cols-2 gap-3 mt-4">
+          {shown.map((r) => (
+            <ReviewCard key={r.id} review={r} />
+          ))}
+        </div>
+      ) : (
+        <p className="glass mt-4 p-5 text-sm text-muted">No reviews yet. Be the first to review StudyBuddy!</p>
+      )}
       {data.reviews.length > shown.length && (
         <Link href="/reviews" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-lilac hover:underline">
           See all {data.reviews.length} reviews <ChevronRight size={16} />

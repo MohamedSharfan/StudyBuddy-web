@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, House, LayoutGrid, ShieldCheck, Trophy, UserRound } from "lucide-react";
+import { Bot, House, LayoutGrid, ShieldCheck, Star, Trophy, UserRound } from "lucide-react";
 import { PANDA_ENABLED, RANKS_ENABLED } from "@/lib/config";
 
 const ITEMS = [
@@ -11,6 +11,8 @@ const ITEMS = [
   { href: "/leaderboard", label: "Ranks", icon: Trophy, match: ["/leaderboard"] },
   { href: "/panda", label: "AI Panda", icon: Bot, match: ["/panda"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile", "/rewards", "/u/"] },
+  // Side menu only (see BottomNav).
+  { href: "/reviews", label: "Reviews", icon: Star, match: ["/reviews"] },
 ].filter((i) => (i.href !== "/leaderboard" || RANKS_ENABLED) && (i.href !== "/panda" || PANDA_ENABLED));
 
 function useActive() {
@@ -50,7 +52,7 @@ export function SideNav({ isAdmin }: { isAdmin: boolean }) {
 
 export function BottomNav() {
   const isActive = useActive();
-  const items = ITEMS.filter((i) => i.href !== "/leaderboard");
+  const items = ITEMS.filter((i) => i.href !== "/leaderboard" && i.href !== "/reviews");
   return (
     <nav
       aria-label="Main"

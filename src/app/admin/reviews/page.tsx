@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { CircleAlert, ExternalLink, MessageSquareQuote, Star } from "lucide-react";
+import { CopyBlock } from "@/components/admin/PremiumForms";
 import { ReviewActions } from "@/components/admin/ReviewActions";
 import { Badge, Card, EmptyState, PageHeader, SegmentedLinks, StatCard, fmt, shortDate } from "@/components/admin/ui";
+import { SITE_URL } from "@/lib/seo";
 import { getDb } from "@/lib/session";
 
 export const metadata = { title: "Reviews" };
+
+/** Opens the review form on the website straight away. */
+const SHARE_LINK = `${SITE_URL}/reviews?review=1`;
+const SHARE_MESSAGE = `Hi! 💜 Please give a review to StudyBuddy. It will help us improve our service.\n\nTap here, choose the stars and write a few words:\n${SHARE_LINK}\n\nThank you!\nTeam StudyBuddy`;
 
 type Row = { id: string; rating: number; comment: string; name: string; user_id: string | null; status: string; created_at: string; reviewed_at: string | null };
 
@@ -44,9 +50,14 @@ export default async function AdminReviews({ searchParams }: { searchParams: Pro
       title="Reviews"
       description="Students rate StudyBuddy in a pop-up (once per device, on their second visit). Approve a review to show it on the website as a StudyBuddy learner's review."
       actions={
-        <Link href="/reviews" target="_blank" className="a-btn a-btn-secondary a-btn-sm">
-          <ExternalLink size={14} /> See on website
-        </Link>
+        <>
+          <Link href="/reviews?review=1" target="_blank" className="a-btn a-btn-secondary a-btn-sm">
+            <Star size={14} /> Try the pop-up
+          </Link>
+          <Link href="/reviews" target="_blank" className="a-btn a-btn-secondary a-btn-sm">
+            <ExternalLink size={14} /> See on website
+          </Link>
+        </>
       }
     />
   );
@@ -56,8 +67,9 @@ export default async function AdminReviews({ searchParams }: { searchParams: Pro
       <>
         {header}
         <Card>
-          <EmptyState icon={CircleAlert} title="Reviews aren't set up yet">
-            Run the migration <code>20261206000013_reviews.sql</code> in the Supabase SQL editor. Until then students aren&apos;t asked for reviews.
+          <EmptyState icon={CircleAlert} title="Reviews aren't switched on yet: one step left">
+            Open Supabase → SQL Editor, paste the file <code>supabase/migrations/20261206000013_reviews.sql</code> from GitHub and press Run. Then reload this page.
+            Until then students aren&apos;t asked for reviews and the reviews section doesn&apos;t show on the website.
           </EmptyState>
         </Card>
       </>
@@ -82,6 +94,14 @@ export default async function AdminReviews({ searchParams }: { searchParams: Pro
         <StatCard label="Average on the website" value={average === "—" ? average : `${average} ★`} />
         <StatCard label="Not shown" value={fmt(counts.hidden)} />
       </div>
+
+      <Card
+        className="mb-5"
+        title="Ask students for a review"
+        description="Students are asked once, on their second visit. To ask more students now, send this on WhatsApp: the link opens the review form."
+      >
+        <CopyBlock title="WhatsApp message" text={SHARE_MESSAGE} hint={`The link alone: ${SHARE_LINK}`} />
+      </Card>
 
       <div className="mb-4">
         <SegmentedLinks

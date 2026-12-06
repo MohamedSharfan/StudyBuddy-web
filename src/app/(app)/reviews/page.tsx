@@ -29,7 +29,7 @@ export default async function ReviewsPage() {
             <p className="text-muted mt-1">What StudyBuddy learners say.</p>
           )}
         </div>
-        <WriteReviewButton className="btn btn-gold btn-sm" />
+        {data && <WriteReviewButton className="btn btn-gold btn-sm" />}
       </div>
 
       {data && data.reviews.length > 0 ? (
@@ -37,6 +37,11 @@ export default async function ReviewsPage() {
           {data.reviews.map((r) => (
             <ReviewCard key={r.id} review={r} full />
           ))}
+        </div>
+      ) : !data ? (
+        <div className="glass p-6">
+          <p className="font-bold">Reviews are opening soon</p>
+          <p className="text-sm text-muted mt-1">Check back in a little while to tell us what you think of StudyBuddy.</p>
         </div>
       ) : (
         <div className="glass p-6">
