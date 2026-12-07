@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
+import { LockedContent, yearList } from "@/components/LockedPanel";
 import { PaperPictureCard } from "@/components/PaperPictureCard";
 import { chapterHref, getSubject } from "@/lib/catalog";
 import { loadPictureBook } from "@/lib/pictures";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer } from "@/lib/session";
+import { freePastYears, isPastYearOpen } from "@/lib/progress";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string; year: string }>;
 
@@ -32,6 +34,23 @@ export default async function PastPicturesPage({ params }: { params: Params }) {
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
   const en = subject.lang === "en";
+  const access = await subjectAccess(viewer, subject.id);
+  // Older papers need Premium: their questions and answers aren't sent then.
+  if (!isPastYearOpen(year, subject.pictures.years, access))
+    return (
+      <LockedContent
+        viewer={viewer}
+        title={`The ${year} picture questions are part of StudyBuddy Premium`}
+        backHref={`/subjects/${subject.id}/pictures`}
+        backLabel="Back to the free picture questions"
+      >
+        <p className="text-muted mt-3">Pictures A and B from the {year} paper, with all 8 questions and their answers.</p>
+        <p className="text-muted mt-3">
+          The picture questions of the {yearList(freePastYears(subject.pictures.years))} papers are free. Unlock Premium to practise every paper from{" "}
+          {Math.min(...subject.pictures.years)}.
+        </p>
+      </LockedContent>
+    );
   const book = await loadPictureBook(subject.id);
   const questions = book.papers.filter((p) => p.year === year);
   const years = subject.pictures.years;

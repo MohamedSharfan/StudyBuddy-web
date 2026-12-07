@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Lock } from "lucide-react";
+import { OfferButton } from "@/components/premium/PremiumProvider";
 import { LockedPanel } from "@/components/LockedPanel";
 import { PaperPictureCard } from "@/components/PaperPictureCard";
 import { PictureStudy } from "@/components/PictureStudy";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { chapterPictures, loadPictureBook } from "@/lib/pictures";
+import { freePastYears, isPastYearOpen } from "@/lib/progress";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: ChapterParams }) {
@@ -22,12 +24,16 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
 }
 
 export default async function ChapterPicturesPage({ params }: { params: ChapterParams }) {
-  const { subject, summary: c, viewer, open } = await resolveChapter(params);
+  const { subject, summary: c, viewer, open, access } = await resolveChapter(params);
   if (!subject.pictures) redirect(chapterHref(subject.id, c.grade, c.number));
   if (!open) return <LockedPanel chapter={c} viewer={viewer} />;
   const en = subject.lang === "en";
-  const { pictures, papers } = chapterPictures(await loadPictureBook(subject.id), c.grade, c.number);
-  if (!pictures.length && !papers.length) redirect(`/subjects/${subject.id}/pictures?grade=${c.grade}`);
+  const { pictures, papers: allPapers } = chapterPictures(await loadPictureBook(subject.id), c.grade, c.number);
+  // Past-paper picture questions: older papers need Premium, even in a free chapter.
+  const papers = allPapers.filter((q) => isPastYearOpen(q.year, subject.pictures!.years, access));
+  const lockedPapers = allPapers.length - papers.length;
+  const free = freePastYears(subject.pictures.years);
+  if (!pictures.length && !allPapers.length) redirect(`/subjects/${subject.id}/pictures?grade=${c.grade}`);
 
   return (
     <div className="space-y-8">
@@ -43,7 +49,7 @@ export default async function ChapterPicturesPage({ params }: { params: ChapterP
         </section>
       )}
 
-      {papers.length > 0 && (
+      {allPapers.length > 0 && (
         <section className="space-y-4">
           <div>
             <h2 className="font-bold text-lg">{en ? "Asked in past papers" : "கடந்தகால வினாத்தாள்களில் கேட்கப்பட்டவை"}</h2>
@@ -54,6 +60,19 @@ export default async function ChapterPicturesPage({ params }: { params: ChapterP
           {papers.map((q) => (
             <PaperPictureCard key={`${q.year}-${q.part}`} q={q} lang={subject.lang} />
           ))}
+          {lockedPapers > 0 && (
+            <div className="glass !border-gold/40 p-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm flex items-start gap-2.5">
+                <Lock size={16} className="text-gold flex-none mt-0.5" />
+                <span>
+                  {en
+                    ? `${lockedPapers} more picture ${lockedPapers === 1 ? "question" : "questions"} from papers before ${free.at(-1)} ${lockedPapers === 1 ? "is" : "are"} part of StudyBuddy Premium.`
+                    : `${free.at(-1)} க்கு முந்தைய வினாத்தாள்களிலிருந்து மேலும் ${lockedPapers} பட வினாக்கள் StudyBuddy Premium இல் உள்ளன.`}
+                </span>
+              </p>
+              <OfferButton className="btn btn-gold btn-sm">{en ? "Unlock Premium" : "Premium ஐத் திறக்க"}</OfferButton>
+            </div>
+          )}
         </section>
       )}
 
