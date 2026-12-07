@@ -226,7 +226,7 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
             <h2 id="review-title" className="display text-2xl font-bold mt-4">
               Thank you! 💜
             </h2>
-            <p className="text-muted mt-2">Your review helps us make StudyBuddy better. Once we check it, it will appear on StudyBuddy.</p>
+            <p className="text-muted mt-2">You&apos;ve just helped another O/L student find a smarter way to study. Your review will appear on StudyBuddy soon.</p>
             <button type="button" data-autofocus onClick={onClose} className="btn btn-gold w-full mt-6">
               Continue learning
             </button>
@@ -238,9 +238,9 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
                 <Star size={26} className="fill-bg" />
               </span>
               <h2 id="review-title" className="display text-2xl font-bold mt-4">
-                Give a review to StudyBuddy
+                Enjoying StudyBuddy? 💜
               </h2>
-              <p className="text-muted mt-1.5">It will help us improve our service.</p>
+              <p className="text-muted mt-1.5">Share what you love! Your words help other O/L students find StudyBuddy and get ready for their exams. It only takes 10 seconds.</p>
             </div>
 
             <div className="mt-5 flex flex-col items-center">
@@ -264,7 +264,7 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
               <p className="h-5 mt-1 text-sm font-semibold text-gold" aria-live="polite">
-                {shown ? LABELS[shown - 1] : <span className="text-faint font-normal">Tap a star</span>}
+                {shown ? LABELS[shown - 1] : <span className="text-faint font-normal">Tap the stars to rate</span>}
               </p>
             </div>
 
@@ -276,7 +276,7 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
                 id="review-comment"
                 className="input !h-auto min-h-[96px] py-3 resize-none"
                 maxLength={600}
-                placeholder="What do you like about StudyBuddy? What can we do better?"
+                placeholder="What do you love most about StudyBuddy?"
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
               />
