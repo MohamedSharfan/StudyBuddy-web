@@ -47,6 +47,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 12. [`20261206000012_private_bank_details.sql`](supabase/migrations/20261206000012_private_bank_details.sql): keeps the bank details (Admin → Settings → Bank details) readable by admins only. **Run it before you type the bank details**
 13. [`20261206000013_reviews.sql`](supabase/migrations/20261206000013_reviews.sql): student reviews and star ratings (Admin → Reviews). Until it runs, students aren't asked for reviews
 14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
+15. [`20261207000015_fewer_requests.sql`](supabase/migrations/20261207000015_fewer_requests.sql): reads the signed-in student in one database request instead of five, and lets later pages of a visit be counted without a Vercel function call. Safe to run while students are online: it only adds two functions. Until it runs, the website works as before
 
 All files are safe to run more than once.
 
@@ -290,6 +291,12 @@ The website is built to stay up on the free Supabase and Vercel plans with aroun
 - **Old visitor statistics are cleared by themselves** (`prune_visitor_analytics()`, migration 14), so the 500 MB database never fills up. A full free-plan database goes read-only, and then sign-ups and progress would stop working.
 - **A database hiccup never sticks.** Site settings are cached for 10 minutes, but a failed read is never cached (before, one failed read could switch Premium and sign-in off for 10 minutes). Server requests to Supabase give up after 8 seconds instead of hanging the page, and a page that fails shows a **Try again** screen.
 - **Pictures are cached on the phone** for a day, so returning students don't download them again.
+- **Notes are turned into a page once per server, not once per visit.** Formatting a chapter's notes was three quarters of a notes page's server time; the result is kept (`components/Markdown.tsx`).
+- **The sign-in check is skipped while it's still fresh.** The middleware reads when the student's sign-in runs out and only refreshes it in the last 5 minutes (every page still checks the sign-in itself).
+- **One database request for the student** (`viewer_state()`, migration 15) instead of five on every page.
+- **One Vercel function call per visit for analytics**: the first page goes through `/api/track` (device, browser, location, signed-in student); later pages go straight to the database (`track_page()`).
+
+Measured on the same pages (signed in): a notes page went from 58 ms to 16 ms of server time, a quiz from 22 ms to 10 ms, a subject page from 16 ms to 12 ms.
 
 Check these in the dashboards before a busy day:
 

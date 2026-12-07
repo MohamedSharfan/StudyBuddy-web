@@ -52,12 +52,42 @@ export type Viewer = {
   purchases: PurchaseStatus[];
 };
 
+type ViewerState = { profile: Profile | null; is_admin: boolean; unlocks: Unlock[]; completions: Completion[]; purchases: PurchaseStatus[] };
+
+/** Until when to skip viewer_state() because the database doesn't have it yet. */
+let viewerRpcMissingUntil = 0;
+
+function withoutEndedUnlocks(unlocks: Unlock[]) {
+  const now = Date.now();
+  return unlocks.filter((u) => !u.expires_at || new Date(u.expires_at).getTime() > now);
+}
+
 /** Current signed-in student (or null). Cached for the request. */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
   const supabase = await createClient();
   if (!supabase) return null;
   const user = await getAuthUser(supabase);
   if (!user) return null;
+
+  // One database request for everything (migration 15). Before it runs, the five tables are read one by one below
+  // (and this server stops asking for the missing function for a while, so it doesn't cost an extra request).
+  const state = Date.now() > viewerRpcMissingUntil ? await supabase.rpc("viewer_state") : null;
+  if (state?.error?.code === "PGRST202") viewerRpcMissingUntil = Date.now() + 10 * 60 * 1000;
+  if (state && !state.error && state.data) {
+    const v = state.data as ViewerState;
+    const unlocks = withoutEndedUnlocks(v.unlocks ?? []);
+    return {
+      userId: user.id,
+      email: user.email,
+      phone: user.phone,
+      profile: v.profile ?? null,
+      isAdmin: Boolean(v.is_admin),
+      unlocked: unlocks.map((u) => u.subject_id),
+      unlocks,
+      completions: v.completions ?? [],
+      purchases: v.purchases ?? [],
+    };
+  }
 
   const [profile, admin, unlockRows, completions, purchases] = await Promise.all([
     supabase.from("profiles").select(PROFILE_COLUMNS).eq("id", user.id).maybeSingle(),
@@ -76,8 +106,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
     const legacy = await supabase.from("subject_unlocks").select("subject_id").eq("user_id", user.id);
     unlocks = ((legacy.data ?? []) as { subject_id: string }[]).map((u) => ({ subject_id: u.subject_id, expires_at: null, grades: null }));
   }
-  const now = Date.now();
-  unlocks = unlocks.filter((u) => !u.expires_at || new Date(u.expires_at).getTime() > now);
+  unlocks = withoutEndedUnlocks(unlocks);
 
   // Until the levels migration is applied, read the profile without the `stream` column.
   let profileRow = profile.data as Profile | null;

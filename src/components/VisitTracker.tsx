@@ -7,7 +7,10 @@ import { TRACK, isUntrackedPath } from "@/lib/track-config";
 
 /**
  * Counts visitors for Admin → Analytics. No cookies: an anonymous visitor id lives in localStorage.
- *   view  → when a page opens (through /api/track, which adds device, browser and location)
+ *   view  → when a page opens. The first page of a visit goes through /api/track, which records the device,
+ *           browser, location and signed-in student; later pages go straight to the database (track_page),
+ *           so a visit costs one Vercel function call, not one per page. After signing in or out, the next
+ *           page goes through /api/track again so the visit gets the right student.
  *   ping  → every 30 s while the tab is visible (keeps the visitor "online now" and measures time on page).
  *           Sent straight to the database, so it costs no Vercel function call.
  *   leave → when the tab is hidden or closed (through /api/track, which works while the page unloads)
@@ -16,7 +19,9 @@ import { TRACK, isUntrackedPath } from "@/lib/track-config";
 const VISITOR_KEY = "sb_vid";
 const SESSION_KEY = "sb_visit";
 
-type Visit = { id: string; last: number };
+/** `server`: /api/track recorded a page of this visit while this student (or nobody, "") was signed in.
+ *  `serverOnly`: the database didn't know this visit (an admin's, which isn't recorded): keep using /api/track. */
+type Visit = { id: string; last: number; server?: string; serverOnly?: boolean };
 
 function uuid() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -63,10 +68,55 @@ function currentVisit(): { visit: Visit; isNew: boolean } {
   }
   const now = Date.now();
   const isNew = !visit?.id || now - visit.last > TRACK.sessionTimeoutMs;
-  const next = { id: isNew ? uuid() : visit!.id, last: now };
+  const next: Visit = isNew ? { id: uuid(), last: now } : { ...visit!, last: now };
   memoryVisit = next;
   write(SESSION_KEY, JSON.stringify(next));
   return { visit: next, isNew };
+}
+
+function updateVisit(patch: Partial<Visit>) {
+  const { visit } = currentVisit();
+  const next = { ...visit, ...patch };
+  memoryVisit = next;
+  write(SESSION_KEY, JSON.stringify(next));
+}
+
+/** The signed-in student's id from the Supabase sign-in cookie, or "" for a visitor who isn't signed in. */
+function signedInAs() {
+  try {
+    const parts = document.cookie
+      .split(/;\s*/)
+      .map((c) => c.split("="))
+      .filter(([name]) => /^sb-.+-auth-token(\.\d+)?$/.test(name))
+      .sort(([a], [b]) => Number(a.split(".").pop()) - Number(b.split(".").pop()));
+    if (!parts.length) return "";
+    let raw = decodeURIComponent(parts.map(([, ...v]) => v.join("=")).join(""));
+    if (raw.startsWith("base64-")) {
+      const b64 = raw.slice(7).replace(/-/g, "+").replace(/_/g, "/");
+      raw = new TextDecoder().decode(Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), (ch) => ch.charCodeAt(0)));
+    }
+    return String((JSON.parse(raw) as { user?: { id?: string } }).user?.id ?? "signed-in");
+  } catch {
+    return "signed-in";
+  }
+}
+
+/** Whether track_page() is there (false once the database said it isn't: then every page uses /api/track). */
+let directPages = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+/** A later page of a visit, straight to the database. Resolves false when it wasn't recorded. */
+async function sendPageDirect(sid: string, vid: string, pvid: string, path: string, title: string) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/track_page`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${SUPABASE_ANON_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ p_session: sid, p_visitor: vid, p_view: pvid, p_path: path, p_title: title }),
+    });
+    if (r.status === 404) directPages = false; // the migration hasn't run yet
+    return r.ok && (await r.json()) === true;
+  } catch {
+    return false;
+  }
 }
 
 function send(payload: Record<string, unknown>, beacon = false) {
@@ -115,7 +165,14 @@ export function VisitTracker() {
 
     const params = new URLSearchParams(window.location.search);
     // document.title updates a moment after client-side navigation.
-    const timer = window.setTimeout(() => {
+    const timer = window.setTimeout(async () => {
+      const who = signedInAs();
+      if (directPages && !isNew && !visit.serverOnly && visit.server === who) {
+        if (await sendPageDirect(visit.id, vid, pvid, pathname, document.title)) return;
+        // Not recorded (the visit isn't in the database, e.g. an admin's): use /api/track for the rest of it.
+        updateVisit({ serverOnly: true });
+      }
+      updateVisit({ server: who });
       send({
         kind: "view",
         sid: visit.id,
@@ -144,6 +201,7 @@ export function VisitTracker() {
         if (kind === "leave") return;
         const pvid = uuid();
         view.current = { pvid, sid: visit.id };
+        updateVisit({ server: signedInAs() });
         send({ kind: "view", sid: visit.id, vid: visitorId(), pvid, path, title: document.title, screen: window.innerWidth });
         return;
       }
