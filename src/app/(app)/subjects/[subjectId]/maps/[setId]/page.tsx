@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
+import { LockedContent, yearList } from "@/components/LockedPanel";
 import { MapPractice } from "@/components/MapPractice";
 import { chapterHref, getChapterSummary, getSubject } from "@/lib/catalog";
 import { prepareMap } from "@/lib/maps/prepare";
-import { MAP_SETS, getMapSet } from "@/lib/maps/sets";
+import { MAP_SETS, PAST_MAP_SETS, getMapSet } from "@/lib/maps/sets";
+import { freePastYears, isChapterOpen, isPastYearOpen } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer } from "@/lib/session";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string; setId: string }>;
 
@@ -38,6 +40,32 @@ export default async function MapSetPage({ params }: { params: Params }) {
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
   const en = subject.lang === "en";
+  const access = await subjectAccess(viewer, subject.id);
+  const chapter = set.grade && set.chapter ? getChapterSummary(subject.id, set.grade, set.chapter) : null;
+  const pastYears = PAST_MAP_SETS.map((s) => s.year!);
+
+  // Older past papers and the textbook maps of locked chapters need Premium. The map isn't sent then.
+  const open = set.kind === "past" ? isPastYearOpen(set.year, pastYears, access) : !chapter || isChapterOpen(chapter, access);
+  if (!open) {
+    const free = yearList(freePastYears(pastYears));
+    return (
+      <LockedContent
+        viewer={viewer}
+        title={set.kind === "past" ? `The ${set.year} map question is part of StudyBuddy Premium` : "This map is part of StudyBuddy Premium"}
+        backHref={`/subjects/${subject.id}/maps`}
+        backLabel="Back to the free maps"
+      >
+        <p className="text-muted mt-3">
+          {set.kind === "past"
+            ? `${en ? set.en : set.ta}: mark all ${set.places.length} places on an interactive map and see how close you are.`
+            : `${en ? set.en : set.ta} (${set.places.length} places) belongs to Grade ${set.grade}, Chapter ${set.chapter}.`}
+        </p>
+        <p className="text-muted mt-3">
+          The map questions of the {free} papers are free. Unlock Premium to practise every past paper from 2016 and every textbook map.
+        </p>
+      </LockedContent>
+    );
+  }
   const map = prepareMap(set, subject.lang);
 
   // next / previous set of the same kind, so students can go through all the papers
@@ -45,7 +73,6 @@ export default async function MapSetPage({ params }: { params: Params }) {
   const i = same.findIndex((s) => s.id === set.id);
   const prev = same[i - 1];
   const next = same[i + 1];
-  const chapter = set.grade && set.chapter ? getChapterSummary(subject.id, set.grade, set.chapter) : null;
   const label = (s: typeof set) => (en ? s.en : s.ta);
 
   return (

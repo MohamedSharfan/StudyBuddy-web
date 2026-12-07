@@ -266,6 +266,8 @@ On **Admin → Premium** you can also change one student's access date or everyo
 
 When the access date passes, the premium chapters lock again on their own (no job to run); progress stays, and the student sees "Your Premium Access Has Ended".
 
+**History map marking and picture questions** (while Premium is on): the past-paper map questions (Part II, Q1 a) and picture questions (Q1 b) of the **newest 3 papers** (now 2023, 2024 and 2025) are free; older papers (2016–2022) open with Premium. When a new year's paper is added, the free years move with it (`FREE_PAST_YEARS` in `src/lib/progress.ts`). Textbook maps and textbook pictures follow their chapter's lock (the free chapters stay free). Inside a free chapter, picture questions from the older papers show as locked.
+
 **Unlocking one subject by hand** still works: **Admin → Students** → the student → **Unlock** next to a subject. While Premium is on, a hand unlock lasts until the package's access date.
 
 ## Reviews

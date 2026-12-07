@@ -15,6 +15,21 @@ export function isChapterOpen(chapter: ChapterSummary, access: Access) {
   return access.all || chapter.number <= access.free || Boolean(access.grades?.includes(chapter.grade));
 }
 
+/**
+ * History past-paper map questions (Q1 a) and picture questions (Q1 b): the newest FREE_PAST_YEARS papers are
+ * free; older papers open with Premium (or any unlock of the subject). While Premium is off everything is open.
+ */
+export const FREE_PAST_YEARS = 3;
+
+export function freePastYears(years: Iterable<number>) {
+  return [...new Set(years)].sort((a, b) => b - a).slice(0, FREE_PAST_YEARS);
+}
+
+export function isPastYearOpen(year: number | undefined, years: Iterable<number>, access: Access) {
+  if (access.all || Boolean(access.grades?.length)) return true;
+  return year != null && freePastYears(years).includes(year);
+}
+
 /** Show a "Free" label: Premium is on, the student hasn't unlocked the subject, the chapter is in the free range and the subject isn't free throughout. */
 export function isFreeChapter(chapter: ChapterSummary, access: Access) {
   return access.premium && !access.all && chapter.number <= access.free && access.free < ALL_FREE;
