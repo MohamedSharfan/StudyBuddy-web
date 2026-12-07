@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Check, ChevronLeft, LogIn, MapPinned, MessageCircle } from "lucide-react";
 import { FreeBanner } from "@/components/FreeOffer";

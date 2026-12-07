@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BookOpen, Clock, Lock } from "lucide-react";
 import { PremiumOffer } from "@/components/premium/PremiumOffer";
 import type { ChapterSummary } from "@/lib/catalog";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { BookOpen, CalendarCheck, CheckCircle2, Clock, Crown, Heart, MessageCircle, RefreshCw, ShieldAlert } from "lucide-react";
 import { CleanUrl } from "@/components/premium/CleanUrl";

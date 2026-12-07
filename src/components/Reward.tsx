@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
 import { awardActivity, type AwardResult } from "@/app/actions";

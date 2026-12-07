@@ -46,6 +46,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 11. [`20261206000011_level_only_signup.sql`](supabase/migrations/20261206000011_level_only_signup.sql): lets A/L students sign up without a stream (sign-up only asks O/L or A/L)
 12. [`20261206000012_private_bank_details.sql`](supabase/migrations/20261206000012_private_bank_details.sql): keeps the bank details (Admin → Settings → Bank details) readable by admins only. **Run it before you type the bank details**
 13. [`20261206000013_reviews.sql`](supabase/migrations/20261206000013_reviews.sql): student reviews and star ratings (Admin → Reviews). Until it runs, students aren't asked for reviews
+14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
 
 All files are safe to run more than once.
 
@@ -279,6 +280,24 @@ Needs migration `20261206000013_reviews.sql`.
 - **Admin → Reviews** (the menu shows how many are waiting): **Approve** shows a review on the website, **Don't show** keeps it off, **Delete** removes it. You can hide an approved review again later. Reviews from signed-in students show who wrote them; the website never does.
 - **On the website:** "What StudyBuddy learners say" is on the start page and the Subjects page (before the first approved review it says "No reviews yet. Be the first…" with a **Write a review** button). Approved reviews with words appear there with the average rating, and all of them on `/reviews`. Each shows the stars, the review and the name the student typed (or "StudyBuddy learner"). Approved star-only ratings count in the average. Approving or hiding shows on the website straight away.
 - One review per device, and at most 60 new reviews an hour across the website, so nobody can flood it.
+
+## Busy days on the free plans
+
+The website is built to stay up on the free Supabase and Vercel plans with around 100 students studying at the same time:
+
+- **Links don't prefetch.** Every page reads the student's session, so a prefetch is a full server request. Links come from `@/components/ui/Link`, which turns prefetching off (a lint rule stops `next/link` from coming back). One page view is one server request.
+- **The visitor heartbeat goes straight to Supabase.** The "still here" ping every 30 seconds calls `track_visit()` directly, so it costs no Vercel function call. Only page views and "left the page" go through `/api/track`.
+- **Old visitor statistics are cleared by themselves** (`prune_visitor_analytics()`, migration 14), so the 500 MB database never fills up. A full free-plan database goes read-only, and then sign-ups and progress would stop working.
+- **A database hiccup never sticks.** Site settings are cached for 10 minutes, but a failed read is never cached (before, one failed read could switch Premium and sign-in off for 10 minutes). Server requests to Supabase give up after 8 seconds instead of hanging the page, and a page that fails shows a **Try again** screen.
+- **Pictures are cached on the phone** for a day, so returning students don't download them again.
+
+Check these in the dashboards before a busy day:
+
+1. **Supabase → Authentication → Emails → SMTP Settings.** If **Confirm email** is on, add your own SMTP server (for example Brevo or Resend, both have free plans). Supabase's built-in email service only sends a few emails an hour, so most of a big group signing up at once would never get their confirmation email. Students who use **Continue with Google** need no email.
+2. **Supabase → Authentication → Rate Limits.** Sign-ups and sign-ins are limited per IP address. Students in one school or on one Wi-Fi share an address, so raise these if a whole class signs up together.
+3. **Supabase → Reports / Database size.** It should stay well under 500 MB.
+4. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
+5. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
 
 ## Security model (Supabase RLS)
 

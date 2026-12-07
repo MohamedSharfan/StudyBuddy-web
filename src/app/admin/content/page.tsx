@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ExternalLink } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 import { Badge, Card, fmt, PageHeader, SegmentedLinks, StatCard } from "@/components/admin/ui";

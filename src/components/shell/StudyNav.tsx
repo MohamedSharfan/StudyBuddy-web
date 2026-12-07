@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Languages, LayoutGrid, MessageCircle, Star } from "lucide-react";
 import { teacherWhatsAppLink } from "@/lib/config";

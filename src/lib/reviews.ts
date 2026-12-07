@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createClient as createAnonClient } from "@supabase/supabase-js";
-import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase/env";
+import { SUPABASE_ANON_KEY, SUPABASE_URL, fetchWithTimeout, isSupabaseConfigured } from "./supabase/env";
 
 /** An approved review as the website shows it (who wrote it stays private). */
 export type PublicReview = { id: string; rating: number; comment: string; name: string; created_at: string };
@@ -14,7 +14,7 @@ export type ReviewSummary = { count: number; average: number | null; reviews: Pu
  */
 export const getPublicReviews = cache(async (): Promise<ReviewSummary | null> => {
   if (!isSupabaseConfigured) return null;
-  const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false }, global: { fetch: fetchWithTimeout } });
   const { data, error } = await supabase.rpc("public_reviews", { p_limit: 60 });
   if (error || !data) return null;
   const d = data as { count: number; average: number | string | null; reviews: PublicReview[] | null };

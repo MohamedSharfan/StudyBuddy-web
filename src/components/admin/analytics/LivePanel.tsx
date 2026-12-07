@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Monitor, Smartphone, Tablet } from "lucide-react";
 import { getLiveVisitors } from "@/app/admin/analytics/actions";
 import type { LiveView } from "@/lib/analytics";

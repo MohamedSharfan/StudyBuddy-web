@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Eye, Lightbulb, RotateCcw, Shuffle, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import type { MathsQuestion } from "@/lib/content";

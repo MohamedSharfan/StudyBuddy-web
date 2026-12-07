@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { classifySource, isBot, isUntrackedPath, parseUserAgent } from "@/lib/analytics";
 import { MEDIUM_COOKIE, mediumFromCode } from "@/lib/config";
 import { createClient } from "@/lib/supabase/server";
@@ -25,6 +25,9 @@ type Body = {
 };
 
 const noContent = () => new NextResponse(null, { status: 204 });
+
+/** About one page view in this many also clears out old visitor statistics (see prune_visitor_analytics()). */
+const PRUNE_EVERY = 200;
 
 export async function POST(request: NextRequest) {
   let body: Body;
@@ -99,5 +102,11 @@ export async function POST(request: NextRequest) {
     p_city: header("x-vercel-ip-city"),
     p_medium: mediumFromCode(request.cookies.get(MEDIUM_COOKIE)?.value)?.name ?? null,
   });
+  // After the response is sent, so the visitor never waits. Does nothing until the clean-up migration is applied.
+  if (Math.random() < 1 / PRUNE_EVERY) {
+    after(async () => {
+      await supabase.rpc("prune_visitor_analytics");
+    });
+  }
   return noContent();
 }

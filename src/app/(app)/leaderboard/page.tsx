@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { RANKS_ENABLED } from "@/lib/config";
 import { Flame, Medal } from "lucide-react";

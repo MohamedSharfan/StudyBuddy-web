@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { ActivateForm, CopyBlock, ExpiryForm, NoteForm, RevokeForm } from "@/components/admin/PremiumForms";

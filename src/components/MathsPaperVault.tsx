@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, Crosshair, Eye, EyeOff, Info, Languages, Link2, Shapes, Target, Users } from "lucide-react";
 import type { MathsPaper } from "@/lib/content";

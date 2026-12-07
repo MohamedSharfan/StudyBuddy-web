@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Check, Lock } from "lucide-react";
 import type { ChapterSummary } from "@/lib/catalog";
 import { LockedLink } from "@/components/premium/PremiumProvider";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Crown, LogOut, Pencil, ShieldCheck, Store } from "lucide-react";
 import { ConnectButton } from "@/components/ConnectButton";
 import { BadgeGrid, ProfileHeader, ProfileStats } from "@/components/ProfileView";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Logo } from "@/components/ui/Logo";
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { ResetPasswordForm } from "./ResetPasswordForm";

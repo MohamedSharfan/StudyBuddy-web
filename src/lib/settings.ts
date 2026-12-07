@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { createClient as createAnonClient } from "@supabase/supabase-js";
-import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase/env";
+import { SUPABASE_ANON_KEY, SUPABASE_URL, fetchWithTimeout, isSupabaseConfigured } from "./supabase/env";
 import { DEFAULT_PACKAGE, type PremiumPackage } from "./premium";
 
 export type SiteSettings = {
@@ -25,19 +25,29 @@ const DEFAULTS: SiteSettings = {
   auth: { phone: false },
 };
 
+/** A column the database doesn't have yet (an older schema): not a failure. */
+const UNDEFINED_COLUMN = "42703";
+
 /**
  * Site settings are public and rarely change, so they're cached across requests
  * (admin saves call `revalidateTag(SETTINGS_TAG)`), saving a database round trip per page.
+ * A failed read throws, so it is never cached: caching the defaults would switch Premium and accounts off
+ * for everyone until the next refresh.
  */
-export const getSettings = unstable_cache(
+const loadSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     if (!isSupabaseConfigured) return DEFAULTS;
-    const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
-    const [{ data }, { data: subjects }] = await Promise.all([
+    const supabase = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false },
+      global: { fetch: fetchWithTimeout },
+    });
+    const [{ data, error }, { data: subjects, error: subjectsError }] = await Promise.all([
       // 'payment' (the bank details) is for admins only: see lib/bank.ts.
       supabase.from("site_settings").select("key, value").neq("key", "payment"),
       supabase.from("subjects").select("id, free_chapters"),
     ]);
+    if (error) throw new Error(`site settings: ${error.message}`);
+    if (subjectsError && subjectsError.code !== UNDEFINED_COLUMN) throw new Error(`subjects: ${subjectsError.message}`);
     const out = structuredClone(DEFAULTS);
     for (const row of data ?? []) {
       if (row.key === "contact") out.contact = { ...out.contact, ...(row.value as object) };
@@ -51,6 +61,19 @@ export const getSettings = unstable_cache(
   ["site-settings-v2"],
   { tags: [SETTINGS_TAG], revalidate: 600 },
 );
+
+/** The last settings read on this server, used while the database can't be reached. */
+let lastGood: SiteSettings | null = null;
+
+export async function getSettings(): Promise<SiteSettings> {
+  try {
+    lastGood = await loadSettings();
+    return lastGood;
+  } catch (e) {
+    console.error("getSettings failed, using the last good settings", e);
+    return lastGood ?? DEFAULTS;
+  }
+}
 
 export function whatsappLink(settings: SiteSettings, studentCode?: string) {
   const number = settings.contact.whatsapp.replace(/[^\d]/g, "");

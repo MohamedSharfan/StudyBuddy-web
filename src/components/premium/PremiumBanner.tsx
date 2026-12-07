@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 /** "Exams Are Almost Here!" banner for the start screen and subject pages while Premium is on. */

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
 import { ExamRadar } from "@/components/ExamRadar";

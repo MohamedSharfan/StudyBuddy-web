@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VisitList } from "@/components/admin/analytics/VisitList";
 import { Card, PageHeader } from "@/components/admin/ui";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Lock } from "lucide-react";
 import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";

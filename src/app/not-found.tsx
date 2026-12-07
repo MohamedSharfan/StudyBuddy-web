@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Panda } from "@/components/ui/Panda";
 
 export default function NotFound() {

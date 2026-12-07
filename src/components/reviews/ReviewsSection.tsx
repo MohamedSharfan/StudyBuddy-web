@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BadgeCheck, ChevronRight } from "lucide-react";
 import type { PublicReview, ReviewSummary } from "@/lib/reviews";
 import { Stars } from "./Stars";

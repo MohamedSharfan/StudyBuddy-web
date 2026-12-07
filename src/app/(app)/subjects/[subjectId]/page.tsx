@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Images, Lock, MapPinned, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";

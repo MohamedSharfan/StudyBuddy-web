@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { CircleAlert, ExternalLink, MessageSquareQuote, Star } from "lucide-react";
 import { CopyBlock } from "@/components/admin/PremiumForms";
 import { ReviewActions } from "@/components/admin/ReviewActions";
