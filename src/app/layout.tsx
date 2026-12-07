@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Noto_Sans_Math, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { VisitTracker } from "@/components/VisitTracker";
 import { ReviewPrompt } from "@/components/reviews/ReviewPrompt";
 import { SITE_URL } from "@/lib/seo";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <VisitTracker />
         <ReviewPrompt />
+        <Analytics />
       </body>
     </html>
   );
