@@ -66,7 +66,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
       <div className={`min-w-0 ${subject.pathways ? "maths-subject" : ""}`} lang={subject.lang}>
-        {wishes && <ExamWishes lang={subject.lang} initialPhase={wishes} banner />}
+        {wishes && <ExamWishes initialPhase={wishes} banner />}
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">
