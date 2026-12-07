@@ -10,7 +10,7 @@ export const metadata = { title: "Reviews" };
 
 /** Opens the review form on the website straight away. */
 const SHARE_LINK = `${SITE_URL}/reviews?review=1`;
-const SHARE_MESSAGE = `Hi! 💜 Please give a review to StudyBuddy. It will help us improve our service.\n\nTap here, choose the stars and write a few words:\n${SHARE_LINK}\n\nThank you!\nTeam StudyBuddy`;
+const SHARE_MESSAGE = `Hi! 💜 Enjoying StudyBuddy?\n\nShare what you love in a quick review. Your words help other O/L students find StudyBuddy and get ready for their exams. It only takes 10 seconds!\n\nTap here, choose the stars and write a few words:\n${SHARE_LINK}\n\nThank you for learning with us!\nTeam StudyBuddy`;
 
 type Row = { id: string; rating: number; comment: string; name: string; user_id: string | null; status: string; created_at: string; reviewed_at: string | null };
 

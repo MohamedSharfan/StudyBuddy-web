@@ -47,7 +47,7 @@ export function ReviewsSection({ data, limit = 4, className = "" }: { data: Revi
               </span>
             </p>
           ) : (
-            <p className="mt-1 text-sm text-muted">Tell us what you think of StudyBuddy. It helps us improve.</p>
+            <p className="mt-1 text-sm text-muted">Loved studying with StudyBuddy? Share it with other students.</p>
           )}
         </div>
         <WriteReviewButton />
