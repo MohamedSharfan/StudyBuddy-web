@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { X } from "lucide-react";
 import { PremiumOffer, type OfferData } from "./PremiumOffer";
 

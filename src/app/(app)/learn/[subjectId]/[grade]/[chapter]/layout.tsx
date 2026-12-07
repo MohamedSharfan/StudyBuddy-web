@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";

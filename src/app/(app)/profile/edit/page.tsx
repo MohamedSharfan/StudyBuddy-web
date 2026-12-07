@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ChevronLeft } from "lucide-react";
 import { ProfileForm } from "@/components/ProfileForm";
 import { requireViewer, getDb } from "@/lib/session";

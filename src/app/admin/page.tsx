@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, CircleAlert, CircleCheck } from "lucide-react";
 import { ColumnChart } from "@/components/admin/analytics/Charts";
 import { OnlineStudentsCard } from "@/components/admin/analytics/OnlineStudents";

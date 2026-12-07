@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, MessageSquareQuote, Settings, Users, X } from "lucide-react";
 import { Avatar } from "./ui";

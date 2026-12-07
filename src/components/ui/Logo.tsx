@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 export function Logo({ href = "/", size = 40, wordmark = true }: { href?: string; size?: number; wordmark?: boolean }) {
   return (

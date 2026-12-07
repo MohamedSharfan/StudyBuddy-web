@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ChevronLeft, ChevronRight, Crown, Search, Settings } from "lucide-react";
 import { BulkExpiryForm, CopyBlock } from "@/components/admin/PremiumForms";
 import { Avatar, Card, EmptyState, fmt, PageHeader, PremiumBadge, premiumStatusOf, StatCard, shortDate } from "@/components/admin/ui";

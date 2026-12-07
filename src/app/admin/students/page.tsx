@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { REWARDS_ENABLED } from "@/lib/config";
 import { ChevronLeft, ChevronRight, Search, ShieldCheck, Users } from "lucide-react";
 import { Avatar, Badge, Card, EmptyState, fmt, PageHeader, SegmentedLinks, shortDate } from "@/components/admin/ui";

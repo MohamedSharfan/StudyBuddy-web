@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { MessageCircle } from "lucide-react";
 import { getSubject } from "@/lib/catalog";
 import { DismissRequest } from "./DismissRequest";

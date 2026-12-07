@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Heart, Loader2, Send, Star, X } from "lucide-react";
 import { reviewsOpen, submitReview } from "@/app/review-actions";
 import { visitorId } from "@/components/VisitTracker";
+import { examWishesPage } from "@/lib/exam-wishes";
 import { TRACK } from "@/lib/track-config";
 
 /**
@@ -28,9 +29,10 @@ const LABELS = ["Poor", "Okay", "Good", "Very good", "Excellent"];
 
 type Saved = { first?: number; existing?: boolean; last?: number; asked?: boolean; sent?: boolean };
 
-/** Pages that never show the pop-up: sign-in, admin, and practice the student is in the middle of. */
+/** Pages that never show the pop-up: sign-in, admin, practice the student is in the middle of, and the Islam
+ *  pages around the Islam exam (students there get exam wishes, not a request). */
 const quietPath = (p: string) =>
-  /^\/(admin|auth|api|choose|login|onboarding|reset-password)(\/|$)/.test(p) || /\/(quiz|flashcards|map)(\/|$)/.test(p);
+  /^\/(admin|auth|api|choose|login|onboarding|reset-password)(\/|$)/.test(p) || /\/(quiz|flashcards|map)(\/|$)/.test(p) || examWishesPage(p);
 
 function load(): Saved | null {
   try {

@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 import { TRACK, isUntrackedPath } from "@/lib/track-config";
 
 /**
  * Counts visitors for Admin → Analytics. No cookies: an anonymous visitor id lives in localStorage.
- *   view  → when a page opens
- *   ping  → every 30 s while the tab is visible (keeps the visitor "online now" and measures time on page)
- *   leave → when the tab is hidden or closed
+ *   view  → when a page opens (through /api/track, which adds device, browser and location)
+ *   ping  → every 30 s while the tab is visible (keeps the visitor "online now" and measures time on page).
+ *           Sent straight to the database, so it costs no Vercel function call.
+ *   leave → when the tab is hidden or closed (through /api/track, which works while the page unloads)
  */
 
 const VISITOR_KEY = "sb_vid";
@@ -80,6 +82,20 @@ function send(payload: Record<string, unknown>, beacon = false) {
   }
 }
 
+/** A heartbeat straight to track_visit() (the same function /api/track calls; it only updates an open visit). */
+function sendPing(sid: string, vid: string, pvid: string) {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return send({ kind: "ping", sid, vid, pvid });
+  try {
+    void fetch(`${SUPABASE_URL}/rest/v1/rpc/track_visit`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${SUPABASE_ANON_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ p_kind: "ping", p_session: sid, p_visitor: vid, p_view: pvid }),
+    }).catch(() => {});
+  } catch {
+    // Analytics must never break the page.
+  }
+}
+
 export function VisitTracker() {
   const pathname = usePathname();
   const view = useRef<{ pvid: string; sid: string } | null>(null);
@@ -131,7 +147,8 @@ export function VisitTracker() {
         send({ kind: "view", sid: visit.id, vid: visitorId(), pvid, path, title: document.title, screen: window.innerWidth });
         return;
       }
-      send({ kind, sid: v.sid, vid: visitorId(), pvid: v.pvid }, kind === "leave");
+      if (kind === "ping") sendPing(v.sid, visitorId(), v.pvid);
+      else send({ kind, sid: v.sid, vid: visitorId(), pvid: v.pvid }, true);
     };
 
     let timer: number | undefined;

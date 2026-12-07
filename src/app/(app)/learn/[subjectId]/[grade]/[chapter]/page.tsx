@@ -1,11 +1,13 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
 import { ExamRadar } from "@/components/ExamRadar";
+import { ExamWishes } from "@/components/ExamWishes";
 import { chapterHref, countsFor, formulaNames, getChapterSummary, hasPastPapers, subjectVersions } from "@/lib/catalog";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { REWARDS_ENABLED } from "@/lib/config";
+import { examPhase, isExamSubject } from "@/lib/exam-wishes";
 import { REWARDS } from "@/lib/gamification";
 
 export default async function ChapterHub({ params }: { params: ChapterParams }) {
@@ -38,9 +40,12 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
         .map((v) => getChapterSummary(v.id, c.grade, c.number))
         .find((x) => x && hasPastPapers(x))?.years;
   const firstOpen = steps.findIndex((s) => !s);
+  // Islam exam wishes: opens by itself once (the banner to see it again is on the subject page).
+  const wishes = isExamSubject(subject.id) ? examPhase() : null;
 
   return (
     <div className="space-y-6">
+      {wishes && <ExamWishes lang={subject.lang} initialPhase={wishes} />}
       <ol className="grid sm:grid-cols-2 gap-3">
         {doors.map((d, i) => {
           const done = steps[i];

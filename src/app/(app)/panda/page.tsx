@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { PANDA_ENABLED } from "@/lib/config";
 import { PandaChat } from "@/components/PandaChat";

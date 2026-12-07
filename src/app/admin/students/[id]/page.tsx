@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { REWARDS_ENABLED } from "@/lib/config";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Crown, Mail, MessageCircle } from "lucide-react";
 import { UnlockToggle } from "@/components/admin/UnlockToggle";
 import { Avatar, Badge, Card, EmptyState, fmt, LiveDot, PageHeader, PremiumBadge, relativeTime, shortDate } from "@/components/admin/ui";

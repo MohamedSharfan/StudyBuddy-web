@@ -1,14 +1,16 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Images, Lock, MapPinned, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
+import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { formulaNames, getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
 import { OfferButton } from "@/components/premium/PremiumProvider";
 import { MEDIUMS } from "@/lib/config";
+import { examPhase, isExamSubject } from "@/lib/exam-wishes";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
 import { getPathway } from "@/lib/prefs";
 import { starItems, subjectProgress } from "@/lib/progress";
@@ -54,6 +56,8 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   // The same subject in the other medium(s), for the Tamil / English switch.
   const versions = subjectVersions(subject);
   const en = subject.lang === "en";
+  // Islam exam wishes (the day before and the day of the exam): banner + a pop-up that opens once.
+  const wishes = isExamSubject(subject.id) ? examPhase() : null;
   const gradeMaps = TEXTBOOK_MAP_SETS.filter((m) => m.grade === grade).length;
   // Mathematics: Foundation / Standard pathway, remembered on the phone.
   const pathway = await getPathway(subject);
@@ -62,6 +66,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
       <div className={`min-w-0 ${subject.pathways ? "maths-subject" : ""}`} lang={subject.lang}>
+        {wishes && <ExamWishes lang={subject.lang} initialPhase={wishes} banner />}
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">

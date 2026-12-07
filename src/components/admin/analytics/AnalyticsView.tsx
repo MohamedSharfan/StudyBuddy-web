@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, CalendarClock, Compass, FileText, Smartphone, TrendingUp, UserCheck } from "lucide-react";
 import { countryName, describePath, formatDuration, type AnalyticsSummary, type LiveView, type NameCount, type RecentVisit } from "@/lib/analytics";
 import { TabbedPanel } from "../ClientUi";

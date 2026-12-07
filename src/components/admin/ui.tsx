@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowDownRight, ArrowUpRight, ChevronLeft } from "lucide-react";
 import { InfoTip } from "./ClientUi";
 

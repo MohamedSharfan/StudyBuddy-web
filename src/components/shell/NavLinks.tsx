@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { Bot, House, LayoutGrid, ShieldCheck, Star, Trophy, UserRound } from "lucide-react";
 import { PANDA_ENABLED, RANKS_ENABLED } from "@/lib/config";

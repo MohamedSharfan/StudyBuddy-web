@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { ChevronRight, Lock } from "lucide-react";
 import { OfferButton } from "@/components/premium/PremiumProvider";
