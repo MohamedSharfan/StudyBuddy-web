@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, BookOpen, Moon, Sparkles, X } from "lucide-react";
-import { DUA, EXAM_COPY, ISLAM_EXAM, examPhase, type ExamPhase } from "@/lib/exam-wishes";
+import { DUA, EXAM_COPY as copy, ISLAM_EXAM, examPhase, type ExamPhase } from "@/lib/exam-wishes";
 
 /**
  * Exam Day Special (Islam only): opens by itself once per browser when a student comes into the Islam
- * section, and the banner on the subject page opens it again whenever they like. Hides itself when the
+ * section, and the banner on the subject page opens it again whenever they like. In English for both
+ * mediums (the dua stays in Arabic). Hides itself when the
  * exam day ends (Sri Lanka time), even on a page that stays open.
  */
 
@@ -26,8 +27,7 @@ function markSeen() {
   }
 }
 
-export function ExamWishes({ lang, initialPhase, banner = false }: { lang: string; initialPhase: ExamPhase; banner?: boolean }) {
-  const copy = EXAM_COPY[lang === "ta" ? "ta" : "en"];
+export function ExamWishes({ initialPhase, banner = false }: { initialPhase: ExamPhase; banner?: boolean }) {
   const [phase, setPhase] = useState<ExamPhase | null>(initialPhase);
   const [open, setOpen] = useState(false);
 
@@ -59,6 +59,7 @@ export function ExamWishes({ lang, initialPhase, banner = false }: { lang: strin
     <>
       {banner && (
         <section
+          lang="en"
           aria-label={copy.bannerTitle[phase]}
           className="mb-5 relative overflow-hidden rounded-2xl border border-lilac/25 bg-gradient-to-r from-royal/40 via-card-2 to-card p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-3"
         >
@@ -80,13 +81,12 @@ export function ExamWishes({ lang, initialPhase, banner = false }: { lang: strin
         </section>
       )}
       {/* On document.body, so the page's header and bottom menu can't sit on top of it. */}
-      {open && createPortal(<ExamDialog lang={lang} phase={phase} onClose={close} />, document.body)}
+      {open && createPortal(<ExamDialog phase={phase} onClose={close} />, document.body)}
     </>
   );
 }
 
-function ExamDialog({ lang, phase, onClose }: { lang: string; phase: ExamPhase; onClose: () => void }) {
-  const copy = EXAM_COPY[lang === "ta" ? "ta" : "en"];
+function ExamDialog({ phase, onClose }: { phase: ExamPhase; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -112,7 +112,7 @@ function ExamDialog({ lang, phase, onClose }: { lang: string; phase: ExamPhase; 
         aria-modal="true"
         aria-labelledby="exam-wishes-title"
         tabIndex={-1}
-        lang={lang === "ta" ? "ta" : "en"}
+        lang="en"
         style={{ outline: "none" }}
         className="relative w-full sm:max-w-[520px] max-h-[94dvh] overflow-y-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] border border-lilac/20 bg-bg-2 shadow-2xl"
       >

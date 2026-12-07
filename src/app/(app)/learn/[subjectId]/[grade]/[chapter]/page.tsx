@@ -45,7 +45,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
 
   return (
     <div className="space-y-6">
-      {wishes && <ExamWishes lang={subject.lang} initialPhase={wishes} />}
+      {wishes && <ExamWishes initialPhase={wishes} />}
       <ol className="grid sm:grid-cols-2 gap-3">
         {doors.map((d, i) => {
           const done = steps[i];
