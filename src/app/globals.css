@@ -273,8 +273,12 @@ select.input {
 }
 
 /* Small page entrance and loading motion */
+/* "backwards", not "both": a transform kept after the animation would make every position: fixed element
+   in the page (pop-ups, the reading progress bar) follow the page instead of the screen.
+   isolation keeps the page's own stacking order (z-index) as it was. */
 .page-enter {
-  animation: page-enter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: page-enter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  isolation: isolate;
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import Link from "@/components/ui/Link";
 import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
@@ -99,9 +100,10 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
     );
   }
 
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="glass w-full max-w-[400px] p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
+  // Portal: always in the middle of the screen, whatever the page around it does (transforms, blur, scrolling).
+  return createPortal(
+    <div className="fixed inset-0 z-[75] grid place-items-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+      <div className="w-full max-w-[400px] rounded-[28px] border border-line bg-bg-2 p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <Panda size={80} mood={result.ok && result.passed ? "wink" : "think"} className="mx-auto" />
         <h2 className="display text-2xl font-bold mt-3">{title}</h2>
         <div className="mt-2">{body}</div>
@@ -132,6 +134,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
