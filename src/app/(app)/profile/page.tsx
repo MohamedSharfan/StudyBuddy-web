@@ -6,7 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { REWARDS_ENABLED } from "@/lib/config";
 import { parseChapterId, getChapterSummary, chapterHref } from "@/lib/catalog";
-import { lastDay, premiumState } from "@/lib/premium";
+import { lastDay, premiumButtonLabel, premiumState } from "@/lib/premium";
 import { requireViewer, getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 
@@ -72,7 +72,7 @@ export default async function ProfilePage() {
         <div className="flex flex-wrap gap-2">
           {!viewer.isAdmin && pState !== "active" && (
             <Link href="/premium" className="btn btn-gold btn-sm">
-              {pState === "waiting" ? "Message the tutor" : "Unlock Premium"}
+              {premiumButtonLabel(purchase)}
             </Link>
           )}
         </div>
