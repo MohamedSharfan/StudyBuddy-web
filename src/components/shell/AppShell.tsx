@@ -6,7 +6,7 @@ import { rankFor } from "@/lib/gamification";
 import type { Viewer } from "@/lib/session";
 import type { SiteSettings } from "@/lib/settings";
 import { RANKS_ENABLED, REWARDS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
-import { lastDay, premiumState } from "@/lib/premium";
+import { lastDay, premiumButtonLabel, premiumState } from "@/lib/premium";
 import { PremiumNotices } from "@/components/premium/PremiumNotices";
 import { FocusTimer } from "./FocusTimer";
 import { StudyBottomNav, StudySideNav } from "./StudyNav";
@@ -79,7 +79,7 @@ function SidebarPremium({ viewer, settings }: { viewer: Viewer; settings: SiteSe
     );
   return (
     <Link href="/premium" className="btn btn-sm w-full mt-3">
-      <Crown size={15} /> {state === "waiting" ? "Message the tutor" : "Unlock Premium"}
+      <Crown size={15} /> {premiumButtonLabel(purchase)}
     </Link>
   );
 }

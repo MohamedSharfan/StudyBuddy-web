@@ -87,6 +87,14 @@ export function premiumState(p: PurchaseStatus | null | undefined): "none" | "wa
   return "waiting";
 }
 
+/**
+ * The Premium button for a student without active Premium (sidebar, profile). Always about Premium, so it
+ * isn't mixed up with "Ask a tutor" (subject doubts): "Premium status" once the payment is in, else "Unlock Premium".
+ */
+export function premiumButtonLabel(p: PurchaseStatus | null | undefined) {
+  return premiumState(p) === "waiting" && (p?.payment_status === "pending" || p?.payment_status === "verified") ? "Premium status" : "Unlock Premium";
+}
+
 export const PAYMENT_LABEL: Record<string, string> = { unpaid: "Unpaid", pending: "Pending verification", verified: "Verified", rejected: "Rejected" };
 export const ACCESS_LABEL: Record<string, string> = { free: "Free", active: "Active", expired: "Expired", revoked: "Revoked" };
 
