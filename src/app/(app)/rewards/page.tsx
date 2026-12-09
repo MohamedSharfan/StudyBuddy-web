@@ -15,7 +15,7 @@ export default async function Rewards() {
   return (
     <div className="max-w-[900px] mx-auto space-y-6">
       <div className="glass p-6 sm:p-8 flex flex-wrap items-center gap-6">
-        <Panda size={72} mood="wink" />
+        <Panda size={72} />
         <div className="flex-1">
           <p className="eyebrow">Reward shop</p>
           <p className="text-4xl font-bold flex items-center gap-3 mt-1">

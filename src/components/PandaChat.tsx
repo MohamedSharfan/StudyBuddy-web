@@ -72,7 +72,7 @@ export function PandaChat({ firstName, smart }: { firstName: string; smart: bool
   return (
     <div className="glass flex flex-col h-[calc(100dvh-210px)] lg:h-[calc(100dvh-150px)] min-h-[460px] overflow-hidden">
       <div className="flex items-center gap-3 px-5 py-3 border-b border-line">
-        <Panda size={40} mood={busy ? "think" : "happy"} />
+        <Panda size={40} />
         <div className="flex-1">
           <p className="font-extrabold leading-tight">AI Panda</p>
           <p className="text-xs text-muted">{busy ? "thinking…" : smart ? "Answers from your StudyBuddy notes" : "Notes search mode"}</p>
@@ -87,7 +87,7 @@ export function PandaChat({ firstName, smart }: { firstName: string; smart: bool
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4" aria-live="polite">
         {messages.length === 0 && (
           <div className="h-full flex flex-col items-center justify-center text-center">
-            <Panda size={110} mood="wink" className="float" />
+            <Panda size={120} className="mx-auto" />
             <h2 className="display text-2xl font-bold mt-4">Hi {firstName}! What are we revising?</h2>
             <p className="text-sm text-muted mt-1 max-w-[420px]">Ask in Tamil or English. I&apos;ll answer from your chapters and tell you what to revise.</p>
             <div className="flex flex-wrap justify-center gap-2 mt-6 max-w-[560px]" lang="ta">

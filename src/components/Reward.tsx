@@ -104,7 +104,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
   return createPortal(
     <div className="fixed inset-0 z-[75] grid place-items-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="w-full max-w-[400px] rounded-[28px] border border-line bg-bg-2 p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <Panda size={80} mood={result.ok && result.passed ? "wink" : "think"} className="mx-auto" />
+        <Panda size={120} className="mx-auto" />
         <h2 className="display text-2xl font-bold mt-3">{title}</h2>
         <div className="mt-2">{body}</div>
         {badges.length > 0 && (
