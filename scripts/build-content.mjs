@@ -134,7 +134,28 @@ const SUBJECTS = [
       "Questions are from the Sri Lankan O/L Mathematics Paper I and Paper II from 2016–2025, with answers from the official marking schemes and evaluation reports.",
     relatedHeading: "Related questions in other chapters",
   },
-  // Science comes as ten JSON packages (grade × category) with Foundation / Standard pathways — see readScienceGrade().
+  // Science comes as ten JSON files (grade × category) with Foundation / Standard pathways — see readScienceGrade().
+  // Tamil medium: one package with every file in data_ta/ and one image manifest; images in public/science/ta/.
+  {
+    id: "science-ol",
+    dir: "science-ol",
+    layout: "science-json",
+    sciencePackage: { code: "TA", data: "data_ta", images: "ta" },
+    name: "Science",
+    nameLocal: "விஞ்ஞானம்",
+    level: "O/L",
+    streams: [],
+    icon: "science",
+    medium: "Tamil",
+    tagline: "Grade 10 & 11 · Tamil medium",
+    color: "#8B5CF6",
+    freeChapters: 1,
+    lang: "ta",
+    pastPaperNote:
+      "Questions are from the Sri Lankan O/L Science Paper I (MCQ) and Paper II from 2016–2025 (Tamil medium), with answers from the official Tamil-medium marking schemes. The papers © Department of Examinations, Sri Lanka.",
+    relatedHeading: "தொடர்புடைய பிற வினாக்கள்",
+  },
+  // English medium: one package per grade and category (Science_G10_EN_Notes/data/…), each with its own image manifest.
   {
     id: "science-ol-en",
     dir: "science-ol-en",
@@ -1364,21 +1385,46 @@ function mathsPathwaysTa(subject) {
 }
 
 // ── Science (JSON, schema 1.1.0) ──
-// content/science-ol-en/Science_G<g>_EN_<Category>/data/Science_G<g>_EN_<Category>.json, Category = Notes, Flashcards,
-// Quizzes, PastPapers, RevisionBank. See any docs/SCHEMA.md. Turned into the same shape as Mathematics (pathways,
-// notes blocks, quiz), plus Paper I MCQs (scored practice) and a revision bank. Images: public/science/<relative path>.
+// English: content/science-ol-en/Science_G<g>_EN_<Category>/data/Science_G<g>_EN_<Category>.json
+// Tamil:   content/science-ol/data_ta/Science_G<g>_TA_<Category>.json
+// Category = Notes, Flashcards, Quizzes, PastPapers, RevisionBank. Both mediums use the same schema and IDs (docs/SCHEMA.md).
+// Turned into the same shape as Mathematics (pathways, notes blocks, quiz), plus Paper I MCQs (scored practice) and a
+// revision bank. Images: public/science/<relative path> (English) and public/science/ta/<relative path> (Tamil).
 
 const SCIENCE_PUBLIC = path.join(ROOT, "public", "science");
+const SCIENCE_EN = { code: "EN", data: null, images: "" };
+const sciencePackage = (subject) => subject.sciencePackage ?? SCIENCE_EN;
 
-/** asset_id → { src, alt, w, h }, from every image manifest of the subject. */
+/** One content file: Science_G10_TA_Notes.json in the data folder, or Science_G10_EN_Notes/data/Science_G10_EN_Notes.json. */
+function scienceFile(subject, grade, cat) {
+  const pkg = sciencePackage(subject);
+  const name = `Science_G${grade}_${pkg.code}_${cat}`;
+  return pkg.data ? path.join(CONTENT, subject.dir, pkg.data, `${name}.json`) : path.join(CONTENT, subject.dir, name, "data", `${name}.json`);
+}
+
+/** The grades with a notes file, e.g. [10, 11]. */
+function scienceGrades(subject) {
+  const pkg = sciencePackage(subject);
+  const where = pkg.data ? path.join(CONTENT, subject.dir, pkg.data) : path.join(CONTENT, subject.dir);
+  const re = new RegExp(`^Science_G(\\d+)_${pkg.code}_Notes${pkg.data ? "\\.json" : ""}$`);
+  return fs
+    .readdirSync(where)
+    .map((f) => f.match(re)?.[1])
+    .filter(Boolean)
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+
+/** asset_id → { src, alt, w, h }, from every image manifest of the subject (one per package, or one for all). */
 function scienceImages(subject) {
   const map = new Map();
   const base = path.join(CONTENT, subject.dir);
-  for (const pkg of fs.readdirSync(base)) {
-    const manifest = path.join(base, pkg, "assets", "images", "image_manifest.json");
+  const folder = sciencePackage(subject).images;
+  const manifests = [path.join(base, "assets", "images", "image_manifest.json"), ...fs.readdirSync(base).map((pkg) => path.join(base, pkg, "assets", "images", "image_manifest.json"))];
+  for (const manifest of manifests) {
     if (!exists(manifest)) continue;
     for (const a of JSON.parse(read(manifest)).assets) {
-      const rel = a.relative_path.replace(/^assets\/images\//, "");
+      const rel = path.posix.join(folder, a.relative_path.replace(/^assets\/images\//, ""));
       const file = path.join(SCIENCE_PUBLIC, rel);
       if (!exists(file)) {
         console.warn(`  ! science image missing: ${rel}`);
@@ -1532,7 +1578,7 @@ function sciNotesText(n) {
 
 const SCI_DIFFICULTY = { foundation: "Easy", intermediate: "Intermediate", exam: "Exam level" };
 /** Short answers ("Nitrogen", "2.5 m s⁻²") are typed and marked; longer ones are self-marked. */
-const sciTyped = (a) => a.length <= 24 && a.split(/\s+/).length <= 4 && !/[;,]|\band\b/.test(a);
+const sciTyped = (a) => a.length <= 24 && a.split(/\s+/).length <= 4 && !/[;,]|\band\b|மற்றும்/.test(a);
 
 /**
  * Typed answers that also count: the number without its unit ("5 m s⁻¹" → "5"; not "3.011 × 10²³"),
@@ -1575,6 +1621,7 @@ function sciQuestion(q, img) {
 const sciYearLabel = (q) => q.source_reference?.match(/^(\d{4}(?:\(\d{4}\))?)/)?.[1] || String(q.exam_year);
 const SCI_ANSWER_SOURCE = {
   official_scheme_translated_from_sinhala: "Answer from the English translation of the Sinhala-medium marking scheme.",
+  official_scheme_translated_from_english: "Answer translated from the official English-medium marking scheme (the Tamil-medium scheme is misprinted or missing for this part).",
   independently_derived: "StudyBuddy answer (not official): this part can't be read in the marking scheme.",
 };
 
@@ -1582,7 +1629,7 @@ const SCI_ANSWER_SOURCE = {
 function sciPaperMcq(q, img) {
   const official = q.answer.official_answer || "";
   const keys = [...official.matchAll(/\((\d)\)/g)].map((m) => m[1]);
-  const all = /\ball\b/i.test(official);
+  const all = /\ball\b|எல்லா விடை/i.test(official);
   const accept = all ? q.options.map((o) => o.key) : keys;
   const first = keys[0] || q.options[0].key;
   const year = sciYearLabel(q);
@@ -1673,7 +1720,7 @@ function sciRevision(sections, img) {
 }
 
 function readScienceGrade(subject, grade, img) {
-  const load = (cat) => JSON.parse(read(path.join(CONTENT, subject.dir, `Science_G${grade}_EN_${cat}`, "data", `Science_G${grade}_EN_${cat}.json`)));
+  const load = (cat) => JSON.parse(read(scienceFile(subject, grade, cat)));
   const notes = load("Notes");
   const byId = (file) => new Map(file.chapters.map((c) => [c.chapter_id, c]));
   const cardsBy = byId(load("Flashcards"));
@@ -1779,7 +1826,7 @@ function build() {
   fs.mkdirSync(OUT_PICTURES, { recursive: true });
 
   for (const subject of SUBJECTS) {
-    const { dir: dirName = subject.id, layout, ...meta } = subject;
+    const { dir: dirName = subject.id, layout, sciencePackage: _pkg, ...meta } = subject;
     const dir = path.join(CONTENT, dirName);
     if (!exists(dir)) continue;
     const gradeFiles = layout === "grade-files";
@@ -1787,9 +1834,11 @@ function build() {
     const tamilMaths = layout === "maths-json-ta";
     const science = layout === "science-json";
     const sciImages = science ? scienceImages({ ...subject, dir: dirName }) : null;
-    const grades = fs
+    const grades = science
+      ? scienceGrades({ ...subject, dir: dirName }).map(String)
+      : fs
       .readdirSync(dir)
-      .filter((d) => (science ? /^Science_G\d+_EN_Notes$/ : mathsJson ? (tamilMaths ? /^Grade_\d+_Tamil$/ : /^Grade_\d+_English$/) : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
+      .filter((d) => (mathsJson ? (tamilMaths ? /^Grade_\d+_Tamil$/ : /^Grade_\d+_English$/) : gradeFiles ? /^grade[ _-]?\d+$/i : /^grade-\d+$/).test(d))
       .sort();
     const subjectEntry = { ...meta, grades: [] };
     if (mathsJson) {

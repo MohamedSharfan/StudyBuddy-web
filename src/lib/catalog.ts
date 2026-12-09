@@ -76,7 +76,7 @@ export function subjectsFor(profile: StudentLevel) {
 
 /**
  * Every subject of a level once (Islam, History, …), whatever the medium, with its versions in each medium.
- * `main` is the version in the preferred medium, or the first one there is (e.g. Science is English only).
+ * `main` is the version in the preferred medium, or the first one there is.
  */
 export function subjectGroups(profile: StudentLevel, preferredMedium?: string | null) {
   const names = [...new Set(subjectsForLevel(profile).map((s) => s.name))];

@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **English** medium). More O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students only choose **O/L or A/L** (no grade or medium question; the medium they picked on the start screen is kept). Until A/L lessons launch (`AL_ENABLED` in `src/lib/config.ts`), A/L students use every O/L lesson and see a short "A/L lessons are on the way" note. When A/L is switched on, A/L students also pick their **stream**.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -48,6 +48,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 13. [`20261206000013_reviews.sql`](supabase/migrations/20261206000013_reviews.sql): student reviews and star ratings (Admin → Reviews). Until it runs, students aren't asked for reviews
 14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
 15. [`20261207000015_fewer_requests.sql`](supabase/migrations/20261207000015_fewer_requests.sql): reads the signed-in student in one database request instead of five, and lets later pages of a visit be counted without a Vercel function call. Safe to run while students are online: it only adds two functions. Until it runs, the website works as before
+16. [`20261209000016_science_tamil.sql`](supabase/migrations/20261209000016_science_tamil.sql): adds O/L Science (Tamil medium) with the same free chapters as Science (English medium), adds it to the Premium package, and gives it to students whose Premium is active now (same end date). Safe to run while students are online: it only adds and updates a few rows
 
 All files are safe to run more than once.
 
@@ -190,9 +191,9 @@ public/maths/ta/<file>.svg      ← copy of Supporting_Technical_Assets/Diagram_
 
 To update: replace the JSON files (and the SVGs in `public/maths/ta/`), then `npm run content`.
 
-### Science (English medium)
+### Science (Tamil and English medium)
 
-Science (`science-ol-en`) comes as ten JSON packages, one per grade and type, each with its own `docs/SCHEMA.md` and image manifest:
+Science English (`science-ol-en`) comes as ten JSON packages, one per grade and type, each with its own `docs/SCHEMA.md` and image manifest:
 
 ```
 content/science-ol-en/Science_G{10,11}_EN_{Notes,Flashcards,Quizzes,PastPapers,RevisionBank}/
@@ -202,16 +203,28 @@ content/science-ol-en/Science_G{10,11}_EN_{Notes,Flashcards,Quizzes,PastPapers,R
 public/science/<relative_path>        ← the images (SVG/PNG), at the manifest's path without assets/images/
 ```
 
-`readScienceGrade()` in `scripts/build-content.mjs` turns it into the same shape as Mathematics, so Science uses the same pages, pathway switch (Foundation / Standard) and design. Differences:
+Science Tamil (`science-ol`) has the same ten files, schema and IDs in one package, with one image manifest:
+
+```
+content/science-ol/
+  data_ta/Science_G{10,11}_TA_{Notes,Flashcards,Quizzes,PastPapers,RevisionBank}.json
+  assets/images/image_manifest.json   ← asset id → file (Tamil labels, ids end in _ta)
+  docs/SCHEMA.md, INTEGRATION.md, QUALITY_REPORT.md
+public/science/ta/<relative_path>     ← the images, at the manifest's path without assets/images/
+```
+
+The Tamil past papers use the official Tamil-medium marking schemes. Where that scheme is misprinted or missing (38 parts, mainly 2021 Q7–8 and 2023 Q9), the answer is translated from the English-medium scheme and says so under the answer. The package was written with AI help and has not yet been proofread by a Tamil-medium Science teacher (see `content/science-ol/docs/QUALITY_REPORT.md`).
+
+`readScienceGrade()` in `scripts/build-content.mjs` turns either medium into the same shape as Mathematics, so Science uses the same pages, pathway switch (Foundation / Standard) and design. Differences:
 
 - **Notes** add "Before you begin", experiments (aim, materials, safety, method, observations, conclusion), chemical equations, vocabulary and a chapter summary.
 - **Past papers** have two tabs: **MCQ practice** (Paper I, 2016–2025, marked automatically; 80% completes the step) and **Structured** (Paper II, with the official answer, mark breakdown and figures).
 - **Revision bank** instead of a formula bank: formulae, equations, definitions, units, conversions, food tests, diagrams and common mistakes, per chapter (`Revision` tab) and per grade (`/subjects/science-ol-en/formulas?grade=10`).
 - **Quiz:** typed answers accept the number without its unit (`20 N` → `20`) and a name without its bracket (`Carbon monoxide (CO)` → `CO`); long answers are self-marked.
 
-The past papers are © Department of Examinations, Sri Lanka. Check you have permission to reuse them before a public release (see `content/science-ol-en/REPORT.md`).
+The past papers are © Department of Examinations, Sri Lanka. Check you have permission to reuse them before a public release (see `content/science-ol-en/REPORT.md` and `content/science-ol/docs/QUALITY_REPORT.md`).
 
-To update: replace the JSON files and the images in `public/science/`, then `npm run content`.
+To update: replace the JSON files and the images in `public/science/` (Tamil: `public/science/ta/`), then `npm run content`.
 
 ### History pictures (picture questions)
 
