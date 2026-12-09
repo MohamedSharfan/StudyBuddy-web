@@ -2,6 +2,7 @@
 
 import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, Eye, EyeOff, ListTree, Loader2, Minus, Plus } from "lucide-react";
 import { REWARDS_ENABLED } from "@/lib/config";
 import { withArabic } from "@/components/ArabicText";
@@ -33,6 +34,8 @@ export function NoteReader({
   const launch = useLaunch();
   const tracked = launch.accounts && launch.signedIn;
   const [claimed, setClaimed] = useState(done);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     try {
@@ -82,9 +85,14 @@ export function NoteReader({
 
   return (
     <>
-      <div className="fixed top-0 inset-x-0 h-1 z-50 pointer-events-none">
-        <div className="h-full bg-gold" style={{ width: `${progress * 100}%` }} />
-      </div>
+      {/* Reading progress along the top of the screen, above the header (portal: outside the page's stacking order). */}
+      {mounted &&
+        createPortal(
+          <div className="fixed top-0 inset-x-0 h-1 z-50 pointer-events-none">
+            <div className="h-full bg-gold" style={{ width: `${progress * 100}%` }} />
+          </div>,
+          document.body,
+        )}
 
       <div className={`grid gap-8 ${focus ? "" : "xl:grid-cols-[1fr_250px]"}`}>
         <article ref={ref} className={`glass p-4 sm:p-10 ${focus ? "max-w-[780px] mx-auto w-full" : ""}`}>
