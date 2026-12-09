@@ -2,6 +2,7 @@ import Link from "@/components/ui/Link";
 import { BookOpen, Clock, Lock } from "lucide-react";
 import { PremiumOffer } from "@/components/premium/PremiumOffer";
 import type { ChapterSummary } from "@/lib/catalog";
+import { teacherWhatsAppLink } from "@/lib/config";
 import { buildOffer } from "@/lib/premium-offer";
 import type { Viewer } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
@@ -49,7 +50,12 @@ export async function LockedContent({
       ) : (
         <div className="glass p-6 sm:p-8">
           <p className="font-bold">This isn&apos;t open for your account.</p>
-          <p className="text-sm text-muted mt-2">Ask our tutor on WhatsApp if you think it should be.</p>
+          <p className="text-sm text-muted mt-2">
+            <a href={teacherWhatsAppLink()} target="_blank" rel="noreferrer" className="text-lilac font-semibold underline underline-offset-2">
+              Ask our tutor on WhatsApp
+            </a>{" "}
+            if you think it should be.
+          </p>
           <Link href="/premium" className="btn btn-sm mt-4">
             Your Premium
           </Link>

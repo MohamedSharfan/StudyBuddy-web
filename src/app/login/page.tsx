@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { teacherWhatsAppLink } from "@/lib/config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getViewer } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
@@ -71,6 +73,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               </p>
             )}
           </div>
+          {/* Messaging the tutor needs no account. */}
+          <a
+            href={teacherWhatsAppLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 flex items-center justify-center gap-2 text-sm text-muted hover:text-white"
+          >
+            <MessageCircle size={16} className="text-gold" /> Have a doubt? <span className="font-semibold text-lilac underline underline-offset-2">Ask our tutor on WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
