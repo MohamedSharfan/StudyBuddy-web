@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
+import { AskTeacher } from "@/components/AskTeacher";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, subjectsFor } from "@/lib/catalog";
@@ -116,6 +117,7 @@ export default async function Home() {
           </div>
           {stats}
         </section>
+        <AskTeacher />
       </div>
     );
   }
@@ -246,6 +248,7 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+      <AskTeacher />
     </div>
   );
 }
