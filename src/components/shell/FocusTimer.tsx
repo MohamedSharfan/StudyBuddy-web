@@ -457,7 +457,7 @@ export function FocusTimer() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={running ? `Focus timer, ${fmt(left)} left` : done ? "Focus timer, session complete" : paused ? `Focus timer paused, ${fmt(left)} left` : "Open focus timer"}
-        className={`relative flex h-12 min-w-12 items-center justify-center gap-2 rounded-full border px-3.5 text-sm font-bold tabular-nums shadow-lg transition-colors ${
+        className={`relative flex h-11 min-w-11 sm:h-12 sm:min-w-12 items-center justify-center gap-2 rounded-full border px-3 sm:px-3.5 text-sm font-bold tabular-nums shadow-lg transition-colors ${
           running
             ? "border-gold bg-gold text-bg"
             : done

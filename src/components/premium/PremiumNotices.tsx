@@ -41,7 +41,7 @@ export function PremiumNotices({ purchase }: { purchase: PurchaseStatus | null }
   return (
     <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/70 cursor-default" onClick={close} />
-      <div role="dialog" aria-modal="true" aria-labelledby="premium-notice-title" className="relative w-full sm:max-w-[440px] rounded-t-[28px] sm:rounded-[28px] border border-line bg-bg-2 p-7 sm:p-8 text-center shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="premium-notice-title" className="relative w-full sm:max-w-[440px] max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[24px] sm:rounded-[28px] border border-line bg-bg-2 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 text-center shadow-2xl">
         <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 grid place-items-center w-9 h-9 rounded-full text-muted hover:text-white hover:bg-white/10">
           <X size={20} />
         </button>

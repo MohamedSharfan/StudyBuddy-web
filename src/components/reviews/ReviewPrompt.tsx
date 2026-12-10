@@ -184,7 +184,7 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", key);
     // Focus the pop-up itself, so no star looks chosen before the student taps one.
-    (box.current?.querySelector<HTMLElement>("[data-autofocus]") ?? box.current)?.focus();
+    (box.current?.querySelector<HTMLElement>("[data-autofocus]") ?? box.current)?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", key);
@@ -214,7 +214,7 @@ function ReviewDialog({ onClose }: { onClose: () => void }) {
         aria-labelledby="review-title"
         tabIndex={-1}
         style={{ outline: "none" }}
-        className="pop relative w-full sm:max-w-[440px] max-h-[94dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] border border-line bg-bg-2 p-6 sm:p-8 shadow-2xl"
+        className="pop relative w-full sm:max-w-[440px] max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[24px] sm:rounded-[28px] border border-line bg-bg-2 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8 shadow-2xl"
       >
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 grid place-items-center w-9 h-9 rounded-full text-muted hover:text-white hover:bg-white/10">
           <X size={20} />

@@ -776,6 +776,27 @@ ol.m-steps {
   font-size: 1em;
 }
 
+/* ── Phones: everything a little smaller ──
+   Sizes in the app are in rem, so a smaller root size makes text, spacing, cards and buttons all a touch
+   more compact on phones (about 6%; 12% on very small phones). Text boxes stay at 16px: iPhones zoom the
+   page in when a box with smaller text is tapped. */
+@media (max-width: 639px) {
+  html {
+    font-size: 15px;
+  }
+  .input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 359px) {
+  html {
+    font-size: 14px;
+  }
+}
+
 /* ── Phones: tighter spacing, and tables that stay readable ── */
 @media (max-width: 639px) {
   .prose-sb {

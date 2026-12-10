@@ -103,8 +103,9 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
   // Portal: always in the middle of the screen, whatever the page around it does (transforms, blur, scrolling).
   return createPortal(
     <div className="fixed inset-0 z-[75] grid place-items-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="w-full max-w-[400px] rounded-[28px] border border-line bg-bg-2 p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <Panda size={120} className="mx-auto" />
+      <div className="w-full max-w-[400px] max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[28px] border border-line bg-bg-2 p-6 sm:p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <Panda size={96} className="mx-auto sm:hidden" />
+        <Panda size={120} className="mx-auto max-sm:hidden" />
         <h2 className="display text-2xl font-bold mt-3">{title}</h2>
         <div className="mt-2">{body}</div>
         {badges.length > 0 && (

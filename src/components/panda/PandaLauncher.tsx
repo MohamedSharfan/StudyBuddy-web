@@ -258,11 +258,11 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
         <button
           ref={buttonRef}
           onClick={() => setOpen(true)}
-          className={`panda-launcher fixed z-[45] right-[max(1rem,env(safe-area-inset-right))] ${bottom} grid h-14 w-14 place-items-center rounded-full border-2 border-neon/60 bg-[var(--bg)] shadow-xl shadow-black/40 transition-transform hover:scale-105 active:scale-95`}
+          className={`panda-launcher fixed z-[45] right-[max(1rem,env(safe-area-inset-right))] ${bottom} grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full border-2 border-neon/60 bg-[var(--bg)] shadow-xl shadow-black/40 transition-transform hover:scale-105 active:scale-95`}
           aria-label="Open AI Panda"
           title="Ask AI Panda"
         >
-          <Panda size={46} className="!rounded-full" />
+          <Panda size={42} className="!rounded-full sm:!h-[46px] sm:!w-[46px]" />
           {busy && <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 animate-pulse rounded-full bg-neon ring-2 ring-[var(--bg)]" aria-hidden />}
         </button>
       )}
