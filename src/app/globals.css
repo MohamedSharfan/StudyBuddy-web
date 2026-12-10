@@ -956,6 +956,56 @@ html.focus-mode .panda-launcher {
   bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem) !important;
 }
 
+/* ── AI Panda chat, in the style of ChatGPT (components/panda/PandaLauncher.tsx) ── */
+/* "Thinking…" with a light sweeping across it while Panda works on an answer */
+.panda-thinking {
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, var(--muted) 0%, var(--muted) 35%, #ffffff 50%, var(--muted) 65%, var(--muted) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: panda-shimmer 1.6s linear infinite;
+}
+@keyframes panda-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+/* the pulsing dot at the end of an answer while it is being written */
+.panda-streaming > :last-child:not(ul):not(ol)::after,
+.panda-streaming > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: -0.05em;
+  animation: panda-caret 1s ease-in-out infinite;
+}
+@keyframes panda-caret {
+  0%, 100% { transform: scale(0.7); opacity: 0.55; }
+  50% { transform: scale(1); opacity: 1; }
+}
+/* Panda's picture glows softly while it is thinking */
+.panda-orb {
+  animation: panda-orb 1.4s ease-in-out infinite;
+}
+@keyframes panda-orb {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panda-thinking,
+  .panda-orb,
+  .panda-streaming > :last-child::after,
+  .panda-streaming > :is(ul, ol):last-child > li:last-child::after {
+    animation: none;
+  }
+  .panda-thinking { color: var(--muted); background: none; }
+}
+
 /* Focus timer panel (components/shell/FocusTimer.tsx) */
 .focus-timer-panel {
   width: min(320px, calc(100vw - 2rem));
