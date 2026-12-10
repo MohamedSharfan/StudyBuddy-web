@@ -1,4 +1,5 @@
 import "server-only";
+import { LruCache } from "./cache";
 
 /**
  * Free AI providers for Panda, all called over plain HTTPS:
@@ -60,13 +61,13 @@ export class ProviderError extends Error {
   }
 }
 
-async function send(ref: ModelRef, body: object, signal?: AbortSignal) {
+async function send(ref: ModelRef, body: object, signal?: AbortSignal, timeoutMs = 60_000) {
   const ep = ENDPOINTS[ref.provider];
   return fetch(ep.url, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${ep.key()}` },
     body: JSON.stringify({ model: ref.model, ...body }),
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60_000)]) : AbortSignal.timeout(60_000),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
   });
 }
 
@@ -74,18 +75,21 @@ async function send(ref: ModelRef, body: object, signal?: AbortSignal) {
  * Calls one model. Optional extras (short reasoning, JSON mode) are sent first; a model that refuses them
  * with a 400 is asked again without them, so a provider changing what it supports doesn't break Panda.
  */
-async function post(ref: ModelRef, body: Record<string, unknown>, extras: Record<string, unknown>, signal?: AbortSignal) {
-  let res = await send(ref, { ...body, ...extras }, signal);
-  if (res.status === 400 && Object.keys(extras).length) res = await send(ref, body, signal);
+async function post(ref: ModelRef, body: Record<string, unknown>, extras: Record<string, unknown>, signal?: AbortSignal, timeoutMs?: number) {
+  let res = await send(ref, { ...body, ...extras }, signal, timeoutMs);
+  if (res.status === 400 && Object.keys(extras).length) res = await send(ref, body, signal, timeoutMs);
   if (!res.ok) throw new ProviderError(`${ref.provider} ${ref.model}: ${res.status} ${(await res.text()).slice(0, 300)}`, res.status);
   return res;
 }
 
-/** One JSON answer from the first model in the chain that works. */
-export async function chatJson<T>(chain: ModelRef[], messages: ChatMessage[]): Promise<{ data: T; ref: ModelRef } | null> {
+/**
+ * One JSON answer from the first model in the chain that works. Each model gets `timeoutMs` (these are small,
+ * quick jobs: a slow provider is skipped rather than keeping the student waiting).
+ */
+export async function chatJson<T>(chain: ModelRef[], messages: ChatMessage[], timeoutMs = 9_000): Promise<{ data: T; ref: ModelRef } | null> {
   for (const ref of chain) {
     try {
-      const res = await post(ref, { messages, temperature: 0 }, { reasoning_effort: "low", response_format: { type: "json_object" } });
+      const res = await post(ref, { messages, temperature: 0 }, { reasoning_effort: "low", response_format: { type: "json_object" } }, undefined, timeoutMs);
       const json = await res.json();
       const text: string = json.choices?.[0]?.message?.content ?? "";
       const match = text.match(/\{[\s\S]*\}/);
@@ -143,24 +147,37 @@ function normalize(v: number[]) {
   return v.map((x) => x / n);
 }
 
+/**
+ * Query embeddings are the same every time for the same text and model, so they are kept in memory (per server
+ * instance) and a repeated question costs no Gemini call.
+ */
+const embedCache = new LruCache<number[]>(800);
+
 /** Query embeddings (one per text). Returns null when Gemini can't be reached, so search falls back to keywords. */
 export async function embedQueries(texts: string[]): Promise<number[][] | null> {
   if (!GEMINI_KEY() || !texts.length) return null;
+  const key = (t: string) => `${EMBED_MODEL}:${EMBED_DIMS}:${t}`;
+  const cached = texts.map((t) => embedCache.get(key(t)));
+  if (cached.every(Boolean)) return cached as number[][];
+  const missing = texts.filter((_, i) => !cached[i]);
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:batchEmbedContents`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY() },
       body: JSON.stringify({
-        requests: texts.map((t) => ({ model: `models/${EMBED_MODEL}`, content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: EMBED_DIMS })),
+        requests: missing.map((t) => ({ model: `models/${EMBED_MODEL}`, content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: EMBED_DIMS })),
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(7_000),
     });
     if (!res.ok) {
       console.warn("panda embed:", res.status, (await res.text()).slice(0, 200));
       return null;
     }
     const json = (await res.json()) as { embeddings: { values: number[] }[] };
-    return json.embeddings.map((e) => normalize(e.values));
+    const fresh = json.embeddings.map((e) => normalize(e.values));
+    missing.forEach((t, i) => embedCache.set(key(t), fresh[i]));
+    let next = 0;
+    return cached.map((v) => v ?? fresh[next++]);
   } catch (e) {
     console.warn("panda embed:", (e as Error).message);
     return null;

@@ -347,10 +347,15 @@ AI Panda is the study assistant behind the round Panda button at the bottom righ
 
 How a question is answered (`src/app/api/panda/route.ts`):
 
-1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு).
-2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. Students only get chunks from chapters they can open.
-3. **Notes first, web second.** If the best note matches at least the level set in **Admin → AI Panda** (default 0.68), Panda answers from the notes only. Otherwise it also searches the web with Tavily. There is no cap on how often it searches beyond Tavily's free 1,000 a month.
-4. **Answer.** Gemini writes the answer with numbered sources. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` for admins.
+0. **Reuse.** If the same first question was answered well from the notes in the last 7 days (no error, no 👎), that answer is sent again with no AI calls. "Try again" always writes a new answer.
+1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு), and says which subject it is about.
+2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. The results are re-ranked for the question: the subject it is about, notes in the student's medium, lesson notes for "explain" and past papers for "give me questions". Students only get chunks from chapters they can open; if the best match is in a chapter they haven't unlocked, Panda teaches the idea itself and links that chapter (🔒).
+3. **Check the notes (corrective RAG).** If the best note clearly matches (similarity 0.80 or more, in the right subject), Panda uses the notes close to it. Otherwise a fast model reads the top notes, keeps only the ones that answer the question and says whether they are enough. If not, Panda also searches the web with Tavily.
+4. **Answer.** Gemini writes the answer. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` with how long each step took.
+
+Limits: a student can ask 40 questions an hour (`PANDA_HOURLY_LIMIT`); admins have no limit. Query embeddings and question understanding are cached in memory, so repeated questions cost fewer free calls.
+
+**Checking the search.** **Admin → AI Panda → Search check** runs about 30 known questions (English, Tamil, Thanglish, in `src/lib/panda/eval.ts`) through the search and shows how often the right chapter comes first, in the top 3 and top 5, per language. Run it after re-building the index, and add any question Panda got wrong to the list.
 
 Voice: the mic records the question and Groq Whisper turns it into text the student can fix before sending. Answers can be read aloud with the browser's own voice (free, works offline on most phones).
 
@@ -358,7 +363,7 @@ Voice: the mic records the question and Groq Whisper turns it into text the stud
 
 1. Run `supabase/migrations/20261210000017_panda_rag.sql` in the Supabase SQL editor.
 2. Add `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and `TAVILY_API_KEY` to `.env.local` and to Vercel (Settings → Environment Variables), then redeploy.
-3. Build the notes index from your computer: `npm run panda:index`. It splits every chapter into about 12,000 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini.
+3. Build the notes index from your computer: `npm run panda:index`. It rebuilds the content first, then splits every chapter into about 14,500 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini. Each run prints how many chunks of each subject are already indexed.
 4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, every student, or nobody) and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
 
 All the services have free plans with daily or monthly limits. If they run out, Panda says so instead of failing silently.
