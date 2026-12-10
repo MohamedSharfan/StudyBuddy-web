@@ -229,7 +229,15 @@ const plain = (t) =>
     .replace(/(^|\W)_([^_\n]+)_(?!\w)/g, "$1$2")
     .trim();
 
+/**
+ * Keycap numbers at the start of headings ("## 1️⃣ Why …", "## 1️⃣1️⃣ …", "## 🔟 …") become plain numbers ("## 1. Why …"): they
+ * only show on phones whose emoji font has them (elsewhere a box), and plain numbers get the notes' number badge.
+ */
+const plainHeadingNumbers = (md) =>
+  md.replace(/^(#{2,3}\s+)((?:\d\ufe0f?\u20e3|\u{1F51F})+)\s*/gmu, (_, hashes, keys) => `${hashes}${keys.replace(/\u{1F51F}/gu, "10").replace(/[^\d]/g, "")}. `);
+
 function parseNotes(md) {
+  md = plainHeadingNumbers(md);
   const lines = md.split("\n");
   const h1 = lines.find((l) => l.startsWith("# ")) ?? "";
   const title = chapterTitleFrom(h1);
