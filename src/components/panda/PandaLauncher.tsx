@@ -5,8 +5,9 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Globe, Loader2, Mic, RotateCcw, Square, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUp, Loader2, Mic, RotateCcw, Square, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
 import { Panda } from "@/components/ui/Panda";
+import { tidyAnswer } from "@/lib/panda/tidy";
 
 type Source = { n: number; type: "notes" | "web"; label: string; title: string; href: string };
 type Msg = {
@@ -33,8 +34,7 @@ function chapterFromPath(path: string) {
 
 /** Text for reading aloud: no Markdown symbols, source numbers or emoji. */
 function speakable(md: string) {
-  return md
-    .replace(/\[\d+\]/g, "")
+  return tidyAnswer(md)
     .replace(/[*_`#>|]/g, "")
     .replace(/\p{Extended_Pictographic}/gu, "")
     .replace(/\s+/g, " ")
@@ -347,11 +347,11 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                     <Panda size={26} className="mt-1 flex-none" />
                     <div className="min-w-0 max-w-[90%] flex-1">
                       <div
-                        className={`prose-sb [&_ul]:list-disc [&_ol]:list-decimal rounded-3xl rounded-tl-md border px-3.5 py-2.5 !text-[0.93rem] !leading-[1.75] ${m.error ? "border-red-400/40 bg-red-500/10" : "border-line bg-white/[.05]"}`}
+                        className={`prose-sb math-text [&_ul]:list-disc [&_ol]:list-decimal rounded-3xl rounded-tl-md border px-3.5 py-2.5 !text-[0.93rem] !leading-[1.75] ${m.error ? "border-red-400/40 bg-red-500/10" : "border-line bg-white/[.05]"}`}
                         lang="ta"
                       >
                         {m.content ? (
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                          <ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyAnswer(m.content)}</ReactMarkdown>
                         ) : (
                           <span className="flex gap-1 py-1.5" aria-label="Panda is typing">
                             {[0, 1, 2].map((d) => (
@@ -360,23 +360,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                           </span>
                         )}
                       </div>
-                      {m.content && !m.error && (m.sources?.length ?? 0) > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {m.sources!.map((s) => (
-                            <a
-                              key={s.n}
-                              href={s.href}
-                              {...(s.type === "web" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-line-strong px-2 py-0.5 text-[0.7rem] font-semibold text-muted hover:border-neon hover:text-white"
-                              title={s.title}
-                            >
-                              <span className="text-lilac">[{s.n}]</span>
-                              {s.type === "web" ? <Globe size={11} /> : "📘"}
-                              <span className="truncate">{s.label}</span>
-                            </a>
-                          ))}
-                        </div>
-                      )}
+                      {m.content && !m.error && <RevisionLinks sources={m.sources} />}
                       {m.content && m.webError && <p className="mt-1 text-[0.7rem] text-muted">🌐 {m.webError}</p>}
                       {m.content && !busy && !m.error && (
                         <div className="mt-1 flex items-center gap-0.5 text-muted">
@@ -459,5 +443,27 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       )}
     </>,
     document.body,
+  );
+}
+
+/** Where to revise: the StudyBuddy chapters the answer came from, once each, without source numbers. */
+function RevisionLinks({ sources }: { sources?: Source[] }) {
+  const seen = new Set<string>();
+  const notes = (sources ?? []).filter((s) => s.type === "notes" && !seen.has(s.href) && seen.add(s.href)).slice(0, 3);
+  if (!notes.length) return null;
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+      <span className="text-[0.7rem] font-semibold text-muted">Revise:</span>
+      {notes.map((s) => (
+        <a
+          key={s.href}
+          href={s.href}
+          className="inline-flex max-w-full items-center gap-1 rounded-full border border-line-strong px-2 py-0.5 text-[0.7rem] font-semibold text-muted hover:border-neon hover:text-white"
+          title={s.title}
+        >
+          📘 <span className="truncate">{s.label}</span>
+        </a>
+      ))}
+    </div>
   );
 }

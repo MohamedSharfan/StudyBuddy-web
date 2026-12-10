@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/settings";
 import { canUsePanda } from "@/lib/panda/access";
 import { pandaDb } from "@/lib/panda/db";
 import { retrieve as keywordRetrieve } from "@/lib/panda/keyword";
-import { buildMessages, buildSources } from "@/lib/panda/prompt";
+import { buildMessages, buildSources, offTopicReply } from "@/lib/panda/prompt";
 import { answerModels, chatStream, webSearch, type ChatMessage, type WebResult } from "@/lib/panda/providers";
 import { searchNotes, understand, type NoteChunk } from "@/lib/panda/search";
 
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
   let web: WebResult[] = [];
   let webError: string | null = null;
   let usedWeb = false;
-  if (!u.smalltalk) {
+  if (!u.smalltalk && !u.offtopic) {
     const found = await searchNotes(u, { subjects, canRead, boostChapter: boost });
     let enough: boolean;
     if (found) {
@@ -120,6 +120,14 @@ export async function POST(req: Request) {
     async start(controller) {
       controller.enqueue(line({ type: "meta", id, sources, web: usedWeb, webError }));
       try {
+        if (u.offtopic) {
+          // Not about their studies: a fixed, polite reply, with no AI answer (and no free quota) spent on it.
+          answer = offTopicReply(u.lang);
+          model = "offtopic";
+          controller.enqueue(line({ type: "text", text: answer }));
+          controller.enqueue(line({ type: "done" }));
+          return;
+        }
         for await (const ev of chatStream(answerModels(), messages, req.signal)) {
           if ("ref" in ev) model = `${ev.ref.provider}:${ev.ref.model}`;
           else {
@@ -144,13 +152,13 @@ export async function POST(req: Request) {
             user_id: viewer.userId,
             question,
             lang: u.lang,
-            rewrites: { standalone: u.standalone, search_ta: u.search_ta, search_en: u.search_en, keywords: u.keywords, smalltalk: u.smalltalk, model: u.model },
+            rewrites: { standalone: u.standalone, search_ta: u.search_ta, search_en: u.search_en, keywords: u.keywords, smalltalk: u.smalltalk, offtopic: u.offtopic, model: u.model },
             chunk_ids: notes.map((n) => n.id),
             top_similarity: topSimilarity,
             used_web: usedWeb,
             web_query: usedWeb ? u.search_en || u.standalone : null,
             web_error: webError,
-            provider: model?.split(":")[0] ?? null,
+            provider: model === "offtopic" ? null : (model?.split(":")[0] ?? null),
             model,
             answer: answer.slice(0, 8000),
             latency_ms: Date.now() - started,
