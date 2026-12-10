@@ -3,6 +3,7 @@ import React from "react";
 import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { isNumberColumn } from "@/lib/tables";
+import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
@@ -133,6 +134,40 @@ function rehypeArabicSpans() {
   return (tree: HastNode) => visit(tree);
 }
 
+const FRACTION_RUN = new RegExp(`([${Object.keys(FRACTIONS).join("")}])`, "u");
+
+/** ½ ⅓ ⅔ … are drawn as a small fraction (as in Maths), so they never depend on the font having them. */
+function rehypeFractions() {
+  const visit = (node: HastNode) => {
+    if (node.tagName === "code" || node.tagName === "pre" || !node.children) return;
+    const out: HastNode[] = [];
+    for (const child of node.children) {
+      if (child.type === "text" && child.value && FRACTION_RUN.test(child.value)) {
+        child.value.split(FRACTION_RUN).forEach((part, i) => {
+          if (!part) return;
+          if (i % 2 === 0) return out.push({ type: "text", value: part });
+          const [n, d] = FRACTIONS[part];
+          out.push({
+            type: "element",
+            tagName: "span",
+            properties: { className: ["m-vfrac"], ariaLabel: `${n}/${d}` },
+            children: [
+              { type: "element", tagName: "sup", properties: {}, children: [{ type: "text", value: n }] },
+              { type: "text", value: "⁄" },
+              { type: "element", tagName: "sub", properties: {}, children: [{ type: "text", value: d }] },
+            ],
+          });
+        });
+      } else {
+        visit(child);
+        out.push(child);
+      }
+    }
+    node.children = out;
+  };
+  return (tree: HastNode) => visit(tree);
+}
+
 const components: Components = {
   blockquote({ node, children }) {
     const marker = findAll(node as HastNode, "span").find((span) => span.properties?.dataContentIcon)?.properties?.dataContentIcon;
@@ -167,6 +202,7 @@ const components: Components = {
       <span
         className={Array.isArray(className) ? className.join(" ") : typeof className === "string" ? className : undefined}
         lang={typeof props?.properties?.lang === "string" ? props.properties.lang : undefined}
+        aria-label={typeof props?.properties?.ariaLabel === "string" ? props.properties.ariaLabel : undefined}
       >
         {children}
       </span>
@@ -213,7 +249,7 @@ const components: Components = {
 };
 
 const remarkPlugins = [remarkGfm];
-const rehypePlugins = [rehypeTableLabels, rehypeArabicSpans, rehypeContentMarkers];
+const rehypePlugins = [rehypeTableLabels, rehypeArabicSpans, rehypeFractions, rehypeContentMarkers];
 
 /**
  * Turning markdown into page elements is the most expensive part of a notes page (about three quarters of its
