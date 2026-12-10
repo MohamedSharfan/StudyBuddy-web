@@ -268,7 +268,7 @@ export async function adminRemoveAdmin(userId: string) {
   return { ok: true };
 }
 
-/** AI Panda: who can use it (off / admins only / all students) and how close a note must be before Panda skips the web. */
+/** AI Panda: who can use it (off / admins only / all students), how close a note must be before Panda skips the web, and the daily limits. */
 export async function adminSavePandaSettings(_: FormState, form: FormData): Promise<FormState> {
   try {
     const supabase = await adminClient();
@@ -276,9 +276,17 @@ export async function adminSavePandaSettings(_: FormState, form: FormData): Prom
     if (!["off", "admins", "students"].includes(audience)) return { error: "Pick who can use AI Panda." };
     const minSimilarity = Number(form.get("minSimilarity"));
     if (!Number.isFinite(minSimilarity) || minSimilarity < 0.3 || minSimilarity > 0.95) return { error: "The note match level must be between 0.30 and 0.95." };
-    const { error } = await supabase
-      .from("site_settings")
-      .upsert({ key: "panda", value: { audience, minSimilarity: Math.round(minSimilarity * 100) / 100 }, updated_at: new Date().toISOString() });
+    const studentDailyLimit = Number(form.get("studentDailyLimit"));
+    if (!Number.isInteger(studentDailyLimit) || studentDailyLimit < 0 || studentDailyLimit > 1000)
+      return { error: "Questions per student a day must be a whole number from 0 to 1,000 (0 means no limit)." };
+    const siteDailyLimit = Number(form.get("siteDailyLimit"));
+    if (!Number.isInteger(siteDailyLimit) || siteDailyLimit < 0 || siteDailyLimit > 1_000_000)
+      return { error: "AI answers a day for the whole site must be a whole number (0 means no limit)." };
+    const { error } = await supabase.from("site_settings").upsert({
+      key: "panda",
+      value: { audience, minSimilarity: Math.round(minSimilarity * 100) / 100, studentDailyLimit, siteDailyLimit },
+      updated_at: new Date().toISOString(),
+    });
     if (error) return { error: error.message };
     return { ok: true, message: "AI Panda settings saved", at: Date.now() };
   } catch (e) {

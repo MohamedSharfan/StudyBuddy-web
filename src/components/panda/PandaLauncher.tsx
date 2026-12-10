@@ -19,6 +19,19 @@ type Msg = {
   webError?: string | null;
   feedback?: 1 | -1;
   error?: boolean;
+  /** What Panda is doing before the answer starts (from the server's "status" lines). Not saved. */
+  status?: Stage;
+  /** Questions this student has left today, sent when only a few are left. */
+  remaining?: number | null;
+};
+
+type Stage = "read" | "notes" | "check" | "web" | "write";
+const STAGE_TEXT: Record<Stage, string> = {
+  read: "Reading your question…",
+  notes: "Looking in your notes…",
+  check: "Checking the notes…",
+  web: "Searching the web…",
+  write: "Writing the answer…",
 };
 
 const KEY = "sb-panda-chat";
@@ -109,7 +122,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-30)));
+      sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-30).map((m) => ({ ...m, status: undefined }))));
     } catch {}
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, open]);
@@ -219,7 +232,9 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
           buf = buf.slice(nl + 1);
           if (!raw.trim()) continue;
           const ev = JSON.parse(raw);
-          if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError });
+          if (ev.type === "status") {
+            if (ev.stage in STAGE_TEXT) update(index, { status: ev.stage });
+          } else if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError, remaining: ev.remaining ?? null });
           else if (ev.type === "text") {
             acc += ev.text;
             update(index, { content: acc });
@@ -465,12 +480,17 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyAnswer(m.content)}</ReactMarkdown>
                               </div>
                             ) : (
-                              <p className="panda-thinking pt-0.5 text-[0.95rem]" aria-label="Panda is thinking">
-                                Thinking…
+                              <p className="panda-thinking pt-0.5 text-[0.95rem]" role="status" aria-live="polite">
+                                {m.status ? STAGE_TEXT[m.status] : "Thinking…"}
                               </p>
                             )}
                             {m.content && !m.error && !(busy && i === lastAssistant) && <RevisionLinks sources={m.sources} />}
                             {m.content && m.webError && <p className="mt-1 text-[0.7rem] text-muted">🌐 {m.webError}</p>}
+                            {m.content && !m.error && m.remaining != null && i === lastAssistant && !busy && (
+                              <p className="mt-1 text-[0.75rem] text-muted">
+                                🐼 {m.remaining === 0 ? "That was your last question for today. Panda will be ready for more after midnight." : `${m.remaining} question${m.remaining === 1 ? "" : "s"} left today`}
+                              </p>
+                            )}
                             {m.content && !m.error && !(busy && i === lastAssistant) && (
                               <div className="mt-1.5 flex flex-wrap items-center gap-0.5 text-muted">
                                 <IconButton label={copied === i ? "Copied" : "Copy"} onClick={() => copy(i)}>

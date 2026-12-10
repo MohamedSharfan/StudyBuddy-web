@@ -2,6 +2,7 @@ import { PandaEvalCard } from "@/components/admin/PandaEvalCard";
 import { PandaSettingsForm } from "@/components/admin/PandaSettingsForm";
 import { Badge, Card, EmptyState, PageHeader, StatCard, fmt, relativeTime } from "@/components/admin/ui";
 import { pandaDb } from "@/lib/panda/db";
+import { siteAnswersToday } from "@/lib/panda/limits";
 import { providerStatus } from "@/lib/panda/providers";
 import { getDb } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
@@ -40,7 +41,7 @@ const AUDIENCE = { off: "Switched off", admins: "Admins only", students: "All st
 export default async function AdminPanda() {
   const supabase = await getDb();
   const service = pandaDb();
-  const [settings, logsRes, chunksRes, weekRes] = await Promise.all([
+  const [settings, logsRes, chunksRes, weekRes, answersToday] = await Promise.all([
     getSettings(),
     supabase
       .from("panda_logs")
@@ -53,6 +54,7 @@ export default async function AdminPanda() {
       .select("used_web, feedback", { count: "exact" })
       .gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString())
       .limit(5000),
+    service ? siteAnswersToday(service) : Promise.resolve(null),
   ]);
   const keys = providerStatus();
   const logs = (logsRes.data ?? []) as Log[];
@@ -81,7 +83,19 @@ export default async function AdminPanda() {
       )}
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Who can use it" value={AUDIENCE[settings.panda.audience]} />
+        <StatCard
+          label="Who can use it"
+          value={AUDIENCE[settings.panda.audience]}
+          info="AI answers written today (since midnight Sri Lanka time), against the daily limit for the whole site. Reused answers aren't counted."
+          footer={
+            answersToday != null && (
+              <span className="text-xs text-a-muted">
+                Today: {fmt(answersToday)}
+                {settings.panda.siteDailyLimit > 0 ? ` of ${fmt(settings.panda.siteDailyLimit)}` : ""} AI answers
+              </span>
+            )
+          }
+        />
         <StatCard label="Indexed note chunks" value={chunksRes.count == null ? "—" : fmt(chunksRes.count)} info="Pieces of notes, flashcards and past papers Panda can search." />
         <StatCard label="Questions (7 days)" value={fmt(weekRes.count ?? week.length)} footer={<span className="text-xs text-a-muted">{webShare}% needed the web</span>} />
         <StatCard label="Feedback (7 days)" value={`👍 ${liked} · 👎 ${disliked}`} />

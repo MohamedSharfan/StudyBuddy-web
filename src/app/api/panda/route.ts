@@ -6,6 +6,7 @@ import { canUsePanda } from "@/lib/panda/access";
 import { ANSWER_VERSION, findCachedAnswer, normalizeQuestion } from "@/lib/panda/cache";
 import { pandaDb } from "@/lib/panda/db";
 import { retrieve as keywordRetrieve } from "@/lib/panda/keyword";
+import { checkLimits } from "@/lib/panda/limits";
 import { buildMessages, buildSources, lockedNote, offTopicReply } from "@/lib/panda/prompt";
 import { answerModels, chatStream, webSearch, type ChatMessage, type WebResult } from "@/lib/panda/providers";
 import { searchNotes, selectNotes, understand, type LockedChapter, type NoteChunk, type Understanding } from "@/lib/panda/search";
@@ -13,8 +14,6 @@ import { searchNotes, selectNotes, understand, type LockedChapter, type NoteChun
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-/** Questions a student may ask in an hour (admins have no limit). Keeps one person from using up the free AI quota. */
-const HOURLY_LIMIT = Number(process.env.PANDA_HOURLY_LIMIT) || 40;
 /** Above this similarity the best note is clearly on topic: no need to have a model check the search results. */
 const TRUST_SIMILARITY = Number(process.env.PANDA_TRUST_SIMILARITY) || 0.8;
 /** Notes kept for the answer. */
@@ -22,11 +21,16 @@ const MAX_NOTES = 6;
 
 /**
  * AI Panda's answer endpoint. The reply is a stream of JSON lines:
- *   {"type":"meta","id":…,"sources":[…],"web":true|false,"webError":…}  sources used (sent before the text)
+ *   {"type":"status","stage":"read"|"notes"|"check"|"web"|"write"}     what Panda is doing (sent while it works, so
+ *                                                                       the student isn't left staring at a blank reply)
+ *   {"type":"meta","id":…,"sources":[…],"web":true|false,"webError":…,"remaining":n|null}
+ *                                                                       sources used (sent before the text); `remaining`:
+ *                                                                       the student's questions left today, when few are left
  *   {"type":"text","text":"…"}                                          answer text, as it's written
  *   {"type":"done"} or {"type":"error","message":"…"}
  *
- * The steps (each timed and logged to panda_logs):
+ * Limits (hourly and daily per student, daily for the whole site) are checked first and answered with a 429.
+ * The stream then opens straight away, and the steps run inside it (each timed and logged to panda_logs):
  *   0. a recent good answer to the same first question → sent again (no AI calls)
  *   1. understand the question (language, follow-ups, Thanglish, subject)
  *   2. hybrid search of the notes, re-ranked for this question
@@ -59,20 +63,17 @@ export async function POST(req: Request) {
   const question = last.content.trim();
   const db = pandaDb();
 
-  // Rate limit, counted from the log (no extra service needed).
-  if (!viewer.isAdmin && db) {
-    const { count } = await db
-      .from("panda_logs")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", viewer.userId)
-      .gte("created_at", new Date(Date.now() - 3_600_000).toISOString());
-    if ((count ?? 0) >= HOURLY_LIMIT)
-      return new Response(`You've asked Panda ${HOURLY_LIMIT} questions in the last hour. Take a short break and try again a little later. 🐼`, { status: 429 });
-  }
-
   // Which chapters this person may read: admins everything; students their own subjects and open chapters only.
+  // Worked out at the same time as the limits (counted from the log, no extra service needed).
   const subjects = viewer.isAdmin ? catalog.subjects.map((s) => s.id) : subjectsFor(viewer.profile).map((s) => s.id);
-  const access = new Map<string, Access>(await Promise.all(subjects.map(async (id) => [id, await subjectAccess(viewer, id)] as const)));
+  const [limits, access] = await Promise.all([
+    checkLimits(db, viewer, settings.panda),
+    Promise.all(subjects.map(async (id) => [id, await subjectAccess(viewer, id)] as const)).then((pairs) => new Map<string, Access>(pairs)),
+  ]);
+  if (limits.blocked) return new Response(limits.blocked, { status: 429 });
+  /** Only shown when few questions are left today. */
+  const remaining = limits.remainingToday != null && limits.remainingToday <= 5 ? limits.remainingToday : null;
+
   const canRead = (chapterId: string) => {
     if (viewer.isAdmin) return true;
     const p = parseChapterId(chapterId);
@@ -87,15 +88,11 @@ export async function POST(req: Request) {
   const boost = body.chapterId && parseChapterId(body.chapterId) && canRead(body.chapterId) ? body.chapterId : null;
   const firstQuestion = history.length === 0;
 
-  // 0. The same first question answered well recently: send that answer again.
+  const id = crypto.randomUUID();
+  const encoder = new TextEncoder();
+  /** What Panda knows about the question; until it is understood (or if that fails), the question as asked. */
+  let u: Understanding = { lang: "en", standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, model: null };
   let cached: Awaited<ReturnType<typeof findCachedAnswer>> = null;
-  if (firstQuestion && !body.fresh) {
-    const s0 = Date.now();
-    cached = await findCachedAnswer(question, canRead).catch(() => null);
-    lap("cache", s0);
-  }
-
-  let u: Understanding;
   let notes: NoteChunk[] = [];
   let topSimilarity: number | null = null;
   let web: WebResult[] = [];
@@ -103,121 +100,138 @@ export async function POST(req: Request) {
   let usedWeb = false;
   let locked: LockedChapter[] = [];
   let graded: string | null = null;
-
-  if (cached) {
-    notes = cached.chunks;
-    const lang = (["ta", "en", "thanglish", "mixed"] as const).find((l) => l === cached!.lang) ?? "en";
-    u = { lang, standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, model: null };
-  } else {
-    // 1. Understand the question.
-    let s0 = Date.now();
-    u = await understand(history, question);
-    lap("understand", s0);
-
-    if (!u.smalltalk && !u.offtopic) {
-      // 2. Search our notes.
-      s0 = Date.now();
-      const found = await searchNotes(u, { subjects, canRead, boostChapter: boost, chapterHref: lessonHref });
-      lap("search", s0);
-      let enough: boolean;
-      if (found) {
-        topSimilarity = found.topSimilarity;
-        locked = found.locked;
-        // 3. Corrective check: keep only the notes that answer it, and decide whether they're enough.
-        s0 = Date.now();
-        const pick = await selectNotes(u, found, { trustSimilarity: TRUST_SIMILARITY, minSimilarity: settings.panda.minSimilarity, max: MAX_NOTES });
-        lap("select", s0);
-        notes = pick.notes;
-        enough = pick.enough;
-        graded = pick.decision;
-      } else {
-        // Index not set up yet: the old keyword search over the notes.
-        const snippets = await keywordRetrieve([u.standalone, u.search_en, u.search_ta, ...u.keywords].join(" "), canRead, 5);
-        notes = snippets.map((s) => {
-          const p = parseChapterId(s.chapterId)!;
-          return {
-            id: `${s.chapterId}:legacy:${s.heading}`,
-            chapter_id: s.chapterId,
-            subject_id: p.subjectId,
-            grade: s.grade,
-            chapter: s.number,
-            chapter_title: s.title,
-            kind: s.heading === "Flashcards" ? "flashcards" : "notes",
-            year: null,
-            heading: s.heading,
-            context: `${chapterLabel(getSubject(p.subjectId) ?? { grades: [] }, s)}: ${s.title} › ${s.heading}`,
-            content: s.text,
-            href: chapterHref(p.subjectId, s.grade, s.number, s.heading === "Flashcards" ? "flashcards" : "notes"),
-            similarity: null,
-          };
-        });
-        enough = notes.length > 0 && snippets[0].score >= 6;
-      }
-      if (enough) locked = [];
-      else {
-        // The notes don't cover it (well enough): search the web.
-        usedWeb = true;
-        s0 = Date.now();
-        const res = await webSearch(u.search_en || u.standalone);
-        lap("web", s0);
-        web = res.results;
-        webError = res.error ?? null;
-      }
-    }
-  }
-
-  const sources = buildSources(notes, web, locked);
-  const messages = buildMessages({
-    history,
-    question: u.standalone !== question ? `${question}\n(Meaning: ${u.standalone})` : question,
-    lang: u.lang,
-    notes,
-    web,
-    webNote: webError ? `Web search wasn't available (${webError}). Use the notes you have, or teach it yourself as the rules above say.` : null,
-    lockedNote: lockedNote(locked),
-  });
-
-  const id = crypto.randomUUID();
-  const encoder = new TextEncoder();
-  const line = (o: object) => encoder.encode(`${JSON.stringify(o)}\n`);
   let answer = "";
   let model: string | null = null;
   let failure: string | null = null;
 
+  // The stream opens straight away: the steps below take a few seconds, and the student sees what Panda is doing
+  // ("status" lines) instead of a blank reply.
   const readable = new ReadableStream<Uint8Array>({
     async start(controller) {
-      controller.enqueue(line({ type: "meta", id, sources, web: usedWeb, webError }));
-      const s0 = Date.now();
+      /** Sends one line, unless the student has already closed the answer. */
+      const push = (o: object) => {
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(o)}\n`));
+        } catch {}
+      };
+      const status = (stage: "read" | "notes" | "check" | "web" | "write") => push({ type: "status", stage });
+      status("read");
+      let a0 = Date.now();
       try {
+        // 0. The same first question answered well recently: send that answer again.
+        if (firstQuestion && !body.fresh) {
+          const s0 = Date.now();
+          cached = await findCachedAnswer(question, canRead).catch(() => null);
+          lap("cache", s0);
+        }
+
+        if (cached) {
+          notes = cached.chunks;
+          const lang = (["ta", "en", "thanglish", "mixed"] as const).find((l) => l === cached!.lang) ?? "en";
+          u = { ...u, lang };
+        } else {
+          // 1. Understand the question.
+          let s0 = Date.now();
+          u = await understand(history, question);
+          lap("understand", s0);
+
+          if (!u.smalltalk && !u.offtopic) {
+            // 2. Search our notes.
+            status("notes");
+            s0 = Date.now();
+            const found = await searchNotes(u, { subjects, canRead, boostChapter: boost, chapterHref: lessonHref });
+            lap("search", s0);
+            let enough: boolean;
+            if (found) {
+              topSimilarity = found.topSimilarity;
+              locked = found.locked;
+              // 3. Corrective check: keep only the notes that answer it, and decide whether they're enough.
+              // (A fast model reads them unless the best note is clearly on topic.)
+              if (found.topSimilarity == null || found.topSimilarity < TRUST_SIMILARITY) status("check");
+              s0 = Date.now();
+              const pick = await selectNotes(u, found, { trustSimilarity: TRUST_SIMILARITY, minSimilarity: settings.panda.minSimilarity, max: MAX_NOTES });
+              lap("select", s0);
+              notes = pick.notes;
+              enough = pick.enough;
+              graded = pick.decision;
+            } else {
+              // Index not set up yet: the old keyword search over the notes.
+              const snippets = await keywordRetrieve([u.standalone, u.search_en, u.search_ta, ...u.keywords].join(" "), canRead, 5);
+              notes = snippets.map((s) => {
+                const p = parseChapterId(s.chapterId)!;
+                return {
+                  id: `${s.chapterId}:legacy:${s.heading}`,
+                  chapter_id: s.chapterId,
+                  subject_id: p.subjectId,
+                  grade: s.grade,
+                  chapter: s.number,
+                  chapter_title: s.title,
+                  kind: s.heading === "Flashcards" ? "flashcards" : "notes",
+                  year: null,
+                  heading: s.heading,
+                  context: `${chapterLabel(getSubject(p.subjectId) ?? { grades: [] }, s)}: ${s.title} › ${s.heading}`,
+                  content: s.text,
+                  href: chapterHref(p.subjectId, s.grade, s.number, s.heading === "Flashcards" ? "flashcards" : "notes"),
+                  similarity: null,
+                };
+              });
+              enough = notes.length > 0 && snippets[0].score >= 6;
+            }
+            if (enough) locked = [];
+            else {
+              // The notes don't cover it (well enough): search the web.
+              status("web");
+              usedWeb = true;
+              s0 = Date.now();
+              const res = await webSearch(u.search_en || u.standalone);
+              lap("web", s0);
+              web = res.results;
+              webError = res.error ?? null;
+            }
+          }
+        }
+
+        push({ type: "meta", id, sources: buildSources(notes, web, locked), web: usedWeb, webError, remaining });
+
+        // 4. The answer.
+        a0 = Date.now();
         if (cached) {
           answer = cached.answer;
           model = `cache:${cached.model ?? "?"}`;
-          controller.enqueue(line({ type: "text", text: answer }));
+          push({ type: "text", text: answer });
         } else if (u.offtopic) {
           // Not about their studies: a fixed, polite reply, with no AI answer (and no free quota) spent on it.
           answer = offTopicReply(u.lang);
           model = "offtopic";
-          controller.enqueue(line({ type: "text", text: answer }));
+          push({ type: "text", text: answer });
         } else {
+          status("write");
+          const messages = buildMessages({
+            history,
+            question: u.standalone !== question ? `${question}\n(Meaning: ${u.standalone})` : question,
+            lang: u.lang,
+            notes,
+            web,
+            webNote: webError ? `Web search wasn't available (${webError}). Use the notes you have, or teach it yourself as the rules above say.` : null,
+            lockedNote: lockedNote(locked),
+          });
           for await (const ev of chatStream(answerModels(), messages, req.signal)) {
             if ("ref" in ev) model = `${ev.ref.provider}:${ev.ref.model}`;
             else {
-              if (!answer) lap("first_token", s0);
+              if (!answer) lap("first_token", a0);
               answer += ev.text;
-              controller.enqueue(line({ type: "text", text: ev.text }));
+              push({ type: "text", text: ev.text });
             }
           }
-          if (!answer) controller.enqueue(line({ type: "text", text: "…" }));
+          if (!answer) push({ type: "text", text: "…" });
         }
-        controller.enqueue(line({ type: "done" }));
+        push({ type: "done" });
       } catch (e) {
         failure = (e as Error).message;
         console.error("panda answer:", failure);
-        controller.enqueue(
-          line({ type: "error", message: answer ? "Panda got cut off. Please ask again." : "Panda is very busy right now (the free AI limit may be reached). Please try again in a little while. 🐼" }),
-        );
+        push({ type: "error", message: answer ? "Panda got cut off. Please ask again." : "Panda is very busy right now (the free AI limit may be reached). Please try again in a little while. 🐼" });
       } finally {
-        lap("answer", s0);
+        lap("answer", a0);
         t.total = Date.now() - started;
         // Logged before the stream closes: a serverless function may be stopped once the response ends.
         await db
@@ -257,7 +271,9 @@ export async function POST(req: Request) {
             error: failure,
           })
           .then(({ error }) => error && console.warn("panda_logs:", error.message));
-        controller.close();
+        try {
+          controller.close();
+        } catch {}
       }
     },
   });

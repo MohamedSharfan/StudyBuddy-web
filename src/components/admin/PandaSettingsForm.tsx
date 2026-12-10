@@ -42,6 +42,24 @@ export function PandaSettingsForm({ panda }: { panda: PandaSettings }) {
               Panda trusts the notes when the best one matches 0.80 or better. Below that, a quick AI check picks the notes that really answer the question and decides whether the web is needed; this number is only used when that check isn&apos;t available.
             </p>
           </div>
+          <div>
+            <label className="a-label" htmlFor="panda-student-day">
+              Questions per student a day
+            </label>
+            <input id="panda-student-day" name="studentDailyLimit" type="number" step="1" min="0" max="1000" defaultValue={panda.studentDailyLimit} className="a-input" />
+            <p className="a-help">
+              Resets at midnight Sri Lanka time. Students see how many they have left once 5 or fewer remain. 0 means no daily limit (the limit of 40 an hour still applies). Admins have no limit.
+            </p>
+          </div>
+          <div>
+            <label className="a-label" htmlFor="panda-site-day">
+              AI answers a day, whole site
+            </label>
+            <input id="panda-site-day" name="siteDailyLimit" type="number" step="1" min="0" max="1000000" defaultValue={panda.siteDailyLimit} className="a-input" />
+            <p className="a-help">
+              Keeps the free AI quota from running out mid-day. When it is reached, students get a friendly &ldquo;Panda is resting, back after midnight&rdquo; message; admins can still ask. Reused answers don&apos;t count. 0 means no limit.
+            </p>
+          </div>
         </div>
         {state.error && (
           <p role="alert" className="flex items-center gap-2 rounded-lg bg-a-danger-soft px-3 py-2 text-[0.8125rem] text-a-danger">

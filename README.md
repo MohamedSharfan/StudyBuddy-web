@@ -51,6 +51,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 16. [`20261209000016_science_tamil.sql`](supabase/migrations/20261209000016_science_tamil.sql): adds O/L Science (Tamil medium) with the same free chapters as Science (English medium), adds it to the Premium package, and gives it to students whose Premium is active now (same end date). Safe to run while students are online: it only adds and updates a few rows
 17. [`20261210000017_panda_rag.sql`](supabase/migrations/20261210000017_panda_rag.sql): the AI Panda's search index (see [AI Panda](#ai-panda))
 18. [`20261210000018_tamil.sql`](supabase/migrations/20261210000018_tamil.sql): adds O/L Tamil (Grade 10 and 11 with 18 chapters each, Grammar with 33 topics and Writing with 16 skills; the first 3 of each are free), adds it to the Premium package, gives it to students whose Premium is active now (same end date), and lets a Grade 10 or 11 unlock open Grammar and Writing. Safe to run while students are online: it only adds and updates a few rows and replaces one function. Run it before Tamil goes live, or Tamil progress isn't saved
+19. [`20261210000019_panda_limits.sql`](supabase/migrations/20261210000019_panda_limits.sql): an index that keeps AI Panda's per-student question limits fast. Safe to run while students are online: it only adds one index. Until it runs, the limits still work, only slower
 
 All files are safe to run more than once.
 
@@ -353,7 +354,14 @@ How a question is answered (`src/app/api/panda/route.ts`):
 3. **Check the notes (corrective RAG).** If the best note clearly matches (similarity 0.80 or more, in the right subject), Panda uses the notes close to it. Otherwise a fast model reads the top notes, keeps only the ones that answer the question and says whether they are enough. If not, Panda also searches the web with Tavily.
 4. **Answer.** Gemini writes the answer. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` with how long each step took.
 
-Limits: a student can ask 40 questions an hour (`PANDA_HOURLY_LIMIT`); admins have no limit. Query embeddings and question understanding are cached in memory, so repeated questions cost fewer free calls.
+While Panda works, the reply shows what it is doing ("Reading your question…", "Looking in your notes…", "Checking the notes…", "Searching the web…", "Writing the answer…"), so students aren't left looking at a blank reply.
+
+Limits (admins have none; days start at midnight Sri Lanka time):
+- **Per student:** 40 questions an hour (`PANDA_HOURLY_LIMIT`) and a daily limit set in **Admin → AI Panda** (30 to start). Students see how many questions they have left once 5 or fewer remain.
+- **Whole site:** a daily limit on AI answers, also in **Admin → AI Panda** (500 to start), so the free AI quota doesn't run out in the middle of the day. When it's reached, students get a friendly "Panda is resting, back after midnight" message. Reused answers don't count. The Admin → AI Panda page shows today's count.
+- Set either daily limit to 0 for no limit.
+
+Query embeddings and question understanding are cached in memory, so repeated questions cost fewer free calls.
 
 **Checking the search.** **Admin → AI Panda → Search check** runs about 30 known questions (English, Tamil, Thanglish, in `src/lib/panda/eval.ts`) through the search and shows how often the right chapter comes first, in the top 3 and top 5, per language. Run it after re-building the index, and add any question Panda got wrong to the list.
 
