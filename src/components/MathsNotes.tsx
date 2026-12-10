@@ -22,6 +22,7 @@ import {
   Target,
 } from "lucide-react";
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
+import { isNumberColumn } from "@/lib/tables";
 import { MathText } from "@/components/MathText";
 import { slugify } from "@/components/Markdown";
 
@@ -60,7 +61,7 @@ const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: bool
 function NoteTable({ rows, head, caption }: { rows: string[][]; head?: string[]; caption?: string }) {
   return (
     <div className="table-wrap">
-      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})}>
+      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})} {...(isNumberColumn(head?.[0]) ? { "data-num": "" } : {})}>
         {caption && <caption className="m-table-caption">{caption}</caption>}
         {head && (
           <thead>

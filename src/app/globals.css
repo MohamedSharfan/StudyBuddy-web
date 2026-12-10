@@ -340,7 +340,7 @@ select.input {
   --p-head: #fff;
   --p-sub: var(--lilac);
   --p-accent: var(--gold);
-  --p-mark: rgba(168, 85, 247, 0.26);
+  --p-mark: rgba(168, 85, 247, 0.24);
   --p-box: var(--card-2);
   --tone-gold: rgba(251, 191, 36, 0.09);
   --tone-violet: rgba(139, 92, 246, 0.14);
@@ -400,7 +400,7 @@ select.input {
 }
 .prose-sb strong {
   color: var(--p-head);
-  font-weight: 800;
+  font-weight: 700;
   padding: 0 0.08em;
   border-radius: 0.2em;
   background: linear-gradient(transparent 58%, var(--p-mark) 58%);
@@ -414,6 +414,30 @@ select.input {
 }
 .prose-sb li {
   margin: 0.35em 0;
+  padding-left: 0.15em;
+}
+/* Tailwind's base styles hide list bullets; notes need them to show each point. */
+.prose-sb ul {
+  list-style: disc;
+}
+.prose-sb ol {
+  list-style: decimal;
+}
+.prose-sb ul ul {
+  list-style: circle;
+}
+.prose-sb ol > li::marker {
+  font-weight: 700;
+}
+.prose-sb em {
+  color: var(--p-head);
+}
+/* A label after a box's icon ("Remember:", "Definition:"): the box's colour, not a highlighted word */
+.prose-sb .content-marker + strong {
+  color: var(--p-accent);
+  background: none;
+  padding: 0;
+  letter-spacing: 0.01em;
 }
 .prose-sb li::marker {
   color: var(--neon);
@@ -470,6 +494,18 @@ select.input {
   --p-accent: var(--ink-green);
 }
 /* ── Notes page (NoteReader) ── */
+/* Notes are read in Inter, a font drawn for screens: open letters that stay clear at phone sizes, and a bold that
+   stands out without shouting. Tamil comes from Noto Sans Tamil; headings keep the app's display font. */
+.note-reader .nr-body {
+  font-size: calc(var(--nr-size, 1.06) * 1rem);
+}
+.note-reader .prose-sb {
+  font-size: 1em;
+  font-family: var(--font-read), var(--font-tamil), system-ui, sans-serif;
+}
+.note-reader .math-text {
+  font-family: "Inter", var(--font-math), var(--font-read), var(--font-tamil), system-ui, sans-serif;
+}
 /* About 65–75 characters a line: easier to follow from one line to the next than very wide text. */
 .note-reader .prose-sb {
   max-width: 42em;
@@ -928,26 +964,40 @@ ol.m-steps {
 /* ── Phones: tighter spacing, and tables that stay readable ── */
 @media (max-width: 639px) {
   .prose-sb {
-    line-height: 1.85;
+    line-height: 1.75;
   }
   .prose-sb h2 {
-    font-size: 1.28em;
-    margin: 1.8em 0 0.6em;
+    font-size: 1.24em;
+    line-height: 1.35;
+    margin: 1.7em 0 0.55em;
+    gap: 0.5rem;
   }
   .prose-sb h3 {
-    font-size: 1.08em;
+    font-size: 1.06em;
+    margin: 1.4em 0 0.4em;
+  }
+  .prose-sb p {
+    margin: 0.6em 0;
   }
   .prose-sb ul,
   .prose-sb ol {
-    padding-left: 1.2em;
+    padding-left: 1.15em;
   }
-  .prose-sb blockquote {
-    padding: 0.8rem 0.9rem;
+  .prose-sb li {
+    margin: 0.3em 0;
+  }
+  .prose-sb blockquote,
+  .m-box {
+    margin: 1.1em 0;
+    padding: 0.85rem 0.95rem;
     border-radius: 14px;
   }
+  .prose-sb hr {
+    margin: 1.9em 0 1.2em;
+  }
   .prose-sb table {
-    font-size: 0.88em;
-    line-height: 1.7;
+    font-size: 0.9em;
+    line-height: 1.65;
     border-radius: 12px;
   }
   .prose-sb th,
@@ -955,12 +1005,13 @@ ol.m-steps {
     padding: 0.5rem 0.6rem;
   }
 
-  /* Tables with 3+ columns become one card per row: "column heading" above each value. */
+  /* Tables with 3+ columns become one card per row: the first value as the card's title, then each other
+     value under its column heading. Soft cards, no lines. */
   .prose-sb table[data-stack] {
     border: 0;
     border-radius: 0;
     overflow: visible;
-    font-size: 0.92em;
+    font-size: 0.94em;
   }
   .prose-sb table[data-stack] thead {
     display: none;
@@ -972,31 +1023,89 @@ ol.m-steps {
     width: 100%;
   }
   .prose-sb table[data-stack] tr {
-    border: 1px solid var(--line-strong);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.025);
-    padding: 0.2rem 0.85rem;
+    border-radius: 14px;
+    background: var(--p-box, var(--card-2));
+    padding: 0.7rem 0.95rem 0.75rem;
   }
   .prose-sb table[data-stack] tr + tr {
     margin-top: 0.6rem;
   }
   .prose-sb table[data-stack] td,
-  .prose-sb table[data-stack] tr:nth-child(even) td {
+  .prose-sb table[data-stack] tr:nth-child(even) td,
+  .note-reader[data-theme] .prose-sb table[data-stack] tr:nth-child(even) td {
     background: none;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .prose-sb table[data-stack] td:last-child {
+    padding: 0.2rem 0;
     border-bottom: 0;
+  }
+  .prose-sb table[data-stack] td + td {
+    margin-top: 0.35rem;
   }
   .prose-sb table[data-stack] td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.8em;
+    font-size: 0.78em;
     font-weight: 700;
-    color: var(--lilac);
+    letter-spacing: 0.02em;
+    color: var(--p-sub, var(--lilac));
     line-height: 1.5;
-    margin-bottom: 0.1rem;
+  }
+  /* The first value is the card's title */
+  .prose-sb table[data-stack] td:first-child {
+    font-weight: 700;
+    color: var(--p-head, #fff);
+  }
+  .prose-sb table[data-stack] td:first-child::before {
+    display: none !important;
+  }
+  /* A "No." column shows as a small number badge beside the card's title */
+  .prose-sb table[data-stack][data-num] tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.7rem;
+  }
+  .prose-sb table[data-stack][data-num] td {
+    grid-column: 2;
+  }
+  .prose-sb table[data-stack][data-num] td:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: auto;
+    min-width: 1.75em;
+    height: 1.75em;
+    margin-top: 0.2rem;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 800;
+    color: var(--bg);
+    background: var(--p-accent, var(--gold));
+  }
+  .prose-sb table[data-stack][data-num] td:nth-child(2) {
+    margin-top: 0;
+    font-weight: 700;
+    color: var(--p-head, #fff);
+  }
+  .prose-sb table[data-stack][data-num] td:nth-child(2)::before {
+    display: none;
+  }
+
+  /* Notes page: the reading card runs edge to edge, so lines are as long as the phone allows. */
+  .note-reader {
+    margin-inline: -1rem;
+    width: auto !important;
+    border-radius: 0;
+    border-inline: 0;
+    padding: 0.9rem 1.1rem 1.5rem !important;
+  }
+  .note-reader .nr-body {
+    font-size: calc(var(--nr-size, 1.06) * 0.95rem);
+  }
+  /* Tamil letters sit taller: give them a little more room between lines */
+  [lang="ta"] .note-reader .prose-sb {
+    line-height: 1.85;
   }
 }
 

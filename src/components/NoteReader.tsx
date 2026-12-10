@@ -222,7 +222,8 @@ export function NoteReader({
             </nav>
           )}
 
-          <div style={{ fontSize: `${size}rem` }} className="[&_.prose-sb]:!text-[1em]">
+          {/* Text size: the student's choice, a little smaller on phones (globals.css, .nr-body). */}
+          <div style={{ "--nr-size": size } as React.CSSProperties} className="nr-body">
             {children}
           </div>
 

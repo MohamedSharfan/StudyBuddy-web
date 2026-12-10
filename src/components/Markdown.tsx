@@ -2,6 +2,7 @@ import Link from "@/components/ui/Link";
 import React from "react";
 import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { isNumberColumn } from "@/lib/tables";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
@@ -97,6 +98,8 @@ function rehypeTableLabels() {
         Math.max(0, ...rows.map((r) => Math.max(0, ...textOf(cellsOf(r)[i] ?? { type: "text" }).split(/\s+/).map((w) => w.length)))),
       );
       if (labels.length >= 3 || longestWords.reduce((a, b) => a + b, 0) > 24) table.properties = { ...table.properties, dataStack: "" };
+      // A "No." column becomes a small number badge on each card.
+      if (isNumberColumn(labels[0])) table.properties = { ...table.properties, dataNum: "" };
       for (const row of rows.slice(1))
         cellsOf(row).forEach((cell, i) => {
           if (labels[i]) cell.properties = { ...cell.properties, dataLabel: labels[i] };
@@ -170,10 +173,14 @@ const components: Components = {
     );
   },
   table({ node, children }) {
-    const stack = (node as HastNode | undefined)?.properties?.dataStack !== undefined;
+    const props = (node as HastNode | undefined)?.properties;
+    const stack = props?.dataStack !== undefined;
+    const num = props?.dataNum !== undefined;
     return (
       <div className="table-wrap">
-        <table data-stack={stack ? "" : undefined}>{children}</table>
+        <table data-stack={stack ? "" : undefined} data-num={num ? "" : undefined}>
+          {children}
+        </table>
       </div>
     );
   },
