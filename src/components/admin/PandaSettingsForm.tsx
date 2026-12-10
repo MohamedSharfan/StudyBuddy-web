@@ -39,7 +39,7 @@ export function PandaSettingsForm({ panda }: { panda: PandaSettings }) {
             </label>
             <input id="panda-min" name="minSimilarity" type="number" step="0.01" min="0.3" max="0.95" defaultValue={panda.minSimilarity} className="a-input" />
             <p className="a-help">
-              If the best note matches at least this well, Panda answers from our notes only. Below it, Panda also searches the web. Check “Best match” in the log below to tune it.
+              Panda trusts the notes when the best one matches 0.80 or better. Below that, a quick AI check picks the notes that really answer the question and decides whether the web is needed; this number is only used when that check isn&apos;t available.
             </p>
           </div>
         </div>
