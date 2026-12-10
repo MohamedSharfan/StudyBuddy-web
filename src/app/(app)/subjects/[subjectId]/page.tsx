@@ -74,14 +74,14 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">
-              {subject.level} · Grade 10 &amp; 11 · {subject.medium} medium
+              {subject.level} · Grade 10 &amp; 11 · {subject.oneMedium ? `In ${subject.medium} · for all mediums` : `${subject.medium} medium`}
             </p>
             <h1 className="display text-3xl font-bold mt-1">
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
           </div>
           {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out.
-              Tamil (the language) is only in the Tamil medium, so it has none. */}
+              Tamil (the language) is taught only in Tamil, to every medium's students, so it has none. */}
           {!subject.oneMedium && (
           <div className="grid grid-cols-2 w-full sm:w-auto rounded-xl border border-line p-1" role="group" aria-label="Medium">
             {MEDIUMS.map((m) => {
