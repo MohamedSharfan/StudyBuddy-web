@@ -8,6 +8,7 @@ import type { SiteSettings } from "@/lib/settings";
 import { RANKS_ENABLED, REWARDS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
 import { lastDay, premiumButtonLabel, premiumState } from "@/lib/premium";
 import { PremiumNotices } from "@/components/premium/PremiumNotices";
+import { packageLines } from "@/lib/premium-offer";
 import { FocusTimer } from "./FocusTimer";
 import { StudyBottomNav, StudySideNav } from "./StudyNav";
 import { BottomNav, SideNav } from "./NavLinks";
@@ -196,7 +197,7 @@ export function AppShell({
       <main className="page-enter px-4 sm:px-6 pb-32 lg:pb-16 pt-6 max-w-[1200px] mx-auto">{children}</main>
       <BottomNav />
       <FocusTimer />
-      {viewer && !viewer.isAdmin && <PremiumNotices purchase={ownPremium(viewer, settings).purchase} />}
+      {viewer && !viewer.isAdmin && <PremiumNotices purchase={ownPremium(viewer, settings).purchase} subjects={packageLines(settings.premium).subjects} />}
     </div>
   );
 }

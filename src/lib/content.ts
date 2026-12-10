@@ -30,6 +30,9 @@ export type PastStructured = {
   alsoRelevant: string;
   /** History Part II Q1 (b): the picture the question is about. */
   image?: WebImage;
+  /** Tamil: where the answer comes from ("Official Marking Scheme", "StudyBuddy Suggested Answer") and the marking guide's name. */
+  answerLabel?: string;
+  guidanceLabel?: string;
 };
 // ── Mathematics ──
 export type MathsDiagram = { src: string; alt: string; w: number; h: number };

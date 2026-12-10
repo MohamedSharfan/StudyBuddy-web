@@ -1,4 +1,4 @@
-import { chapterHref, type ChapterSummary, type SubjectSummary } from "./catalog";
+import { chapterHref, isSectionGrade, type ChapterSummary, type SubjectSummary } from "./catalog";
 import type { StarItem, StarState } from "@/components/ChapterList";
 import { ALL_FREE } from "./premium";
 import type { Access } from "./session";
@@ -12,7 +12,8 @@ export function chapterSteps(chapter: ChapterSummary, done: Set<string>) {
 
 /** Can this chapter be opened with this access? (See subjectAccess.) */
 export function isChapterOpen(chapter: ChapterSummary, access: Access) {
-  return access.all || chapter.number <= access.free || Boolean(access.grades?.includes(chapter.grade));
+  // A section (Tamil Grammar, Writing) covers both grades, so unlocking either grade opens it.
+  return access.all || chapter.number <= access.free || Boolean(access.grades?.includes(chapter.grade)) || (isSectionGrade(chapter.grade) && Boolean(access.grades?.length));
 }
 
 /**

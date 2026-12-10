@@ -104,8 +104,10 @@ function chunksForChapter(ch, subject) {
   const out = [];
   const counters = {};
   const base = `/learn/${ch.subjectId}/${ch.grade}/${ch.number}`;
-  const ctx = (heading) =>
-    `O/L ${subject.name} · ${subject.medium} medium · Grade ${ch.grade} · Chapter ${ch.number}: ${ch.title}${heading ? ` › ${heading}` : ""}`;
+  // Tamil Grammar and Writing are listed as grades 20 and 21: name them instead ("Grammar · Topic 3").
+  const section = subject.grades?.find((g) => g.grade === ch.grade)?.section;
+  const where = section ? `${section.name} (Grade 10 & 11) · ${section.unit} ${ch.number}` : `Grade ${ch.grade} · Chapter ${ch.number}`;
+  const ctx = (heading) => `O/L ${subject.name} · ${subject.medium} medium · ${where}: ${ch.title}${heading ? ` › ${heading}` : ""}`;
   const add = (kind, heading, text, tab, year = null) => {
     for (const piece of split(text)) {
       const n = (counters[kind] = (counters[kind] ?? 0) + 1);

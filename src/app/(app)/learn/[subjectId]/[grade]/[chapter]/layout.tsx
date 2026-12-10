@@ -2,7 +2,7 @@ import Link from "@/components/ui/Link";
 import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { DoorTabs } from "@/components/DoorTabs";
-import { chapterHref, countsFor, formulaNames, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, chapterLabel, countsFor, formulaNames, gradeName, hasPastPapers } from "@/lib/catalog";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { mapSetsForChapter } from "@/lib/maps/sets";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
@@ -40,7 +40,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
     <div lang={subject.lang} className={pathway ? "maths-subject" : undefined}>
       <div className="flex items-center justify-between gap-3 text-sm">
         <Link href={`/subjects/${subject.id}?grade=${c.grade}`} className="flex items-center gap-1 text-muted hover:text-white font-semibold">
-          <ChevronLeft size={16} /> {subject.name} · Grade {c.grade}
+          <ChevronLeft size={16} /> {subject.name} · {gradeName(subject, c.grade)}
         </Link>
         <div className="flex gap-1">
           {prev && (
@@ -58,7 +58,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
 
       <header className="mt-4">
         <p className="eyebrow">
-          Grade {c.grade} · Chapter {c.number} {isFreeChapter(c, access) && <span className="text-gold">· Free</span>}
+          {chapterLabel(subject, c)} {isFreeChapter(c, access) && <span className="text-gold">· Free</span>}
           {!open && (
             <span className="text-gold">
               {" "}
@@ -90,7 +90,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
       </div>
       {children}
       <div className="mt-8">
-        <AskTeacher context={`${subject.name} (${subject.medium} medium), Grade ${c.grade} Chapter ${c.number}: ${c.title}`} />
+        <AskTeacher context={`${subject.name} (${subject.medium} medium), ${chapterLabel(subject, c)}: ${c.title}`} />
       </div>
     </div>
   );

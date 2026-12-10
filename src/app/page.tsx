@@ -6,7 +6,7 @@ import { PremiumBanner } from "@/components/premium/PremiumBanner";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { catalog } from "@/lib/catalog";
+import { catalog, subjectSections } from "@/lib/catalog";
 import { FREE_OFFER, MEDIUMS, teacherWhatsAppLink } from "@/lib/config";
 import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
@@ -16,7 +16,7 @@ import { getPublicReviews } from "@/lib/reviews";
 import { getSettings } from "@/lib/settings";
 import { canonicalUrl } from "@/lib/seo";
 
-const SHARE_TEXT = `Free Sri Lankan O/L Islam, History, Mathematics and Science past papers, notes, flashcards, quizzes, a maths formula bank, a science revision bank and map-marking practice for Grade 10 and 11. ${FREE_OFFER}`;
+const SHARE_TEXT = `Free Sri Lankan O/L Islam, History, Mathematics, Science and Tamil past papers, notes, flashcards, quizzes, a maths formula bank, a science revision bank and map-marking practice for Grade 10 and 11. ${FREE_OFFER}`;
 
 // One entry per live subject (Islam, History, …), with its Tamil and English versions.
 const LIVE = [...new Set(catalog.subjects.filter((s) => s.level === "O/L").map((s) => s.name))].map((name) => {
@@ -26,11 +26,11 @@ const LIVE = [...new Set(catalog.subjects.filter((s) => s.level === "O/L").map((
 
 // Also used for link previews when the site is shared on WhatsApp / Facebook.
 export const metadata = {
-  title: { absolute: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes in Sri Lanka | StudyBuddy" },
+  title: { absolute: "O/L Islam, History, Maths, Science & Tamil Past Papers, Notes & Quizzes in Sri Lanka | StudyBuddy" },
   description: SHARE_TEXT,
   alternates: { canonical: canonicalUrl("/") },
-  openGraph: { type: "website", siteName: "StudyBuddy", title: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, url: canonicalUrl("/"), locale: "en_LK", images: ["/studybuddy-logo.jpg"] },
-  twitter: { card: "summary_large_image", title: "O/L Islam, History, Maths & Science Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, images: ["/studybuddy-logo.jpg"] },
+  openGraph: { type: "website", siteName: "StudyBuddy", title: "O/L Islam, History, Maths, Science & Tamil Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, url: canonicalUrl("/"), locale: "en_LK", images: ["/studybuddy-logo.jpg"] },
+  twitter: { card: "summary_large_image", title: "O/L Islam, History, Maths, Science & Tamil Past Papers, Notes & Quizzes | StudyBuddy", description: SHARE_TEXT, images: ["/studybuddy-logo.jpg"] },
 };
 
 /**
@@ -143,6 +143,17 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
                 )),
               )}
             </div>
+            {subject.versions.some((v) => subjectSections(v).length) && (
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                {subject.versions.flatMap((v) =>
+                  subjectSections(v).map((sec) => (
+                    <Link key={`${v.id}-${sec.id}`} href={`/subjects/${v.id}?grade=${sec.grade}`} className="chip justify-center !text-gold !border-gold/40 hover:!text-white">
+                      {sec.name} · {sec.count} {sec.unit.toLowerCase()}s
+                    </Link>
+                  )),
+                )}
+              </div>
+            )}
             {subject.maps && (
               <div className="grid grid-cols-2 gap-2 mt-2">
                 {subject.versions.map((v) => (

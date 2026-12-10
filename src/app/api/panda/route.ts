@@ -1,4 +1,4 @@
-import { catalog, chapterHref, getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
+import { catalog, chapterHref, chapterLabel, getChapterSummary, getSubject, parseChapterId, subjectsFor } from "@/lib/catalog";
 import { isChapterOpen } from "@/lib/progress";
 import { getViewer, subjectAccess, type Access } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
           kind: s.heading === "Flashcards" ? "flashcards" : "notes",
           year: null,
           heading: s.heading,
-          context: `Grade ${s.grade} · Chapter ${s.number}: ${s.title} › ${s.heading}`,
+          context: `${chapterLabel(getSubject(p.subjectId) ?? { grades: [] }, s)}: ${s.title} › ${s.heading}`,
           content: s.text,
           href: chapterHref(p.subjectId, s.grade, s.number, s.heading === "Flashcards" ? "flashcards" : "notes"),
           similarity: null,
