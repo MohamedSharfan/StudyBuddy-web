@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Noto_Sans_Math, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { Amiri, Inter, Noto_Sans_Math, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { VisitTracker } from "@/components/VisitTracker";
 import { ReviewPrompt } from "@/components/reviews/ReviewPrompt";
@@ -8,6 +8,8 @@ import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", weight: ["400", "600", "700"], display: "swap" });
+// Reading font for lesson notes: made for screens, clear at small sizes and with clear bold. Only downloaded on notes pages.
+const inter = Inter({ subsets: ["latin"], variable: "--font-read", display: "swap", preload: false });
 // Arabic is only used inside lesson notes, so it is not preloaded on every page.
 const amiri = Amiri({ subsets: ["arabic"], variable: "--font-amiri", weight: ["400", "700"], display: "swap", preload: false });
 // Maths symbols (√ π θ ∠ △ ∥ ≤ ⇒ ∩ …) for Mathematics pages. Only downloaded when a page shows such a symbol.
@@ -52,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${tamil.variable} ${amiri.variable} ${math.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${inter.variable} ${tamil.variable} ${amiri.variable} ${math.variable}`}>
       <body>
         {children}
         <VisitTracker />

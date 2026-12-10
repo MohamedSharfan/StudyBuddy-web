@@ -2,6 +2,7 @@ import Link from "@/components/ui/Link";
 import React from "react";
 import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { isNumberColumn } from "@/lib/tables";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
@@ -12,12 +13,31 @@ function textOf(node: HastNode | undefined): string {
   return (node.children ?? []).map(textOf).join("");
 }
 
+/** Each kind of box in the notes gets its own soft tint (no border lines), chosen by its icon. */
 function calloutClass(icon: string) {
-  if (icon === "📌") return "callout-remember";
-  if (icon === "📖") return "callout-quran";
-  if (["📝", "🎓", "⚠"].includes(icon)) return "callout-exam";
-  if (["💡", "✨"].includes(icon)) return "callout-tip";
+  if (icon === "📌") return "tone-gold";
+  if (icon === "📖") return "tone-lilac";
+  if (["📝", "🎓"].includes(icon)) return "tone-violet";
+  if (icon === "⚠") return "tone-rose";
+  if (["💡", "✨"].includes(icon)) return "tone-green";
   return "";
+}
+
+/** "1.2 Proteins" → a small "1.2" badge, then the heading text. */
+export function numberedHeading(children: React.ReactNode) {
+  const parts = React.Children.toArray(children);
+  const first = parts[0];
+  const m = typeof first === "string" ? first.match(/^(\d+(?:\.\d+)*)\.?\s+(?=\S)/) : null;
+  if (!m) return children;
+  return (
+    <>
+      <span className="h-num">{m[1]}</span>
+      <span>
+        {(first as string).slice(m[0].length)}
+        {parts.slice(1)}
+      </span>
+    </>
+  );
 }
 
 function rehypeContentMarkers() {
@@ -78,6 +98,8 @@ function rehypeTableLabels() {
         Math.max(0, ...rows.map((r) => Math.max(0, ...textOf(cellsOf(r)[i] ?? { type: "text" }).split(/\s+/).map((w) => w.length)))),
       );
       if (labels.length >= 3 || longestWords.reduce((a, b) => a + b, 0) > 24) table.properties = { ...table.properties, dataStack: "" };
+      // A "No." column becomes a small number badge on each card.
+      if (isNumberColumn(labels[0])) table.properties = { ...table.properties, dataNum: "" };
       for (const row of rows.slice(1))
         cellsOf(row).forEach((cell, i) => {
           if (labels[i]) cell.properties = { ...cell.properties, dataLabel: labels[i] };
@@ -128,7 +150,7 @@ const components: Components = {
     return <p>{children}</p>;
   },
   h2({ node, children }) {
-    return <h2 id={slugify(textOf(node as HastNode))}>{children}</h2>;
+    return <h2 id={slugify(textOf(node as HastNode))}>{numberedHeading(children)}</h2>;
   },
   h3({ node, children }) {
     return <h3 id={slugify(textOf(node as HastNode))}>{children}</h3>;
@@ -151,10 +173,14 @@ const components: Components = {
     );
   },
   table({ node, children }) {
-    const stack = (node as HastNode | undefined)?.properties?.dataStack !== undefined;
+    const props = (node as HastNode | undefined)?.properties;
+    const stack = props?.dataStack !== undefined;
+    const num = props?.dataNum !== undefined;
     return (
       <div className="table-wrap">
-        <table data-stack={stack ? "" : undefined}>{children}</table>
+        <table data-stack={stack ? "" : undefined} data-num={num ? "" : undefined}>
+          {children}
+        </table>
       </div>
     );
   },
