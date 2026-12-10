@@ -52,6 +52,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 17. [`20261210000017_panda_rag.sql`](supabase/migrations/20261210000017_panda_rag.sql): the AI Panda's search index (see [AI Panda](#ai-panda))
 18. [`20261210000018_tamil.sql`](supabase/migrations/20261210000018_tamil.sql): adds O/L Tamil (Grade 10 and 11 with 18 chapters each, Grammar with 33 topics and Writing with 16 skills; the first 3 of each are free), adds it to the Premium package, gives it to students whose Premium is active now (same end date), and lets a Grade 10 or 11 unlock open Grammar and Writing. Safe to run while students are online: it only adds and updates a few rows and replaces one function. Run it before Tamil goes live, or Tamil progress isn't saved
 19. [`20261210000019_panda_limits.sql`](supabase/migrations/20261210000019_panda_limits.sql): an index that keeps AI Panda's per-student question limits fast. Safe to run while students are online: it only adds one index. Until it runs, the limits still work, only slower
+20. [`20261210000020_panda_beta.sql`](supabase/migrations/20261210000020_panda_beta.sql): keeps AI Panda's list of beta students private (only admins and the server can read it). Safe to run while students are online: it only replaces one read policy. Run it before adding beta students: until then, Admin → AI Panda won't save the list
 
 All files are safe to run more than once.
 
@@ -348,7 +349,7 @@ AI Panda is the study assistant behind the round Panda button at the bottom righ
 
 How a question is answered (`src/app/api/panda/route.ts`):
 
-0. **Reuse.** If the same first question was answered well from the notes in the last 7 days (no error, no 👎), that answer is sent again with no AI calls. "Try again" always writes a new answer.
+0. **Reuse.** If the same first question was answered well from the notes in the last 7 days (no error, no 👎), with the same lesson open, that answer is sent again with no AI calls. The same question in other words is caught after step 1, by its clear English form and reply language, saving the search and the answer. Requests for practice questions are never reused, and "Try again" always writes a new answer.
 1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு), and says which subject it is about.
 2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. The results are re-ranked for the question: the subject it is about, notes in the student's medium, lesson notes for "explain" and past papers for "give me questions". Students only get chunks from chapters they can open; if the best match is in a chapter they haven't unlocked, Panda teaches the idea itself and links that chapter (🔒).
 3. **Check the notes (corrective RAG).** If the best note clearly matches (similarity 0.80 or more, in the right subject), Panda uses the notes close to it. Otherwise a fast model reads the top notes, keeps only the ones that answer the question and says whether they are enough. If not, Panda also searches the web with Tavily.
@@ -363,7 +364,17 @@ Limits (admins have none; days start at midnight Sri Lanka time):
 
 Query embeddings and question understanding are cached in memory, so repeated questions cost fewer free calls.
 
-**Checking the search.** **Admin → AI Panda → Search check** runs about 30 known questions (English, Tamil, Thanglish, in `src/lib/panda/eval.ts`) through the search and shows how often the right chapter comes first, in the top 3 and top 5, per language. Run it after re-building the index, and add any question Panda got wrong to the list.
+**For students:**
+- **Lesson starters.** Opened on a lesson page, Panda offers questions about that lesson (main ideas, quiz me, past-paper questions, key terms), and the server tells Panda which lesson "this chapter" means.
+- **Hint first.** When a student asks Panda to solve one exercise for them, Panda names the method, does the first step and asks them to try the next one. "Show me the full working" gives the whole answer.
+- **Quiz me.** One question at a time (past-paper questions where there are some), each answer marked ✅ / 🟡 / ❌ with a short reason, and a score after 5.
+- **One-tap follow-ups** under the latest answer: simpler, an example, quiz me, and the other language.
+- **Photo of a question.** The camera button sends a photo (shrunk on the phone first) to Gemini, which copies the question into the message box for the student to check before sending. It counts as one question towards the daily limits.
+- **Privacy note** on Panda's welcome screen: questions, voice and photos go to Google Gemini, Groq and Tavily, so students shouldn't share personal details.
+
+**Opening Panda to students, step by step:** pick "Admins and beta students" in Admin → AI Panda, add a few student codes, read their questions and 👍 / 👎 on the same page for a week or two, then pick "Every signed-in student".
+
+**Checking the search.** **Admin → AI Panda → Search check** runs about 70 known questions (English, Tamil, Thanglish, across every subject, in `src/lib/panda/eval.ts`, one language at a time) through the search and shows how often the right chapter comes first, in the top 3 and top 5, per language. Run it after re-building the index, and add any question Panda got wrong to the list.
 
 Voice: the mic records the question and Groq Whisper turns it into text the student can fix before sending. Answers can be read aloud with the browser's own voice (free, works offline on most phones).
 
@@ -372,7 +383,7 @@ Voice: the mic records the question and Groq Whisper turns it into text the stud
 1. Run `supabase/migrations/20261210000017_panda_rag.sql` in the Supabase SQL editor.
 2. Add `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and `TAVILY_API_KEY` to `.env.local` and to Vercel (Settings → Environment Variables), then redeploy.
 3. Build the notes index from your computer: `npm run panda:index`. It rebuilds the content first, then splits every chapter into about 14,500 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini. Each run prints how many chunks of each subject are already indexed.
-4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, every student, or nobody) and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
+4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, admins and a list of beta students, every student, or nobody) and the daily limits, and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
 
 All the services have free plans with daily or monthly limits. If they run out, Panda says so instead of failing silently.
 
