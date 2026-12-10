@@ -3,7 +3,7 @@ import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { chapterHref, subjectsFor } from "@/lib/catalog";
+import { chapterHref, chapterLabel, subjectsFor } from "@/lib/catalog";
 import { AL_ENABLED, RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { nextRank, rankFor } from "@/lib/gamification";
 import { OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
@@ -154,7 +154,7 @@ export default async function Home() {
           {next ? (
             <>
               <p className="text-sm text-muted mt-3">
-                {subject.name} · Grade {next.grade} · Chapter {next.number} · {next.minutes} min read
+                {subject.name} · {chapterLabel(subject, next)} · {next.minutes} min read
               </p>
               <h2 lang="ta" className="display text-xl sm:text-2xl font-bold mt-1 leading-snug">
                 {next.title}
@@ -237,7 +237,7 @@ export default async function Home() {
                         {c.title}
                       </span>
                       <span className="text-xs text-muted">
-                        Grade {c.grade} · Ch {c.number} · {y} of 10 papers
+                        {chapterLabel(subject, c, true)} · {y} of 10 papers
                       </span>
                     </span>
                     {finished ? <span className="text-gold text-sm">✓</span> : !open && <Lock size={14} className="text-gold" />}

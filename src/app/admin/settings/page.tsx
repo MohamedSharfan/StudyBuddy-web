@@ -2,7 +2,7 @@ import { BankDetailsForm, PremiumPackageForm } from "@/components/admin/PremiumF
 import { getBankDetails } from "@/lib/bank";
 import { packageLines } from "@/lib/premium-offer";
 import { AddAdminForm, RemoveAdminButton, SettingsForm } from "@/components/admin/SettingsForms";
-import { catalog } from "@/lib/catalog";
+import { catalog, gradeName } from "@/lib/catalog";
 import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
 import { Avatar, Badge, PageHeader } from "@/components/admin/ui";
 import { getViewer, getDb } from "@/lib/session";
@@ -56,7 +56,7 @@ export default async function AdminSettings() {
                 id: s.id,
                 label: `${s.name} · ${s.medium}`,
                 free: settings.freeChapters[s.id] ?? DEFAULT_FREE_CHAPTERS,
-                chapters: s.grades.map((g) => `Grade ${g.grade}: ${g.chapters.length} chapters`).join(" · "),
+                chapters: s.grades.map((g) => `${gradeName(s, g.grade)}: ${g.chapters.length} chapters`).join(" · "),
               }))}
           />
         </Section>

@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Tamil** (language and literature, Grade 10 & 11, with Grammar and Writing, for students of every medium). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students only choose **O/L or A/L** (no grade or medium question; the medium they picked on the start screen is kept). Until A/L lessons launch (`AL_ENABLED` in `src/lib/config.ts`), A/L students use every O/L lesson and see a short "A/L lessons are on the way" note. When A/L is switched on, A/L students also pick their **stream**.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -11,7 +11,7 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
 - **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, **reviews**, stats, settings, admins
 - **Reviews**: students give StudyBuddy a star rating and a short review in a pop-up (once per device). Approved reviews show on the website as "StudyBuddy learner" reviews
-- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
+- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics, Science and Tamil unlock with Premium, paid on WhatsApp and activated by an admin
 
 Built with Next.js 15 (App Router), Tailwind CSS 4 and Supabase (Postgres, Auth and RLS).
 
@@ -49,6 +49,8 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
 15. [`20261207000015_fewer_requests.sql`](supabase/migrations/20261207000015_fewer_requests.sql): reads the signed-in student in one database request instead of five, and lets later pages of a visit be counted without a Vercel function call. Safe to run while students are online: it only adds two functions. Until it runs, the website works as before
 16. [`20261209000016_science_tamil.sql`](supabase/migrations/20261209000016_science_tamil.sql): adds O/L Science (Tamil medium) with the same free chapters as Science (English medium), adds it to the Premium package, and gives it to students whose Premium is active now (same end date). Safe to run while students are online: it only adds and updates a few rows
+17. [`20261210000017_panda_rag.sql`](supabase/migrations/20261210000017_panda_rag.sql): the AI Panda's search index (see [AI Panda](#ai-panda))
+18. [`20261210000018_tamil.sql`](supabase/migrations/20261210000018_tamil.sql): adds O/L Tamil (Grade 10 and 11 with 18 chapters each, Grammar with 33 topics and Writing with 16 skills; the first 3 of each are free), adds it to the Premium package, gives it to students whose Premium is active now (same end date), and lets a Grade 10 or 11 unlock open Grammar and Writing. Safe to run while students are online: it only adds and updates a few rows and replaces one function. Run it before Tamil goes live, or Tamil progress isn't saved
 
 All files are safe to run more than once.
 
@@ -229,6 +231,23 @@ The past papers are © Department of Examinations, Sri Lanka. Check you have per
 
 To update: replace the JSON files and the images in `public/science/` (Tamil: `public/science/ta/`), then `npm run content`.
 
+### Tamil (language and literature)
+
+`content/tamil-ol/json/` holds the StudyBuddy Tamil package: 20 JSON files (`01_Tamil_Grammar_Notes.json` … `20_Tamil_Writing_Practice_and_Past_Papers.json`), all with the same record schema (`note`, `flashcard`, `quiz_question`, `past_paper_question`, `writing_guidance`, `writing_practice`, `summary_exercise`). `readTamilGrade()` in `scripts/build-content.mjs` turns them into ordinary chapters (Notes, Flashcards, Quiz, Past papers tabs):
+
+| Listed as | Chapters | From |
+|---|---|---|
+| Grade 10 | 1–9 textbook lessons (`G10-CH01`…), 10–18 literature lessons (`LIT01`–`LIT09`) | files 13–15, 05–08 |
+| Grade 11 | 1–9 textbook lessons (`G11-CH01`…), 10–18 literature lessons (`LIT10`–`LIT18`) | files 16–18, 09–12 |
+| Grammar (grade 20) | 33 topics `GR01`–`GR33`, for both grades | files 01–04 |
+| Writing (grade 21) | 16 skills `WS01`–`WS16`, for both grades | files 19–20 |
+
+Grammar and Writing are stored as grades 20 and 21 so they reuse every chapter page, lock and progress rule; the pages show their names ("Grammar · Topic 3"), never "Grade 20". An unlock of Grade 10 or 11 opens them too. Each lesson's past papers are the questions its `related_past_paper_ids` lists (Paper I MCQs in the MCQ practice, everything else under Structured). Short-answer and descriptive quiz items, and the writing practice tasks, are added to the end of the notes with their model answers. The essay bank in file 19 holds the same model answers as the past-paper essays, so it isn't shown twice. Tamil has no medium switch (`oneMedium`), and English-medium students see it too.
+
+Answers say where they come from: only 2022 has the official marking scheme; the others are labelled "StudyBuddy Suggested Answer". 2020 and 2021 aren't in the package, and 2024 Paper III Q1 (i)–(vi) couldn't be read. The past papers are © Department of Examinations, Sri Lanka.
+
+To update: replace the JSON files, then `npm run content`. The old markdown files in `content/tamil-ol/` aren't used.
+
 ### History pictures (picture questions)
 
 O/L History Part II, Q1 (b) shows two pictures with four short questions each. The site has a **Picture questions** section for both mediums: every past-paper picture 2016–2025 with answers, and every textbook picture (except maps, which have the interactive map) with the facts to remember, a gallery and a "name the picture" test. The same pictures also appear inside the History notes.
@@ -265,7 +284,7 @@ Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share lin
 
 **Switching it on** (once): run migration 9, then in **Admin → Settings**:
 
-1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
+1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English, plus Tamil), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
 2. **Bank details** (run migration 12 first): bank, account name, account number and branch. Only admins can see them. They fill in the payment message you copy on the Premium pages.
 3. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
 4. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.

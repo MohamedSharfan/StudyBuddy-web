@@ -37,7 +37,7 @@ function StructuredCard({ q, index }: { q: PastStructured; index: number }) {
       {open && (
         <div className="mt-4 space-y-4">
           <div className="rounded-2xl p-4 bg-card-2 border border-gold/50">
-            <p className="text-xs font-bold text-gold mb-1">Model answer</p>
+            <p className="text-xs font-bold text-gold mb-1">{q.answerLabel || "Model answer"}</p>
             <RichText text={q.answer} />
           </div>
           {q.explanation && (
@@ -48,7 +48,7 @@ function StructuredCard({ q, index }: { q: PastStructured; index: number }) {
           )}
           {q.guidance && (
             <div className="rounded-2xl p-4 bg-card-2 border border-gold">
-              <p className="text-xs font-bold text-gold mb-1">Marking guide</p>
+              <p className="text-xs font-bold text-gold mb-1">{q.guidanceLabel || "Marking guide"}</p>
               <RichText text={q.guidance} />
             </div>
           )}

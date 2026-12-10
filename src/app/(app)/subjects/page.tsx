@@ -4,7 +4,7 @@ import { FreeOffer } from "@/components/FreeOffer";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
-import { formulaNames, subjectGroups, subjectTotals } from "@/lib/catalog";
+import { formulaNames, schoolGrades, subjectGroups, subjectTotals } from "@/lib/catalog";
 import { AL_ENABLED, MEDIUMS } from "@/lib/config";
 import { AL_STREAMS, OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { getMedium } from "@/lib/prefs";
@@ -67,7 +67,7 @@ export default async function Subjects() {
                   <div className="flex-1 min-w-0">
                     <h2 className="text-lg sm:text-xl font-bold">{name}</h2>
                     <p className="text-sm text-muted">
-                      {s.level} · Grade {s.grades.map((g) => g.grade).join(" & ")}
+                      {s.level} · Grade {schoolGrades(s).join(" & ")}
                     </p>
                     <p className="text-sm text-muted mt-2">
                       {t.chapters} chapters · {t.quiz} quiz questions

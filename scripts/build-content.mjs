@@ -174,6 +174,27 @@ const SUBJECTS = [
       "Questions are from the Sri Lankan O/L Science Paper I (MCQ) and Paper II from 2016–2025, with answers from the official marking schemes. The papers © Department of Examinations, Sri Lanka.",
     relatedHeading: "Related questions in other chapters",
   },
+  // Tamil language & literature: the StudyBuddy JSON package (files 01–20), see readTamilGrade(). Grades 10 and 11
+  // have 18 chapters each; Grammar and Writing are listed as two more sections that cover both grades.
+  {
+    id: "tamil-ol",
+    dir: "tamil-ol/json",
+    layout: "tamil-json",
+    name: "Tamil",
+    nameLocal: "தமிழ் மொழியும் இலக்கியமும்",
+    level: "O/L",
+    streams: [],
+    icon: "languages",
+    medium: "Tamil",
+    tagline: "Grade 10 & 11 · Language and literature",
+    color: "#8B5CF6",
+    freeChapters: 3,
+    lang: "ta",
+    oneMedium: true,
+    pastPaperNote:
+      "Questions are from the Sri Lankan O/L Tamil Language and Literature papers I, II and III from 2016–2025 (2020 and 2021 are not included). Only the 2022 answers come from the official marking scheme; the other answers are StudyBuddy suggested answers and are labelled that way.",
+    relatedHeading: "தொடர்புடைய பிற வினாக்கள்",
+  },
 ];
 
 // Also drops the authoring note ("> Source: `…` (Tamil). English rendering.") under some titles.
@@ -1801,6 +1822,305 @@ function readScienceGrade(subject, grade, img) {
     });
 }
 
+// ── Tamil language & literature (JSON package, files 01–20) ──
+// Grades 10 and 11: chapters 1–9 are the textbook lessons (files 13–18), 10–18 the literature (Paper III) lessons
+// (files 05–12; anthology lessons 1–9 → Grade 10, 10–18 → Grade 11). Grammar (33 topics, files 01–04) and Writing
+// (16 skills, files 19–20) cover both grades: they are listed as two more "grades" with numbers TAMIL_SECTIONS gives.
+const TAMIL_SECTIONS = {
+  20: { id: "grammar", name: "Grammar", nameLocal: "இலக்கணம்", unit: "Topic", unitLocal: "பகுதி" },
+  21: { id: "writing", name: "Writing", nameLocal: "எழுத்துத் திறன்", unit: "Skill", unitLocal: "திறன்" },
+};
+const TAMIL_ANSWER_NOTE = {
+  official_marking_scheme: "Official Marking Scheme",
+  studybuddy_reconstructed: "StudyBuddy Suggested Answer",
+};
+
+function tamilPackage(dir) {
+  const files = fs.readdirSync(dir).filter((f) => /^\d\d_Tamil_.+\.json$/.test(f)).sort();
+  const records = [];
+  for (const f of files) records.push(...JSON.parse(read(path.join(dir, f))).records);
+  const of = (type) => records.filter((r) => r.record_type === type);
+  return {
+    notes: new Map([...of("note"), ...of("writing_guidance")].map((r) => [r.topic_id, r])),
+    cards: of("flashcard"),
+    quiz: of("quiz_question"),
+    papers: new Map(of("past_paper_question").map((r) => [r.id, r])),
+    practice: [...of("writing_practice"), ...of("summary_exercise")],
+  };
+}
+
+/** Text from the files, safe inside markdown: no stray list/heading markers or table pipes, line breaks kept. */
+const taText = (t) => String(t ?? "").trim();
+const taLi = (t) => `- ${taText(t).replace(/\n+/g, "\n  ")}`;
+const taCell = (t) => taText(t).replace(/\|/g, "\\|").replace(/\n+/g, " ");
+const taList = (items) => (items || []).filter((x) => taText(x)).map(taLi).join("\n");
+const taSteps = (items) => (items || []).filter((x) => taText(x)).map((x, i) => `${i + 1}. ${taText(x).replace(/\n+/g, "\n   ")}`).join("\n");
+const taQuote = (icon, label, body) => {
+  const lines = taText(body).split("\n");
+  return [`> ${icon} **${label}**`, ">", ...lines.map((l) => `> ${l}`)].join("\n");
+};
+const taQuoteList = (icon, label, items) => {
+  const list = (items || []).filter((x) => taText(x));
+  if (!list.length) return "";
+  return [`> ${icon} **${label}**`, ">", ...list.map((x) => `> - ${taText(x).replace(/\n+/g, " ")}`)].join("\n");
+};
+/** Sub-parts written on one line ("(அ) … (ஆ) …") each start a new line. */
+const taParts = (t) => taText(t).replace(/[ \t]+(?=\((?:அ|ஆ|இ|ஈ|உ|ஊ|எ|ஏ)\)\s)/g, "\n");
+/** Poems are written with " / " between lines in the files. */
+const taPassage = (p) => taText(p).replace(/\s+\/\s+/g, "\n");
+
+function taSection(title, body) {
+  const b = taText(body);
+  return b ? `## ${title}\n\n${b}` : "";
+}
+
+function taVocabulary(items) {
+  if (!items?.length) return "";
+  return ["| சொல் | பொருள் |", "|---|---|", ...items.map((v) => `| ${taCell(v.term)} | ${taCell(v.meaning)} |`)].join("\n");
+}
+
+function taTryYourself(items) {
+  return (items || [])
+    .map((q, i) => `**${i + 1}. ${taText(q.question).replace(/\*/g, "")}**\n\nவிடை: ${taText(q.answer)}`)
+    .join("\n\n");
+}
+
+/** Short-answer and descriptive quiz items: shown in the notes with their model answers. */
+function taWritten(items) {
+  return items
+    .map((q, i) => {
+      const parts = [`### ${i + 1}. ${taText(q.question).replace(/\n+/g, " ")}`];
+      if (q.model_answer) parts.push(`**மாதிரி விடை** (${q.answer_label || "StudyBuddy Suggested Answer"})\n\n${taParts(q.model_answer).replace(/\n/g, "\n\n")}`);
+      if (q.essential_points?.length) parts.push(`**விடையில் இருக்க வேண்டியவை**\n\n${taList(q.essential_points)}`);
+      if (q.marking_guidance) parts.push(`**புள்ளி வழங்கல்** (${q.marking_label || "Suggested Marking Guidance"}): ${taText(q.marking_guidance)}`);
+      return parts.join("\n\n");
+    })
+    .join("\n\n");
+}
+
+/** Writing practice tasks (not past-paper questions) and summary exercises for one skill. */
+function taPractice(items) {
+  return items
+    .map((p, i) => {
+      if (p.record_type === "summary_exercise")
+        return [
+          `### ${i + 1}. ${taText(p.instruction)}`,
+          taText(p.passage),
+          `**மாதிரிச் சுருக்கம்**${p.model_summary_word_count ? ` (${p.model_summary_word_count} சொற்கள்)` : ""}\n\n${taText(p.model_summary)}`,
+          p.key_points?.length ? `**முக்கிய கருத்துகள்**\n\n${taList(p.key_points)}` : "",
+          p.marking_guidance ? `**புள்ளி வழங்கல்:** ${taText(p.marking_guidance)}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+      return [
+        `### ${i + 1}. ${taText(p.prompt).replace(/\n+/g, " ")}`,
+        p.word_limit ? `**சொல் எல்லை:** ${taText(p.word_limit)}` : "",
+        p.guidance_points?.length ? `**கவனிக்க வேண்டியவை**\n\n${taList(p.guidance_points)}` : "",
+        p.marking_guidance ? `**புள்ளி வழங்கல்:** ${taText(p.marking_guidance)}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+    })
+    .join("\n\n");
+}
+
+/** The notes of one lesson, topic or skill as markdown, in the order a student revises it. */
+function tamilNotesBody(rec, written, practice) {
+  const c = rec.content || {};
+  const facts = [
+    ["ஆசிரியர்", c.author],
+    ["மூலம்", c.source],
+    ["வகை", c.genre || rec.genre],
+  ].filter(([, v]) => taText(v));
+  const textbook = (rec.textbook_chapters || []).map((t) => t.title).filter(Boolean);
+  return [
+    facts.length ? facts.map(([k, v]) => `**${k}:** ${taText(v)}`).join("  \n") : "",
+    taSection("விளக்கம்", c.explanation),
+    c.exam_principle ? taQuote("🎓", "தேர்வு நோக்கு", c.exam_principle) : "",
+    taSection("பின்னணி", c.background),
+    taSection("பாடச் சுருக்கம்", c.summary),
+    taSection("முக்கிய கருத்துகள்", taList(c.key_points)),
+    taSection("கருப்பொருள்கள்", taList(c.themes)),
+    c.subtopics?.length ? `## உப தலைப்புகள்\n\n${c.subtopics.map((s) => `### ${taText(s.subtopic)}\n\n${taText(s.explanation)}`).join("\n\n")}` : "",
+    taSection("படிமுறை விளக்கம்", taSteps(c.step_by_step_explanation)),
+    taSection("அமைப்பு", taSteps(c.structure)),
+    c.key_passages?.length
+      ? `## முக்கிய பகுதிகள்\n\n${c.key_passages.map((k) => `${taQuote("📖", "பாடப் பகுதி", taPassage(k.quote))}\n\n${taText(k.explanation)}`).join("\n\n")}`
+      : "",
+    taSection("கதைமாந்தர்", (c.characters || []).map((x) => taLi(`**${taText(x.name)}** — ${taText(x.description)}`)).join("\n")),
+    taSection("இலக்கிய நயங்கள்", (c.literary_features || []).map((x) => taLi(`**${taText(x.feature)}** — ${taText(x.example)}`)).join("\n")),
+    c.examples?.length
+      ? `## உதாரணங்கள்\n\n${c.examples
+          .map((e) => (e.label ? `### ${taText(e.label)}\n\n${taText(e.example)}` : taLi(`**${taText(e.example)}** — ${taText(e.explanation)}`)))
+          .join(c.examples[0]?.label ? "\n\n" : "\n")}`
+      : "",
+    taSection("முக்கிய சொற்கள்", taVocabulary(c.important_vocabulary)),
+    taQuoteList("⚠️", "பொதுவான தவறுகள்", c.common_mistakes),
+    taQuoteList("📝", "தேர்வுக் குறிப்புகள்", c.exam_tips),
+    taQuoteList("📌", "நினைவில் கொள்க", c.remember),
+    c.did_you_know ? taQuote("💡", "உங்களுக்குத் தெரியுமா?", c.did_you_know) : "",
+    taSection("விரைவு மீட்டல்", taList(c.quick_revision)),
+    taSection("நீங்களே முயலுங்கள்", taTryYourself(c.try_yourself)),
+    written.length ? taSection("எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", taWritten(written)) : "",
+    practice.length ? taSection("எழுத்துப் பயிற்சிகள்", `${taText(practice[0].label || "StudyBuddy Practice Task (not a past-paper question)")}\n\n${taPractice(practice)}`) : "",
+    textbook.length ? `> 📌 **பாடநூலில்:** ${textbook.join(" · ")}` : "",
+    rec.past_paper_note ? `> 📝 **கடந்தகால வினாக்கள்:** ${taText(rec.past_paper_note)}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function tamilNotes(rec, written, practice) {
+  const body = tamilNotesBody(rec, written, practice);
+  const headings = [];
+  for (const l of body.split("\n")) {
+    const m = l.match(/^(##|###)\s+(.*)/);
+    if (m) headings.push({ depth: m[1].length, text: plain(m[2]) });
+  }
+  const c = rec.content || {};
+  const objectives = (c.themes?.length ? c.themes : c.key_points?.length ? c.key_points : c.quick_revision?.length ? c.quick_revision : c.structure || c.remember || [])
+    .slice(0, 6)
+    .map((x) => plain(taText(x)));
+  return { title: rec.title, body, objectives, headings, minutes: minutesOf(body) };
+}
+
+const taOption = (o) => ({ key: String(o.option), text: taText(o.text) });
+const taIsMcq = (q) => Array.isArray(q.options) && q.options.length > 0 && q.correct_answer && typeof q.correct_answer === "object";
+
+function tamilQuiz(q) {
+  return {
+    prompt: taText(q.question),
+    options: q.options.map(taOption),
+    answer: String(q.correct_answer.option),
+    explanation: taText(q.explanation),
+    difficulty: q.difficulty || "",
+  };
+}
+
+const TAMIL_PAPER_ORDER = { "Paper I": 1, "Paper II": 2, "Paper III": 3 };
+const taPaperSort = (a, b) =>
+  a.year - b.year ||
+  (TAMIL_PAPER_ORDER[a.paper] ?? 9) - (TAMIL_PAPER_ORDER[b.paper] ?? 9) ||
+  (a.question_number ?? 0) - (b.question_number ?? 0) ||
+  String(a.subpart ?? "").localeCompare(String(b.subpart ?? ""), "en", { numeric: true });
+const taReview = (q) => (q.needs_educator_review ? "Answer to be confirmed: some teachers may accept another answer." : "");
+
+function tamilPaperQuestion(q) {
+  const lines = [];
+  if (q.section_instruction) lines.push(taText(q.section_instruction));
+  if (q.passage) lines.push(taPassage(q.passage));
+  lines.push(taParts(q.question_text));
+  return lines;
+}
+
+function tamilPaperMcq(q) {
+  const right = q.options.find((o) => o.option === q.correct_answer.option);
+  const label = q.answer_label || TAMIL_ANSWER_NOTE[q.answer_source] || "";
+  return {
+    prompt: tamilPaperQuestion(q).join("\n\n"),
+    options: q.options.map(taOption),
+    answer: String(q.correct_answer.option),
+    explanation: [taText(q.explanation), label && `(${label})`, taReview(q)].filter(Boolean).join(" "),
+    difficulty: "",
+    year: q.year,
+    yearLabel: String(q.year),
+    reference: `${q.paper} · ${q.display_number}`,
+    answerText: right ? taText(right.text) : "",
+    status: label,
+    alsoRelevant: "",
+    verification: taReview(q),
+  };
+}
+
+function tamilPaperStructured(q) {
+  const [first, ...rest] = tamilPaperQuestion(q);
+  const question = q.section_instruction ? [`**${first}**`, ...rest].join("\n\n") : [first, ...rest].join("\n\n");
+  const correct = typeof q.correct_answer === "string" ? q.correct_answer : q.correct_answer?.text;
+  const guidance = [
+    ...(q.key_marking_points || []).map((p) => `• ${taText(p)}`),
+    q.partial_credit ? taText(q.partial_credit) : "",
+    q.alternative_answers?.length ? `ஏற்கப்படும் பிற விடைகள்: ${q.alternative_answers.map(taText).join("; ")}` : "",
+    taReview(q),
+  ].filter(Boolean);
+  return {
+    heading: `${q.year} · ${q.paper} · ${q.display_number}`,
+    year: q.year,
+    question,
+    reference: `${q.paper} · ${q.display_number}`,
+    marks: q.marks ? `${q.marks} ${q.marks === 1 ? "mark" : "marks"}` : "",
+    answer: taParts(q.model_answer || correct || ""),
+    explanation: taText(q.explanation),
+    guidance: guidance.join("\n"),
+    status: q.answer_label || "",
+    verification: taReview(q),
+    alsoRelevant: "",
+    answerLabel: q.answer_label || TAMIL_ANSWER_NOTE[q.answer_source] || "",
+    guidanceLabel: q.marking_label || "",
+  };
+}
+
+/** How often each year's papers asked about this lesson, by paper. */
+function tamilPattern(list) {
+  if (!list.length) return "";
+  const years = [...new Set(list.map((q) => q.year))].sort();
+  const papers = ["Paper I", "Paper II", "Paper III"].filter((p) => list.some((q) => q.paper === p));
+  const n = (y, p) => list.filter((q) => q.year === y && q.paper === p).length || "—";
+  return [
+    "## தேர்வில் இப்பகுதி",
+    "",
+    `| ஆண்டு | ${papers.map((p) => p.replace("Paper", "வினாத்தாள்")).join(" | ")} |`,
+    `|---|${papers.map(() => "---").join("|")}|`,
+    ...years.map((y) => `| ${y} | ${papers.map((p) => n(y, p)).join(" | ")} |`),
+    "",
+    "2020, 2021 ஆண்டு வினாத்தாள்கள் சேர்க்கப்படவில்லை. 2022 விடைகள் மட்டுமே அதிகாரபூர்வ புள்ளி வழங்கல் திட்டத்திலிருந்து பெறப்பட்டவை; ஏனையவை StudyBuddy பரிந்துரைக்கும் விடைகள்.",
+  ].join("\n");
+}
+
+function tamilPastPapers(pkg, ids) {
+  const list = [...new Set(ids || [])].map((id) => pkg.papers.get(id)).filter(Boolean).sort(taPaperSort);
+  const years = {};
+  for (const q of list) years[q.year] = (years[q.year] || 0) + 1;
+  return {
+    mcq: list.filter(taIsMcq).map(tamilPaperMcq),
+    structured: list.filter((q) => !taIsMcq(q)).map(tamilPaperStructured),
+    related: "",
+    pattern: tamilPattern(list),
+    years,
+  };
+}
+
+/** The topic ids of one grade (or section), in chapter order. */
+function tamilTopicIds(grade) {
+  const two = (n) => String(n).padStart(2, "0");
+  if (grade === 10 || grade === 11) {
+    const lessons = Array.from({ length: 9 }, (_, i) => `G${grade}-CH${two(i + 1)}`);
+    const lit = Array.from({ length: 9 }, (_, i) => `LIT${two(i + 1 + (grade === 11 ? 9 : 0))}`);
+    return [...lessons, ...lit];
+  }
+  if (grade === 20) return Array.from({ length: 33 }, (_, i) => `GR${two(i + 1)}`);
+  if (grade === 21) return Array.from({ length: 16 }, (_, i) => `WS${two(i + 1)}`);
+  return [];
+}
+
+function readTamilGrade(pkg, grade) {
+  return tamilTopicIds(grade)
+    .map((topicId, i) => {
+      const rec = pkg.notes.get(topicId);
+      if (!rec) return null;
+      const quizItems = pkg.quiz.filter((q) => q.topic_reference?.topic_id === topicId);
+      const written = quizItems.filter((q) => !taIsMcq(q));
+      const practice = pkg.practice.filter((p) => p.topic_id === topicId);
+      return {
+        number: i + 1,
+        notes: tamilNotes(rec, written, practice),
+        flashcards: pkg.cards.filter((c) => c.topic_id === topicId).map((c) => ({ front: taText(c.front), back: taText(c.back) })),
+        quiz: quizItems.filter(taIsMcq).map(tamilQuiz),
+        pastPapers: tamilPastPapers(pkg, rec.related_past_paper_ids),
+      };
+    })
+    .filter(Boolean);
+}
+
 const SCIENCE_PATHWAYS = [
   {
     id: "foundation",
@@ -1833,8 +2153,12 @@ function build() {
     const mathsJson = layout === "maths-json" || layout === "maths-json-ta";
     const tamilMaths = layout === "maths-json-ta";
     const science = layout === "science-json";
+    const tamil = layout === "tamil-json";
+    const tamilPkg = tamil ? tamilPackage(dir) : null;
     const sciImages = science ? scienceImages({ ...subject, dir: dirName }) : null;
-    const grades = science
+    const grades = tamil
+      ? ["10", "11", ...Object.keys(TAMIL_SECTIONS)]
+      : science
       ? scienceGrades({ ...subject, dir: dirName }).map(String)
       : fs
       .readdirSync(dir)
@@ -1858,7 +2182,9 @@ function build() {
       const grade = Number(g.match(/\d+/)[0]);
       const chapters = [];
       let units;
-      if (science) {
+      if (tamil) {
+        units = readTamilGrade(tamilPkg, grade);
+      } else if (science) {
         units = readScienceGrade({ ...subject, dir: dirName }, grade, sciImages);
       } else if (mathsJson) {
         units = (tamilMaths ? readMathsGradeTa : readMathsGrade)({ ...subject, dir: dirName }, grade);
@@ -1928,7 +2254,7 @@ function build() {
         totals.mcq += counts.mcq;
         totals.structured += counts.structured;
       }
-      subjectEntry.grades.push({ grade, chapters });
+      subjectEntry.grades.push({ grade, chapters, ...(tamil && TAMIL_SECTIONS[grade] ? { section: TAMIL_SECTIONS[grade] } : {}) });
     }
     catalog.subjects.push(subjectEntry);
     if (Object.keys(guides).length) fs.writeFileSync(path.join(OUT_GUIDES, `${subject.id}.json`), JSON.stringify(guides));

@@ -29,7 +29,7 @@ export const DEFAULT_PACKAGE: PremiumPackage = {
   code: "premium-2026",
   name: "StudyBuddy Premium",
   price: 500,
-  subjects: ["history-ol", "history-ol-en", "maths-ol", "maths-ol-en", "science-ol", "science-ol-en"],
+  subjects: ["history-ol", "history-ol-en", "maths-ol", "maths-ol-en", "science-ol", "science-ol-en", "tamil-ol"],
   grades: [10, 11],
   expires_on: null,
   promo_start: null,

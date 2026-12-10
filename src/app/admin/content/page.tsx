@@ -4,7 +4,7 @@ import Link from "@/components/ui/Link";
 import { ExternalLink } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 import { Badge, Card, fmt, PageHeader, SegmentedLinks, StatCard } from "@/components/admin/ui";
-import { catalog, chapterHref, getSubject, subjectTotals } from "@/lib/catalog";
+import { catalog, chapterHref, getSubject, gradeName, subjectTotals } from "@/lib/catalog";
 import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
 import { getSettings } from "@/lib/settings";
 
@@ -69,7 +69,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
         </div>
 
         {subject.grades.map((g) => (
-          <Card key={g.grade} title={`Grade ${g.grade}`} description={`${g.chapters.length} chapters`} bodyClassName="mt-3">
+          <Card key={g.grade} title={gradeName(subject, g.grade)} description={`${g.chapters.length} chapters`} bodyClassName="mt-3">
             <div className="hidden overflow-x-auto border-t border-a-border md:block">
               <table className="a-table">
                 <thead>
