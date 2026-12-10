@@ -78,7 +78,8 @@ export default async function Subjects() {
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Mediums">
-                  {MEDIUMS.map((m) => {
+                  {/* Tamil (the language) is only taught in the Tamil medium: no "English · soon" chip for it. */}
+                  {MEDIUMS.filter((m) => !s.oneMedium || versions.some((v) => v.medium === m.name)).map((m) => {
                     const has = versions.some((v) => v.medium === m.name);
                     return (
                       <span key={m.code} className={`chip !text-xs ${has ? "!text-white" : "!text-faint !border-dashed"}`}>

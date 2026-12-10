@@ -176,6 +176,7 @@ const SUBJECTS = [
   },
   // Tamil language & literature: the StudyBuddy JSON package (files 01–20), see readTamilGrade(). Grades 10 and 11
   // have 18 chapters each; Grammar and Writing are listed as two more sections that cover both grades.
+  // Tamil medium only: there is no English-medium Tamil, so the subject page has no medium switch (oneMedium).
   {
     id: "tamil-ol",
     dir: "tamil-ol/json",
@@ -184,9 +185,9 @@ const SUBJECTS = [
     nameLocal: "தமிழ் மொழியும் இலக்கியமும்",
     level: "O/L",
     streams: [],
-    icon: "languages",
+    icon: "tamil",
     medium: "Tamil",
-    tagline: "Grade 10 & 11 · Language and literature",
+    tagline: "Grade 10 & 11 · Tamil medium",
     color: "#8B5CF6",
     freeChapters: 3,
     lang: "ta",
