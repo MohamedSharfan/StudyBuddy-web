@@ -94,7 +94,7 @@ function ExamDialog({ phase, onClose }: { phase: ExamPhase; onClose: () => void 
     document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", key);
-    box.current?.focus();
+    box.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", key);
@@ -114,7 +114,7 @@ function ExamDialog({ phase, onClose }: { phase: ExamPhase; onClose: () => void 
         tabIndex={-1}
         lang="en"
         style={{ outline: "none" }}
-        className="relative w-full sm:max-w-[520px] max-h-[94dvh] overflow-y-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] border border-lilac/20 bg-bg-2 shadow-2xl"
+        className="relative w-full sm:max-w-[520px] max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[24px] sm:rounded-[28px] border border-lilac/20 bg-bg-2 shadow-2xl"
       >
         <button
           type="button"

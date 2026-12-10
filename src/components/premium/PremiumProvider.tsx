@@ -21,7 +21,9 @@ function PremiumModal({ offer, onClose }: { offer: OfferData; onClose: () => voi
     document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", key);
-    ref.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    // Focus the Unlock button without scrolling to it: the pop-up opens at the top (title and price first).
+    ref.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
+    if (ref.current) ref.current.scrollTop = 0;
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", key);
@@ -35,7 +37,7 @@ function PremiumModal({ offer, onClose }: { offer: OfferData; onClose: () => voi
         role="dialog"
         aria-modal="true"
         aria-labelledby="premium-title"
-        className="relative w-full sm:max-w-[460px] max-h-[94dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] border border-line bg-bg-2 shadow-2xl"
+        className="relative w-full sm:max-w-[460px] max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[24px] sm:rounded-[28px] border border-line bg-bg-2 shadow-2xl"
       >
         <button
           type="button"
@@ -45,7 +47,7 @@ function PremiumModal({ offer, onClose }: { offer: OfferData; onClose: () => voi
         >
           <X size={20} />
         </button>
-        <PremiumOffer offer={offer} onFree={onClose} />
+        <PremiumOffer offer={offer} onFree={onClose} popup />
       </div>
     </div>
   );
