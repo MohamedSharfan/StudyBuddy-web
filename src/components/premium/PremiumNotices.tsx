@@ -11,7 +11,7 @@ const seenKey = (kind: string, ref: string) => `sb-premium-${kind}-${ref}`;
  * Shown once per purchase: the welcome when Premium has been activated, and the thank-you when it has ended.
  * Progress, coins and badges stay; only the premium chapters lock again.
  */
-export function PremiumNotices({ purchase }: { purchase: PurchaseStatus | null }) {
+export function PremiumNotices({ purchase, subjects }: { purchase: PurchaseStatus | null; subjects: string }) {
   const [show, setShow] = useState<"welcome" | "ended" | null>(null);
   const state = premiumState(purchase);
   const ref = purchase?.reference ?? "";
@@ -54,7 +54,7 @@ export function PremiumNotices({ purchase }: { purchase: PurchaseStatus | null }
               Welcome to StudyBuddy Premium! 🎉
             </h2>
             <p className="mt-3">Your premium access has been activated successfully.</p>
-            <p className="text-muted mt-2">You now have complete access to History, Mathematics and Science.</p>
+            <p className="text-muted mt-2">You now have complete access to {subjects || "History, Mathematics, Science and Tamil"}.</p>
             <p className="text-muted mt-2">Start learning, keep practising and prepare for your exams with confidence.</p>
             {lastDay(purchase?.expires_at) && <p className="text-sm text-gold font-semibold mt-3">Access until {lastDay(purchase?.expires_at)}</p>}
             <Link href="/subjects" onClick={close} className="btn btn-gold w-full mt-6">

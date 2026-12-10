@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { getSubject, schoolGrades } from "./catalog";
 import { AL_ENABLED } from "./config";
 import { DEFAULT_FREE_CHAPTERS, type PurchaseStatus } from "./premium";
 import { getSettings } from "./settings";
@@ -168,7 +169,10 @@ export async function subjectAccess(viewer: Viewer | null, subjectId: string): P
   const free = settings.freeChapters[subjectId] ?? DEFAULT_FREE_CHAPTERS;
   if (viewer?.isAdmin) return { all: true, free, grades: null, premium: true };
   const unlock = viewer?.unlocks.find((u) => u.subject_id === subjectId);
-  return { all: Boolean(unlock && !unlock.grades), free, grades: unlock?.grades ?? null, premium: true };
+  // Premium unlocks list the grades they cover ([10, 11]); one that covers every grade of the subject opens all of it.
+  const grades = getSubject(subjectId) ? schoolGrades(getSubject(subjectId)!) : [];
+  const every = Boolean(unlock?.grades && grades.length && grades.every((g) => unlock.grades!.includes(g)));
+  return { all: Boolean(unlock && (!unlock.grades || every)), free, grades: unlock?.grades ?? null, premium: true };
 }
 
 export function completionSet(viewer: Viewer | null) {

@@ -74,7 +74,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">
-              {subject.level} · Grade 10 &amp; 11 · {subject.medium} medium
+              {subject.level} · Grade 10 &amp; 11 · {subject.oneMedium ? "Language and literature" : `${subject.medium} medium`}
             </p>
             <h1 className="display text-3xl font-bold mt-1">
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
@@ -150,29 +150,6 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           </div>
         )}
 
-        {sections.length > 0 && !section && (
-          <div className="grid sm:grid-cols-2 gap-3 mt-4">
-            {sections.map((x) => {
-              const I = x.id === "writing" ? PenLine : Languages;
-              return (
-                <Link key={x.grade} href={`/subjects/${subject.id}?grade=${x.grade}`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4">
-                  <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-gold text-bg">
-                    <I size={22} />
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-bold">
-                      {x.nameLocal} · {x.name}
-                    </span>
-                    <span className="block text-sm text-muted">
-                      {x.count} {x.unit.toLowerCase()}s · Grade 10 &amp; 11
-                    </span>
-                  </span>
-                  <ChevronRight size={20} className="text-gold flex-none" />
-                </Link>
-              );
-            })}
-          </div>
-        )}
 
         <FreeOffer className="mt-4" />
 
@@ -239,7 +216,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         <p className="text-muted mt-4 mb-3 text-sm">
           {tracked ? `${gradeDone} of ${items.length} ${unit} done` : `${items.length} ${unit} · tap ${section ? `a ${section.unit.toLowerCase()}` : "a chapter"} to start`}
         </p>
-        <ChapterList items={items} showProgress={tracked} />
+        <ChapterList items={items} showProgress={tracked} unit={section?.unit} />
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-24">
