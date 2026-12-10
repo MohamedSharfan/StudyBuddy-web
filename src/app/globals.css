@@ -493,6 +493,11 @@ select.input {
   background: linear-gradient(var(--tone-green), var(--tone-green)), var(--p-box);
   --p-accent: var(--ink-green);
 }
+/* The notes' reading font (Inter), for longer text elsewhere: quiz explanations, long flashcard answers */
+.read-font {
+  font-family: var(--font-read), var(--font-tamil), system-ui, sans-serif;
+}
+
 /* ── Notes page (NoteReader) ── */
 /* Notes are read in Inter, a font drawn for screens: open letters that stay clear at phone sizes, and a bold that
    stands out without shouting. Tamil comes from Noto Sans Tamil; headings keep the app's display font. */
