@@ -23,6 +23,8 @@ type Msg = {
   status?: Stage;
   /** Questions this student has left today, sent when only a few are left. */
   remaining?: number | null;
+  /** A hint and the first step of a sum, not the full working (the student can ask for it). */
+  hint?: boolean;
 };
 
 type Stage = "read" | "notes" | "check" | "web" | "write";
@@ -43,6 +45,31 @@ const SUGGESTIONS = [
   { icon: "📝", text: "Give me 3 quick questions on my chapter" },
 ];
 const TAMIL = /[஀-௿]/;
+
+/** Starter questions when Panda is opened on a lesson page. The server tells Panda which lesson "this chapter" is. */
+const CHAPTER_STARTERS = {
+  en: [
+    { icon: "📖", text: "Explain the main ideas of this chapter" },
+    { icon: "🎯", text: "Quiz me on this chapter" },
+    { icon: "📝", text: "Give me past-paper questions from this chapter" },
+    { icon: "🔑", text: "What are the key terms I must know in this chapter?" },
+  ],
+  ta: [
+    { icon: "📖", text: "இந்த அத்தியாயத்தின் முக்கிய கருத்துகளை விளக்குங்கள்" },
+    { icon: "🎯", text: "இந்த அத்தியாயத்தில் எனக்கு வினாடி வினா நடத்துங்கள்" },
+    { icon: "📝", text: "இந்த அத்தியாயத்திலிருந்து கடந்தகால வினாக்களைத் தாருங்கள்" },
+    { icon: "🔑", text: "இந்த அத்தியாயத்தில் நான் அறிய வேண்டிய முக்கிய சொற்கள் எவை?" },
+  ],
+};
+
+/** One-tap follow-ups under Panda's latest answer, in the language the student is using. */
+const FOLLOW_UPS = {
+  en: { full: "Show me the full working", simpler: "Explain it more simply", example: "Give me an example", quiz: "Quiz me on this", other: "தமிழில் விளக்குங்கள்" },
+  ta: { full: "முழு விடையையும் படிமுறைகளுடன் காட்டுங்கள்", simpler: "இன்னும் எளிமையாக விளக்குங்கள்", example: "ஒரு உதாரணம் தாருங்கள்", quiz: "இதில் எனக்கு வினாடி வினா நடத்துங்கள்", other: "Explain in English" },
+};
+
+/** English-medium subjects' ids end in "-en"; the others are taught in Tamil. */
+const chapterLang = (chapterId: string) => (/-en-\d+-\d+$/.test(chapterId) ? "en" : "ta");
 
 /** Phones get the chat full screen, with the on-screen keyboard to think about. */
 const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
@@ -194,7 +221,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
 
   const update = (i: number, patch: Partial<Msg>) => setMessages((all) => all.map((m, j) => (j === i ? { ...m, ...patch } : m)));
 
-  const send = async (text: string, base: Msg[] = messages, fresh = false) => {
+  /** `full`: the student asked for the full working of a sum Panda gave a hint for. */
+  const send = async (text: string, base: Msg[] = messages, fresh = false, full = false) => {
     const q = text.trim();
     if (!q || busy) return;
     // on phones, put the keyboard away so the answer can be read
@@ -212,7 +240,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       const res = await fetch("/api/panda", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId, fresh }),
+        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId, fresh, full }),
         signal: abort.current.signal,
       });
       if (!res.ok || !res.body) {
@@ -234,7 +262,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
           const ev = JSON.parse(raw);
           if (ev.type === "status") {
             if (ev.stage in STAGE_TEXT) update(index, { status: ev.stage });
-          } else if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError, remaining: ev.remaining ?? null });
+          } else if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError, remaining: ev.remaining ?? null, hint: ev.hint === true });
           else if (ev.type === "text") {
             acc += ev.text;
             update(index, { content: acc });
@@ -362,6 +390,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       ? "bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-[5.25rem]"
       : "bottom-[max(1.25rem,env(safe-area-inset-bottom))]";
   const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
+  const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
   const status = rec === "recording" ? "Listening…" : rec === "transcribing" ? "Writing down what you said…" : busy ? "Thinking…" : "Online";
 
   return createPortal(
@@ -445,9 +474,10 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                   <div className="my-auto flex flex-col items-center text-center">
                     <PandaAvatar size={84} className="shadow-[0_0_60px_rgba(168,85,247,.45)]" />
                     <h2 className="display mt-4 text-2xl font-bold">Hi {firstName}! What can I help with?</h2>
+                    {chapterId && <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-neon">About this lesson</p>}
                     <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, or tap the mic and just say it.</p>
                     <div className={`mt-6 grid w-full gap-2 ${wide ? "sm:grid-cols-2" : ""} grid-cols-1 min-[380px]:grid-cols-2`} lang="ta">
-                      {SUGGESTIONS.map((s) => (
+                      {(chapterId ? CHAPTER_STARTERS[chapterLang(chapterId)] : SUGGESTIONS).map((s) => (
                         <button
                           key={s.text}
                           onClick={() => send(s.text)}
@@ -458,6 +488,9 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                         </button>
                       ))}
                     </div>
+                    <p className="mt-5 max-w-[400px] text-[0.7rem] leading-relaxed text-muted">
+                      🔒 To answer, your questions, voice recordings and photos are sent to AI services (Google Gemini, Groq and Tavily web search). Don&apos;t share your name, phone number or other personal details with Panda.
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-6">
@@ -517,6 +550,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                                 {m.web && <span className="ml-1 text-[0.7rem]">Not fully in the notes, so I checked the web</span>}
                               </div>
                             )}
+                            {m.content && !m.error && i === lastAssistant && !busy && <FollowUps hint={m.hint} tamil={TAMIL.test(lastQuestion)} onPick={(text, full) => send(text, messages, false, full)} />}
                           </div>
                         </div>
                       ),
@@ -583,6 +617,33 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       )}
     </>,
     document.body,
+  );
+}
+
+/** One-tap follow-ups under the latest answer: the full working after a hint, then simpler, an example, a quiz, the other language. */
+function FollowUps({ hint, tamil, onPick }: { hint?: boolean; tamil: boolean; onPick: (text: string, full: boolean) => void }) {
+  const t = FOLLOW_UPS[tamil ? "ta" : "en"];
+  const chips: { text: string; full?: boolean; primary?: boolean }[] = [
+    ...(hint ? [{ text: t.full, full: true, primary: true }] : []),
+    { text: t.simpler },
+    { text: t.example },
+    { text: t.quiz },
+    { text: t.other },
+  ];
+  return (
+    <div className="mt-2 flex flex-wrap gap-1.5" lang="ta">
+      {chips.map((c) => (
+        <button
+          key={c.text}
+          onClick={() => onPick(c.text, c.full === true)}
+          className={`rounded-full border px-3 py-1 text-[0.78rem] transition-colors ${
+            c.primary ? "border-neon/70 bg-neon/10 text-white hover:bg-neon/20" : "border-line text-white/80 hover:border-neon/60 hover:bg-white/[.05]"
+          }`}
+        >
+          {c.text}
+        </button>
+      ))}
+    </div>
   );
 }
 

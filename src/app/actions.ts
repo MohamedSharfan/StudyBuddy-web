@@ -1,6 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { createClient as createAnonClient } from "@supabase/supabase-js";
+import { PANDA_BETA_KEY, parseStudentCodes } from "@/lib/panda/access";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 import { cookies } from "next/headers";
 import { parseChapterId } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
@@ -273,7 +276,17 @@ export async function adminSavePandaSettings(_: FormState, form: FormData): Prom
   try {
     const supabase = await adminClient();
     const audience = String(form.get("audience") ?? "admins");
-    if (!["off", "admins", "students"].includes(audience)) return { error: "Pick who can use AI Panda." };
+    if (!["off", "admins", "beta", "students"].includes(audience)) return { error: "Pick who can use AI Panda." };
+    const betaCodes = parseStudentCodes(String(form.get("betaCodes") ?? ""));
+    if (betaCodes.length > 500) return { error: "Up to 500 beta students." };
+    if (betaCodes.length) {
+      const { data: found, error: findError } = await supabase.from("profiles").select("student_code").in("student_code", betaCodes);
+      if (findError) return { error: findError.message };
+      const known = new Set((found ?? []).map((p) => (p as { student_code: string }).student_code));
+      const unknown = betaCodes.filter((c) => !known.has(c));
+      if (unknown.length) return { error: `No student has ${unknown.length === 1 ? "this code" : "these codes"}: ${unknown.join(", ")}` };
+    }
+    if (audience === "beta" && !betaCodes.length) return { error: "Add the student codes of the beta students, or pick a different option." };
     const minSimilarity = Number(form.get("minSimilarity"));
     if (!Number.isFinite(minSimilarity) || minSimilarity < 0.3 || minSimilarity > 0.95) return { error: "The note match level must be between 0.30 and 0.95." };
     const studentDailyLimit = Number(form.get("studentDailyLimit"));
@@ -288,6 +301,20 @@ export async function adminSavePandaSettings(_: FormState, form: FormData): Prom
       updated_at: new Date().toISOString(),
     });
     if (error) return { error: error.message };
+    // Kept in its own row, which only admins (and the server) can read: see migration 20261210000020.
+    const { error: betaError } = await supabase
+      .from("site_settings")
+      .upsert({ key: PANDA_BETA_KEY, value: { codes: betaCodes }, updated_at: new Date().toISOString() });
+    if (betaError) return { error: betaError.message };
+    // The list must not be public: check that a visitor who isn't signed in can't read it (migration 20 hides it).
+    if (betaCodes.length && SUPABASE_URL && SUPABASE_ANON_KEY) {
+      const anon = createAnonClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+      const { data: visible } = await anon.from("site_settings").select("key").eq("key", PANDA_BETA_KEY).maybeSingle();
+      if (visible) {
+        await supabase.from("site_settings").upsert({ key: PANDA_BETA_KEY, value: { codes: [] }, updated_at: new Date().toISOString() });
+        return { error: "Run supabase/migrations/20261210000020_panda_beta.sql first, so the beta list isn't public. The other settings were saved." };
+      }
+    }
     return { ok: true, message: "AI Panda settings saved", at: Date.now() };
   } catch (e) {
     return { error: (e as Error).message };

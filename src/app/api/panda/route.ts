@@ -7,7 +7,7 @@ import { ANSWER_VERSION, findCachedAnswer, normalizeQuestion } from "@/lib/panda
 import { pandaDb } from "@/lib/panda/db";
 import { retrieve as keywordRetrieve } from "@/lib/panda/keyword";
 import { checkLimits } from "@/lib/panda/limits";
-import { buildMessages, buildSources, lockedNote, offTopicReply } from "@/lib/panda/prompt";
+import { buildMessages, buildSources, chapterName, lockedNote, offTopicReply } from "@/lib/panda/prompt";
 import { answerModels, chatStream, webSearch, type ChatMessage, type WebResult } from "@/lib/panda/providers";
 import { searchNotes, selectNotes, understand, type LockedChapter, type NoteChunk, type Understanding } from "@/lib/panda/search";
 
@@ -45,9 +45,10 @@ export async function POST(req: Request) {
 
   const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (!viewer) return new Response("Please sign in to chat with Panda.", { status: 401 });
-  if (!canUsePanda(viewer, settings)) return new Response("Not found", { status: 404 });
+  if (!(await canUsePanda(viewer, settings))) return new Response("Not found", { status: 404 });
 
-  let body: { messages?: ChatMessage[]; chapterId?: string; fresh?: boolean };
+  /** fresh: "Try again" (no reused answer). full: the student asked for the full working, so no hint-first. */
+  let body: { messages?: ChatMessage[]; chapterId?: string; fresh?: boolean; full?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -87,11 +88,17 @@ export async function POST(req: Request) {
   };
   const boost = body.chapterId && parseChapterId(body.chapterId) && canRead(body.chapterId) ? body.chapterId : null;
   const firstQuestion = history.length === 0;
+  /** The lesson open in the app, so "explain this chapter" means it. */
+  const lesson = (() => {
+    const p = boost && parseChapterId(boost);
+    const c = p && getChapterSummary(p.subjectId, p.grade, p.number);
+    return p && c ? `${chapterName({ subject_id: p.subjectId, grade: p.grade, chapter: p.number })} "${c.title}"` : null;
+  })();
 
   const id = crypto.randomUUID();
   const encoder = new TextEncoder();
   /** What Panda knows about the question; until it is understood (or if that fails), the question as asked. */
-  let u: Understanding = { lang: "en", standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, model: null };
+  let u: Understanding = { lang: "en", standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, homework: false, model: null };
   let cached: Awaited<ReturnType<typeof findCachedAnswer>> = null;
   let notes: NoteChunk[] = [];
   let topSimilarity: number | null = null;
@@ -100,6 +107,7 @@ export async function POST(req: Request) {
   let usedWeb = false;
   let locked: LockedChapter[] = [];
   let graded: string | null = null;
+  let hint = false;
   let answer = "";
   let model: string | null = null;
   let failure: string | null = null;
@@ -119,9 +127,10 @@ export async function POST(req: Request) {
       let a0 = Date.now();
       try {
         // 0. The same first question answered well recently: send that answer again.
-        if (firstQuestion && !body.fresh) {
+        const reuse = firstQuestion && !body.fresh;
+        if (reuse) {
           const s0 = Date.now();
-          cached = await findCachedAnswer(question, canRead).catch(() => null);
+          cached = await findCachedAnswer({ field: "q", value: normalizeQuestion(question), chapter: boost }, canRead).catch(() => null);
           lap("cache", s0);
         }
 
@@ -132,10 +141,18 @@ export async function POST(req: Request) {
         } else {
           // 1. Understand the question.
           let s0 = Date.now();
-          u = await understand(history, question);
+          u = await understand(history, question, lesson);
           lap("understand", s0);
 
-          if (!u.smalltalk && !u.offtopic) {
+          // The same question in other words, answered well recently: send that answer again (no search, no answer call).
+          if (reuse && !u.smalltalk && !u.offtopic && !u.practice) {
+            s0 = Date.now();
+            cached = await findCachedAnswer({ field: "qe", value: normalizeQuestion(u.search_en), chapter: boost, lang: u.lang }, canRead).catch(() => null);
+            lap("cache_similar", s0);
+            if (cached) notes = cached.chunks;
+          }
+
+          if (!cached && !u.smalltalk && !u.offtopic) {
             // 2. Search our notes.
             status("notes");
             s0 = Date.now();
@@ -191,7 +208,9 @@ export async function POST(req: Request) {
           }
         }
 
-        push({ type: "meta", id, sources: buildSources(notes, web, locked), web: usedWeb, webError, remaining });
+        // Hint first for "solve this for me", unless they asked for the full working.
+        hint = cached ? cached.hint : u.homework && !body.full && !u.offtopic;
+        push({ type: "meta", id, sources: buildSources(notes, web, locked), web: usedWeb, webError, remaining, hint });
 
         // 4. The answer.
         a0 = Date.now();
@@ -214,6 +233,8 @@ export async function POST(req: Request) {
             web,
             webNote: webError ? `Web search wasn't available (${webError}). Use the notes you have, or teach it yourself as the rules above say.` : null,
             lockedNote: lockedNote(locked),
+            lesson,
+            hint,
           });
           for await (const ev of chatStream(answerModels(), messages, req.signal)) {
             if ("ref" in ev) model = `${ev.ref.provider}:${ev.ref.model}`;
@@ -251,6 +272,11 @@ export async function POST(req: Request) {
               keywords: u.keywords,
               subject: u.subject,
               practice: u.practice,
+              homework: u.homework,
+              hint,
+              chapter: boost,
+              // the question's clear English form, for reusing this answer for the same question in other words
+              qe: firstQuestion && !u.offtopic && !u.smalltalk ? normalizeQuestion(u.search_en) : null,
               smalltalk: u.smalltalk,
               offtopic: u.offtopic,
               model: u.model,
