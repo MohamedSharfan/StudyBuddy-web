@@ -228,3 +228,42 @@ export async function transcribe(audio: Blob, filename: string, prompt: string, 
   const json = (await res.json()) as { text?: string };
   return (json.text ?? "").trim();
 }
+
+/** Reads photos of questions (Gemini sees images; Groq's models used here don't). */
+export const visionModel = (): ModelRef | null =>
+  GEMINI_KEY() ? { provider: "gemini", model: process.env.PANDA_VISION_MODEL || "gemini-flash-latest" } : null;
+
+const READ_PHOTO_PROMPT = `This is a photo a Sri Lankan O/L student took of a question from a textbook, past paper, worksheet or their notebook.
+Copy the question as text, exactly as written, in its own language (Tamil or English): numbering, every MCQ option, numbers and units.
+Write maths with Unicode symbols (× ÷ − ± ≤ ≥ ° √ π ² ³ ∠ △), fractions as a/b, never LaTeX.
+If a diagram or table is needed to answer, describe what it shows in one short line in square brackets, with its labels and values.
+If there are several questions, copy them all. Don't answer the question and don't add anything else.
+If the photo has no readable school question, reply with exactly: NONE`;
+
+/** The question in a photo, as text (null: no readable question). */
+export async function readPhoto(dataUrl: string): Promise<{ text: string | null; ref: ModelRef }> {
+  const ref = visionModel();
+  if (!ref) throw new ProviderError("Photos aren't set up (GEMINI_API_KEY).", 503);
+  const res = await post(
+    ref,
+    {
+      temperature: 0,
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: READ_PHOTO_PROMPT },
+            { type: "image_url", image_url: { url: dataUrl } },
+          ],
+        },
+      ],
+    },
+    { reasoning_effort: "low" },
+    undefined,
+    30_000,
+  );
+  if (!res.ok) throw new ProviderError(`${ref.provider} ${res.status}: ${(await res.text()).slice(0, 200)}`, res.status);
+  const json = await res.json();
+  const text = String(json.choices?.[0]?.message?.content ?? "").trim();
+  return { text: !text || /^NONE\.?$/i.test(text) ? null : text.slice(0, 2000), ref };
+}

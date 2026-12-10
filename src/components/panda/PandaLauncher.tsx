@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Square, SquarePen, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUp, Camera, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Square, SquarePen, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
 import { PandaAvatar } from "@/components/panda/PandaAvatar";
 import { tidyAnswer } from "@/lib/panda/tidy";
 
@@ -71,6 +71,28 @@ const FOLLOW_UPS = {
 /** English-medium subjects' ids end in "-en"; the others are taught in Tamil. */
 const chapterLang = (chapterId: string) => (/-en-\d+-\d+$/.test(chapterId) ? "en" : "ta");
 
+/** A photo made smaller (longest side 1600 px, JPEG) so it uploads quickly on mobile data and stays well under the
+ *  server's size limit. Text stays readable at that size. */
+async function shrinkPhoto(file: File): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("unreadable"));
+      el.src = url;
+    });
+    const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("unreadable"))), "image/jpeg", 0.85));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 /** Phones get the chat full screen, with the on-screen keyboard to think about. */
 const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
 
@@ -119,6 +141,9 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [rec, setRec] = useState<"idle" | "recording" | "transcribing">("idle");
   const [micError, setMicError] = useState("");
+  /** Reading a photo of a question. */
+  const [reading, setReading] = useState(false);
+  const photoRef = useRef<HTMLInputElement>(null);
   const [wide, setWide] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
   /** On phones: the part of the screen not covered by the keyboard (null: use the full screen). */
@@ -334,6 +359,29 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   };
 
   // ── voice input: record, then Groq Whisper turns it into text the student can fix before sending ──
+  /** Photo of a question: Panda reads it into the message box, so the student can check it before sending. */
+  const readPhoto = async (file: File | undefined) => {
+    if (!file) return;
+    setMicError("");
+    setReading(true);
+    try {
+      const form = new FormData();
+      form.append("image", await shrinkPhoto(file), "question.jpg");
+      const res = await fetch("/api/panda/photo", { method: "POST", body: form });
+      const json = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+      if (!res.ok || !json.text) setMicError(json.error || "I couldn't read that photo. Please try again.");
+      else {
+        setInput((cur) => (cur.trim() ? `${cur.trim()}\n${json.text}` : json.text!));
+        setTimeout(() => taRef.current?.focus(), 30);
+      }
+    } catch (e) {
+      setMicError((e as Error).message === "unreadable" ? "That file isn't a photo I can open. Try a JPG or PNG." : "I couldn't reach the server. Please try again.");
+    } finally {
+      setReading(false);
+      if (photoRef.current) photoRef.current.value = "";
+    }
+  };
+
   const startRecording = async () => {
     setMicError("");
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -475,7 +523,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                     <PandaAvatar size={84} className="shadow-[0_0_60px_rgba(168,85,247,.45)]" />
                     <h2 className="display mt-4 text-2xl font-bold">Hi {firstName}! What can I help with?</h2>
                     {chapterId && <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-neon">About this lesson</p>}
-                    <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, or tap the mic and just say it.</p>
+                    <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, tap the mic and say it, or send a photo of the question 📷</p>
                     <div className={`mt-6 grid w-full gap-2 ${wide ? "sm:grid-cols-2" : ""} grid-cols-1 min-[380px]:grid-cols-2`} lang="ta">
                       {(chapterId ? CHAPTER_STARTERS[chapterLang(chapterId)] : SUGGESTIONS).map((s) => (
                         <button
@@ -583,6 +631,17 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                 >
                   {rec === "transcribing" ? <Loader2 size={18} className="animate-spin" /> : rec === "recording" ? <Square size={16} /> : <Mic size={19} />}
                 </button>
+                <input ref={photoRef} type="file" accept="image/*" className="hidden" onChange={(e) => readPhoto(e.target.files?.[0])} tabIndex={-1} aria-hidden />
+                <button
+                  type="button"
+                  onClick={() => photoRef.current?.click()}
+                  disabled={reading || busy || rec !== "idle"}
+                  className="grid h-10 w-10 flex-none place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white disabled:opacity-50"
+                  aria-label="Ask with a photo of the question"
+                  title="Photo of a question"
+                >
+                  {reading ? <Loader2 size={18} className="animate-spin" /> : <Camera size={19} />}
+                </button>
                 <textarea
                   ref={taRef}
                   value={input}
@@ -595,7 +654,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                   }}
                   rows={1}
                   maxLength={2000}
-                  placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : "Ask AI Panda anything…"}
+                  placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : reading ? "Reading your photo…" : "Ask AI Panda anything…"}
                   className="max-h-[168px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-base leading-6 sm:text-[0.95rem] text-white placeholder:text-muted focus:outline-none focus-visible:!outline-none"
                   aria-label="Message AI Panda"
                   lang="ta"
