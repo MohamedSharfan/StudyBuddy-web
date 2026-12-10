@@ -1,41 +1,39 @@
-import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { AdminNav } from "@/components/admin/AdminNav";
-import { Avatar } from "@/components/ui/Avatar";
-import { Logo } from "@/components/ui/Logo";
+import type { Viewport } from "next";
+import { AdminSidebar, AdminTopBar } from "@/components/admin/AdminNav";
+import { PandaLauncher } from "@/components/panda/PandaLauncher";
+import { canUsePanda } from "@/lib/panda/access";
 import { requireAdmin, getDb } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
+import "./admin.css";
 
 export const metadata = { title: { default: "Admin", template: "%s · Admin · StudyBuddy" }, robots: { index: false } };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#16161b" },
+  ],
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const viewer = await requireAdmin();
   const supabase = await getDb();
-  const { count } = await supabase.from("unlock_requests").select("id", { count: "exact", head: true }).eq("status", "pending");
+  // Badge on Premium: students who asked to unlock and aren't unlocked yet.
+  // Badge on Reviews: reviews waiting for approval (0 until the reviews migration runs).
+  const [{ data: premiumStats }, { count: reviews }, settings] = await Promise.all([
+    supabase.rpc("admin_premium_stats"),
+    supabase.from("reviews").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    getSettings(),
+  ]);
+  const count = (premiumStats as { requested?: number } | null)?.requested ?? 0;
+  const who = { name: viewer.profile?.display_name ?? "Admin", email: viewer.email, avatarUrl: viewer.profile?.avatar_url };
 
   return (
-    <div className="min-h-dvh lg:pl-[250px]">
-      <aside className="lg:fixed lg:inset-y-0 lg:left-0 lg:w-[250px] border-b lg:border-b-0 lg:border-r border-line bg-bg-2 p-4 lg:p-5 flex flex-col gap-5 z-30">
-        <div className="flex items-center justify-between">
-          <Logo href="/admin" size={36} />
-        </div>
-        <p className="hidden lg:flex items-center gap-2 text-sm font-bold text-gold">
-          <ShieldCheck size={15} /> Admin panel
-        </p>
-        <AdminNav pending={count ?? 0} />
-        <div className="hidden lg:block mt-auto space-y-3">
-          <div className="flex items-center gap-3">
-            <Avatar name={viewer.profile?.display_name ?? "Admin"} url={viewer.profile?.avatar_url} size={36} />
-            <div className="min-w-0">
-              <p className="text-sm font-bold truncate">{viewer.profile?.display_name}</p>
-              <p className="text-[11px] text-muted truncate">{viewer.email}</p>
-            </div>
-          </div>
-          <Link href="/home" className="btn btn-ghost btn-sm w-full">
-            <ArrowLeft size={14} /> Back to app
-          </Link>
-        </div>
-      </aside>
-      <main className="px-4 sm:px-8 py-6 sm:py-8 max-w-[1250px]">{children}</main>
+    <div className="admin-ui min-h-dvh lg:pl-[240px]">
+      <AdminSidebar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
+      <AdminTopBar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
+      <main className="mx-auto w-full max-w-[1280px] min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
+      {canUsePanda(viewer, settings) && <PandaLauncher firstName={who.name.split(" ")[0]} variant="admin" />}
     </div>
   );
 }

@@ -1,16 +1,23 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronRight, Images, Lock, MapPinned } from "lucide-react";
+import { ChevronRight, Images, Lock, MapPinned, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
+import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
+import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
-import { LOGIN_ENABLED, MEDIUMS } from "@/lib/config";
+import { formulaNames, getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
+import { OfferButton } from "@/components/premium/PremiumProvider";
+import { MEDIUMS } from "@/lib/config";
+import { examPhase, isExamSubject } from "@/lib/exam-wishes";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
+import { getPathway } from "@/lib/prefs";
 import { starItems, subjectProgress } from "@/lib/progress";
 import { canonicalUrl, subjectSeo } from "@/lib/seo";
-import { canSeeSubject, completionSet, getViewer, hasSubjectAccess } from "@/lib/session";
+import { ALL_FREE } from "@/lib/premium";
+import { canSeeSubject, completionSet, getViewer, subjectAccess } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ subjectId: string }>; searchParams: Promise<{ grade?: string }> }) {
   const s = getSubject((await params).subjectId);
@@ -22,7 +29,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "website", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "website", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -30,10 +37,14 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   const { subjectId } = await params;
   const subject = getSubject(subjectId);
   if (!subject) notFound();
-  const viewer = await getViewer();
+  const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
+  // Accounts are on while Premium is on; progress is shown to signed-in students.
+  const accounts = settings.premium.enabled;
+  const tracked = accounts && Boolean(viewer);
   const done = completionSet(viewer);
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
+  const preview = access.premium && !access.all && access.free < ALL_FREE;
   const grades = subject.grades.map((g) => g.grade);
   const requested = Number((await searchParams).grade);
   const grade = grades.includes(requested) ? requested : grades.includes(viewer?.profile?.grade ?? 0) ? viewer!.profile!.grade : grades[0];
@@ -45,13 +56,19 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   // The same subject in the other medium(s), for the Tamil / English switch.
   const versions = subjectVersions(subject);
   const en = subject.lang === "en";
+  // Islam exam wishes (the day before and the day of the exam): banner + a pop-up that opens once.
+  const wishes = isExamSubject(subject.id) ? examPhase() : null;
   const gradeMaps = TEXTBOOK_MAP_SETS.filter((m) => m.grade === grade).length;
+  // Mathematics: Foundation / Standard pathway, remembered on the phone.
+  const pathway = await getPathway(subject);
+  const gradeFormulas = subject.grades.find((g) => g.grade === grade)?.chapters.reduce((n, c) => n + (c.pathwayCounts?.[pathway?.id ?? ""]?.formulas ?? c.counts.formulas ?? 0), 0) ?? 0;
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
-      <div className="min-w-0" lang={subject.lang}>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+      <div className={`min-w-0 ${subject.pathways ? "maths-subject" : ""}`} lang={subject.lang}>
+        {wishes && <ExamWishes initialPhase={wishes} banner />}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
+          <div className="min-w-0">
             <p className="eyebrow">
               {subject.level} · Grade 10 &amp; 11 · {subject.medium} medium
             </p>
@@ -59,25 +76,30 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
           </div>
-          {versions.length > 1 && (
-            <div className="flex rounded-xl border border-line p-1" aria-label="Medium">
-              {versions.map((v) => {
-                const code = MEDIUMS.find((m) => m.name === v.medium)?.code;
-                const current = v.id === subject.id;
-                const cls = `px-4 py-1.5 rounded-lg font-semibold text-sm ${current ? "bg-card-2 text-white" : "text-muted hover:text-white"}`;
-                // Free launch: switching medium goes through /choose (remembers it), so use a plain link.
-                return LOGIN_ENABLED || !code ? (
-                  <Link key={v.id} href={`/subjects/${v.id}?grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
-                    {v.medium}
-                  </Link>
-                ) : (
-                  <a key={v.id} href={`/choose?medium=${code}&subject=${encodeURIComponent(v.name)}&grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
-                    {v.medium}
-                  </a>
+          {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out. */}
+          <div className="grid grid-cols-2 w-full sm:w-auto rounded-xl border border-line p-1" role="group" aria-label="Medium">
+            {MEDIUMS.map((m) => {
+              const v = versions.find((x) => x.medium === m.name);
+              const current = v?.id === subject.id;
+              const cls = `text-center px-5 py-2 rounded-lg font-semibold text-sm whitespace-nowrap ${current ? "bg-electric text-white" : "text-muted hover:text-white"}`;
+              if (!v)
+                return (
+                  <span key={m.code} aria-disabled="true" title={`${subject.name} in ${m.name} medium is coming soon`} className="text-center px-5 py-2 rounded-lg font-semibold text-sm whitespace-nowrap text-faint cursor-not-allowed">
+                    {m.name} <span className="text-xs font-normal">· soon</span>
+                  </span>
                 );
-              })}
-            </div>
-          )}
+              // Signed-in students switch directly; guests go through /choose, which remembers the medium.
+              return tracked || current ? (
+                <Link key={m.code} href={`/subjects/${v.id}?grade=${grade}`} aria-current={current ? "page" : undefined} className={cls}>
+                  {m.name}
+                </Link>
+              ) : (
+                <a key={m.code} href={`/choose?medium=${m.code}&subject=${encodeURIComponent(v.name)}&grade=${grade}`} className={cls}>
+                  {m.name}
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2 mt-5" role="tablist" aria-label="Grade">
@@ -95,6 +117,32 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         </div>
 
         <FreeOffer className="mt-4" />
+
+        {pathway && subject.pathways && (
+          <section className="mt-5" aria-labelledby="pathway-heading">
+            <h2 id="pathway-heading" className="font-bold mb-1">
+              Choose your pathway
+            </h2>
+            <p className="text-sm text-muted mb-3">Notes, flashcards, quizzes and past-paper solutions follow the pathway you choose. You can change it any time.</p>
+            <PathwaySwitch pathways={subject.pathways} current={pathway.id} full />
+          </section>
+        )}
+
+        {subject.formulas && (
+          <Link href={`/subjects/${subject.id}/formulas?grade=${grade}`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4 mt-4">
+            <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-gold text-bg">
+              <Sigma size={22} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-bold">{formulaNames(subject).label}</span>
+              <span className="block text-sm text-muted">
+                {subject.formulaLabel ? "Every formula, equation, definition and unit" : "Every formula, rule and theorem"} of Grade {grade} in one place ·{" "}
+                {gradeFormulas} entries
+              </span>
+            </span>
+            <ChevronRight size={20} className="text-gold flex-none" />
+          </Link>
+        )}
 
         {subject.maps && (
           <Link href={`/subjects/${subject.id}/maps?grade=${grade}`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4 mt-4">
@@ -131,14 +179,14 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         )}
 
         <p className="text-muted mt-4 mb-3 text-sm">
-          {LOGIN_ENABLED ? `${gradeDone} of ${items.length} chapters done` : `${items.length} chapters · tap a chapter to start`}
+          {tracked ? `${gradeDone} of ${items.length} chapters done` : `${items.length} chapters · tap a chapter to start`}
         </p>
-        <ChapterList items={items} showProgress={LOGIN_ENABLED} />
+        <ChapterList items={items} showProgress={tracked} />
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-24">
         <AskTeacher context={`${subject.name} (${subject.medium} medium), Grade ${grade}`} />
-        {LOGIN_ENABLED && (
+        {tracked && (
           <div className="glass p-5 flex items-center gap-4">
             <ProgressRing value={prog.percent} size={70}>
               <span className="font-bold">{prog.percent}%</span>
@@ -151,17 +199,18 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </div>
           </div>
         )}
-        {!access && (
+        {preview && (
           <div className="glass p-5 !border-gold/40">
             <p className="font-bold flex items-center gap-2">
               <Lock size={16} className="text-gold" /> Free preview
             </p>
             <p className="text-sm text-muted mt-2">
-              Chapter 1 of each grade is open. Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper.
+              {access.grades
+                ? `Grade ${access.grades.join(" & ")} is unlocked. `
+                : `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade ${access.free === 1 ? "is" : "are"} free. `}
+              Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper with StudyBuddy Premium.
             </p>
-            <Link href={viewer ? "/unlock" : "/login?next=/unlock"} className="btn btn-gold btn-sm w-full mt-4">
-              How to unlock
-            </Link>
+            <OfferButton className="btn btn-gold btn-sm w-full mt-4">Unlock Premium</OfferButton>
           </div>
         )}
         <div className="glass p-5 text-sm space-y-2">
@@ -171,7 +220,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             ["Flashcards", totals.flashcards],
             ["Quiz questions", totals.quiz],
             ["Past-paper MCQs", totals.mcq],
-            ["Structured questions", totals.structured],
+            [subject.pathways ? "Past-paper questions" : "Structured questions", totals.structured],
           ]
             .filter(([, n]) => n)
             .map(([l, n]) => (
@@ -181,7 +230,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </div>
           ))}
         </div>
-        {LOGIN_ENABLED && !viewer && (
+        {accounts && !viewer && (
           <div className="glass p-5 text-sm">
             <p className="font-bold">Save your progress</p>
             <p className="text-muted mt-1 mb-3">Sign in to track the chapters you finish.</p>

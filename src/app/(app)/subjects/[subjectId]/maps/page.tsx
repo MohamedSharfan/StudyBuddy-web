@@ -1,12 +1,14 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronLeft, ChevronRight, Globe, MapPinned } from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe, Lock, MapPinned } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
-import { getSubject, subjectVersions } from "@/lib/catalog";
+import { LockedLink } from "@/components/premium/PremiumProvider";
+import { getChapterSummary, getSubject, subjectVersions } from "@/lib/catalog";
 import { loadMapGuides } from "@/lib/maps/guides";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS, type MapSet } from "@/lib/maps/sets";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer } from "@/lib/session";
+import { freePastYears, isChapterOpen, isPastYearOpen } from "@/lib/progress";
+import { canSeeSubject, getViewer, subjectAccess, type Access } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string }>;
 
@@ -19,15 +21,16 @@ export async function generateMetadata({ params }: { params: Params }) {
     title,
     description,
     alternates: { canonical: canonicalUrl(`/subjects/${s.id}/maps`) },
-    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/maps`), images: ["/logo.jpg"] },
+    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/maps`), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
-function SetLink({ subjectId, set, lang }: { subjectId: string; set: MapSet; lang: string }) {
+function SetLink({ subjectId, set, lang, locked }: { subjectId: string; set: MapSet; lang: string; locked: boolean }) {
   const en = lang === "en";
   const Icon = set.base === "world" ? Globe : MapPinned;
+  const L = locked ? LockedLink : Link;
   return (
-    <Link href={`/subjects/${subjectId}/maps/${set.id}`} className="glass glass-hover flex items-center gap-3 p-3.5 min-w-0">
+    <L href={`/subjects/${subjectId}/maps/${set.id}`} className="glass glass-hover flex items-center gap-3 p-3.5 min-w-0">
       <span className="grid place-items-center w-10 h-10 rounded-xl flex-none bg-card-2 text-gold">
         <Icon size={19} />
       </span>
@@ -38,9 +41,15 @@ function SetLink({ subjectId, set, lang }: { subjectId: string; set: MapSet; lan
           {en ? `${set.places.length} places` : `${set.places.length} இடங்கள்`}
         </span>
       </span>
-      <ChevronRight size={18} className="text-muted flex-none" />
-    </Link>
+      {locked ? <Lock size={16} className="text-gold flex-none" aria-label="Premium" /> : <ChevronRight size={18} className="text-muted flex-none" />}
+    </L>
   );
+}
+
+/** Textbook maps follow their chapter's lock. */
+function textbookOpen(subjectId: string, set: MapSet, access: Access) {
+  const chapter = set.grade && set.chapter ? getChapterSummary(subjectId, set.grade, set.chapter) : null;
+  return !chapter || isChapterOpen(chapter, access);
 }
 
 export default async function MapsHub({ params, searchParams }: { params: Params; searchParams: Promise<{ grade?: string }> }) {
@@ -56,6 +65,11 @@ export default async function MapsHub({ params, searchParams }: { params: Params
   const guides = await loadMapGuides(subject.id);
   const years = [...new Set(PAST_MAP_SETS.map((s) => s.year!))].sort((a, b) => b - a);
   const versions = subjectVersions(subject);
+  const access = await subjectAccess(viewer, subject.id);
+  const pastYears = PAST_MAP_SETS.map((s) => s.year!);
+  // Premium on and not unlocked: show which papers are free.
+  const showFree = access.premium && !access.all && !access.grades?.length;
+  const freeYears = freePastYears(pastYears);
 
   return (
     <div className="space-y-7 max-w-[900px]" lang={lang}>
@@ -93,20 +107,34 @@ export default async function MapsHub({ params, searchParams }: { params: Params
         <h2 className="font-bold text-lg">{en ? "Past papers 2016–2025" : "கடந்தகால வினாத்தாள்கள் 2016–2025"}</h2>
         <p className="text-sm text-muted mt-1">
           {en ? "The exact places asked in each year's paper." : "ஒவ்வோர் ஆண்டு வினாத்தாளிலும் கேட்கப்பட்ட அதே இடங்கள்."}
+          {showFree &&
+            (en
+              ? ` ${freeYears.at(-1)}–${freeYears[0]} are free; older papers open with Premium.`
+              : ` ${freeYears.at(-1)}–${freeYears[0]} இலவசம்; பழைய வினாத்தாள்கள் Premium உடன் திறக்கும்.`)}
         </p>
         <ul className="grid sm:grid-cols-2 gap-2.5 mt-3">
           {years.map((y) => {
             const sets = PAST_MAP_SETS.filter((s) => s.year === y);
+            const open = isPastYearOpen(y, pastYears, access);
+            const L = open ? Link : LockedLink;
             return (
               <li key={y} className="glass p-3.5">
-                <p className="font-bold">{y}</p>
+                <p className="font-bold flex items-center justify-between gap-2">
+                  {y}
+                  {showFree && open && <span className="text-xs font-semibold text-gold">{en ? "Free" : "இலவசம்"}</span>}
+                  {!open && (
+                    <span className="flex items-center gap-1 text-xs font-semibold text-gold">
+                      <Lock size={13} /> Premium
+                    </span>
+                  )}
+                </p>
                 <div className="grid grid-cols-2 gap-2 mt-2">
                   {sets.map((s) => (
-                    <Link key={s.id} href={`/subjects/${subject.id}/maps/${s.id}`} className="chip justify-center !py-2 hover:!text-white">
-                      {s.base === "world" ? <Globe size={14} /> : <MapPinned size={14} />}
+                    <L key={s.id} href={`/subjects/${subject.id}/maps/${s.id}`} className={`chip justify-center !py-2 hover:!text-white ${open ? "" : "opacity-60"}`}>
+                      {!open ? <Lock size={13} /> : s.base === "world" ? <Globe size={14} /> : <MapPinned size={14} />}
                       {s.base === "world" ? (en ? "World" : "உலகம்") : en ? "Sri Lanka" : "இலங்கை"}
                       <span className="opacity-70">{s.places.length}</span>
-                    </Link>
+                    </L>
                   ))}
                 </div>
               </li>
@@ -121,7 +149,7 @@ export default async function MapsHub({ params, searchParams }: { params: Params
           <ul className="grid sm:grid-cols-2 gap-2.5 mt-3">
             {TEXTBOOK_MAP_SETS.filter((s) => s.grade === g).map((s) => (
               <li key={s.id} className="min-w-0">
-                <SetLink subjectId={subject.id} set={s} lang={lang} />
+                <SetLink subjectId={subject.id} set={s} lang={lang} locked={!textbookOpen(subject.id, s, access)} />
               </li>
             ))}
           </ul>

@@ -1,32 +1,31 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Play · Learn · Level up). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. The first live subject is **O/L Islam, Grade 10 & 11**, in the **Tamil** and **English** mediums; more O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
 
-- At sign-up, students choose **O/L or A/L**. A/L students also pick their **stream** (Physical Science, Biological Science, Commerce, Arts, Technology). Each student only sees subjects for their level, stream and **medium** (students in a medium we don't have yet see every medium). A/L students see a "coming soon" view until their subjects launch.
+- At sign-up, students only choose **O/L or A/L** (no grade or medium question; the medium they picked on the start screen is kept). Until A/L lessons launch (`AL_ENABLED` in `src/lib/config.ts`), A/L students use every O/L lesson and see a short "A/L lessons are on the way" note. When A/L is switched on, A/L students also pick their **stream**.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
 - Chapter list with progress for each step, and a chart of how often each chapter came up in past papers, so students know what to revise first
-- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app
-- **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set)
+- Coins, streaks, ranks (Bronze → Champion) and badges, using the same rules as the app. *Switched off for now (`REWARDS_ENABLED` and `RANKS_ENABLED` in `src/lib/config.ts`): students just study, and chapter progress is still saved.*
+- **AI Panda** tutor that answers from the notes (Claude API, or a notes-search fallback when no key is set). *Switched off for now (`PANDA_ENABLED` in `src/lib/config.ts`).*
 - **Focus timer** (pomodoro), a focus reader for notes, and keyboard shortcuts in quizzes and flashcards
-- Leaderboard for each level, with province and grade filters, public profiles, study-friend connections
-- **Admin panel**: students, search, unlock/lock subjects, unlock requests, stats, settings, admins
-- Chapter 1 of each grade is free. Everything else unlocks when an admin unlocks the subject for the student
+- Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
+- **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, **reviews**, stats, settings, admins
+- **Reviews**: students give StudyBuddy a star rating and a short review in a pop-up (once per device). Approved reviews show on the website as "StudyBuddy learner" reviews
+- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
 
 Built with Next.js 15 (App Router), Tailwind CSS 4 and Supabase (Postgres, Auth and RLS).
 
-## Free launch mode (current)
+## Free mode and Premium mode
 
-The site is free (marketing line: "Enjoy 100% FREE access throughout your 2026 O/L preparation.", `FREE_OFFER` in config) and needs no account. The switches are in [`src/lib/config.ts`](src/lib/config.ts):
+One switch decides how the website works: **Admin → Settings → Premium package → Premium on**. No redeploy is needed.
 
-| Setting | Now | What it does |
+| | Premium **off** (free mode) | Premium **on** |
 |---|---|---|
-| `LOGIN_ENABLED` | `false` | Hides sign-in, coins, ranks, profiles, AI Panda and the unlock page. Those pages lead back to the start screen. |
-| `FREE_ACCESS` | `true` | Every chapter is open. |
-| `AL_ENABLED` | `false` | A/L shows as "coming soon". |
+| Chapters | Every chapter is open | The free chapters of each grade (3 by default; Islam all) are open. The rest show a lock and the Premium offer |
+| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Sign in with Google or email. Signed-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
+| Banner | "Enjoy 100% FREE access…" (`FREE_OFFER` in [`src/lib/config.ts`](src/lib/config.ts)) | "Exams Are Almost Here!" Premium banner |
 
-Students choose **O/L** then **Tamil or English medium** on the start screen; the choice is remembered on their phone (`sb_medium` cookie) and they go straight to Islam. An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in.
-
-Admins can still sign in at `/login` and use `/admin`. To switch accounts and paid unlocks back on, set `LOGIN_ENABLED = true` and `FREE_ACCESS = false`.
+Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login` and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
 
 ---
 
@@ -37,6 +36,19 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 1. [`20261025000001_studybuddy_web_init.sql`](supabase/migrations/20261025000001_studybuddy_web_init.sql): tables, security rules and functions
 2. [`20261025000002_levels_and_streams.sql`](supabase/migrations/20261025000002_levels_and_streams.sql): O/L / A/L level and A/L stream on profiles
 3. [`20261030000003_islam_english_medium.sql`](supabase/migrations/20261030000003_islam_english_medium.sql): adds O/L Islam in the English medium
+4. [`20261121000004_history.sql`](supabase/migrations/20261121000004_history.sql): adds O/L History (Tamil and English medium)
+5. [`20261201000005_visitor_analytics.sql`](supabase/migrations/20261201000005_visitor_analytics.sql): website visitor analytics (Admin → Analytics)
+6. [`20261204000006_maths_english.sql`](supabase/migrations/20261204000006_maths_english.sql): adds O/L Mathematics (English medium)
+7. [`20261204000007_maths_tamil.sql`](supabase/migrations/20261204000007_maths_tamil.sql): adds O/L Mathematics (Tamil medium)
+8. [`20261205000008_science_english.sql`](supabase/migrations/20261205000008_science_english.sql): adds O/L Science (English medium)
+9. [`20261206000009_premium.sql`](supabase/migrations/20261206000009_premium.sql): StudyBuddy Premium (package setting, purchases, audit log, expiring unlocks, free chapters per subject). Premium starts **off**
+10. [`20261206000010_live_students.sql`](supabase/migrations/20261206000010_live_students.sql): names and details of signed-in students online now (Admin → Analytics). Optional: without it the admin pages read them another way
+11. [`20261206000011_level_only_signup.sql`](supabase/migrations/20261206000011_level_only_signup.sql): lets A/L students sign up without a stream (sign-up only asks O/L or A/L)
+12. [`20261206000012_private_bank_details.sql`](supabase/migrations/20261206000012_private_bank_details.sql): keeps the bank details (Admin → Settings → Bank details) readable by admins only. **Run it before you type the bank details**
+13. [`20261206000013_reviews.sql`](supabase/migrations/20261206000013_reviews.sql): student reviews and star ratings (Admin → Reviews). Until it runs, students aren't asked for reviews
+14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
+15. [`20261207000015_fewer_requests.sql`](supabase/migrations/20261207000015_fewer_requests.sql): reads the signed-in student in one database request instead of five, and lets later pages of a visit be counted without a Vercel function call. Safe to run while students are online: it only adds two functions. Until it runs, the website works as before
+16. [`20261209000016_science_tamil.sql`](supabase/migrations/20261209000016_science_tamil.sql): adds O/L Science (Tamil medium) with the same free chapters as Science (English medium), adds it to the Premium package, and gives it to students whose Premium is active now (same end date). Safe to run while students are online: it only adds and updates a few rows
 
 All files are safe to run more than once.
 
@@ -65,6 +77,24 @@ In Supabase → **Authentication**:
    - Site URL: your live domain, e.g. `https://studybuddy.lk`
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR_DOMAIN/auth/callback`
 
+**Email accounts.** When **Confirm email** is on (Providers → Email), a new student gets a confirmation email; the sign-in page tells them to check their spam folder and has a **Send the email again** button. Opening the link signs them in (or, if they open it in another browser or the email app, tells them their email is confirmed and to sign in). **Forgot password?** on the sign-in page emails a reset link that opens `/reset-password`, where they choose a new password. Old or already used links explain what happened and offer a new one. Supabase waits 60 seconds between emails to the same address, and its built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
+
+### Sign in with a mobile number (SMS code)
+
+*Not used for now: the tick stays off, so the sign-in page shows only Google and email.*
+
+Many O/L students have no email, so they can sign up and sign in with their mobile number instead. They type
+`07X XXX XXXX`, get a 6-digit code by SMS and type it in. The first code creates the account, and later codes
+sign them back in. The number is filled in for them on the "About you" step.
+
+1. Supabase → **Authentication → Sign In / Providers → Phone**: turn it on, choose an SMS provider (Twilio,
+   MessageBird, Vonage or Textlocal) and paste its keys. Each SMS costs money on the provider's side. Check that
+   the provider can send to Sri Lankan (+94) numbers. While you test, you can add test numbers with a fixed code there.
+2. Website **Admin → Settings → Premium**: tick **Sign in with a mobile number** and save.
+
+Until both are done the sign-in page only shows Google and email. Turn the tick off again if SMS stops working.
+Supabase makes a student wait 60 seconds before it sends another code to the same number.
+
 ## 3. Environment variables
 
 Copy `.env.example` to `.env.local` and fill it in:
@@ -74,7 +104,10 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page (the anon / publishable key) |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally, your domain in production |
-| `ANTHROPIC_API_KEY` | Optional. Turns on smart AI Panda answers (server-side only) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only, used by AI Panda |
+| `GEMINI_API_KEY` | AI Panda. Free key from Google AI Studio (aistudio.google.com → Get API key) |
+| `GROQ_API_KEY` | AI Panda. Free key from console.groq.com → API Keys |
+| `TAVILY_API_KEY` | AI Panda web search. Free key from app.tavily.com (1,000 searches a month) |
 
 ## 4. Run it
 
@@ -120,6 +153,82 @@ Past-paper files can use either layout: the Tamil one (`Q1.` … `Correct Answer
 2. Run `npm run content` to check the counts (it prints chapters, questions and cards).
 3. Commit and push. The next deploy publishes it.
 
+### Mathematics (English medium)
+
+Maths comes as a JSON package, not markdown:
+
+```
+content/maths-ol-en/StudyBuddy_Mathematics_English/
+  Grade_10_English/Mathematics_Grade10_English_{Notes,Flashcards,Quizzes,Past_Papers,Formula_Bank}.json
+  Grade_11_English/…
+  Supporting_Technical_Assets/   ← navigation (pathway names), chapter index, diagrams, validation report, schema docs
+content/maths-ol-en/build_src/   ← the generator that writes those JSON files (python -I build_src/build.py, then validate.py)
+public/maths/diagrams/<asset_id>.svg   ← copy of Supporting_Technical_Assets/Diagram_Assets
+```
+
+- **Two pathways.** Every file holds a **Foundation** and a **Standard** pathway. Students pick one on the Maths page (or the switch on any chapter); it's remembered on the phone (`sb_pathway` cookie, Foundation by default). Notes, flashcards, quiz questions, past-paper working and formula notes follow the pathway.
+- **Chapter steps** are the same as other subjects (Notes → Flashcards → Quiz → Past papers), plus a **Formulas** tab, and a **Formula bank** page per grade (`/subjects/maths-ol-en/formulas?grade=10`).
+- **Quiz types:** multiple choice and true/false; typed numbers and fill-in-the-blank (marked against the accepted answers, see `src/lib/maths-check.ts`); problem solving (the student checks the answer and marks themselves). Hints and full working are shown.
+- **Past papers:** 383 real Paper I and II questions (2016–2025) with the official answer, step-by-step working for the pathway, "how marks are awarded" and, where the paper had a figure, a description of it in words.
+- **Maths notation** is plain Unicode (√ π θ ∠ △ x² AB̂C 2̄.3010 [2 8; 0 4]). [`MathText`](src/components/MathText.tsx) draws powers and subscripts, fractions, angle hats, bars and matrices (as grids); symbols use the **Noto Sans Math** font.
+
+To update: replace the JSON files (and the SVGs in `public/maths/diagrams/` if diagrams changed), then `npm run content`.
+
+### Mathematics (Tamil medium)
+
+The Tamil medium is a separate subject (`maths-ol`) from its own JSON package, which uses a **different schema** from the English one (see its `Content_Schema_Documentation_Tamil.md`):
+
+```
+content/maths-ol/StudyBuddy_Mathematics_Tamil/
+  Grade_10_Tamil/Mathematics_Grade10_Tamil_{Notes,Flashcards,Quizzes,Past_Papers,Formula_Bank}.json
+  Grade_11_Tamil/…
+  Supporting_Technical_Assets/   ← navigation, chapter index, glossary, diagrams, validation report, schema docs
+public/maths/ta/<file>.svg      ← copy of Supporting_Technical_Assets/Diagram_Assets
+```
+
+`readMathsGradeTa()` in `scripts/build-content.mjs` turns it into the same shape as the English package, so both mediums use the same pages, design and fonts (Noto Sans Tamil for the text, Noto Sans Math for symbols). Differences:
+
+- **Past papers are practice questions**, not the official wording: each shows the official reference (session, paper, part, question, marks), the **skill tested** and an original StudyBuddy question on that skill with its answer and working. The required notice is shown at the top of every Past papers page, and the 2021 (2022) Paper I entries say they are based on a translation of the English-medium paper.
+- **Quiz:** numerical answers are marked with the package's tolerance (a decimal comma is accepted), short answers like `x = 4` or `(3x + 2)(3x − 2)` are marked automatically, and worded answers (proofs, reasons) are self-marked.
+- Matrices are written `(a b ; c d)` and drawn as grids with round brackets.
+
+To update: replace the JSON files (and the SVGs in `public/maths/ta/`), then `npm run content`.
+
+### Science (Tamil and English medium)
+
+Science English (`science-ol-en`) comes as ten JSON packages, one per grade and type, each with its own `docs/SCHEMA.md` and image manifest:
+
+```
+content/science-ol-en/Science_G{10,11}_EN_{Notes,Flashcards,Quizzes,PastPapers,RevisionBank}/
+  data/*.json                         ← one file per chapter (past papers: by year)
+  assets/images/image_manifest.json   ← asset id → file
+  docs/SCHEMA.md
+public/science/<relative_path>        ← the images (SVG/PNG), at the manifest's path without assets/images/
+```
+
+Science Tamil (`science-ol`) has the same ten files, schema and IDs in one package, with one image manifest:
+
+```
+content/science-ol/
+  data_ta/Science_G{10,11}_TA_{Notes,Flashcards,Quizzes,PastPapers,RevisionBank}.json
+  assets/images/image_manifest.json   ← asset id → file (Tamil labels, ids end in _ta)
+  docs/SCHEMA.md, INTEGRATION.md, QUALITY_REPORT.md
+public/science/ta/<relative_path>     ← the images, at the manifest's path without assets/images/
+```
+
+The Tamil past papers use the official Tamil-medium marking schemes. Where that scheme is misprinted or missing (38 parts, mainly 2021 Q7–8 and 2023 Q9), the answer is translated from the English-medium scheme and says so under the answer. The package was written with AI help and has not yet been proofread by a Tamil-medium Science teacher (see `content/science-ol/docs/QUALITY_REPORT.md`).
+
+`readScienceGrade()` in `scripts/build-content.mjs` turns either medium into the same shape as Mathematics, so Science uses the same pages, pathway switch (Foundation / Standard) and design. Differences:
+
+- **Notes** add "Before you begin", experiments (aim, materials, safety, method, observations, conclusion), chemical equations, vocabulary and a chapter summary.
+- **Past papers** have two tabs: **MCQ practice** (Paper I, 2016–2025, marked automatically; 80% completes the step) and **Structured** (Paper II, with the official answer, mark breakdown and figures).
+- **Revision bank** instead of a formula bank: formulae, equations, definitions, units, conversions, food tests, diagrams and common mistakes, per chapter (`Revision` tab) and per grade (`/subjects/science-ol-en/formulas?grade=10`).
+- **Quiz:** typed answers accept the number without its unit (`20 N` → `20`) and a name without its bracket (`Carbon monoxide (CO)` → `CO`); long answers are self-marked.
+
+The past papers are © Department of Examinations, Sri Lanka. Check you have permission to reuse them before a public release (see `content/science-ol-en/REPORT.md` and `content/science-ol/docs/QUALITY_REPORT.md`).
+
+To update: replace the JSON files and the images in `public/science/` (Tamil: `public/science/ta/`), then `npm run content`.
+
 ### History pictures (picture questions)
 
 O/L History Part II, Q1 (b) shows two pictures with four short questions each. The site has a **Picture questions** section for both mediums: every past-paper picture 2016–2025 with answers, and every textbook picture (except maps, which have the interactive map) with the facts to remember, a gallery and a "name the picture" test. The same pictures also appear inside the History notes.
@@ -139,19 +248,107 @@ Locked chapters are never sent to the browser. The server checks access before i
 
 **Adding a subject:** add `content/<subject-id>/grade-XX/chapter-YY/...`, add an entry to `SUBJECTS` in [`scripts/build-content.mjs`](scripts/build-content.mjs) with its `level` (`"O/L"` or `"A/L"`) and, for A/L, the `streams` that take it. Then insert a row into the `subjects` table with its chapter counts. Remove it from the "coming soon" lists in [`src/lib/levels.ts`](src/lib/levels.ts).
 
-## How unlocking works
+## Visitor analytics
 
-1. A student signs up and gets a **student code** (e.g. `SB-7KQ2MX`), shown on their profile and on the Unlock page.
-2. They contact you on WhatsApp (set the number in **Admin → Settings**) or send an unlock request from the site.
-3. You confirm payment, open **Admin → Students** (or **Unlock requests**), search the name, email, phone or code, and press **Unlock**. You can add a payment note.
-4. The subject opens for them straight away. Every unlock and lock is logged on the student's admin page.
+**Admin → Analytics** shows who uses the website. It needs migration `20261201000005_visitor_analytics.sql`.
 
-Each medium is a separate subject (`islam-ol` = Tamil, `islam-ol-en` = English), so it is unlocked separately. The Students list has an unlock button for each medium.
+- **Real time**: visitors online now, pages being viewed, each live visitor's city, device, current page and time on site, and page views per minute. It refreshes every 10 seconds.
+- **Students online now** (in Real time, and on the Overview page): every signed-in student with the website open, by name, with O/L or A/L, their mobile number (tap it to open WhatsApp), email, Premium status, the page they're on and how long they've been on the site. Visitors who aren't signed in show as guests. A student's own admin page says "Online now" or "Last seen …". Migration `20261206000010_live_students.sql` (run it after the Premium migration) makes this faster; without it the names still show.
+- **For a date range** (today, 7, 30 or 90 days, 12 months): visitors, visits, page views, average visit length, returning visitors and bounce rate, each compared with the period before. Also visitors per day, busiest hours and days, most viewed pages, where visitors come from, countries, cities, medium, devices, browsers, visit length and how often visitors come back.
+- **Latest visits**: open a visit to see every page the visitor opened and how long they stayed on each one.
+
+How it counts: [`VisitTracker`](src/components/VisitTracker.tsx) in the root layout sends a page view on each page, a ping every 30 seconds while the tab is visible, and a "leave" when the tab is hidden. The events go to [`/api/track`](src/app/api/track/route.ts). A **visitor** is one browser, using an anonymous id kept on the device. A **visit** ends after 30 minutes without activity. Bots, `/admin` pages and signed-in admins are not counted. No IP addresses or cookies are used. Country and city come from Vercel's location headers, so they only appear on Vercel.
+
+Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share links with a tag, e.g. `https://YOUR_DOMAIN/?utm_source=whatsapp&utm_campaign=exam-week`.
+
+## StudyBuddy Premium
+
+**Switching it on** (once): run migration 9, then in **Admin → Settings**:
+
+1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
+2. **Bank details** (run migration 12 first): bank, account name, account number and branch. Only admins can see them. They fill in the payment message you copy on the Premium pages.
+3. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
+4. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.
+
+In Supabase → Authentication, enable **Google** and add the redirect URLs (section 2). Turning off **Confirm email** (Providers → Email) lets students who sign up with email continue straight away.
+
+**How a student gets Premium**
+
+1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
+2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
+3. **Message the tutor on WhatsApp** opens a ready-made message with their name, mobile number and email. There are no codes to copy, and opening WhatsApp unlocks nothing.
+4. You send the payment details on WhatsApp: press **Copy** on the payment message (on **Admin → Premium** and on each student's Premium page). It has the price, subjects, access date and your bank details from Settings. Students never see the bank details on the website.
+5. When they have paid, open **Admin → Premium** (students who asked are at the top, and on the Overview), search their name, mobile number or email and press **Unlock**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the "unlocked" message from the same page with one tap.
+
+On **Admin → Premium** you can also change one student's access date or everyone's at once, lock a student again, and add notes. Everything is written to the student's history.
+
+When the access date passes, the premium chapters lock again on their own (no job to run); progress stays, and the student sees "Your Premium Access Has Ended".
+
+**History map marking and picture questions** (while Premium is on): the past-paper map questions (Part II, Q1 a) and picture questions (Q1 b) of the **newest 3 papers** (now 2023, 2024 and 2025) are free; older papers (2016–2022) open with Premium. When a new year's paper is added, the free years move with it (`FREE_PAST_YEARS` in `src/lib/progress.ts`). Textbook maps and textbook pictures follow their chapter's lock (the free chapters stay free). Inside a free chapter, picture questions from the older papers show as locked.
+
+**Unlocking one subject by hand** still works: **Admin → Students** → the student → **Unlock** next to a subject. While Premium is on, a hand unlock lasts until the package's access date.
+
+## Reviews
+
+Needs migration `20261206000013_reviews.sql`.
+
+- **When students are asked:** a pop-up asks "Enjoying StudyBuddy? 💜 Share what you love! Your words help other O/L students find StudyBuddy…": 1 to 5 stars, plus an optional review and name. It appears once per device (browser), 12 seconds after a page opens. **Existing users** (the device used StudyBuddy before, or a signed-in student) are asked on their next visit. **Brand-new visitors** are not asked on their first visit, only when they come back (after 30 minutes away). It never appears on the first visit, on sign-in pages, in the middle of a quiz, flashcards or map practice, or over another pop-up. Whether the student sends a review or taps **Maybe later**, that device is never asked again. Students can still use the **Write a review** button in the reviews section, or the **Reviews** item in the side menu (computers).
+- **Asking more students now:** Admin → Reviews has a ready WhatsApp message with the link `https://studybuddy.com.lk/reviews?review=1`, which opens the review form straight away. **Try the pop-up** opens it for you.
+- **Admin → Reviews** (the menu shows how many are waiting): **Approve** shows a review on the website, **Don't show** keeps it off, **Delete** removes it. You can hide an approved review again later. Reviews from signed-in students show who wrote them; the website never does.
+- **On the website:** "What StudyBuddy learners say" is on the start page and the Subjects page (before the first approved review it says "No reviews yet. Be the first…" with a **Write a review** button). Approved reviews with words appear there with the average rating, and all of them on `/reviews`. Each shows the stars, the review and the name the student typed (or "StudyBuddy learner"). Approved star-only ratings count in the average. Approving or hiding shows on the website straight away.
+- One review per device, and at most 60 new reviews an hour across the website, so nobody can flood it.
+
+## Busy days on the free plans
+
+The website is built to stay up on the free Supabase and Vercel plans with around 100 students studying at the same time:
+
+- **Links don't prefetch.** Every page reads the student's session, so a prefetch is a full server request. Links come from `@/components/ui/Link`, which turns prefetching off (a lint rule stops `next/link` from coming back). One page view is one server request.
+- **The visitor heartbeat goes straight to Supabase.** The "still here" ping every 30 seconds calls `track_visit()` directly, so it costs no Vercel function call. Only page views and "left the page" go through `/api/track`.
+- **Old visitor statistics are cleared by themselves** (`prune_visitor_analytics()`, migration 14), so the 500 MB database never fills up. A full free-plan database goes read-only, and then sign-ups and progress would stop working.
+- **A database hiccup never sticks.** Site settings are cached for 10 minutes, but a failed read is never cached (before, one failed read could switch Premium and sign-in off for 10 minutes). Server requests to Supabase give up after 8 seconds instead of hanging the page, and a page that fails shows a **Try again** screen.
+- **Pictures are cached on the phone** for a day, so returning students don't download them again.
+- **Notes are turned into a page once per server, not once per visit.** Formatting a chapter's notes was three quarters of a notes page's server time; the result is kept (`components/Markdown.tsx`).
+- **The sign-in check is skipped while it's still fresh.** The middleware reads when the student's sign-in runs out and only refreshes it in the last 5 minutes (every page still checks the sign-in itself).
+- **One database request for the student** (`viewer_state()`, migration 15) instead of five on every page.
+- **One Vercel function call per visit for analytics**: the first page goes through `/api/track` (device, browser, location, signed-in student); later pages go straight to the database (`track_page()`).
+
+Measured on the same pages (signed in): a notes page went from 58 ms to 16 ms of server time, a quiz from 22 ms to 10 ms, a subject page from 16 ms to 12 ms.
+
+Check these in the dashboards before a busy day:
+
+1. **Supabase → Authentication → Emails → SMTP Settings.** If **Confirm email** is on, add your own SMTP server (for example Brevo or Resend, both have free plans). Supabase's built-in email service only sends a few emails an hour, so most of a big group signing up at once would never get their confirmation email. Students who use **Continue with Google** need no email.
+2. **Supabase → Authentication → Rate Limits.** Sign-ups and sign-ins are limited per IP address. Students in one school or on one Wi-Fi share an address, so raise these if a whole class signs up together.
+3. **Supabase → Reports / Database size.** It should stay well under 500 MB.
+4. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
+5. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
+
+## AI Panda
+
+AI Panda is the study assistant behind the round Panda button at the bottom right of every page. It is a RAG system: it answers from StudyBuddy's own notes, worked examples, formulas, flashcards and past papers, and cites them. Only when the notes don't cover a question does it search the web, and web sources are labelled. It understands Tamil, English and Thanglish (Tamil typed in English letters), and students can ask by voice.
+
+How a question is answered (`src/app/api/panda/route.ts`):
+
+1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு).
+2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. Students only get chunks from chapters they can open.
+3. **Notes first, web second.** If the best note matches at least the level set in **Admin → AI Panda** (default 0.68), Panda answers from the notes only. Otherwise it also searches the web with Tavily. There is no cap on how often it searches beyond Tavily's free 1,000 a month.
+4. **Answer.** Gemini writes the answer with numbered sources. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` for admins.
+
+Voice: the mic records the question and Groq Whisper turns it into text the student can fix before sending. Answers can be read aloud with the browser's own voice (free, works offline on most phones).
+
+**Setup**
+
+1. Run `supabase/migrations/20261210000017_panda_rag.sql` in the Supabase SQL editor.
+2. Add `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and `TAVILY_API_KEY` to `.env.local` and to Vercel (Settings → Environment Variables), then redeploy.
+3. Build the notes index from your computer: `npm run panda:index`. It splits every chapter into about 12,000 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini.
+4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, every student, or nobody) and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
+
+All the services have free plans with daily or monthly limits. If they run out, Panda says so instead of failing silently.
 
 ## Security model (Supabase RLS)
 
 - Students can edit only safe profile fields. Coins, rank, streak and badges change only through the `award_activity()` function, which also checks chapter access.
-- `subject_unlocks` can only be written by admins, through `admin_set_unlock()`.
+- `subject_unlocks` can only be written by admins, through `admin_set_unlock()` and the `admin_premium_*` functions. Chapter access (`can_access_chapter()`) checks the free chapters, the unlock's grades and its expiry on the server, so locked notes, quizzes and past papers are never sent to the browser.
+- Students can read their own Premium purchase (reference and status) but not the admin notes or bank reference, and can only create one through `premium_start()`, which needs their mobile number. Only admins verify, activate, extend or revoke.
 - Emails and phone numbers live in `student_private`, readable only by the student themselves and by admins.
 - Admin functions check `is_admin()` on the server.
 
@@ -160,8 +357,8 @@ Each medium is a separate subject (`islam-ol` = Tamil, `islam-ol-en` = English),
 ```
 src/app/            routes: landing, (app) student area, admin/, api/panda
 src/components/     ChapterList, QuizRunner, FlashcardDeck, ExamVault, NoteReader, …
-src/lib/            catalog, levels (O/L, A/L streams), content loader, session, progress, gamification, panda retrieval
-scripts/            build-content.mjs (markdown → JSON)
+src/lib/            catalog, levels (O/L, A/L streams), content loader, session, progress, gamification, panda/ (RAG)
+scripts/            build-content.mjs (markdown → JSON), build-panda-index.mjs (Panda notes index)
 supabase/           SQL migrations
 content/            study material (markdown)
 ```

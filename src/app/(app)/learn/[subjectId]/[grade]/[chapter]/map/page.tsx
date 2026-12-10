@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { redirect } from "next/navigation";
 import { ChevronRight, Globe, MapPinned } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: canonicalUrl(seo.path), languages: seo.languages },
-    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/logo.jpg"] },
+    openGraph: { type: "article", siteName: "StudyBuddy", title: seo.title, description: seo.description, url: canonicalUrl(seo.path), images: ["/studybuddy-logo.jpg"] },
   };
 }
 

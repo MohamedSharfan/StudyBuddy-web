@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Loader2, Lock, Unlock } from "lucide-react";
+import { Check, Loader2, LockOpen } from "lucide-react";
 import { adminSetUnlock } from "@/app/actions";
+import { useAdminRefresh } from "./useAdminRefresh";
 
 /** Unlock / lock a subject for one student, with an optional payment note. */
-export function UnlockToggle({ userId, subjectId, unlocked, compact = false }: { userId: string; subjectId: string; unlocked: boolean; compact?: boolean }) {
+export function UnlockToggle({ userId, subjectId, unlocked, subjectName }: { userId: string; subjectId: string; unlocked: boolean; subjectName?: string; compact?: boolean }) {
   const [pending, start] = useTransition();
+  const refresh = useAdminRefresh();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -19,55 +21,68 @@ export function UnlockToggle({ userId, subjectId, unlocked, compact = false }: {
       else {
         setOpen(false);
         setNote("");
+        await refresh();
       }
     });
 
   if (unlocked)
     return (
-      <button
-        onClick={() => {
-          if (confirm("Lock this subject for the student again?")) run(false);
-        }}
-        disabled={pending}
-        className={`btn btn-ghost btn-sm !border-gold !text-gold hover:!border-lilac hover:!text-lilac group ${compact ? "" : "min-w-[118px]"}`}
-        title="Click to lock again"
-      >
-        {pending ? <Loader2 size={14} className="animate-spin" /> : <Unlock size={14} />}
-        <span className="group-hover:hidden">Unlocked</span>
-        <span className="hidden group-hover:inline">Lock</span>
-      </button>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="a-badge a-badge-success">
+          <Check size={12} /> Unlocked
+        </span>
+        <button
+          type="button"
+          className="a-btn a-btn-ghost a-btn-sm"
+          disabled={pending}
+          onClick={() => {
+            if (confirm(`Lock ${subjectName ?? "this subject"} for this student again?`)) run(false);
+          }}
+        >
+          {pending ? <Loader2 size={13} className="animate-spin" /> : null} Lock
+        </button>
+      </span>
     );
 
   return (
-    <div className="relative">
-      <button onClick={() => setOpen((o) => !o)} disabled={pending} className={`btn btn-gold btn-sm ${compact ? "" : "min-w-[118px]"}`}>
-        {pending ? <Loader2 size={14} className="animate-spin" /> : <Lock size={14} />} Unlock
+    <div className="relative inline-block">
+      <button type="button" onClick={() => setOpen((o) => !o)} disabled={pending} className="a-btn a-btn-primary a-btn-sm" aria-expanded={open}>
+        {pending ? <Loader2 size={13} className="animate-spin" /> : <LockOpen size={13} />} Unlock
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-2 z-20 w-[280px] glass p-3 pop shadow-2xl">
-          <label className="label" htmlFor={`note-${userId}`}>
-            Payment note (optional)
-          </label>
-          <input
-            id={`note-${userId}`}
-            className="input !min-h-[40px] text-sm"
-            placeholder="e.g. Paid via bank · ref 1234"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            maxLength={200}
-            autoFocus
-            onKeyDown={(e) => e.key === "Enter" && run(true)}
-          />
-          {err && <p className="text-xs text-lilac mt-2">{err}</p>}
-          <div className="flex gap-2 mt-3">
-            <button className="btn btn-gold btn-sm flex-1" onClick={() => run(true)} disabled={pending}>
-              {pending && <Loader2 size={14} className="animate-spin" />} Confirm unlock
-            </button>
-            <button className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}>
-              Cancel
-            </button>
+        <>
+          <button type="button" aria-label="Close" className="fixed inset-0 z-40 bg-black/30 sm:bg-transparent" onClick={() => setOpen(false)} />
+          <div
+            role="dialog"
+            aria-label="Confirm unlock"
+            className="fixed inset-x-3 bottom-3 z-50 rounded-xl border border-a-border bg-a-surface p-4 text-left shadow-[var(--a-shadow-lg)] sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[300px]"
+          >
+            <p className="text-sm font-semibold text-a-fg">Unlock {subjectName ?? "subject"}</p>
+            <p className="mt-0.5 text-xs text-a-muted">The student gets access to every chapter straight away.</p>
+            <label className="a-label mt-3" htmlFor={`note-${userId}-${subjectId}`}>
+              Payment note <span className="font-normal text-a-faint">(optional)</span>
+            </label>
+            <input
+              id={`note-${userId}-${subjectId}`}
+              className="a-input"
+              placeholder="e.g. Bank transfer, ref 1234"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              maxLength={200}
+              autoFocus
+              onKeyDown={(e) => e.key === "Enter" && run(true)}
+            />
+            {err && <p className="mt-2 text-xs text-a-danger">{err}</p>}
+            <div className="mt-4 flex justify-end gap-2">
+              <button type="button" className="a-btn a-btn-secondary a-btn-sm" onClick={() => setOpen(false)}>
+                Cancel
+              </button>
+              <button type="button" className="a-btn a-btn-primary a-btn-sm" onClick={() => run(true)} disabled={pending}>
+                {pending && <Loader2 size={13} className="animate-spin" />} Confirm unlock
+              </button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

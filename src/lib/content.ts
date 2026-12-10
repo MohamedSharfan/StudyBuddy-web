@@ -5,7 +5,7 @@ import { chapterId } from "./catalog";
 
 export type QuizOption = { key: string; text: string };
 export type QuizQuestion = { prompt: string; options: QuizOption[]; answer: string; explanation: string; difficulty: string };
-export type Flashcard = { front: string; back: string };
+export type Flashcard = { front: string; back: string; image?: { src: string; alt: string; w: number; h: number } };
 export type PastMcq = QuizQuestion & {
   year: number | null;
   yearLabel: string;
@@ -31,6 +31,133 @@ export type PastStructured = {
   /** History Part II Q1 (b): the picture the question is about. */
   image?: WebImage;
 };
+// ── Mathematics ──
+export type MathsDiagram = { src: string; alt: string; w: number; h: number };
+export type MathsBlock =
+  | { type: "diagram"; src: string; alt: string; w: number; h: number }
+  | { type: "worked_example"; label: string; question: string; steps: { step: string; reason?: string }[]; answer: string; table?: string[][] }
+  | { type: "practice"; label: string; question: string; answer: string; solution?: string; hint?: string }
+  | {
+      type: "experiment";
+      label: string;
+      aim: string;
+      materials: string[];
+      safety: string[];
+      steps: string[];
+      observations: string;
+      conclusion: string;
+      explanation?: string;
+      precautions?: string[];
+      tip?: string;
+      image?: MathsDiagram;
+    }
+  | { type: string; label: string; text?: string; math?: string; items?: string[]; table?: string[][]; head?: string[]; caption?: string };
+export type MathsNotes = {
+  intro: string;
+  remember: string;
+  /** Science: "Before you begin" blocks, shown before the first topic. */
+  before?: MathsBlock[];
+  /** number: the textbook's topic number ("2.1"), when the package gives it. */
+  concepts: { title: string; number?: string; blocks: MathsBlock[] }[];
+  /** Science: the chapter summary at the end of the notes. */
+  summary?: { points: string[]; formulae: string[]; exam: string[]; checklist: string[] };
+};
+export type MathsQuestion = {
+  /** mcq, true_false, numeric, fill_blank, short_answer */
+  type: string;
+  typeLabel: string;
+  difficulty: string;
+  question: string;
+  options?: { key: string; text: string }[];
+  /** Correct option key (mcq, true_false). */
+  answer?: string;
+  /** Every option key that is marked right, when the scheme accepts more than one (Science past papers). */
+  answers?: string[];
+  /** Correct answer as text. */
+  correct: string;
+  /** Typed answers that count as correct (numeric, fill_blank, short_typed). */
+  accepted?: string[];
+  /** Numeric answers: how far from an accepted value still counts as correct. */
+  tolerance?: number;
+  hint?: string;
+  steps: string[];
+  explanation: string;
+  diagram?: MathsDiagram;
+  /** Figures for the question (Science past papers). */
+  images?: MathsDiagram[];
+};
+export type MathsPaper = {
+  year: number;
+  /** Exam session when it differs from the year, e.g. "2021 (2022)". */
+  yearLabel?: string;
+  /** Tamil medium: an original practice question on the same skill as the official one (the official wording isn't shown). */
+  variant?: boolean;
+  /** What the official question tests (Tamil medium). */
+  skill?: string;
+  /** A note shown on the question, e.g. that it is based on a translated paper. */
+  note?: string;
+  paper: string;
+  part: string;
+  number: number;
+  subsection?: string;
+  marks: number | null;
+  /** Science: the introduction of the whole question, shown above this part. */
+  context?: string;
+  question: string;
+  /** Science: figures from the paper. */
+  images?: MathsDiagram[];
+  /** Science: a figure that is part of the answer. */
+  answerImage?: MathsDiagram;
+  /** Science: where the answer comes from, when it isn't the official English scheme. */
+  answerNote?: string;
+  /** Science: a note from the marking scheme (all-or-nothing, handwritten additions, …). */
+  markingNote?: string;
+  /** Science: StudyBuddy's short explanation of the answer. */
+  explanation?: string;
+  /** Words describing the original figure (the figure itself isn't included). */
+  figure?: string;
+  answer: string;
+  steps: Record<string, string[]>;
+  marking: string[];
+  /** Where the wording and answer come from (translation note). */
+  source?: string;
+  /** % of candidates who answered correctly (official evaluation reports). */
+  facility?: number;
+  also: { grade: number; number: number }[];
+};
+export type MathsFormula = {
+  type: string;
+  name: string;
+  formula: string;
+  pathways: string[];
+  symbols?: string[];
+  when?: string;
+  conditions?: string;
+  units?: string;
+  example?: string;
+  mistake?: string;
+  /** Important note / remember (Tamil medium). */
+  note?: string;
+  notes?: Record<string, string>;
+};
+export type MathsContent = {
+  subtopics: string[];
+  notes: Record<string, MathsNotes | null>;
+  cards: Flashcard[];
+  cardOrder: Record<string, number[]>;
+  quiz: MathsQuestion[];
+  quizOrder: Record<string, number[]>;
+  papers: MathsPaper[];
+  papersNote: string;
+  formulas: MathsFormula[];
+  /** Science: Paper I questions, as a scored MCQ practice. */
+  paperMcq?: MathsQuestion[];
+  /** Science: the revision bank (formulae, definitions, units, diagrams, …), in sections. */
+  revision?: RevisionSection[];
+};
+export type RevisionItem = { heading: string; math?: string; image?: MathsDiagram; lines: { label: string; text: string }[] };
+export type RevisionSection = { type: string; title: string; items: RevisionItem[] };
+
 export type ChapterContent = {
   id: string;
   subjectId: string;
@@ -41,6 +168,8 @@ export type ChapterContent = {
   flashcards: Flashcard[];
   quiz: QuizQuestion[];
   pastPapers: { mcq: PastMcq[]; structured: PastStructured[]; related: string; pattern: string; years: Record<string, number> };
+  /** Mathematics and Science: content for both pathways. */
+  maths?: MathsContent;
 };
 
 const cache = new Map<string, ChapterContent>();

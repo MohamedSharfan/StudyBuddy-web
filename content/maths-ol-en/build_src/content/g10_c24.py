@@ -1,0 +1,58 @@
+from dsl import *
+
+CH = chapter(
+intro_f="An arithmetic progression (AP) is a list of numbers where you add the same amount each time: 3, 7, 11, 15, ... (add 4). You will find any term and the sum of many terms.",
+intro_s="Identify APs, use Tₙ = a + (n − 1)d and Sₙ = n/2{2a + (n − 1)d} = n/2(a + l) to solve problems.",
+pre="A sequence is a list of numbers in order. The 1st term is T₁, the 2nd is T₂, and so on.",
+concepts=[
+concept("The nth term of an AP",
+  f="Start with the first term a and keep adding the common difference d. To reach the 10th term you add d nine times.",
+  life="You save Rs 50 in week 1 and Rs 10 more each week: 50, 60, 70, ... In week 10 you save 50 + 9 × 10 = Rs 140.",
+  rule="Tₙ = a + (n − 1)d   (a = first term, d = common difference = T₂ − T₁)",
+  ex=ex("Find the 20th term of 3, 7, 11, 15, ...", [
+      ("a = 3, d = 7 − 3 = 4.", None),
+      ("T₂₀ = 3 + (20 − 1) × 4 = 3 + 76 = 79.", "To reach term 20 you add d nineteen times.")], "79", check="3+19*4==79"),
+  s="Find n for a given term by solving a + (n − 1)d = Tₙ; n must be a positive integer, otherwise the number is not a term.",
+  sx=ex("Which term of 5, 8, 11, ... is 62?", ["5 + (n − 1)3 = 62", "3(n − 1) = 57, n = 20"], "20th term", check="5+19*3==62"),
+  mistake="Using n × d instead of (n − 1)d.",
+  tf=tr("Find the 10th term of 2, 5, 8, ...", "29", check="2+9*3==29"),
+  ts=tr("The 4th term of an AP is 17 and the 9th term is 42. Find a and d.", "a = 2, d = 5", "5d = 25 → d = 5; a + 15 = 17 → a = 2.", check="2+3*5==17 and 2+8*5==42")),
+concept("Sum of the first n terms",
+  f="To add many terms quickly, pair the first and last, the second and second-last... each pair has the same total.",
+  rule="Sₙ = n/2 {2a + (n − 1)d}   or   Sₙ = n/2 (a + l), where l is the last term.",
+  ex=ex("Find the sum of the first 15 terms of 4, 7, 10, ...", [
+      ("a = 4, d = 3, n = 15.", None),
+      ("S₁₅ = 15/2 {8 + 14 × 3} = 15/2 × 50 = 375.", None)], "375", check="sum(4+3*k for k in range(15))==375"),
+  s="Use n/2(a + l) when the last term is known. Tₙ = Sₙ − Sₙ₋₁.",
+  sx=ex("Rows of seats: 12 in the first row, 2 more in each row. How many seats in 20 rows?", ["S₂₀ = 10{24 + 19 × 2}", "= 10 × 62 = 620"], "620", check="sum(12+2*k for k in range(20))==620"),
+  exam="Write the formula, then the substitution, then the answer — each line can earn a mark.",
+  tf=tr("Find 1 + 2 + 3 + ... + 100.", "5050", check="sum(range(1,101))==5050"),
+  ts=tr("How many terms of 3, 6, 9, ... must be added to give 135?", "9", "n/2{6 + 3(n − 1)} = 135 → 3n² + 3n − 270 = 0 → n² + n − 90 = 0 → n = 9.", check="sum(3*k for k in range(1,10))==135")),
+],
+cards=[
+ ("What is an arithmetic progression?", "A sequence with a constant difference between consecutive terms.", "b"),
+ ("Formula for the nth term of an AP?", "Tₙ = a + (n − 1)d", "b"),
+ ("Formula for the sum of n terms of an AP?", "Sₙ = n/2{2a + (n − 1)d}", "b"),
+ ("Sum using first and last term?", "Sₙ = n/2(a + l)", "s"),
+ ("Common difference of 10, 7, 4, ...?", "−3", "b"),
+ ("Next term of 5, 9, 13, ...?", "17", "f"),
+ ("How do you find d?", "Subtract a term from the next term: d = T₂ − T₁.", "f"),
+ ("1 + 2 + ... + 10 = ?", "55", "s"),
+],
+quiz=[
+ q("mcq","E","b","The common difference of 4, 9, 14, 19, ... is","5",opts=["4","9","−5"],exp="9 − 4 = 5.",check="9-4==5"),
+ q("numeric","E","f","Write the next term of 2, 8, 14, 20, ...","26",check="20+6==26",exp="Add 6.",accept=["26"]),
+ q("numeric","I","b","Find the 12th term of 6, 10, 14, ...","50",steps=["a = 6, d = 4","T₁₂ = 6 + 11 × 4 = 50"],check="6+11*4==50",exp="Use Tₙ = a + (n − 1)d.",accept=["50"]),
+ q("mcq","I","b","Which term of 5, 9, 13, ... is 81?","20th",opts=["19th","21st","16th"],steps=["5 + 4(n − 1) = 81","n − 1 = 19"],exp="Solve for n.",check="5+19*4==81"),
+ q("numeric","I","b","Find the sum of the first 10 terms of 3, 7, 11, ...","210",steps=["S₁₀ = 5{6 + 9 × 4}","= 5 × 42 = 210"],check="sum(3+4*k for k in range(10))==210",exp="Use Sₙ.",accept=["210"]),
+ q("short_answer","A","b","A hall has 15 seats in the first row and each row has 3 more seats than the row before. Can 25 rows seat 1300 people?","No. S₂₅ = 25/2{30 + 24 × 3} = 1275 < 1300.",steps=["S₂₅ = 12.5 × 102","= 1275","1275 < 1300"],exp="Compare the total with the requirement.",check="sum(15+3*k for k in range(25))==1275"),
+ q("mcq","A","s","The 3rd term of an AP is 11 and the 7th term is 27. The first term is","3",opts=["4","7","−1"],steps=["4d = 16, d = 4","a + 8 = 11, a = 3"],exp="Subtract the two term equations.",check="3+2*4==11 and 3+6*4==27"),
+ q("true_false","I","s","True or false: 100 is a term of 3, 7, 11, ...","False",steps=["3 + 4(n − 1) = 100","n − 1 = 24.25, not a whole number"],exp="n must be a positive integer.",check="(100-3)%4!=0"),
+],
+formulas=[
+ fm("nth term of an AP","Tₙ = a + (n − 1)d",symbols=["a: first term","d: common difference","n: position"],example="3, 7, 11, ...: T₂₀ = 79",check="3+19*4==79"),
+ fm("Sum of an AP","Sₙ = n/2{2a + (n − 1)d}",example="4, 7, 10, ...: S₁₅ = 375",check="sum(4+3*k for k in range(15))==375"),
+ fm("Sum using the last term","Sₙ = n/2(a + l)",example="1 + 2 + ... + 100 = 50 × 101 = 5050",check="sum(range(1,101))==5050"),
+ fm("Common difference","d = Tₙ₊₁ − Tₙ",kind="rule",example="10, 7, 4: d = −3"),
+],
+)

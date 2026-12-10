@@ -1,0 +1,5162 @@
+{
+  "meta": {
+    "subject": "Mathematics",
+    "subject_label": "Mathematics",
+    "medium": "ta",
+    "grade": 11,
+    "grade_label": "Grade 11",
+    "section": "notes",
+    "section_label": "Notes",
+    "pathways": [
+      {
+        "key": "foundation",
+        "label": "Foundation Pathway"
+      },
+      {
+        "key": "standard",
+        "label": "Standard Pathway"
+      }
+    ],
+    "schema_version": "1.0.0",
+    "content_language": "ta",
+    "label_language": "en",
+    "platform": "StudyBuddy",
+    "generated_on": "2026-12-04"
+  },
+  "chapters": [
+    {
+      "chapter_id": "MATH-G11-C01",
+      "chapter_number": 1,
+      "chapter_sequence": 1,
+      "chapter_title": "மெய்யெண்கள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 1
+      },
+      "subtopics": [
+        "எண்களை வகைப்படுத்தல்",
+        "விகிதமுறு எண்களும் தசம வகைக்குறிப்பும் (முடிவுறு தசமம், மடங்கு தசமம்)",
+        "விகிதமுறா எண்கள்",
+        "சேடுகள்",
+        "சேடுகளைச் சுருக்குதல்",
+        "பகுதியை விகிதமுறு எண்ணாக மாற்றுதல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C01-NOTE-F-01",
+            "title": "எண் தொடைகள்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "நேர் நிறைவெண்கள் (எண்ணும் எண்கள்): ℤ⁺ = {1, 2, 3, …}",
+                  "நிறைவெண்கள்: ℤ = {…, −2, −1, 0, 1, 2, …}",
+                  "விகிதமுறு எண்கள் ℚ: a/b வடிவில் (a, b நிறைவெண்கள், b ≠ 0) எழுதக்கூடியவை.",
+                  "விகிதமுறா எண்கள்: a/b வடிவில் எழுத முடியாதவை (உதா: √2, π).",
+                  "மெய்யெண்கள் ℝ: விகிதமுறு எண்களும் விகிதமுறா எண்களும் சேர்ந்த தொடை."
+                ]
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "1 m பக்கமுடைய சதுரத்தின் மூலைவிட்டம் √2 m. இதன் தசமம் 1.41421356… முடிவில்லாமலும் மீளாமலும் தொடர்கிறது. ஆகவே √2 விகிதமுறா எண்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "−5, 3/4, √9, √7, 0.25 இவற்றுள் விகிதமுறா எண் எது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "√7 (√9 = 3 விகிதமுறு எண்)",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C01-NOTE-F-02",
+            "title": "முடிவுறு தசமமும் மடங்கு தசமமும்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஒவ்வொரு விகிதமுறு எண்ணையும் முடிவுறு தசமமாக (உதா: 1/2 = 0.5) அல்லது மடங்கு தசமமாக (உதா: 2/3 = 0.666…) எழுதலாம்."
+              },
+              {
+                "label": "Rule",
+                "text": "சுருக்கிய a/b இல் பகுதியின் முதன்மைக் காரணிகள் 2, 5 மட்டுமே எனின் முடிவுறு தசமம்; வேறு முதன்மைக் காரணி இருப்பின் மடங்கு தசமம்."
+              },
+              {
+                "label": "Example",
+                "items": [
+                  "12.4444… = 12.4̇",
+                  "2.131313… = 2.1̇3̇",
+                  "5.11333… = 5.113̇"
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "0.4̇ ஐ விகிதமுறு எண்ணாக (பின்னமாக) எழுதுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "x = 0.444… என்க.",
+                    "math": "10x = 4.444…"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "கழிக்குக.",
+                    "math": "10x − x = 4 ⇒ 9x = 4"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 4/9"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "4/9",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "0.4̇ = 4/10 என எழுதுதல். 4/10 = 0.4 முடிவுறு தசமம்; 0.444… அல்ல."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "0.2̇7̇ ஐப் பின்னமாக எழுதுக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "3/11",
+                  "hidden_until_revealed": true,
+                  "solution": "100x − x = 27 ⇒ x = 27/99 = 3/11"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C01-NOTE-F-03",
+            "title": "சேடுகள்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "√2, √5, √20 போன்று விகிதமுறா எண்ணாகும் வர்க்கமூலங்கள் சேடுகள். √5 ஐ ஒரு தெரியாக் கணியம் போலக் கருதிச் சுருக்கலாம்: 3√5 + 6√5 = 9√5 (3x + 6x = 9x போல)."
+              },
+              {
+                "label": "Rule",
+                "math": "√(ab) = √a × √b ;  √(a/b) = √a / √b"
+              },
+              {
+                "label": "Worked Example",
+                "question": "√20 ஐ எளிய வடிவில் எழுதுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "20 இன் மிகப் பெரிய வர்க்கக் காரணி 4.",
+                    "math": "√20 = √(4 × 5) = √4 × √5"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 2√5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2√5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "4√5 ஐ முழுமைச் சேடாக எழுதுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "4 = √16.",
+                    "math": "4√5 = √16 × √5 = √80"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "√80",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "√2 + √3 = √5 அல்ல. வேறுபட்ட சேடுகளை (3√2 + 8√3) மேலும் சுருக்க முடியாது."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "√50 + √18 ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "8√2",
+                  "hidden_until_revealed": true,
+                  "solution": "5√2 + 3√2 = 8√2"
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C01-NOTE-S-01",
+            "title": "சேடுகளுடனான செய்கைகள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "4√63 − 5√7 − 8√28 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "4√63 = 4 × 3√7 = 12√7"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "8√28 = 8 × 2√7 = 16√7"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "12√7 − 5√7 − 16√7 = −9√7"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "−9√7",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Rule",
+                "math": "a/√b = a√b / b (பகுதியை விகிதமுறு எண்ணாக மாற்றுதல்)"
+              },
+              {
+                "label": "Worked Example",
+                "question": "2√6/√2 + √75 − 3/√12 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "2√6/√2 = 2√3 ; √75 = 5√3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "3/√12 = 3/(2√3) = 3√3/6 = √3/2"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "2√3 + 5√3 − √3/2 = 13√3/2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "13√3/2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "இறுதி விடையில் பகுதியில் சேடு இருக்கக் கூடாது; பகுதியை விகிதமுறு எண்ணாக மாற்றுக."
+              },
+              {
+                "label": "Quick Practice",
+                "question": "6/√3 இன் பகுதியை விகிதமுறு எண்ணாக மாற்றுக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "2√3",
+                  "hidden_until_revealed": true
+                }
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "(√3 + 2)(√3 − 2) ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "−1",
+                  "hidden_until_revealed": true,
+                  "solution": "(√3)² − 2² = 3 − 4 = −1"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C01-NOTE-S-02",
+            "title": "மடங்கு தசமத்திலிருந்து பின்னம்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "0.12̇ ஐப் பின்னமாக எழுதுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "x = 0.1222… ⇒ 10x = 1.222… ; 100x = 12.222…"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "100x − 10x = 11 ⇒ 90x = 11"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 11/90"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "11/90",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Useful Tip",
+                "text": "மீளும் பகுதியின் இலக்க எண்ணிக்கைக்கேற்ப 10, 100, 1000 இனால் பெருக்கிக் கழித்தால் மீளும் பகுதி நீங்கும்."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C02",
+      "chapter_number": 2,
+      "chapter_sequence": 2,
+      "chapter_title": "சுட்டிகளும் மடக்கைகளும் I",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 15
+      },
+      "subtopics": [
+        "சுட்டி விதிகள் (மீட்டல்)",
+        "பின்னச் சுட்டிகளும் மூலங்களும்",
+        "சுட்டிகளைக் கொண்ட சமன்பாடுகள்",
+        "மடக்கை விதிகள் (மீட்டல்)",
+        "மடக்கைகளைக் கொண்ட சமன்பாடுகள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C02-NOTE-F-01",
+            "title": "சுட்டி விதிகள்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "aᵐ × aⁿ = aᵐ⁺ⁿ",
+                  "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+                  "(aᵐ)ⁿ = aᵐⁿ",
+                  "a⁰ = 1 (a ≠ 0)",
+                  "a⁻ⁿ = 1/aⁿ",
+                  "(ab)ⁿ = aⁿbⁿ"
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "(5²)² ÷ 5³ இன் பெறுமானத்தைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "வலுவின் வலு: சுட்டிகளைப் பெருக்குக.",
+                    "math": "5⁴ ÷ 5³"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "வகுத்தல்: சுட்டிகளைக் கழிக்குக.",
+                    "math": "5¹ = 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "2³ × 2⁴ = 4⁷ என அடிகளையும் பெருக்குவது தவறு. அடி மாறாது: 2⁷."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "3⁻² இன் பெறுமானம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "1/9",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C02-NOTE-F-02",
+            "title": "பின்னச் சுட்டிகள்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "math": "a^(1/n) = ⁿ√a ;  a^(m/n) = (ⁿ√a)ᵐ"
+              },
+              {
+                "label": "Explanation",
+                "text": "a^(1/2) × a^(1/2) = a¹ = a. ஆகவே a^(1/2) என்பது a இன் வர்க்கமூலம். அதேபோல் a^(1/3) கனமூலம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "8^(2/3) இன் பெறுமானத்தைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "முதலில் கனமூலம்.",
+                    "math": "∛8 = 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "பின் வர்க்கம்.",
+                    "math": "2² = 4"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "4",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Useful Tip",
+                "text": "பின்னச் சுட்டியில் முதலில் மூலத்தை எடுத்துப் பின் வலுவைக் காண்பது கணிப்பை இலகுவாக்கும் (எண்கள் சிறியதாகும்)."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "16^(3/4) இன் பெறுமானம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "8",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C02-NOTE-F-03",
+            "title": "சுட்டிச் சமன்பாடுகள்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "aˣ = aʸ எனின் x = y (a > 0, a ≠ 1). இரு பக்கங்களையும் ஒரே அடியின் வலுக்களாக எழுதுக."
+              },
+              {
+                "label": "Worked Example",
+                "question": "2ˣ = 32 ஐத் தீர்க்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "32 = 2⁵ ⇒ 2ˣ = 2⁵"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "x = 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "9ˣ⁺¹ = 27 ஐத் தீர்க்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "இரண்டையும் 3 இன் வலுக்களாக எழுதுக.",
+                    "math": "3²⁽ˣ⁺¹⁾ = 3³"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "2x + 2 = 3 ⇒ x = 1/2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 1/2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "5²ˣ⁻¹ = 125 ஐத் தீர்க்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 2",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C02-NOTE-S-01",
+            "title": "சுட்டிக் கோவைகளைச் சுருக்குதல்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "∛(343x^(3/2)) ÷ x ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "= 343^(1/3) × x^(1/2) ÷ x"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 7 × x^(1/2 − 1) = 7x^(−1/2)"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "= 7/√x"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "7/√x",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Quick Practice",
+                "question": "(27a⁶)^(2/3) ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "9a⁴",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C02-NOTE-S-02",
+            "title": "மடக்கைச் சமன்பாடுகள்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "logₐ (mn) = logₐ m + logₐ n",
+                  "logₐ (m/n) = logₐ m − logₐ n",
+                  "logₐ mʳ = r logₐ m",
+                  "logₐ x = y ⇔ aʸ = x"
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "lg x + lg 4 = lg 20 ஐத் தீர்க்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "lg 4x = lg 20"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "4x = 20 ⇒ x = 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "log₂ (x + 1) + log₂ (x − 1) = 3 ஐத் தீர்க்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "log₂ (x² − 1) = 3 ⇒ x² − 1 = 8"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "x² = 9 ⇒ x = ±3"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x − 1 > 0 ஆக வேண்டும் ⇒ x = 3"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 3",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "மடக்கைச் சமன்பாட்டின் தீர்வுகளைச் சரிபார்க்குக: மடக்கைக்குள் உள்ள கோவை நேராக இருக்க வேண்டும்."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "2 lg 3 + lg 5 − lg 9 இன் பெறுமானம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "lg 5",
+                  "hidden_until_revealed": true,
+                  "solution": "lg (9 × 5 ÷ 9) = lg 5"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C03",
+      "chapter_number": 3,
+      "chapter_sequence": 3,
+      "chapter_title": "சுட்டிகளும் மடக்கைகளும் II",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 27
+      },
+      "subtopics": [
+        "மடக்கை அட்டவணையும் அதன் பயன்பாடுகளும் (மீட்டல்)",
+        "ஒன்றிலும் குறைந்த தசம எண்களின் மடக்கைகள் (பிரிகோடு)",
+        "பிரிகோட்டு மடக்கைகளுடன் செய்கைகள்",
+        "வலுக்களும் மூலங்களும் கொண்ட கோவைகளைச் சுருக்குதல்",
+        "விஞ்ஞானக் கணிகருவியின் பயன்பாடு"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C03-NOTE-F-01",
+            "title": "ஒன்றிலும் குறைந்த எண்களின் மடக்கை",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "0 இற்கும் 1 இற்கும் இடையிலுள்ள எண்ணின் மடக்கையின் சிறப்பியல்பு மறை; தசமக் கூட்டு எப்போதும் நேர். சிறப்பியல்பு மறை என்பதைக் காட்ட இலக்கத்தின் மேல் கோடு இடப்படும் (பிரிகோடு)."
+              },
+              {
+                "label": "Example",
+                "table": [
+                  [
+                    "எண்",
+                    "விஞ்ஞான முறைக் குறிப்பீடு",
+                    "மடக்கை"
+                  ],
+                  [
+                    "5.432",
+                    "5.432 × 10⁰",
+                    "0.7350"
+                  ],
+                  [
+                    "0.5432",
+                    "5.432 × 10⁻¹",
+                    "1̄.7350"
+                  ],
+                  [
+                    "0.05432",
+                    "5.432 × 10⁻²",
+                    "2̄.7350"
+                  ],
+                  [
+                    "0.005432",
+                    "5.432 × 10⁻³",
+                    "3̄.7350"
+                  ]
+                ]
+              },
+              {
+                "label": "Explanation",
+                "text": "2̄.7350 என்பது \"பிரிகோடு இரண்டு தசம் ஏழு மூன்று ஐந்து பூச்சியம்\" என வாசிக்கப்படும். அதன் பொருள் −2 + 0.7350."
+              },
+              {
+                "label": "Useful Tip",
+                "text": "1 இலும் குறைந்த எண்ணில் தசமப் புள்ளிக்குப் பின் முதல் பூச்சியமல்லாத இலக்கத்துக்கு முன் k பூச்சியங்கள் இருப்பின் சிறப்பியல்பு (k + 1) பிரிகோடு. உதா: 0.005432 இல் 2 பூச்சியங்கள் ⇒ 3̄."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "2̄.7350 ஐ −2.7350 எனக் கருதுதல். உண்மையில் 2̄.7350 = −2 + 0.7350 = −1.2650."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "lg 3.45 = 0.5378 எனின் lg 0.0345 ஐ எழுதுக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "2̄.5378",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C03-NOTE-F-02",
+            "title": "பிரிகோட்டு மடக்கைகளைக் கூட்டல், கழித்தல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "items": [
+                  "தசமக் கூட்டுகளை வழமைபோல் கூட்டுக/கழிக்குக.",
+                  "தசமப் பகுதியிலிருந்து வரும் எடுப்பைச் (1) சிறப்பியல்புடன் சேர்க்குக.",
+                  "சிறப்பியல்புகளை நிறைவெண்களாகக் கூட்டுக/கழிக்குக."
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "2̄.6 + 1̄.7 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "தசமப் பகுதிகள்.",
+                    "math": "0.6 + 0.7 = 1.3 ⇒ 0.3, எடுப்பு 1"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "சிறப்பியல்புகள்.",
+                    "math": "−2 + (−1) + 1 = −2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2̄.3",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "1̄.4 − 2̄.9 ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "0.5",
+                  "hidden_until_revealed": true,
+                  "solution": "(−1 + 0.4) − (−2 + 0.9) = −0.6 + 1.1 = 0.5"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C03-NOTE-F-03",
+            "title": "அட்டவணையால் பெருக்கல், வகுத்தல்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "0.0368 × 4.25 ஐ மடக்கை அட்டவணையால் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "lg 0.0368 = 2̄.5658 ; lg 4.25 = 0.6284"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "கூட்டுத்தொகை = 1̄.1942"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "antilog 1̄.1942 = 1.564 × 10⁻¹ = 0.1564"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஏறக்குறைய 0.1564",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Remember",
+                "text": "antilog இல் சிறப்பியல்பு n̄ எனின் 10⁻ⁿ ஆல் பெருக்குக."
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C03-NOTE-S-01",
+            "title": "பிரிகோட்டு மடக்கைகளுடன் பெருக்கல், வகுத்தல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "பிரிகோட்டு மடக்கையை ஒரு எண்ணால் பெருக்கும்போது சிறப்பியல்பையும் தசமக் கூட்டையும் தனித்தனியே பெருக்கிச் சேர்க்குக. வகுக்கும்போது சிறப்பியல்பு வகுபடக்கூடியதாக மாற்றி எழுதுக."
+              },
+              {
+                "label": "Worked Example",
+                "question": "2̄.5 × 3 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(−2 × 3) + (0.5 × 3) = −6 + 1.5"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= −5 + 0.5 = 5̄.5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5̄.5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "1̄.6 ÷ 2 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "−1 இரண்டால் சரியாக வகுபடாது. 1̄.6 = 2̄ + 1.6 என எழுதுக.",
+                    "math": "(−2 + 1.6) ÷ 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= −1 + 0.8 = 1̄.8"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "1̄.8",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "√0.0625 ஐ மடக்கை அட்டவணையால் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "lg 0.0625 = 2̄.7959"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "½ × 2̄.7959 = 1̄.39795 ≈ 1̄.3980"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "antilog 1̄.3980 = 0.25"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "0.25",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "பரீட்சையில் \"மடக்கை அட்டவணையைப் பயன்படுத்தி\" எனின் ஒவ்வொரு மடக்கையையும் படிமுறையாகக் காட்டுக; இறுதி விடையை அட்டவணைத் துல்லியத்துக்கு (நான்கு பொருளுடை இலக்கங்கள்) தருக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "(0.48)³ ஐ மடக்கை அட்டவணையால் காண்க (lg 4.8 = 0.6812).",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஏறக்குறைய 0.1106",
+                  "hidden_until_revealed": true,
+                  "solution": "lg 0.48 = 1̄.6812 ; × 3 = 1̄.0436 ; antilog = 0.1106"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C03-NOTE-S-02",
+            "title": "விஞ்ஞானக் கணிகருவி",
+            "blocks": [
+              {
+                "label": "Useful Tip",
+                "text": "^ சாவி வலுக்களையும், √ சாவி வர்க்கமூலங்களையும் கணிக்கும். log சாவி பத்தின் அடியிலான மடக்கையைத் தரும் (0.0345 இற்கு −1.4622… இது 2̄.5378 இற்குச் சமம்)."
+              },
+              {
+                "label": "Important Note",
+                "text": "கணிகருவி தரும் மறை மடக்கையைப் பிரிகோட்டு வடிவுக்கு மாற்ற: −1.4622 = −2 + 0.5378 = 2̄.5378."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C04",
+      "chapter_number": 4,
+      "chapter_sequence": 4,
+      "chapter_title": "திண்மங்களின் மேற்பரப்பின் பரப்பளவு",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 49
+      },
+      "subtopics": [
+        "கூம்பகம்",
+        "அடி சதுரமாகவுள்ள செங்கூம்பகத்தின் மேற்பரப்பின் பரப்பளவு",
+        "செவ்வட்டக் கூம்பின் மேற்பரப்பின் பரப்பளவு",
+        "கோளத்தின் மேற்பரப்பின் பரப்பளவு"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C04-NOTE-F-01",
+            "title": "சதுரச் செங்கூம்பகம்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஒரு பல்கோணி அடியும், பொது உச்சியைக் கொண்ட முக்கோண முகங்களும் உடைய திண்மம் கூம்பகம். அடி சதுரமாகவும் உச்சியை அடியின் நடுப்புள்ளியுடன் இணைக்கும் கோடு அடிக்குச் செங்குத்தாகவும் இருப்பின் அது சதுரச் செங்கூம்பகம்."
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "எகிப்தின் பிரமிட்டுகள் சதுரச் செங்கூம்பக வடிவின. அவற்றின் வெளிப்புறச் சுவர்களுக்கு வர்ணம் பூச வேண்டுமாயின் நான்கு முக்கோண முகங்களின் பரப்பளவைக் கணிக்க வேண்டும்."
+              },
+              {
+                "label": "Formula",
+                "math": "மொத்த மேற்பரப்பின் பரப்பளவு = a² + 4 × ½ × a × l"
+              },
+              {
+                "label": "Explanation",
+                "text": "a சதுர அடியின் பக்க நீளம்; l ஒரு முக்கோண முகத்தின் செங்குத்து உயரம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "அடியின் பக்கம் 12 cm, செங்குத்து உயரம் 8 cm உடைய சதுரச் செங்கூம்பகத்தின் மொத்த மேற்பரப்பின் பரப்பளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "முக்கோண முகத்தின் செங்குத்து உயரம் (பைதகரசின் தேற்றம்).",
+                    "math": "l² = 8² + 6² = 100 ⇒ l = 10 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "ஒரு முக்கோண முகத்தின் பரப்பளவு.",
+                    "math": "½ × 12 × 10 = 60 cm²"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "மொத்தம் = 12 × 12 + 4 × 60 = 384 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "384 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "கூம்பகத்தின் செங்குத்து உயரத்தை (8 cm) முக்கோண முகத்தின் உயரமாகப் பயன்படுத்துதல். முக்கோண முகத்தின் உயரம் l வேறானது."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "அடியின் பக்கம் 20 cm, முக்கோண முகத்தின் செங்குத்து உயரம் 15 cm எனின் மொத்த மேற்பரப்பின் பரப்பளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "1000 cm²",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C04-NOTE-F-02",
+            "title": "செவ்வட்டக் கூம்பு",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "r: அடியின் ஆரை ; h: செங்குத்து உயரம் ; l: சாயுயரம்.",
+                  "l² = r² + h²",
+                  "வளைபரப்பின் பரப்பளவு = πrl",
+                  "மொத்த மேற்பரப்பின் பரப்பளவு = πrl + πr²"
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 7 cm, உயரம் 24 cm உடைய திண்மச் செவ்வட்டக் கூம்பின் சாயுயரத்தையும் வளைபரப்பின் பரப்பளவையும் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "l = √(7² + 24²) = √625 = 25 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "வளைபரப்பு = 22/7 × 7 × 25 = 550 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "l = 25 cm ; 550 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஆரை 14 cm, சாயுயரம் 20 cm உடைய கூம்பின் வளைபரப்பின் பரப்பளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "880 cm²",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C04-NOTE-F-03",
+            "title": "கோளம்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "கோளத்தின் மேற்பரப்பின் பரப்பளவு = 4πr²"
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு உதைபந்தின் மேற்பரப்பை மூட வேண்டிய தோலின் அளவு அதன் மேற்பரப்பின் பரப்பளவே. ஆரை 11 cm எனின் 4 × 22/7 × 121 ≈ 1521 cm²."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 7 cm உடைய கோளத்தின் மேற்பரப்பின் பரப்பளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "4 × 22/7 × 7 × 7 = 616 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "616 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Important Note",
+                "text": "திண்ம அரைக்கோளத்தின் மொத்த மேற்பரப்பு = வளைபரப்பு 2πr² + வட்ட முகம் πr² = 3πr²."
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C04-NOTE-S-01",
+            "title": "பிரசினங்கள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "சாயுயரம் 14 cm உடைய கூம்பின் வளைபரப்பின் பரப்பளவு 396 cm². ஆரையையும் செங்குத்து உயரத்தையும் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "22/7 × r × 14 = 396 ⇒ 44r = 396 ⇒ r = 9 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "h = √(14² − 9²) = √115 ≈ 10.72 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "r = 9 cm ; h ≈ 10.72 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 7 cm உடைய திண்ம அரைக்கோளத்தின் மொத்த மேற்பரப்பின் பரப்பளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "3πr² = 3 × 22/7 × 49"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 462 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "462 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒரு உருளையின் மேல் அதே ஆரையுடைய (7 cm) அரைக்கோளம் பொருத்தப்பட்ட திண்மத்தின் உருளைப் பகுதியின் உயரம் 10 cm. அடி மூடியது. மொத்த வெளி மேற்பரப்பின் பரப்பளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "அடி வட்டம் = πr² = 154"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "உருளை வளைபரப்பு = 2πrh = 440"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "அரைக்கோள வளைபரப்பு = 2πr² = 308"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "மொத்தம் = 902 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "902 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "சேர்த்தி திண்மங்களில் இணையும் இடத்திலுள்ள முகங்கள் வெளியே தெரியாது; அவற்றைச் சேர்க்கக் கூடாது."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "அடியின் பரிதி 44 m உடைய கூம்பு வடிவ மணற் குவியலின் சாயுயரம் 20 m. அடியின் ஆரையையும் வளைபரப்பின் பரப்பளவையும் காண்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "r = 7 m ; 440 m²",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C05",
+      "chapter_number": 5,
+      "chapter_sequence": 5,
+      "chapter_title": "திண்மங்களின் கனவளவு",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 63
+      },
+      "subtopics": [
+        "சதுரமுகி, கனவுரு, முக்கோண அரியம், உருளை (மீட்டல்)",
+        "அடி சதுரமாகவுள்ள செங்கூம்பகத்தின் கனவளவு",
+        "செவ்வட்டக் கூம்பின் கனவளவு",
+        "திண்மக் கோளத்தின் கனவளவு",
+        "சேர்த்தித் திண்மங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C05-NOTE-F-01",
+            "title": "மீட்டல்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "சதுரமுகி: a³",
+                  "கனவுரு: நீளம் × அகலம் × உயரம்",
+                  "முக்கோண அரியம், உருளை: குறுக்குவெட்டுப் பரப்பளவு × நீளம்"
+                ]
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C05-NOTE-F-02",
+            "title": "கூம்பகமும் கூம்பும்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "கூம்பகத்தின் கனவளவு = ⅓ × அடியின் பரப்பளவு × செங்குத்து உயரம்"
+              },
+              {
+                "label": "Formula",
+                "math": "கூம்பின் கனவளவு = ⅓πr²h"
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரே அடியும் ஒரே உயரமும் உடைய கூம்பு வடிவக் கிண்ணத்தால் நீரை அள்ளி உருளையில் ஊற்றினால் மூன்று முறையில் உருளை நிரம்பும். ஆகவே கூம்பின் கனவளவு உருளையின் கனவளவின் மூன்றில் ஒன்று."
+              },
+              {
+                "label": "Worked Example",
+                "question": "அடியின் பக்கம் 6 cm, செங்குத்து உயரம் 10 cm உடைய சதுரச் செங்கூம்பகத்தின் கனவளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "அடியின் பரப்பளவு = 6 × 6 = 36 cm²"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "கனவளவு = ⅓ × 36 × 10 = 120 cm³"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "120 cm³",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 7 cm, உயரம் 12 cm உடைய கூம்பின் கனவளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "⅓ × 22/7 × 7 × 7 × 12"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 616 cm³"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "616 cm³",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "கூம்பின் கனவளவில் சாயுயரம் l ஐப் பயன்படுத்துதல். கனவளவுக்குச் செங்குத்து உயரம் h வேண்டும்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஆரை 3 cm, உயரம் 7 cm உடைய கூம்பின் கனவளவு யாது? (π = 22/7)",
+                "answer": {
+                  "label": "Answer",
+                  "text": "66 cm³",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C05-NOTE-F-03",
+            "title": "கோளம்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "கோளத்தின் கனவளவு = 4/3 πr³ ; அரைக்கோளம் = 2/3 πr³"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 21 cm உடைய திண்மக் கோளத்தின் கனவளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "4/3 × 22/7 × 21 × 21 × 21"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 38 808 cm³"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "38 808 cm³",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஆரை 3 cm உடைய கோளத்தின் கனவளவை π சார்பில் தருக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "36π cm³",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C05-NOTE-S-01",
+            "title": "உருக்கி மீள்வார்த்தல் பிரசினங்கள்",
+            "blocks": [
+              {
+                "label": "Key Concept",
+                "text": "ஒரு திண்மத்தை உருக்கி வேறு வடிவங்களாக வார்க்கும்போது மொத்தக் கனவளவு மாறாது."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 6 cm உடைய உலோகக் கோளம் உருக்கப்பட்டு ஆரை 2 cm உடைய சிறு கோளங்களாக்கப்படுகின்றது. எத்தனை சிறு கோளங்கள் கிடைக்கும்?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "எண்ணிக்கை = (4/3 π × 6³) ÷ (4/3 π × 2³)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 216 ÷ 8 = 27"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "27",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 7 cm உடைய உருளையின் ஒரு பக்கத்தில் அதே ஆரையுடைய அரைக்கோளமும் மறுபக்கத்தில் உயரம் 9 cm உடைய கூம்பும் பொருத்தப்பட்டுள்ளன. உருளையின் நீளம் 10 cm. திண்மத்தின் மொத்தக் கனவளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "உருளை = 22/7 × 49 × 10 = 1540"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "அரைக்கோளம் = 2/3 × 22/7 × 343 = 718.67"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "கூம்பு = ⅓ × 22/7 × 49 × 9 = 462"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "மொத்தம் ≈ 2720.67 cm³"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஏறக்குறைய 2720.67 cm³",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "π = 22/7 பயன்படுத்தும்போது ஆரை 7 இன் மடங்காயின் கணிப்பு இலகுவாகும். வினா π = 3.14 எனக் கூறினால் அதையே பயன்படுத்துக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒரு கூம்பும் ஒரு உருளையும் ஒரே அடியும் உயரமும் உடையன. உருளையின் கனவளவு 462 cm³ எனின் கூம்பின் கனவளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "154 cm³",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C06",
+      "chapter_number": 6,
+      "chapter_sequence": 6,
+      "chapter_title": "ஈருறுப்புக் கோவைகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 73
+      },
+      "subtopics": [
+        "ஈருறுப்புக் கோவையின் வர்க்கம் (மீட்டல்)",
+        "ஈருறுப்புக் கோவைகளின் கனம்",
+        "(a + b)³, (a − b)³ ஐ விரித்தல்",
+        "விரிவைப் பயன்படுத்திப் பெறுமானம் காணல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C06-NOTE-F-01",
+            "title": "வர்க்கம் — மீட்டல்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "(a + b)² = a² + 2ab + b² ;  (a − b)² = a² − 2ab + b²"
+              },
+              {
+                "label": "Worked Example",
+                "question": "103² ஐ ஈருறுப்புக் கோவையின் வர்க்கமாகக் கணிக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(100 + 3)² = 10 000 + 600 + 9"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 10 609"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "10 609",
+                  "hidden_until_revealed": false
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C06-NOTE-F-02",
+            "title": "ஈருறுப்புக் கோவையின் கனம்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "(a + b)³ என்பது (a + b) இன் முப்படி; அதாவது (a + b)² ஐ (a + b) ஆல் பெருக்குவது."
+              },
+              {
+                "label": "Formula",
+                "math": "(a + b)³ = a³ + 3a²b + 3ab² + b³"
+              },
+              {
+                "label": "Formula",
+                "math": "(a − b)³ = a³ − 3a²b + 3ab² − b³"
+              },
+              {
+                "label": "Worked Example",
+                "question": "(x + 2)³ ஐ விரிக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "a = x, b = 2 எனப் பிரதியிடுக.",
+                    "math": "x³ + 3(x²)(2) + 3(x)(2²) + 2³"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= x³ + 6x² + 12x + 8"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x³ + 6x² + 12x + 8",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Useful Tip",
+                "text": "குணகங்கள் 1, 3, 3, 1. a இன் வலு 3 இலிருந்து 0 வரை குறையும்; b இன் வலு 0 இலிருந்து 3 வரை கூடும்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "(x + 2)³ = x³ + 8 என எழுதுதல். நடுவிலுள்ள 6x², 12x உறுப்புகளை மறக்கக் கூடாது."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "(y − 3)³ ஐ விரிக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "y³ − 9y² + 27y − 27",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C06-NOTE-S-01",
+            "title": "கனவிரிவின் பயன்பாடுகள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "(2x − 3y)³ ஐ விரிக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(2x)³ − 3(2x)²(3y) + 3(2x)(3y)² − (3y)³"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 8x³ − 36x²y + 54xy² − 27y³"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "8x³ − 36x²y + 54xy² − 27y³",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "99³ இன் பெறுமானத்தைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(100 − 1)³ = 1 000 000 − 30 000 + 300 − 1"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 970 299"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "970 299",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "a + b = 5, ab = 6 எனின் a³ + b³ ஐக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(a + b)³ = a³ + b³ + 3ab(a + b)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "125 = a³ + b³ + 3 × 6 × 5 ⇒ a³ + b³ = 125 − 90 = 35"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "35",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "(2x)² = 4x², (3y)³ = 27y³ போன்று அடைப்புக்குள் உள்ள குணகத்தையும் வலுப்படுத்த மறக்க வேண்டாம்."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "(x + 1/x)³ ஐ விரிக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x³ + 3x + 3/x + 1/x³",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C07",
+      "chapter_number": 7,
+      "chapter_sequence": 7,
+      "chapter_title": "அட்சரகணிதப் பின்னங்கள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 78
+      },
+      "subtopics": [
+        "அட்சரகணிதப் பின்னங்களைக் கூட்டலும் கழித்தலும் (மீட்டல்)",
+        "அட்சரகணிதப் பின்னங்களைப் பெருக்கல்",
+        "அட்சரகணிதப் பின்னங்களை வகுத்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C07-NOTE-F-01",
+            "title": "பெருக்கல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "தொகுதிகளை ஒன்றாகவும் பகுதிகளை ஒன்றாகவும் பெருக்குக. முடியுமானால் முதலில் காரணிப்படுத்திப் பொதுக் காரணிகளை வெட்டுக."
+              },
+              {
+                "label": "Worked Example",
+                "question": "x/2 × x/3 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(x × x)/(2 × 3) = x²/6"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x²/6",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "(x + 2)/5 × 10/(x² − 4) ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "x² − 4 ஐக் காரணிப்படுத்துக.",
+                    "math": "(x + 2)/5 × 10/[(x + 2)(x − 2)]"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "பொதுக் காரணிகள் (x + 2), 5 ஐ வெட்டுக.",
+                    "math": "= 2/(x − 2)"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2/(x − 2)",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "(x + 2)/x இல் x ஐ வெட்ட முடியாது. கூட்டப்பட்ட உறுப்பை அல்ல, காரணியை மட்டுமே வெட்டலாம்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "3a/4b × 8b²/9a² ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "2b/3a",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C07-NOTE-F-02",
+            "title": "வகுத்தல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "math": "a/b ÷ c/d = a/b × d/c"
+              },
+              {
+                "label": "Explanation",
+                "text": "ஒரு பின்னத்தால் வகுப்பது அதன் தலைகீழால் பெருக்குவதற்குச் சமம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "x²/6 ÷ x/3 ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "இரண்டாவது பின்னத்தைத் தலைகீழாக்கிப் பெருக்குக.",
+                    "math": "x²/6 × 3/x"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= x/2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x/2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "(x − 1)/4 ÷ (x − 1)/8 ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "2",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C07-NOTE-S-01",
+            "title": "காரணிப்படுத்தலுடன் சுருக்குதல்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "(x² − 9)/(x² + 5x + 6) × (x + 2)/(x − 3) ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "= (x + 3)(x − 3)/[(x + 2)(x + 3)] × (x + 2)/(x − 3)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 1"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "1",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "(2x² − 8)/(x² − x − 6) ÷ (4x − 8)/(x − 3) ஐச் சுருக்குக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "= 2(x + 2)(x − 2)/[(x − 3)(x + 2)] × (x − 3)/[4(x − 2)]"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 2/4 = 1/2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "1/2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "எல்லாத் தொகுதிகளையும் பகுதிகளையும் முதலில் முழுமையாகக் காரணிப்படுத்துக; பின்னரே வெட்டுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "(a² − b²)/ab ÷ (a + b)/b² ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "b(a − b)/a",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C08",
+      "chapter_number": 8,
+      "chapter_sequence": 8,
+      "chapter_title": "சமாந்தரக் கோடுகளுக்கிடையே உள்ள தளவுருவங்களின் பரப்பளவு",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part I",
+        "start_page": 84
+      },
+      "subtopics": [
+        "முக்கோணிகளினதும் இணைகரங்களினதும் பரப்பளவு (மீட்டல்): அடி, செங்குத்துயரம்",
+        "ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ள இணைகரங்கள்",
+        "ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ள முக்கோணியும் இணைகரமும்",
+        "ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ள முக்கோணிகள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C08-NOTE-F-01",
+            "title": "அடியும் செங்குத்துயரமும்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "முக்கோணியின் பரப்பளவு = ½ × அடி × செங்குத்துயரம்",
+                  "இணைகரத்தின் பரப்பளவு = அடி × செங்குத்துயரம்",
+                  "எந்தப் பக்கத்தையும் அடியாகக் கொள்ளலாம்; ஆனால் அதற்கு ஒத்த செங்குத்துயரத்தையே பயன்படுத்த வேண்டும்."
+                ]
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g10_parallelogram.svg",
+                "caption": "இணைகரம் ABCD: அடி DC, செங்குத்துயரம் AB இற்கும் DC இற்குமிடையிலான தூரம்."
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு புத்தகக் கட்டைச் சாய்த்தால் அதன் பக்கத்தோற்றம் செவ்வகத்திலிருந்து இணைகரமாக மாறும். அடியும் உயரமும் மாறாததால் பரப்பளவும் மாறாது."
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C08-NOTE-F-02",
+            "title": "தேற்றங்கள்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ள இணைகரங்கள் பரப்பளவில் சமம்."
+              },
+              {
+                "label": "Theorem",
+                "text": "ஒரு முக்கோணியும் ஓர் இணைகரமும் ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் இருப்பின், முக்கோணியின் பரப்பளவு இணைகரத்தின் பரப்பளவின் அரைப் பங்கு."
+              },
+              {
+                "label": "Theorem",
+                "text": "ஒரே அடியிலும் ஒரே சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ள முக்கோணிகள் பரப்பளவில் சமம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "இணைகரம் ABCD இன் பரப்பளவு 48 cm². P என்பது AB இன் மீதுள்ள ஏதேனும் ஒரு புள்ளி. △PDC இன் பரப்பளவைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "△PDC உம் ABCD உம் ஒரே அடி DC இலும் AB ∥ DC ஆகிய சமாந்தரக் கோடுகளுக்கிடையிலும் உள்ளன.",
+                    "math": "△PDC = ½ × 48"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 24 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "24 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "P இன் இடம் மாறும்போது △PDC இன் பரப்பளவு மாறும் என எண்ணுதல். அடியும் உயரமும் மாறாததால் பரப்பளவு மாறாது."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஒரே அடி BC இலும் AD ∥ BC இடையிலும் △ABC, △DBC உள்ளன. △ABC = 15 cm² எனின் △DBC யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "15 cm²",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C08-NOTE-S-01",
+            "title": "நிறுவல்கள்",
+            "blocks": [
+              {
+                "label": "Proof",
+                "question": "ABCD, ABEF ஆகிய இணைகரங்கள் ஒரே அடி AB இலும் AB ∥ FC இடையிலும் உள்ளன. அவை பரப்பளவில் சமம் என நிறுவுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "△ADF, △BCE இல்: AD = BC (இணைகரம் ABCD இன் எதிர்ப் பக்கங்கள்)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AF = BE (இணைகரம் ABEF இன் எதிர்ப் பக்கங்கள்)"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "DÂF = CB̂E (AD ∥ BC, AF ∥ BE ஆதலால் ஒத்த கோணங்கள்)"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "∴ △ADF ≡ △BCE (ப.கோ.ப.) ⇒ பரப்பளவில் சமம்"
+                  },
+                  {
+                    "label": "Step 5",
+                    "text": "",
+                    "math": "ABCD = நாற்பக்கல் ABED − △BCE ; ABEF = ABED − △ADF"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "எனவே ABCD இன் பரப்பளவு = ABEF இன் பரப்பளவு.",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "முக்கோணி ABC இல் AD இடையம் (D, BC இன் நடுப்புள்ளி). △ABD = △ADC எனக் காட்டுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "BD = DC ; இரு முக்கோணிகளுக்கும் A இலிருந்து BC இற்கான செங்குத்துயரம் பொது"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "△ABD = ½ × BD × h = ½ × DC × h = △ADC"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "இடையம் முக்கோணியைப் பரப்பளவில் சம இரு பகுதிகளாகப் பிரிக்கும்.",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "சரிவகம் ABCD இல் AB ∥ DC. மூலைவிட்டங்கள் O இல் சந்திக்கின்றன. △AOD = △BOC எனக் காட்டுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "△ADC = △BDC (ஒரே அடி DC, AB ∥ DC இடையே)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "△ADC − △ODC = △BDC − △ODC"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "△AOD = △BOC"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "நிறுவப்பட்டது.",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "\"ஒரே அடி\", \"ஒரே சமாந்தரக் கோடுகள்\" ஆகிய இரண்டையும் பெயரிட்டுக் காரணமாக எழுதுக. உதா: \"ஒரே அடி DC இலும் AB ∥ DC இடையிலும்\"."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "இணைகரம் PQRS இல் T என்பது SR இன் மீதுள்ள புள்ளி. △PTQ இன் பரப்பளவு 18 cm² எனின் △PST + △QRT இன் பரப்பளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "18 cm²",
+                  "hidden_until_revealed": true,
+                  "solution": "△PTQ = ½ PQRS ⇒ PQRS = 36 ; மீதி 36 − 18 = 18 cm²"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C09",
+      "chapter_number": 9,
+      "chapter_sequence": 9,
+      "chapter_title": "சதவீதம்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 1
+      },
+      "subtopics": [
+        "சதவீதம், எளிய வட்டி (மீட்டல்)",
+        "குறைந்து செல்லும் மீதி முறையின் கீழ் வட்டியைக் கணித்தல்",
+        "மாதத் தவணைத்தொகையைக் காணல்",
+        "குறைந்து செல்லும் மீதி முறையில் வட்டி வீதத்தைக் கணித்தல்",
+        "கூட்டு வட்டி"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C09-NOTE-F-01",
+            "title": "தவணைக் கடன்",
+            "blocks": [
+              {
+                "label": "Real-Life Example",
+                "text": "ஒருவர் துவிச்சக்கர வண்டி வாங்க ரூ. 30 000 கடன் பெற்று, 6 மாதங்களில் சம தவணைகளில் திருப்பிச் செலுத்துகிறார். ஒவ்வொரு மாதமும் கடனின் ஒரு பகுதி செலுத்தப்படுவதால் வட்டி கணிக்கப்படும் கடன் மாதந்தோறும் குறைகிறது. இதுவே குறைந்து செல்லும் மீதி முறை."
+              },
+              {
+                "label": "Basic Concept",
+                "text": "வட்டி இல்லாத கடனில் மாதத் தவணை = கடன் ÷ தவணைகளின் எண்ணிக்கை. உதா: ரூ. 5 000 ஐ 10 மாதங்களில் ⇒ ரூ. 500."
+              },
+              {
+                "label": "Formula",
+                "math": "மாத அலகுகளின் எண்ணிக்கை = n/2 (n + 1)"
+              },
+              {
+                "label": "Explanation",
+                "text": "n தவணைகளாயின் கடன் n சம பகுதிகளாகப் பிரிக்கப்படும். முதல் பகுதி 1 மாதம், இரண்டாவது 2 மாதம், … கடைசிப் பகுதி n மாதம் கடனாக இருக்கும். ஆகவே 1 + 2 + … + n = n(n + 1)/2 மாத அலகுகள்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "24% ஆண்டு வட்டியில் ரூ. 30 000 கடனை 6 சம மாதத் தவணைகளில் குறைந்து செல்லும் மீதி முறையில் செலுத்த வேண்டும். ஒரு மாதத் தவணையைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "ஒரு கடன் பகுதி.",
+                    "math": "30 000 ÷ 6 = ரூ. 5 000"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "மாத வட்டி வீதம் 24 ÷ 12 = 2%.",
+                    "math": "ஒரு பகுதிக்கு ஒரு மாத வட்டி = 5 000 × 2/100 = ரூ. 100"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "மாத அலகுகள்.",
+                    "math": "6/2 × 7 = 21"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "மொத்த வட்டி = 100 × 21 = ரூ. 2 100"
+                  },
+                  {
+                    "label": "Step 5",
+                    "text": "",
+                    "math": "செலுத்த வேண்டிய மொத்தம் = 30 000 + 2 100 = ரூ. 32 100"
+                  },
+                  {
+                    "label": "Step 6",
+                    "text": "",
+                    "math": "மாதத் தவணை = 32 100 ÷ 6 = ரூ. 5 350"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 5 350",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "முழுக் கடனுக்கும் 6 மாதங்களுக்கு வட்டி கணித்தல் (30 000 × 2% × 6 = 3 600). கடன் மாதந்தோறும் குறைவதால் அது தவறு."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "18% ஆண்டு வட்டியில் ரூ. 12 000 ஐ 4 சம மாதத் தவணைகளில் (குறைந்து செல்லும் மீதி முறை) செலுத்த வேண்டும். மொத்த வட்டி யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 450",
+                  "hidden_until_revealed": true,
+                  "solution": "பகுதி 3 000 ; மாத வட்டி 1.5% ⇒ 45 ; அலகுகள் 10 ; 45 × 10 = 450"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C09-NOTE-F-02",
+            "title": "கூட்டு வட்டி",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஒவ்வொரு ஆண்டு இறுதியிலும் வட்டி முதலுடன் சேர்க்கப்பட்டு அடுத்த ஆண்டு வட்டி அப்புதிய தொகைக்குக் கணிக்கப்படுவது கூட்டு வட்டி."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ரூ. 10 000 ஐ 10% ஆண்டுக் கூட்டு வட்டிக்கு 2 ஆண்டுகள் வைப்பிலிட்டால் கிடைக்கும் தொகை யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "முதல் ஆண்டு இறுதி: 10 000 + 1 000 = 11 000"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "இரண்டாம் ஆண்டு வட்டி: 11 000 × 10/100 = 1 100"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "தொகை = 12 100"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 12 100",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ரூ. 20 000 இற்கு 5% ஆண்டுக் கூட்டு வட்டியில் 2 ஆண்டுகளுக்கான கூட்டு வட்டி யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 2 050",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C09-NOTE-S-01",
+            "title": "வட்டி வீதத்தைக் காணல்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "மொத்த வட்டி = ஒரு கடன் பகுதி × (R/12)/100 × n(n + 1)/2"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ரூ. 12 000 கடனை 12 சம மாதத் தவணைகளில் ரூ. 1 065 வீதம் செலுத்தி முடித்தார். குறைந்து செல்லும் மீதி முறையில் ஆண்டு வட்டி வீதம் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "செலுத்திய மொத்தம் = 12 × 1 065 = 12 780 ⇒ வட்டி = 780"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "ஒரு பகுதி 1 000 ; மாத அலகுகள் = 12 × 13 ÷ 2 = 78"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "1 000 × R/1200 × 78 = 780 ⇒ 65R = 780"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "R = 12"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "12%",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Formula",
+                "math": "கூட்டு வட்டியுடன் தொகை A = P(1 + r/100)ⁿ"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ரூ. 50 000 இற்கு 8% ஆண்டுக் கூட்டு வட்டியில் 3 ஆண்டுகளின் இறுதியில் தொகை யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "50 000 × 1.08³"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 62 985.60"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 62 985.60",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "ஆண்டு வீதத்தை மாத வீதமாக மாற்ற (R ÷ 12) மறக்க வேண்டாம். தவணைப் பிரசினங்களில் படிமுறைகளை (பகுதி, அலகுகள், வட்டி, மொத்தம், தவணை) ஒழுங்காக எழுதுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒரு பொருளின் விலை ரூ. 25 000. ரூ. 5 000 முற்பணம் செலுத்தி மீதியை 10 சம மாதத் தவணைகளில் 18% ஆண்டு வட்டியில் (குறைந்து செல்லும் மீதி) செலுத்தினால் மாதத் தவணை யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 2 165",
+                  "hidden_until_revealed": true,
+                  "solution": "கடன் 20 000 ; பகுதி 2 000 ; மாத வட்டி 1.5% ⇒ 30 ; அலகுகள் 55 ; வட்டி 1 650 ; (20 000 + 1 650) ÷ 10 = 2 165"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C10",
+      "chapter_number": 10,
+      "chapter_sequence": 10,
+      "chapter_title": "பங்குச்சந்தை",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 13
+      },
+      "subtopics": [
+        "பங்குச் சந்தையும் அதன் இயல்புகளும்",
+        "பங்குகளில் முதலீடு, பங்கிலாபம்",
+        "பங்குச் சந்தைக் கொடுக்கல்வாங்கல்கள் (முதன்மைச் சந்தை, துணைச் சந்தை)",
+        "மூலதன இலாபம்",
+        "பங்குகள் தொடர்பான பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C10-NOTE-F-01",
+            "title": "பங்குச் சந்தை",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "வரையறுத்த பொதுக் கம்பனிகள் தமக்குத் தேவையான நிதியைத் திரட்டப் பங்குகளைப் பொதுமக்களுக்கு விற்கின்றன. பங்குகளைக் கொள்வனவு செய்வதற்கும் விற்பனை செய்வதற்குமான வசதிகள் உள்ள இடம் பங்குச் சந்தை (கொழும்பு வியாபாரப் பொருள் பரிமாற்றம்)."
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "முதன்மைச் சந்தை: கம்பனி பங்குகளைத் தொடக்க அறிமுக விலையில் முதன்முறையாக விற்கும் சந்தர்ப்பம்.",
+                  "துணைச் சந்தை: பின்னர் முதலீட்டாளர்களுக்கிடையே சந்தை விலையில் பங்குகள் கைமாறும் சந்தர்ப்பம்.",
+                  "பங்கிலாபம்: கம்பனி தனது இலாபத்திலிருந்து ஒவ்வொரு பங்குக்கும் வழங்கும் தொகை."
+                ]
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு பங்கு ரூ. 25 வீதம் 1000 பங்குகளை வாங்கியவருக்குக் கம்பனி ஒரு பங்குக்கு ரூ. 4 ஆண்டுப் பங்கிலாபம் வழங்கினால் அவரின் ஆண்டு வருமானம் ரூ. 4 000."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒரு பங்கு ரூ. 100 வீதம் 5 000 பங்குகளைக் கொள்வனவு செய்தவருக்கு ஒரு பங்குக்கு ரூ. 4 ஆண்டுப் பங்கிலாபம் கிடைக்கிறது. (i) ஆண்டு வருமானம் (ii) அதன் சதவீதம் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "ஆண்டு வருமானம் = பங்குகளின் எண்ணிக்கை × ஒரு பங்குக்கான பங்கிலாபம்.",
+                    "math": "5 000 × 4 = ரூ. 20 000"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "முதலீடு.",
+                    "math": "100 × 5 000 = ரூ. 500 000"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "20 000 ÷ 500 000 × 100% = 4%"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 20 000 ; 4%",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஒரு பங்கு ரூ. 25 வீதம் 1 000 பங்குகளில் முதலீடு செய்த தொகை யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 25 000",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C10-NOTE-F-02",
+            "title": "மூலதன இலாபம்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "பங்குகளை வாங்கிய விலையிலும் (கொள்விலை) கூடிய விலையில் (விற்பனை விலை) விற்கும்போது கிடைக்கும் இலாபம் மூலதன இலாபம்."
+              },
+              {
+                "label": "Formula",
+                "math": "மூலதன இலாபம் = (ஒரு பங்கின் விற்பனை விலை − கொள்விலை) × பங்குகளின் எண்ணிக்கை"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒரு பங்கு ரூ. 20 வீதம் வாங்கிய 1 000 பங்குகளை ஒரு பங்கு ரூ. 28 ஆக உயர்ந்தபோது விற்றார். மூலதன இலாபம் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(28 − 20) × 1 000 = ரூ. 8 000"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 8 000",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "மூலதன இலாபத்தையும் பங்கிலாபத்தையும் குழப்புதல். பங்கிலாபம் கம்பனி வழங்குவது; மூலதன இலாபம் விற்பனையால் கிடைப்பது."
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C10-NOTE-S-01",
+            "title": "பங்குப் பிரசினங்கள்",
+            "blocks": [
+              {
+                "label": "Key Points",
+                "items": [
+                  "பங்குகளின் எண்ணிக்கை = முதலீடு ÷ ஒரு பங்கின் சந்தை விலை",
+                  "ஆண்டு வருமானம் = பங்குகளின் எண்ணிக்கை × ஒரு பங்குக்கான பங்கிலாபம்",
+                  "வருமானச் சதவீதம் = ஆண்டு வருமானம் ÷ முதலீடு × 100%"
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒருவர் ரூ. 60 000 ஐ சந்தை விலை ரூ. 30 ஆன பங்குகளில் முதலீடு செய்தார். கம்பனி ஒரு பங்குக்கு ரூ. 2.40 பங்கிலாபம் வழங்கியது. ஆண்டு வருமானத்தையும் அதன் சதவீதத்தையும் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "பங்குகள் = 60 000 ÷ 30 = 2 000"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "வருமானம் = 2 000 × 2.40 = ரூ. 4 800"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "4 800 ÷ 60 000 × 100% = 8%"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 4 800 ; 8%",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒருவரிடம் ஒரு பங்கு ரூ. 15 விலையில் வாங்கிய 4 000 பங்குகள் உண்டு. அவற்றை ரூ. 18 வீதம் விற்று, கிடைத்த முழுப் பணத்தையும் ரூ. 24 சந்தை விலையுடைய பங்குகளில் முதலீடு செய்தார். (i) மூலதன இலாபம் (ii) புதிதாக வாங்கிய பங்குகள் எத்தனை?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(i) (18 − 15) × 4 000 = ரூ. 12 000"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "விற்பனைப் பணம் = 18 × 4 000 = ரூ. 72 000"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "(ii) 72 000 ÷ 24 = 3 000 பங்குகள்"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ரூ. 12 000 ; 3 000",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "பரீட்சையில் பெரும்பாலும் இரு கம்பனிகளின் வருமானச் சதவீதங்களை ஒப்பிட்டு எது சிறந்த முதலீடு எனக் கேட்கப்படும். ஒவ்வொன்றுக்கும் வருமானம் ÷ முதலீடு × 100% கணித்து ஒப்பிடுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "கம்பனி A: சந்தை விலை ரூ. 40, பங்கிலாபம் ரூ. 3. கம்பனி B: சந்தை விலை ரூ. 25, பங்கிலாபம் ரூ. 2. எதில் முதலீடு செய்வது வருமான அடிப்படையில் சிறந்தது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "B (8%) ; A 7.5%",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C11",
+      "chapter_number": 11,
+      "chapter_sequence": 11,
+      "chapter_title": "நடுப்புள்ளித் தேற்றம்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 26
+      },
+      "subtopics": [
+        "முக்கோணியின் இரு பக்கங்களின் நடுப் புள்ளிகளை இணைக்கும் கோட்டின் இயல்புகள்",
+        "நடுப் புள்ளித் தேற்றம்",
+        "நடுப் புள்ளித் தேற்றத்தின் மறுதலை",
+        "தேற்றங்களைப் பயன்படுத்திக் கணித்தலும் நிறுவலும்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C11-NOTE-F-01",
+            "title": "நடுப் புள்ளித் தேற்றம்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு முக்கோணியின் இரு பக்கங்களின் நடுப் புள்ளிகளை இணைக்கும் கோடு மூன்றாம் பக்கத்திற்குச் சமாந்தரமாகவும் அதன் அரைவாசிக்குச் சமமாகவும் இருக்கும்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_midpoint_theorem.svg",
+                "caption": "ABC முக்கோணியில் P, Q முறையே AB, AC இன் நடுப் புள்ளிகள்."
+              },
+              {
+                "label": "Formula",
+                "math": "PQ ∥ BC ; PQ = ½ BC"
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு முக்கோண வடிவக் கூரைச் சட்டத்தின் இரு சரிந்த சட்டங்களின் நடுப் புள்ளிகளை இணைக்கும் குறுக்குச் சட்டம் அடிச் சட்டத்தின் அரை நீளமுடையதாக இருக்கும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC முக்கோணியில் AB, AC இன் நடுப் புள்ளிகள் முறையே P, Q. BC = 14 cm எனின் PQ இன் நீளம் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "நடுப் புள்ளித் தேற்றப்படி.",
+                    "math": "PQ = ½ × 14"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 7 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "7 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "மேலுள்ள உருவில் PQ = 4.5 cm எனின் BC யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "BC = 2 × PQ = 2 × 4.5 = 9 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "9 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "PQ = 2BC என எழுதுதல். நடுப் புள்ளிகளை இணைக்கும் கோடு மூன்றாம் பக்கத்தின் அரைவாசியே."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஒரு முக்கோணியின் பக்கங்கள் 8 cm, 10 cm, 12 cm. அதன் பக்கங்களின் நடுப் புள்ளிகளை இணைத்துப் பெறப்படும் முக்கோணியின் சுற்றளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "15 cm",
+                  "hidden_until_revealed": true,
+                  "solution": "4 + 5 + 6 = 15"
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C11-NOTE-F-02",
+            "title": "தேற்றத்தின் மறுதலை",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு முக்கோணியின் ஒரு பக்கத்தின் நடுப் புள்ளியினூடாக இன்னொரு பக்கத்திற்குச் சமாந்தரமாக வரையப்படும் நேர்கோடு மூன்றாம் பக்கத்தை இருசமகூறிடும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC இல் AB இன் நடுப் புள்ளி P. P இனூடாக BC இற்குச் சமாந்தரமான கோடு AC ஐ Q இல் சந்திக்கிறது. AC = 11 cm எனின் AQ யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "மறுதலைப்படி Q என்பது AC இன் நடுப் புள்ளி.",
+                    "math": "AQ = 11 ÷ 2 = 5.5 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5.5 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "மேலுள்ள உருவில் PQ = 6 cm எனின் BC யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "12 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C11-NOTE-S-01",
+            "title": "தேற்றத்தைப் பயன்படுத்தி நிறுவுதல்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "ABCD ஒரு நாற்பக்கல். AB, BC, CD, DA இன் நடுப் புள்ளிகள் முறையே P, Q, R, S. PQRS ஓர் இணைகரம் என நிறுவுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "மூலைவிட்டம் AC ஐ வரைக."
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "ABC முக்கோணியில் நடுப் புள்ளித் தேற்றப்படி.",
+                    "math": "PQ ∥ AC ; PQ = ½ AC"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "ADC முக்கோணியில் நடுப் புள்ளித் தேற்றப்படி.",
+                    "math": "SR ∥ AC ; SR = ½ AC"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "∴ PQ ∥ SR ; PQ = SR"
+                  },
+                  {
+                    "label": "Step 5",
+                    "text": "ஒரு சோடி எதிர்ப் பக்கங்கள் சமாந்தரமாகவும் சமமாகவும் இருப்பதால் PQRS ஓர் இணைகரம்."
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "PQRS ஓர் இணைகரம்.",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC இல் AB, AC இன் நடுப் புள்ளிகள் P, Q. BQ, CP என்பன G இல் இடைவெட்டுகின்றன. PQ = 5 cm, PQ ∥ BC எனின் BC ஐக் காண்க. மேலும் PQCB எவ்வகை நாற்பக்கல்?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "BC = 2PQ = 10 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "PQ ∥ BC, PQ ≠ BC.",
+                    "math": "PQCB ஒரு சரிவகம்"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "10 cm ; சரிவகம்",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "நிறுவலில் ஒவ்வொரு படிக்கும் காரணம் எழுதுக: \"நடுப் புள்ளித் தேற்றப்படி\" அல்லது \"நடுப் புள்ளித் தேற்றத்தின் மறுதலைப்படி\"."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ABC இல் D, E, F முறையே BC, CA, AB இன் நடுப் புள்ளிகள். DEF முக்கோணியின் சுற்றளவு 18 cm எனின் ABC இன் சுற்றளவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "36 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C12",
+      "chapter_number": 12,
+      "chapter_sequence": 12,
+      "chapter_title": "வரைபுகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 39
+      },
+      "subtopics": [
+        "y = ax² + bx + c வடிவச் சார்புகளின் வரைபுகள்",
+        "பரவளைவின் இயல்புகள் (சமச்சீர் அச்சு, திரும்பற் புள்ளி, உயர்வு/இழிவுப் பெறுமானம்)",
+        "வரைபிலிருந்து இருபடிச் சமன்பாடுகளின் மூலங்களைக் காணல்",
+        "ஒருங்கமை சமன்பாடுகளை வரைபு மூலம் தீர்த்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C12-NOTE-F-01",
+            "title": "y = ax² + bx + c இன் வரைபு",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "y = ax² + bx + c இன் வரைபு ஒரு பரவளைவு. a > 0 எனின் அது இழிவுப் புள்ளியுடன் கீழ்நோக்கி வளைந்திருக்கும்; a < 0 எனின் உயர்வுப் புள்ளியுடன் மேல்நோக்கி வளைந்திருக்கும்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g10_parabola.svg",
+                "caption": "ஒரு பரவளைவு, அதன் சமச்சீர் அச்சு, திரும்பற் புள்ளி."
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "எறியப்பட்ட பந்து செல்லும் பாதை ஏறத்தாழ ஒரு பரவளைவு. பந்து அடையும் அதிஉயர் உயரம் அதன் உயர்வுப் புள்ளி."
+              },
+              {
+                "label": "Worked Example",
+                "question": "y = x² − 2x − 3 இற்கு x = −1, 0, 1, 2, 3 இற்கான y பெறுமானங்களைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "x = −1 ⇒ y = 1 + 2 − 3 = 0"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "x = 0 ⇒ y = −3"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 1 ⇒ y = 1 − 2 − 3 = −4"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "x = 2 ⇒ y = −3 ; x = 3 ⇒ y = 0"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "0, −3, −4, −3, 0",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "சமச்சீர் அச்சு: x = 1 (−1 இற்கும் 3 இற்கும் நடுவே)",
+                  "திரும்பற் புள்ளி: (1, −4)",
+                  "இழிவுப் பெறுமானம்: −4",
+                  "y = 0 ஆகும் x பெறுமானங்கள் −1, 3 என்பன x² − 2x − 3 = 0 இன் மூலங்கள்."
+                ]
+              },
+              {
+                "label": "Common Mistake",
+                "text": "எதிர் x பெறுமானங்களை வர்க்கிக்கும்போது குறியைத் தவறவிடுதல். (−1)² = 1, −1² அல்ல."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "y = x² − 4 இற்கு x = −2, 0, 2 இற்கான y பெறுமானங்கள் யாவை?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "0, −4, 0",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C12-NOTE-S-01",
+            "title": "சமச்சீர் அச்சும் திரும்பற் புள்ளியும்",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "சமச்சீர் அச்சு: x = −b/(2a)"
+              },
+              {
+                "label": "Explanation",
+                "text": "y = a(x + p)² + q வடிவில் எழுதும்போது சமச்சீர் அச்சு x = −p, திரும்பற் புள்ளி (−p, q). a > 0 எனின் இழிவுப் பெறுமானம் q ; a < 0 எனின் உயர்வுப் பெறுமானம் q."
+              },
+              {
+                "label": "Worked Example",
+                "question": "y = −x² + 4x + 1 இன் சமச்சீர் அச்சு, உயர்வுப் பெறுமானம் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "x = −4/(2 × −1) = 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "y = −4 + 8 + 1 = 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 2 ; உயர்வுப் பெறுமானம் 5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "y = 2x² − 8x + 3 இன் இழிவுப் பெறுமானம் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "x = 8/4 = 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "y = 8 − 16 + 3 = −5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "−5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "வரைபிலிருந்து மூலங்களை வாசிக்கும்போது வரைபு x அச்சை வெட்டும் புள்ளிகளைக் கவனமாக வாசிக்க. y = k ஐத் தீர்க்க y = k என்ற கிடைக்கோட்டை வரைந்து வெட்டும் புள்ளிகளின் x ஆள்கூறுகளைப் பெறுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "y = x² + 6x + 5 இன் திரும்பற் புள்ளியின் ஆள்கூறுகள் யாவை?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "(−3, −4)",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C13",
+      "chapter_number": 13,
+      "chapter_sequence": 13,
+      "chapter_title": "சமன்பாடுகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 63
+      },
+      "subtopics": [
+        "விகிதமுறு குணகங்களுடைய ஒருங்கமை சமன்பாடுகள்",
+        "இருபடிச் சமன்பாடுகளைக் காரணிப்படுத்தித் தீர்த்தல்",
+        "வர்க்கப் பூர்த்தியாக்கல் மூலம் தீர்த்தல்",
+        "சூத்திரத்தைப் பயன்படுத்தித் தீர்த்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C13-NOTE-F-01",
+            "title": "காரணிப்படுத்தித் தீர்த்தல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "இரு காரணிகளின் பெருக்கம் பூச்சியம் எனின் அவற்றில் ஒன்று பூச்சியமாக இருக்க வேண்டும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "x² − 5x + 6 = 0 ஐத் தீர்க்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "காரணிப்படுத்துக.",
+                    "math": "(x − 2)(x − 3) = 0"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "x − 2 = 0 அல்லது x − 3 = 0"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 2 அல்லது x = 3"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 2, 3",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு செவ்வக நிலத்தின் நீளம் அகலத்திலும் 3 m கூடியது; பரப்பளவு 40 m². அகலம் x எனின் x(x + 3) = 40 ⇒ x² + 3x − 40 = 0 ⇒ (x + 8)(x − 5) = 0. அகலம் மறையாக இருக்க முடியாததால் x = 5 m."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "x² = 5x என்பதை x ஆல் வகுத்து x = 5 எனக் கூறி x = 0 என்ற மூலத்தை இழத்தல். x(x − 5) = 0 எனக் காரணிப்படுத்துக."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "x² + x − 12 = 0 ஐத் தீர்க்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 3, −4",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C13-NOTE-F-02",
+            "title": "ஒருங்கமை சமன்பாடுகள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "x/2 + y/3 = 4, x − y = 3 ஐத் தீர்க்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "முதற் சமன்பாட்டை 6 ஆல் பெருக்குக.",
+                    "math": "3x + 2y = 24"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "இரண்டாவதை 2 ஆல் பெருக்கிக் கூட்டுக.",
+                    "math": "2x − 2y = 6 ⇒ 5x = 30"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 6 ; y = 3"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 6, y = 3",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "x + y = 10, x/3 − y/2 = 0 ஐத் தீர்க்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x = 6, y = 4",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C13-NOTE-S-01",
+            "title": "வர்க்கப் பூர்த்தியாக்கலும் சூத்திரமும்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "வர்க்கப் பூர்த்தியாக்கல் மூலம் x² + 6x − 2 = 0 ஐத் தீர்க்க. (√11 = 3.32)",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "x² + 6x = 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "(6/2)² = 9 ஐ இரு பக்கமும் கூட்டுக.",
+                    "math": "(x + 3)² = 11"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x + 3 = ±√11"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "x = −3 + 3.32 = 0.32 அல்லது x = −3 − 3.32 = −6.32"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "0.32, −6.32",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Formula",
+                "math": "ax² + bx + c = 0 ⇒ x = [−b ± √(b² − 4ac)] / (2a)"
+              },
+              {
+                "label": "Worked Example",
+                "question": "சூத்திரத்தைப் பயன்படுத்தி 2x² − 5x + 1 = 0 ஐத் தீர்க்க. (√17 = 4.12)",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "a = 2, b = −5, c = 1"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "x = [5 ± √(25 − 8)] / 4 = (5 ± 4.12)/4"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "x = 2.28 அல்லது x = 0.22"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2.28, 0.22",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "மூலங்களை வினா கேட்கும் தசமதானங்களுக்குத் திருத்துக. சொற் பிரசினங்களில் பொருத்தமற்ற (மறை நீளம் போன்ற) மூலத்தை நிராகரித்துக் காரணம் கூறுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "இரு அடுத்தடுத்த நேர் நிறையெண்களின் பெருக்கம் 132. அவற்றைக் காண்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "11, 12",
+                  "hidden_until_revealed": true,
+                  "solution": "x(x + 1) = 132 ⇒ x² + x − 132 = 0 ⇒ (x + 12)(x − 11) = 0"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C14",
+      "chapter_number": 14,
+      "chapter_sequence": 14,
+      "chapter_title": "இயல்பொத்த முக்கோணிகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 82
+      },
+      "subtopics": [
+        "ஒரு பக்கத்திற்குச் சமாந்தரமான கோடு ஏனைய இரு பக்கங்களையும் விகித சமனாகப் பிரிக்கும் தேற்றம்",
+        "அத்தேற்றத்தின் மறுதலை",
+        "இயல்பொத்த முக்கோணிகள்: ஒத்த கோணங்கள் சமம்",
+        "இயல்பொத்த முக்கோணிகளின் ஒத்த பக்கங்கள் விகித சமன்",
+        "பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C14-NOTE-F-01",
+            "title": "சமாந்தரக் கோடும் விகித சமனும்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு முக்கோணியின் ஒரு பக்கத்திற்குச் சமாந்தரமாக வரையப்படும் நேர்கோடு ஏனைய இரு பக்கங்களையும் விகித சமனாகப் பிரிக்கும்."
+              },
+              {
+                "label": "Formula",
+                "math": "ABC இல் PQ ∥ BC (P, AB மீது; Q, AC மீது) ⇒ AP/PB = AQ/QC"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC இல் PQ ∥ BC. AP = 4 cm, PB = 6 cm, AQ = 5 cm எனின் QC யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "AP/PB = AQ/QC"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "4/6 = 5/QC"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "QC = 30/4 = 7.5 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "7.5 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு சாய்தளத்திற்கு அருகில் நிலத்திற்குச் சமாந்தரமான படிகள் அமைக்கும்போது, சாய்ந்த இரு விளிம்புகளும் ஒரே விகிதத்தில் பிரிக்கப்படும்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "AP/PB = AQ/AC என எழுதுதல். ஒரே வகையான பகுதிகளை ஒப்பிடுக: மேற் பகுதி/கீழ்ப் பகுதி."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "PQ ∥ BC, AP = 3 cm, PB = 9 cm, QC = 12 cm எனின் AQ யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "4 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C14-NOTE-F-02",
+            "title": "இயல்பொத்த முக்கோணிகள்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "இரு முக்கோணிகளின் ஒத்த கோணங்கள் சமமாயின் அவை இயல்பொத்த முக்கோணிகள். இயல்பொத்த முக்கோணிகளின் ஒத்த பக்கங்கள் விகித சமன்."
+              },
+              {
+                "label": "Formula",
+                "math": "ΔABC ||| ΔPQR ⇒ AB/PQ = BC/QR = AC/PR"
+              },
+              {
+                "label": "Worked Example",
+                "question": "ΔABC, ΔPQR இயல்பொத்தவை. AB = 6 cm, BC = 8 cm, PQ = 9 cm எனின் QR யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "AB/PQ = BC/QR ⇒ 6/9 = 8/QR"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "QR = 72/6 = 12 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "12 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "1.5 m உயரமான கம்பத்தின் நிழல் 2 m. அதே நேரத்தில் ஒரு மரத்தின் நிழல் 16 m எனின் மரத்தின் உயரம் 1.5 × 16 ÷ 2 = 12 m. சூரியக் கதிர்கள் சமாந்தரம் என்பதால் முக்கோணிகள் இயல்பொத்தவை."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ΔABC ||| ΔXYZ, AC = 5 cm, XZ = 15 cm எனின் ஒத்த பக்கங்களின் விகிதம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "1 : 3",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C14-NOTE-S-01",
+            "title": "மறுதலையும் பிரசினங்களும்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "மறுதலை: ஒரு நேர்கோடு முக்கோணியின் இரு பக்கங்களை விகித சமனாகப் பிரிக்குமாயின் அக்கோடு மூன்றாம் பக்கத்திற்குச் சமாந்தரம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC இல் AB மீது P, AC மீது Q. AP = 3 cm, PB = 4.5 cm, AQ = 4 cm, QC = 6 cm. PQ ∥ BC ஆகுமா?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "AP/PB = 3/4.5 = 2/3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AQ/QC = 4/6 = 2/3"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "விகிதங்கள் சமம் என்பதால் மறுதலைப்படி.",
+                    "math": "PQ ∥ BC"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஆம்",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ABC இல் PQ ∥ BC, AP = 2 cm, AB = 5 cm, BC = 10 cm எனின் PQ யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "ΔAPQ, ΔABC இயல்பொத்தவை (ஒத்த கோணங்கள் சமம்).",
+                    "math": "PQ/BC = AP/AB"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "PQ = 10 × 2/5 = 4 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "4 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "இயல்பொத்த முக்கோணிகளில் ஒத்த உச்சிகளை ஒரே வரிசையில் எழுதுக (ΔAPQ ||| ΔABC). இது ஒத்த பக்கங்களைச் சரியாக இணைக்க உதவும்."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ABC இல் DE ∥ BC, AD = x, DB = x + 2, AE = 3, EC = 5. x ஐக் காண்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "3",
+                  "hidden_until_revealed": true,
+                  "solution": "x/(x + 2) = 3/5 ⇒ 5x = 3x + 6 ⇒ x = 3"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C15",
+      "chapter_number": 15,
+      "chapter_sequence": 15,
+      "chapter_title": "தரவுகளை வகைகுறித்தல்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 109
+      },
+      "subtopics": [
+        "வகுப்பு எல்லைகளும் வகுப்பாயிடையின் பருமனும்",
+        "வலையுருவரையம்",
+        "மீடிறன் பல்கோணி",
+        "திரள் மீடிறன் வளையி",
+        "காலணைகளும் காலணை இடைவீச்சும்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C15-NOTE-F-01",
+            "title": "வலையுருவரையமும் மீடிறன் பல்கோணியும்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "தொடர் தரவுகளுக்கான வகுப்பாயிடைகளை வகுப்பு எல்லைகளாக மாற்றி, ஒவ்வொரு வகுப்பாயிடைக்கும் மீடிறனுக்கு ஏற்ற உயரமுள்ள செவ்வகங்களை இடைவெளியின்றி வரைவது வலையுருவரையம்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g10_histogram.svg",
+                "caption": "சம வகுப்பாயிடைகளுடைய ஒரு வலையுருவரையம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "வகுப்பாயிடை 10 − 19 இன் வகுப்பு எல்லைகளையும் வகுப்பாயிடையின் பருமனையும் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "வகுப்பு எல்லைகள்: 9.5 − 19.5"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "பருமன் = 19.5 − 9.5 = 10"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "9.5 − 19.5 ; 10",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "மீடிறன் பல்கோணி: வலையுருவரையத்தின் செவ்வகங்களின் மேல் விளிம்புகளின் நடுப் புள்ளிகளை நேர்கோடுகளால் இணைத்துப் பெறப்படும்.",
+                  "இருபுறமும் பூச்சிய மீடிறனுடைய வகுப்பாயிடைகளின் நடுப் புள்ளிகளுடன் இணைத்து மூடப்படும்."
+                ]
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு வகுப்பின் மாணவர்களின் நிறைகளை வகுப்பாயிடைகளாக ஒழுங்குபடுத்தி வலையுருவரையம் வரைந்தால் எந்த நிறை வீச்சில் அதிக மாணவர்கள் உள்ளனர் என்பதை ஒரே பார்வையில் அறியலாம்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "வலையுருவரையத்தின் செவ்வகங்களுக்கிடையே இடைவெளி விடுதல். வகுப்பு எல்லைகளைப் பயன்படுத்தினால் இடைவெளி வராது."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "20 − 29 வகுப்பாயிடையின் நடுப் பெறுமானம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "24.5",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C15-NOTE-F-02",
+            "title": "காலணைகள்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "ஏறுவரிசையில் ஒழுங்குபடுத்திய தரவுகளை நான்கு சம பகுதிகளாகப் பிரிக்கும் பெறுமானங்கள் காலணைகள்: முதலாம் காலணை Q₁, இரண்டாம் காலணை Q₂ (இடையம்), மூன்றாம் காலணை Q₃."
+              },
+              {
+                "label": "Formula",
+                "math": "n தரவுகளுக்கு: Q₁ = (n + 1)/4 ஆம் பெறுமானம் ; Q₃ = 3(n + 1)/4 ஆம் பெறுமானம்"
+              },
+              {
+                "label": "Worked Example",
+                "question": "3, 5, 6, 8, 9, 11, 12, 15, 17, 18, 20 என்ற தரவுகளின் Q₁, Q₂, Q₃, காலணை இடைவீச்சு காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "n = 11 ; (n + 1)/4 = 3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "Q₁ = 3 ஆம் பெறுமானம் = 6"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "Q₂ = 6 ஆம் பெறுமானம் = 11"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "Q₃ = 9 ஆம் பெறுமானம் = 17"
+                  },
+                  {
+                    "label": "Step 5",
+                    "text": "",
+                    "math": "காலணை இடைவீச்சு = Q₃ − Q₁ = 17 − 6 = 11"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "6, 11, 17 ; 11",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "2, 4, 4, 5, 7, 8, 9 இன் காலணை இடைவீச்சு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "4",
+                  "hidden_until_revealed": true,
+                  "solution": "n = 7 ⇒ Q₁ = 2 ஆம் பெறுமானம் 4 ; Q₃ = 6 ஆம் பெறுமானம் 8"
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C15-NOTE-S-01",
+            "title": "திரள் மீடிறன் வளையி",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஒவ்வொரு வகுப்பாயிடையின் மேல் வகுப்பு எல்லைக்கு எதிரே திரள் மீடிறனைக் குறித்து, புள்ளிகளை ஒப்பமான வளையியால் இணைப்பது திரள் மீடிறன் வளையி. இதிலிருந்து காலணைகளை மதிப்பிடலாம்."
+              },
+              {
+                "label": "Example",
+                "table": [
+                  [
+                    "வகுப்பாயிடை",
+                    "மீடிறன்",
+                    "மேல் வகுப்பு எல்லை",
+                    "திரள் மீடிறன்"
+                  ],
+                  [
+                    "0 − 9",
+                    "4",
+                    "9.5",
+                    "4"
+                  ],
+                  [
+                    "10 − 19",
+                    "8",
+                    "19.5",
+                    "12"
+                  ],
+                  [
+                    "20 − 29",
+                    "12",
+                    "29.5",
+                    "24"
+                  ],
+                  [
+                    "30 − 39",
+                    "10",
+                    "39.5",
+                    "34"
+                  ],
+                  [
+                    "40 − 49",
+                    "6",
+                    "49.5",
+                    "40"
+                  ]
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "மேலுள்ள அட்டவணையில் (n = 40) Q₁, Q₂, Q₃ எத்தனையாம் பெறுமானங்கள்?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "வகுப்பாயிடைப்படுத்திய தரவுகளுக்கு n/4 பயன்படுத்தப்படும்.",
+                    "math": "Q₁ : 40/4 = 10 ஆம் பெறுமானம்"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "Q₂ : 20 ஆம் பெறுமானம் ; Q₃ : 30 ஆம் பெறுமானம்"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "திரள் மீடிறன் வளையியில் நிலைக்குத்து அச்சில் 10, 20, 30 இலிருந்து கிடைக்கோடுகள் வரைந்து x பெறுமானங்களை வாசிக்குக."
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "10, 20, 30 ஆம் பெறுமானங்கள்",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "திரள் மீடிறனை வகுப்பாயிடையின் நடுப் பெறுமானத்திற்கு எதிரே அல்ல, மேல் வகுப்பு எல்லைக்கு எதிரே குறிக்க வேண்டும். முதற் புள்ளி (கீழ் எல்லை, 0)."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒரு திரள் மீடிறன் வளையியில் Q₁ = 18.5, Q₃ = 36 எனின் காலணை இடைவீச்சு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "17.5",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C16",
+      "chapter_number": 16,
+      "chapter_sequence": 16,
+      "chapter_title": "பெருக்கல் விருத்தி",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part II",
+        "start_page": 134
+      },
+      "subtopics": [
+        "பெருக்கல் விருத்தியும் பொது விகிதமும்",
+        "பெருக்கல் விருத்தியின் n ஆம் உறுப்பு",
+        "பெருக்கல் விருத்தியின் முதல் n உறுப்புகளின் கூட்டுத்தொகை",
+        "பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C16-NOTE-F-01",
+            "title": "பெருக்கல் விருத்தி",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஓர் எண் கோலத்தில் ஒவ்வொரு உறுப்பும் அதற்கு முந்திய உறுப்பை ஒரு மாறா எண்ணால் பெருக்குவதால் பெறப்படுமாயின் அது பெருக்கல் விருத்தி. அம் மாறா எண் பொது விகிதம் (r)."
+              },
+              {
+                "label": "Worked Example",
+                "question": "3, 6, 12, 24, … இன் பொது விகிதம் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "r = 6 ÷ 3 = 2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "சரிபார்க்க: 12 ÷ 6 = 2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு பக்டீரியக் கூட்டம் ஒவ்வொரு மணித்தியாலமும் இரட்டிப்பாகிறது: 100, 200, 400, 800, … இது r = 2 உடைய பெருக்கல் விருத்தி."
+              },
+              {
+                "label": "Formula",
+                "math": "Tₙ = arⁿ⁻¹"
+              },
+              {
+                "label": "Worked Example",
+                "question": "2, 6, 18, … இன் 5 ஆம் உறுப்பைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "a = 2, r = 3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "T₅ = 2 × 3⁴ = 2 × 81 = 162"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "162",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "Tₙ = arⁿ என எழுதுதல். முதல் உறுப்பு T₁ = a என்பதால் அடுக்கு n − 1."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "5, 10, 20, … இன் 6 ஆம் உறுப்பு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "160",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C16-NOTE-S-01",
+            "title": "முதல் n உறுப்புகளின் கூட்டுத்தொகை",
+            "blocks": [
+              {
+                "label": "Formula",
+                "math": "Sₙ = a(rⁿ − 1)/(r − 1) (r > 1) ; Sₙ = a(1 − rⁿ)/(1 − r) (r < 1)"
+              },
+              {
+                "label": "Worked Example",
+                "question": "2, 6, 18, … இன் முதல் 5 உறுப்புகளின் கூட்டுத்தொகை காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "S₅ = 2(3⁵ − 1)/(3 − 1)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= 2 × 242 ÷ 2 = 242"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "242",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒரு பெருக்கல் விருத்தியின் 2 ஆம் உறுப்பு 12, 5 ஆம் உறுப்பு 96. a, r காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "ar = 12 ; ar⁴ = 96"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "வகுக்க.",
+                    "math": "r³ = 8 ⇒ r = 2"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "a = 12 ÷ 2 = 6"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "a = 6, r = 2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "64, 32, 16, … இன் முதல் 6 உறுப்புகளின் கூட்டுத்தொகை யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "a = 64, r = 1/2"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "S₆ = 64(1 − (1/2)⁶)/(1 − 1/2) = 128 × 63/64 = 126"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "126",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "எத்தனையாம் உறுப்பு எனக் கேட்டால் arⁿ⁻¹ = தரப்பட்ட உறுப்பு என எழுதி r இன் அடுக்குகளாக ஒப்பிடுக. உதா: 2ⁿ⁻¹ = 64 = 2⁶ ⇒ n = 7."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "3, 6, 12, … இல் 384 எத்தனையாம் உறுப்பு?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "8",
+                  "hidden_until_revealed": true,
+                  "solution": "3 × 2ⁿ⁻¹ = 384 ⇒ 2ⁿ⁻¹ = 128 = 2⁷ ⇒ n = 8"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C17",
+      "chapter_number": 17,
+      "chapter_sequence": 17,
+      "chapter_title": "பைதகரசின் தேற்றம்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 1
+      },
+      "subtopics": [
+        "செங்கோண முக்கோணியும் செம்பக்கமும்",
+        "பைதகரசின் தேற்றம்",
+        "பைதகரசின் தேற்றத்தைக் கொண்டு கணித்தல்",
+        "பைதகரசின் மும்மைகள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C17-NOTE-F-01",
+            "title": "பைதகரசின் தேற்றம்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "செங்கோண முக்கோணியில் செங்கோணத்திற்கு எதிரேயுள்ள பக்கம் செம்பக்கம். அதுவே முக்கோணியின் நீளமான பக்கம். ஏனைய இரு பக்கங்களும் செங்கோணத்தை ஆக்கும் பக்கங்கள்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_right_triangle_trig.svg",
+                "caption": "B செங்கோணமான ABC முக்கோணி; AC செம்பக்கம்."
+              },
+              {
+                "label": "Theorem",
+                "text": "ஒரு செங்கோண முக்கோணியில் செம்பக்கத்தின் மீதுள்ள சதுரத்தின் பரப்பளவு ஏனைய இரு பக்கங்களின் மீதுள்ள சதுரங்களின் பரப்பளவுகளின் கூட்டுத்தொகைக்குச் சமம்."
+              },
+              {
+                "label": "Formula",
+                "math": "AC² = AB² + BC²"
+              },
+              {
+                "label": "Worked Example",
+                "question": "B செங்கோணமான ABC இல் AB = 6 cm, BC = 8 cm எனின் AC யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "AC² = 6² + 8² = 36 + 64 = 100"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AC = √100 = 10 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "10 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "5 m நீள ஏணி ஒரு சுவரில் சாத்தப்பட்டுள்ளது; அதன் அடி சுவரிலிருந்து 3 m தூரத்தில் உள்ளது. ஏணி சுவரைத் தொடும் உயரம் √(25 − 9) = 4 m."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "செம்பக்கம் அல்லாத பக்கத்தைக் காணும்போதும் வர்க்கங்களைக் கூட்டுதல். அப்போது செம்பக்கத்தின் வர்க்கத்திலிருந்து கழிக்க வேண்டும்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "செம்பக்கம் 13 cm, ஒரு பக்கம் 5 cm எனின் மற்றைய பக்கம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "12 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C17-NOTE-F-02",
+            "title": "பைதகரசின் மும்மைகள்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "a² + b² = c² ஐத் திருப்தி செய்யும் நேர் நிறையெண்களின் தொகுதி (a, b, c) பைதகரசின் மும்மை. உதா: (3, 4, 5), (5, 12, 13), (8, 15, 17)."
+              },
+              {
+                "label": "Worked Example",
+                "question": "(7, 24, 25) ஒரு பைதகரசின் மும்மையா?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "7² + 24² = 49 + 576 = 625"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "25² = 625"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஆம்",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "(6, 8, 11) ஒரு பைதகரசின் மும்மையா?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "இல்லை (36 + 64 = 100 ≠ 121)",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C17-NOTE-S-01",
+            "title": "பைதகரசின் தேற்றத்தைப் பயன்படுத்திய பிரசினங்கள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "ஒரு செவ்வகத்தின் நீளம் 12 cm, மூலைவிட்டம் 15 cm எனின் அதன் பரப்பளவு யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "அகலம் = √(15² − 12²) = √81 = 9 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "பரப்பளவு = 12 × 9 = 108 cm²"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "108 cm²",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "இருசமபக்க முக்கோணி ABC இல் AB = AC = 10 cm, BC = 12 cm. A இலிருந்து BC இற்கு வரையப்படும் செங்குத்தின் நீளத்தைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "செங்குத்து BC ஐ இருசமகூறிடும்.",
+                    "math": "BD = 6 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AD = √(10² − 6²) = √64 = 8 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "8 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "சிக்கலான உருக்களில் செங்கோண முக்கோணிகளை அடையாளம் கண்டு, ஒவ்வொன்றுக்கும் தனியாகத் தேற்றத்தைப் பிரயோகிக்கவும். இடைப் பெறுமானங்களை வர்க்கமூல வடிவில் வைத்திருப்பது திருத்தமான விடையைத் தரும்."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒருவர் கிழக்கே 9 km உம் பின்னர் வடக்கே 12 km உம் நடந்தார். தொடக்கப் புள்ளியிலிருந்து அவர் உள்ள நேர்த் தூரம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "15 km",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C18",
+      "chapter_number": 18,
+      "chapter_sequence": 18,
+      "chapter_title": "திரிகோணகணிதம்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 12
+      },
+      "subtopics": [
+        "செங்கோண முக்கோணியின் பக்கங்களைப் பெயரிடல் (செம்பக்கம், எதிர்ப் பக்கம், அயற் பக்கம்)",
+        "சைன், கோசைன், தான்சன் விகிதங்கள்",
+        "திரிகோணகணித அட்டவணையைப் பயன்படுத்தல்",
+        "பக்கங்களையும் கோணங்களையும் காணல்",
+        "ஏற்றக் கோணமும் இறக்கக் கோணமும்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C18-NOTE-F-01",
+            "title": "திரிகோணகணித விகிதங்கள்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "B செங்கோணமான ABC இல் Ĉ ஐக் கருதினால் AB அதன் எதிர்ப் பக்கம், BC அதன் அயற் பக்கம், AC செம்பக்கம்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_right_triangle_trig.svg",
+                "caption": "Ĉ தொடர்பான எதிர்ப் பக்கம், அயற் பக்கம், செம்பக்கம்."
+              },
+              {
+                "label": "Formula",
+                "math": "sin θ = எதிர்ப் பக்கம் / செம்பக்கம் ; cos θ = அயற் பக்கம் / செம்பக்கம் ; tan θ = எதிர்ப் பக்கம் / அயற் பக்கம்"
+              },
+              {
+                "label": "Worked Example",
+                "question": "B செங்கோணமான ABC இல் AB = 3 cm, BC = 4 cm, AC = 5 cm. sin C, cos C, tan C காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "sin C = 3/5 = 0.6"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "cos C = 4/5 = 0.8"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "tan C = 3/4 = 0.75"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "0.6, 0.8, 0.75",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு மரத்திலிருந்து 20 m தூரத்தில் நிற்பவர் மர உச்சியை 35° ஏற்றக் கோணத்தில் பார்க்கிறார். மரத்தின் உயரம் ≈ 20 × tan 35° = 20 × 0.7002 ≈ 14 m (கண்மட்ட உயரம் புறக்கணிக்கப்பட்டுள்ளது)."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "எதிர்ப் பக்கத்தையும் அயற் பக்கத்தையும் கருதப்படும் கோணத்தைக் கவனிக்காமல் பெயரிடுதல். கோணம் மாறினால் அவை இடம் மாறும்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "எதிர்ப் பக்கம் 5, செம்பக்கம் 13 எனின் sin θ யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "5/13",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C18-NOTE-F-02",
+            "title": "பக்கத்தைக் காணல்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "B செங்கோணமான ABC இல் AC = 10 cm, Ĉ = 30° எனின் AB யாது? (sin 30° = 0.5)",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "AB என்பது Ĉ இன் எதிர்ப் பக்கம்.",
+                    "math": "sin 30° = AB/10"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AB = 10 × 0.5 = 5 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "அயற் பக்கம் 8 cm, கோணம் 45° எனின் எதிர்ப் பக்கம் யாது? (tan 45° = 1)",
+                "answer": {
+                  "label": "Answer",
+                  "text": "8 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C18-NOTE-S-01",
+            "title": "கோணங்களைக் காணலும் ஏற்ற, இறக்கக் கோணங்களும்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "B செங்கோணமான ABC இல் AB = 7 cm, BC = 7 cm எனின் Ĉ யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "tan C = 7/7 = 1"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "Ĉ = 45°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "45°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "60 m உயரமான கோபுர உச்சியிலிருந்து நிலத்திலுள்ள ஒரு வாகனம் 30° இறக்கக் கோணத்தில் தெரிகிறது. கோபுர அடியிலிருந்து வாகனத்தின் தூரம் யாது? (tan 30° = 0.5774)",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "இறக்கக் கோணம் = நிலத்தில் வாகனத்திலிருந்து உள்ள ஏற்றக் கோணம் (ஒன்றுவிட்ட கோணங்கள்).",
+                    "math": "tan 30° = 60/d"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "d = 60 ÷ 0.5774 ≈ 103.9 m"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "≈ 103.9 m",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "sin θ = 0.8 எனின் θ ஐ அட்டவணையிலிருந்து காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "சைன் அட்டவணையில் 0.8 இற்கு அண்மித்த பெறுமானம் 0.7986 (53°) உம் 0.8 (53° 8') உம்.",
+                    "math": "θ ≈ 53.1°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "≈ 53.1°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "உருவை வரைந்து தரவுகளைக் குறிக்குக. பெறுமானங்களை அட்டவணையிலிருந்து வாசிக்கும்போது சைன், கோசைன், தான்சன் அட்டவணைகளைக் குழப்ப வேண்டாம். விடையை வினா கேட்கும் திருத்தத்திற்குத் தருக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒரு சாய்தளம் நிலத்துடன் 20° கோணத்தை ஆக்குகிறது. சாய்தளத்தின் நீளம் 15 m எனின் அதன் உயர்ந்த முனையின் உயரம் யாது? (sin 20° = 0.3420)",
+                "answer": {
+                  "label": "Answer",
+                  "text": "≈ 5.13 m",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C19",
+      "chapter_number": 19,
+      "chapter_sequence": 19,
+      "chapter_title": "தாயங்கள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 43
+      },
+      "subtopics": [
+        "தாயங்கள் அறிமுகம்",
+        "தாயத்தின் மூலகங்களும் வரிசையும்",
+        "தாயங்களைக் கூட்டலும் கழித்தலும்",
+        "தாயத்தை ஒரு நிறையெண்ணால் பெருக்கல்",
+        "ஒரு தாயத்தை இன்னொரு தாயத்தால் பெருக்கல்",
+        "தாயங்கள் தொடர்பான பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C19-NOTE-F-01",
+            "title": "தாயம், மூலகங்கள், வரிசை",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "நிரைகள், நிரல்கள் வடிவில் அமைக்கப்பட்ட ஓர் எண் கூட்டம் தாயம். தாயத்திலுள்ள எண்கள் அதன் மூலகங்கள். m நிரைகளும் n நிரல்களும் உள்ள தாயத்தின் வரிசை m × n."
+              },
+              {
+                "label": "Explanation",
+                "text": "இப்பகுதியில் தாயங்கள் அட்டவணைகளாகக் காட்டப்படுகின்றன. வரிகளுக்குள் எழுதும்போது நிரைகள் \" ; \" குறியால் பிரிக்கப்படும். உதா: A = (5 4 ; 2 1) என்பது முதல் நிரை 5, 4 உம் இரண்டாம் நிரை 2, 1 உம் உடைய 2 × 2 தாயம்."
+              },
+              {
+                "label": "Example",
+                "table": [
+                  [
+                    "A",
+                    "நிரல் 1",
+                    "நிரல் 2",
+                    "நிரல் 3"
+                  ],
+                  [
+                    "நிரை 1",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  [
+                    "நிரை 2",
+                    "2",
+                    "1",
+                    "2"
+                  ]
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "மேலுள்ள தாயம் A இன் வரிசையையும் இரண்டாம் நிரை, மூன்றாம் நிரலிலுள்ள மூலகத்தையும் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "2 நிரைகள், 3 நிரல்கள் ⇒ வரிசை 2 × 3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "இரண்டாம் நிரை, மூன்றாம் நிரல் மூலகம் = 2"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "2 × 3 ; 2",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "மூன்று மாணவர்கள் கணிதம், விஞ்ஞானம் பாடங்களில் பெற்ற புள்ளிகளை 3 × 2 தாயமாகக் காட்டலாம்: நிரைகள் மாணவர்கள், நிரல்கள் பாடங்கள்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "வரிசையை நிரல் × நிரை என எழுதுதல். எப்போதும் நிரைகளின் எண்ணிக்கை முதலில்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "(3 2 1) என்ற தாயத்தின் வரிசை யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "1 × 3",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C19-NOTE-F-02",
+            "title": "கூட்டல், கழித்தல், நிறையெண்ணால் பெருக்கல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "ஒரே வரிசையுடைய தாயங்களை மட்டுமே கூட்டலாம், கழிக்கலாம். ஒத்த மூலகங்களைக் கூட்டுக அல்லது கழிக்குக. தாயத்தை ஒரு நிறையெண்ணால் பெருக்க ஒவ்வொரு மூலகத்தையும் அந்நிறையெண்ணால் பெருக்குக."
+              },
+              {
+                "label": "Worked Example",
+                "question": "A = (2 3 ; 1 4), B = (5 −1 ; 0 2) எனின் A + B, 3A காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "A + B = (2 + 5  3 − 1 ; 1 + 0  4 + 2) = (7 2 ; 1 6)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "3A = (6 9 ; 3 12)"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "(7 2 ; 1 6) ; (6 9 ; 3 12)",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "(4 7) − (1 9) ஐச் சுருக்குக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "(3 −2)",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C19-NOTE-S-01",
+            "title": "தாயங்களின் பெருக்கல்",
+            "blocks": [
+              {
+                "label": "Rule",
+                "text": "A இன் நிரல்களின் எண்ணிக்கை B இன் நிரைகளின் எண்ணிக்கைக்குச் சமமாயின் மட்டுமே AB வரையறுக்கப்படும். m × n தாயத்தை n × p தாயத்தால் பெருக்க m × p தாயம் கிடைக்கும். AB இன் (i, j) மூலகம் = A இன் i ஆம் நிரையின் மூலகங்களை B இன் j ஆம் நிரலின் ஒத்த மூலகங்களால் பெருக்கிக் கூட்டுதல்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "A = (1 2 ; 3 4), B = (5 ; 6) எனின் AB காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "வரிசைகள் 2 × 2, 2 × 1 ⇒ AB இன் வரிசை 2 × 1"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "1 × 5 + 2 × 6 = 17"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "3 × 5 + 4 × 6 = 39"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "(17 ; 39)",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "P = (2 1 ; 0 3), Q = (1 4 ; 2 −1) எனின் PQ காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "(2×1 + 1×2   2×4 + 1×(−1) ; 0×1 + 3×2   0×4 + 3×(−1))"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "= (4 7 ; 6 −3)"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "(4 7 ; 6 −3)",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "பொதுவாக AB ≠ BA. பெருக்கலின் முன் வரிசைகளை எழுதி பெருக்கல் வரையறுக்கப்படுமா எனவும் விடையின் வரிசை யாது எனவும் சரிபார்க்குக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "(2 3) × (4 ; 1) ஐக் காண்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "(11)",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C20",
+      "chapter_number": 20,
+      "chapter_sequence": 20,
+      "chapter_title": "சமனிலிகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 60
+      },
+      "subtopics": [
+        "ax + b ≷ c வடிவச் சமனிலிகள் (மீட்டல்)",
+        "ax + b ≷ cx + d வடிவச் சமனிலிகளைத் தீர்த்தல்",
+        "தீர்வுகளை எண்கோட்டின் மீது குறித்தல்",
+        "அன்றாட வாழ்வுடன் தொடர்புடைய பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C20-NOTE-F-01",
+            "title": "ax + b ≷ cx + d வடிவச் சமனிலிகள்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "சமன்பாட்டைத் தீர்ப்பது போன்றே x உறுப்புகளை ஒரு பக்கத்திற்கும் எண்களை மற்றைய பக்கத்திற்கும் கொண்டு செல்க. ஆனால் மறை எண்ணால் பெருக்கும்போது அல்லது வகுக்கும்போது சமனிலிக் குறி திரும்பும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "3x − 2 > 2x + 1 ஐத் தீர்த்துத் தீர்வுகளை எண்கோட்டின் மீது குறிக்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "இரு பக்கமும் 2 ஐக் கூட்டுக.",
+                    "math": "3x > 2x + 3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "இரு பக்கத்திலிருந்தும் 2x ஐக் கழிக்குக.",
+                    "math": "x > 3"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "எண்கோட்டில் 3 இல் வெற்று வட்டம் இட்டு வலப்புறம் அம்புக்குறி வரைக."
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x > 3",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g10_number_line.svg",
+                "caption": "எண்கோட்டின் மீது சமனிலித் தீர்வுகளைக் குறித்தல்."
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு கைத்தொலைபேசித் திட்டம் A இல் மாதம் ரூ. 200 உம் நிமிடத்திற்கு ரூ. 1 உம்; திட்டம் B இல் நிமிடத்திற்கு ரூ. 3 மட்டும். x நிமிடங்களுக்கு A மலிவாக இருக்க 200 + x < 3x ⇒ x > 100 நிமிடங்கள்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "−2x > 6 ஐ x > −3 எனத் தீர்த்தல். −2 ஆல் வகுக்கும்போது குறி திரும்பி x < −3 ஆகும்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "5x + 1 ≤ 2x + 13 ஐத் தீர்க்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x ≤ 4",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C20-NOTE-S-01",
+            "title": "மறைக் குணகங்களும் பிரசினங்களும்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "2x + 7 ≥ 5x − 8 ஐத் தீர்த்து அதைத் திருப்தி செய்யும் நேர் நிறையெண்களை எழுதுக.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "2x − 5x ≥ −8 − 7"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "−3x ≥ −15"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "−3 ஆல் வகுக்கக் குறி திரும்பும்.",
+                    "math": "x ≤ 5"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "நேர் நிறையெண்கள்: 1, 2, 3, 4, 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "x ≤ 5 ; 1, 2, 3, 4, 5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஒரு செவ்வகத்தின் நீளம் (2x + 3) cm, அகலம் x cm. சுற்றளவு 48 cm ஐ விடக் குறைவு எனின் x இன் எல்லையைக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "2(2x + 3 + x) < 48"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "6x + 6 < 48 ⇒ x < 7"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "அகலம் நேர் என்பதால்.",
+                    "math": "0 < x < 7"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "0 < x < 7",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "எண்கோட்டில் < அல்லது > இற்கு வெற்று வட்டம், ≤ அல்லது ≥ இற்கு நிரப்பிய வட்டம் இடுக. நிறையெண் தீர்வுகள் கேட்கப்பட்டால் அவற்றைப் பட்டியலிடுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "x/2 + 3 < x − 1 ஐத் தீர்க்க.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "x > 8",
+                  "hidden_until_revealed": true,
+                  "solution": "2 ஆல் பெருக்க x + 6 < 2x − 2 ⇒ 8 < x"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C21",
+      "chapter_number": 21,
+      "chapter_sequence": 21,
+      "chapter_title": "வட்ட நாற்பக்கல்கள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 66
+      },
+      "subtopics": [
+        "வட்ட நாற்பக்கல்",
+        "வட்ட நாற்பக்கலின் எதிர்க் கோணங்கள் மிகைநிரப்பிகள் என்னும் தேற்றமும் மறுதலையும்",
+        "புறக் கோணம் அகத்தெதிர்க் கோணத்திற்குச் சமன் என்னும் தேற்றமும் மறுதலையும்",
+        "பிரசினங்கள்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C21-NOTE-F-01",
+            "title": "வட்ட நாற்பக்கல்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "ஒரு நாற்பக்கலின் நான்கு உச்சிகளும் ஒரு வட்டத்தின் மீது அமைந்திருப்பின் அந்நாற்பக்கல் ஒரு வட்ட நாற்பக்கல்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_cyclic_quad.svg",
+                "caption": "வட்ட நாற்பக்கல் ABCD."
+              },
+              {
+                "label": "Theorem",
+                "text": "ஒரு வட்ட நாற்பக்கலின் எதிர்க் கோணங்கள் மிகைநிரப்பிகள் (கூட்டுத்தொகை 180°)."
+              },
+              {
+                "label": "Formula",
+                "math": "Â + Ĉ = 180° ; B̂ + D̂ = 180°"
+              },
+              {
+                "label": "Worked Example",
+                "question": "வட்ட நாற்பக்கல் ABCD இல் Â = 75°, B̂ = 110° எனின் Ĉ, D̂ காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "Ĉ = 180° − 75° = 105°"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "D̂ = 180° − 110° = 70°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "105°, 70°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "வட்ட வடிவ மேசையின் விளிம்பில் நான்கு கதிரைகளை வைத்து அவற்றை இணைக்கும் நாற்பக்கல் வட்ட நாற்பக்கல். அதன் எதிர்க் கோணங்களின் கூட்டுத்தொகை எப்போதும் 180°."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "அடுத்துள்ள கோணங்களை (Â, B̂) மிகைநிரப்பிகள் எனக் கருதுதல். எதிர்க் கோணங்களே மிகைநிரப்பிகள்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "வட்ட நாற்பக்கல் PQRS இல் Q̂ = 4x°, Ŝ = 2x° எனின் x யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "30",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C21-NOTE-F-02",
+            "title": "புறக் கோணம்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு வட்ட நாற்பக்கலின் ஒரு பக்கம் நீட்டப்படும்போது உண்டாகும் புறக் கோணம் அதன் அகத்தெதிர்க் கோணத்திற்குச் சமன்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "வட்ட நாற்பக்கல் ABCD இல் DC, E வரை நீட்டப்பட்டுள்ளது. DÂB = 85° எனின் BĈE யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "BĈE என்பது புறக் கோணம்; அதன் அகத்தெதிர்க் கோணம் DÂB.",
+                    "math": "BĈE = 85°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "85°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஒரு வட்ட நாற்பக்கலின் புறக் கோணம் 102° எனின் அதன் அகத்தெதிர்க் கோணம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "102°",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C21-NOTE-S-01",
+            "title": "மறுதலைகளும் பிரசினங்களும்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "மறுதலை: ஒரு நாற்பக்கலின் ஒரு சோடி எதிர்க் கோணங்கள் மிகைநிரப்பிகளாயின் அல்லது ஒரு புறக் கோணம் அகத்தெதிர்க் கோணத்திற்குச் சமனாயின் அந்நாற்பக்கல் ஒரு வட்ட நாற்பக்கல்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "வட்ட நாற்பக்கல் ABCD இல் AB = AD, BÂD = 50° எனின் BĈD, AB̂D ஐக் காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "BĈD = 180° − 50° = 130° (எதிர்க் கோணங்கள்)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "ABD இருசமபக்க முக்கோணி.",
+                    "math": "AB̂D = (180° − 50°) ÷ 2 = 65°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "130°, 65°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "நாற்பக்கல் PQRS இல் P̂ = (3y + 10)°, R̂ = (2y + 20)°. PQRS வட்ட நாற்பக்கலாக இருக்க y யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "3y + 10 + 2y + 20 = 180"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "5y = 150 ⇒ y = 30"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "y = 30",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "நிறுவல்களில் காரணங்களைத் தெளிவாக எழுதுக: \"வட்ட நாற்பக்கலின் எதிர்க் கோணங்கள்\", \"வட்ட நாற்பக்கலின் புறக் கோணம் = அகத்தெதிர்க் கோணம்\", \"ஒரே துண்டத்திலுள்ள கோணங்கள்\"."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "இணைகரம் ஒன்று வட்ட நாற்பக்கலாயின் அது எவ்வகை உருவம்? காரணம் கூறுக.",
+                "answer": {
+                  "label": "Answer",
+                  "text": "செவ்வகம்: எதிர்க் கோணங்கள் சமமும் மிகைநிரப்பிகளும் ⇒ ஒவ்வொன்றும் 90°.",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C22",
+      "chapter_number": 22,
+      "chapter_sequence": 22,
+      "chapter_title": "தொடலிகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 82
+      },
+      "subtopics": [
+        "தொடலி, இடைவெட்டி, தொடுபுள்ளி",
+        "தொடுபுள்ளியினூடான ஆரை தொடலிக்குச் செங்குத்து",
+        "புறத்தேயுள்ள புள்ளியிலிருந்து வரையப்படும் தொடலிகள்",
+        "ஒன்றுவிட்ட துண்டத்திலுள்ள கோணம்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C22-NOTE-F-01",
+            "title": "தொடலியும் ஆரையும்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "ஒரு நேர்கோடு வட்டத்தை இரு புள்ளிகளில் வெட்டினால் அது இடைவெட்டி. ஒரே ஒரு பொதுப் புள்ளியைக் கொண்டிருந்தால் அது தொடலி; அப்பொதுப் புள்ளி தொடுபுள்ளி."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_tangent_radius.svg",
+                "caption": "தொடுபுள்ளியில் ஆரை தொடலிக்குச் செங்குத்து."
+              },
+              {
+                "label": "Theorem",
+                "text": "ஒரு வட்டத்தின் தொடுபுள்ளியினூடாக வரையப்படும் ஆரை அத்தொடலிக்குச் செங்குத்தாகும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "O மையமான வட்டத்திற்கு P இல் தொடலி PT. OP = 5 cm, OT = 13 cm எனின் PT யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "OP̂T = 90° என்பதால் பைதகரசின் தேற்றப்படி.",
+                    "math": "PT = √(13² − 5²) = √144 = 12 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "12 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "சைக்கிள் சில்லு நிலத்தைத் தொடும் புள்ளியில் நிலம் சில்லுக்குத் தொடலி. சில்லின் அச்சாணியிலிருந்து அப்புள்ளிக்குள்ள கம்பி நிலத்திற்குச் செங்குத்தாக இருக்கும்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "OT ஐச் செம்பக்கமாகக் கருதாமல் PT² = OP² + OT² என எழுதுதல். செங்கோணம் P இல் உள்ளதால் OT தான் செம்பக்கம்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "ஆரை 6 cm, மையத்திலிருந்து புறப் புள்ளிக்குத் தூரம் 10 cm எனின் தொடலியின் நீளம் யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "8 cm",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          },
+          {
+            "content_id": "TA-MATH-G11-C22-NOTE-F-02",
+            "title": "புறப் புள்ளியிலிருந்து தொடலிகள்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு வட்டத்திற்குப் புறத்தேயுள்ள ஒரு புள்ளியிலிருந்து வரையப்படும் இரு தொடலிகளும் சம நீளமுடையவை; அவை மையத்தில் சம கோணங்களை எதிரமைக்கும்; அப்புள்ளியையும் மையத்தையும் இணைக்கும் கோடு தொடலிகளுக்கிடையிலான கோணத்தை இருசமகூறிடும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "P இலிருந்து வட்டத்திற்கு வரையப்பட்ட தொடலிகள் PA, PB. PA = 7 cm, AP̂B = 50° எனின் PB, AP̂O காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "PB = PA = 7 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AP̂O = 50° ÷ 2 = 25°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "7 cm, 25°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "மேலுள்ள உருவில் AÔB யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "130°",
+                  "hidden_until_revealed": true,
+                  "solution": "நாற்பக்கல் PAOB இல் Â = B̂ = 90° ⇒ AÔB = 360 − 180 − 50 = 130"
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C22-NOTE-S-01",
+            "title": "ஒன்றுவிட்ட துண்டத்திலுள்ள கோணம்",
+            "blocks": [
+              {
+                "label": "Theorem",
+                "text": "ஒரு வட்டத்தின் தொடலிக்கும் தொடுபுள்ளியினூடாக வரையப்படும் நாணுக்கும் இடையிலான கோணம் ஒன்றுவிட்ட துண்டத்திலுள்ள கோணத்திற்குச் சமன்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "A இல் வட்டத்திற்குத் தொடலி TA. நாண் AB. TÂB = 62°. C என்பது ஒன்றுவிட்ட துண்டத்திலுள்ள ஒரு புள்ளி எனின் AĈB யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "ஒன்றுவிட்ட துண்டத் தேற்றப்படி.",
+                    "math": "AĈB = TÂB = 62°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "62°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "A இல் தொடலி TA, நாண்கள் AB, AC. TÂB = 70°, AB = AC எனின் BÂC காண்க.",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "AĈB = 70° (ஒன்றுவிட்ட துண்டம்)"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "AB̂C = AĈB = 70° (AB = AC)"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "BÂC = 180° − 140° = 40°"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "40°",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "தொடலியும் நாணும் சேரும் இடத்தில் கோணம் தரப்பட்டால் உடனே ஒன்றுவிட்ட துண்டத் தேற்றத்தைச் சிந்திக்க. எந்தப் பக்கத் துண்டம் என்பதை உருவில் கவனமாக அடையாளம் காண்க."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "P இலிருந்து தொடலிகள் PA, PB. AP̂B = 40° எனின் PÂB யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "70°",
+                  "hidden_until_revealed": true,
+                  "solution": "PA = PB ⇒ PAB இருசமபக்கம்: (180 − 40) ÷ 2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C23",
+      "chapter_number": 23,
+      "chapter_sequence": 23,
+      "chapter_title": "அமைப்புகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 105
+      },
+      "subtopics": [
+        "நேர்கோடுகள், கோணங்கள் தொடர்பான அமைப்புகள் (செங்குத்து இருசமகூறாக்கி, கோண இருசமகூறாக்கி)",
+        "முக்கோணியின் சுற்றுவட்டத்தை அமைத்தல்",
+        "முக்கோணியின் உள்வட்டத்தை அமைத்தல்",
+        "முக்கோணியின் வெளிவட்டத்தை அமைத்தல்",
+        "வட்டத் தொடலிகளை அமைத்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C23-NOTE-F-01",
+            "title": "அடிப்படை அமைப்புகள்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "அமைப்புகளுக்குக் கவராயமும் நேர்விளிம்பும் மட்டுமே பயன்படுத்தப்படும். நேர்கோட்டுத் துண்டத்தின் செங்குத்து இருசமகூறாக்கி என்பது அதன் நடுப் புள்ளியினூடாக அதற்குச் செங்குத்தாக வரையப்படும் கோடு."
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "படி 1: AB இன் அரைவாசியிலும் கூடிய ஆரையுடன் A ஐ மையமாகக் கொண்டு கோட்டின் இரு புறமும் விற்களை வரைக.",
+                  "படி 2: அதே ஆரையுடன் B ஐ மையமாகக் கொண்டு அவ் விற்களை வெட்டுமாறு விற்களை வரைக.",
+                  "படி 3: வெட்டும் புள்ளிகள் C, D ஐ இணைக்குக. CD என்பது AB இன் செங்குத்து இருசமகூறாக்கி."
+                ]
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "இரு கிராமங்களிலிருந்தும் சம தூரத்தில் ஒரு கிணற்றை அமைக்க வேண்டுமாயின் அது இரு கிராமங்களையும் இணைக்கும் கோட்டின் செங்குத்து இருசமகூறாக்கியின் மீது இருக்க வேண்டும்."
+              },
+              {
+                "label": "Definition",
+                "text": "முக்கோணியின் மூன்று உச்சிகளினூடாகவும் செல்லும் வட்டம் சுற்றுவட்டம். பக்கங்களின் செங்குத்து இருசமகூறாக்கிகள் சந்திக்கும் புள்ளி அதன் மையம்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "B செங்கோணமான ABC இல் AB = 6 cm, BC = 8 cm. அதன் சுற்றுவட்டத்தின் ஆரை யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "அரைவட்டத்திலுள்ள கோணம் செங்கோணம் என்பதால் செம்பக்கம் AC சுற்றுவட்டத்தின் விட்டம்.",
+                    "math": "AC = √(36 + 64) = 10 cm"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "ஆரை = 5 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "விற்களை வரையும்போது கவராயத்தின் ஆரையை மாற்றுதல். ஒரு படியில் பயன்படுத்திய ஆரையை அப்படி முடியும் வரை மாற்ற வேண்டாம்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "சுற்றுவட்ட மையத்தைக் காண எத்தனை பக்கங்களின் செங்குத்து இருசமகூறாக்கிகள் போதும்?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "இரண்டு",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C23-NOTE-S-01",
+            "title": "உள்வட்டம், வெளிவட்டம், தொடலிகள்",
+            "blocks": [
+              {
+                "label": "Definition",
+                "text": "முக்கோணியின் மூன்று பக்கங்களையும் உள்ளே தொட்டுக் கொண்டு செல்லும் வட்டம் உள்வட்டம்; அதன் மையம் உள்வட்ட மையம் (கோண இருசமகூறாக்கிகள் சந்திக்கும் புள்ளி). நீட்டப்பட்ட இரு பக்கங்களையும் மூன்றாம் பக்கத்தை வெளிப்புறமாகவும் தொடும் வட்டம் வெளிவட்டம்; அதன் மையம் வெளிவட்ட மையம்."
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "உள்வட்டம்: இரு கோணங்களின் இருசமகூறாக்கிகளை அமைத்து சந்திக்கும் புள்ளி X ஐப் பெறுக. X இலிருந்து ஒரு பக்கத்திற்குச் செங்குத்து XP வரைந்து XP ஐ ஆரையாகக் கொண்டு வட்டம் வரைக.",
+                  "வெளிவட்டம்: இரு புறக் கோணங்களின் இருசமகூறாக்கிகள் சந்திக்கும் புள்ளியை மையமாகக் கொள்க.",
+                  "ஒரு முக்கோணிக்கு மூன்று வெளிவட்டங்கள் உள்ளன.",
+                  "வட்டத்தின் மீதுள்ள P இல் தொடலி: OP ஐ வரைந்து P இல் OP இற்குச் செங்குத்து அமைக்குக.",
+                  "புறப் புள்ளி T இலிருந்து தொடலிகள்: OT ஐ விட்டமாகக் கொண்டு வட்டம் வரைக; அது தரப்பட்ட வட்டத்தை வெட்டும் புள்ளிகள் தொடுபுள்ளிகள் (அரைவட்டத்திலுள்ள கோணம் 90°)."
+                ]
+              },
+              {
+                "label": "Worked Example",
+                "question": "ஆரை 3 cm உடைய வட்டத்தின் மையத்திலிருந்து 5 cm தூரத்திலுள்ள T இலிருந்து தொடலிகளை அமைத்தால் ஒவ்வொரு தொடலியின் நீளமும் யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "தொடலி நீளம் = √(5² − 3²) = 4 cm"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "4 cm",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "அமைப்புக் கோடுகளையும் விற்களையும் அழிக்க வேண்டாம்; அவற்றுக்குப் புள்ளிகள் வழங்கப்படும். அமைத்த பின் தேவையான நீளம் அல்லது கோணத்தை அளந்து எழுதுக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "பக்கம் 6 cm உடைய சமபக்க முக்கோணியின் உள்வட்ட மையமும் சுற்றுவட்ட மையமும் ஒரே புள்ளியா?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "ஆம். சமபக்க முக்கோணியில் கோண இருசமகூறாக்கிகளும் செங்குத்து இருசமகூறாக்கிகளும் ஒன்றே.",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C24",
+      "chapter_number": 24,
+      "chapter_sequence": 24,
+      "chapter_title": "தொடைகள்",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 122
+      },
+      "subtopics": [
+        "இரு தொடைகளுக்கான வென் வரிப்படங்கள் (மீட்டல்)",
+        "மூன்று தொடைகள் காட்டப்பட்டுள்ள வென் வரிப்படங்களும் பிரதேசங்களும்",
+        "பிரதேசங்களைத் தொடைக் குறிப்பீட்டில் காட்டுதல்",
+        "மூன்று தொடைகளைக் கொண்ட பிரசினங்களைத் தீர்த்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C24-NOTE-F-01",
+            "title": "மூன்று தொடைகளின் வென் வரிப்படம்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "அகிலத் தொடை ε ஒரு செவ்வகத்தாலும் A, B, C என்னும் தொடைகள் ஒன்றையொன்று வெட்டும் மூன்று வட்டங்களாலும் காட்டப்படும்போது வென் வரிப்படம் 8 பிரதேசங்களாகப் பிரிக்கப்படும்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_venn_three.svg",
+                "caption": "மூன்று தொடைகள் A, B, C உடைய வென் வரிப்படம்."
+              },
+              {
+                "label": "Key Points",
+                "items": [
+                  "A ∩ B ∩ C: மூன்று வட்டங்களுக்கும் பொதுவான மையப் பிரதேசம்.",
+                  "A ∩ B ∩ C′: A, B இரண்டுக்கும் மட்டும் உரியது.",
+                  "A ∩ B′ ∩ C′: A இற்கு மட்டும் உரியது.",
+                  "(A ∪ B ∪ C)′: எந்த வட்டத்திலும் இல்லாத பிரதேசம்."
+                ]
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு வகுப்பில் கணிதம், விஞ்ஞானம், ஆங்கிலம் ஆகிய பாடச் சங்கங்களில் உறுப்பினரான மாணவர்களைக் காட்ட மூன்று தொடை வென் வரிப்படம் பயன்படும்."
+              },
+              {
+                "label": "Worked Example",
+                "question": "n(A ∩ B ∩ C) = 3, n(A ∩ B) = 8 எனின் A, B இரண்டுக்கும் மட்டும் உரிய மூலகங்களின் எண்ணிக்கை யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "n(A ∩ B ∩ C′) = 8 − 3 = 5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Common Mistake",
+                "text": "n(A ∩ B) இல் மையப் பிரதேசமும் அடங்கும் என்பதை மறந்து அதை நேரடியாக \"A, B இற்கு மட்டும்\" பிரதேசத்தில் எழுதுதல். எப்போதும் மையத்திலிருந்து தொடங்கி வெளியே நிரப்புக."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "n(A) = 15, n(A ∩ B ∩ C′) = 4, n(A ∩ C ∩ B′) = 3, n(A ∩ B ∩ C) = 2 எனின் A இற்கு மட்டும் உரியவை எத்தனை?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "6",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C24-NOTE-S-01",
+            "title": "மூன்று தொடைப் பிரசினங்கள்",
+            "blocks": [
+              {
+                "label": "Worked Example",
+                "question": "50 மாணவர்களில் 25 பேர் கிரிக்கெட், 20 பேர் உதைபந்து, 15 பேர் கரப்பந்து விளையாடுகின்றனர். 8 பேர் கிரிக்கெட், உதைபந்து; 6 பேர் உதைபந்து, கரப்பந்து; 5 பேர் கிரிக்கெட், கரப்பந்து; 3 பேர் மூன்றையும் விளையாடுகின்றனர். எதையும் விளையாடாதோர் எத்தனை பேர்?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "மையத்திலிருந்து நிரப்புக.",
+                    "math": "மூன்றும் = 3"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "கி, உ மட்டும் = 5 ; உ, க மட்டும் = 3 ; கி, க மட்டும் = 2"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "கிரிக்கெட் மட்டும் = 25 − 5 − 2 − 3 = 15"
+                  },
+                  {
+                    "label": "Step 4",
+                    "text": "",
+                    "math": "உதைபந்து மட்டும் = 20 − 5 − 3 − 3 = 9"
+                  },
+                  {
+                    "label": "Step 5",
+                    "text": "",
+                    "math": "கரப்பந்து மட்டும் = 15 − 3 − 2 − 3 = 7"
+                  },
+                  {
+                    "label": "Step 6",
+                    "text": "",
+                    "math": "குறைந்தது ஒன்று = 15 + 9 + 7 + 5 + 3 + 2 + 3 = 44"
+                  },
+                  {
+                    "label": "Step 7",
+                    "text": "",
+                    "math": "எதுவுமில்லை = 50 − 44 = 6"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "6",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Formula",
+                "math": "n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(A ∩ C) + n(A ∩ B ∩ C)"
+              },
+              {
+                "label": "Exam Tip",
+                "text": "வென் வரிப்படத்தை வரைந்து ஒவ்வொரு பிரதேசத்திலும் எண்ணிக்கையை எழுதுக. எல்லாப் பிரதேசங்களின் கூட்டுத்தொகையும் n(ε) இற்குச் சமமா எனச் சரிபார்க்குக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "n(A) = 12, n(B) = 10, n(C) = 9, n(A ∩ B) = 4, n(B ∩ C) = 3, n(A ∩ C) = 5, n(A ∩ B ∩ C) = 2 எனின் n(A ∪ B ∪ C) யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "21",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "chapter_id": "MATH-G11-C25",
+      "chapter_number": 25,
+      "chapter_sequence": 25,
+      "chapter_title": "நிகழ்தகவு",
+      "source": {
+        "textbook": "Grade 11 Mathematics (Tamil medium) Part III",
+        "start_page": 134
+      },
+      "subtopics": [
+        "நிகழ்தகவு (மீட்டல்): மாதிரிவெளி, நிகழ்ச்சிகள், நிரப்பி",
+        "சாரா நிகழ்ச்சிகளும் சார்ந்த நிகழ்ச்சிகளும்",
+        "நெய்யரியைப் பயன்படுத்திப் பிரசினங்களைத் தீர்த்தல்",
+        "மரவரிப் படத்தைப் பயன்படுத்திப் பிரசினங்களைத் தீர்த்தல்"
+      ],
+      "status": "complete",
+      "pathways": {
+        "foundation": [
+          {
+            "content_id": "TA-MATH-G11-C25-NOTE-F-01",
+            "title": "நெய்யரி",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "இரு படிமுறைகளைக் கொண்ட எழுமாற்றுப் பரிசோதனையின் மாதிரிவெளியை நெய்யரியில் காட்டலாம். நெய்யரியிலுள்ள ஒவ்வொரு புள்ளியும் சமதகவுள்ள ஒரு பேறு."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_grid_dice.svg",
+                "caption": "இரு தாயக்கட்டைகளை உருட்டும் பரிசோதனையின் நெய்யரி (36 பேறுகள்)."
+              },
+              {
+                "label": "Formula",
+                "math": "P(A) = n(A) / n(S) ; P(A′) = 1 − P(A)"
+              },
+              {
+                "label": "Worked Example",
+                "question": "இரு செம்மையான தாயக்கட்டைகள் உருட்டப்படுகின்றன. எண்களின் கூட்டுத்தொகை 8 ஆக இருப்பதற்கான நிகழ்தகவு யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "n(S) = 6 × 6 = 36"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "கூட்டுத்தொகை 8: (2,6), (3,5), (4,4), (5,3), (6,2) ⇒ 5"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "P = 5/36"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "5/36",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Real-Life Example",
+                "text": "ஒரு பையில் 3 நீலநிறப் பந்துகளும் 2 சிவப்பு நிறப் பந்துகளும் உள்ளன. ஒன்றை எடுத்துத் திருப்பி இட்டு இன்னொன்றை எடுக்கும்போது பந்துகளை B₁, B₂, B₃, R₁, R₂ எனக் குறித்தால் நெய்யரியில் 25 சமதகவுள்ள பேறுகள் கிடைக்கும்."
+              },
+              {
+                "label": "Common Mistake",
+                "text": "நீலம், சிவப்பு எனும் இரு நிறங்களை மட்டும் கொண்டு 2 × 2 நெய்யரி வரைதல். அப்பேறுகள் சமதகவுள்ளவை அல்ல; ஒவ்வொரு பந்தையும் தனித்தனியாகக் குறிக்க வேண்டும்."
+              },
+              {
+                "label": "Try It Yourself",
+                "question": "இரு தாயக்கட்டைகளிலும் ஒரே எண் கிடைப்பதற்கான நிகழ்தகவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "6/36 = 1/6",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "content_id": "TA-MATH-G11-C25-NOTE-S-01",
+            "title": "மரவரிப் படமும் சாரா, சார்ந்த நிகழ்ச்சிகளும்",
+            "blocks": [
+              {
+                "label": "Basic Concept",
+                "text": "ஒரு படிமுறையின் நிகழ்ச்சி மற்றைய படிமுறையின் நிகழ்ச்சியைச் சாராமல் இருந்தால் அவை சாரா நிகழ்ச்சிகள். முதற் பந்தைத் திருப்பி இடாமல் இரண்டாவதை எடுத்தால் இரண்டாம் நிகழ்தகவு மாறும்; அவை சார்ந்த நிகழ்ச்சிகள்."
+              },
+              {
+                "label": "Diagram",
+                "diagram_ref": "Diagram_Assets/g11_tree_coin.svg",
+                "caption": "மரவரிப் படம்: ஒவ்வொரு கிளையிலும் நிகழ்தகவு எழுதப்படும்."
+              },
+              {
+                "label": "Formula",
+                "math": "சாரா நிகழ்ச்சிகள்: P(A ∩ B) = P(A) × P(B)"
+              },
+              {
+                "label": "Worked Example",
+                "question": "பையில் 3 நீலம், 2 சிவப்பு. ஒரு பந்தை எடுத்துத் திருப்பி இட்டு இன்னொன்றை எடுக்கிறோம். இரண்டும் சிவப்பாக இருக்கும் நிகழ்தகவு யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "P(முதல் சிவப்பு) = 2/5 ; P(இரண்டாம் சிவப்பு) = 2/5"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "P = 2/5 × 2/5 = 4/25"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "4/25",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "அதே பையிலிருந்து திருப்பி இடாமல் இரு பந்துகளை எடுத்தால் இரண்டும் சிவப்பாக இருக்கும் நிகழ்தகவு யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "P(முதல் சிவப்பு) = 2/5"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "இப்போது 4 பந்துகளில் 1 சிவப்பு.",
+                    "math": "P(இரண்டாம் சிவப்பு) = 1/4"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "P = 2/5 × 1/4 = 2/20 = 1/10"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "1/10",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Worked Example",
+                "question": "திருப்பி இடாமல் எடுக்கும்போது இரு பந்துகளும் வெவ்வேறு நிறமாக இருக்கும் நிகழ்தகவு யாது?",
+                "steps": [
+                  {
+                    "label": "Step 1",
+                    "text": "",
+                    "math": "P(நீலம், சிவப்பு) = 3/5 × 2/4 = 6/20"
+                  },
+                  {
+                    "label": "Step 2",
+                    "text": "",
+                    "math": "P(சிவப்பு, நீலம்) = 2/5 × 3/4 = 6/20"
+                  },
+                  {
+                    "label": "Step 3",
+                    "text": "",
+                    "math": "P = 12/20 = 3/5"
+                  }
+                ],
+                "answer": {
+                  "label": "Answer",
+                  "text": "3/5",
+                  "hidden_until_revealed": false
+                }
+              },
+              {
+                "label": "Exam Tip",
+                "text": "மரவரிப் படத்தில் ஒரு கிளைப் பாதையின் நிகழ்தகவுகளைப் பெருக்குக; வெவ்வேறு பாதைகளின் நிகழ்தகவுகளைக் கூட்டுக. ஒவ்வொரு கிளைச் சோடியின் கூட்டுத்தொகையும் 1 எனச் சரிபார்க்குக."
+              },
+              {
+                "label": "Check Your Understanding",
+                "question": "ஒரு நாணயம் சுண்டப்பட்டு ஒரு தாயக்கட்டை உருட்டப்படுகிறது. தலையும் இரட்டை எண்ணும் கிடைக்கும் நிகழ்தகவு யாது?",
+                "answer": {
+                  "label": "Answer",
+                  "text": "1/4",
+                  "hidden_until_revealed": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Check, Lock } from "lucide-react";
 import type { ChapterSummary } from "@/lib/catalog";
-import { FREE_ACCESS } from "@/lib/config";
+import { LockedLink } from "@/components/premium/PremiumProvider";
 
 export type StarState = "done" | "progress" | "open" | "locked";
 
@@ -11,6 +11,8 @@ export type StarItem = {
   state: StarState;
   steps: boolean[]; // notes, flashcards, quiz, past papers
   next?: boolean;
+  /** One of the free chapters while Premium is on. */
+  free?: boolean;
 };
 
 /** Chapters of one grade as a simple list: number, title, step progress and lock state. */
@@ -20,16 +22,17 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
       {items.map((it) => {
         const c = it.chapter;
         const locked = it.state === "locked";
+        const Item = locked ? LockedLink : Link;
         return (
           <li key={c.id} className="min-w-0">
-            <Link
+            <Item
               href={it.href}
               className={`glass glass-hover flex items-center gap-3.5 p-3.5 ${showProgress && it.next ? "!border-gold/60" : ""}`}
               aria-label={`Chapter ${c.number}: ${c.title}${locked ? " (locked)" : ""}`}
             >
               <span
                 className={`grid place-items-center w-10 h-10 rounded-xl flex-none font-bold ${
-                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-line text-faint" : "bg-card-2 text-white"
+                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-gold/10 text-gold border border-gold/50" : "bg-card-2 text-white"
                 }`}
               >
                 {it.state === "done" ? <Check size={18} strokeWidth={3} /> : locked ? <Lock size={16} /> : c.number}
@@ -37,7 +40,8 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
               <span className="flex-1 min-w-0">
                 <span className="flex items-center gap-2 text-xs text-muted">
                   Chapter {c.number}
-                  {c.free && !FREE_ACCESS && <span className="text-gold font-semibold">Free</span>}
+                  {it.free && <span className="text-gold font-semibold">Free</span>}
+                  {locked && <span className="text-gold font-semibold">Premium</span>}
                   {showProgress && it.next && <span className="text-gold font-semibold">Up next</span>}
                 </span>
                 <span className={`block font-semibold leading-snug truncate ${locked ? "text-muted" : ""}`}>
@@ -51,7 +55,7 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
                   ))}
                 </span>
               )}
-            </Link>
+            </Item>
           </li>
         );
       })}

@@ -63,6 +63,8 @@ const MAP = {
 const IMAGES: Record<string, string> = {
   islam: "/subjects/islam.png",
   history: "/subjects/history.png",
+  maths: "/subjects/maths.png",
+  science: "/subjects/science.png",
 };
 
 // `ringSize`: diameter for a picture icon placed inside a ring, so it fills the circle. Line icons ignore it.

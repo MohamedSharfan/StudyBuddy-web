@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: canonicalUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: canonicalUrl("/subjects"), changeFrequency: "weekly", priority: 0.9 },
+    { url: canonicalUrl("/reviews"), changeFrequency: "weekly", priority: 0.5 },
   ];
 
   for (const subject of catalog.subjects) {
@@ -22,6 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       for (const grade of Object.keys(subject.pictures.textbook))
         entries.push({ url: canonicalUrl(`/subjects/${subject.id}/pictures/grade/${grade}`), changeFrequency: "monthly", priority: 0.6 });
     }
+    if (subject.formulas)
+      for (const grade of subject.grades)
+        entries.push({ url: canonicalUrl(`/subjects/${subject.id}/formulas?grade=${grade.grade}`), changeFrequency: "monthly", priority: 0.8 });
     for (const grade of subject.grades) {
       entries.push({
         url: canonicalUrl(`/subjects/${subject.id}?grade=${grade.grade}`),
@@ -33,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         if (hasPastPapers(chapter)) suffixes.push("/past-papers");
         if (subject.maps && mapSetsForChapter(grade.grade, chapter.number).length) suffixes.push("/map");
         if (subject.pictures && (chapter.counts.pictures ?? 0) + (chapter.counts.paperPictures ?? 0)) suffixes.push("/pictures");
+        if (subject.formulas && chapter.counts.formulas) suffixes.push("/formulas");
         for (const suffix of suffixes) {
           entries.push({
             url: canonicalUrl(`/learn/${subject.id}/${grade.grade}/${chapter.number}${suffix}`),

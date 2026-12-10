@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { Check } from "lucide-react";
 
@@ -11,6 +11,7 @@ const TABS = [
   { slug: "flashcards", label: "Flashcards", step: 1 },
   { slug: "quiz", label: "Quiz", step: 2 },
   { slug: "past-papers", label: "Past papers", step: 3 },
+  { slug: "formulas", label: "Formulas" },
   { slug: "pictures", label: "Pictures" },
   { slug: "map", label: "Map" },
 ];
@@ -21,15 +22,22 @@ export function DoorTabs({
   pastPapers = true,
   map = false,
   pictures = false,
+  formulas = false,
+  formulasLabel = "Formulas",
 }: {
   base: string;
   steps: boolean[];
   pastPapers?: boolean;
   map?: boolean;
   pictures?: boolean;
+  formulas?: boolean;
+  /** Label of the formulas tab ("Revision" for Science). */
+  formulasLabel?: string;
 }) {
   const path = usePathname();
-  const tabs = TABS.filter((t) => (t.slug === "past-papers" ? pastPapers : t.slug === "map" ? map : t.slug === "pictures" ? pictures : true));
+  const tabs = TABS.filter((t) =>
+    t.slug === "past-papers" ? pastPapers : t.slug === "map" ? map : t.slug === "pictures" ? pictures : t.slug === "formulas" ? formulas : true,
+  );
   return (
     <nav className="flex gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" aria-label="Chapter sections">
       {tabs.map(({ slug, label, step }) => {
@@ -45,7 +53,7 @@ export function DoorTabs({
               active ? "border-gold text-white" : "border-transparent text-muted hover:text-white"
             }`}
           >
-            {label}
+            {slug === "formulas" ? formulasLabel : label}
             {done && <Check size={14} strokeWidth={3} className="text-gold" />}
           </Link>
         );

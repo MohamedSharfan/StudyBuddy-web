@@ -1,11 +1,12 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronLeft, ChevronRight, Eye, Lightbulb } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, Lightbulb, Lock } from "lucide-react";
+import { LockedLink } from "@/components/premium/PremiumProvider";
 import { chapterHref, getSubject, subjectVersions } from "@/lib/catalog";
 import { loadPictureBook } from "@/lib/pictures";
-import { isChapterOpen } from "@/lib/progress";
+import { freePastYears, isChapterOpen, isPastYearOpen } from "@/lib/progress";
 import { canonicalUrl } from "@/lib/seo";
-import { canSeeSubject, getViewer, hasSubjectAccess } from "@/lib/session";
+import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 
 type Params = Promise<{ subjectId: string }>;
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     title,
     description,
     alternates: { canonical: canonicalUrl(`/subjects/${s.id}/pictures`) },
-    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/pictures`), images: ["/logo.jpg"] },
+    openGraph: { type: "website", siteName: "StudyBuddy", title, description, url: canonicalUrl(`/subjects/${s.id}/pictures`), images: ["/studybuddy-logo.jpg"] },
   };
 }
 
@@ -28,13 +29,16 @@ export default async function PicturesHub({ params, searchParams }: { params: Pa
   if (!subject?.pictures) notFound();
   const viewer = await getViewer();
   if (!canSeeSubject(viewer, subject)) redirect("/subjects");
-  const access = hasSubjectAccess(viewer, subject.id);
+  const access = await subjectAccess(viewer, subject.id);
   const en = subject.lang === "en";
   const requested = Number((await searchParams).grade);
   const grades = requested === 11 ? [11, 10] : [10, 11];
   const book = await loadPictureBook(subject.id);
   const versions = subjectVersions(subject).filter((v) => v.pictures);
   const years = [...new Set(book.papers.map((p) => p.year))].sort((a, b) => b - a);
+  // Premium on and not unlocked: show which papers are free.
+  const showFree = access.premium && !access.all && !access.grades?.length;
+  const freeYears = freePastYears(years);
 
   return (
     <div className="space-y-8 max-w-[900px]" lang={subject.lang}>
@@ -80,11 +84,18 @@ export default async function PicturesHub({ params, searchParams }: { params: Pa
         <h2 className="font-bold text-lg">{en ? `Past papers ${years.at(-1)}–${years[0]}` : `கடந்தகால வினாத்தாள்கள் ${years.at(-1)}–${years[0]}`}</h2>
         <p className="text-sm text-muted mt-1">
           {en ? "The exact pictures and questions of each year, with the answers." : "ஒவ்வோர் ஆண்டும் கேட்கப்பட்ட அதே படங்களும் வினாக்களும் விடைகளுடன்."}
+          {showFree &&
+            (en
+              ? ` ${freeYears.at(-1)}–${freeYears[0]} are free; older papers open with Premium.`
+              : ` ${freeYears.at(-1)}–${freeYears[0]} இலவசம்; பழைய வினாத்தாள்கள் Premium உடன் திறக்கும்.`)}
         </p>
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mt-3">
-          {years.map((y) => (
-            <li key={y}>
-              <Link href={`/subjects/${subject.id}/pictures/past/${y}`} className="glass glass-hover block p-2.5">
+          {years.map((y) => {
+            const open = isPastYearOpen(y, years, access);
+            const L = open ? Link : LockedLink;
+            return (
+              <li key={y}>
+              <L href={`/subjects/${subject.id}/pictures/past/${y}`} className="glass glass-hover block p-2.5">
                 <span className="grid grid-cols-2 gap-1.5">
                   {book.papers
                     .filter((p) => p.year === y)
@@ -98,11 +109,20 @@ export default async function PicturesHub({ params, searchParams }: { params: Pa
                 </span>
                 <span className="flex items-center justify-between mt-2 px-0.5">
                   <span className="font-bold">{y}</span>
-                  <ChevronRight size={16} className="text-muted" />
+                  {!open ? (
+                    <span className="flex items-center gap-1 text-xs font-semibold text-gold">
+                      <Lock size={13} /> Premium
+                    </span>
+                  ) : showFree ? (
+                    <span className="text-xs font-semibold text-gold">{en ? "Free" : "இலவசம்"}</span>
+                  ) : (
+                    <ChevronRight size={16} className="text-muted" />
+                  )}
                 </span>
-              </Link>
+              </L>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </section>
 

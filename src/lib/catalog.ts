@@ -1,4 +1,5 @@
 import catalogJson from "@/generated/catalog.json";
+import { AL_ENABLED } from "./config";
 
 export type ChapterSummary = {
   id: string;
@@ -8,7 +9,9 @@ export type ChapterSummary = {
   objectives: string[];
   minutes: number;
   /** pictures: textbook pictures (History); paperPictures: past-paper picture questions in this chapter. */
-  counts: { flashcards: number; quiz: number; mcq: number; structured: number; pictures?: number; paperPictures?: number };
+  counts: { flashcards: number; quiz: number; mcq: number; structured: number; pictures?: number; paperPictures?: number; formulas?: number };
+  /** Mathematics: reading time and counts for each pathway (Foundation / Standard). */
+  pathwayCounts?: Record<string, { minutes: number; flashcards: number; quiz: number; formulas: number }>;
   years: Record<string, number>;
   free: boolean;
 };
@@ -36,6 +39,14 @@ export type SubjectSummary = {
   maps?: boolean;
   /** History: picture study — past-paper picture questions (Part II Q1 (b)) and textbook pictures per grade. */
   pictures?: { papers: number; years: number[]; textbook: Record<string, number> };
+  /** Mathematics: the study pathways (Foundation, Standard), in display order. */
+  pathways?: { id: string; name: string; description: string }[];
+  /** Mathematics: has a formula bank. */
+  formulas?: boolean;
+  /** Name of that page: "Formula bank" (Mathematics) or "Revision bank" (Science). */
+  formulaLabel?: string;
+  /** Chapter tab for it: "Formulas" or "Revision". */
+  formulaTab?: string;
   grades: GradeSummary[];
 };
 
@@ -43,9 +54,10 @@ export const catalog = catalogJson as unknown as { generatedAt: string; subjects
 
 type StudentLevel = { education_level: string; stream?: string | null; medium?: string } | null | undefined;
 
-/** Every live subject for a student's level (A/L subjects can also be limited to streams), in any medium. */
+/** Every live subject for a student's level (A/L subjects can also be limited to streams), in any medium.
+ *  While A/L is off, A/L students use the O/L lessons. */
 export function subjectsForLevel(profile: StudentLevel) {
-  if (!profile) return catalog.subjects.filter((s) => s.level === "O/L");
+  if (!profile || !AL_ENABLED) return catalog.subjects.filter((s) => s.level === "O/L");
   return catalog.subjects.filter(
     (s) => s.level === profile.education_level && (!s.streams?.length || Boolean(profile.stream && s.streams.includes(profile.stream))),
   );
@@ -62,6 +74,19 @@ export function subjectsFor(profile: StudentLevel) {
   return mine.length ? mine : forLevel;
 }
 
+/**
+ * Every subject of a level once (Islam, History, …), whatever the medium, with its versions in each medium.
+ * `main` is the version in the preferred medium, or the first one there is.
+ */
+export function subjectGroups(profile: StudentLevel, preferredMedium?: string | null) {
+  const names = [...new Set(subjectsForLevel(profile).map((s) => s.name))];
+  return names.map((name) => {
+    const versions = subjectsForLevel(profile).filter((s) => s.name === name);
+    const main = versions.find((v) => v.medium === preferredMedium) ?? versions[0];
+    return { name, main, versions };
+  });
+}
+
 /** "History O/L · English medium" — distinguishes the same subject in different mediums. */
 export function subjectLabel(s: Pick<SubjectSummary, "name" | "level" | "medium">) {
   return `${s.name} ${s.level} · ${s.medium} medium`;
@@ -73,6 +98,12 @@ export function subjectVersions(s: Pick<SubjectSummary, "name" | "level">) {
 }
 
 /** Does this chapter have past-paper questions? (English-medium History has none yet.) */
+/** "Formula bank" / "Formulas" for Mathematics, "Revision bank" / "Revision" for Science. */
+export const formulaNames = (s: Pick<SubjectSummary, "formulaLabel" | "formulaTab">) => ({
+  label: s.formulaLabel ?? "Formula bank",
+  tab: s.formulaTab ?? "Formulas",
+});
+
 export function hasPastPapers(c: Pick<ChapterSummary, "counts">) {
   return c.counts.mcq + c.counts.structured > 0;
 }
@@ -102,6 +133,12 @@ export function chapterHref(subjectId: string, grade: number, number: number, ta
 
 export function allChapters(subjectId: string) {
   return getSubject(subjectId)?.grades.flatMap((g) => g.chapters) ?? [];
+}
+
+/** Chapter counts for the student's pathway (Mathematics), or the chapter's own counts. */
+export function countsFor(c: ChapterSummary, pathway?: string | null) {
+  const p = pathway ? c.pathwayCounts?.[pathway] : undefined;
+  return p ? { ...c.counts, ...p, minutes: p.minutes } : { ...c.counts, minutes: c.minutes };
 }
 
 export function subjectTotals(subjectId: string) {

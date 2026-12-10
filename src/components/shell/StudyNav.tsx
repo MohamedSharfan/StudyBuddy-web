@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Languages, LayoutGrid, MessageCircle } from "lucide-react";
+import { BookOpen, Languages, LayoutGrid, MessageCircle, Star } from "lucide-react";
 import { teacherWhatsAppLink } from "@/lib/config";
 
 /** Navigation for the free launch (no accounts): study, subjects, ask a tutor, change medium. */
@@ -13,6 +13,8 @@ function useItems(studyHref: string) {
     { href: "/subjects", label: "Subjects", icon: LayoutGrid, active: path === "/subjects" },
     { href: teacherWhatsAppLink(), label: "Ask tutor", icon: MessageCircle, external: true, active: false },
     { href: "/?change=1", label: "Medium", icon: Languages, active: false },
+    // Side menu only: the phone menu has no room (phones see the reviews on the Subjects page).
+    { href: "/reviews", label: "Reviews", icon: Star, active: path === "/reviews", sideOnly: true },
   ];
 }
 
@@ -44,7 +46,7 @@ export function StudySideNav({ studyHref }: { studyHref: string }) {
 }
 
 export function StudyBottomNav({ studyHref }: { studyHref: string }) {
-  const items = useItems(studyHref);
+  const items = useItems(studyHref).filter((i) => !("sideOnly" in i));
   return (
     <nav
       aria-label="Main"

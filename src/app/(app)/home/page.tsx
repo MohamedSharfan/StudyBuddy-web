@@ -1,12 +1,15 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
+import { AskTeacher } from "@/components/AskTeacher";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, subjectsFor } from "@/lib/catalog";
+import { AL_ENABLED, RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { nextRank, rankFor } from "@/lib/gamification";
 import { OL_UPCOMING, getStream, levelLabel } from "@/lib/levels";
 import { STEP_KINDS, STEP_LABELS, chapterSteps, isChapterOpen, nextChapter, subjectProgress } from "@/lib/progress";
-import { completionSet, hasSubjectAccess, requireViewer } from "@/lib/session";
+import { ALL_FREE } from "@/lib/premium";
+import { completionSet, subjectAccess, requireViewer } from "@/lib/session";
 
 export const metadata = { title: "Home" };
 
@@ -23,9 +26,23 @@ export default async function Home() {
   const today = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Colombo" }).format(new Date());
   const firstName = p.display_name.split(" ")[0];
   const stream = getStream(p.stream);
-  const comingSoon = p.education_level === "A/L" ? (stream?.subjects ?? []) : OL_UPCOMING;
+  const comingSoon = AL_ENABLED && p.education_level === "A/L" ? (stream?.subjects ?? []) : OL_UPCOMING;
+  // A/L students use the O/L lessons until A/L opens.
+  const alWaiting = !AL_ENABLED && p.education_level === "A/L";
 
-  const stats = (
+  const chaptersDone = subjects.reduce((n, s) => n + subjectProgress(s, done).completedChapters, 0);
+  const stats = !REWARDS_ENABLED ? (
+    <div className="grid grid-cols-2 gap-3">
+      <div className="glass p-4">
+        <p className="text-sm text-muted">Chapters finished</p>
+        <p className="text-2xl font-bold mt-1">{chaptersDone}</p>
+      </div>
+      <div className="glass p-4">
+        <p className="text-sm text-muted">Steps done</p>
+        <p className="text-2xl font-bold mt-1">{viewer.completions.length}</p>
+      </div>
+    </div>
+  ) : (
     <div className="grid grid-cols-2 gap-3">
       <div className="glass p-4">
         <p className="text-sm text-muted flex items-center gap-2">
@@ -39,17 +56,19 @@ export default async function Home() {
         </p>
         <p className="text-2xl font-bold mt-1">{p.streak_days}</p>
       </div>
-      <Link href="/leaderboard" className="glass glass-hover p-4 col-span-2">
-        <div className="flex items-center justify-between text-sm">
-          <span className="font-bold" style={{ color: rank.color }}>
-            {rank.name} rank
-          </span>
-          <span className="text-muted">{upcoming ? `${upcoming.min - p.coins} coins to ${upcoming.name}` : "Top rank"}</span>
-        </div>
-        <div className="bar mt-3">
-          <span style={{ width: `${rankPct}%` }} />
-        </div>
-      </Link>
+      {RANKS_ENABLED && (
+        <Link href="/leaderboard" className="glass glass-hover p-4 col-span-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="font-bold" style={{ color: rank.color }}>
+              {rank.name} rank
+            </span>
+            <span className="text-muted">{upcoming ? `${upcoming.min - p.coins} coins to ${upcoming.name}` : "Top rank"}</span>
+          </div>
+          <div className="bar mt-3">
+            <span style={{ width: `${rankPct}%` }} />
+          </div>
+        </Link>
+      )}
     </div>
   );
 
@@ -98,14 +117,17 @@ export default async function Home() {
           </div>
           {stats}
         </section>
+        <AskTeacher />
       </div>
     );
   }
 
-  const withNext = subjects.map((s) => {
-    const access = hasSubjectAccess(viewer, s.id);
-    return { s, access, prog: subjectProgress(s, done), next: nextChapter(s, done, access, p.grade) };
-  });
+  const withNext = await Promise.all(
+    subjects.map(async (s) => {
+      const access = await subjectAccess(viewer, s.id);
+      return { s, access, prog: subjectProgress(s, done), next: nextChapter(s, done, access, p.grade) };
+    }),
+  );
   const focus = withNext.find((x) => x.next) ?? withNext[0];
   const { s: subject, access, next } = focus;
   const nextSteps = next ? chapterSteps(next, done) : [];
@@ -120,6 +142,11 @@ export default async function Home() {
   return (
     <div className="space-y-5">
       {header}
+      {alWaiting && (
+        <p className="glass !border-gold/50 px-4 py-3 text-sm">
+          <b>A/L lessons are on the way.</b> <span className="text-muted">Until then you can use every O/L lesson below.</span>
+        </p>
+      )}
 
       <section className="grid lg:grid-cols-[1.4fr_1fr] gap-5">
         <div className="glass p-5 sm:p-7">
@@ -145,10 +172,10 @@ export default async function Home() {
             </>
           ) : (
             <>
-              <h2 className="display text-xl sm:text-2xl font-bold mt-3">{access ? "You've finished every chapter" : "You've finished the free chapters"}</h2>
-              <p className="text-muted mt-1">{access ? "Keep revising with past papers." : "Unlock the full subject to keep going."}</p>
-              <Link href={access ? `/subjects/${subject.id}` : "/unlock"} className="btn btn-gold mt-5">
-                {access ? "Open chapters" : "Unlock all chapters"} <ArrowRight size={18} />
+              <h2 className="display text-xl sm:text-2xl font-bold mt-3">{access.all ? "You've finished every chapter" : "You've finished the free chapters"}</h2>
+              <p className="text-muted mt-1">{access.all ? "Keep revising with past papers." : "Unlock StudyBuddy Premium to keep going."}</p>
+              <Link href={access.all ? `/subjects/${subject.id}` : "/premium"} className="btn btn-gold mt-5">
+                {access.all ? "Open chapters" : "Unlock all chapters"} <ArrowRight size={18} />
               </Link>
             </>
           )}
@@ -172,7 +199,9 @@ export default async function Home() {
                   {prog.percent}% · {prog.completedChapters}/{prog.chapterCount} chapters done
                 </p>
               </div>
-              {a ? (
+              {!a.premium || a.free >= ALL_FREE ? (
+                <span className="chip !text-gold !border-gold">Free</span>
+              ) : a.all ? (
                 <span className="chip !text-gold !border-gold">Unlocked</span>
               ) : (
                 <span className="chip !text-gold !border-gold/40">
@@ -201,7 +230,7 @@ export default async function Home() {
               const finished = STEP_KINDS.every((k) => done.has(`${c.id}:${k}`));
               return (
                 <li key={c.id}>
-                  <Link href={open ? chapterHref(subject.id, c.grade, c.number, "past-papers") : "/unlock"} className="flex items-center gap-3 py-2.5 hover:bg-white/[.03] -mx-2 px-2 rounded-lg">
+                  <Link href={open ? chapterHref(subject.id, c.grade, c.number, "past-papers") : "/premium"} className="flex items-center gap-3 py-2.5 hover:bg-white/[.03] -mx-2 px-2 rounded-lg">
                     <span className="w-5 text-center font-bold text-muted">{i + 1}</span>
                     <span className="flex-1 min-w-0">
                       <span lang="ta" className="block text-sm font-semibold truncate">
@@ -211,7 +240,7 @@ export default async function Home() {
                         Grade {c.grade} · Ch {c.number} · {y} of 10 papers
                       </span>
                     </span>
-                    {finished ? <span className="text-gold text-sm">✓</span> : !open && <Lock size={14} className="text-faint" />}
+                    {finished ? <span className="text-gold text-sm">✓</span> : !open && <Lock size={14} className="text-gold" />}
                   </Link>
                 </li>
               );
@@ -219,6 +248,7 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+      <AskTeacher />
     </div>
   );
 }

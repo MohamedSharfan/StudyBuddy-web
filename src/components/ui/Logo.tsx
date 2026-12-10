@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 export function Logo({ href = "/", size = 40, wordmark = true }: { href?: string; size?: number; wordmark?: boolean }) {
   return (
@@ -8,7 +8,7 @@ export function Logo({ href = "/", size = 40, wordmark = true }: { href?: string
         className="relative rounded-xl overflow-hidden"
         style={{ width: size, height: size }}
       >
-        <Image src="/logo.jpg" alt="" fill sizes={`${size}px`} className="object-cover scale-[1.35] translate-y-[6%]" priority />
+        <Image src="/studybuddy-logo.jpg" alt="" fill sizes={`${size}px`} className="object-cover scale-[1.35] translate-y-[6%]" priority />
       </span>
       {wordmark && (
         <span className="display text-[1.3rem] font-bold leading-none">

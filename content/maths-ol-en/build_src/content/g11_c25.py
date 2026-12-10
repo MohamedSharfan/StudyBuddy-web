@@ -1,0 +1,57 @@
+from dsl import *
+
+CH = chapter(
+intro_f="This chapter looks at events that happen one after another, such as drawing two balls from a bag. Tree diagrams help you see every possibility and multiply probabilities along the branches.",
+intro_s="Find probabilities of combined events using tree diagrams and grids, distinguish independent and dependent events (with and without replacement), and use the addition and multiplication rules.",
+pre="P(event) = number of favourable outcomes ÷ total number of equally likely outcomes. P(not A) = 1 − P(A).",
+concepts=[
+concept("Independent events and tree diagrams",
+  f="Two events are independent if one does not change the chance of the other, like tossing a coin twice. Multiply along the branches; add the results of different paths.",
+  rule="Independent: P(A and B) = P(A) × P(B).  Mutually exclusive: P(A or B) = P(A) + P(B).",
+  ex=ex("A bag has 3 red and 2 blue balls. A ball is drawn, replaced, and a second ball is drawn. Find P(both red).", [
+      ("P(red) = 3/5 each time.", "Replacing the ball keeps the bag the same."),
+      ("P(both red) = 3/5 × 3/5 = 9/25.", "Multiply along the branch.")], "9/25", check="F(3,5)*F(3,5)==F(9,25)"),
+  s="P(one of each colour) = P(RB) + P(BR): add the separate branch results.",
+  sx=ex("With replacement from 3 red and 2 blue, find P(one red and one blue).", ["P(RB) = 3/5 × 2/5 = 6/25", "P(BR) = 2/5 × 3/5 = 6/25", "Total = 12/25"], "12/25", check="F(3,5)*F(2,5)*2==F(12,25)"),
+  mistake="Adding along a branch instead of multiplying.",
+  tf=tr("A fair coin is tossed twice. Find P(two heads).", "1/4", check="F(1,2)*F(1,2)==F(1,4)"),
+  ts=tr("A die is rolled twice. Find P(a six on both rolls).", "1/36", check="F(1,6)**2==F(1,36)"),
+  diagram="tree_two_coins"),
+concept("Dependent events (without replacement)",
+  f="If the first ball is not put back, the bag changes, so the second probability changes too.",
+  rule="P(A and then B) = P(A) × P(B given A has happened).",
+  ex=ex("A bag has 3 red and 2 blue balls. Two balls are drawn without replacement. Find P(both red).", [
+      ("P(first red) = 3/5.", None),
+      ("Now 2 red out of 4 balls: P(second red) = 2/4.", "One red ball has been removed."),
+      ("P(both red) = 3/5 × 2/4 = 6/20 = 3/10.", None)], "3/10", check="F(3,5)*F(2,4)==F(3,10)"),
+  s="Check that the probabilities on all final outcomes add to 1.",
+  sx=ex("Without replacement from 3 red and 2 blue, find P(at least one blue).", ["P(no blue) = P(both red) = 3/10", "P(at least one blue) = 1 − 3/10 = 7/10"], "7/10", check="1-F(3,10)==F(7,10)"),
+  tip="'At least one' questions are usually quickest with 1 − P(none).",
+  tf=tr("A box has 4 good and 1 faulty bulb. Two are taken without replacement. Find P(both good).", "3/5", "4/5 × 3/4.", check="F(4,5)*F(3,4)==F(3,5)"),
+  ts=tr("From a group of 5 boys and 3 girls, two are chosen at random. Find P(both girls).", "3/28", "3/8 × 2/7.", check="F(3,8)*F(2,7)==F(3,28)")),
+],
+cards=[
+ ("What are independent events?", "Events where one does not affect the probability of the other.", "b"),
+ ("P(A and B) for independent events?", "P(A) × P(B)", "b"),
+ ("Do you multiply or add along a tree branch?", "Multiply.", "b"),
+ ("How do you combine different paths?", "Add their probabilities.", "b"),
+ ("What changes when drawing without replacement?", "The second probability (the bag has changed).", "s"),
+ ("P(at least one) = ?", "1 − P(none)", "s"),
+ ("P(head) for a fair coin?", "1/2", "f"),
+],
+quiz=[
+ q("mcq","E","b","A fair coin is tossed twice. P(two tails) =","1/4",opts=["1/2","1/3","2/4"],exp="½ × ½.",check="F(1,2)**2==F(1,4)"),
+ q("mcq","E","f","Along a branch of a tree diagram, probabilities are","multiplied",opts=["added","subtracted","divided"],exp="Multiply along, add across."),
+ q("mcq","I","b","A bag has 2 green and 3 yellow balls. One is drawn and replaced, then another. P(both green) =","4/25",opts=["2/5","1/10","4/10"],exp="2/5 × 2/5.",check="F(2,5)**2==F(4,25)"),
+ q("mcq","I","b","Two dice are rolled. P(total of 7) =","1/6",opts=["7/36","1/12","1/36"],exp="6 favourable outcomes out of 36.",check="F(6,36)==F(1,6)"),
+ q("mcq","I","s","A bag has 4 red and 6 white beads. Two are drawn without replacement. P(both white) =","1/3",opts=["9/25","3/10","1/2"],exp="6/10 × 5/9 = 30/90.",check="F(6,10)*F(5,9)==F(1,3)"),
+ q("short_answer","A","s","A bag has 5 red and 3 black counters. Two are drawn without replacement. Find P(one of each colour).","15/28",steps=["P(RB) = 5/8 × 3/7 = 15/56","P(BR) = 3/8 × 5/7 = 15/56","Total = 30/56 = 15/28"],exp="Add the two paths.",check="F(5,8)*F(3,7)*2==F(15,28)"),
+ q("mcq","A","s","The probability that it rains on a given day is 0.3, independently each day. P(no rain on two days) =","0.49",opts=["0.4","0.09","0.51"],exp="0.7 × 0.7.",check="close(0.7*0.7,0.49)"),
+],
+formulas=[
+ fm("Independent events","P(A and B) = P(A) × P(B)",example="3/5 × 3/5 = 9/25",check="F(3,5)**2==F(9,25)"),
+ fm("Mutually exclusive events","P(A or B) = P(A) + P(B)",example="6/25 + 6/25 = 12/25",check="F(6,25)*2==F(12,25)"),
+ fm("Dependent events","P(A then B) = P(A) × P(B | A happened)",example="3/5 × 2/4 = 3/10",check="F(3,5)*F(2,4)==F(3,10)"),
+ fm("Complement","P(not A) = 1 − P(A)",example="1 − 3/10 = 7/10",check="1-F(3,10)==F(7,10)"),
+],
+)

@@ -1,15 +1,23 @@
 /**
  * Launch settings. Safe to import from client and server code.
  *
- * Free launch: no student sign-in, every chapter open, only O/L Islam and History live.
- * To bring back accounts, coins, ranks and paid unlocks later, set LOGIN_ENABLED = true and
- * FREE_ACCESS = false. Admins can still sign in at /login and use /admin while these are off.
+ * Whether the website is free for everyone or runs StudyBuddy Premium (accounts, locked chapters) is not set
+ * here: admins switch it in Admin → Settings → Premium package (stored in the database, see lib/premium.ts).
+ * Admins can always sign in at /login and use /admin.
  */
-export const LOGIN_ENABLED = false;
-export const FREE_ACCESS = true;
 export const AL_ENABLED = false;
 
-/** Marketing line shown on the start screen and subject pages while FREE_ACCESS is on. */
+/** Ranks (Bronze … Champion) and the leaderboard. Switched off for now. */
+export const RANKS_ENABLED = false;
+
+/**
+ * Coins, day streaks, badges, the reward shop, study friends and public profiles. Switched off for now: students
+ * just study and unlock Premium through the tutor. Chapter progress is still saved (the database keeps counting
+ * coins in the background, so turning this back on shows them straight away).
+ */
+export const REWARDS_ENABLED = false;
+
+/** Marketing line shown on the start screen and subject pages while the website is free for everyone. */
 export const FREE_OFFER = "Enjoy 100% FREE access throughout your 2026 O/L preparation.";
 
 /** Teacher on WhatsApp Business, for students' subject doubts. */
@@ -31,3 +39,7 @@ export const MEDIUMS = [
 export function mediumFromCode(code: string | undefined | null) {
   return MEDIUMS.find((m) => m.code === code) ?? null;
 }
+
+/** Cookie that remembers the student's Mathematics pathway ("foundation" or "standard"). */
+export const PATHWAY_COOKIE = "sb_pathway";
+export const DEFAULT_PATHWAY = "foundation";

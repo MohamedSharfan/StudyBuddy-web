@@ -1,9 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ExternalLink } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
-import { catalog, chapterHref, subjectTotals } from "@/lib/catalog";
+import { Badge, Card, fmt, PageHeader, SegmentedLinks, StatCard } from "@/components/admin/ui";
+import { catalog, chapterHref, getSubject, subjectTotals } from "@/lib/catalog";
+import { DEFAULT_FREE_CHAPTERS } from "@/lib/premium";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Content" };
 
@@ -15,98 +18,143 @@ async function readVerifyList(subjectId: string) {
   }
 }
 
-export default async function AdminContent() {
-  const subject = catalog.subjects[0];
+/** Maps the student app's markdown colours onto the admin palette so notes stay readable here. */
+const PROSE_VARS = {
+  "--text": "var(--a-fg)",
+  "--muted": "var(--a-muted)",
+  "--gold": "var(--a-accent-text)",
+  "--lilac": "var(--a-accent-text)",
+  "--violet": "var(--a-accent)",
+  "--neon": "var(--a-accent)",
+  "--line": "var(--a-border)",
+  "--line-strong": "var(--a-border-strong)",
+  "--card-2": "var(--a-subtle)",
+} as React.CSSProperties;
+
+export default async function AdminContent({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
+  const { subject: wanted } = await searchParams;
+  const subject = (wanted && getSubject(wanted)) || catalog.subjects[0];
   const totals = subjectTotals(subject.id);
   const verify = await readVerifyList(subject.id);
+  // Free while Premium is on (Admin → Settings → Premium package).
+  const freeUpTo = (await getSettings()).freeChapters[subject.id] ?? DEFAULT_FREE_CHAPTERS;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="eyebrow">Admin</p>
-        <h1 className="display text-4xl font-bold mt-1">Content</h1>
-        <p className="text-sm text-muted mt-1">
-          Built from the markdown in <code>content/{subject.id}/</code> · last built {new Date(catalog.generatedAt).toLocaleString("en-GB")}
-        </p>
+    <>
+      <PageHeader
+        title="Content"
+        description={
+          <>
+            Chapters, flashcards and questions on the site, built from <code className="text-[0.8125rem] text-a-fg">content/{subject.id}/</code>. Last built{" "}
+            {new Date(catalog.generatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}.
+          </>
+        }
+      />
+
+      <div className="mb-4 overflow-x-auto">
+        <SegmentedLinks
+          label="Subject"
+          current={subject.id}
+          items={catalog.subjects.map((s) => ({ id: s.id, label: `${s.name} · ${s.medium}`, href: `/admin/content?subject=${s.id}` }))}
+        />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        {[
-          ["Chapters", totals.chapters],
-          ["Flashcards", totals.flashcards],
-          ["Quiz Qs", totals.quiz],
-          ["Past MCQs", totals.mcq],
-          ["Structured", totals.structured],
-        ].map(([l, n]) => (
-          <div key={l} className="glass p-4">
-            <p className="display text-3xl font-bold">{n}</p>
-            <p className="text-xs text-muted font-bold">{String(l).toUpperCase()}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="glass p-5 sm:p-6 text-sm space-y-2">
-        <p className="font-extrabold">How to update content</p>
-        <ol className="list-decimal pl-5 space-y-1 text-muted">
-          <li>
-            Edit or replace the files in <code>content/{subject.id}/grade-XX/chapter-YY/</code> — <code>Notes.md</code>, <code>Flashcards.md</code>,{" "}
-            <code>Quiz.md</code>, <code>PastPaper_Questions.md</code> (same format as today).
-          </li>
-          <li>
-            Commit and push to GitHub. The build runs <code>npm run content</code> automatically and the site updates on the next deploy.
-          </li>
-          <li>To add a new subject, add its folder and an entry in <code>scripts/build-content.mjs</code> (and a row in the <code>subjects</code> table).</li>
-        </ol>
-      </div>
-
-      {subject.grades.map((g) => (
-        <div key={g.grade} className="glass overflow-x-auto">
-          <p className="font-extrabold px-5 pt-5">Grade {g.grade}</p>
-          <table className="w-full text-sm min-w-[720px] mt-3">
-            <thead>
-              <tr className="text-left text-xs text-muted border-b border-line">
-                <th className="px-5 py-2">#</th>
-                <th className="px-5 py-2">Chapter</th>
-                <th className="px-3 py-2 text-right">Cards</th>
-                <th className="px-3 py-2 text-right">Quiz</th>
-                <th className="px-3 py-2 text-right">MCQ</th>
-                <th className="px-3 py-2 text-right">Struct.</th>
-                <th className="px-3 py-2 text-right">Years</th>
-                <th className="px-5 py-2" />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {g.chapters.map((c) => (
-                <tr key={c.id}>
-                  <td className="px-5 py-2 text-muted">{c.number}</td>
-                  <td className="px-5 py-2" lang="ta">
-                    {c.title} {c.free && <span className="chip !py-0 !text-gold ml-1">free</span>}
-                  </td>
-                  <td className="px-3 py-2 text-right">{c.counts.flashcards}</td>
-                  <td className="px-3 py-2 text-right">{c.counts.quiz}</td>
-                  <td className="px-3 py-2 text-right">{c.counts.mcq}</td>
-                  <td className="px-3 py-2 text-right">{c.counts.structured}</td>
-                  <td className="px-3 py-2 text-right">{Object.keys(c.years).length}</td>
-                  <td className="px-5 py-2 text-right">
-                    <Link href={chapterHref(subject.id, c.grade, c.number)} className="text-lilac hover:text-white" aria-label="Open chapter">
-                      <ExternalLink size={14} className="inline" />
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <div className="space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          <StatCard label="Chapters" value={fmt(totals.chapters)} />
+          <StatCard label="Flashcards" value={fmt(totals.flashcards)} />
+          <StatCard label="Quiz questions" value={fmt(totals.quiz)} />
+          <StatCard label="Past-paper MCQs" value={fmt(totals.mcq)} />
+          <StatCard label="Structured questions" value={fmt(totals.structured)} />
         </div>
-      ))}
 
-      {verify && (
-        <details className="glass p-5 sm:p-6">
-          <summary className="font-extrabold cursor-pointer">Questions to verify with a teacher (from the past-paper analysis)</summary>
-          <div className="mt-4">
-            <Markdown>{verify.replace(/^#\s.*\n/, "")}</Markdown>
-          </div>
-        </details>
-      )}
-    </div>
+        {subject.grades.map((g) => (
+          <Card key={g.grade} title={`Grade ${g.grade}`} description={`${g.chapters.length} chapters`} bodyClassName="mt-3">
+            <div className="hidden overflow-x-auto border-t border-a-border md:block">
+              <table className="a-table">
+                <thead>
+                  <tr>
+                    <th className="w-12">#</th>
+                    <th>Chapter</th>
+                    <th className="num">Flashcards</th>
+                    <th className="num">Quiz</th>
+                    <th className="num">MCQs</th>
+                    <th className="num">Structured</th>
+                    <th className="num">Exam years</th>
+                    <th className="w-10" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.chapters.map((c) => (
+                    <tr key={c.id}>
+                      <td className="tabular-nums text-a-muted">{c.number}</td>
+                      <td>
+                        <span lang={subject.lang} className="mr-2">
+                          {c.title}
+                        </span>
+                        {c.number <= freeUpTo && <Badge tone="accent">Free</Badge>}
+                      </td>
+                      <td className="num">{c.counts.flashcards}</td>
+                      <td className="num">{c.counts.quiz}</td>
+                      <td className="num">{c.counts.mcq}</td>
+                      <td className="num">{c.counts.structured}</td>
+                      <td className="num">{Object.keys(c.years).length}</td>
+                      <td>
+                        <Link href={chapterHref(subject.id, c.grade, c.number)} target="_blank" className="a-btn a-btn-ghost a-btn-sm a-btn-icon !h-7 !w-7" aria-label={`Open chapter ${c.number}`}>
+                          <ExternalLink size={14} />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="divide-y divide-a-border border-t border-a-border md:hidden">
+              {g.chapters.map((c) => (
+                <li key={c.id}>
+                  <Link href={chapterHref(subject.id, c.grade, c.number)} target="_blank" className="flex items-start gap-3 px-4 py-3 hover:bg-a-subtle">
+                    <span className="w-5 shrink-0 tabular-nums text-sm text-a-muted">{c.number}</span>
+                    <span className="min-w-0 flex-1">
+                      <span lang={subject.lang} className="block break-words text-sm">
+                        {c.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-a-muted">
+                        {c.counts.flashcards} flashcards · {c.counts.quiz} quiz · {c.counts.mcq + c.counts.structured} past-paper
+                      </span>
+                    </span>
+                    {c.number <= freeUpTo && <Badge tone="accent">Free</Badge>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+          <Card title="How to update content">
+            <ol className="list-decimal space-y-2 pl-5 text-[0.8125rem] text-a-muted [&_code]:break-all [&_code]:text-a-fg">
+              <li>
+                Edit the files in <code>content/{subject.id}/grade-XX/chapter-YY/</code>: <code>Notes.md</code>, <code>Flashcards.md</code>, <code>Quiz.md</code> and{" "}
+                <code>PastPaper_Questions.md</code>.
+              </li>
+              <li>Commit and push to GitHub. The next deploy rebuilds the content automatically.</li>
+              <li>
+                To add a subject, add its folder, an entry in <code>scripts/build-content.mjs</code> and a row in the <code>subjects</code> table.
+              </li>
+            </ol>
+          </Card>
+          {verify && (
+            <Card title="Questions to check with a teacher" description="Found during the past-paper analysis">
+              <details>
+                <summary className="cursor-pointer text-[0.8125rem] font-medium text-a-accent-text">Show the list</summary>
+                <div className="mt-3 max-h-[480px] overflow-auto text-[0.8125rem]" style={PROSE_VARS}>
+                  <Markdown>{verify.replace(/^#\s.*\n/, "")}</Markdown>
+                </div>
+              </details>
+            </Card>
+          )}
+        </div>
+      </div>
+    </>
   );
 }

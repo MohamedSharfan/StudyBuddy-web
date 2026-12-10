@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useState, useTransition } from "react";
-import Link from "next/link";
+import { createPortal } from "react-dom";
+import Link from "@/components/ui/Link";
 import confetti from "canvas-confetti";
 import { Award, Flame } from "lucide-react";
 import { awardActivity, type AwardResult } from "@/app/actions";
-import { LOGIN_ENABLED } from "@/lib/config";
+import { useLaunch } from "@/components/premium/PremiumProvider";
+import { RANKS_ENABLED, REWARDS_ENABLED } from "@/lib/config";
 import { BADGES, type CompletionKind } from "@/lib/gamification";
 import { Panda } from "@/components/ui/Panda";
 
@@ -25,11 +27,13 @@ const TITLES: Record<CompletionKind, string> = {
 export function useAward(kind: CompletionKind, itemId: string) {
   const [result, setResult] = useState<AwardResult | null>(null);
   const [pending, start] = useTransition();
+  const { accounts, signedIn } = useLaunch();
+  const tracked = accounts && signedIn;
   const claim = useCallback(
     (answers?: Record<number, string>) =>
       new Promise<AwardResult>((resolve) => {
-        // Free launch: nothing is saved to an account, so finish locally without a server call or popup.
-        if (!LOGIN_ENABLED) return resolve({ ok: true, passed: true });
+        // Not signed in (or accounts off): nothing is saved to an account, so finish locally without a server call or popup.
+        if (!tracked) return resolve({ ok: true, passed: true });
         start(async () => {
           const r = await awardActivity(kind, itemId, answers);
           setResult(r);
@@ -37,20 +41,20 @@ export function useAward(kind: CompletionKind, itemId: string) {
           resolve(r);
         });
       }),
-    [kind, itemId],
+    [kind, itemId, tracked],
   );
   return { result, pending, claim, clear: () => setResult(null) };
 }
 
 export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { kind: CompletionKind; result: AwardResult | null; onClose: () => void; nextHref?: string; nextLabel?: string }) {
   if (!result) return null;
-  const badges = BADGES.filter((b) => result.newBadges?.includes(b.code));
+  const badges = REWARDS_ENABLED ? BADGES.filter((b) => result.newBadges?.includes(b.code) && (RANKS_ENABLED || b.code !== "gold_rank")) : [];
   let title = TITLES[kind];
   let body: React.ReactNode = null;
 
   if (!result.ok && result.needsLogin) {
     title = "Nice work!";
-    body = <p className="text-muted">Sign in to save this and earn coins, streaks and ranks.</p>;
+    body = <p className="text-muted">Sign in to save your progress.</p>;
   } else if (!result.ok) {
     title = "Couldn't save";
     body = <p className="text-muted">{result.error}</p>;
@@ -58,7 +62,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
     title = "Almost there!";
     body = (
       <p className="text-muted">
-        You scored <b className="text-white">{result.score}%</b> ({result.correct}/{result.total}). Score 80% or higher to pass and earn coins.
+        You scored <b className="text-white">{result.score}%</b> ({result.correct}/{result.total}). Score 80% or higher to pass.
       </p>
     );
   } else if (result.already) {
@@ -69,7 +73,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
             You scored <b className="text-white">{result.score}%</b>.{" "}
           </>
         )}
-        Coins for this one were already collected — great revision!
+        {REWARDS_ENABLED ? "Coins for this one were already collected — great revision!" : "You finished this one before — great revision!"}
       </p>
     );
   } else {
@@ -80,20 +84,28 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
             {result.correct}/{result.total} correct · <b className="text-white">{result.score}%</b>
           </p>
         )}
-        <p className="text-4xl font-bold text-gold flex items-center justify-center gap-3 mt-3">
-          <span className="coin" /> +{result.coinsAwarded}
-        </p>
-        <p className="text-sm text-muted mt-2">
-          {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak · {result.rank}
-        </p>
+        {REWARDS_ENABLED ? (
+          <>
+            <p className="text-4xl font-bold text-gold flex items-center justify-center gap-3 mt-3">
+              <span className="coin" /> +{result.coinsAwarded}
+            </p>
+            <p className="text-sm text-muted mt-2">
+              {result.coins} coins · <Flame size={14} className="inline text-gold" /> {result.streak} day streak{RANKS_ENABLED && result.rank ? ` · ${result.rank}` : ""}
+            </p>
+          </>
+        ) : (
+          <p className="text-gold font-semibold mt-2">Saved to your progress ✓</p>
+        )}
       </>
     );
   }
 
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="glass w-full max-w-[400px] p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <Panda size={80} mood={result.ok && result.passed ? "wink" : "think"} className="mx-auto" />
+  // Portal: always in the middle of the screen, whatever the page around it does (transforms, blur, scrolling).
+  return createPortal(
+    <div className="fixed inset-0 z-[75] grid place-items-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+      <div className="w-full max-w-[400px] max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[28px] border border-line bg-bg-2 p-6 sm:p-7 text-center pop shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <Panda size={96} className="mx-auto sm:hidden" />
+        <Panda size={120} className="mx-auto max-sm:hidden" />
         <h2 className="display text-2xl font-bold mt-3">{title}</h2>
         <div className="mt-2">{body}</div>
         {badges.length > 0 && (
@@ -123,6 +135,7 @@ export function RewardModal({ kind, result, onClose, nextHref, nextLabel }: { ki
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import React from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
+import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
 
@@ -186,12 +186,42 @@ const components: Components = {
   },
 };
 
+const remarkPlugins = [remarkGfm];
+const rehypePlugins = [rehypeTableLabels, rehypeArabicSpans, rehypeContentMarkers];
+
+/**
+ * Turning markdown into page elements is the most expensive part of a notes page (about three quarters of its
+ * server time), and the result only depends on the text. So each text is turned into elements once and kept:
+ * the next student who opens the same notes gets the kept copy. React elements never change once made, so one
+ * copy can be shared by every page. The kept copies are limited by total text size (least recently used go first).
+ */
+const rendered = new Map<string, React.ReactElement>();
+let renderedChars = 0;
+const MAX_RENDERED_CHARS = 4_000_000;
+
+function markdownElements(source: string) {
+  const hit = rendered.get(source);
+  if (hit) {
+    // Most recently used goes last, so the oldest is dropped first.
+    rendered.delete(source);
+    rendered.set(source, hit);
+    return hit;
+  }
+  const out = renderMarkdown({ children: source, remarkPlugins, rehypePlugins, components });
+  rendered.set(source, out);
+  renderedChars += source.length;
+  for (const [key] of rendered) {
+    if (renderedChars <= MAX_RENDERED_CHARS) break;
+    rendered.delete(key);
+    renderedChars -= key.length;
+  }
+  return out;
+}
+
 export function Markdown({ children, className = "", size }: { children: string; className?: string; size?: number }) {
   return (
     <div className={`prose-sb ${className}`} style={size ? ({ "--fs": `${size}rem` } as React.CSSProperties) : undefined}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeTableLabels, rehypeArabicSpans, rehypeContentMarkers]} components={components}>
-        {children}
-      </ReactMarkdown>
+      {markdownElements(children)}
     </div>
   );
 }

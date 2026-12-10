@@ -8,12 +8,13 @@
     "build": "npm run content && next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "panda:index": "node --env-file-if-exists=.env.local scripts/build-panda-index.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.3.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.4",
+    "@vercel/analytics": "^2.0.1",
     "canvas-confetti": "^1.9.3",
     "lucide-react": "^0.544.0",
     "next": "^15.5.28",

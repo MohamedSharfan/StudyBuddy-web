@@ -1,0 +1,61 @@
+from dsl import *
+
+CH = chapter(
+intro_f="Angles inside circles follow three key theorems. Once you can spot them, many circle questions become one-line calculations.",
+intro_s="Apply the theorems: angle at the centre is twice the angle on the circumference; angles in the same segment are equal; the angle in a semicircle is a right angle — in calculations and riders.",
+pre="An arc is part of the circle. An angle 'subtended' by an arc is the angle formed at a point by lines drawn from the two ends of the arc. A segment is the region between a chord and an arc.",
+concepts=[
+concept("Angle at the centre",
+  f="Lines from the ends of an arc meet at the centre and at a point on the circle. The angle at the centre is double the angle on the circle.",
+  rule="Angle at the centre = 2 × angle on the remaining part of the circle (same arc).",
+  ex=ex("Arc AB subtends AÔB = 110° at the centre. Find AP̂B, where P is on the major arc.", [
+      ("AP̂B = ½ × 110°.", "The centre angle is twice the circumference angle."),
+      ("= 55°.", None)], "55°", check="110/2==55"),
+  s="Watch for reflex angles at the centre: if the angle on the circle is on the minor arc side, use the reflex centre angle (360° − AÔB).",
+  sx=ex("AÔB = 100° (O the centre). Q lies on the minor arc AB. Find AQ̂B.", ["Reflex AÔB = 260°", "AQ̂B = 130°"], "130°", check="(360-100)/2==130"),
+  mistake="Halving the wrong angle when the point is on the minor arc.",
+  tf=tr("The angle on the circle is 35°. Find the angle at the centre on the same arc.", "70°", check="2*35==70"),
+  ts=tr("O is the centre of a circle. AÔC = 140°. B is a point on the major arc AC. Find AB̂C.", "70°", "Arc AC subtends 140° at the centre, so 70° at B on the circle.", check="140/2==70"),
+  diagram="angle_at_centre"),
+concept("Angles in the same segment",
+  f="All angles standing on the same arc, with their vertices in the same segment, are equal.",
+  rule="Angles in the same segment of a circle are equal.",
+  ex=ex("A, B, C, D lie on a circle. AĈB = 40°. Find AD̂B (C and D on the same side of AB).", [
+      ("Both angles stand on arc AB from the same segment.", None), ("AD̂B = 40°.", None)], "40°"),
+  s="Look for 'bow-tie' shapes formed by two chords crossing — they reveal equal angles in the same segment.",
+  tf=tr("Angles in the same segment of a circle are ...?", "Equal."),
+  ts=tr("A, B, C, D lie on a circle. Chords AC and BD meet at X. BÂC = 35° and AB̂D = 25°. Find BD̂C and AĈD.", "BD̂C = 35°, AĈD = 25°", "BÂC and BD̂C stand on arc BC (same segment). AB̂D and AĈD stand on arc AD.")),
+concept("Angle in a semicircle",
+  f="If a triangle is drawn with one side being a diameter and the third corner on the circle, the angle at that corner is always 90°.",
+  rule="The angle in a semicircle is a right angle.",
+  ex=ex("AB is a diameter and C is on the circle. CÂB = 35°. Find AB̂C.", [
+      ("AĈB = 90° (angle in a semicircle).", None),
+      ("AB̂C = 180° − 90° − 35° = 55°.", None)], "55°", check="180-90-35==55"),
+  s="A diameter in a figure means look for a 90° angle. Combine with Pythagoras or trigonometry.",
+  tf=tr("AB is a diameter of radius 5 cm and AC = 6 cm (C on the circle). Find BC.", "8 cm", "AĈB = 90°; BC² = 100 − 36 = 64.", check="10**2-6**2==8**2"),
+  ts=tr("AB is a diameter of a circle and C is a point on the circle with AC = BC. Find CÂB.", "45°", "AĈB = 90° (angle in a semicircle) and △ABC is isosceles, so CÂB = (180° − 90°) ÷ 2 = 45°.", check="(180-90)/2==45"),
+  diagram="angle_in_semicircle"),
+],
+cards=[
+ ("Angle at the centre vs angle on the circle (same arc)?", "Centre angle = 2 × circumference angle.", "b"),
+ ("Angles in the same segment are...", "Equal.", "b"),
+ ("Angle in a semicircle?", "90°", "b"),
+ ("Centre angle 120°. Angle on the major arc?", "60°", "b"),
+ ("What is a segment of a circle?", "The region between a chord and an arc.", "f"),
+ ("Centre angle 100°. Angle on the minor arc?", "130°", "s"),
+ ("If AB is a diameter and C is on the circle, AĈB = ?", "90°", "f"),
+],
+quiz=[
+ q("mcq","E","b","The angle at the centre is 80°. The angle on the circle (major arc, same arc) is","40°",opts=["160°","80°","20°"],exp="Half of 80°.",check="80/2==40"),
+ q("mcq","E","b","AB is a diameter and P is on the circle. AP̂B =","90°",opts=["180°","45°","60°"],exp="Angle in a semicircle."),
+ q("numeric","I","b","AB is a diameter, C on the circle, CÂB = 28°. Find AB̂C in degrees.","62",check="180-90-28==62",exp="AĈB = 90°.",accept=["62","62°"]),
+ q("mcq","I","b","AÔB = 140° at the centre O. P is on the minor arc. AP̂B =","110°",opts=["70°","140°","220°"],steps=["Reflex AÔB = 220°","AP̂B = 110°"],exp="Use the reflex angle.",check="(360-140)/2==110"),
+ q("true_false","E","f","True or false: two angles standing on the same arc in the same segment are equal.","True",exp="Angles in the same segment theorem."),
+ q("short_answer","A","s","A, B, C, D lie on a circle. Chords AC and BD meet at X. AB̂D = 30° and BD̂C = 45°. Find AX̂B.","105°",steps=["AĈD = AB̂D = 30° (angles in the same segment, on arc AD)","In △XDC: DX̂C = 180° − 45° − 30° = 105°","AX̂B = DX̂C = 105° (vertically opposite angles)"],exp="Move a known angle across the circle using the same-segment theorem, then use the triangle angle sum.",check="180-45-30==105"),
+],
+formulas=[
+ fm("Angle at the centre","∠ at centre = 2 × ∠ at circumference (same arc)",kind="property",example="110° at centre ⇒ 55° on circle",check="110/2==55"),
+ fm("Angles in the same segment","Equal",kind="property"),
+ fm("Angle in a semicircle","= 90°",kind="property",example="Diameter AB ⇒ AĈB = 90°"),
+],
+)

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useState } from "react";
 import { CalendarDays, Check, Eye, EyeOff, Maximize2, Target, X } from "lucide-react";
 import type { PaperPicture } from "@/lib/pictures";

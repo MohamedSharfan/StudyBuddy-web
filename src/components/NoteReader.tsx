@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, Eye, EyeOff, ListTree, Loader2, Minus, Plus } from "lucide-react";
+import { REWARDS_ENABLED } from "@/lib/config";
 import { withArabic } from "@/components/ArabicText";
 import { RewardModal, useAward } from "@/components/Reward";
-import { LOGIN_ENABLED } from "@/lib/config";
+import { useLaunch } from "@/components/premium/PremiumProvider";
 
 type Heading = { depth: number; text: string; id: string };
 
@@ -29,7 +31,11 @@ export function NoteReader({
   const [tocOpen, setTocOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { result, pending, claim, clear } = useAward("lesson", itemId);
+  const launch = useLaunch();
+  const tracked = launch.accounts && launch.signedIn;
   const [claimed, setClaimed] = useState(done);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     try {
@@ -79,9 +85,14 @@ export function NoteReader({
 
   return (
     <>
-      <div className="fixed top-0 inset-x-0 h-1 z-50 pointer-events-none">
-        <div className="h-full bg-gold" style={{ width: `${progress * 100}%` }} />
-      </div>
+      {/* Reading progress along the top of the screen, above the header (portal: outside the page's stacking order). */}
+      {mounted &&
+        createPortal(
+          <div className="fixed top-0 inset-x-0 h-1 z-50 pointer-events-none">
+            <div className="h-full bg-gold" style={{ width: `${progress * 100}%` }} />
+          </div>,
+          document.body,
+        )}
 
       <div className={`grid gap-8 ${focus ? "" : "xl:grid-cols-[1fr_250px]"}`}>
         <article ref={ref} className={`glass p-4 sm:p-10 ${focus ? "max-w-[780px] mx-auto w-full" : ""}`}>
@@ -122,7 +133,7 @@ export function NoteReader({
           </div>
 
           <div className="mt-12 rounded-2xl p-6 text-center border border-line bg-card">
-            {!LOGIN_ENABLED ? (
+            {!tracked ? (
               <>
                 <p className="display text-2xl font-bold">Finished reading?</p>
                 <p className="text-sm text-muted mt-1">Next: test your memory with flashcards.</p>
@@ -145,7 +156,7 @@ export function NoteReader({
                 <p className="display text-2xl font-bold">Finished reading?</p>
                 <p className="text-sm text-muted mt-1">Mark it as read to complete step 1 of this chapter.</p>
                 <button onClick={finish} disabled={pending} className="btn btn-gold mt-4">
-                  {pending ? <Loader2 size={16} className="animate-spin" /> : <span className="coin" />} Mark as read · +1
+                  {pending ? <Loader2 size={16} className="animate-spin" /> : REWARDS_ENABLED ? <span className="coin" /> : <Check size={16} />} Mark as read{REWARDS_ENABLED && " · +1"}
                 </button>
               </>
             )}

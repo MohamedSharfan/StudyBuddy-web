@@ -41,6 +41,30 @@
   --font-display: var(--font-jakarta), var(--font-tamil), system-ui, sans-serif;
   --font-sans: var(--font-jakarta), var(--font-tamil), system-ui, sans-serif;
   --font-arabic: var(--font-amiri), serif;
+
+  /* Admin panel tokens (values live in app/admin/admin.css) */
+  --color-a-bg: var(--a-bg);
+  --color-a-surface: var(--a-surface);
+  --color-a-subtle: var(--a-subtle);
+  --color-a-hover: var(--a-hover);
+  --color-a-border: var(--a-border);
+  --color-a-border-strong: var(--a-border-strong);
+  --color-a-fg: var(--a-fg);
+  --color-a-muted: var(--a-muted);
+  --color-a-faint: var(--a-faint);
+  --color-a-accent: var(--a-accent);
+  --color-a-accent-hover: var(--a-accent-hover);
+  --color-a-accent-fg: var(--a-accent-fg);
+  --color-a-accent-soft: var(--a-accent-soft);
+  --color-a-accent-text: var(--a-accent-text);
+  --color-a-success: var(--a-success);
+  --color-a-success-soft: var(--a-success-soft);
+  --color-a-warning: var(--a-warning);
+  --color-a-warning-soft: var(--a-warning-soft);
+  --color-a-danger: var(--a-danger);
+  --color-a-danger-soft: var(--a-danger-soft);
+  --color-a-chart: var(--a-chart);
+  --color-a-chart-soft: var(--a-chart-soft);
 }
 
 * {
@@ -249,8 +273,12 @@ select.input {
 }
 
 /* Small page entrance and loading motion */
+/* "backwards", not "both": a transform kept after the animation would make every position: fixed element
+   in the page (pop-ups, the reading progress bar) follow the page instead of the screen.
+   isolation keeps the page's own stacking order (z-index) as it was. */
 .page-enter {
-  animation: page-enter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: page-enter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  isolation: isolate;
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }
@@ -414,6 +442,284 @@ select.input {
   text-align: center;
 }
 .content-marker { display: inline-block; vertical-align: -0.18em; margin-right: 0.3rem; color: var(--gold); flex: none; }
+
+/* ─────────── Mathematics (MathText) ─────────── */
+/* Latin letters and digits stay in the site font; maths symbols the site font lacks come from Noto Sans Math.
+   "Plus Jakarta Sans" is named first on its own so its Arial-based fallback face (inside --font-jakarta) can't
+   supply the symbols before Noto Sans Math does. */
+.math-text,
+.maths-subject {
+  font-family: "Plus Jakarta Sans", var(--font-math), var(--font-jakarta), var(--font-tamil), system-ui, sans-serif;
+}
+.math-text .m-line {
+  margin: 0.35em 0;
+}
+.m-sup,
+.m-sub {
+  font-size: 0.72em;
+  font-weight: inherit;
+}
+.m-sup {
+  top: -0.55em;
+  margin-left: 0.04em;
+}
+.m-sub {
+  bottom: -0.22em;
+  margin-left: 0.02em;
+}
+/* ½ ⅓ ⅝ … drawn the same way whatever the font has */
+.m-vfrac {
+  white-space: nowrap;
+  margin: 0 0.05em;
+}
+.m-vfrac sup,
+.m-vfrac sub {
+  font-size: 0.68em;
+}
+.m-vfrac sup {
+  top: -0.45em;
+}
+.m-vfrac sub {
+  bottom: -0.05em;
+}
+/* Angle names: the hat sits over the middle letter (AB̂C) */
+.m-hat {
+  position: relative;
+  display: inline-block;
+}
+.m-hat::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.04em;
+  width: 0.3em;
+  height: 0.3em;
+  border-left: 0.08em solid currentColor;
+  border-top: 0.08em solid currentColor;
+  transform: translateX(-50%) rotate(45deg);
+}
+/* Bar over a digit or letter: 2̄.3010 (logarithms), x̄ (mean) */
+.m-bar {
+  text-decoration: overline;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.1em;
+}
+.m-circled {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  margin: 0 0.1em;
+  border: 0.1em solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 0.1em;
+}
+.m-mark {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+/* Matrices: a grid between square brackets */
+.m-matrix {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0.2em 0.15em;
+  padding: 0.05em 0.45em;
+}
+.m-matrix::before,
+.m-matrix::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.3em;
+  border: 0.09em solid currentColor;
+}
+.m-matrix::before {
+  left: 0;
+  border-right: 0;
+}
+.m-matrix::after {
+  right: 0;
+  border-left: 0;
+}
+/* Tamil-medium matrices are written in round brackets */
+.m-matrix-round::before {
+  border-radius: 0.5em 0 0 0.5em;
+}
+.m-matrix-round::after {
+  border-radius: 0 0.5em 0.5em 0;
+}
+.m-matrix-grid {
+  display: inline-grid;
+  column-gap: 0.9em;
+  row-gap: 0.1em;
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* Maths notes blocks: the same card as the other subjects' notes, with no coloured side line */
+.m-box {
+  margin: 1.2em 0;
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+}
+.m-box > :first-child,
+.m-box .math-text > .m-line:first-child {
+  margin-top: 0;
+}
+.m-box > :last-child,
+.m-box .math-text > .m-line:last-child {
+  margin-bottom: 0;
+}
+/* The rule is the line to learn: a gold edge all round and larger, bold text */
+.m-box-rule {
+  border-color: var(--gold);
+}
+.m-box-rule .math-text {
+  font-weight: 700;
+  color: #fff;
+}
+/* A formula box with an explanation under the formula: only the formula is bold */
+.m-box-rule .m-formula ~ .math-text {
+  font-weight: 400;
+  color: inherit;
+}
+.m-label {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.3em !important;
+  font-weight: 800;
+  color: #fff;
+}
+.m-label .content-marker {
+  vertical-align: 0;
+}
+.prose-sb h3.m-example-title {
+  margin: 0 0 0.3em;
+}
+/* A formula line in the notes: larger and bold, so it stands out from the explanation */
+.m-formula {
+  font-size: 1.08em;
+  font-weight: 700;
+  color: #fff;
+}
+.maths-notes ul {
+  list-style: disc;
+}
+.m-box .table-wrap {
+  margin: 0.7em 0;
+}
+/* Science experiments: small headings for each part */
+.m-exp-part {
+  margin-top: 0.7em;
+}
+.m-exp-title {
+  margin: 0 0 0.15em !important;
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--lilac);
+}
+.m-exp-part ul,
+.m-exp-part ol {
+  margin: 0.2em 0 !important;
+}
+.m-exp-safety {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0 !important;
+}
+.m-table-caption {
+  caption-side: top;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: left;
+  color: var(--lilac);
+}
+.m-question {
+  font-weight: 700;
+  color: #fff;
+}
+.m-question .m-line {
+  margin: 0.3em 0;
+}
+.prose-sb ol.m-steps {
+  margin: 0.5em 0 0;
+}
+ol.m-steps {
+  list-style: decimal;
+}
+.m-steps li {
+  margin: 0.35em 0;
+  padding-left: 0.2em;
+}
+.m-steps li::marker {
+  font-weight: 800;
+  color: var(--neon);
+}
+.m-reason {
+  display: block;
+  font-size: 0.9em;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.m-answer {
+  margin: 0.7em 0 0 !important;
+  color: #fff;
+}
+.m-reveal {
+  flex: 0 1 auto;
+}
+.m-reveal[open] {
+  flex-basis: 100%;
+}
+.m-reveal > summary {
+  list-style: none;
+}
+.m-reveal > summary::-webkit-details-marker {
+  display: none;
+}
+.m-reveal-body {
+  margin-top: 0.7em;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  line-height: 1.8;
+}
+.m-reveal-body .m-line {
+  margin: 0.25em 0;
+}
+/* Diagrams are drawn on white: show them on a white card */
+.m-figure {
+  margin: 1.1em 0;
+  padding: 0.6rem;
+  border-radius: 18px;
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+}
+.m-figure img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+.m-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.82em;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
 .prose-sb table {
   width: 100%;
   border-collapse: separate;
@@ -468,6 +774,27 @@ select.input {
 }
 .ar .ar-i {
   font-size: 1em;
+}
+
+/* ── Phones: everything a little smaller ──
+   Sizes in the app are in rem, so a smaller root size makes text, spacing, cards and buttons all a touch
+   more compact on phones (about 6%; 12% on very small phones). Text boxes stay at 16px: iPhones zoom the
+   page in when a box with smaller text is tapped. */
+@media (max-width: 639px) {
+  html {
+    font-size: 15px;
+  }
+  .input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 359px) {
+  html {
+    font-size: 14px;
+  }
 }
 
 /* ── Phones: tighter spacing, and tables that stay readable ── */
@@ -619,4 +946,113 @@ html.focus-mode .app-bottomnav {
 }
 html.focus-mode .app-root {
   padding-left: 0 !important;
+}
+/* No bottom bar in focus mode, so the focus timer sits near the bottom edge. */
+html.focus-mode .focus-timer {
+  bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+}
+/* AI Panda button sits just above the focus timer, which drops to the bottom in focus mode. */
+html.focus-mode .panda-launcher {
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem) !important;
+}
+
+/* ── AI Panda chat, in the style of ChatGPT (components/panda/PandaLauncher.tsx) ── */
+/* "Thinking…" with a light sweeping across it while Panda works on an answer */
+.panda-thinking {
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, var(--muted) 0%, var(--muted) 35%, #ffffff 50%, var(--muted) 65%, var(--muted) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: panda-shimmer 1.6s linear infinite;
+}
+@keyframes panda-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+/* the pulsing dot at the end of an answer while it is being written */
+.panda-streaming > :last-child:not(ul):not(ol)::after,
+.panda-streaming > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: -0.05em;
+  animation: panda-caret 1s ease-in-out infinite;
+}
+@keyframes panda-caret {
+  0%, 100% { transform: scale(0.7); opacity: 0.55; }
+  50% { transform: scale(1); opacity: 1; }
+}
+/* Panda's picture glows softly while it is thinking */
+.panda-orb {
+  animation: panda-orb 1.4s ease-in-out infinite;
+}
+@keyframes panda-orb {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panda-thinking,
+  .panda-orb,
+  .panda-streaming > :last-child::after,
+  .panda-streaming > :is(ul, ol):last-child > li:last-child::after {
+    animation: none;
+  }
+  .panda-thinking { color: var(--muted); background: none; }
+}
+
+/* Focus timer panel (components/shell/FocusTimer.tsx) */
+.focus-timer-panel {
+  width: min(320px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 9rem - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.focus-timer-ring {
+  width: 132px;
+  height: 132px;
+}
+.focus-timer-time {
+  font-size: 2rem;
+}
+@media (min-width: 1024px) {
+  .focus-timer-panel {
+    max-height: calc(100dvh - 7rem);
+  }
+}
+/* Short phones */
+@media (max-height: 720px) {
+  .focus-timer-ring {
+    width: 104px;
+    height: 104px;
+  }
+  .focus-timer-time {
+    font-size: 1.6rem;
+  }
+}
+/* Landscape phones and very short windows: a wider panel with two columns. */
+@media (max-height: 480px) {
+  .focus-timer-panel {
+    position: fixed;
+    top: max(0.5rem, env(safe-area-inset-top));
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    right: max(0.5rem, env(safe-area-inset-right));
+    width: min(580px, calc(100vw - 1rem));
+    max-height: none;
+  }
+  /* The panel covers the right edge here, so hide the round button while it is open. */
+  .focus-timer-panel + button {
+    display: none;
+  }
+  .focus-timer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+    align-items: center;
+  }
 }
