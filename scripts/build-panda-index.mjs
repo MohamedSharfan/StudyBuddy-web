@@ -5,6 +5,7 @@
 //   npm run panda:index              embed new or changed chunks, delete chunks that no longer exist
 //   npm run panda:index -- --dry-run show what would be indexed (no keys needed), write a sample file
 //   npm run panda:index -- --limit 500   embed at most 500 chunks this run (handy on the free tier)
+//   npm run panda:index -- --no-build    use generated/ as it is (by default the content is rebuilt first)
 //
 // Needs (in .env.local or the environment): NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY.
 // Safe to stop and re-run at any time: chunks already embedded with the same text are skipped.
@@ -249,8 +250,10 @@ async function embedBatch(texts, key) {
 
 // ───────────────────────── main ─────────────────────────
 
-if (!fs.existsSync(CHAPTERS)) {
-  console.log("generated/chapters is missing: building content first…");
+// Always build the content first: an old generated/ folder (from before a subject was added) would otherwise leave
+// whole subjects out of the index.
+if (!args.includes("--no-build")) {
+  console.log("Building content from content/ …");
   const r = spawnSync(process.execPath, [path.join(ROOT, "scripts", "build-content.mjs")], { stdio: "inherit" });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }
@@ -271,6 +274,9 @@ for (const c of chunks) byKind[c.kind] = (byKind[c.kind] ?? 0) + 1;
 const chars = chunks.reduce((n, c) => n + c.content.length + c.context.length, 0);
 console.log(`Panda index: ${chunks.length} chunks from ${new Set(chunks.map((c) => c.chapter_id)).size} chapters, ${(chars / 1e6).toFixed(1)}M characters`);
 console.log("  by kind:", byKind);
+const bySubject = {};
+for (const c of chunks) bySubject[c.subject_id] = (bySubject[c.subject_id] ?? 0) + 1;
+console.log("  by subject:", bySubject);
 
 if (DRY) {
   const sampleFile = path.join(ROOT, "generated", "panda-chunks-sample.json");
@@ -310,6 +316,12 @@ for (let i = 0; i < stale.length; i += 200) {
   if (error) throw new Error(`delete: ${error.message}`);
 }
 if (stale.length) console.log(`Removed ${stale.length} chunks that no longer exist.`);
+
+// What's already in the index, per subject, so a missing subject is easy to see.
+const upToDate = {};
+for (const c of chunks) if (existing.get(c.id) === c.content_hash) upToDate[c.subject_id] = (upToDate[c.subject_id] ?? 0) + 1;
+console.log("Already indexed, per subject:");
+for (const [subject, total] of Object.entries(bySubject)) console.log(`  ${subject.padEnd(16)} ${String(upToDate[subject] ?? 0).padStart(5)} of ${total}`);
 
 const todo = chunks.filter((c) => existing.get(c.id) !== c.content_hash).slice(0, LIMIT);
 console.log(`${chunks.length - todo.length} chunks already up to date; embedding ${todo.length}${LIMIT < Infinity ? ` (limit ${LIMIT})` : ""}.`);

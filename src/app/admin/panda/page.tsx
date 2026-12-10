@@ -1,3 +1,4 @@
+import { PandaEvalCard } from "@/components/admin/PandaEvalCard";
 import { PandaSettingsForm } from "@/components/admin/PandaSettingsForm";
 import { Badge, Card, EmptyState, PageHeader, StatCard, fmt, relativeTime } from "@/components/admin/ui";
 import { pandaDb } from "@/lib/panda/db";
@@ -13,7 +14,16 @@ type Log = {
   created_at: string;
   question: string;
   lang: string | null;
-  rewrites: { standalone?: string; search_en?: string; search_ta?: string } | null;
+  rewrites: {
+    standalone?: string;
+    search_en?: string;
+    search_ta?: string;
+    subject?: string | null;
+    graded?: string | null;
+    locked?: string[];
+    cache_of?: string | null;
+    t?: Record<string, number>;
+  } | null;
   chunk_ids: string[] | null;
   top_similarity: number | null;
   used_web: boolean;
@@ -102,6 +112,10 @@ export default async function AdminPanda() {
         </Card>
       </div>
 
+      <Card title="Search check" className="mt-6" bodyClassName="">
+        <PandaEvalCard />
+      </Card>
+
       <Card title="Recent questions" description="The latest 60 questions, newest first. Open one to see how Panda read it and what it answered." className="mt-6" bodyClassName="">
         {logs.length === 0 ? (
           <EmptyState title="No questions yet">Open Panda from the button at the bottom right and ask something.</EmptyState>
@@ -132,8 +146,25 @@ export default async function AdminPanda() {
                       <span className="font-medium text-a-fg">Sources:</span> {l.chunk_ids?.length ? l.chunk_ids.join(", ") : "none"}
                       {l.web_error && <> · web search failed: {l.web_error}</>}
                     </p>
+                    {(l.rewrites?.graded || l.rewrites?.subject || l.rewrites?.locked?.length) && (
+                      <p>
+                        <span className="font-medium text-a-fg">Notes check:</span> {l.rewrites?.graded ?? "—"}
+                        {l.rewrites?.subject && <> · subject: {l.rewrites.subject}</>}
+                        {l.rewrites?.locked?.length ? <> · locked for this student: {l.rewrites.locked.join(", ")}</> : null}
+                      </p>
+                    )}
                     <p>
                       <span className="font-medium text-a-fg">Model:</span> {l.model ?? "—"} · {l.latency_ms == null ? "—" : `${(l.latency_ms / 1000).toFixed(1)}s`}
+                      {l.rewrites?.t && (
+                        <span className="tabular-nums">
+                          {" "}
+                          ({Object.entries(l.rewrites.t)
+                            .filter(([k]) => k !== "total")
+                            .map(([k, v]) => `${k.replace("_", " ")} ${(v / 1000).toFixed(1)}s`)
+                            .join(" · ")}
+                          )
+                        </span>
+                      )}
                     </p>
                     {l.error && <p className="text-a-danger">{l.error}</p>}
                     {l.answer && <p className="whitespace-pre-wrap rounded-lg bg-a-subtle p-3 text-a-fg">{l.answer}</p>}

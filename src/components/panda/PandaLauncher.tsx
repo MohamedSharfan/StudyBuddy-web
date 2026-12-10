@@ -9,7 +9,7 @@ import { ArrowUp, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Sq
 import { PandaAvatar } from "@/components/panda/PandaAvatar";
 import { tidyAnswer } from "@/lib/panda/tidy";
 
-type Source = { n: number; type: "notes" | "web"; label: string; title: string; href: string };
+type Source = { n: number; type: "notes" | "web" | "locked"; label: string; title: string; href: string };
 type Msg = {
   role: "user" | "assistant";
   content: string;
@@ -30,6 +30,9 @@ const SUGGESTIONS = [
   { icon: "📝", text: "Give me 3 quick questions on my chapter" },
 ];
 const TAMIL = /[஀-௿]/;
+
+/** Phones get the chat full screen, with the on-screen keyboard to think about. */
+const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
 
 /** The chapter open right now (/learn/<subject>/<grade>/<chapter>/…), so Panda can favour it. */
 function chapterFromPath(path: string) {
@@ -78,6 +81,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   const [micError, setMicError] = useState("");
   const [wide, setWide] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
+  /** On phones: the part of the screen not covered by the keyboard (null: use the full screen). */
+  const [view, setView] = useState<{ height: number; top: number; keyboard: boolean } | null>(null);
   const pathname = usePathname();
   const chapterId = chapterFromPath(pathname ?? "");
   const endRef = useRef<HTMLDivElement>(null);
@@ -116,9 +121,51 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     buttonRef.current?.focus();
   }, []);
 
+  // Phones: while the chat is open the page behind can't scroll, and the chat is sized to the part of the screen the
+  // keyboard leaves free (iOS and Android don't shrink the page for the keyboard, they slide it up, which showed the
+  // page underneath).
+  useEffect(() => {
+    if (!open || !isPhone()) return;
+    const y = window.scrollY;
+    const body = document.body.style;
+    const html = document.documentElement.style;
+    const before = { position: body.position, top: body.top, width: body.width, overflow: body.overflow, htmlOverflow: html.overflow };
+    body.position = "fixed";
+    body.top = `-${y}px`;
+    body.width = "100%";
+    body.overflow = "hidden";
+    html.overflow = "hidden";
+    const vv = window.visualViewport;
+    let lastHeight = 0;
+    const fit = () => {
+      if (!vv) return;
+      const height = Math.round(vv.height);
+      const keyboard = height < window.innerHeight - 120;
+      setView({ height, top: Math.round(vv.offsetTop), keyboard });
+      // the keyboard came up: keep the newest message in sight
+      if (height < lastHeight) requestAnimationFrame(() => endRef.current?.scrollIntoView({ block: "end" }));
+      lastHeight = height;
+    };
+    fit();
+    vv?.addEventListener("resize", fit);
+    vv?.addEventListener("scroll", fit);
+    return () => {
+      vv?.removeEventListener("resize", fit);
+      vv?.removeEventListener("scroll", fit);
+      body.position = before.position;
+      body.top = before.top;
+      body.width = before.width;
+      body.overflow = before.overflow;
+      html.overflow = before.htmlOverflow;
+      window.scrollTo(0, y);
+      setView(null);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    setTimeout(() => taRef.current?.focus(), 50);
+    // on phones the keyboard would cover the welcome screen, so it only comes up when they tap the box
+    if (!isPhone()) setTimeout(() => taRef.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -134,9 +181,11 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
 
   const update = (i: number, patch: Partial<Msg>) => setMessages((all) => all.map((m, j) => (j === i ? { ...m, ...patch } : m)));
 
-  const send = async (text: string, base: Msg[] = messages) => {
+  const send = async (text: string, base: Msg[] = messages, fresh = false) => {
     const q = text.trim();
     if (!q || busy) return;
+    // on phones, put the keyboard away so the answer can be read
+    if (isPhone()) taRef.current?.blur();
     window.speechSynthesis?.cancel();
     setSpeaking(null);
     const history: Msg[] = [...base.filter((m) => !m.error), { role: "user", content: q }];
@@ -150,7 +199,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       const res = await fetch("/api/panda", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId }),
+        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId, fresh }),
         signal: abort.current.signal,
       });
       if (!res.ok || !res.body) {
@@ -190,7 +239,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     } finally {
       setBusy(false);
       abort.current = null;
-      taRef.current?.focus();
+      if (!isPhone()) taRef.current?.focus();
     }
   };
 
@@ -205,14 +254,14 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     setMessages([]);
     setInput("");
     setMicError("");
-    setTimeout(() => taRef.current?.focus(), 30);
+    if (!isPhone()) setTimeout(() => taRef.current?.focus(), 30);
   };
 
   /** Ask the last question again for a new answer. */
   const tryAgain = () => {
     const last = messages.map((m) => m.role).lastIndexOf("user");
     if (last < 0) return;
-    send(messages[last].content, messages.slice(0, last));
+    send(messages[last].content, messages.slice(0, last), true);
   };
 
   const copy = async (i: number) => {
@@ -322,8 +371,9 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
             role="dialog"
             aria-modal="true"
             aria-label="AI Panda"
-            className={`panda-panel pop fixed z-[61] flex flex-col overflow-hidden bg-[var(--bg)] text-white
-              inset-0 h-[100dvh] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
+            style={view ? { top: view.top, bottom: "auto", height: view.height } : undefined}
+            className={`panda-panel pop fixed z-[61] flex flex-col overflow-hidden overscroll-none bg-[var(--bg)] text-white
+              inset-0 h-[100dvh] pt-[env(safe-area-inset-top)] ${view?.keyboard ? "pb-0" : "pb-[env(safe-area-inset-bottom)]"}
               sm:inset-auto sm:right-4 sm:bottom-4 sm:rounded-3xl sm:border sm:border-line sm:pt-0 sm:pb-0 sm:shadow-2xl sm:shadow-black/60
               ${wide ? "sm:h-[calc(100dvh-2rem)] sm:w-[min(880px,calc(100vw-2rem))]" : "sm:h-[min(720px,calc(100dvh-2rem))] sm:w-[440px]"}`}
           >
@@ -492,7 +542,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                   rows={1}
                   maxLength={2000}
                   placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : "Ask AI Panda anything…"}
-                  className="max-h-[168px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-[0.95rem] leading-6 text-white placeholder:text-muted focus:outline-none focus-visible:!outline-none"
+                  className="max-h-[168px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-base leading-6 sm:text-[0.95rem] text-white placeholder:text-muted focus:outline-none focus-visible:!outline-none"
                   aria-label="Message AI Panda"
                   lang="ta"
                 />
@@ -528,7 +578,8 @@ function IconButton({ label, onClick, pressed, className = "", children }: { lab
 function RevisionLinks({ sources }: { sources?: Source[] }) {
   const seen = new Set<string>();
   const notes = (sources ?? []).filter((s) => s.type === "notes" && !seen.has(s.href) && seen.add(s.href)).slice(0, 3);
-  if (!notes.length) return null;
+  const locked = (sources ?? []).filter((s) => s.type === "locked" && !seen.has(s.href) && seen.add(s.href)).slice(0, 2);
+  if (!notes.length && !locked.length) return null;
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
       <span className="text-[0.7rem] font-semibold text-muted">Revise:</span>
@@ -540,6 +591,16 @@ function RevisionLinks({ sources }: { sources?: Source[] }) {
           title={s.title}
         >
           📘 <span className="truncate">{s.label}</span>
+        </a>
+      ))}
+      {locked.map((s) => (
+        <a
+          key={s.href}
+          href={s.href}
+          className="inline-flex max-w-full items-center gap-1 rounded-full border border-dashed border-line-strong px-2 py-0.5 text-[0.7rem] font-semibold text-muted hover:border-neon hover:text-white"
+          title={`${s.title}: unlock this chapter for the full notes`}
+        >
+          🔒 <span className="truncate">{s.label}</span>
         </a>
       ))}
     </div>
