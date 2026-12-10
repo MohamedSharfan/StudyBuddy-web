@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Loader2, Mic, RotateCcw, Square, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
-import { Panda } from "@/components/ui/Panda";
+import { ArrowUp, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Square, SquarePen, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
+import { PandaAvatar } from "@/components/panda/PandaAvatar";
 import { tidyAnswer } from "@/lib/panda/tidy";
 
 type Source = { n: number; type: "notes" | "web"; label: string; title: string; href: string };
@@ -23,7 +23,12 @@ type Msg = {
 
 const KEY = "sb-panda-chat";
 const SPEAK_KEY = "sb-panda-speak";
-const SUGGESTIONS = ["ஈமானின் ஆறு அடிப்படைகள் எவை?", "photosynthesis na enna? simple ah sollunga", "Explain Pythagoras' theorem with an example", "Give me 3 quick questions on my chapter"];
+const SUGGESTIONS = [
+  { icon: "🕌", text: "ஈமானின் ஆறு அடிப்படைகள் எவை?" },
+  { icon: "🌿", text: "photosynthesis na enna? simple ah sollunga" },
+  { icon: "📐", text: "Explain Pythagoras' theorem with an example" },
+  { icon: "📝", text: "Give me 3 quick questions on my chapter" },
+];
 const TAMIL = /[஀-௿]/;
 
 /** The chapter open right now (/learn/<subject>/<grade>/<chapter>/…), so Panda can favour it. */
@@ -57,8 +62,8 @@ function speak(text: string, onEnd?: () => void) {
 }
 
 /**
- * AI Panda: a round button with the StudyBuddy panda in the bottom-right corner of every page, opening a chat
- * panel (a bottom sheet on phones, a phone-sized panel on bigger screens). Rendered only for people allowed to
+ * AI Panda: a round button with the AI Panda mascot in the bottom-right corner of every page, opening a chat in the
+ * style of ChatGPT (full screen on phones; a panel on bigger screens that can be widened). Rendered only for people allowed to
  * use Panda (the server decides; see lib/panda/access.ts).
  */
 export function PandaLauncher({ firstName, variant = "app" }: { firstName: string; variant?: "app" | "admin" }) {
@@ -71,6 +76,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [rec, setRec] = useState<"idle" | "recording" | "transcribing">("idle");
   const [micError, setMicError] = useState("");
+  const [wide, setWide] = useState(false);
+  const [copied, setCopied] = useState<number | null>(null);
   const pathname = usePathname();
   const chapterId = chapterFromPath(pathname ?? "");
   const endRef = useRef<HTMLDivElement>(null);
@@ -117,13 +124,22 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
+  // the message box grows with what's typed, up to about six lines
+  useEffect(() => {
+    const ta = taRef.current;
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = `${Math.min(ta.scrollHeight, 168)}px`;
+  }, [input, open]);
+
   const update = (i: number, patch: Partial<Msg>) => setMessages((all) => all.map((m, j) => (j === i ? { ...m, ...patch } : m)));
 
-  const send = async (text: string) => {
+  const send = async (text: string, base: Msg[] = messages) => {
     const q = text.trim();
     if (!q || busy) return;
     window.speechSynthesis?.cancel();
-    const history: Msg[] = [...messages.filter((m) => !m.error), { role: "user", content: q }];
+    setSpeaking(null);
+    const history: Msg[] = [...base.filter((m) => !m.error), { role: "user", content: q }];
     const index = history.length;
     setMessages([...history, { role: "assistant", content: "" }]);
     setInput("");
@@ -170,11 +186,41 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       }
     } catch (e) {
       if ((e as Error).name !== "AbortError") update(index, { content: "I couldn't reach the server. Check your connection and try again.", error: true });
+      else if (!acc) update(index, { content: "You stopped this answer.", error: true });
     } finally {
       setBusy(false);
       abort.current = null;
       taRef.current?.focus();
     }
+  };
+
+  /** Stop the answer that is being written (like ChatGPT's stop button); what's written so far stays. */
+  const stop = () => abort.current?.abort();
+
+  /** A fresh conversation. */
+  const newChat = () => {
+    abort.current?.abort();
+    window.speechSynthesis?.cancel();
+    setSpeaking(null);
+    setMessages([]);
+    setInput("");
+    setMicError("");
+    setTimeout(() => taRef.current?.focus(), 30);
+  };
+
+  /** Ask the last question again for a new answer. */
+  const tryAgain = () => {
+    const last = messages.map((m) => m.role).lastIndexOf("user");
+    if (last < 0) return;
+    send(messages[last].content, messages.slice(0, last));
+  };
+
+  const copy = async (i: number) => {
+    try {
+      await navigator.clipboard.writeText(tidyAnswer(messages[i].content));
+      setCopied(i);
+      setTimeout(() => setCopied((c) => (c === i ? null : c)), 1500);
+    } catch {}
   };
 
   const rate = async (i: number, value: 1 | -1) => {
@@ -251,6 +297,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     variant === "app"
       ? "bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-[5.25rem]"
       : "bottom-[max(1.25rem,env(safe-area-inset-bottom))]";
+  const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
+  const status = rec === "recording" ? "Listening…" : rec === "transcribing" ? "Writing down what you said…" : busy ? "Thinking…" : "Online";
 
   return createPortal(
     <>
@@ -258,32 +306,36 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
         <button
           ref={buttonRef}
           onClick={() => setOpen(true)}
-          className={`panda-launcher fixed z-[45] right-[max(1rem,env(safe-area-inset-right))] ${bottom} grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full border-2 border-neon/60 bg-[var(--bg)] shadow-xl shadow-black/40 transition-transform hover:scale-105 active:scale-95`}
+          className={`panda-launcher fixed z-[45] right-[max(1rem,env(safe-area-inset-right))] ${bottom} grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-full shadow-xl shadow-black/50 ring-2 ring-neon/40 transition-transform hover:scale-105 active:scale-95`}
           aria-label="Open AI Panda"
           title="Ask AI Panda"
         >
-          <Panda size={42} className="!rounded-full sm:!h-[46px] sm:!w-[46px]" />
-          {busy && <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 animate-pulse rounded-full bg-neon ring-2 ring-[var(--bg)]" aria-hidden />}
+          <PandaAvatar size={64} className="!h-full !w-full" />
+          {busy && <span className="absolute right-0 top-0 h-3.5 w-3.5 animate-pulse rounded-full bg-emerald-400 ring-2 ring-[var(--bg)]" aria-hidden />}
         </button>
       )}
 
       {open && (
         <>
-          <div className="fixed inset-0 z-[60] bg-black/40 sm:hidden" onClick={close} aria-hidden />
+          <div className="fixed inset-0 z-[60] hidden bg-black/30 sm:block" onClick={close} aria-hidden />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="AI Panda"
-            className="panda-panel pop fixed z-[61] flex flex-col overflow-hidden border border-line bg-[var(--bg)] text-white shadow-2xl shadow-black/50
-              inset-x-0 bottom-0 h-[88dvh] rounded-t-3xl pb-[env(safe-area-inset-bottom)]
-              sm:inset-x-auto sm:right-4 sm:bottom-4 sm:h-[min(680px,calc(100dvh-2rem))] sm:w-[400px] sm:rounded-3xl sm:pb-0"
+            className={`panda-panel pop fixed z-[61] flex flex-col overflow-hidden bg-[var(--bg)] text-white
+              inset-0 h-[100dvh] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
+              sm:inset-auto sm:right-4 sm:bottom-4 sm:rounded-3xl sm:border sm:border-line sm:pt-0 sm:pb-0 sm:shadow-2xl sm:shadow-black/60
+              ${wide ? "sm:h-[calc(100dvh-2rem)] sm:w-[min(880px,calc(100vw-2rem))]" : "sm:h-[min(720px,calc(100dvh-2rem))] sm:w-[440px]"}`}
           >
-            <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-white/20 sm:hidden" aria-hidden />
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-              <Panda size={38} />
+            {/* header, like ChatGPT: who you're talking to on the left, New chat on the right */}
+            <div className="flex items-center gap-2.5 border-b border-line/70 px-3 py-2.5">
+              <PandaAvatar size={36} className={busy ? "panda-orb" : ""} />
               <div className="min-w-0 flex-1">
                 <p className="font-extrabold leading-tight">AI Panda</p>
-                <p className="truncate text-xs text-muted">{busy ? "thinking…" : rec === "recording" ? "listening…" : "Answers from your StudyBuddy notes"}</p>
+                <p className="flex items-center gap-1.5 truncate text-xs text-muted">
+                  {!busy && rec === "idle" && <span className="h-1.5 w-1.5 flex-none rounded-full bg-emerald-400" aria-hidden />}
+                  <span className="truncate">{status}</span>
+                </p>
               </div>
               <button
                 onClick={() => {
@@ -294,155 +346,181 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                     localStorage.setItem(SPEAK_KEY, next ? "1" : "0");
                   } catch {}
                 }}
-                className={`grid h-9 w-9 place-items-center rounded-full hover:bg-white/10 ${autoSpeak ? "text-neon" : "text-muted"}`}
+                className={`grid h-9 w-9 flex-none place-items-center rounded-full hover:bg-white/10 ${autoSpeak ? "text-neon" : "text-muted"}`}
                 aria-label={autoSpeak ? "Stop reading answers aloud" : "Read answers aloud"}
                 aria-pressed={autoSpeak}
                 title={autoSpeak ? "Reading answers aloud" : "Read answers aloud"}
               >
                 {autoSpeak ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </button>
-              {messages.length > 0 && (
-                <button
-                  onClick={() => {
-                    abort.current?.abort();
-                    window.speechSynthesis?.cancel();
-                    setMessages([]);
-                  }}
-                  className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white"
-                  aria-label="New chat"
-                  title="New chat"
-                >
-                  <RotateCcw size={16} />
-                </button>
-              )}
-              <button onClick={close} className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white" aria-label="Close AI Panda">
+              <button
+                onClick={() => setWide((w) => !w)}
+                className="hidden h-9 w-9 flex-none place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white sm:grid"
+                aria-label={wide ? "Make the chat smaller" : "Make the chat bigger"}
+                title={wide ? "Smaller" : "Bigger"}
+              >
+                {wide ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </button>
+              <button
+                onClick={newChat}
+                disabled={!messages.length && !input}
+                className="inline-flex h-9 flex-none items-center gap-1.5 rounded-full border border-line-strong px-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40"
+                title="Start a new chat"
+              >
+                <SquarePen size={15} /> New chat
+              </button>
+              <button onClick={close} className="grid h-9 w-9 flex-none place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white" aria-label="Close AI Panda">
                 <X size={20} />
               </button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-3.5 py-4" aria-live="polite">
-              {messages.length === 0 && (
-                <div className="flex h-full flex-col items-center justify-center text-center">
-                  <Panda size={96} className="mx-auto" />
-                  <h2 className="display mt-3 text-xl font-bold">Hi {firstName}! What are we revising?</h2>
-                  <p className="mt-1 max-w-[300px] text-sm text-muted">Ask in Tamil, English or Thanglish, by typing or with the mic. I answer from your notes and show where it came from.</p>
-                  <div className="mt-5 flex flex-wrap justify-center gap-2" lang="ta">
-                    {SUGGESTIONS.map((s) => (
-                      <button key={s} onClick={() => send(s)} className="chip !py-1.5 text-left hover:!border-neon hover:!text-white">
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {messages.map((m, i) =>
-                m.role === "user" ? (
-                  <div key={i} className="flex justify-end">
-                    <p className="max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-md bg-electric px-3.5 py-2 text-[0.95rem]" lang="ta">
-                      {m.content}
-                    </p>
-                  </div>
-                ) : (
-                  <div key={i} className="flex items-start gap-2">
-                    <Panda size={26} className="mt-1 flex-none" />
-                    <div className="min-w-0 max-w-[90%] flex-1">
-                      <div
-                        className={`prose-sb math-text [&_ul]:list-disc [&_ol]:list-decimal rounded-3xl rounded-tl-md border px-3.5 py-2.5 !text-[0.93rem] !leading-[1.75] ${m.error ? "border-red-400/40 bg-red-500/10" : "border-line bg-white/[.05]"}`}
-                        lang="ta"
-                      >
-                        {m.content ? (
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyAnswer(m.content)}</ReactMarkdown>
-                        ) : (
-                          <span className="flex gap-1 py-1.5" aria-label="Panda is typing">
-                            {[0, 1, 2].map((d) => (
-                              <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-lilac" style={{ animationDelay: `${d * 0.15}s` }} />
-                            ))}
-                          </span>
-                        )}
-                      </div>
-                      {m.content && !m.error && <RevisionLinks sources={m.sources} />}
-                      {m.content && m.webError && <p className="mt-1 text-[0.7rem] text-muted">🌐 {m.webError}</p>}
-                      {m.content && !busy && !m.error && (
-                        <div className="mt-1 flex items-center gap-0.5 text-muted">
-                          <button onClick={() => toggleSpeak(i)} className="grid h-7 w-7 place-items-center rounded-full hover:bg-white/10 hover:text-white" aria-label={speaking === i ? "Stop reading" : "Read aloud"}>
-                            {speaking === i ? <Square size={13} /> : <Volume2 size={14} />}
-                          </button>
-                          {m.id && (
-                            <>
-                              <button
-                                onClick={() => rate(i, 1)}
-                                className={`grid h-7 w-7 place-items-center rounded-full hover:bg-white/10 ${m.feedback === 1 ? "text-neon" : "hover:text-white"}`}
-                                aria-label="Helpful"
-                                aria-pressed={m.feedback === 1}
-                              >
-                                <ThumbsUp size={13} />
-                              </button>
-                              <button
-                                onClick={() => rate(i, -1)}
-                                className={`grid h-7 w-7 place-items-center rounded-full hover:bg-white/10 ${m.feedback === -1 ? "text-red-300" : "hover:text-white"}`}
-                                aria-label="Not helpful"
-                                aria-pressed={m.feedback === -1}
-                              >
-                                <ThumbsDown size={13} />
-                              </button>
-                            </>
-                          )}
-                          {m.web && <span className="ml-1 text-[0.7rem]">Not fully in the notes, so I checked the web</span>}
-                        </div>
-                      )}
+            <div className="flex-1 overflow-y-auto overscroll-contain" aria-live="polite">
+              <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col px-4 py-5">
+                {messages.length === 0 ? (
+                  <div className="my-auto flex flex-col items-center text-center">
+                    <PandaAvatar size={84} className="shadow-[0_0_60px_rgba(168,85,247,.45)]" />
+                    <h2 className="display mt-4 text-2xl font-bold">Hi {firstName}! What can I help with?</h2>
+                    <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, or tap the mic and just say it.</p>
+                    <div className={`mt-6 grid w-full gap-2 ${wide ? "sm:grid-cols-2" : ""} grid-cols-1 min-[380px]:grid-cols-2`} lang="ta">
+                      {SUGGESTIONS.map((s) => (
+                        <button
+                          key={s.text}
+                          onClick={() => send(s.text)}
+                          className="flex items-start gap-2 rounded-2xl border border-line px-3 py-2.5 text-left text-[0.85rem] leading-snug text-white/90 transition-colors hover:border-neon/60 hover:bg-white/[.05]"
+                        >
+                          <span aria-hidden>{s.icon}</span>
+                          <span>{s.text}</span>
+                        </button>
+                      ))}
                     </div>
                   </div>
-                ),
-              )}
-              <div ref={endRef} />
+                ) : (
+                  <div className="space-y-6">
+                    {messages.map((m, i) =>
+                      m.role === "user" ? (
+                        <div key={i} className="flex justify-end">
+                          <p className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-white/[.09] px-4 py-2.5 text-[0.95rem] leading-relaxed" lang="ta">
+                            {m.content}
+                          </p>
+                        </div>
+                      ) : (
+                        <div key={i} className="flex items-start gap-3">
+                          <PandaAvatar size={28} className={`mt-0.5 ${busy && i === lastAssistant ? "panda-orb" : ""}`} />
+                          <div className="min-w-0 flex-1">
+                            {m.content ? (
+                              <div
+                                className={`prose-sb math-text [&_ul]:list-disc [&_ol]:list-decimal !text-[0.95rem] !leading-[1.75] ${m.error ? "rounded-2xl border border-red-400/40 bg-red-500/10 px-3.5 py-2.5" : ""} ${busy && i === lastAssistant ? "panda-streaming" : ""}`}
+                                lang="ta"
+                              >
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyAnswer(m.content)}</ReactMarkdown>
+                              </div>
+                            ) : (
+                              <p className="panda-thinking pt-0.5 text-[0.95rem]" aria-label="Panda is thinking">
+                                Thinking…
+                              </p>
+                            )}
+                            {m.content && !m.error && !(busy && i === lastAssistant) && <RevisionLinks sources={m.sources} />}
+                            {m.content && m.webError && <p className="mt-1 text-[0.7rem] text-muted">🌐 {m.webError}</p>}
+                            {m.content && !m.error && !(busy && i === lastAssistant) && (
+                              <div className="mt-1.5 flex flex-wrap items-center gap-0.5 text-muted">
+                                <IconButton label={copied === i ? "Copied" : "Copy"} onClick={() => copy(i)}>
+                                  {copied === i ? <Check size={14} /> : <Copy size={14} />}
+                                </IconButton>
+                                <IconButton label={speaking === i ? "Stop reading" : "Read aloud"} onClick={() => toggleSpeak(i)}>
+                                  {speaking === i ? <Square size={13} /> : <Volume2 size={15} />}
+                                </IconButton>
+                                {m.id && (
+                                  <>
+                                    <IconButton label="Helpful" pressed={m.feedback === 1} onClick={() => rate(i, 1)} className={m.feedback === 1 ? "text-neon" : ""}>
+                                      <ThumbsUp size={14} />
+                                    </IconButton>
+                                    <IconButton label="Not helpful" pressed={m.feedback === -1} onClick={() => rate(i, -1)} className={m.feedback === -1 ? "text-red-300" : ""}>
+                                      <ThumbsDown size={14} />
+                                    </IconButton>
+                                  </>
+                                )}
+                                {i === lastAssistant && !busy && (
+                                  <IconButton label="Try again" onClick={tryAgain}>
+                                    <RefreshCw size={14} />
+                                  </IconButton>
+                                )}
+                                {m.web && <span className="ml-1 text-[0.7rem]">Not fully in the notes, so I checked the web</span>}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ),
+                    )}
+                  </div>
+                )}
+                <div ref={endRef} />
+              </div>
             </div>
 
-            {micError && <p className="px-4 pb-1 text-xs text-red-300">{micError}</p>}
+            {/* message box, like ChatGPT's: one rounded box with the mic, the text and a round send / stop button */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 send(input);
               }}
-              className="flex items-end gap-2 border-t border-line p-2.5"
+              className="mx-auto w-full max-w-[760px] px-3 pb-2.5 pt-1.5"
             >
-              <button
-                type="button"
-                onClick={rec === "recording" ? stopRecording : startRecording}
-                disabled={rec === "transcribing" || busy}
-                className={`grid h-11 w-11 flex-none place-items-center rounded-full border ${
-                  rec === "recording" ? "animate-pulse border-red-400 bg-red-500/20 text-red-200" : "border-line-strong text-muted hover:border-neon hover:text-white"
-                } disabled:opacity-50`}
-                aria-label={rec === "recording" ? "Stop recording" : "Ask with your voice"}
-                title={rec === "recording" ? "Tap to stop" : "Tap and speak"}
-              >
-                {rec === "transcribing" ? <Loader2 size={18} className="animate-spin" /> : rec === "recording" ? <Square size={16} /> : <Mic size={18} />}
-              </button>
-              <textarea
-                ref={taRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    send(input);
-                  }
-                }}
-                rows={1}
-                maxLength={2000}
-                placeholder={rec === "transcribing" ? "Writing down what you said…" : "Ask Panda anything…"}
-                className="input !min-h-[44px] max-h-32 flex-1 resize-none !py-2.5"
-                aria-label="Message Panda"
-                lang="ta"
-              />
-              <button className="btn !h-11 !w-11 flex-none !p-0" disabled={busy || !input.trim()} aria-label="Send">
-                {busy ? <Loader2 size={18} className="animate-spin" /> : <ArrowUp size={20} />}
-              </button>
+              {micError && <p className="px-2 pb-1.5 text-xs text-red-300">{micError}</p>}
+              <div className="flex items-end gap-1.5 rounded-[26px] border border-line-strong bg-white/[.05] p-1.5 shadow-lg shadow-black/20 transition-colors focus-within:border-neon/60">
+                <button
+                  type="button"
+                  onClick={rec === "recording" ? stopRecording : startRecording}
+                  disabled={rec === "transcribing" || busy}
+                  className={`grid h-10 w-10 flex-none place-items-center rounded-full ${
+                    rec === "recording" ? "animate-pulse bg-red-500/20 text-red-200" : "text-muted hover:bg-white/10 hover:text-white"
+                  } disabled:opacity-50`}
+                  aria-label={rec === "recording" ? "Stop recording" : "Ask with your voice"}
+                  title={rec === "recording" ? "Tap to stop" : "Tap and speak"}
+                >
+                  {rec === "transcribing" ? <Loader2 size={18} className="animate-spin" /> : rec === "recording" ? <Square size={16} /> : <Mic size={19} />}
+                </button>
+                <textarea
+                  ref={taRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      send(input);
+                    }
+                  }}
+                  rows={1}
+                  maxLength={2000}
+                  placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : "Ask AI Panda anything…"}
+                  className="max-h-[168px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-[0.95rem] leading-6 text-white placeholder:text-muted focus:outline-none focus-visible:!outline-none"
+                  aria-label="Message AI Panda"
+                  lang="ta"
+                />
+                {busy ? (
+                  <button type="button" onClick={stop} className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white text-[var(--bg)]" aria-label="Stop answering" title="Stop">
+                    <Square size={14} fill="currentColor" />
+                  </button>
+                ) : (
+                  <button className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white text-[var(--bg)] transition-opacity disabled:bg-white/15 disabled:text-white/40" disabled={!input.trim()} aria-label="Send">
+                    <ArrowUp size={20} strokeWidth={2.5} />
+                  </button>
+                )}
+              </div>
+              <p className="mt-1.5 text-center text-[0.68rem] text-muted">AI Panda can make mistakes. Check important answers with your notes.</p>
             </form>
           </div>
         </>
       )}
     </>,
     document.body,
+  );
+}
+
+function IconButton({ label, onClick, pressed, className = "", children }: { label: string; onClick: () => void; pressed?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <button onClick={onClick} className={`grid h-8 w-8 place-items-center rounded-lg hover:bg-white/10 hover:text-white ${className}`} aria-label={label} aria-pressed={pressed} title={label}>
+      {children}
+    </button>
   );
 }
 
