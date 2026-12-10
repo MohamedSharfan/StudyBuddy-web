@@ -28,6 +28,8 @@ export type Understanding = {
   /** They want Panda to solve one specific exercise or exam question for them (a sum with its numbers, "answer this
    *  question"), so Panda gives a hint and the first step before the full working. */
   homework: boolean;
+  /** The message is the student's answer to a quiz or practice question Panda just asked (Panda marks it). */
+  quiz_answer: boolean;
   /** Which model did this (null: the simple fallback). */
   model: string | null;
 };
@@ -64,7 +66,8 @@ Reply with JSON only:
   "offtopic": true when the message has nothing to do with the student's O/L studies,
   "subject": "islam" | "history" | "maths" | "science" | "tamil" | null (the O/L subject it is about; null if you can't tell),
   "practice": true when they ask for questions to practise, MCQs, past-paper questions or a quiz (not for "explain" or "what is"),
-  "homework": true only when they ask Panda to solve or answer one specific exercise for them: a sum with its numbers given, or a full exam or textbook question pasted for Panda to answer. False for "explain", "what is", "how do I…" in general, checking their own answer, asking for the full working of a sum Panda already started, and answers to Panda's quiz questions
+  "homework": true only when they ask Panda to solve or answer one specific exercise for them: a sum with its numbers given, or a full exam or textbook question pasted for Panda to answer. False for "explain", "what is", "how do I…" in general, checking their own answer, asking for the full working of a sum Panda already started, and answers to Panda's quiz questions,
+  "quiz_answer": true only when Panda's last message asked the student a quiz or practice question and the latest message is their answer to it
 }
 
 Quizzes: if Panda just asked the student a question (a quiz or practice question) and the latest message is their answer (even just "B", "42 cm" or a few words), it is a study message: offtopic false, smalltalk false, and "standalone" is "Check my answer to <Panda's question>: <their answer>".
@@ -108,6 +111,7 @@ export async function understand(history: ChatMessage[], question: string, lesso
     subject: SUBJECT_HINTS.includes(d.subject as SubjectHint) ? (d.subject as SubjectHint) : null,
     practice: d.practice === true,
     homework: d.homework === true,
+    quiz_answer: d.quiz_answer === true && history.length > 0,
     model: out ? `${out.ref.provider}:${out.ref.model}` : null,
   };
   // a failed understanding (null model) isn't kept: next time the model may be back

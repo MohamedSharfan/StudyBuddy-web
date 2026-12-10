@@ -368,6 +368,7 @@ Query embeddings and question understanding are cached in memory, so repeated qu
 - **Lesson starters.** Opened on a lesson page, Panda offers questions about that lesson (main ideas, quiz me, past-paper questions, key terms), and the server tells Panda which lesson "this chapter" means.
 - **Hint first.** When a student asks Panda to solve one exercise for them, Panda names the method, does the first step and asks them to try the next one. "Show me the full working" gives the whole answer.
 - **Quiz me.** One question at a time (past-paper questions where there are some), each answer marked ✅ / 🟡 / ❌ with a short reason, and a score after 5.
+- **Topics to revise.** Each quiz answer Panda marks is saved in `panda_logs` with its lesson. When Panda opens on an empty chat, it lists up to 3 lessons from the last 30 days where the student got more quiz answers wrong than right, with a link to the notes and a "Quiz me again" button (`src/lib/panda/progress.ts`). Quizzes give no coins, so they can't be used to farm rewards.
 - **One-tap follow-ups** under the latest answer: simpler, an example, quiz me, and the other language.
 - **Photo of a question.** The camera button sends a photo (shrunk on the phone first) to Gemini, which copies the question into the message box for the student to check before sending. It counts as one question towards the daily limits.
 - **Privacy note** on Panda's welcome screen: questions, voice and photos go to Google Gemini, Groq and Tavily, so students shouldn't share personal details.

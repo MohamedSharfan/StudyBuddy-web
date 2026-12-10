@@ -1,8 +1,7 @@
-import { catalog, chapterHref, chapterLabel, getChapterSummary, getSubject, parseChapterId, subjectsFor } from "@/lib/catalog";
-import { isChapterOpen } from "@/lib/progress";
-import { getViewer, subjectAccess, type Access } from "@/lib/session";
+import { chapterHref, chapterLabel, getChapterSummary, getSubject, parseChapterId } from "@/lib/catalog";
+import { getViewer } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
-import { canUsePanda } from "@/lib/panda/access";
+import { canUsePanda, chapterReader } from "@/lib/panda/access";
 import { ANSWER_VERSION, findCachedAnswer, normalizeQuestion } from "@/lib/panda/cache";
 import { pandaDb } from "@/lib/panda/db";
 import { retrieve as keywordRetrieve } from "@/lib/panda/keyword";
@@ -66,22 +65,11 @@ export async function POST(req: Request) {
 
   // Which chapters this person may read: admins everything; students their own subjects and open chapters only.
   // Worked out at the same time as the limits (counted from the log, no extra service needed).
-  const subjects = viewer.isAdmin ? catalog.subjects.map((s) => s.id) : subjectsFor(viewer.profile).map((s) => s.id);
-  const [limits, access] = await Promise.all([
-    checkLimits(db, viewer, settings.panda),
-    Promise.all(subjects.map(async (id) => [id, await subjectAccess(viewer, id)] as const)).then((pairs) => new Map<string, Access>(pairs)),
-  ]);
+  const [limits, { subjects, canRead }] = await Promise.all([checkLimits(db, viewer, settings.panda), chapterReader(viewer)]);
   if (limits.blocked) return new Response(limits.blocked, { status: 429 });
   /** Only shown when few questions are left today. */
   const remaining = limits.remainingToday != null && limits.remainingToday <= 5 ? limits.remainingToday : null;
 
-  const canRead = (chapterId: string) => {
-    if (viewer.isAdmin) return true;
-    const p = parseChapterId(chapterId);
-    const s = p && getChapterSummary(p.subjectId, p.grade, p.number);
-    const a = p && access.get(p.subjectId);
-    return Boolean(s && a && isChapterOpen(s, a));
-  };
   const lessonHref = (chapterId: string) => {
     const p = parseChapterId(chapterId);
     return p && getChapterSummary(p.subjectId, p.grade, p.number) ? chapterHref(p.subjectId, p.grade, p.number) : null;
@@ -98,7 +86,7 @@ export async function POST(req: Request) {
   const id = crypto.randomUUID();
   const encoder = new TextEncoder();
   /** What Panda knows about the question; until it is understood (or if that fails), the question as asked. */
-  let u: Understanding = { lang: "en", standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, homework: false, model: null };
+  let u: Understanding = { lang: "en", standalone: question, search_ta: "", search_en: "", keywords: [], smalltalk: false, offtopic: false, subject: null, practice: false, homework: false, quiz_answer: false, model: null };
   let cached: Awaited<ReturnType<typeof findCachedAnswer>> = null;
   let notes: NoteChunk[] = [];
   let topSimilarity: number | null = null;
@@ -109,6 +97,14 @@ export async function POST(req: Request) {
   let graded: string | null = null;
   let hint = false;
   let answer = "";
+  /** How Panda marked a quiz answer (✅ / 🟡 / ❌ at the start of the reply), and the lesson it was on. */
+  const quizMark = () => {
+    if (!u.quiz_answer || failure) return null;
+    const mark = answer.slice(0, 200).match(/✅|🟡|❌/)?.[0];
+    const chapter = boost ?? notes[0]?.chapter_id ?? null;
+    if (!mark || !chapter) return null;
+    return { result: mark === "✅" ? "right" : mark === "🟡" ? "partly" : "wrong", chapter };
+  };
   let model: string | null = null;
   let failure: string | null = null;
 
@@ -273,6 +269,8 @@ export async function POST(req: Request) {
               subject: u.subject,
               practice: u.practice,
               homework: u.homework,
+              // a marked quiz answer, for "Topics to revise" (lib/panda/progress.ts)
+              quiz: quizMark(),
               hint,
               chapter: boost,
               // the question's clear English form, for reusing this answer for the same question in other words

@@ -27,6 +27,12 @@ type Msg = {
   hint?: boolean;
 };
 
+/** A lesson where the student missed more of Panda's quiz questions than they got right (from /api/panda/progress). */
+type WeakTopic = { chapter_id: string; label: string; title: string; href: string; lang: "ta" | "en"; wrong: number; right: number };
+
+const quizAgain = (t: WeakTopic) =>
+  t.lang === "ta" ? `${t.label} "${t.title}" பாடத்தில் எனக்கு வினாடி வினா நடத்துங்கள்` : `Quiz me on ${t.label} "${t.title}"`;
+
 type Stage = "read" | "notes" | "check" | "web" | "write";
 const STAGE_TEXT: Record<Stage, string> = {
   read: "Reading your question…",
@@ -144,6 +150,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   /** Reading a photo of a question. */
   const [reading, setReading] = useState(false);
   const photoRef = useRef<HTMLInputElement>(null);
+  /** Topics to revise, loaded when the chat opens empty. */
+  const [weak, setWeak] = useState<WeakTopic[]>([]);
   const [wide, setWide] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
   /** On phones: the part of the screen not covered by the keyboard (null: use the full screen). */
@@ -178,6 +186,20 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     } catch {}
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, open]);
+
+  // Topics to revise: fetched each time Panda opens on an empty chat (a quiz in the last chat may have changed them).
+  const empty = messages.length === 0;
+  useEffect(() => {
+    if (!open || !empty) return;
+    let live = true;
+    fetch("/api/panda/progress")
+      .then((r) => (r.ok ? r.json() : { weak: [] }))
+      .then((j: { weak?: WeakTopic[] }) => live && setWeak(Array.isArray(j.weak) ? j.weak : []))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [open, empty]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -536,6 +558,34 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                         </button>
                       ))}
                     </div>
+                    {weak.length > 0 && (
+                      <div className="mt-6 w-full text-left">
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neon">Topics to revise</p>
+                        <ul className="space-y-2">
+                          {weak.map((t) => (
+                            <li key={t.chapter_id} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2.5">
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate text-[0.85rem] font-semibold text-white/90" lang="ta">
+                                  {t.title}
+                                </p>
+                                <p className="text-[0.72rem] text-muted">
+                                  {t.label} · {t.wrong} quiz {t.wrong === 1 ? "answer" : "answers"} to fix
+                                </p>
+                              </div>
+                              <a href={t.href} className="flex-none rounded-full px-2.5 py-1 text-[0.75rem] text-muted hover:bg-white/10 hover:text-white">
+                                Notes
+                              </a>
+                              <button
+                                onClick={() => send(quizAgain(t))}
+                                className="flex-none rounded-full border border-neon/70 bg-neon/10 px-3 py-1 text-[0.75rem] font-semibold hover:bg-neon/20"
+                              >
+                                🎯 Quiz me again
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <p className="mt-5 max-w-[400px] text-[0.7rem] leading-relaxed text-muted">
                       🔒 To answer, your questions, voice recordings and photos are sent to AI services (Google Gemini, Groq and Tavily web search). Don&apos;t share your name, phone number or other personal details with Panda.
                     </p>

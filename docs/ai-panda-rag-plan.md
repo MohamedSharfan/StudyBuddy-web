@@ -17,7 +17,7 @@ You asked for free services only, so the build differs from the plan below in th
 
 Files: `supabase/migrations/20261210000017_panda_rag.sql`, `scripts/build-panda-index.mjs`, `src/lib/panda/*`, `src/app/api/panda/*`, `src/components/panda/PandaLauncher.tsx`, `src/app/admin/panda/page.tsx`. Setup steps are in the README under **AI Panda**.
 
-Still to do from the plan: the test set and threshold tuning (section 6), and the rest of the student launch checklist (privacy policy line). Done: progress status while Panda works, a daily limit per student and a daily limit on AI answers for the whole site, a beta-students option, a privacy note in the chat, hint first, quiz me, follow-up buttons, lesson starters, photo questions, reuse of answers to the same question in other words, and about 70 questions in the search check (Admin → AI Panda). There is no privacy policy page on the site yet.
+Still to do from the plan: the test set and threshold tuning (section 6), and the rest of the student launch checklist (privacy policy line). Done: progress status while Panda works, a daily limit per student and a daily limit on AI answers for the whole site, a beta-students option, a privacy note in the chat, hint first, quiz me, follow-up buttons, lesson starters, photo questions, reuse of answers to the same question in other words, "Topics to revise" from quiz answers, and about 70 questions in the search check (Admin → AI Panda). There is no privacy policy page on the site yet.
 
 ## Goals
 
