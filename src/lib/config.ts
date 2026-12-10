@@ -7,9 +7,6 @@
  */
 export const AL_ENABLED = false;
 
-/** AI Panda chat (/panda). Switched off for now: hidden from the menu, and the page and API are closed. */
-export const PANDA_ENABLED = false;
-
 /** Ranks (Bronze … Champion) and the leaderboard. Switched off for now. */
 export const RANKS_ENABLED = false;
 

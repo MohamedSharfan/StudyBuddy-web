@@ -1,4 +1,6 @@
 import { AppShell } from "@/components/shell/AppShell";
+import { PandaLauncher } from "@/components/panda/PandaLauncher";
+import { canUsePanda } from "@/lib/panda/access";
 import { PremiumProvider } from "@/components/premium/PremiumProvider";
 import { getMedium, studyHref } from "@/lib/prefs";
 import { buildOffer } from "@/lib/premium-offer";
@@ -13,6 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <AppShell viewer={viewer} settings={settings} studyHref={href} mediumName={medium?.name ?? null}>
         {children}
       </AppShell>
+      {canUsePanda(viewer, settings) && <PandaLauncher firstName={viewer?.profile?.display_name?.split(" ")[0] || "there"} />}
     </PremiumProvider>
   );
 }

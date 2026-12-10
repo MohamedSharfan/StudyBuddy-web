@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, MessageSquareQuote, Settings, Users, X } from "lucide-react";
+import { Bot, BookOpen, ChartNoAxesColumn, Crown, ExternalLink, Inbox, LayoutGrid, LogOut, Menu, MessageSquareQuote, Settings, Users, X } from "lucide-react";
 import { Avatar } from "./ui";
 
 type Item = { href: string; label: string; icon: typeof Inbox; badge?: "pending" | "reviews" };
@@ -26,7 +26,13 @@ const GROUPS: { label: string; items: Item[] }[] = [
       { href: "/admin/content", label: "Content", icon: BookOpen },
     ],
   },
-  { label: "System", items: [{ href: "/admin/settings", label: "Settings", icon: Settings }] },
+  {
+    label: "System",
+    items: [
+      { href: "/admin/panda", label: "AI Panda", icon: Bot },
+      { href: "/admin/settings", label: "Settings", icon: Settings },
+    ],
+  },
 ];
 
 const isActive = (path: string, href: string) => (href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`));

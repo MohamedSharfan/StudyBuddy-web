@@ -104,7 +104,10 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page (the anon / publishable key) |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally, your domain in production |
-| `ANTHROPIC_API_KEY` | Optional. Turns on smart AI Panda answers (server-side only) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only, used by AI Panda |
+| `GEMINI_API_KEY` | AI Panda. Free key from Google AI Studio (aistudio.google.com → Get API key) |
+| `GROQ_API_KEY` | AI Panda. Free key from console.groq.com → API Keys |
+| `TAVILY_API_KEY` | AI Panda web search. Free key from app.tavily.com (1,000 searches a month) |
 
 ## 4. Run it
 
@@ -319,6 +322,28 @@ Check these in the dashboards before a busy day:
 4. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
 5. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
 
+## AI Panda
+
+AI Panda is the study assistant behind the round Panda button at the bottom right of every page. It is a RAG system: it answers from StudyBuddy's own notes, worked examples, formulas, flashcards and past papers, and cites them. Only when the notes don't cover a question does it search the web, and web sources are labelled. It understands Tamil, English and Thanglish (Tamil typed in English letters), and students can ask by voice.
+
+How a question is answered (`src/app/api/panda/route.ts`):
+
+1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு).
+2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. Students only get chunks from chapters they can open.
+3. **Notes first, web second.** If the best note matches at least the level set in **Admin → AI Panda** (default 0.68), Panda answers from the notes only. Otherwise it also searches the web with Tavily. There is no cap on how often it searches beyond Tavily's free 1,000 a month.
+4. **Answer.** Gemini writes the answer with numbered sources. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` for admins.
+
+Voice: the mic records the question and Groq Whisper turns it into text the student can fix before sending. Answers can be read aloud with the browser's own voice (free, works offline on most phones).
+
+**Setup**
+
+1. Run `supabase/migrations/20261210000017_panda_rag.sql` in the Supabase SQL editor.
+2. Add `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and `TAVILY_API_KEY` to `.env.local` and to Vercel (Settings → Environment Variables), then redeploy.
+3. Build the notes index from your computer: `npm run panda:index`. It splits every chapter into about 12,000 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini.
+4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, every student, or nobody) and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
+
+All the services have free plans with daily or monthly limits. If they run out, Panda says so instead of failing silently.
+
 ## Security model (Supabase RLS)
 
 - Students can edit only safe profile fields. Coins, rank, streak and badges change only through the `award_activity()` function, which also checks chapter access.
@@ -332,8 +357,8 @@ Check these in the dashboards before a busy day:
 ```
 src/app/            routes: landing, (app) student area, admin/, api/panda
 src/components/     ChapterList, QuizRunner, FlashcardDeck, ExamVault, NoteReader, …
-src/lib/            catalog, levels (O/L, A/L streams), content loader, session, progress, gamification, panda retrieval
-scripts/            build-content.mjs (markdown → JSON)
+src/lib/            catalog, levels (O/L, A/L streams), content loader, session, progress, gamification, panda/ (RAG)
+scripts/            build-content.mjs (markdown → JSON), build-panda-index.mjs (Panda notes index)
 supabase/           SQL migrations
 content/            study material (markdown)
 ```

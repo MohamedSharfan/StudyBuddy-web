@@ -930,6 +930,10 @@ html.focus-mode .app-root {
 html.focus-mode .focus-timer {
   bottom: max(1rem, env(safe-area-inset-bottom)) !important;
 }
+/* AI Panda button sits just above the focus timer, which drops to the bottom in focus mode. */
+html.focus-mode .panda-launcher {
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem) !important;
+}
 
 /* Focus timer panel (components/shell/FocusTimer.tsx) */
 .focus-timer-panel {
