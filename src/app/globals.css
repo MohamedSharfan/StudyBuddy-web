@@ -334,11 +334,28 @@ select.input {
 }
 
 /* ─────────── Lesson reader (Tamil-first typography) ─────────── */
+/* Reading colours. Night is the default; the notes page can switch the page to Dusk or Paper (NoteReader). */
 .prose-sb {
+  --p-text: #e6e0fa;
+  --p-head: #fff;
+  --p-sub: var(--lilac);
+  --p-accent: var(--gold);
+  --p-mark: rgba(168, 85, 247, 0.26);
+  --p-box: var(--card-2);
+  --tone-gold: rgba(251, 191, 36, 0.09);
+  --tone-violet: rgba(139, 92, 246, 0.14);
+  --tone-lilac: rgba(196, 181, 253, 0.08);
+  --tone-rose: rgba(251, 113, 133, 0.1);
+  --tone-green: rgba(52, 211, 153, 0.08);
+  --ink-gold: var(--gold);
+  --ink-violet: #c4b5fd;
+  --ink-lilac: #ddd6fe;
+  --ink-rose: #fda4af;
+  --ink-green: #6ee7b7;
   --fs: 1.06rem;
   font-size: var(--fs);
   line-height: 1.95;
-  color: #e9e4ff;
+  color: var(--p-text);
   /* Wrap a word only when it can't fit on a line by itself. ("word-break: break-word" let tables
      shrink until Tamil words were cut in the middle.) */
   overflow-wrap: break-word;
@@ -346,27 +363,49 @@ select.input {
 .prose-sb h2 {
   font-family: var(--font-display);
   font-size: 1.45em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.4;
   margin: 2.2em 0 0.7em;
-  color: #fff;
+  color: var(--p-head);
   scroll-margin-top: 90px;
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+/* Section number as a small badge in front of the heading ("1.2  Proteins") */
+.prose-sb .h-num {
+  flex: none;
+  align-self: center;
+  min-width: 2.1em;
+  padding: 0.28em 0.6em;
+  border-radius: 999px;
+  font-size: 0.6em;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0;
+  color: var(--bg);
+  background: var(--p-accent);
 }
 .prose-sb h3 {
   font-size: 1.15em;
+  font-weight: 800;
   margin: 1.6em 0 0.5em;
-  color: var(--lilac);
+  color: var(--p-sub);
   scroll-margin-top: 90px;
 }
 .prose-sb p {
-  margin: 0.7em 0;
+  margin: 0.75em 0;
 }
 .prose-sb strong {
-  color: #fff;
+  color: var(--p-head);
   font-weight: 800;
-  background: linear-gradient(transparent 65%, rgba(168, 85, 247, 0.28) 65%);
+  padding: 0 0.08em;
+  border-radius: 0.2em;
+  background: linear-gradient(transparent 58%, var(--p-mark) 58%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .prose-sb ul,
 .prose-sb ol {
@@ -374,24 +413,34 @@ select.input {
   margin: 0.6em 0;
 }
 .prose-sb li {
-  margin: 0.3em 0;
+  margin: 0.35em 0;
 }
 .prose-sb li::marker {
   color: var(--neon);
 }
+/* Between sections: a little space and three soft dots, no line */
 .prose-sb hr {
   border: 0;
-  height: 1px;
-  margin: 2.2em 0;
-  background: var(--line);
+  height: auto;
+  margin: 2.4em 0 1.6em;
+  background: none;
+  text-align: center;
+  line-height: 1;
 }
+.prose-sb hr::before {
+  content: "• • •";
+  letter-spacing: 0.7em;
+  margin-right: -0.7em;
+  font-size: 0.9em;
+  color: var(--line-strong);
+}
+/* Boxes in the notes: soft tinted cards with no border or side line */
 .prose-sb blockquote {
-  margin: 1.2em 0;
-  padding: 1rem 1.15rem;
+  margin: 1.3em 0;
+  padding: 1.05rem 1.25rem;
+  border: 0;
   border-radius: 18px;
-  background: var(--card-2);
-  border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--violet);
+  background: var(--p-box);
 }
 .prose-sb blockquote p:first-child {
   margin-top: 0;
@@ -399,29 +448,110 @@ select.input {
 .prose-sb blockquote p:last-child {
   margin-bottom: 0;
 }
-/* Callout variants use solid brand surfaces; the content marker renders as an icon. */
-.prose-sb blockquote.callout-remember {
-  background: var(--card-2);
-  border-color: var(--gold);
-  border-left-color: var(--gold);
+/* Callout variants: each kind gets its own tint and icon colour; the content marker renders as an icon. */
+.prose-sb .tone-gold {
+  background: linear-gradient(var(--tone-gold), var(--tone-gold)), var(--p-box);
+  --p-accent: var(--ink-gold);
 }
-.prose-sb blockquote.callout-quran {
-  border-left-color: var(--lilac);
+.prose-sb .tone-violet {
+  background: linear-gradient(var(--tone-violet), var(--tone-violet)), var(--p-box);
+  --p-accent: var(--ink-violet);
 }
-.prose-sb blockquote.callout-exam {
-  border-left-color: var(--gold);
+.prose-sb .tone-lilac {
+  background: linear-gradient(var(--tone-lilac), var(--tone-lilac)), var(--p-box);
+  --p-accent: var(--ink-lilac);
 }
-.prose-sb blockquote.callout-tip {
-  border-left-color: var(--violet);
+.prose-sb .tone-rose {
+  background: linear-gradient(var(--tone-rose), var(--tone-rose)), var(--p-box);
+  --p-accent: var(--ink-rose);
 }
+.prose-sb .tone-green {
+  background: linear-gradient(var(--tone-green), var(--tone-green)), var(--p-box);
+  --p-accent: var(--ink-green);
+}
+/* ── Notes page (NoteReader) ── */
+/* About 65–75 characters a line: easier to follow from one line to the next than very wide text. */
+.note-reader .prose-sb {
+  max-width: 42em;
+  margin-inline: auto;
+}
+.note-reader {
+  transition: background-color 0.25s, color 0.25s;
+}
+.note-reader .nr-btn:hover {
+  background: var(--line);
+}
+/* Dusk: a warm, softer dark page for long evening reading */
+.note-reader[data-theme="dusk"] {
+  --card: #1f1a24;
+  --card-2: #29232f;
+  --line: #352e3c;
+  --line-strong: #4a4152;
+  --muted: #b9ae9f;
+  --neon: #e5a85a;
+  --lilac: #e3cfa6;
+  color: #ece3d3;
+}
+.note-reader[data-theme="dusk"] .prose-sb {
+  --p-text: #e8dfcf;
+  --p-head: #fbf3e4;
+  --p-mark: rgba(251, 191, 36, 0.2);
+  --tone-violet: rgba(196, 160, 255, 0.09);
+  --tone-lilac: rgba(227, 207, 166, 0.08);
+  --ink-violet: #d4bcff;
+  --ink-lilac: #e3cfa6;
+}
+/* Paper: a light, cream page like a printed book */
+.note-reader[data-theme="paper"] {
+  --card: #fbf6ec;
+  --card-2: #f2eadb;
+  --line: #e6dcc8;
+  --line-strong: #cdbfa5;
+  --muted: #6e6580;
+  --neon: #7c3aed;
+  --lilac: #6d3fd1;
+  color: #2b2340;
+  color-scheme: light;
+}
+.note-reader[data-theme="paper"] .prose-sb {
+  --p-text: #2e2742;
+  --p-head: #1c1530;
+  --p-accent: #b45309;
+  --p-mark: rgba(251, 191, 36, 0.42);
+  --tone-gold: rgba(245, 175, 30, 0.15);
+  --tone-violet: rgba(124, 58, 237, 0.08);
+  --tone-lilac: rgba(79, 70, 229, 0.1);
+  --tone-rose: rgba(225, 29, 72, 0.08);
+  --tone-green: rgba(5, 150, 105, 0.09);
+  --ink-gold: #b45309;
+  --ink-violet: #6d28d9;
+  --ink-lilac: #4338ca;
+  --ink-rose: #be123c;
+  --ink-green: #047857;
+}
+.note-reader[data-theme="paper"] .prose-sb .h-num {
+  color: #fff;
+}
+.note-reader[data-theme="paper"] .text-gold {
+  color: #b45309;
+}
+.note-reader[data-theme="paper"] .prose-sb tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.025);
+}
+.note-reader[data-theme="paper"] .prose-sb code {
+  background: rgba(0, 0, 0, 0.06);
+}
+.note-reader[data-theme="paper"] .m-figure img {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
 /* Textbook pictures inside the notes */
 .prose-sb .note-figure {
   display: block;
   margin: 1.2em 0;
   padding: 0.6rem;
   border-radius: 18px;
-  background: var(--card-2);
-  border: 1px solid var(--line-strong);
+  background: var(--p-box);
 }
 .prose-sb .note-figure img {
   display: block;
@@ -441,7 +571,7 @@ select.input {
   color: var(--muted);
   text-align: center;
 }
-.content-marker { display: inline-block; vertical-align: -0.18em; margin-right: 0.3rem; color: var(--gold); flex: none; }
+.content-marker { display: inline-block; vertical-align: -0.18em; margin-right: 0.3rem; color: var(--p-accent, var(--gold)); flex: none; }
 
 /* ─────────── Mathematics (MathText) ─────────── */
 /* Latin letters and digits stay in the site font; maths symbols the site font lacks come from Noto Sans Math.
@@ -561,13 +691,12 @@ select.input {
   line-height: 1.45;
 }
 
-/* Maths notes blocks: the same card as the other subjects' notes, with no coloured side line */
+/* Maths and Science notes blocks: the same soft card as the other subjects' notes, with no border or side line */
 .m-box {
-  margin: 1.2em 0;
-  padding: 1rem 1.15rem;
+  margin: 1.3em 0;
+  padding: 1.05rem 1.25rem;
   border-radius: 18px;
-  background: var(--card-2);
-  border: 1px solid var(--line-strong);
+  background: var(--p-box, var(--card-2));
 }
 .m-box > :first-child,
 .m-box .math-text > .m-line:first-child {
@@ -577,13 +706,10 @@ select.input {
 .m-box .math-text > .m-line:last-child {
   margin-bottom: 0;
 }
-/* The rule is the line to learn: a gold edge all round and larger, bold text */
-.m-box-rule {
-  border-color: var(--gold);
-}
+/* The rule is the line to learn: a gold tint and bold text */
 .m-box-rule .math-text {
   font-weight: 700;
-  color: #fff;
+  color: var(--p-head, #fff);
 }
 /* A formula box with an explanation under the formula: only the formula is bold */
 .m-box-rule .m-formula ~ .math-text {
@@ -595,7 +721,7 @@ select.input {
   align-items: center;
   margin: 0 0 0.3em !important;
   font-weight: 800;
-  color: #fff;
+  color: var(--p-head, #fff);
 }
 .m-label .content-marker {
   vertical-align: 0;
@@ -607,7 +733,7 @@ select.input {
 .m-formula {
   font-size: 1.08em;
   font-weight: 700;
-  color: #fff;
+  color: var(--p-head, #fff);
 }
 .maths-notes ul {
   list-style: disc;
@@ -644,7 +770,7 @@ select.input {
 }
 .m-question {
   font-weight: 700;
-  color: #fff;
+  color: var(--p-head, #fff);
 }
 .m-question .m-line {
   margin: 0.3em 0;
@@ -671,7 +797,11 @@ ol.m-steps {
 }
 .m-answer {
   margin: 0.7em 0 0 !important;
-  color: #fff;
+  color: var(--p-head, #fff);
+}
+.m-answer-value {
+  font-weight: 700;
+  color: var(--p-head, #fff);
 }
 .m-reveal {
   flex: 0 1 auto;
@@ -689,8 +819,7 @@ ol.m-steps {
   margin-top: 0.7em;
   padding: 0.8rem 1rem;
   border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--gold);
+  background: var(--tone-gold, var(--card));
   line-height: 1.8;
 }
 .m-reveal-body .m-line {
@@ -701,8 +830,7 @@ ol.m-steps {
   margin: 1.1em 0;
   padding: 0.6rem;
   border-radius: 18px;
-  background: var(--card-2);
-  border: 1px solid var(--line-strong);
+  background: var(--p-box, var(--card-2));
 }
 .m-figure img {
   display: block;

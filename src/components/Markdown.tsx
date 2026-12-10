@@ -12,12 +12,31 @@ function textOf(node: HastNode | undefined): string {
   return (node.children ?? []).map(textOf).join("");
 }
 
+/** Each kind of box in the notes gets its own soft tint (no border lines), chosen by its icon. */
 function calloutClass(icon: string) {
-  if (icon === "📌") return "callout-remember";
-  if (icon === "📖") return "callout-quran";
-  if (["📝", "🎓", "⚠"].includes(icon)) return "callout-exam";
-  if (["💡", "✨"].includes(icon)) return "callout-tip";
+  if (icon === "📌") return "tone-gold";
+  if (icon === "📖") return "tone-lilac";
+  if (["📝", "🎓"].includes(icon)) return "tone-violet";
+  if (icon === "⚠") return "tone-rose";
+  if (["💡", "✨"].includes(icon)) return "tone-green";
   return "";
+}
+
+/** "1.2 Proteins" → a small "1.2" badge, then the heading text. */
+export function numberedHeading(children: React.ReactNode) {
+  const parts = React.Children.toArray(children);
+  const first = parts[0];
+  const m = typeof first === "string" ? first.match(/^(\d+(?:\.\d+)*)\.?\s+(?=\S)/) : null;
+  if (!m) return children;
+  return (
+    <>
+      <span className="h-num">{m[1]}</span>
+      <span>
+        {(first as string).slice(m[0].length)}
+        {parts.slice(1)}
+      </span>
+    </>
+  );
 }
 
 function rehypeContentMarkers() {
@@ -128,7 +147,7 @@ const components: Components = {
     return <p>{children}</p>;
   },
   h2({ node, children }) {
-    return <h2 id={slugify(textOf(node as HastNode))}>{children}</h2>;
+    return <h2 id={slugify(textOf(node as HastNode))}>{numberedHeading(children)}</h2>;
   },
   h3({ node, children }) {
     return <h3 id={slugify(textOf(node as HastNode))}>{children}</h3>;
