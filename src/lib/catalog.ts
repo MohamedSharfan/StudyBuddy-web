@@ -41,7 +41,7 @@ export type SubjectSummary = {
   /** Shown above the past-paper questions (where the questions come from). */
   pastPaperNote: string;
   relatedHeading: string;
-  /** Tamil (language): one version for students of every medium, so no medium switch. */
+  /** Tamil (language): a common subject for every medium's students, taught only in Tamil, so no medium switch. */
   oneMedium?: boolean;
   /** History: has map-marking practice. */
   maps?: boolean;
@@ -78,10 +78,9 @@ export function subjectsForLevel(profile: StudentLevel) {
 export function subjectsFor(profile: StudentLevel) {
   const forLevel = subjectsForLevel(profile);
   if (!profile?.medium) return forLevel;
-  const mine = forLevel.filter((s) => s.medium === profile.medium);
-  if (!mine.length) return forLevel;
-  // A language subject (Tamil) is the same in every medium, so students in other mediums study it too.
-  return [...mine, ...forLevel.filter((s) => s.oneMedium && !mine.includes(s))];
+  // A one-medium subject (Tamil, taught only in Tamil) is a common subject: every medium's students take it.
+  const mine = forLevel.filter((s) => s.medium === profile.medium || s.oneMedium);
+  return mine.some((s) => s.medium === profile.medium) ? mine : forLevel;
 }
 
 /**
