@@ -56,7 +56,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
         </div>
       </div>
 
-      <header className="mt-4">
+      <header className="mt-3 sm:mt-4">
         <p className="eyebrow">
           {chapterLabel(subject, c)} {isFreeChapter(c, access) && <span className="text-gold">· Free</span>}
           {!open && (
@@ -66,10 +66,10 @@ export default async function ChapterLayout({ params, children }: { params: Chap
             </span>
           )}
         </p>
-        <h1 className="display text-2xl sm:text-[1.75rem] font-bold leading-snug mt-1">
+        <h1 className="display text-[1.4rem] sm:text-[1.75rem] font-bold leading-snug mt-1">
           {c.title}
         </h1>
-        <p className="text-sm text-muted mt-1">
+        <p className="text-[13px] sm:text-sm text-muted mt-1">
           {tracked && `${doneCount}/4 steps done · `}
           {n.minutes} min read · {n.quiz} quiz
           {papers && ` · ${c.counts.mcq + c.counts.structured} past-paper questions`}
@@ -85,7 +85,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
         )}
       </header>
 
-      <div className="mt-4 mb-6 border-b border-line">
+      <div className="mt-3 mb-5 sm:mt-4 sm:mb-6 border-b border-line">
         <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} formulasLabel={formulaNames(subject).tab} />
       </div>
       {children}

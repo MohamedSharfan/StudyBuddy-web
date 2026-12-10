@@ -549,6 +549,16 @@ function parsePastPapers(md, subjectId) {
 // Each file holds every unit of the grade; units start with "# அலகு 01 – …", "# Unit 1 – …" or "# Chapter 03 – …"
 // (notes, past papers) or "## Chapter 01 – …" (flashcards, quizzes).
 
+/**
+ * A Science card's "explanation" is often only an authoring leftover: "|" or "| img_g11_c14_addition_polymers"
+ * (the picture is shown from image_ref). Those are dropped; any real text is kept.
+ */
+const cardExtra = (text) =>
+  String(text ?? "")
+    .replace(/^\s*\|\s*/, "")
+    .replace(/^img_[\w-]+\s*$/, "")
+    .trim();
+
 /** Splits a file into { number → { title, body } } on headings matched by `re` (group 1 = number, group 2 = title). */
 function splitUnits(md, re) {
   const units = new Map();
@@ -1788,7 +1798,7 @@ function readScienceGrade(subject, grade, img) {
         notes: pathwayNotes,
         cards: cardList.map((c) => ({
           front: c.front,
-          back: [c.back, c.explanation].filter(Boolean).join("\n"),
+          back: [c.back, cardExtra(c.explanation)].filter(Boolean).join("\n"),
           ...(c.image_ref && img.get(c.image_ref) ? { image: img.get(c.image_ref) } : {}),
         })),
         cardOrder,
