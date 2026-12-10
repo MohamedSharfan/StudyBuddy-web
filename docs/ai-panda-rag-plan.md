@@ -1,6 +1,23 @@
 # AI Panda: plan for a proper RAG tutor
 
-Status: plan, nothing built yet. Written 2026-12-10.
+Status: first version built on 2026-12-10, admins only. Written 2026-12-10.
+
+## What was built: the free version
+
+You asked for free services only, so the build differs from the plan below in these places:
+
+| Plan below | Built |
+|---|---|
+| Claude Haiku rewrites the question | Gemini Flash-Lite (free), Groq `gpt-oss-20b` as backup |
+| Claude Opus writes the answer, with citations | Gemini Flash (free), Groq `gpt-oss-120b` as backup. Sources are numbered in the prompt and the answer cites them as [1], [2]; the panel shows them as chips |
+| Claude's web search tool | Tavily search API (free: 1,000 searches a month). Our code still decides: web search runs only when the best note is below the threshold |
+| Paid embeddings | Gemini `gemini-embedding-001`, 768 dimensions (free tier) |
+| Reranker | Not yet: hybrid search (vector + keywords, fused with RRF) only. Add one if the test set shows it's needed |
+| ElevenLabs speech-to-text and voice | Groq Whisper `whisper-large-v3` (free) for speech-to-text; the browser's own voice for reading answers aloud. ElevenLabs' free plan doesn't allow commercial use |
+
+Files: `supabase/migrations/20261210000017_panda_rag.sql`, `scripts/build-panda-index.mjs`, `src/lib/panda/*`, `src/app/api/panda/*`, `src/components/panda/PandaLauncher.tsx`, `src/app/admin/panda/page.tsx`. Setup steps are in the README under **AI Panda**.
+
+Still to do from the plan: the test set and threshold tuning (section 6), and the student launch checklist (per-student daily limit, privacy policy line).
 
 ## Goals
 

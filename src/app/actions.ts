@@ -268,6 +268,24 @@ export async function adminRemoveAdmin(userId: string) {
   return { ok: true };
 }
 
+/** AI Panda: who can use it (off / admins only / all students) and how close a note must be before Panda skips the web. */
+export async function adminSavePandaSettings(_: FormState, form: FormData): Promise<FormState> {
+  try {
+    const supabase = await adminClient();
+    const audience = String(form.get("audience") ?? "admins");
+    if (!["off", "admins", "students"].includes(audience)) return { error: "Pick who can use AI Panda." };
+    const minSimilarity = Number(form.get("minSimilarity"));
+    if (!Number.isFinite(minSimilarity) || minSimilarity < 0.3 || minSimilarity > 0.95) return { error: "The note match level must be between 0.30 and 0.95." };
+    const { error } = await supabase
+      .from("site_settings")
+      .upsert({ key: "panda", value: { audience, minSimilarity: Math.round(minSimilarity * 100) / 100 }, updated_at: new Date().toISOString() });
+    if (error) return { error: error.message };
+    return { ok: true, message: "AI Panda settings saved", at: Date.now() };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+}
+
 export async function adminSaveSettings(_: FormState, form: FormData): Promise<FormState> {
   try {
     const supabase = await adminClient();

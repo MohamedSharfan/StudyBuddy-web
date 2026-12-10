@@ -2,8 +2,8 @@
 
 import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
-import { Bot, House, LayoutGrid, MessageCircle, ShieldCheck, Star, Trophy, UserRound } from "lucide-react";
-import { PANDA_ENABLED, RANKS_ENABLED, teacherWhatsAppLink } from "@/lib/config";
+import { House, LayoutGrid, MessageCircle, ShieldCheck, Star, Trophy, UserRound } from "lucide-react";
+import { RANKS_ENABLED, teacherWhatsAppLink } from "@/lib/config";
 
 // "Ask tutor" (WhatsApp) is for every student, free or Premium.
 const ITEMS: { href: string; label: string; icon: typeof House; match: string[]; external?: boolean; sideLabel?: string }[] = [
@@ -11,11 +11,10 @@ const ITEMS: { href: string; label: string; icon: typeof House; match: string[];
   { href: "/subjects", label: "Subjects", icon: LayoutGrid, match: ["/subjects", "/learn"] },
   { href: teacherWhatsAppLink(), label: "Ask tutor", sideLabel: "Ask a tutor", icon: MessageCircle, match: [], external: true },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, match: ["/leaderboard"] },
-  { href: "/panda", label: "AI Panda", icon: Bot, match: ["/panda"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile", "/rewards", "/u/"] },
   // Side menu only (see BottomNav).
   { href: "/reviews", label: "Reviews", icon: Star, match: ["/reviews"] },
-].filter((i) => (i.href !== "/leaderboard" || RANKS_ENABLED) && (i.href !== "/panda" || PANDA_ENABLED));
+].filter((i) => i.href !== "/leaderboard" || RANKS_ENABLED);
 
 function useActive() {
   const path = usePathname();

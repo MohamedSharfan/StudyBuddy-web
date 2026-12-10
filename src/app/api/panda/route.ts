@@ -1,121 +1,166 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
-import { retrieve } from "@/lib/panda";
-import { getViewer, subjectAccess, type Access } from "@/lib/session";
+import { catalog, chapterHref, getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
 import { isChapterOpen } from "@/lib/progress";
-import { PANDA_ENABLED } from "@/lib/config";
+import { getViewer, subjectAccess, type Access } from "@/lib/session";
+import { getSettings } from "@/lib/settings";
+import { canUsePanda } from "@/lib/panda/access";
+import { pandaDb } from "@/lib/panda/db";
+import { retrieve as keywordRetrieve } from "@/lib/panda/keyword";
+import { buildMessages, buildSources } from "@/lib/panda/prompt";
+import { answerModels, chatStream, webSearch, type ChatMessage, type WebResult } from "@/lib/panda/providers";
+import { searchNotes, understand, type NoteChunk } from "@/lib/panda/search";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
-const SYSTEM = `You are Panda, the friendly study buddy inside StudyBuddy — a learning app for Sri Lankan G.C.E. O/L students studying Islam, History, Mathematics and Science (Grade 10 and 11 syllabus) in the Tamil or English medium.
-
-How to answer:
-- Answer in the language the student writes in (Tamil or English; Tanglish is fine to answer in simple Tamil).
-- Ground every answer in the NOTES provided. If the notes don't cover the question, say so briefly and give a careful general answer, flagging that the student should check with their teacher.
-- Keep it short and exam-focused: a direct answer first, then 2–5 bullet points of key facts. Show Arabic terms with their transliteration where the notes do.
-- When useful, end with "📌 Revise: Grade X · Chapter Y" pointing to the chapter the answer came from, and optionally one quick practice question.
-- Be warm and encouraging, like an older sibling. Never invent Quran verse numbers or hadith references that aren't in the notes.
-- Use simple Markdown (bold, bullet lists). No headings.`;
-
-type ChatTurn = { role: "user" | "assistant"; content: string };
-
-const hits = new Map<string, { n: number; reset: number }>();
-function rateLimited(id: string) {
-  const now = Date.now();
-  const h = hits.get(id);
-  if (!h || h.reset < now) {
-    hits.set(id, { n: 1, reset: now + 60 * 60 * 1000 });
-    return false;
-  }
-  h.n++;
-  return h.n > 40;
-}
-
+/**
+ * AI Panda's answer endpoint. The reply is a stream of JSON lines:
+ *   {"type":"meta","id":…,"sources":[…],"web":true|false,"webError":…}  sources used (sent before the text)
+ *   {"type":"text","text":"…"}                                          answer text, as it's written
+ *   {"type":"done"} or {"type":"error","message":"…"}
+ */
 export async function POST(req: Request) {
-  if (!PANDA_ENABLED) return new Response("Not found", { status: 404 });
-  const viewer = await getViewer();
+  const started = Date.now();
+  const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (!viewer) return new Response("Please sign in to chat with Panda.", { status: 401 });
-  if (rateLimited(viewer.userId)) return new Response("Panda needs a short break — try again in a little while. 🐼", { status: 429 });
+  if (!canUsePanda(viewer, settings)) return new Response("Not found", { status: 404 });
 
-  let body: { messages?: ChatTurn[] };
+  let body: { messages?: ChatMessage[]; chapterId?: string };
   try {
     body = await req.json();
   } catch {
     return new Response("Bad request", { status: 400 });
   }
-  const history = (body.messages ?? [])
-    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-    .slice(-10)
+  const turns = (body.messages ?? [])
+    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+    .slice(-12)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
-  const question = history.at(-1);
-  if (!question || question.role !== "user") return new Response("Ask me something!", { status: 400 });
+  const last = turns.at(-1);
+  if (!last || last.role !== "user") return new Response("Ask me something!", { status: 400 });
+  const history = turns.slice(0, -1);
+  const question = last.content;
 
-  // Only the student's own subjects (their level and medium), and only chapters they can open.
-  const mySubjects = new Set(subjectsFor(viewer.profile).map((s) => s.id));
-  const access = new Map<string, Access>(await Promise.all([...mySubjects].map(async (id) => [id, await subjectAccess(viewer, id)] as const)));
+  // Which chapters this person may read: admins everything; students their own subjects and open chapters only.
+  const subjects = viewer.isAdmin ? catalog.subjects.map((s) => s.id) : subjectsFor(viewer.profile).map((s) => s.id);
+  const access = new Map<string, Access>(await Promise.all(subjects.map(async (id) => [id, await subjectAccess(viewer, id)] as const)));
   const canRead = (chapterId: string) => {
+    if (viewer.isAdmin) return true;
     const p = parseChapterId(chapterId);
-    if (!p || !mySubjects.has(p.subjectId)) return false;
     const s = p && getChapterSummary(p.subjectId, p.grade, p.number);
-    const a = access.get(p.subjectId);
+    const a = p && access.get(p.subjectId);
     return Boolean(s && a && isChapterOpen(s, a));
   };
-  const snippets = await retrieve(history.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" "), canRead);
-  const notes = snippets.length
-    ? snippets.map((s) => `[Grade ${s.grade} · Chapter ${s.number}: ${s.title} — ${s.heading}]\n${s.text}`).join("\n\n---\n\n")
-    : "(No matching notes found in the chapters this student can access.)";
+  const boost = body.chapterId && parseChapterId(body.chapterId) && canRead(body.chapterId) ? body.chapterId : null;
 
-  const encoder = new TextEncoder();
+  // 1. Understand the question (language, follow-ups, Thanglish → Tamil script + English).
+  const u = await understand(history, question);
 
-  if (!process.env.ANTHROPIC_API_KEY) {
-    // Offline fallback: show the best matching notes, like the app's local Panda.
-    const text = snippets.length
-      ? `From your StudyBuddy notes:\n\n${snippets
-          .slice(0, 3)
-          .map((s) => `**Grade ${s.grade} · Ch ${s.number} — ${s.heading}**\n${s.text.split("\n").filter(Boolean).slice(1, 6).join("\n")}`)
-          .join("\n\n")}\n\n📌 Revise: Grade ${snippets[0].grade} · Chapter ${snippets[0].number}`
-      : "I couldn't find that in the chapters you can access yet. Try different keywords, or open the chapter notes. 🐼";
-    return new Response(encoder.encode(text), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  // 2. Search our notes. 3. Only if they don't answer it well enough, search the web.
+  let notes: NoteChunk[] = [];
+  let topSimilarity: number | null = null;
+  let web: WebResult[] = [];
+  let webError: string | null = null;
+  let usedWeb = false;
+  if (!u.smalltalk) {
+    const found = await searchNotes(u, { subjects, canRead, boostChapter: boost });
+    let enough: boolean;
+    if (found) {
+      notes = found.chunks;
+      topSimilarity = found.topSimilarity;
+      enough = found.usedVectors ? (topSimilarity ?? 0) >= settings.panda.minSimilarity : notes.length > 0;
+    } else {
+      // Index not set up yet: the old keyword search over the notes.
+      const snippets = await keywordRetrieve([u.standalone, u.search_en, u.search_ta, ...u.keywords].join(" "), canRead, 5);
+      notes = snippets.map((s) => {
+        const p = parseChapterId(s.chapterId)!;
+        return {
+          id: `${s.chapterId}:legacy:${s.heading}`,
+          chapter_id: s.chapterId,
+          subject_id: p.subjectId,
+          grade: s.grade,
+          chapter: s.number,
+          chapter_title: s.title,
+          kind: s.heading === "Flashcards" ? "flashcards" : "notes",
+          year: null,
+          heading: s.heading,
+          context: `Grade ${s.grade} · Chapter ${s.number}: ${s.title} › ${s.heading}`,
+          content: s.text,
+          href: chapterHref(p.subjectId, s.grade, s.number, s.heading === "Flashcards" ? "flashcards" : "notes"),
+          similarity: null,
+        };
+      });
+      enough = notes.length > 0 && snippets[0].score >= 6;
+    }
+    if (!enough) {
+      usedWeb = true;
+      notes = notes.slice(0, 3); // keep the closest notes; the web fills the gaps
+      const res = await webSearch(u.search_en || u.standalone);
+      web = res.results;
+      webError = res.error ?? null;
+    }
   }
 
-  const client = new Anthropic();
-  const messages: Anthropic.Beta.BetaMessageParam[] = [
-    ...history.slice(0, -1),
-    { role: "user", content: `NOTES (from the student's StudyBuddy chapters):\n\n${notes}\n\n---\n\nSTUDENT QUESTION:\n${question.content}` },
-  ];
-
-  const stream = client.beta.messages.stream({
-    model: "claude-opus-5-5",
-    max_tokens: 4000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low" },
-    system: SYSTEM,
-    messages,
+  const sources = buildSources(notes, web);
+  const messages = buildMessages({
+    history,
+    question: u.standalone !== question ? `${question}\n(Meaning: ${u.standalone})` : question,
+    lang: u.lang,
+    notes,
+    web,
+    webNote: webError ? `Web search wasn't available (${webError}). Answer from the notes you have, or say you couldn't find it.` : null,
   });
+
+  const id = crypto.randomUUID();
+  const encoder = new TextEncoder();
+  const line = (o: object) => encoder.encode(`${JSON.stringify(o)}\n`);
+  let answer = "";
+  let model: string | null = null;
+  let failure: string | null = null;
 
   const readable = new ReadableStream<Uint8Array>({
     async start(controller) {
+      controller.enqueue(line({ type: "meta", id, sources, web: usedWeb, webError }));
       try {
-        for await (const event of stream) {
-          if (event.type === "content_block_delta" && event.delta.type === "text_delta") controller.enqueue(encoder.encode(event.delta.text));
+        for await (const ev of chatStream(answerModels(), messages, req.signal)) {
+          if ("ref" in ev) model = `${ev.ref.provider}:${ev.ref.model}`;
+          else {
+            answer += ev.text;
+            controller.enqueue(line({ type: "text", text: ev.text }));
+          }
         }
-        const final = await stream.finalMessage();
-        if (final.stop_reason === "refusal") controller.enqueue(encoder.encode("\n\nSorry, I can't help with that one. Let's get back to the syllabus! 🐼"));
-        if (final.stop_reason === "max_tokens") controller.enqueue(encoder.encode("…"));
-      } catch (error) {
-        const msg =
-          error instanceof Anthropic.RateLimitError
-            ? "Panda is very busy right now — please try again in a minute."
-            : error instanceof Anthropic.AuthenticationError
-              ? "Panda isn't set up correctly (API key). Please tell the admin."
-              : "Panda got confused — please try again.";
-        controller.enqueue(encoder.encode(`\n\n${msg}`));
+        if (!answer) controller.enqueue(line({ type: "text", text: "…" }));
+        controller.enqueue(line({ type: "done" }));
+      } catch (e) {
+        failure = (e as Error).message;
+        console.error("panda answer:", failure);
+        controller.enqueue(
+          line({ type: "error", message: answer ? "Panda got cut off. Please ask again." : "Panda is very busy right now (the free AI limit may be reached). Please try again in a little while. 🐼" }),
+        );
       } finally {
+        // Logged before the stream closes: a serverless function may be stopped once the response ends.
+        await pandaDb()
+          ?.from("panda_logs")
+          .insert({
+            id,
+            user_id: viewer.userId,
+            question,
+            lang: u.lang,
+            rewrites: { standalone: u.standalone, search_ta: u.search_ta, search_en: u.search_en, keywords: u.keywords, smalltalk: u.smalltalk, model: u.model },
+            chunk_ids: notes.map((n) => n.id),
+            top_similarity: topSimilarity,
+            used_web: usedWeb,
+            web_query: usedWeb ? u.search_en || u.standalone : null,
+            web_error: webError,
+            provider: model?.split(":")[0] ?? null,
+            model,
+            answer: answer.slice(0, 8000),
+            latency_ms: Date.now() - started,
+            error: failure,
+          })
+          .then(({ error }) => error && console.warn("panda_logs:", error.message));
         controller.close();
       }
     },
   });
 
-  return new Response(readable, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  return new Response(readable, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
 }

@@ -13,7 +13,13 @@ export type SiteSettings = {
   freeChapters: Record<string, number>;
   /** Sign-in options. `phone`: sign in with a mobile number and an SMS code (needs an SMS provider in Supabase). */
   auth: { phone: boolean };
+  /** AI Panda: who can use it ('off', 'admins' while testing, 'students' for everyone signed in) and how close
+   *  the notes must be (cosine similarity, 0–1) before Panda answers from them alone without searching the web. */
+  panda: PandaSettings;
 };
+
+export type PandaAudience = "off" | "admins" | "students";
+export type PandaSettings = { audience: PandaAudience; minSimilarity: number };
 
 export const SETTINGS_TAG = "site-settings";
 
@@ -23,6 +29,7 @@ const DEFAULTS: SiteSettings = {
   premium: DEFAULT_PACKAGE,
   freeChapters: {},
   auth: { phone: false },
+  panda: { audience: "admins", minSimilarity: 0.68 },
 };
 
 /** A column the database doesn't have yet (an older schema): not a failure. */
@@ -54,11 +61,12 @@ const loadSettings = unstable_cache(
       if (row.key === "announcement") out.announcement = { ...out.announcement, ...(row.value as object) };
       if (row.key === "premium") out.premium = { ...out.premium, ...(row.value as object) };
       if (row.key === "auth") out.auth = { ...out.auth, ...(row.value as object) };
+      if (row.key === "panda") out.panda = { ...out.panda, ...(row.value as object) };
     }
     for (const s of (subjects ?? []) as { id: string; free_chapters: number }[]) out.freeChapters[s.id] = s.free_chapters;
     return out;
   },
-  ["site-settings-v2"],
+  ["site-settings-v3"],
   { tags: [SETTINGS_TAG], revalidate: 600 },
 );
 

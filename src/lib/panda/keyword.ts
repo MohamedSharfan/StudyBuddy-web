@@ -1,6 +1,6 @@
 import "server-only";
-import { allChapters, catalog } from "./catalog";
-import { loadChapter } from "./content";
+import { allChapters, catalog } from "@/lib/catalog";
+import { loadChapter } from "@/lib/content";
 
 export type Snippet = { chapterId: string; grade: number; number: number; title: string; heading: string; text: string; score: number };
 
