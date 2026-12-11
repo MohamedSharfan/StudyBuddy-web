@@ -246,6 +246,14 @@ export async function adminSetUnlock(userId: string, subjectId: string, unlock: 
   return { ok: true };
 }
 
+/** "Reset PIN": the student chooses a new PIN the next time they log in with their name and number. */
+export async function adminResetPin(userId: string) {
+  const supabase = await adminClient();
+  const { error } = await supabase.rpc("admin_reset_pin", { p_user: userId });
+  if (error) return { error: error.code === "PGRST202" ? "Run the database update 20261211000020_phone_pin_login.sql first." : error.message };
+  return { ok: true };
+}
+
 export async function adminResolveRequest(id: number, status: "done" | "dismissed") {
   const supabase = await adminClient();
   const { error } = await supabase.from("unlock_requests").update({ status, resolved_at: new Date().toISOString() }).eq("id", id);

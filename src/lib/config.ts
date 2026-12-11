@@ -29,6 +29,12 @@ export function teacherWhatsAppLink(context?: string) {
   return `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(text)}`;
 }
 
+/** WhatsApp message to the tutor from a student who forgot their login PIN. */
+export function forgotPinWhatsAppLink() {
+  const text = "Hi StudyBuddy tutor, I forgot my login PIN. Please reset it.\nMy name: \nMy mobile number: ";
+  return `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
 /** Cookie that remembers the student's medium choice ("en" or "ta"). */
 export const MEDIUM_COOKIE = "sb_medium";
 export const MEDIUMS = [

@@ -144,7 +144,7 @@ export async function requireViewer(next = "/home") {
 
 export async function requireAdmin() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/login?next=/admin");
+  if (!viewer) redirect("/login/admin?next=/admin");
   if (!viewer.isAdmin) redirect("/home");
   return viewer;
 }

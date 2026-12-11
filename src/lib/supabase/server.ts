@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { isMadeUpEmail } from "@/lib/pin";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, fetchWithTimeout, isSupabaseConfigured } from "./env";
 
 export async function createClient() {
@@ -27,7 +28,8 @@ export async function createClient() {
 type Client = NonNullable<Awaited<ReturnType<typeof createClient>>>;
 
 /**
- * Signed-in user id, email and mobile number (accounts made with an SMS code have no email) from the verified JWT. Verification happens locally against the
+ * Signed-in user id, email and mobile number from the verified JWT. Students who log in with their number and PIN
+ * have only a made-up email: that reads as no email. Verification happens locally against the
  * project's cached JWKS, so this is much faster than `auth.getUser()` (an Auth server round trip).
  */
 export async function getAuthUser(supabase: Client): Promise<{ id: string; email: string | null; phone: string | null } | null> {
@@ -35,5 +37,6 @@ export async function getAuthUser(supabase: Client): Promise<{ id: string; email
   const sub = data?.claims?.sub;
   if (!sub) return null;
   const phone = String((data.claims.phone as string | undefined) ?? "").replace(/[^\d]/g, "");
-  return { id: sub, email: (data.claims.email as string | undefined) || null, phone: phone ? `+${phone}` : null };
+  const email = (data.claims.email as string | undefined) || null;
+  return { id: sub, email: isMadeUpEmail(email) ? null : email, phone: phone ? `+${phone}` : null };
 }

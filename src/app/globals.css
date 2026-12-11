@@ -493,6 +493,11 @@ select.input {
   background: linear-gradient(var(--tone-green), var(--tone-green)), var(--p-box);
   --p-accent: var(--ink-green);
 }
+/* The notes' reading font (Inter), for longer text elsewhere: quiz explanations, long flashcard answers */
+.read-font {
+  font-family: var(--font-read), var(--font-tamil), system-ui, sans-serif;
+}
+
 /* ── Notes page (NoteReader) ── */
 /* Notes are read in Inter, a font drawn for screens: open letters that stay clear at phone sizes, and a bold that
    stands out without shouting. Tamil comes from Noto Sans Tamil; headings keep the app's display font. */
@@ -682,6 +687,23 @@ select.input {
   font-weight: 800;
   line-height: 1;
   vertical-align: 0.1em;
+}
+/* A blank the student fills in ("(x + □)² = …"): a small dashed box with a question mark */
+.m-blank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  margin: 0 0.15em;
+  padding: 0 0.28em;
+  border: 1.5px dashed var(--p-accent, var(--gold));
+  border-radius: 0.35em;
+  background: var(--tone-gold, rgba(251, 191, 36, 0.1));
+  color: var(--p-accent, var(--gold));
+  font-size: 0.9em;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 0.05em;
 }
 .m-mark {
   display: inline-block;
@@ -1284,4 +1306,14 @@ html.focus-mode .panda-launcher {
     gap: 1rem;
     align-items: center;
   }
+}
+
+/* Login PIN: big, spaced numbers. */
+.pin-input {
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+.pin-input::placeholder {
+  letter-spacing: 0.35em;
 }

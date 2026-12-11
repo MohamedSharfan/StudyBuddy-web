@@ -9,6 +9,8 @@ import { MathText } from "@/components/MathText";
 import { RewardModal, useAward } from "@/components/Reward";
 
 /** `math`: the cards are Mathematics (Unicode maths shown with MathText). */
+/** Answers longer than this are shown left-aligned in the reading font. */
+const LONG_ANSWER = 90;
 /** A card's picture (Science), shown with the answer. */
 function CardImage({ image, className = "" }: { image: NonNullable<Flashcard["image"]>; className?: string }) {
   return (
@@ -108,7 +110,7 @@ export function FlashcardDeck({ cards, itemId, done, nextHref, math = false }: {
           {cards.map((c, i) => (
             <div key={i} className="glass p-4">
               <p className="font-bold">{show(c.front)}</p>
-              <p className="text-sm text-muted mt-2 border-t border-line pt-2">{show(c.back)}</p>
+              <p className="read-font text-sm text-muted mt-2 border-t border-line pt-2 leading-relaxed">{show(c.back)}</p>
               {c.image && <CardImage image={c.image} className="mt-3 max-h-[180px]" />}
             </div>
           ))}
@@ -131,7 +133,7 @@ export function FlashcardDeck({ cards, itemId, done, nextHref, math = false }: {
         </div>
       ) : (
         <>
-          <div className="relative h-[360px] sm:h-[380px]">
+          <div className="relative h-[310px] sm:h-[380px]">
             {/* the stack behind */}
             {queue.slice(1, 3).map((_, k) => (
               <div
@@ -152,16 +154,24 @@ export function FlashcardDeck({ cards, itemId, done, nextHref, math = false }: {
               aria-label={flipped ? "Show question" : "Show answer"}
             >
               <div className="flip-inner">
-                <div className="flip-face glass !bg-card-2 p-7 sm:p-10 flex flex-col">
+                <div className="flip-face glass !bg-card-2 p-5 sm:p-10 flex flex-col">
                   <span className="eyebrow">{queue.length} left · Question</span>
-                  <p className="flex-1 grid place-items-center text-center display text-2xl sm:text-3xl font-bold leading-snug">
+                  <p className="flex-1 min-h-0 overflow-y-auto grid place-items-center text-center display text-xl sm:text-3xl font-bold leading-snug">
                     <span>{show(cards[current].front)}</span>
                   </p>
-                  <span className="text-center text-xs text-muted">Tap or press Space to flip</span>
+                  <span className="text-center text-xs text-muted">
+                    <span className="sm:hidden">Tap the card to see the answer</span>
+                    <span className="hidden sm:inline">Tap or press Space to flip</span>
+                  </span>
                 </div>
-                <div className="flip-face flip-back glass p-7 sm:p-10 flex flex-col !border-gold/50">
+                <div className="flip-face flip-back glass p-5 sm:p-10 flex flex-col !border-gold/50">
                   <span className="eyebrow !text-gold">Answer</span>
-                  <p className="flex-1 grid place-items-center text-center text-lg sm:text-xl font-semibold leading-relaxed min-h-0">
+                  {/* Long answers read better left-aligned, in the notes' reading font */}
+                  <p
+                    className={`flex-1 min-h-0 overflow-y-auto grid place-items-center leading-relaxed ${
+                      cards[current].back.length > LONG_ANSWER ? "read-font text-left text-[1.02rem] sm:text-lg font-medium" : "text-center text-lg sm:text-xl font-semibold"
+                    }`}
+                  >
                     <span>{show(cards[current].back)}</span>
                   </p>
                   {cards[current].image && <CardImage image={cards[current].image!} className="mx-auto mb-2 max-h-[120px] sm:max-h-[140px]" />}
@@ -170,7 +180,7 @@ export function FlashcardDeck({ cards, itemId, done, nextHref, math = false }: {
               </div>
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-3 mt-8">
+          <div className="grid grid-cols-2 gap-3 mt-7 sm:mt-8">
             <button onClick={() => answer(false)} className="btn btn-ghost !min-h-[56px] !border-lilac hover:!bg-card-2">
               <X size={18} className="text-lilac" /> Again <kbd className="hidden sm:inline text-[10px] text-faint">←</kbd>
             </button>
