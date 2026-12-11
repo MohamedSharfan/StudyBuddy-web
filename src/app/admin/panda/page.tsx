@@ -1,6 +1,7 @@
 import { PandaEvalCard } from "@/components/admin/PandaEvalCard";
 import { PandaSettingsForm } from "@/components/admin/PandaSettingsForm";
 import { Badge, Card, EmptyState, PageHeader, StatCard, fmt, relativeTime } from "@/components/admin/ui";
+import { getBetaCodes } from "@/lib/panda/access";
 import { pandaDb } from "@/lib/panda/db";
 import { siteAnswersToday } from "@/lib/panda/limits";
 import { providerStatus } from "@/lib/panda/providers";
@@ -36,12 +37,12 @@ type Log = {
   answer: string | null;
 };
 
-const AUDIENCE = { off: "Switched off", admins: "Admins only", students: "All students" } as const;
+const AUDIENCE = { off: "Switched off", admins: "Admins only", beta: "Beta students", students: "All students" } as const;
 
 export default async function AdminPanda() {
   const supabase = await getDb();
   const service = pandaDb();
-  const [settings, logsRes, chunksRes, weekRes, answersToday] = await Promise.all([
+  const [settings, logsRes, chunksRes, weekRes, answersToday, betaCodes] = await Promise.all([
     getSettings(),
     supabase
       .from("panda_logs")
@@ -55,6 +56,7 @@ export default async function AdminPanda() {
       .gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString())
       .limit(5000),
     service ? siteAnswersToday(service) : Promise.resolve(null),
+    getBetaCodes(),
   ]);
   const keys = providerStatus();
   const logs = (logsRes.data ?? []) as Log[];
@@ -103,7 +105,7 @@ export default async function AdminPanda() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <Card title="Settings" bodyClassName="">
-          <PandaSettingsForm panda={settings.panda} />
+          <PandaSettingsForm panda={settings.panda} betaCodes={betaCodes} />
         </Card>
         <Card title="Free services" description="Keys are set in the Vercel environment variables.">
           <ul className="space-y-2 text-[0.8125rem]">

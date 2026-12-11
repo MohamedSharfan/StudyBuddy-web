@@ -25,6 +25,11 @@ export type Understanding = {
   subject: SubjectHint | null;
   /** They want questions to practise or past-paper questions, rather than an explanation. */
   practice: boolean;
+  /** They want Panda to solve one specific exercise or exam question for them (a sum with its numbers, "answer this
+   *  question"), so Panda gives a hint and the first step before the full working. */
+  homework: boolean;
+  /** The message is the student's answer to a quiz or practice question Panda just asked (Panda marks it). */
+  quiz_answer: boolean;
   /** Which model did this (null: the simple fallback). */
   model: string | null;
 };
@@ -60,10 +65,15 @@ Reply with JSON only:
   "smalltalk": true only for greetings, thanks or chit-chat with nothing to look up,
   "offtopic": true when the message has nothing to do with the student's O/L studies,
   "subject": "islam" | "history" | "maths" | "science" | "tamil" | null (the O/L subject it is about; null if you can't tell),
-  "practice": true when they ask for questions to practise, MCQs, past-paper questions or a quiz (not for "explain" or "what is")
+  "practice": true when they ask for questions to practise, MCQs, past-paper questions or a quiz (not for "explain" or "what is"),
+  "homework": true only when they ask Panda to solve or answer one specific exercise for them: a sum with its numbers given, or a full exam or textbook question pasted for Panda to answer. False for "explain", "what is", "how do I…" in general, checking their own answer, asking for the full working of a sum Panda already started, and answers to Panda's quiz questions,
+  "quiz_answer": true only when Panda's last message asked the student a quiz or practice question and the latest message is their answer to it
 }
 
-Examples: "Explain Pythagoras' theorem" → subject "maths", offtopic false. "photosynthesis na enna" → subject "science", lang "thanglish". "ஈமானின் அடிப்படைகள்" → subject "islam". "Who won the IPL?" → offtopic true.
+Quizzes: if Panda just asked the student a question (a quiz or practice question) and the latest message is their answer (even just "B", "42 cm" or a few words), it is a study message: offtopic false, smalltalk false, and "standalone" is "Check my answer to <Panda's question>: <their answer>".
+If a lesson is open (given below), "this chapter", "this lesson" or "this topic" means that lesson: write its name into "standalone", "search_ta" and "search_en".
+
+Examples: "Explain Pythagoras' theorem" → subject "maths", offtopic false. "Find the area of a circle of radius 7 cm" → homework true. "photosynthesis na enna" → subject "science", lang "thanglish". "ஈமானின் அடிப்படைகள்" → subject "islam". "Who won the IPL?" → offtopic true.
 
 "offtopic" is false for anything about Islam, History, Mathematics, Science or Tamil language (grammar, literature, essays, letters, comprehension) at school level (even if it isn't in the syllabus), exam preparation, past papers, study tips, revision plans, exam stress and motivation, and how to use StudyBuddy; also false for greetings and thanks.
 When in doubt, offtopic is false: a real study question wrongly refused is much worse than an odd question answered.
@@ -73,12 +83,12 @@ When in doubt, offtopic is false: a real study question wrongly refused is much 
 const understandCache = new LruCache<Understanding>(400, 60 * 60_000);
 
 /** Understands the latest question (language, follow-ups, Thanglish) with a fast free model. */
-export async function understand(history: ChatMessage[], question: string): Promise<Understanding> {
+export async function understand(history: ChatMessage[], question: string, lesson?: string | null): Promise<Understanding> {
   const recent = history
     .slice(-6)
     .map((m) => `${m.role === "user" ? "Student" : "Panda"}: ${m.content.slice(0, 600)}`)
     .join("\n");
-  const prompt = `${recent ? `Chat so far:\n${recent}\n\n` : ""}Latest question: ${question}`;
+  const prompt = `${lesson ? `Lesson open: ${lesson}\n\n` : ""}${recent ? `Chat so far:\n${recent}\n\n` : ""}Latest question: ${question}`;
   const hit = understandCache.get(prompt);
   if (hit) return { ...hit, model: hit.model ? `cache:${hit.model}` : null };
   const out = await chatJson<Partial<Understanding>>(fastModels(), [
@@ -100,6 +110,8 @@ export async function understand(history: ChatMessage[], question: string): Prom
     offtopic: d.offtopic === true && d.smalltalk !== true,
     subject: SUBJECT_HINTS.includes(d.subject as SubjectHint) ? (d.subject as SubjectHint) : null,
     practice: d.practice === true,
+    homework: d.homework === true,
+    quiz_answer: d.quiz_answer === true && history.length > 0,
     model: out ? `${out.ref.provider}:${out.ref.model}` : null,
   };
   // a failed understanding (null model) isn't kept: next time the model may be back

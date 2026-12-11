@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Square, SquarePen, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUp, Camera, Check, Copy, Loader2, Maximize2, Mic, Minimize2, RefreshCw, Square, SquarePen, ThumbsDown, ThumbsUp, Volume2, VolumeX, X } from "lucide-react";
 import { PandaAvatar } from "@/components/panda/PandaAvatar";
 import { tidyAnswer } from "@/lib/panda/tidy";
 
@@ -23,7 +23,15 @@ type Msg = {
   status?: Stage;
   /** Questions this student has left today, sent when only a few are left. */
   remaining?: number | null;
+  /** A hint and the first step of a sum, not the full working (the student can ask for it). */
+  hint?: boolean;
 };
+
+/** A lesson where the student missed more of Panda's quiz questions than they got right (from /api/panda/progress). */
+type WeakTopic = { chapter_id: string; label: string; title: string; href: string; lang: "ta" | "en"; wrong: number; right: number };
+
+const quizAgain = (t: WeakTopic) =>
+  t.lang === "ta" ? `${t.label} "${t.title}" பாடத்தில் எனக்கு வினாடி வினா நடத்துங்கள்` : `Quiz me on ${t.label} "${t.title}"`;
 
 type Stage = "read" | "notes" | "check" | "web" | "write";
 const STAGE_TEXT: Record<Stage, string> = {
@@ -43,6 +51,53 @@ const SUGGESTIONS = [
   { icon: "📝", text: "Give me 3 quick questions on my chapter" },
 ];
 const TAMIL = /[஀-௿]/;
+
+/** Starter questions when Panda is opened on a lesson page. The server tells Panda which lesson "this chapter" is. */
+const CHAPTER_STARTERS = {
+  en: [
+    { icon: "📖", text: "Explain the main ideas of this chapter" },
+    { icon: "🎯", text: "Quiz me on this chapter" },
+    { icon: "📝", text: "Give me past-paper questions from this chapter" },
+    { icon: "🔑", text: "What are the key terms I must know in this chapter?" },
+  ],
+  ta: [
+    { icon: "📖", text: "இந்த அத்தியாயத்தின் முக்கிய கருத்துகளை விளக்குங்கள்" },
+    { icon: "🎯", text: "இந்த அத்தியாயத்தில் எனக்கு வினாடி வினா நடத்துங்கள்" },
+    { icon: "📝", text: "இந்த அத்தியாயத்திலிருந்து கடந்தகால வினாக்களைத் தாருங்கள்" },
+    { icon: "🔑", text: "இந்த அத்தியாயத்தில் நான் அறிய வேண்டிய முக்கிய சொற்கள் எவை?" },
+  ],
+};
+
+/** One-tap follow-ups under Panda's latest answer, in the language the student is using. */
+const FOLLOW_UPS = {
+  en: { full: "Show me the full working", simpler: "Explain it more simply", example: "Give me an example", quiz: "Quiz me on this", other: "தமிழில் விளக்குங்கள்" },
+  ta: { full: "முழு விடையையும் படிமுறைகளுடன் காட்டுங்கள்", simpler: "இன்னும் எளிமையாக விளக்குங்கள்", example: "ஒரு உதாரணம் தாருங்கள்", quiz: "இதில் எனக்கு வினாடி வினா நடத்துங்கள்", other: "Explain in English" },
+};
+
+/** English-medium subjects' ids end in "-en"; the others are taught in Tamil. */
+const chapterLang = (chapterId: string) => (/-en-\d+-\d+$/.test(chapterId) ? "en" : "ta");
+
+/** A photo made smaller (longest side 1600 px, JPEG) so it uploads quickly on mobile data and stays well under the
+ *  server's size limit. Text stays readable at that size. */
+async function shrinkPhoto(file: File): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("unreadable"));
+      el.src = url;
+    });
+    const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("unreadable"))), "image/jpeg", 0.85));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 /** Phones get the chat full screen, with the on-screen keyboard to think about. */
 const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
@@ -92,6 +147,11 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [rec, setRec] = useState<"idle" | "recording" | "transcribing">("idle");
   const [micError, setMicError] = useState("");
+  /** Reading a photo of a question. */
+  const [reading, setReading] = useState(false);
+  const photoRef = useRef<HTMLInputElement>(null);
+  /** Topics to revise, loaded when the chat opens empty. */
+  const [weak, setWeak] = useState<WeakTopic[]>([]);
   const [wide, setWide] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
   /** On phones: the part of the screen not covered by the keyboard (null: use the full screen). */
@@ -126,6 +186,20 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
     } catch {}
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, open]);
+
+  // Topics to revise: fetched each time Panda opens on an empty chat (a quiz in the last chat may have changed them).
+  const empty = messages.length === 0;
+  useEffect(() => {
+    if (!open || !empty) return;
+    let live = true;
+    fetch("/api/panda/progress")
+      .then((r) => (r.ok ? r.json() : { weak: [] }))
+      .then((j: { weak?: WeakTopic[] }) => live && setWeak(Array.isArray(j.weak) ? j.weak : []))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [open, empty]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -194,7 +268,8 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
 
   const update = (i: number, patch: Partial<Msg>) => setMessages((all) => all.map((m, j) => (j === i ? { ...m, ...patch } : m)));
 
-  const send = async (text: string, base: Msg[] = messages, fresh = false) => {
+  /** `full`: the student asked for the full working of a sum Panda gave a hint for. */
+  const send = async (text: string, base: Msg[] = messages, fresh = false, full = false) => {
     const q = text.trim();
     if (!q || busy) return;
     // on phones, put the keyboard away so the answer can be read
@@ -212,7 +287,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       const res = await fetch("/api/panda", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId, fresh }),
+        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })), chapterId, fresh, full }),
         signal: abort.current.signal,
       });
       if (!res.ok || !res.body) {
@@ -234,7 +309,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
           const ev = JSON.parse(raw);
           if (ev.type === "status") {
             if (ev.stage in STAGE_TEXT) update(index, { status: ev.stage });
-          } else if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError, remaining: ev.remaining ?? null });
+          } else if (ev.type === "meta") update(index, { id: ev.id, sources: ev.sources, web: ev.web, webError: ev.webError, remaining: ev.remaining ?? null, hint: ev.hint === true });
           else if (ev.type === "text") {
             acc += ev.text;
             update(index, { content: acc });
@@ -306,6 +381,29 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
   };
 
   // ── voice input: record, then Groq Whisper turns it into text the student can fix before sending ──
+  /** Photo of a question: Panda reads it into the message box, so the student can check it before sending. */
+  const readPhoto = async (file: File | undefined) => {
+    if (!file) return;
+    setMicError("");
+    setReading(true);
+    try {
+      const form = new FormData();
+      form.append("image", await shrinkPhoto(file), "question.jpg");
+      const res = await fetch("/api/panda/photo", { method: "POST", body: form });
+      const json = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+      if (!res.ok || !json.text) setMicError(json.error || "I couldn't read that photo. Please try again.");
+      else {
+        setInput((cur) => (cur.trim() ? `${cur.trim()}\n${json.text}` : json.text!));
+        setTimeout(() => taRef.current?.focus(), 30);
+      }
+    } catch (e) {
+      setMicError((e as Error).message === "unreadable" ? "That file isn't a photo I can open. Try a JPG or PNG." : "I couldn't reach the server. Please try again.");
+    } finally {
+      setReading(false);
+      if (photoRef.current) photoRef.current.value = "";
+    }
+  };
+
   const startRecording = async () => {
     setMicError("");
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -362,6 +460,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       ? "bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-[5.25rem]"
       : "bottom-[max(1.25rem,env(safe-area-inset-bottom))]";
   const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
+  const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
   const status = rec === "recording" ? "Listening…" : rec === "transcribing" ? "Writing down what you said…" : busy ? "Thinking…" : "Online";
 
   return createPortal(
@@ -445,9 +544,10 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                   <div className="my-auto flex flex-col items-center text-center">
                     <PandaAvatar size={84} className="shadow-[0_0_60px_rgba(168,85,247,.45)]" />
                     <h2 className="display mt-4 text-2xl font-bold">Hi {firstName}! What can I help with?</h2>
-                    <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, or tap the mic and just say it.</p>
+                    {chapterId && <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-neon">About this lesson</p>}
+                    <p className="mt-1.5 max-w-[340px] text-sm text-muted">Ask me anything from your O/L lessons, in Tamil, English or Thanglish. Type, tap the mic and say it, or send a photo of the question 📷</p>
                     <div className={`mt-6 grid w-full gap-2 ${wide ? "sm:grid-cols-2" : ""} grid-cols-1 min-[380px]:grid-cols-2`} lang="ta">
-                      {SUGGESTIONS.map((s) => (
+                      {(chapterId ? CHAPTER_STARTERS[chapterLang(chapterId)] : SUGGESTIONS).map((s) => (
                         <button
                           key={s.text}
                           onClick={() => send(s.text)}
@@ -458,6 +558,37 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                         </button>
                       ))}
                     </div>
+                    {weak.length > 0 && (
+                      <div className="mt-6 w-full text-left">
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neon">Topics to revise</p>
+                        <ul className="space-y-2">
+                          {weak.map((t) => (
+                            <li key={t.chapter_id} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2.5">
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate text-[0.85rem] font-semibold text-white/90" lang="ta">
+                                  {t.title}
+                                </p>
+                                <p className="text-[0.72rem] text-muted">
+                                  {t.label} · {t.wrong} quiz {t.wrong === 1 ? "answer" : "answers"} to fix
+                                </p>
+                              </div>
+                              <a href={t.href} className="flex-none rounded-full px-2.5 py-1 text-[0.75rem] text-muted hover:bg-white/10 hover:text-white">
+                                Notes
+                              </a>
+                              <button
+                                onClick={() => send(quizAgain(t))}
+                                className="flex-none rounded-full border border-neon/70 bg-neon/10 px-3 py-1 text-[0.75rem] font-semibold hover:bg-neon/20"
+                              >
+                                🎯 Quiz me again
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <p className="mt-5 max-w-[400px] text-[0.7rem] leading-relaxed text-muted">
+                      🔒 To answer, your questions, voice recordings and photos are sent to AI services (Google Gemini, Groq and Tavily web search). Don&apos;t share your name, phone number or other personal details with Panda.
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-6">
@@ -517,6 +648,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                                 {m.web && <span className="ml-1 text-[0.7rem]">Not fully in the notes, so I checked the web</span>}
                               </div>
                             )}
+                            {m.content && !m.error && i === lastAssistant && !busy && <FollowUps hint={m.hint} tamil={TAMIL.test(lastQuestion)} onPick={(text, full) => send(text, messages, false, full)} />}
                           </div>
                         </div>
                       ),
@@ -549,6 +681,17 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                 >
                   {rec === "transcribing" ? <Loader2 size={18} className="animate-spin" /> : rec === "recording" ? <Square size={16} /> : <Mic size={19} />}
                 </button>
+                <input ref={photoRef} type="file" accept="image/*" className="hidden" onChange={(e) => readPhoto(e.target.files?.[0])} tabIndex={-1} aria-hidden />
+                <button
+                  type="button"
+                  onClick={() => photoRef.current?.click()}
+                  disabled={reading || busy || rec !== "idle"}
+                  className="grid h-10 w-10 flex-none place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white disabled:opacity-50"
+                  aria-label="Ask with a photo of the question"
+                  title="Photo of a question"
+                >
+                  {reading ? <Loader2 size={18} className="animate-spin" /> : <Camera size={19} />}
+                </button>
                 <textarea
                   ref={taRef}
                   value={input}
@@ -561,7 +704,7 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
                   }}
                   rows={1}
                   maxLength={2000}
-                  placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : "Ask AI Panda anything…"}
+                  placeholder={rec === "recording" ? "Listening… tap ■ when you're done" : rec === "transcribing" ? "Writing down what you said…" : reading ? "Reading your photo…" : "Ask AI Panda anything…"}
                   className="max-h-[168px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-base leading-6 sm:text-[0.95rem] text-white placeholder:text-muted focus:outline-none focus-visible:!outline-none"
                   aria-label="Message AI Panda"
                   lang="ta"
@@ -583,6 +726,33 @@ export function PandaLauncher({ firstName, variant = "app" }: { firstName: strin
       )}
     </>,
     document.body,
+  );
+}
+
+/** One-tap follow-ups under the latest answer: the full working after a hint, then simpler, an example, a quiz, the other language. */
+function FollowUps({ hint, tamil, onPick }: { hint?: boolean; tamil: boolean; onPick: (text: string, full: boolean) => void }) {
+  const t = FOLLOW_UPS[tamil ? "ta" : "en"];
+  const chips: { text: string; full?: boolean; primary?: boolean }[] = [
+    ...(hint ? [{ text: t.full, full: true, primary: true }] : []),
+    { text: t.simpler },
+    { text: t.example },
+    { text: t.quiz },
+    { text: t.other },
+  ];
+  return (
+    <div className="mt-2 flex flex-wrap gap-1.5" lang="ta">
+      {chips.map((c) => (
+        <button
+          key={c.text}
+          onClick={() => onPick(c.text, c.full === true)}
+          className={`rounded-full border px-3 py-1 text-[0.78rem] transition-colors ${
+            c.primary ? "border-neon/70 bg-neon/10 text-white hover:bg-neon/20" : "border-line text-white/80 hover:border-neon/60 hover:bg-white/[.05]"
+          }`}
+        >
+          {c.text}
+        </button>
+      ))}
+    </div>
   );
 }
 

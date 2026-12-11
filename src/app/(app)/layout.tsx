@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <AppShell viewer={viewer} settings={settings} studyHref={href} mediumName={medium?.name ?? null}>
         {children}
       </AppShell>
-      {canUsePanda(viewer, settings) && <PandaLauncher firstName={viewer?.profile?.display_name?.split(" ")[0] || "there"} />}
+      {(await canUsePanda(viewer, settings)) && <PandaLauncher firstName={viewer?.profile?.display_name?.split(" ")[0] || "there"} />}
     </PremiumProvider>
   );
 }

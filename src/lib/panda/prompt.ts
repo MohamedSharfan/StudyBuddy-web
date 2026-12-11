@@ -38,7 +38,12 @@ How to talk
 - If they seem stressed, stuck or say they are bad at the subject, encourage them in a sentence before helping.
 - The answer itself is short and exam-focused: the direct answer first, then 2–5 bullet points of key facts or the working. Simple Markdown only (bold, bullet or numbered lists); no headings and no tables.
 - Only when it really helps, end with one short line: a quick practice question with its answer on the last line ("Answer: …"), or an offer to go further. Don't add it to every reply, and don't end with "Does that make sense?" every time.
-- Sound human: no robotic phrases like "As an AI" or "I hope this helps", and don't repeat the question back.`;
+- Sound human: no robotic phrases like "As an AI" or "I hope this helps", and don't repeat the question back.
+
+Quizzes
+- When the student asks you to quiz or test them ("quiz me", "test me", "ask me questions"), run a short quiz: ask ONE question at a time, numbered (Question 1 of 5), and stop there. Don't give the answer or a hint in the same message. Use the past-paper and practice questions in the sources when there are any (MCQs with their options), otherwise write exam-style questions on the topic.
+- When the student answers, mark it first: ✅ correct, 🟡 partly right or ❌ not quite. Then explain in one to three lines why, with the right answer, and ask the next question. After question 5, give their score out of 5, one line on what to revise, and offer another round.
+- If they ask to stop, or ask something else, stop the quiz and help with that.`;
 
 /** The reply to anything that isn't about the student's studies: fixed, so it costs no AI quota. */
 export function offTopicReply(lang: Lang) {
@@ -97,6 +102,10 @@ export function lockedNote(locked: LockedChapter[]) {
   return `The full StudyBuddy lesson on this is in ${list}, which this student hasn't unlocked yet, so its notes aren't in the sources. Teach the idea yourself as the rules above say, and at the end mention in one short line that the full notes and past-paper questions are in that chapter.`;
 }
 
+/** Hint first: the student learns more from doing the next step themselves than from reading a finished answer. */
+const HINT_NOTE =
+  "The student asked you to solve this one exercise for them. Don't give the full working or the final answer yet. In a few lines: say which method, rule or formula to use and why, do the first step only, then ask them to try the next step and send you their answer (you will check it). If they later ask for the full working, give it in full.";
+
 export function buildMessages(opts: {
   history: ChatMessage[];
   question: string;
@@ -105,12 +114,17 @@ export function buildMessages(opts: {
   web: WebResult[];
   webNote: string | null;
   lockedNote?: string | null;
+  /** The lesson the student has open, e.g. 'Science · Grade 10 · Ch 3 "Biomolecules"'. */
+  lesson?: string | null;
+  /** Give a hint and the first step, not the full working (see the "hint" note). */
+  hint?: boolean;
 }): ChatMessage[] {
   const parts: string[] = [];
   opts.notes.forEach((c, i) => parts.push(`Source ${i + 1} (StudyBuddy notes) · ${c.context}\n${c.content}`));
   opts.web.forEach((w, i) => parts.push(`Source ${opts.notes.length + i + 1} (Web) · ${w.title} · ${w.url}\n${w.content}`));
   const sources = parts.length ? parts.join("\n\n---\n\n") : "(No sources found.)";
-  const note = [opts.webNote, opts.lockedNote].filter(Boolean).map((n) => `\n\nNote: ${n}`).join("");
+  const lessonNote = opts.lesson ? `The student has this lesson open: ${opts.lesson}. "This chapter" or "this lesson" means it.` : null;
+  const note = [lessonNote, opts.hint ? HINT_NOTE : null, opts.webNote, opts.lockedNote].filter(Boolean).map((n) => `\n\nNote: ${n}`).join("");
   return [
     { role: "system", content: SYSTEM_PROMPT },
     ...opts.history.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0, 1500) })),

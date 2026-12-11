@@ -17,7 +17,7 @@ const GLOSSARY =
 export async function POST(req: Request) {
   const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
   if (!viewer) return Response.json({ error: "Please sign in." }, { status: 401 });
-  if (!canUsePanda(viewer, settings)) return Response.json({ error: "Not found" }, { status: 404 });
+  if (!(await canUsePanda(viewer, settings))) return Response.json({ error: "Not found" }, { status: 404 });
 
   const form = await req.formData().catch(() => null);
   const audio = form?.get("audio");
