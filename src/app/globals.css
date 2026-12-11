@@ -1317,3 +1317,88 @@ html.focus-mode .panda-launcher {
 .pin-input::placeholder {
   letter-spacing: 0.35em;
 }
+
+/* ─────────── Maths formula bank: warm yellow cards ─────────── */
+.fb-card {
+  padding: 1.25rem;
+  border-radius: 20px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background:
+    linear-gradient(160deg, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0.05) 55%, rgba(251, 191, 36, 0.03)),
+    var(--card);
+  box-shadow: 0 10px 30px -18px rgba(251, 191, 36, 0.35);
+}
+.fb-chip {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+/* The formula itself: dark ink on pale yellow, like a highlighted line in a book (one formula per line) */
+.fb-formula {
+  margin-top: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: #fff4c7;
+  color: #2b1d03;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.9;
+  overflow-x: auto;
+  --p-accent: #b45309;
+  --tone-gold: rgba(180, 83, 9, 0.12);
+  --p-head: #2b1d03;
+}
+.fb-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.fb-icon {
+  color: var(--gold);
+}
+.fb-label {
+  font-weight: 700;
+  color: #fff;
+}
+.fb-text {
+  color: var(--muted);
+}
+.fb-example {
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.fb-example .fb-text {
+  color: #f3eefe;
+}
+.fb-mistake {
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.1);
+}
+.fb-mistake .fb-icon,
+.fb-mistake .fb-label {
+  color: #fca5a5;
+}
+.fb-tip {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.1);
+  color: #fde68a;
+  font-size: 0.875rem;
+}
+@media (max-width: 640px) {
+  .fb-card {
+    padding: 1rem;
+  }
+  .fb-formula {
+    font-size: 1.1rem;
+    padding: 0.7rem 0.85rem;
+  }
+}
