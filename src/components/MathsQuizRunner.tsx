@@ -8,6 +8,7 @@ import { isRightAnswer, SELF_RIGHT, SELF_WRONG } from "@/lib/maths-check";
 import { MathText } from "@/components/MathText";
 import { MathsFigure } from "@/components/MathsNotes";
 import { RewardModal, useAward } from "@/components/Reward";
+import { revealBelow } from "@/lib/scroll";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 
 /** A quiz question with its index in the chapter's full quiz (so the server can mark it). */
@@ -81,6 +82,13 @@ export function MathsQuizRunner({
   const qi = order[pos];
   const q = questions[qi];
   const picked = answers[qi];
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  // On phones the answer's explanation opens below the screen: once the student answers, scroll so the
+  // explanation and the Next button show above the bottom menu, without pushing the explanation's top off screen.
+  useEffect(() => {
+    if (picked) revealBelow(feedbackRef.current, nextRef.current);
+  }, [picked]);
   const right = (i: number) => isRightAnswer(questions[i], answers[i]);
   const correctCount = order.filter(right).length;
 
@@ -227,7 +235,7 @@ export function MathsQuizRunner({
         ))}
       </div>
 
-      <div key={qi} className="glass p-5 sm:p-8">
+      <div key={qi} className="glass p-4 sm:p-8">
         <div className="flex flex-wrap gap-2 mb-4">
           {q.difficulty && <span className="chip">{q.difficulty}</span>}
           {q.typeLabel && <span className="chip">{q.typeLabel}</span>}
@@ -256,7 +264,7 @@ export function MathsQuizRunner({
         )}
 
         {q.options?.length ? (
-          <div className="grid gap-3 mt-6" role="radiogroup">
+          <div className="grid gap-2.5 sm:gap-3 mt-5 sm:mt-6" role="radiogroup">
             {q.options.map((o, i) => {
               const chosen = picked === o.key;
               const isKey = o.key === q.answer || Boolean(q.answers?.includes(o.key));
@@ -269,7 +277,7 @@ export function MathsQuizRunner({
                   aria-checked={chosen}
                   onClick={() => answer(o.key)}
                   disabled={Boolean(picked)}
-                  className={`group flex items-center gap-4 text-left rounded-2xl border-2 px-4 py-3.5 transition-all ${
+                  className={`group flex items-center gap-3 sm:gap-4 text-left rounded-2xl border-2 px-3.5 sm:px-4 py-3 sm:py-3.5 transition-all ${
                     correct
                       ? "border-gold bg-card-2"
                       : wrong
@@ -280,7 +288,7 @@ export function MathsQuizRunner({
                   }`}
                 >
                   <span
-                    className={`grid place-items-center w-9 h-9 rounded-xl font-extrabold flex-none ${
+                    className={`grid place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-extrabold flex-none ${
                       correct ? "bg-gold text-bg" : wrong ? "bg-royal text-white" : "bg-electric group-hover:bg-violet"
                     }`}
                   >
@@ -357,7 +365,7 @@ export function MathsQuizRunner({
         )}
 
         {picked && (
-          <div className={`mt-6 rounded-2xl p-4 border pop bg-card-2 ${isRight ? "border-gold" : "border-lilac"}`}>
+          <div ref={feedbackRef} className={`mt-5 sm:mt-6 rounded-2xl p-4 border pop bg-card-2 ${isRight ? "border-gold" : "border-lilac"}`}>
             <p className={`font-extrabold flex gap-1.5 ${isRight ? "text-gold" : "text-lilac"}`}>
               {isRight ? <Check size={17} className="flex-none mt-1" /> : <X size={17} className="flex-none mt-1" />}
               <span>
@@ -376,7 +384,7 @@ export function MathsQuizRunner({
       </div>
 
       <div className="flex justify-end mt-5">
-        <button onClick={next} disabled={!picked || pending} className="btn btn-gold !min-h-[52px] !px-7">
+        <button ref={nextRef} onClick={next} disabled={!picked || pending} className="btn btn-gold !min-h-[52px] !px-7 w-full sm:w-auto">
           {pos < order.length - 1 ? "Next" : "See results"} <ArrowRight size={18} />
         </button>
       </div>

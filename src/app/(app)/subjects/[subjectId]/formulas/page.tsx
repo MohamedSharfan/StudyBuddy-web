@@ -87,25 +87,32 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
         {pathway && subject.pathways && <PathwaySwitch pathways={subject.pathways} current={pathway.id} />}
       </div>
 
-      <nav className="glass p-4" aria-label="Chapters">
-        <p className="eyebrow mb-2">Chapters</p>
-        <div className="flex flex-wrap gap-2">
+      {/* Jump to a chapter: one swipeable row on phones and tablets, a tidy grid on computers. */}
+      <nav className="fb-jump glass p-3 sm:p-4" aria-label="Chapters">
+        <p className="eyebrow mb-2 px-1">Jump to a chapter</p>
+        <div className="fb-jump-list">
           {chapters.map((c) => (
-            <a key={c.id} href={`#chapter-${c.number}`} className="chip hover:!text-white">
-              {c.number}. {c.title}
+            <a key={c.id} href={`#chapter-${c.number}`} className="fb-jump-item" title={c.title}>
+              <span className="fb-jump-num">{c.number}</span>
+              <span className="fb-jump-title">{c.title}</span>
             </a>
           ))}
         </div>
       </nav>
 
       {loaded.map(({ c, open, content }) => (
-        <section key={c.id} id={`chapter-${c.number}`} className="scroll-mt-24 space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
-            <h2 className="display text-xl font-bold">
-              <span className="text-muted">Chapter {c.number} · </span>
-              {c.title}
+        <section key={c.id} id={`chapter-${c.number}`} className="scroll-mt-20 sm:scroll-mt-24 space-y-3">
+          <div className="flex items-center justify-between gap-3 border-b border-line pb-2">
+            <h2 className="display text-lg sm:text-xl font-bold flex items-center gap-2.5 min-w-0">
+              <span className="fb-jump-num !w-8 !h-8 !text-sm flex-none" aria-hidden>
+                {c.number}
+              </span>
+              <span className="min-w-0">
+                <span className="sr-only">Chapter {c.number}: </span>
+                {c.title}
+              </span>
             </h2>
-            <Link href={chapterHref(subject.id, c.grade, c.number)} className="text-sm font-semibold text-lilac hover:text-white">
+            <Link href={chapterHref(subject.id, c.grade, c.number)} className="flex-none text-xs sm:text-sm font-semibold text-lilac hover:text-white whitespace-nowrap">
               Open chapter →
             </Link>
           </div>

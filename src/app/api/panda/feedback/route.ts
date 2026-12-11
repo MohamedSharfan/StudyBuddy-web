@@ -16,5 +16,11 @@ export async function POST(req: Request) {
     .update({ feedback: body.value === 0 ? null : body.value })
     .eq("id", body.id)
     .eq("user_id", viewer.userId);
+  // A thumbs-down on a reused answer also marks the answer it came from, so it isn't reused again.
+  if (!error && body.value === -1) {
+    const { data } = await db.from("panda_logs").select("rewrites").eq("id", body.id).eq("user_id", viewer.userId).maybeSingle();
+    const from = (data?.rewrites as { cache_of?: string } | null)?.cache_of;
+    if (from) await db.from("panda_logs").update({ feedback: -1 }).eq("id", from);
+  }
   return new Response(null, { status: error ? 500 : 204 });
 }

@@ -65,6 +65,7 @@ const IMAGES: Record<string, string> = {
   history: "/subjects/history.png",
   maths: "/subjects/maths.png",
   science: "/subjects/science.png",
+  tamil: "/subjects/tamil.png",
 };
 
 // `ringSize`: diameter for a picture icon placed inside a ring, so it fills the circle. Line icons ignore it.

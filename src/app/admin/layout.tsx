@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <AdminSidebar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
       <AdminTopBar pending={count ?? 0} reviews={reviews ?? 0} who={who} />
       <main className="mx-auto w-full max-w-[1280px] min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
-      {canUsePanda(viewer, settings) && <PandaLauncher firstName={who.name.split(" ")[0]} variant="admin" />}
+      {(await canUsePanda(viewer, settings)) && <PandaLauncher firstName={who.name.split(" ")[0]} variant="admin" />}
     </div>
   );
 }

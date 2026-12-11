@@ -3,13 +3,24 @@
 import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Eye, EyeOff, ListTree, Loader2, Minus, Plus } from "lucide-react";
+import { Check, Clock, Eye, EyeOff, ListTree, Loader2, Minus, Plus, Type } from "lucide-react";
 import { REWARDS_ENABLED } from "@/lib/config";
 import { withArabic } from "@/components/ArabicText";
 import { RewardModal, useAward } from "@/components/Reward";
 import { useLaunch } from "@/components/premium/PremiumProvider";
 
 type Heading = { depth: number; text: string; id: string };
+
+/** Page colours for reading: Night (the app's purple), Dusk (warm and soft) and Paper (light, like a book). */
+const THEMES = [
+  { id: "night", label: "Night", swatch: "#1c1336", ink: "#e6e0fa" },
+  { id: "dusk", label: "Dusk", swatch: "#1f1a24", ink: "#e8dfcf" },
+  { id: "paper", label: "Paper", swatch: "#fbf6ec", ink: "#2e2742" },
+] as const;
+type Theme = (typeof THEMES)[number]["id"];
+
+/** Words a student reads in a minute: a calm study pace, slower than reading for fun. */
+const WORDS_PER_MINUTE = 160;
 
 export function NoteReader({
   itemId,
@@ -29,6 +40,12 @@ export function NoteReader({
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState<string | null>(null);
   const [tocOpen, setTocOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>("night");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [minutes, setMinutes] = useState(0);
+  // The toolbar floats just under the site header (its height changes with the announcement bar).
+  const [barTop, setBarTop] = useState(64);
+  const menuRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
   const { result, pending, claim, clear } = useAward("lesson", itemId);
   const launch = useLaunch();
@@ -41,8 +58,48 @@ export function NoteReader({
     try {
       const s = Number(localStorage.getItem("sb-font"));
       if (s >= 0.9 && s <= 1.5) setSize(s);
+      const t = localStorage.getItem("sb-note-theme");
+      if (THEMES.some((x) => x.id === t)) setTheme(t as Theme);
     } catch {}
   }, []);
+
+  // Reading time from the words on the page.
+  useEffect(() => {
+    const words = ref.current?.textContent?.trim().split(/\s+/).length ?? 0;
+    setMinutes(Math.max(1, Math.round(words / WORDS_PER_MINUTE)));
+  }, [itemId]);
+
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const measure = () => setBarTop(header.getBoundingClientRect().height + 8);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+
+  // Close the reading settings and the contents list when tapping outside them.
+  useEffect(() => {
+    if (!menuOpen && !tocOpen) return;
+    const close = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) {
+        setMenuOpen(false);
+        setTocOpen(false);
+      }
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      setTocOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [menuOpen, tocOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -76,6 +133,15 @@ export function NoteReader({
     } catch {}
   };
 
+  const pickTheme = (t: Theme) => {
+    setTheme(t);
+    try {
+      localStorage.setItem("sb-note-theme", t);
+    } catch {}
+  };
+
+  const left = Math.max(0, Math.ceil(minutes * (1 - progress)));
+
   const finish = async () => {
     const r = await claim();
     if (r.ok) setClaimed(true);
@@ -95,40 +161,110 @@ export function NoteReader({
         )}
 
       <div className={`grid gap-8 ${focus ? "" : "xl:grid-cols-[1fr_250px]"}`}>
-        <article ref={ref} className={`glass p-4 sm:p-10 ${focus ? "max-w-[780px] mx-auto w-full" : ""}`}>
-          <div className="flex items-center justify-end gap-2 -mt-1 mb-2 sm:sticky sm:top-[72px] z-10">
-            <div className="glass !rounded-full flex items-center p-1 shadow-lg">
-              <button onClick={() => changeSize(-0.06)} className="w-8 h-8 grid place-items-center rounded-full hover:bg-white/10" aria-label="Smaller text">
-                <Minus size={15} />
-              </button>
-              <span className="text-xs font-bold w-9 text-center">{Math.round(size * 100 / 1.06)}%</span>
-              <button onClick={() => changeSize(0.06)} className="w-8 h-8 grid place-items-center rounded-full hover:bg-white/10" aria-label="Larger text">
-                <Plus size={15} />
-              </button>
-              <span className="w-px h-5 bg-line mx-1" />
-              <button
-                onClick={() => setFocus((f) => !f)}
-                className={`h-8 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold ${focus ? "bg-gold text-bg" : "hover:bg-white/10"}`}
-                aria-pressed={focus}
-              >
-                {focus ? <EyeOff size={14} /> : <Eye size={14} />} Focus
-              </button>
-              <button onClick={() => setTocOpen((o) => !o)} className="xl:hidden w-8 h-8 grid place-items-center rounded-full hover:bg-white/10" aria-label="Contents">
-                <ListTree size={15} />
-              </button>
+        <article
+          ref={ref}
+          data-theme={theme}
+          className={`note-reader glass p-4 sm:p-10 ${focus ? "max-w-[820px] mx-auto w-full" : ""}`}
+        >
+          {/* Floats under the site header while reading, on phones too (smaller there). */}
+          <div className="flex items-center justify-end gap-2 -mt-1 mb-2 sticky z-20" style={{ top: barTop }}>
+            <div className="relative" ref={menuRef}>
+              <div className="nr-bar glass !rounded-full flex items-center p-0.5 sm:p-1 shadow-lg">
+                {minutes > 0 && (
+                  <>
+                    <span className="h-7 sm:h-8 pl-2 sm:pl-2.5 pr-1 sm:pr-2 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-muted whitespace-nowrap" title="Reading time">
+                      <Clock size={13} />
+                      {progress > 0.02 && left < minutes ? (left > 0 ? `${left} min left` : "Almost done") : `${minutes} min`}
+                    </span>
+                    <span className="w-px h-4 sm:h-5 bg-line mx-0.5 sm:mx-1" />
+                  </>
+                )}
+                <button
+                  onClick={() => {
+                    setMenuOpen((o) => !o);
+                    setTocOpen(false);
+                  }}
+                  className={`nr-btn h-7 sm:h-8 px-2.5 sm:px-3 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold ${menuOpen ? "bg-[var(--line)]" : ""}`}
+                  aria-expanded={menuOpen}
+                  aria-haspopup="dialog"
+                  aria-label="Text size and page colour"
+                >
+                  <Type size={13} /> Aa
+                </button>
+                <span className="w-px h-4 sm:h-5 bg-line mx-0.5 sm:mx-1" />
+                <button
+                  onClick={() => setFocus((f) => !f)}
+                  className={`nr-btn h-7 sm:h-8 px-2.5 sm:px-3 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold ${focus ? "!bg-gold !text-bg" : ""}`}
+                  aria-pressed={focus}
+                  aria-label="Focus"
+                >
+                  {focus ? <EyeOff size={13} /> : <Eye size={13} />} <span className="hidden sm:inline">Focus</span>
+                </button>
+                {toc.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setTocOpen((o) => !o);
+                      setMenuOpen(false);
+                    }}
+                    className={`nr-btn xl:hidden w-7 h-7 sm:w-8 sm:h-8 grid place-items-center rounded-full ${tocOpen ? "bg-[var(--line)]" : ""}`}
+                    aria-label="Contents"
+                    aria-expanded={tocOpen}
+                  >
+                    <ListTree size={14} />
+                  </button>
+                )}
+              </div>
+
+              {tocOpen && (
+                <nav aria-label="Contents" className="xl:hidden glass absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2.5rem))] max-h-[60dvh] overflow-y-auto p-2 shadow-2xl !rounded-2xl text-sm">
+                  {toc.map((h) => (
+                    <a
+                      key={h.id}
+                      href={`#${h.id}`}
+                      onClick={() => setTocOpen(false)}
+                      className={`nr-btn block py-2 px-2.5 rounded-lg ${active === h.id ? "text-white font-semibold bg-[var(--line)]" : "text-muted"}`}
+                    >
+                      {withArabic(h.text)}
+                    </a>
+                  ))}
+                </nav>
+              )}
+
+              {menuOpen && (
+                <div role="dialog" aria-label="Reading settings" className="glass absolute right-0 top-full mt-2 w-64 p-4 shadow-2xl !rounded-2xl">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Text size</p>
+                  <div className="mt-2 flex items-center justify-between rounded-full bg-[var(--card-2)] p-1">
+                    <button onClick={() => changeSize(-0.06)} className="nr-btn w-9 h-9 grid place-items-center rounded-full" aria-label="Smaller text">
+                      <Minus size={16} />
+                    </button>
+                    <span className="text-sm font-bold">{Math.round((size * 100) / 1.06)}%</span>
+                    <button onClick={() => changeSize(0.06)} className="nr-btn w-9 h-9 grid place-items-center rounded-full" aria-label="Larger text">
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                  <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-muted">Page colour</p>
+                  <div className="mt-2 grid grid-cols-3 gap-2">
+                    {THEMES.map((t) => (
+                      <button
+                        key={t.id}
+                        onClick={() => pickTheme(t.id)}
+                        aria-pressed={theme === t.id}
+                        className={`rounded-xl p-1.5 text-xs font-bold transition ${theme === t.id ? "ring-2 ring-gold" : "ring-1 ring-[var(--line-strong)] hover:ring-[var(--muted)]"}`}
+                      >
+                        <span className="block h-10 rounded-lg grid place-items-center text-base font-extrabold" style={{ background: t.swatch, color: t.ink }}>
+                          Aa
+                        </span>
+                        <span className="block mt-1">{t.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-          {tocOpen && (
-            <nav className="xl:hidden glass !rounded-2xl p-3 mb-4 text-sm">
-              {toc.map((h) => (
-                <a key={h.id} href={`#${h.id}`} onClick={() => setTocOpen(false)} className="block py-1.5 px-2 rounded-lg hover:bg-white/5 text-muted">
-                  {withArabic(h.text)}
-                </a>
-              ))}
-            </nav>
-          )}
 
-          <div style={{ fontSize: `${size}rem` }} className="[&_.prose-sb]:!text-[1em]">
+          {/* Text size: the student's choice, a little smaller on phones (globals.css, .nr-body). */}
+          <div style={{ "--nr-size": size } as React.CSSProperties} className="nr-body">
             {children}
           </div>
 

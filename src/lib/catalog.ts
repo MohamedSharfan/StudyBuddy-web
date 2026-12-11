@@ -16,7 +16,13 @@ export type ChapterSummary = {
   free: boolean;
 };
 
-export type GradeSummary = { grade: number; chapters: ChapterSummary[] };
+/** A part of a subject that covers both grades (Tamil: Grammar, Writing). It is listed like a grade, with a number from 20 up. */
+export type SectionSummary = { id: string; name: string; nameLocal: string; unit: string; unitLocal: string };
+export type GradeSummary = { grade: number; chapters: ChapterSummary[]; section?: SectionSummary };
+
+/** Grade numbers from here up are sections that cover Grade 10 and 11 (see SectionSummary), not school grades. */
+export const SECTION_GRADE_MIN = 20;
+export const isSectionGrade = (grade: number) => grade >= SECTION_GRADE_MIN;
 
 export type SubjectSummary = {
   id: string;
@@ -35,6 +41,8 @@ export type SubjectSummary = {
   /** Shown above the past-paper questions (where the questions come from). */
   pastPaperNote: string;
   relatedHeading: string;
+  /** Tamil (language): a common subject for every medium's students, taught only in Tamil, so no medium switch. */
+  oneMedium?: boolean;
   /** History: has map-marking practice. */
   maps?: boolean;
   /** History: picture study — past-paper picture questions (Part II Q1 (b)) and textbook pictures per grade. */
@@ -70,8 +78,9 @@ export function subjectsForLevel(profile: StudentLevel) {
 export function subjectsFor(profile: StudentLevel) {
   const forLevel = subjectsForLevel(profile);
   if (!profile?.medium) return forLevel;
-  const mine = forLevel.filter((s) => s.medium === profile.medium);
-  return mine.length ? mine : forLevel;
+  // A one-medium subject (Tamil, taught only in Tamil) is a common subject: every medium's students take it.
+  const mine = forLevel.filter((s) => s.medium === profile.medium || s.oneMedium);
+  return mine.some((s) => s.medium === profile.medium) ? mine : forLevel;
 }
 
 /**
@@ -95,6 +104,29 @@ export function subjectLabel(s: Pick<SubjectSummary, "name" | "level" | "medium"
 /** The same subject in the other medium(s), e.g. History Tamil ↔ History English. */
 export function subjectVersions(s: Pick<SubjectSummary, "name" | "level">) {
   return catalog.subjects.filter((v) => v.name === s.name && v.level === s.level);
+}
+
+/** The school grades of a subject (10, 11), without its sections. */
+export function schoolGrades(s: Pick<SubjectSummary, "grades">) {
+  return s.grades.filter((g) => !isSectionGrade(g.grade)).map((g) => g.grade);
+}
+
+/** The sections of a subject (Tamil: Grammar, Writing), each with its grade number. */
+export function subjectSections(s: Pick<SubjectSummary, "grades">) {
+  return s.grades.filter((g) => g.section).map((g) => ({ ...g.section!, grade: g.grade, count: g.chapters.length }));
+}
+
+/** "Grade 10", or a section's name ("Grammar"). */
+export function gradeName(s: Pick<SubjectSummary, "grades">, grade: number) {
+  const section = s.grades.find((g) => g.grade === grade)?.section;
+  return section ? section.name : `Grade ${grade}`;
+}
+
+/** "Grade 10 · Chapter 3", or "Grammar · Topic 3" in a section. */
+export function chapterLabel(s: Pick<SubjectSummary, "grades">, c: { grade: number; number: number }, short = false) {
+  const section = s.grades.find((g) => g.grade === c.grade)?.section;
+  if (section) return `${section.name} · ${section.unit} ${c.number}`;
+  return `Grade ${c.grade} · ${short ? "Ch" : "Chapter"} ${c.number}`;
 }
 
 /** Does this chapter have past-paper questions? (English-medium History has none yet.) */

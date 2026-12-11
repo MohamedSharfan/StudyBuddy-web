@@ -5,7 +5,7 @@ import { MathsPaperVault } from "@/components/MathsPaperVault";
 import { SciencePapers } from "@/components/SciencePapers";
 import { Markdown } from "@/components/Markdown";
 import { redirect } from "next/navigation";
-import { chapterHref, formulaNames, getChapterSummary, hasPastPapers } from "@/lib/catalog";
+import { chapterHref, chapterLabel, formulaNames, getChapterSummary, hasPastPapers } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
 
@@ -43,7 +43,7 @@ export default async function PastPapersPage({ params }: { params: ChapterParams
         <div className="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
           <div className="glass p-5 sm:p-6">
             <h2 className="display text-xl font-bold">
-              O/L {subject.name} Grade {c.grade} Chapter {c.number} past-paper questions
+              O/L {subject.name} {chapterLabel(subject, c)} past-paper questions
             </h2>
             <p className="text-sm text-muted mt-2">
               {subject.pastPaperNote}{" "}
@@ -79,7 +79,7 @@ export default async function PastPapersPage({ params }: { params: ChapterParams
       <div className="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
         <div className="glass p-5 sm:p-6">
           <h2 className="display text-xl font-bold">
-            O/L {subject.name} Grade {c.grade} Chapter {c.number} past-paper questions
+            O/L {subject.name} {chapterLabel(subject, c)} past-paper questions
           </h2>
           <p className="text-sm text-muted mt-2">
             {subject.pastPaperNote} Score 80% in the MCQ practice to complete this step.

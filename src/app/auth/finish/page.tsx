@@ -18,7 +18,7 @@ export default function AuthFinish() {
     const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/home";
     const reset = next.startsWith("/reset-password");
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const fail = (why: string) => go(`/login?error=${why}${reset ? "&mode=forgot" : ""}`);
+    const fail = (why: string) => go(`/login/admin?error=${why}${reset ? "&mode=forgot" : ""}`);
 
     const problem = `${hash.get("error_code") ?? ""} ${hash.get("error_description") ?? ""} ${hash.get("error") ?? ""}`.toLowerCase().trim();
     if (problem) return fail(problem.includes("expired") || problem.includes("invalid") ? "link_expired" : "failed");

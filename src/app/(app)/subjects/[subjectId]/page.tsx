@@ -1,13 +1,13 @@
 import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronRight, Images, Lock, MapPinned, Sigma } from "lucide-react";
+import { ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
 import { ProgressRing } from "@/components/ui/ProgressRing";
-import { formulaNames, getSubject, subjectTotals, subjectVersions } from "@/lib/catalog";
+import { formulaNames, getSubject, gradeName, schoolGrades, subjectSections, subjectTotals, subjectVersions } from "@/lib/catalog";
 import { OfferButton } from "@/components/premium/PremiumProvider";
 import { MEDIUMS } from "@/lib/config";
 import { examPhase, isExamSubject } from "@/lib/exam-wishes";
@@ -52,6 +52,10 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   const prog = subjectProgress(subject, done);
   const totals = subjectTotals(subject.id);
   const gradeDone = items.filter((i) => i.state === "done").length;
+  // Tamil: Grammar and Writing cover both grades and are listed after the grades.
+  const sections = subjectSections(subject);
+  const section = sections.find((x) => x.grade === grade);
+  const unit = section ? `${section.unit.toLowerCase()}s` : "chapters";
 
   // The same subject in the other medium(s), for the Tamil / English switch.
   const versions = subjectVersions(subject);
@@ -70,13 +74,15 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">
-              {subject.level} · Grade 10 &amp; 11 · {subject.medium} medium
+              {subject.level} · Grade 10 &amp; 11 · {subject.oneMedium ? `In ${subject.medium} · for all mediums` : `${subject.medium} medium`}
             </p>
             <h1 className="display text-3xl font-bold mt-1">
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
           </div>
-          {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out. */}
+          {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out.
+              Tamil (the language) is taught only in Tamil, to every medium's students, so it has none. */}
+          {!subject.oneMedium && (
           <div className="grid grid-cols-2 w-full sm:w-auto rounded-xl border border-line p-1" role="group" aria-label="Medium">
             {MEDIUMS.map((m) => {
               const v = versions.find((x) => x.medium === m.name);
@@ -100,10 +106,11 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
               );
             })}
           </div>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-2 mt-5" role="tablist" aria-label="Grade">
-          {grades.map((g) => (
+          {schoolGrades(subject).map((g) => (
             <Link
               key={g}
               href={`/subjects/${subject.id}?grade=${g}`}
@@ -114,7 +121,35 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
               Grade {g}
             </Link>
           ))}
+          {sections.map((x) => {
+            const I = x.id === "writing" ? PenLine : Languages;
+            return (
+              <Link
+                key={x.grade}
+                href={`/subjects/${subject.id}?grade=${x.grade}`}
+                role="tab"
+                aria-selected={x.grade === grade}
+                className={`flex items-center justify-center gap-2 text-center py-3 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "border-gold/40 text-gold hover:text-white"}`}
+              >
+                <I size={17} /> {x.nameLocal} <span className="hidden sm:inline font-semibold opacity-80">· {x.name}</span>
+              </Link>
+            );
+          })}
         </div>
+
+        {section && (
+          <div className="glass !border-gold/40 p-4 mt-4">
+            <p className="font-bold">
+              {section.nameLocal} · {section.name}
+            </p>
+            <p className="text-sm text-muted mt-1">
+              {section.id === "writing"
+                ? `${section.count} writing skills for Grade 10 & 11: essays, summaries, letters, reports and more, with past-paper questions and model answers.`
+                : `${section.count} grammar topics for Grade 10 & 11, each with notes, flashcards, a quiz and the past-paper questions on it.`}
+            </p>
+          </div>
+        )}
+
 
         <FreeOffer className="mt-4" />
 
@@ -179,13 +214,13 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         )}
 
         <p className="text-muted mt-4 mb-3 text-sm">
-          {tracked ? `${gradeDone} of ${items.length} chapters done` : `${items.length} chapters · tap a chapter to start`}
+          {tracked ? `${gradeDone} of ${items.length} ${unit} done` : `${items.length} ${unit} · tap ${section ? `a ${section.unit.toLowerCase()}` : "a chapter"} to start`}
         </p>
-        <ChapterList items={items} showProgress={tracked} />
+        <ChapterList items={items} showProgress={tracked} unit={section?.unit} />
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-24">
-        <AskTeacher context={`${subject.name} (${subject.medium} medium), Grade ${grade}`} />
+        <AskTeacher context={`${subject.name} (${subject.medium} medium), ${gradeName(subject, grade)}`} />
         {tracked && (
           <div className="glass p-5 flex items-center gap-4">
             <ProgressRing value={prog.percent} size={70}>
@@ -207,7 +242,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             <p className="text-sm text-muted mt-2">
               {access.grades
                 ? `Grade ${access.grades.join(" & ")} is unlocked. `
-                : `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade ${access.free === 1 ? "is" : "are"} free. `}
+                : `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade${sections.length ? ` and of ${sections.map((x) => x.name).join(" and ")}` : ""} ${access.free === 1 ? "is" : "are"} free. `}
               Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper with StudyBuddy Premium.
             </p>
             <OfferButton className="btn btn-gold btn-sm w-full mt-4">Unlock Premium</OfferButton>

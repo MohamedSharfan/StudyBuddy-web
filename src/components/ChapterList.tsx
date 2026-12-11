@@ -16,7 +16,7 @@ export type StarItem = {
 };
 
 /** Chapters of one grade as a simple list: number, title, step progress and lock state. */
-export function ChapterList({ items, showProgress = true }: { items: StarItem[]; showProgress?: boolean }) {
+export function ChapterList({ items, showProgress = true, unit = "Chapter" }: { items: StarItem[]; showProgress?: boolean; unit?: string }) {
   return (
     <ol className="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
       {items.map((it) => {
@@ -28,7 +28,7 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
             <Item
               href={it.href}
               className={`glass glass-hover flex items-center gap-3.5 p-3.5 ${showProgress && it.next ? "!border-gold/60" : ""}`}
-              aria-label={`Chapter ${c.number}: ${c.title}${locked ? " (locked)" : ""}`}
+              aria-label={`${unit} ${c.number}: ${c.title}${locked ? " (locked)" : ""}`}
             >
               <span
                 className={`grid place-items-center w-10 h-10 rounded-xl flex-none font-bold ${
@@ -39,7 +39,7 @@ export function ChapterList({ items, showProgress = true }: { items: StarItem[];
               </span>
               <span className="flex-1 min-w-0">
                 <span className="flex items-center gap-2 text-xs text-muted">
-                  Chapter {c.number}
+                  {unit} {c.number}
                   {it.free && <span className="text-gold font-semibold">Free</span>}
                   {locked && <span className="text-gold font-semibold">Premium</span>}
                   {showProgress && it.next && <span className="text-gold font-semibold">Up next</span>}

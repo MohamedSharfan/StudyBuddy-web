@@ -13,13 +13,15 @@ export type SiteSettings = {
   freeChapters: Record<string, number>;
   /** Sign-in options. `phone`: sign in with a mobile number and an SMS code (needs an SMS provider in Supabase). */
   auth: { phone: boolean };
-  /** AI Panda: who can use it ('off', 'admins' while testing, 'students' for everyone signed in) and how close
-   *  the notes must be (cosine similarity, 0–1) before Panda answers from them alone without searching the web. */
+  /** AI Panda: who can use it ('off', 'admins' while testing, 'beta' for admins and chosen students, 'students' for
+   *  everyone signed in), how close
+   *  the notes must be (cosine similarity, 0–1) before Panda answers from them alone without searching the web,
+   *  and the daily limits (0 means no limit): questions per student, and AI answers across the whole site. */
   panda: PandaSettings;
 };
 
-export type PandaAudience = "off" | "admins" | "students";
-export type PandaSettings = { audience: PandaAudience; minSimilarity: number };
+export type PandaAudience = "off" | "admins" | "beta" | "students";
+export type PandaSettings = { audience: PandaAudience; minSimilarity: number; studentDailyLimit: number; siteDailyLimit: number };
 
 export const SETTINGS_TAG = "site-settings";
 
@@ -29,7 +31,7 @@ const DEFAULTS: SiteSettings = {
   premium: DEFAULT_PACKAGE,
   freeChapters: {},
   auth: { phone: false },
-  panda: { audience: "admins", minSimilarity: 0.68 },
+  panda: { audience: "admins", minSimilarity: 0.68, studentDailyLimit: 30, siteDailyLimit: 500 },
 };
 
 /** A column the database doesn't have yet (an older schema): not a failure. */

@@ -1,4 +1,5 @@
 import "server-only";
+import { LruCache } from "./cache";
 
 /**
  * Free AI providers for Panda, all called over plain HTTPS:
@@ -60,13 +61,13 @@ export class ProviderError extends Error {
   }
 }
 
-async function send(ref: ModelRef, body: object, signal?: AbortSignal) {
+async function send(ref: ModelRef, body: object, signal?: AbortSignal, timeoutMs = 60_000) {
   const ep = ENDPOINTS[ref.provider];
   return fetch(ep.url, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${ep.key()}` },
     body: JSON.stringify({ model: ref.model, ...body }),
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60_000)]) : AbortSignal.timeout(60_000),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
   });
 }
 
@@ -74,18 +75,21 @@ async function send(ref: ModelRef, body: object, signal?: AbortSignal) {
  * Calls one model. Optional extras (short reasoning, JSON mode) are sent first; a model that refuses them
  * with a 400 is asked again without them, so a provider changing what it supports doesn't break Panda.
  */
-async function post(ref: ModelRef, body: Record<string, unknown>, extras: Record<string, unknown>, signal?: AbortSignal) {
-  let res = await send(ref, { ...body, ...extras }, signal);
-  if (res.status === 400 && Object.keys(extras).length) res = await send(ref, body, signal);
+async function post(ref: ModelRef, body: Record<string, unknown>, extras: Record<string, unknown>, signal?: AbortSignal, timeoutMs?: number) {
+  let res = await send(ref, { ...body, ...extras }, signal, timeoutMs);
+  if (res.status === 400 && Object.keys(extras).length) res = await send(ref, body, signal, timeoutMs);
   if (!res.ok) throw new ProviderError(`${ref.provider} ${ref.model}: ${res.status} ${(await res.text()).slice(0, 300)}`, res.status);
   return res;
 }
 
-/** One JSON answer from the first model in the chain that works. */
-export async function chatJson<T>(chain: ModelRef[], messages: ChatMessage[]): Promise<{ data: T; ref: ModelRef } | null> {
+/**
+ * One JSON answer from the first model in the chain that works. Each model gets `timeoutMs` (these are small,
+ * quick jobs: a slow provider is skipped rather than keeping the student waiting).
+ */
+export async function chatJson<T>(chain: ModelRef[], messages: ChatMessage[], timeoutMs = 9_000): Promise<{ data: T; ref: ModelRef } | null> {
   for (const ref of chain) {
     try {
-      const res = await post(ref, { messages, temperature: 0 }, { reasoning_effort: "low", response_format: { type: "json_object" } });
+      const res = await post(ref, { messages, temperature: 0 }, { reasoning_effort: "low", response_format: { type: "json_object" } }, undefined, timeoutMs);
       const json = await res.json();
       const text: string = json.choices?.[0]?.message?.content ?? "";
       const match = text.match(/\{[\s\S]*\}/);
@@ -143,24 +147,37 @@ function normalize(v: number[]) {
   return v.map((x) => x / n);
 }
 
+/**
+ * Query embeddings are the same every time for the same text and model, so they are kept in memory (per server
+ * instance) and a repeated question costs no Gemini call.
+ */
+const embedCache = new LruCache<number[]>(800);
+
 /** Query embeddings (one per text). Returns null when Gemini can't be reached, so search falls back to keywords. */
 export async function embedQueries(texts: string[]): Promise<number[][] | null> {
   if (!GEMINI_KEY() || !texts.length) return null;
+  const key = (t: string) => `${EMBED_MODEL}:${EMBED_DIMS}:${t}`;
+  const cached = texts.map((t) => embedCache.get(key(t)));
+  if (cached.every(Boolean)) return cached as number[][];
+  const missing = texts.filter((_, i) => !cached[i]);
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:batchEmbedContents`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY() },
       body: JSON.stringify({
-        requests: texts.map((t) => ({ model: `models/${EMBED_MODEL}`, content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: EMBED_DIMS })),
+        requests: missing.map((t) => ({ model: `models/${EMBED_MODEL}`, content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: EMBED_DIMS })),
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(7_000),
     });
     if (!res.ok) {
       console.warn("panda embed:", res.status, (await res.text()).slice(0, 200));
       return null;
     }
     const json = (await res.json()) as { embeddings: { values: number[] }[] };
-    return json.embeddings.map((e) => normalize(e.values));
+    const fresh = json.embeddings.map((e) => normalize(e.values));
+    missing.forEach((t, i) => embedCache.set(key(t), fresh[i]));
+    let next = 0;
+    return cached.map((v) => v ?? fresh[next++]);
   } catch (e) {
     console.warn("panda embed:", (e as Error).message);
     return null;
@@ -210,4 +227,43 @@ export async function transcribe(audio: Blob, filename: string, prompt: string, 
   if (!res.ok) throw new ProviderError(`Whisper ${res.status}: ${(await res.text()).slice(0, 200)}`, res.status);
   const json = (await res.json()) as { text?: string };
   return (json.text ?? "").trim();
+}
+
+/** Reads photos of questions (Gemini sees images; Groq's models used here don't). */
+export const visionModel = (): ModelRef | null =>
+  GEMINI_KEY() ? { provider: "gemini", model: process.env.PANDA_VISION_MODEL || "gemini-flash-latest" } : null;
+
+const READ_PHOTO_PROMPT = `This is a photo a Sri Lankan O/L student took of a question from a textbook, past paper, worksheet or their notebook.
+Copy the question as text, exactly as written, in its own language (Tamil or English): numbering, every MCQ option, numbers and units.
+Write maths with Unicode symbols (× ÷ − ± ≤ ≥ ° √ π ² ³ ∠ △), fractions as a/b, never LaTeX.
+If a diagram or table is needed to answer, describe what it shows in one short line in square brackets, with its labels and values.
+If there are several questions, copy them all. Don't answer the question and don't add anything else.
+If the photo has no readable school question, reply with exactly: NONE`;
+
+/** The question in a photo, as text (null: no readable question). */
+export async function readPhoto(dataUrl: string): Promise<{ text: string | null; ref: ModelRef }> {
+  const ref = visionModel();
+  if (!ref) throw new ProviderError("Photos aren't set up (GEMINI_API_KEY).", 503);
+  const res = await post(
+    ref,
+    {
+      temperature: 0,
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: READ_PHOTO_PROMPT },
+            { type: "image_url", image_url: { url: dataUrl } },
+          ],
+        },
+      ],
+    },
+    { reasoning_effort: "low" },
+    undefined,
+    30_000,
+  );
+  if (!res.ok) throw new ProviderError(`${ref.provider} ${res.status}: ${(await res.text()).slice(0, 200)}`, res.status);
+  const json = await res.json();
+  const text = String(json.choices?.[0]?.message?.content ?? "").trim();
+  return { text: !text || /^NONE\.?$/i.test(text) ? null : text.slice(0, 2000), ref };
 }

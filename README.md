@@ -1,6 +1,6 @@
 # StudyBuddy Web
 
-The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums). More O/L subjects and the A/L streams come next.
+The website for **StudyBuddy** (Your virtual learning partner). It's the web version of the StudyBuddy app for Sri Lankan O/L and A/L students. Live subjects: **O/L Islam** and **O/L History** (Grade 10 & 11, **Tamil** and **English** mediums), **O/L Mathematics** (Grade 10 & 11, **Tamil** and **English** mediums) **O/L Science** (Grade 10 & 11, **Tamil** and **English** mediums) and **O/L Tamil** (language and literature, Grade 10 & 11, with Grammar and Writing: a common subject for **Tamil** and **English** medium students, taught in Tamil). More O/L subjects and the A/L streams come next.
 
 - At sign-up, students only choose **O/L or A/L** (no grade or medium question; the medium they picked on the start screen is kept). Until A/L lessons launch (`AL_ENABLED` in `src/lib/config.ts`), A/L students use every O/L lesson and see a short "A/L lessons are on the way" note. When A/L is switched on, A/L students also pick their **stream**.
 - **62 chapters**, each with four steps: **Notes** → **Flashcards** → **Quiz** → **Past papers** (2016–2025)
@@ -11,7 +11,7 @@ The website for **StudyBuddy** (Your virtual learning partner). It's the web ver
 - Leaderboard for each level, with province and grade filters (off with ranks for now), public profiles, study-friend connections
 - **Admin panel**: students, search, **StudyBuddy Premium** management, unlock/lock subjects, **reviews**, stats, settings, admins
 - **Reviews**: students give StudyBuddy a star rating and a short review in a pop-up (once per device). Approved reviews show on the website as "StudyBuddy learner" reviews
-- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics and Science unlock with Premium, paid on WhatsApp and activated by an admin
+- **StudyBuddy Premium** (switched on by an admin): the first 3 chapters of each grade are free (Islam is free throughout); History, Mathematics, Science and Tamil unlock with Premium, paid on WhatsApp and activated by an admin
 
 Built with Next.js 15 (App Router), Tailwind CSS 4 and Supabase (Postgres, Auth and RLS).
 
@@ -22,10 +22,10 @@ One switch decides how the website works: **Admin → Settings → Premium packa
 | | Premium **off** (free mode) | Premium **on** |
 |---|---|---|
 | Chapters | Every chapter is open | The free chapters of each grade (3 by default; Islam all) are open. The rest show a lock and the Premium offer |
-| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Sign in with Google or email. Signed-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
+| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Log in with name, mobile number and PIN. Logged-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
 | Banner | "Enjoy 100% FREE access…" (`FREE_OFFER` in [`src/lib/config.ts`](src/lib/config.ts)) | "Exams Are Almost Here!" Premium banner |
 
-Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login` and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
+Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login/admin` (email or Google) and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
 
 ---
 
@@ -49,6 +49,10 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 14. [`20261207000014_analytics_cleanup.sql`](supabase/migrations/20261207000014_analytics_cleanup.sql): clears old visitor statistics by itself (page views after 120 days, visits after 400 days) so the free 500 MB database never fills up. Safe to run while students are online: it only adds a function
 15. [`20261207000015_fewer_requests.sql`](supabase/migrations/20261207000015_fewer_requests.sql): reads the signed-in student in one database request instead of five, and lets later pages of a visit be counted without a Vercel function call. Safe to run while students are online: it only adds two functions. Until it runs, the website works as before
 16. [`20261209000016_science_tamil.sql`](supabase/migrations/20261209000016_science_tamil.sql): adds O/L Science (Tamil medium) with the same free chapters as Science (English medium), adds it to the Premium package, and gives it to students whose Premium is active now (same end date). Safe to run while students are online: it only adds and updates a few rows
+17. [`20261210000017_panda_rag.sql`](supabase/migrations/20261210000017_panda_rag.sql): the AI Panda's search index (see [AI Panda](#ai-panda))
+18. [`20261210000018_tamil.sql`](supabase/migrations/20261210000018_tamil.sql): adds O/L Tamil (Grade 10 and 11 with 18 chapters each, Grammar with 33 topics and Writing with 16 skills; the first 3 of each are free), adds it to the Premium package, gives it to students whose Premium is active now (same end date), and lets a Grade 10 or 11 unlock open Grammar and Writing. Safe to run while students are online: it only adds and updates a few rows and replaces one function. Run it before Tamil goes live, or Tamil progress isn't saved
+19. [`20261210000019_panda_limits.sql`](supabase/migrations/20261210000019_panda_limits.sql): an index that keeps AI Panda's per-student question limits fast. Safe to run while students are online: it only adds one index. Until it runs, the limits still work, only slower
+20. [`20261211000020_phone_pin_login.sql`](supabase/migrations/20261211000020_phone_pin_login.sql): students log in with their name, mobile number and a 4-digit PIN (see [Student login](#student-login-name-mobile-number-and-pin)). **Run it, and set `SUPABASE_SERVICE_ROLE_KEY` in Vercel, before this version goes live**, or students can't log in. Safe to run while students are online: it only adds a table, an index and two admin functions
 
 All files are safe to run more than once.
 
@@ -69,7 +73,26 @@ After that you can add more admins from **Admin → Settings**.
 
 ## 2. Turn on sign-in
 
-In Supabase → **Authentication**:
+### Student login: name, mobile number and PIN
+
+Most O/L students have no email, so `/login` asks only for:
+
+- **Create account:** their name, a mobile number (`07X XXX XXXX`, a parent's number is fine) and a 4-digit PIN, typed twice.
+- **Log in:** the mobile number, the same name and the PIN. Brothers and sisters can share one number: the name tells their accounts apart. Names are matched without caring about capitals, extra spaces or dots.
+
+How it works:
+
+- The website's server creates the Supabase account with the service-role key, with a made-up email (`…@students.studybuddy.com.lk`) because Supabase needs one. No email is ever sent, and the made-up email is never shown. The number is saved as the student's mobile number (`student_private.phone`) and the name as their profile name, so changing either on the profile changes what they log in with.
+- Only a scrypt hash of the PIN is kept, in `phone_logins`, which only the server can read.
+- After 5 wrong PINs in a row the account waits 15 minutes (after 10: 1 hour, after 15: 24 hours). **Forgot your PIN?** opens WhatsApp to the tutor. Press **Reset PIN** on the student's page (**Admin → Students → the student**): they choose a new PIN at their next login, and any wait is cleared.
+- **Older Google or email accounts** keep their progress: a student whose profile has a mobile number logs in with that number and their profile name, and the PIN they type the first time becomes their PIN. (Until then, anyone who knows both could set it, so reset the PIN if a student says someone else got in.)
+- Admin accounts can't log in with a PIN.
+
+Needs migration 20 and `SUPABASE_SERVICE_ROLE_KEY` (see [Environment variables](#3-environment-variables)). Without them the login page says that logging in isn't working and to message the tutor.
+
+### Admin sign-in (email or Google)
+
+Admins sign in at **`/login/admin`** (opening `/admin` while signed out goes there). It is not linked from the student pages. In Supabase → **Authentication**:
 
 1. **Providers → Google**: enable it and paste your Google OAuth client ID and secret. You can reuse the Web client from the app.
 2. **Providers → Email**: enabled by default (email + password).
@@ -77,23 +100,7 @@ In Supabase → **Authentication**:
    - Site URL: your live domain, e.g. `https://studybuddy.lk`
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR_DOMAIN/auth/callback`
 
-**Email accounts.** When **Confirm email** is on (Providers → Email), a new student gets a confirmation email; the sign-in page tells them to check their spam folder and has a **Send the email again** button. Opening the link signs them in (or, if they open it in another browser or the email app, tells them their email is confirmed and to sign in). **Forgot password?** on the sign-in page emails a reset link that opens `/reset-password`, where they choose a new password. Old or already used links explain what happened and offer a new one. Supabase waits 60 seconds between emails to the same address, and its built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
-
-### Sign in with a mobile number (SMS code)
-
-*Not used for now: the tick stays off, so the sign-in page shows only Google and email.*
-
-Many O/L students have no email, so they can sign up and sign in with their mobile number instead. They type
-`07X XXX XXXX`, get a 6-digit code by SMS and type it in. The first code creates the account, and later codes
-sign them back in. The number is filled in for them on the "About you" step.
-
-1. Supabase → **Authentication → Sign In / Providers → Phone**: turn it on, choose an SMS provider (Twilio,
-   MessageBird, Vonage or Textlocal) and paste its keys. Each SMS costs money on the provider's side. Check that
-   the provider can send to Sri Lankan (+94) numbers. While you test, you can add test numbers with a fixed code there.
-2. Website **Admin → Settings → Premium**: tick **Sign in with a mobile number** and save.
-
-Until both are done the sign-in page only shows Google and email. Turn the tick off again if SMS stops working.
-Supabase makes a student wait 60 seconds before it sends another code to the same number.
+**Forgot password?** on `/login/admin` emails a reset link that opens `/reset-password`. Supabase's built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
 
 ## 3. Environment variables
 
@@ -104,7 +111,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page (the anon / publishable key) |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally, your domain in production |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only, used by AI Panda |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only. **Needed for student login** (name, number and PIN) and AI Panda |
 | `GEMINI_API_KEY` | AI Panda. Free key from Google AI Studio (aistudio.google.com → Get API key) |
 | `GROQ_API_KEY` | AI Panda. Free key from console.groq.com → API Keys |
 | `TAVILY_API_KEY` | AI Panda web search. Free key from app.tavily.com (1,000 searches a month) |
@@ -229,6 +236,23 @@ The past papers are © Department of Examinations, Sri Lanka. Check you have per
 
 To update: replace the JSON files and the images in `public/science/` (Tamil: `public/science/ta/`), then `npm run content`.
 
+### Tamil (language and literature)
+
+`content/tamil-ol/json/` holds the StudyBuddy Tamil package: 20 JSON files (`01_Tamil_Grammar_Notes.json` … `20_Tamil_Writing_Practice_and_Past_Papers.json`), all with the same record schema (`note`, `flashcard`, `quiz_question`, `past_paper_question`, `writing_guidance`, `writing_practice`, `summary_exercise`). `readTamilGrade()` in `scripts/build-content.mjs` turns them into ordinary chapters (Notes, Flashcards, Quiz, Past papers tabs):
+
+| Listed as | Chapters | From |
+|---|---|---|
+| Grade 10 | 1–9 textbook lessons (`G10-CH01`…), 10–18 literature lessons (`LIT01`–`LIT09`) | files 13–15, 05–08 |
+| Grade 11 | 1–9 textbook lessons (`G11-CH01`…), 10–18 literature lessons (`LIT10`–`LIT18`) | files 16–18, 09–12 |
+| Grammar (grade 20) | 33 topics `GR01`–`GR33`, for both grades | files 01–04 |
+| Writing (grade 21) | 16 skills `WS01`–`WS16`, for both grades | files 19–20 |
+
+Grammar and Writing are stored as grades 20 and 21 so they reuse every chapter page, lock and progress rule; the pages show their names ("Grammar · Topic 3"), never "Grade 20". An unlock of Grade 10 or 11 opens them too. Each lesson's past papers are the questions its `related_past_paper_ids` lists (Paper I MCQs in the MCQ practice, everything else under Structured). Short-answer and descriptive quiz items, and the writing practice tasks, are added to the end of the notes with their model answers. The essay bank in file 19 holds the same model answers as the past-paper essays, so it isn't shown twice. Tamil is a common subject: Tamil- and English-medium students both take it, but it is taught only in Tamil. So it is listed for every medium and its page has no medium switch (`oneMedium`). Its icon is `public/subjects/tamil.png`.
+
+Answers say where they come from: only 2022 has the official marking scheme; the others are labelled "StudyBuddy Suggested Answer". 2020 and 2021 aren't in the package, and 2024 Paper III Q1 (i)–(vi) couldn't be read. The past papers are © Department of Examinations, Sri Lanka.
+
+To update: replace the JSON files, then `npm run content`. The old markdown files in `content/tamil-ol/` aren't used.
+
 ### History pictures (picture questions)
 
 O/L History Part II, Q1 (b) shows two pictures with four short questions each. The site has a **Picture questions** section for both mediums: every past-paper picture 2016–2025 with answers, and every textbook picture (except maps, which have the interactive map) with the facts to remember, a gallery and a "name the picture" test. The same pictures also appear inside the History notes.
@@ -265,7 +289,7 @@ Tip: to see WhatsApp or Facebook shares in "Where visitors come from", share lin
 
 **Switching it on** (once): run migration 9, then in **Admin → Settings**:
 
-1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
+1. **Premium package**: set **Access until** (the last day of the exams), check the price (Rs. 500), the subjects (each medium is ticked separately: History, Mathematics and Science in Tamil and English, plus Tamil), the grades and the free chapters per subject (Islam: "Whole subject free"). Optional: offer start and end dates.
 2. **Bank details** (run migration 12 first): bank, account name, account number and branch. Only admins can see them. They fill in the payment message you copy on the Premium pages.
 3. **Contact**: the official WhatsApp number students message (empty: the tutor's number).
 4. Tick **Premium on** and save. Locks, sign-in and the Premium banner appear straight away.
@@ -275,7 +299,7 @@ In Supabase → Authentication, enable **Google** and add the redirect URLs (sec
 **How a student gets Premium**
 
 1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
-2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
+2. They log in, or create an account with their name, mobile number (a parent's number is fine) and a 4-digit PIN.
 3. **Message the tutor on WhatsApp** opens a ready-made message with their name, mobile number and email. There are no codes to copy, and opening WhatsApp unlocks nothing.
 4. You send the payment details on WhatsApp: press **Copy** on the payment message (on **Admin → Premium** and on each student's Premium page). It has the price, subjects, access date and your bank details from Settings. Students never see the bank details on the website.
 5. When they have paid, open **Admin → Premium** (students who asked are at the top, and on the Overview), search their name, mobile number or email and press **Unlock**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the "unlocked" message from the same page with one tap.
@@ -316,11 +340,10 @@ Measured on the same pages (signed in): a notes page went from 58 ms to 16 ms of
 
 Check these in the dashboards before a busy day:
 
-1. **Supabase → Authentication → Emails → SMTP Settings.** If **Confirm email** is on, add your own SMTP server (for example Brevo or Resend, both have free plans). Supabase's built-in email service only sends a few emails an hour, so most of a big group signing up at once would never get their confirmation email. Students who use **Continue with Google** need no email.
-2. **Supabase → Authentication → Rate Limits.** Sign-ups and sign-ins are limited per IP address. Students in one school or on one Wi-Fi share an address, so raise these if a whole class signs up together.
-3. **Supabase → Reports / Database size.** It should stay well under 500 MB.
-4. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
-5. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
+1. **Vercel → Settings → Environment Variables.** `SUPABASE_SERVICE_ROLE_KEY` must be set, or students can't log in or create accounts.
+2. **Supabase → Reports / Database size.** It should stay well under 500 MB.
+3. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
+4. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
 
 ## AI Panda
 
@@ -328,10 +351,33 @@ AI Panda is the study assistant behind the round Panda button at the bottom righ
 
 How a question is answered (`src/app/api/panda/route.ts`):
 
-1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு).
-2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. Students only get chunks from chapters they can open.
-3. **Notes first, web second.** If the best note matches at least the level set in **Admin → AI Panda** (default 0.68), Panda answers from the notes only. Otherwise it also searches the web with Tavily. There is no cap on how often it searches beyond Tavily's free 1,000 a month.
-4. **Answer.** Gemini writes the answer with numbered sources. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` for admins.
+0. **Reuse.** If the same first question was answered well from the notes in the last 7 days (no error, no 👎), with the same lesson open, that answer is sent again with no AI calls. The same question in other words is caught after step 1, by its clear English form and reply language, saving the search and the answer. Requests for practice questions are never reused, and "Try again" always writes a new answer.
+1. **Understand.** A fast model rewrites the question into a stand-alone question and search phrases in English and Tamil (so "photosynthesis na enna" finds the Tamil notes on ஒளித்தொகுப்பு), and says which subject it is about.
+2. **Search the notes.** `panda_search()` in Supabase combines meaning search (pgvector, Gemini embeddings) with word search, and favours the chapter the student has open. The results are re-ranked for the question: the subject it is about, notes in the student's medium, lesson notes for "explain" and past papers for "give me questions". Students only get chunks from chapters they can open; if the best match is in a chapter they haven't unlocked, Panda teaches the idea itself and links that chapter (🔒).
+3. **Check the notes (corrective RAG).** If the best note clearly matches (similarity 0.80 or more, in the right subject), Panda uses the notes close to it. Otherwise a fast model reads the top notes, keeps only the ones that answer the question and says whether they are enough. If not, Panda also searches the web with Tavily.
+4. **Answer.** Gemini writes the answer. If Gemini is busy or out of free quota, Groq answers instead. Every question is logged in `panda_logs` with how long each step took.
+
+While Panda works, the reply shows what it is doing ("Reading your question…", "Looking in your notes…", "Checking the notes…", "Searching the web…", "Writing the answer…"), so students aren't left looking at a blank reply.
+
+Limits (admins have none; days start at midnight Sri Lanka time):
+- **Per student:** 40 questions an hour (`PANDA_HOURLY_LIMIT`) and a daily limit set in **Admin → AI Panda** (30 to start). Students see how many questions they have left once 5 or fewer remain.
+- **Whole site:** a daily limit on AI answers, also in **Admin → AI Panda** (500 to start), so the free AI quota doesn't run out in the middle of the day. When it's reached, students get a friendly "Panda is resting, back after midnight" message. Reused answers don't count. The Admin → AI Panda page shows today's count.
+- Set either daily limit to 0 for no limit.
+
+Query embeddings and question understanding are cached in memory, so repeated questions cost fewer free calls.
+
+**For students:**
+- **Lesson starters.** Opened on a lesson page, Panda offers questions about that lesson (main ideas, quiz me, past-paper questions, key terms), and the server tells Panda which lesson "this chapter" means.
+- **Hint first.** When a student asks Panda to solve one exercise for them, Panda names the method, does the first step and asks them to try the next one. "Show me the full working" gives the whole answer.
+- **Quiz me.** One question at a time (past-paper questions where there are some), each answer marked ✅ / 🟡 / ❌ with a short reason, and a score after 5.
+- **Topics to revise.** Each quiz answer Panda marks is saved in `panda_logs` with its lesson. When Panda opens on an empty chat, it lists up to 3 lessons from the last 30 days where the student got more quiz answers wrong than right, with a link to the notes and a "Quiz me again" button (`src/lib/panda/progress.ts`). Quizzes give no coins, so they can't be used to farm rewards.
+- **One-tap follow-ups** under the latest answer: simpler, an example, quiz me, and the other language.
+- **Photo of a question.** The camera button sends a photo (shrunk on the phone first) to Gemini, which copies the question into the message box for the student to check before sending. It counts as one question towards the daily limits.
+- **Privacy note** on Panda's welcome screen: questions, voice and photos go to Google Gemini, Groq and Tavily, so students shouldn't share personal details.
+
+**Opening Panda to students, step by step:** pick "Admins and beta students" in Admin → AI Panda, add a few student codes, read their questions and 👍 / 👎 on the same page for a week or two, then pick "Every signed-in student".
+
+**Checking the search.** **Admin → AI Panda → Search check** runs about 70 known questions (English, Tamil, Thanglish, across every subject, in `src/lib/panda/eval.ts`, one language at a time) through the search and shows how often the right chapter comes first, in the top 3 and top 5, per language. Run it after re-building the index, and add any question Panda got wrong to the list.
 
 Voice: the mic records the question and Groq Whisper turns it into text the student can fix before sending. Answers can be read aloud with the browser's own voice (free, works offline on most phones).
 
@@ -339,8 +385,8 @@ Voice: the mic records the question and Groq Whisper turns it into text the stud
 
 1. Run `supabase/migrations/20261210000017_panda_rag.sql` in the Supabase SQL editor.
 2. Add `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and `TAVILY_API_KEY` to `.env.local` and to Vercel (Settings → Environment Variables), then redeploy.
-3. Build the notes index from your computer: `npm run panda:index`. It splits every chapter into about 12,000 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini.
-4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, every student, or nobody) and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
+3. Build the notes index from your computer: `npm run panda:index`. It rebuilds the content first, then splits every chapter into about 14,500 chunks and embeds them with Gemini's free tier. The free tier is slow, so the first run can take a few hours; if it stops, run it again and it continues where it left off. After you change content, run it again: only changed chunks are embedded. `npm run panda:index -- --dry-run` shows the chunks without calling Gemini. Each run prints how many chunks of each subject are already indexed.
+4. **Admin → AI Panda** shows whether everything is set up, lets you choose who can use Panda (admins only while testing, admins and a list of beta students, every student, or nobody) and the daily limits, and lists recent questions with how Panda read them, which sources it used and whether it needed the web.
 
 All the services have free plans with daily or monthly limits. If they run out, Panda says so instead of failing silently.
 

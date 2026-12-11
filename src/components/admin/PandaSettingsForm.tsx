@@ -6,7 +6,7 @@ import { adminSavePandaSettings, type FormState } from "@/app/actions";
 import type { PandaSettings } from "@/lib/settings";
 import { useAdminRefresh } from "./useAdminRefresh";
 
-export function PandaSettingsForm({ panda }: { panda: PandaSettings }) {
+export function PandaSettingsForm({ panda, betaCodes }: { panda: PandaSettings; betaCodes: string[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(adminSavePandaSettings, {});
   const refresh = useAdminRefresh();
   useEffect(() => {
@@ -28,6 +28,7 @@ export function PandaSettingsForm({ panda }: { panda: PandaSettings }) {
             </label>
             <select id="panda-audience" name="audience" defaultValue={panda.audience} className="a-input">
               <option value="admins">Admins only (testing)</option>
+              <option value="beta">Admins and beta students (listed below)</option>
               <option value="students">Every signed-in student</option>
               <option value="off">Nobody (switched off)</option>
             </select>
@@ -39,7 +40,41 @@ export function PandaSettingsForm({ panda }: { panda: PandaSettings }) {
             </label>
             <input id="panda-min" name="minSimilarity" type="number" step="0.01" min="0.3" max="0.95" defaultValue={panda.minSimilarity} className="a-input" />
             <p className="a-help">
-              If the best note matches at least this well, Panda answers from our notes only. Below it, Panda also searches the web. Check “Best match” in the log below to tune it.
+              Panda trusts the notes when the best one matches 0.80 or better. Below that, a quick AI check picks the notes that really answer the question and decides whether the web is needed; this number is only used when that check isn&apos;t available.
+            </p>
+          </div>
+          <div className="sm:col-span-2">
+            <label className="a-label" htmlFor="panda-beta">
+              Beta students
+            </label>
+            <textarea
+              id="panda-beta"
+              name="betaCodes"
+              rows={2}
+              defaultValue={betaCodes.join(", ")}
+              placeholder="SB-7K3QXM, SB-P2LH9D"
+              className="a-input font-mono"
+            />
+            <p className="a-help">
+              Student codes (from their profile), separated by commas or spaces. Used when &ldquo;Admins and beta students&rdquo; is picked: try Panda with a small group and read their 👍 / 👎 below before opening it to everyone. Only admins can see this list.
+            </p>
+          </div>
+          <div>
+            <label className="a-label" htmlFor="panda-student-day">
+              Questions per student a day
+            </label>
+            <input id="panda-student-day" name="studentDailyLimit" type="number" step="1" min="0" max="1000" defaultValue={panda.studentDailyLimit} className="a-input" />
+            <p className="a-help">
+              Resets at midnight Sri Lanka time. Students see how many they have left once 5 or fewer remain. 0 means no daily limit (the limit of 40 an hour still applies). Admins have no limit.
+            </p>
+          </div>
+          <div>
+            <label className="a-label" htmlFor="panda-site-day">
+              AI answers a day, whole site
+            </label>
+            <input id="panda-site-day" name="siteDailyLimit" type="number" step="1" min="0" max="1000000" defaultValue={panda.siteDailyLimit} className="a-input" />
+            <p className="a-help">
+              Keeps the free AI quota from running out mid-day. When it is reached, students get a friendly &ldquo;Panda is resting, back after midnight&rdquo; message; admins can still ask. Reused answers don&apos;t count. 0 means no limit.
             </p>
           </div>
         </div>

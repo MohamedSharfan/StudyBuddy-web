@@ -65,7 +65,6 @@ export const AL_STREAMS: { id: string; name: string; subjects: UpcomingSubject[]
 /** O/L subjects that are not live yet. */
 export const OL_UPCOMING: UpcomingSubject[] = [
   { name: "English", icon: "book-a" },
-  { name: "Tamil", icon: "languages" },
 ];
 
 export function isLevel(v: unknown): v is Level {

@@ -22,6 +22,7 @@ import {
   Target,
 } from "lucide-react";
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
+import { isNumberColumn } from "@/lib/tables";
 import { MathText } from "@/components/MathText";
 import { slugify } from "@/components/Markdown";
 
@@ -29,26 +30,27 @@ import { slugify } from "@/components/Markdown";
 export const conceptId = (title: string) => slugify(title);
 
 /** Boxes in the notes, styled like the other subjects' notes: one card style, a gold icon and a bold label. */
-const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: boolean }> = {
-  foundation_reminder: { icon: BookMarked, label: "Remember" },
-  real_life_example: { icon: Sparkles, label: "Real-life example" },
-  rule: { icon: Target, label: "Rule", strong: true },
-  tip: { icon: Lightbulb, label: "Tip" },
-  common_mistake: { icon: AlertTriangle, label: "Common mistake" },
-  exam_tip: { icon: GraduationCap, label: "Exam tip" },
-  formula: { icon: Sigma, label: "Formula", strong: true },
-  theorem: { icon: Shapes, label: "Theorem", strong: true },
-  definition: { icon: BookOpen, label: "Definition" },
-  concept: { icon: KeyRound, label: "Key concept" },
-  note: { icon: Info, label: "Important note" },
-  key_points: { icon: ListChecks, label: "Key points" },
-  summary: { icon: ListChecks, label: "Summary" },
+type Tone = "gold" | "violet" | "lilac" | "rose" | "green";
+const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: boolean; tone?: Tone }> = {
+  foundation_reminder: { icon: BookMarked, label: "Remember", tone: "gold" },
+  real_life_example: { icon: Sparkles, label: "Real-life example", tone: "green" },
+  rule: { icon: Target, label: "Rule", strong: true, tone: "gold" },
+  tip: { icon: Lightbulb, label: "Tip", tone: "green" },
+  common_mistake: { icon: AlertTriangle, label: "Common mistake", tone: "rose" },
+  exam_tip: { icon: GraduationCap, label: "Exam tip", tone: "violet" },
+  formula: { icon: Sigma, label: "Formula", strong: true, tone: "gold" },
+  theorem: { icon: Shapes, label: "Theorem", strong: true, tone: "gold" },
+  definition: { icon: BookOpen, label: "Definition", tone: "lilac" },
+  concept: { icon: KeyRound, label: "Key concept", tone: "violet" },
+  note: { icon: Info, label: "Important note", tone: "lilac" },
+  key_points: { icon: ListChecks, label: "Key points", tone: "gold" },
+  summary: { icon: ListChecks, label: "Summary", tone: "gold" },
   example: { icon: Calculator, label: "Example" },
   box: { icon: ListChecks, label: "" },
-  did_you_know: { icon: Lightbulb, label: "Did you know?" },
-  science_around_you: { icon: Earth, label: "Science around you" },
-  observe_it: { icon: Microscope, label: "Observe it" },
-  equation: { icon: FlaskConical, label: "Equation", strong: true },
+  did_you_know: { icon: Lightbulb, label: "Did you know?", tone: "green" },
+  science_around_you: { icon: Earth, label: "Science around you", tone: "green" },
+  observe_it: { icon: Microscope, label: "Observe it", tone: "green" },
+  equation: { icon: FlaskConical, label: "Equation", strong: true, tone: "gold" },
 };
 
 /**
@@ -59,7 +61,7 @@ const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: bool
 function NoteTable({ rows, head, caption }: { rows: string[][]; head?: string[]; caption?: string }) {
   return (
     <div className="table-wrap">
-      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})}>
+      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})} {...(isNumberColumn(head?.[0]) ? { "data-num": "" } : {})}>
         {caption && <caption className="m-table-caption">{caption}</caption>}
         {head && (
           <thead>
@@ -242,7 +244,7 @@ function Block({ b }: { b: MathsBlock }) {
             </summary>
             <div className="m-reveal-body">
               <p className="text-xs font-bold text-gold !m-0">Answer</p>
-              <MathText text={b.answer} block className="font-bold text-white" />
+              <MathText text={b.answer} block className="m-answer-value" />
               {b.solution && <MathText text={b.solution} block className="mt-1" />}
             </div>
           </details>
@@ -270,7 +272,7 @@ function Block({ b }: { b: MathsBlock }) {
     );
     if (b.type === "explanation" || !box) return body;
     return (
-      <div className={`m-box ${box.strong ? "m-box-rule" : ""}`}>
+      <div className={`m-box ${box.strong ? "m-box-rule" : ""} ${box.tone ? `tone-${box.tone}` : ""}`}>
         {(b.label || box.label) && <Label icon={box.icon}>{b.label || box.label}</Label>}
         {body}
       </div>
@@ -280,10 +282,10 @@ function Block({ b }: { b: MathsBlock }) {
 }
 
 /** A list box of the chapter summary. */
-function SummaryBox({ icon, label, items }: { icon: typeof Lightbulb; label: string; items: string[] }) {
+function SummaryBox({ icon, label, items, tone }: { icon: typeof Lightbulb; label: string; items: string[]; tone: Tone }) {
   if (!items.length) return null;
   return (
-    <div className="m-box">
+    <div className={`m-box tone-${tone}`}>
       <Label icon={icon}>{label}</Label>
       <List items={items} />
     </div>
@@ -299,7 +301,7 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
     <div className="prose-sb maths-notes">
       {notes.intro && <MathText text={notes.intro} block />}
       {notes.remember && (
-        <div className="m-box">
+        <div className="m-box tone-gold">
           <Label icon={BookMarked}>Remember first</Label>
           <MathText text={notes.remember} block />
         </div>
@@ -316,7 +318,8 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
         <section key={i}>
           {(i > 0 || (notes.before?.length ?? 0) > 0) && <hr />}
           <h2 id={conceptId(c.title)}>
-            {c.number ?? `${chapter}.${i + 1}`} {c.title}
+            <span className="h-num">{c.number ?? `${chapter}.${i + 1}`}</span>
+            <span>{c.title}</span>
           </h2>
           {c.blocks.map((b, k) => (
             <Block key={k} b={b} />
@@ -327,10 +330,10 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
         <section>
           <hr />
           <h2 id="chapter-summary">Chapter summary</h2>
-          <SummaryBox icon={ListChecks} label="Key points" items={notes.summary.points} />
-          <SummaryBox icon={Sigma} label="Key formulae" items={notes.summary.formulae} />
-          <SummaryBox icon={GraduationCap} label="For the exam" items={notes.summary.exam} />
-          <SummaryBox icon={CheckSquare} label="Can you do these?" items={notes.summary.checklist} />
+          <SummaryBox icon={ListChecks} label="Key points" items={notes.summary.points} tone="gold" />
+          <SummaryBox icon={Sigma} label="Key formulae" items={notes.summary.formulae} tone="gold" />
+          <SummaryBox icon={GraduationCap} label="For the exam" items={notes.summary.exam} tone="violet" />
+          <SummaryBox icon={CheckSquare} label="Can you do these?" items={notes.summary.checklist} tone="green" />
         </section>
       )}
     </div>
