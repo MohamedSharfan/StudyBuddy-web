@@ -49,7 +49,6 @@ export default async function AdminSettings() {
         >
           <PremiumPackageForm
             pkg={settings.premium}
-            phoneLogin={settings.auth.phone}
             subjects={catalog.subjects
               .filter((s) => s.level === "O/L")
               .map((s) => ({

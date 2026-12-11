@@ -106,7 +106,6 @@ export async function savePremiumPackage(_: PremiumFormState, form: FormData): P
     const now = new Date().toISOString();
     const { error } = await supabase.from("site_settings").upsert([
       { key: "premium", value: pkg, updated_at: now },
-      { key: "auth", value: { ...settings.auth, phone: form.get("phone_login") === "on" }, updated_at: now },
     ]);
     if (error) return { error: error.message };
 

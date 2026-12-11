@@ -28,7 +28,7 @@ export default async function ResetPasswordPage() {
               <p className="text-sm text-muted mt-2">
                 This page opens from the link in the &ldquo;reset your password&rdquo; email. That link has expired or was opened in another browser.
               </p>
-              <Link href="/login?mode=forgot" className="btn btn-gold w-full mt-6">
+              <Link href="/login/admin?mode=forgot" className="btn btn-gold w-full mt-6">
                 Send me a new link
               </Link>
             </>

@@ -22,10 +22,10 @@ One switch decides how the website works: **Admin → Settings → Premium packa
 | | Premium **off** (free mode) | Premium **on** |
 |---|---|---|
 | Chapters | Every chapter is open | The free chapters of each grade (3 by default; Islam all) are open. The rest show a lock and the Premium offer |
-| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Sign in with Google or email. Signed-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
+| Accounts | Hidden: no sign-in needed; coins, ranks, profiles and AI Panda lead back to the start screen | Log in with name, mobile number and PIN. Logged-in students get progress, coins, streaks, ranks, the leaderboard and their profile |
 | Banner | "Enjoy 100% FREE access…" (`FREE_OFFER` in [`src/lib/config.ts`](src/lib/config.ts)) | "Exams Are Almost Here!" Premium banner |
 
-Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login` and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
+Guests can always browse: students choose **O/L** then **Tamil or English medium** on the start screen (remembered in the `sb_medium` cookie). An **Ask a teacher** button on every study page opens WhatsApp (+94 76 739 3761) with the subject and chapter filled in. Admins can always sign in at `/login/admin` (email or Google) and use `/admin`. `AL_ENABLED` in config still keeps A/L as "coming soon".
 
 ---
 
@@ -52,6 +52,7 @@ The schema lives in [`supabase/migrations/`](supabase/migrations/). Run the file
 17. [`20261210000017_panda_rag.sql`](supabase/migrations/20261210000017_panda_rag.sql): the AI Panda's search index (see [AI Panda](#ai-panda))
 18. [`20261210000018_tamil.sql`](supabase/migrations/20261210000018_tamil.sql): adds O/L Tamil (Grade 10 and 11 with 18 chapters each, Grammar with 33 topics and Writing with 16 skills; the first 3 of each are free), adds it to the Premium package, gives it to students whose Premium is active now (same end date), and lets a Grade 10 or 11 unlock open Grammar and Writing. Safe to run while students are online: it only adds and updates a few rows and replaces one function. Run it before Tamil goes live, or Tamil progress isn't saved
 19. [`20261210000019_panda_limits.sql`](supabase/migrations/20261210000019_panda_limits.sql): an index that keeps AI Panda's per-student question limits fast. Safe to run while students are online: it only adds one index. Until it runs, the limits still work, only slower
+20. [`20261211000020_phone_pin_login.sql`](supabase/migrations/20261211000020_phone_pin_login.sql): students log in with their name, mobile number and a 4-digit PIN (see [Student login](#student-login-name-mobile-number-and-pin)). **Run it, and set `SUPABASE_SERVICE_ROLE_KEY` in Vercel, before this version goes live**, or students can't log in. Safe to run while students are online: it only adds a table, an index and two admin functions
 
 All files are safe to run more than once.
 
@@ -72,7 +73,26 @@ After that you can add more admins from **Admin → Settings**.
 
 ## 2. Turn on sign-in
 
-In Supabase → **Authentication**:
+### Student login: name, mobile number and PIN
+
+Most O/L students have no email, so `/login` asks only for:
+
+- **Create account:** their name, a mobile number (`07X XXX XXXX`, a parent's number is fine) and a 4-digit PIN, typed twice.
+- **Log in:** the mobile number, the same name and the PIN. Brothers and sisters can share one number: the name tells their accounts apart. Names are matched without caring about capitals, extra spaces or dots.
+
+How it works:
+
+- The website's server creates the Supabase account with the service-role key, with a made-up email (`…@students.studybuddy.com.lk`) because Supabase needs one. No email is ever sent, and the made-up email is never shown. The number is saved as the student's mobile number (`student_private.phone`) and the name as their profile name, so changing either on the profile changes what they log in with.
+- Only a scrypt hash of the PIN is kept, in `phone_logins`, which only the server can read.
+- After 5 wrong PINs in a row the account waits 15 minutes (after 10: 1 hour, after 15: 24 hours). **Forgot your PIN?** opens WhatsApp to the tutor. Press **Reset PIN** on the student's page (**Admin → Students → the student**): they choose a new PIN at their next login, and any wait is cleared.
+- **Older Google or email accounts** keep their progress: a student whose profile has a mobile number logs in with that number and their profile name, and the PIN they type the first time becomes their PIN. (Until then, anyone who knows both could set it, so reset the PIN if a student says someone else got in.)
+- Admin accounts can't log in with a PIN.
+
+Needs migration 20 and `SUPABASE_SERVICE_ROLE_KEY` (see [Environment variables](#3-environment-variables)). Without them the login page says that logging in isn't working and to message the tutor.
+
+### Admin sign-in (email or Google)
+
+Admins sign in at **`/login/admin`** (opening `/admin` while signed out goes there). It is not linked from the student pages. In Supabase → **Authentication**:
 
 1. **Providers → Google**: enable it and paste your Google OAuth client ID and secret. You can reuse the Web client from the app.
 2. **Providers → Email**: enabled by default (email + password).
@@ -80,23 +100,7 @@ In Supabase → **Authentication**:
    - Site URL: your live domain, e.g. `https://studybuddy.lk`
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR_DOMAIN/auth/callback`
 
-**Email accounts.** When **Confirm email** is on (Providers → Email), a new student gets a confirmation email; the sign-in page tells them to check their spam folder and has a **Send the email again** button. Opening the link signs them in (or, if they open it in another browser or the email app, tells them their email is confirmed and to sign in). **Forgot password?** on the sign-in page emails a reset link that opens `/reset-password`, where they choose a new password. Old or already used links explain what happened and offer a new one. Supabase waits 60 seconds between emails to the same address, and its built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
-
-### Sign in with a mobile number (SMS code)
-
-*Not used for now: the tick stays off, so the sign-in page shows only Google and email.*
-
-Many O/L students have no email, so they can sign up and sign in with their mobile number instead. They type
-`07X XXX XXXX`, get a 6-digit code by SMS and type it in. The first code creates the account, and later codes
-sign them back in. The number is filled in for them on the "About you" step.
-
-1. Supabase → **Authentication → Sign In / Providers → Phone**: turn it on, choose an SMS provider (Twilio,
-   MessageBird, Vonage or Textlocal) and paste its keys. Each SMS costs money on the provider's side. Check that
-   the provider can send to Sri Lankan (+94) numbers. While you test, you can add test numbers with a fixed code there.
-2. Website **Admin → Settings → Premium**: tick **Sign in with a mobile number** and save.
-
-Until both are done the sign-in page only shows Google and email. Turn the tick off again if SMS stops working.
-Supabase makes a student wait 60 seconds before it sends another code to the same number.
+**Forgot password?** on `/login/admin` emails a reset link that opens `/reset-password`. Supabase's built-in email service only sends a few emails an hour: for real use, add your own SMTP server under Authentication → **SMTP Settings**.
 
 ## 3. Environment variables
 
@@ -107,7 +111,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page (the anon / publishable key) |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally, your domain in production |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only, used by AI Panda |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (the `service_role` key). Server-side only. **Needed for student login** (name, number and PIN) and AI Panda |
 | `GEMINI_API_KEY` | AI Panda. Free key from Google AI Studio (aistudio.google.com → Get API key) |
 | `GROQ_API_KEY` | AI Panda. Free key from console.groq.com → API Keys |
 | `TAVILY_API_KEY` | AI Panda web search. Free key from app.tavily.com (1,000 searches a month) |
@@ -295,7 +299,7 @@ In Supabase → Authentication, enable **Google** and add the redirect URLs (sec
 **How a student gets Premium**
 
 1. They tap a locked chapter → the Premium offer (price, what's included, access date) → **Unlock Premium — Rs. 500**.
-2. They sign in with Google or email (or create an account with their email), and give their name and mobile number once (a parent's number is fine).
+2. They log in, or create an account with their name, mobile number (a parent's number is fine) and a 4-digit PIN.
 3. **Message the tutor on WhatsApp** opens a ready-made message with their name, mobile number and email. There are no codes to copy, and opening WhatsApp unlocks nothing.
 4. You send the payment details on WhatsApp: press **Copy** on the payment message (on **Admin → Premium** and on each student's Premium page). It has the price, subjects, access date and your bank details from Settings. Students never see the bank details on the website.
 5. When they have paid, open **Admin → Premium** (students who asked are at the top, and on the Overview), search their name, mobile number or email and press **Unlock**. Every subject in the package opens for them straight away, until the access date, and they see a welcome message. Send the "unlocked" message from the same page with one tap.
@@ -336,11 +340,10 @@ Measured on the same pages (signed in): a notes page went from 58 ms to 16 ms of
 
 Check these in the dashboards before a busy day:
 
-1. **Supabase → Authentication → Emails → SMTP Settings.** If **Confirm email** is on, add your own SMTP server (for example Brevo or Resend, both have free plans). Supabase's built-in email service only sends a few emails an hour, so most of a big group signing up at once would never get their confirmation email. Students who use **Continue with Google** need no email.
-2. **Supabase → Authentication → Rate Limits.** Sign-ups and sign-ins are limited per IP address. Students in one school or on one Wi-Fi share an address, so raise these if a whole class signs up together.
-3. **Supabase → Reports / Database size.** It should stay well under 500 MB.
-4. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
-5. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
+1. **Vercel → Settings → Environment Variables.** `SUPABASE_SERVICE_ROLE_KEY` must be set, or students can't log in or create accounts.
+2. **Supabase → Reports / Database size.** It should stay well under 500 MB.
+3. **Vercel → Usage.** Function invocations and edge requests should stay well under the Hobby limits.
+4. **Supabase pauses a free project after 7 days without visits.** It isn't a worry while students use it every day.
 
 ## AI Panda
 

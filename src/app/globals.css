@@ -1307,3 +1307,13 @@ html.focus-mode .panda-launcher {
     align-items: center;
   }
 }
+
+/* Login PIN: big, spaced numbers. */
+.pin-input {
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+.pin-input::placeholder {
+  letter-spacing: 0.35em;
+}

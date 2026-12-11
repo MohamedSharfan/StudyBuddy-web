@@ -177,7 +177,7 @@ export function ProfileForm({ initial, next, full = false, submitLabel = "Save" 
               className="input"
             />
             <p className="text-xs text-muted mt-1.5">
-              A parent&apos;s number is fine. Only our tutor sees it, to find you when you unlock Premium.
+              You log in with this number, your name and your PIN. A parent&apos;s number is fine. Only our tutor sees it.
             </p>
           </div>
 
