@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/home";
   const reset = next.startsWith("/reset-password");
   const fail = (why: string) =>
-    NextResponse.redirect(`${origin}/login?error=${why}${reset ? "&mode=forgot" : ""}${!reset && next !== "/home" ? `&next=${encodeURIComponent(next)}` : ""}`);
+    NextResponse.redirect(`${origin}/login/admin?error=${why}${reset ? "&mode=forgot" : ""}${!reset && next !== "/home" ? `&next=${encodeURIComponent(next)}` : ""}`);
 
   // Supabase sends problems as ?error=…&error_code=…&error_description=… (e.g. a link that was already used).
   const sbError = `${searchParams.get("error_code") ?? ""} ${searchParams.get("error_description") ?? ""} ${searchParams.get("error") ?? ""}`.toLowerCase();

@@ -1,33 +1,19 @@
 import { redirect } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { teacherWhatsAppLink } from "@/lib/config";
+import { forgotPinWhatsAppLink, teacherWhatsAppLink } from "@/lib/config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getViewer } from "@/lib/session";
-import { getSettings } from "@/lib/settings";
-import { LoginForm } from "./LoginForm";
+import { PinLogin } from "./PinLogin";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: "Log in" };
 
-/** Codes from /auth/callback, in plain words. */
-const ERRORS: Record<string, { text: string; tone: "error" | "info" }> = {
-  confirmed_sign_in: { text: "Your email is confirmed. Sign in below with your email and password.", tone: "info" },
-  link_expired: { text: "That link has expired or was already used. Sign in below, or ask for a new link.", tone: "error" },
-  reset_other_browser: {
-    text: "Please open the reset link on the same phone or computer where you asked for it, or ask for a new link below.",
-    tone: "error",
-  },
-  missing_code: { text: "Sign-in didn't finish. Please try again.", tone: "error" },
-  failed: { text: "Sign-in didn't work. Please try again.", tone: "error" },
-};
-
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; mode?: string }> }) {
-  const { next = "/home", error, mode } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; mode?: string }> }) {
+  const { next = "/home", mode } = await searchParams;
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/home";
-  const [viewer, settings] = await Promise.all([getViewer(), getSettings()]);
-  if (viewer) redirect(safeNext);
-  const phoneLogin = settings.auth.phone;
-  const notice = error ? (Object.hasOwn(ERRORS, error) ? ERRORS[error] : ERRORS.failed) : null;
+  // Also right after logging in (the page refreshes): new students fill in "About you" first.
+  const viewer = await getViewer();
+  if (viewer) redirect(viewer.profile && !viewer.profile.onboarded ? `/onboarding?next=${encodeURIComponent(safeNext)}` : safeNext);
   const premium = safeNext.startsWith("/premium");
 
   return (
@@ -51,21 +37,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <Logo />
           </div>
           <div className="glass p-6 sm:p-8">
-            <h2 className="display text-2xl font-bold">{premium ? "Sign in to unlock Premium" : "Welcome to StudyBuddy"}</h2>
+            <h2 className="display text-2xl font-bold">{premium ? "Log in to unlock Premium" : "Welcome to StudyBuddy"}</h2>
             <p className="text-sm text-muted mt-1 mb-6">
               {premium
-                ? "Sign in, or create a free account. Then message our tutor on WhatsApp to unlock StudyBuddy Premium."
-                : phoneLogin
-                  ? "Sign in, or create a free account. No email? Just use your mobile number."
-                  : "Sign in, or create a free account to save your progress. Continue with Google works for both."}
+                ? "Log in, or create a free account. Then message our tutor on WhatsApp to unlock StudyBuddy Premium."
+                : "Just your name, your mobile number and a 4-digit PIN. No email needed."}
             </p>
-            {notice && (
-              <p role={notice.tone === "error" ? "alert" : "status"} className={`mb-4 rounded-xl bg-card-2 border px-3 py-2 text-sm ${notice.tone === "error" ? "border-lilac" : "border-gold"}`}>
-                {notice.text}
-              </p>
-            )}
             {isSupabaseConfigured ? (
-              <LoginForm next={safeNext} initialMode={mode === "signup" ? "signup" : mode === "forgot" ? "forgot" : "signin"} phoneLogin={phoneLogin} />
+              <PinLogin next={safeNext} initialMode={mode === "signup" ? "signup" : "login"} forgotLink={forgotPinWhatsAppLink()} />
             ) : (
               <p className="text-sm rounded-xl bg-card-2 border border-gold p-3">
                 Supabase isn&apos;t configured yet. Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { REWARDS_ENABLED } from "@/lib/config";
 import Link from "@/components/ui/Link";
-import { Crown, Mail, MessageCircle } from "lucide-react";
+import { Crown, KeyRound, Mail, MessageCircle } from "lucide-react";
+import { ResetPin } from "@/components/admin/ResetPin";
 import { UnlockToggle } from "@/components/admin/UnlockToggle";
 import { Avatar, Badge, Card, EmptyState, fmt, LiveDot, PageHeader, PremiumBadge, relativeTime, shortDate } from "@/components/admin/ui";
 import { describePath } from "@/lib/analytics";
@@ -28,12 +29,16 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await getDb();
-  const [{ data: priv }, { data: prof }, { data: detailRaw }, { data: lastVisit }] = await Promise.all([
+  const [{ data: priv }, { data: prof }, { data: detailRaw }, { data: lastVisit }, { data: pinRaw }] = await Promise.all([
     supabase.from("student_private").select("email, phone").eq("user_id", id).maybeSingle(),
     supabase.from("profiles").select("student_code").eq("id", id).maybeSingle(),
     supabase.rpc("admin_student_detail", { p_user: id }),
     supabase.from("site_sessions").select("last_seen_at, is_open, current_path").eq("user_id", id).order("last_seen_at", { ascending: false }).limit(1).maybeSingle(),
+    // null until the phone + PIN login migration runs.
+    supabase.rpc("admin_pin_status", { p_user: id }),
   ]);
+  const pin = pinRaw as { has_pin: boolean; locked_until: string | null; failed_attempts: number } | null;
+  const pinLocked = pin?.locked_until && new Date(pin.locked_until).getTime() > Date.now() ? pin.locked_until : null;
   // Same rule as the Realtime panel: tab open and seen in the last 75 seconds.
   const nowMs = Date.now();
   const online = !!lastVisit && lastVisit.is_open && nowMs - new Date(lastVisit.last_seen_at).getTime() < 75_000;
@@ -120,6 +125,24 @@ export default async function AdminStudentDetail({ params }: { params: Promise<{
             <Link href={`/admin/premium/${s.id}`} className="a-btn a-btn-primary a-btn-sm">
               Manage Premium
             </Link>
+          </section>
+        )}
+
+        {!s.is_admin && pin && (
+          <section className="a-card flex flex-wrap items-center gap-3 p-4 sm:p-5">
+            <KeyRound size={18} className="text-a-accent" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium">Login PIN</p>
+              <p className="text-xs text-a-muted">
+                {pinLocked
+                  ? `Locked after ${pin.failed_attempts} wrong PINs, until ${new Date(pinLocked).toLocaleString("en-GB", { timeZone: "Asia/Colombo", dateStyle: "medium", timeStyle: "short" })}. Reset it to let them in now.`
+                  : pin.has_pin
+                    ? "The student logs in with their name, mobile number and a 4-digit PIN. Forgot it? Reset it, and they choose a new one."
+                    : "No PIN yet: the student chooses one the next time they log in with their name and mobile number."}
+              </p>
+            </div>
+            {pinLocked ? <Badge tone="warning">Locked</Badge> : pin.has_pin ? <Badge tone="success">PIN set</Badge> : <Badge>No PIN</Badge>}
+            {(pin.has_pin || pinLocked) && <ResetPin userId={s.id} name={s.display_name} />}
           </section>
         )}
 
