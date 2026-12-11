@@ -12,34 +12,31 @@ const TYPE_LABEL: Record<string, string> = {
   table: "Table",
 };
 
-function Row({ icon: I, label, tone, children }: { icon: typeof Tag; label: string; tone?: "example" | "mistake"; children: React.ReactNode }) {
+function Row({ icon: I, label, children }: { icon: typeof Tag; label: string; children: React.ReactNode }) {
   return (
-    <div className={`fb-row ${tone ? `fb-${tone}` : ""}`}>
-      <I size={16} className="fb-icon flex-none mt-1" aria-hidden />
+    <div className="flex gap-2.5 text-[0.95rem] leading-relaxed">
+      <I size={16} className="text-lilac flex-none mt-1" aria-hidden />
       <div className="min-w-0">
-        <span className="fb-label">{label}: </span>
-        <span className="fb-text">{children}</span>
+        <span className="font-bold text-white">{label}: </span>
+        <span className="text-muted">{children}</span>
       </div>
     </div>
   );
 }
 
-/**
- * Formula bank entries for one pathway: a warm yellow card with the formula on a pale yellow "highlighter" strip,
- * then what the letters mean, when to use it, an example (boxed) and the usual mistake (in red).
- */
+/** Formula bank entries for one pathway: the formula in large type (one per line, with a gold bar under it), then what the letters mean, when to use it, an example and the usual mistake. */
 export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pathway: string }) {
   const list = entries.filter((e) => e.pathways.includes(pathway));
   if (!list.length) return <p className="text-muted">No formulas in this chapter for your pathway.</p>;
   return (
     <ol className="grid gap-4 xl:grid-cols-2 items-start">
       {list.map((e, i) => (
-        <li key={i} className="fb-card math-text">
+        <li key={i} className="glass p-5 math-text">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-bold text-lg leading-snug">
               <MathText text={e.name} />
             </h3>
-            <span className="fb-chip flex-none">{TYPE_LABEL[e.type] ?? e.type}</span>
+            <span className="chip flex-none !text-xs !text-gold">{TYPE_LABEL[e.type] ?? e.type}</span>
           </div>
           {e.formula && (
             <div className="fb-formula">
@@ -73,7 +70,7 @@ export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pat
               </Row>
             )}
             {e.example && (
-              <Row icon={Calculator} label="Example" tone="example">
+              <Row icon={Calculator} label="Example">
                 <MathText text={e.example} />
               </Row>
             )}
@@ -83,13 +80,13 @@ export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pat
               </Row>
             )}
             {e.mistake && (
-              <Row icon={AlertTriangle} label="Common mistake" tone="mistake">
+              <Row icon={AlertTriangle} label="Common mistake">
                 <MathText text={e.mistake} />
               </Row>
             )}
           </div>
           {e.notes?.[pathway] && (
-            <p className="fb-tip">
+            <p className="mt-3 rounded-xl border border-line px-3 py-2 text-sm text-lilac">
               <MathText text={e.notes[pathway]} />
             </p>
           )}

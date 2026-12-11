@@ -43,6 +43,8 @@ export function NoteReader({
   const [theme, setTheme] = useState<Theme>("night");
   const [menuOpen, setMenuOpen] = useState(false);
   const [minutes, setMinutes] = useState(0);
+  // The toolbar floats just under the site header (its height changes with the announcement bar).
+  const [barTop, setBarTop] = useState(64);
   const menuRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
   const { result, pending, claim, clear } = useAward("lesson", itemId);
@@ -67,20 +69,37 @@ export function NoteReader({
     setMinutes(Math.max(1, Math.round(words / WORDS_PER_MINUTE)));
   }, [itemId]);
 
-  // Close the reading settings when tapping outside them.
   useEffect(() => {
-    if (!menuOpen) return;
+    const header = document.querySelector("header");
+    if (!header) return;
+    const measure = () => setBarTop(header.getBoundingClientRect().height + 8);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+
+  // Close the reading settings and the contents list when tapping outside them.
+  useEffect(() => {
+    if (!menuOpen && !tocOpen) return;
     const close = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+      if (!menuRef.current?.contains(e.target as Node)) {
+        setMenuOpen(false);
+        setTocOpen(false);
+      }
     };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      setTocOpen(false);
+    };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", esc);
     return () => {
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", esc);
     };
-  }, [menuOpen]);
+  }, [menuOpen, tocOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -147,38 +166,69 @@ export function NoteReader({
           data-theme={theme}
           className={`note-reader glass p-4 sm:p-10 ${focus ? "max-w-[820px] mx-auto w-full" : ""}`}
         >
-          <div className="flex items-center justify-end gap-2 -mt-1 mb-2 sm:sticky sm:top-[72px] z-10">
+          {/* Floats under the site header while reading, on phones too (smaller there). */}
+          <div className="flex items-center justify-end gap-2 -mt-1 mb-2 sticky z-20" style={{ top: barTop }}>
             <div className="relative" ref={menuRef}>
-              <div className="glass !rounded-full flex items-center p-1 shadow-lg">
+              <div className="nr-bar glass !rounded-full flex items-center p-0.5 sm:p-1 shadow-lg">
                 {minutes > 0 && (
                   <>
-                    <span className="h-8 pl-2.5 pr-2 flex items-center gap-1.5 text-xs font-bold text-muted whitespace-nowrap" title="Reading time">
-                      <Clock size={14} />
+                    <span className="h-7 sm:h-8 pl-2 sm:pl-2.5 pr-1 sm:pr-2 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-muted whitespace-nowrap" title="Reading time">
+                      <Clock size={13} />
                       {progress > 0.02 && left < minutes ? (left > 0 ? `${left} min left` : "Almost done") : `${minutes} min`}
                     </span>
-                    <span className="w-px h-5 bg-line mx-1" />
+                    <span className="w-px h-4 sm:h-5 bg-line mx-0.5 sm:mx-1" />
                   </>
                 )}
                 <button
-                  onClick={() => setMenuOpen((o) => !o)}
-                  className={`nr-btn h-8 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold ${menuOpen ? "bg-[var(--line)]" : ""}`}
+                  onClick={() => {
+                    setMenuOpen((o) => !o);
+                    setTocOpen(false);
+                  }}
+                  className={`nr-btn h-7 sm:h-8 px-2.5 sm:px-3 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold ${menuOpen ? "bg-[var(--line)]" : ""}`}
                   aria-expanded={menuOpen}
                   aria-haspopup="dialog"
+                  aria-label="Text size and page colour"
                 >
-                  <Type size={14} /> Aa
+                  <Type size={13} /> Aa
                 </button>
-                <span className="w-px h-5 bg-line mx-1" />
+                <span className="w-px h-4 sm:h-5 bg-line mx-0.5 sm:mx-1" />
                 <button
                   onClick={() => setFocus((f) => !f)}
-                  className={`nr-btn h-8 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold ${focus ? "!bg-gold !text-bg" : ""}`}
+                  className={`nr-btn h-7 sm:h-8 px-2.5 sm:px-3 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold ${focus ? "!bg-gold !text-bg" : ""}`}
                   aria-pressed={focus}
+                  aria-label="Focus"
                 >
-                  {focus ? <EyeOff size={14} /> : <Eye size={14} />} Focus
+                  {focus ? <EyeOff size={13} /> : <Eye size={13} />} <span className="hidden sm:inline">Focus</span>
                 </button>
-                <button onClick={() => setTocOpen((o) => !o)} className="nr-btn xl:hidden w-8 h-8 grid place-items-center rounded-full" aria-label="Contents">
-                  <ListTree size={15} />
-                </button>
+                {toc.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setTocOpen((o) => !o);
+                      setMenuOpen(false);
+                    }}
+                    className={`nr-btn xl:hidden w-7 h-7 sm:w-8 sm:h-8 grid place-items-center rounded-full ${tocOpen ? "bg-[var(--line)]" : ""}`}
+                    aria-label="Contents"
+                    aria-expanded={tocOpen}
+                  >
+                    <ListTree size={14} />
+                  </button>
+                )}
               </div>
+
+              {tocOpen && (
+                <nav aria-label="Contents" className="xl:hidden glass absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2.5rem))] max-h-[60dvh] overflow-y-auto p-2 shadow-2xl !rounded-2xl text-sm">
+                  {toc.map((h) => (
+                    <a
+                      key={h.id}
+                      href={`#${h.id}`}
+                      onClick={() => setTocOpen(false)}
+                      className={`nr-btn block py-2 px-2.5 rounded-lg ${active === h.id ? "text-white font-semibold bg-[var(--line)]" : "text-muted"}`}
+                    >
+                      {withArabic(h.text)}
+                    </a>
+                  ))}
+                </nav>
+              )}
 
               {menuOpen && (
                 <div role="dialog" aria-label="Reading settings" className="glass absolute right-0 top-full mt-2 w-64 p-4 shadow-2xl !rounded-2xl">
@@ -212,15 +262,6 @@ export function NoteReader({
               )}
             </div>
           </div>
-          {tocOpen && (
-            <nav className="xl:hidden glass !rounded-2xl p-3 mb-4 text-sm">
-              {toc.map((h) => (
-                <a key={h.id} href={`#${h.id}`} onClick={() => setTocOpen(false)} className="nr-btn block py-1.5 px-2 rounded-lg text-muted">
-                  {withArabic(h.text)}
-                </a>
-              ))}
-            </nav>
-          )}
 
           {/* Text size: the student's choice, a little smaller on phones (globals.css, .nr-body). */}
           <div style={{ "--nr-size": size } as React.CSSProperties} className="nr-body">
