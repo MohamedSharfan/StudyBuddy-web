@@ -14,7 +14,7 @@ const TYPE_LABEL: Record<string, string> = {
 
 function Row({ icon: I, label, children }: { icon: typeof Tag; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex gap-2.5 text-[0.95rem] leading-relaxed">
+    <div className="flex gap-2.5 text-[0.9rem] sm:text-[0.95rem] leading-relaxed">
       <I size={16} className="text-lilac flex-none mt-1" aria-hidden />
       <div className="min-w-0">
         <span className="font-bold text-white">{label}: </span>
@@ -24,16 +24,16 @@ function Row({ icon: I, label, children }: { icon: typeof Tag; label: string; ch
   );
 }
 
-/** Formula bank entries for one pathway: the formula in large type (one per line, with a gold bar under it), then what the letters mean, when to use it, an example and the usual mistake. */
+/** Formula bank entries for one pathway: the formula in large type (one per line, in gold on a soft gold tint), then what the letters mean, when to use it, an example and the usual mistake. */
 export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pathway: string }) {
   const list = entries.filter((e) => e.pathways.includes(pathway));
   if (!list.length) return <p className="text-muted">No formulas in this chapter for your pathway.</p>;
   return (
-    <ol className="grid gap-4 xl:grid-cols-2 items-start">
+    <ol className="grid gap-3 sm:gap-4 xl:grid-cols-2 items-start">
       {list.map((e, i) => (
-        <li key={i} className="glass p-5 math-text">
+        <li key={i} className="glass p-4 sm:p-5 math-text min-w-0">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-bold text-lg leading-snug">
+            <h3 className="font-bold text-base sm:text-lg leading-snug min-w-0">
               <MathText text={e.name} />
             </h3>
             <span className="chip flex-none !text-xs !text-gold">{TYPE_LABEL[e.type] ?? e.type}</span>

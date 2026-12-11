@@ -1318,17 +1318,103 @@ html.focus-mode .panda-launcher {
   letter-spacing: 0.35em;
 }
 
-/* Maths formula bank: the formula on the usual dark card, with a gold bar along the bottom */
+/* Maths formula bank: the formula in gold on a soft gold tint, so it is the first thing the eye finds on each card */
 .fb-formula {
   margin-top: 0.75rem;
   padding: 0.75rem 1rem;
-  border-radius: 1rem;
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-bottom: 4px solid var(--gold);
-  color: #fff;
+  border-radius: 0.9rem;
+  background: rgba(251, 191, 36, 0.11);
+  color: #fcd34d;
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.9;
   overflow-x: auto;
+  --p-head: #fcd34d;
+}
+@media (max-width: 639px) {
+  .fb-formula {
+    font-size: 1.05rem;
+    padding: 0.65rem 0.85rem;
+  }
+}
+
+/* Formula bank page: jump to a chapter */
+.fb-jump-list {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 0.1rem 0.25rem 0.25rem;
+  margin: 0 -0.25rem;
+  -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, #000 90%, transparent);
+}
+.fb-jump-list::-webkit-scrollbar {
+  display: none;
+}
+.fb-jump-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  max-width: 16rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  scroll-snap-align: start;
+  transition: color 0.15s, border-color 0.15s;
+}
+.fb-jump-item:hover {
+  color: #fff;
+  border-color: var(--line-strong);
+}
+.fb-jump-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fb-jump-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .fb-jump-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    gap: 0.15rem 0.5rem;
+  }
+  .fb-jump-item {
+    max-width: none;
+    min-width: 0;
+    padding: 0.2rem 0.5rem 0.2rem 0.2rem;
+    border-color: transparent;
+    background: transparent;
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .fb-jump-item .fb-jump-num {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.7rem;
+  }
+  .fb-jump-item:hover {
+    background: var(--card-2);
+  }
 }
