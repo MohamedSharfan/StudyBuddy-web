@@ -1318,18 +1318,23 @@ html.focus-mode .panda-launcher {
   letter-spacing: 0.35em;
 }
 
-/* Maths formula bank: the formula in gold on a soft gold tint, so it is the first thing the eye finds on each card */
+/* Maths formula bank: the formula on the same solid gold as the gold buttons ("Mark as read"), dark text,
+   and the same darker edge along the bottom, so it is the first thing the eye finds on each card */
 .fb-formula {
   margin-top: 0.75rem;
+  margin-bottom: 3px;
   padding: 0.75rem 1rem;
   border-radius: 0.9rem;
-  background: rgba(251, 191, 36, 0.11);
-  color: #fcd34d;
+  background: #fbbf24;
+  box-shadow: 0 3px 0 #b45309;
+  color: #1a0b2e;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.9;
   overflow-x: auto;
-  --p-head: #fcd34d;
+  --p-head: #1a0b2e;
+  --p-accent: #1a0b2e;
+  --tone-gold: rgba(26, 11, 46, 0.08);
 }
 @media (max-width: 639px) {
   .fb-formula {
@@ -1380,8 +1385,8 @@ html.focus-mode .panda-launcher {
   height: 1.6rem;
   flex: none;
   border-radius: 999px;
-  background: rgba(251, 191, 36, 0.14);
-  color: var(--gold);
+  background: #fbbf24;
+  color: #1a0b2e;
   font-size: 0.75rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
