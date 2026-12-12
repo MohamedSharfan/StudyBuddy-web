@@ -26722,7 +26722,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 1,
+      "chapter_count": 2,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -27870,6 +27870,762 @@
                 "I can describe the cells of xylem and phloem.",
                 "I can describe the four animal tissues and compare the three muscle types.",
                 "I can label a neuron and name the three types of neurons."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c02",
+          "chapter_number": 2,
+          "display_order": 2,
+          "chapter_name": "Photosynthesis",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c02_t01",
+              "topic_number": "2.1",
+              "display_order": 1,
+              "title": "Factors that affect photosynthesis"
+            },
+            {
+              "topic_id": "sci_g11_c02_t02",
+              "topic_number": "2.2",
+              "display_order": 2,
+              "title": "Products of photosynthesis"
+            },
+            {
+              "topic_id": "sci_g11_c02_t03",
+              "topic_number": "2.3",
+              "display_order": 3,
+              "title": "Importance of photosynthesis"
+            }
+          ],
+          "grade": 11,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "What photosynthesis is, and the four things a plant needs to carry it out",
+                "How a plant gets water from the soil and carbon dioxide from the air",
+                "What happens to the glucose made in a leaf: starch, sucrose and storage",
+                "How to test a leaf for starch, step by step, and why each step is done",
+                "Simple experiments that show light, carbon dioxide and chlorophyll are needed, and that oxygen is given out",
+                "Why photosynthesis matters for every living thing on Earth"
+              ],
+              "why_it_matters": "Every bite of food you eat (rice, bread, vegetables, even fish and meat) can be traced back to a green plant using sunlight. The oxygen you breathe also comes mostly from photosynthesis.",
+              "after_this_chapter": "After this chapter you will be able to write the word and balanced equations, describe and explain the starch test, and set up and explain the classic photosynthesis experiments."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c02_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas you need first"
+              },
+              {
+                "block_id": "sci_g11_c02_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Glucose",
+                    "simple_meaning": "A simple sugar, C₆H₁₂O₆, made by plants",
+                    "example": "The first food made in a leaf"
+                  },
+                  {
+                    "term": "Starch",
+                    "simple_meaning": "A large carbohydrate made by joining many glucose units",
+                    "example": "Stored in rice grains and potatoes"
+                  },
+                  {
+                    "term": "Sucrose",
+                    "simple_meaning": "Table sugar, C₁₂H₂₂O₁₁",
+                    "example": "The sugar carried in phloem"
+                  },
+                  {
+                    "term": "Chlorophyll",
+                    "simple_meaning": "The green pigment in chloroplasts that absorbs light",
+                    "example": "Makes leaves green"
+                  },
+                  {
+                    "term": "Stomata",
+                    "simple_meaning": "Tiny pores, mostly on the lower surface of a leaf",
+                    "example": "Let gases in and out"
+                  },
+                  {
+                    "term": "Osmosis",
+                    "simple_meaning": "Movement of water through a membrane into a stronger solution",
+                    "example": "How root hairs take in water"
+                  },
+                  {
+                    "term": "Diffusion",
+                    "simple_meaning": "Movement of particles from where there are many to where there are few",
+                    "example": "How CO₂ enters a leaf"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g11_c02_f_t00_b003",
+                "type": "text",
+                "text": "You learnt in Chapter 1 that **xylem** carries water and **phloem** carries food. Both are important in this chapter."
+              },
+              {
+                "block_id": "sci_g11_c02_f_t00_b004",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "Plants do not take in \"food\" from the soil. They take in **water and minerals** from the soil and **make their own food** in their leaves using light."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c02_t01",
+                "display_order": 1,
+                "title": "Factors that affect photosynthesis",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b001",
+                    "type": "heading",
+                    "text": "What is photosynthesis?"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_photosynthesis_overview_en",
+                    "caption": "What a leaf takes in and gives out during photosynthesis."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b003",
+                    "type": "definition",
+                    "term": "Photosynthesis",
+                    "definition": "The process in which cells of green plants that contain chlorophyll use light energy to make food (glucose) from carbon dioxide and water.",
+                    "simple_explanation": "Plants use sunlight to turn CO₂ and water into sugar, giving out oxygen."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b004",
+                    "type": "text",
+                    "text": "Break the definition into parts:\n- **Where?** In cells that contain chlorophyll, mainly the mesophyll cells of leaves.\n- **Energy from?** Light (usually sunlight).\n- **Raw materials?** Carbon dioxide and water.\n- **Products?** Glucose (main product) and oxygen (by-product)."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b005",
+                    "type": "heading",
+                    "text": "The four factors needed"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b006",
+                    "type": "table",
+                    "headers": [
+                      "Factor",
+                      "Where it comes from",
+                      "How it reaches the leaf cells"
+                    ],
+                    "rows": [
+                      [
+                        "Water",
+                        "Soil",
+                        "Root hairs → cortex → endodermis → root xylem → stem xylem → leaf veins → mesophyll cells"
+                      ],
+                      [
+                        "Carbon dioxide",
+                        "Air (atmosphere)",
+                        "Diffuses in through stomata → air spaces between cells → mesophyll cells"
+                      ],
+                      [
+                        "Light energy",
+                        "The Sun",
+                        "Falls on the leaf and is absorbed by chlorophyll"
+                      ],
+                      [
+                        "Chlorophyll",
+                        "Made by the plant",
+                        "Found inside chloroplasts in leaf cells"
+                      ]
+                    ],
+                    "caption": "What a plant needs for photosynthesis"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b007",
+                    "type": "heading",
+                    "text": "How water gets to the leaf"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b008",
+                    "type": "text",
+                    "text": "Think of water travelling along a pipeline:\n1. Water in the soil enters the **root hairs** by **osmosis**.\n2. It moves across the **cortex** and **endodermis** of the root.\n3. It enters the **xylem** of the root.\n4. It rises through the **xylem of the stem**.\n5. It spreads through the **veins** of the leaf, which form a network.\n6. It reaches the **mesophyll cells**, where photosynthesis happens."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b009",
+                    "type": "heading",
+                    "text": "How carbon dioxide gets to the leaf"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b010",
+                    "type": "text",
+                    "text": "Carbon dioxide is in the air. It **diffuses** into the leaf through the **stomata**, moves through the **air spaces** between cells, and reaches the mesophyll cells."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b011",
+                    "type": "heading",
+                    "text": "Chlorophyll and chloroplasts"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b012",
+                    "type": "text",
+                    "text": "Chlorophyll is a green pigment inside small bodies called **chloroplasts**. Its job is to **absorb light energy** from sunlight. Without chlorophyll the plant cannot capture light, so it cannot photosynthesise."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b013",
+                    "type": "experiment",
+                    "title": "Activity 2.1: Watching chloroplasts in a living leaf",
+                    "aim": "To observe chloroplasts in a leaf of an aquatic plant.",
+                    "materials": [
+                      "A leaf of Hydrilla or Vallisneria, a glass slide, a cover slip, water, a microscope"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Place a small leaf (or part of a leaf) in a drop of water on a slide and cover it.",
+                      "Observe it under the microscope.",
+                      "Watch how the chloroplasts move."
+                    ],
+                    "observations": "Many small green chloroplasts are seen in each cell. They move around inside the cell, towards the direction of the light.",
+                    "conclusion": "Chlorophyll is found inside chloroplasts, and chloroplasts move so that they can absorb more light for photosynthesis.",
+                    "explanation": "",
+                    "exam_tip": "Hydrilla leaves are only a few cells thick, so light passes through them easily. That is why they are good for this activity."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b014",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Plants mainly absorb the **red** and **blue** parts of sunlight. They reflect most of the green light, which is why leaves look green to us."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b015",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Name the tissue that carries water to the leaf and the openings through which CO₂ enters.",
+                    "answer": "Water travels in the xylem. CO₂ enters through the stomata.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t01_b016",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Wrong: \"Plants take in carbon dioxide through their roots.\" Right: CO₂ comes from the **air** and enters through the **stomata** of the leaf. Roots take in water and minerals."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c02_t02",
+                "display_order": 2,
+                "title": "Products of photosynthesis",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b001",
+                    "type": "heading",
+                    "text": "The products and what happens to them"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b002",
+                    "type": "text",
+                    "text": "The **main product** is **glucose**. The **by-product** is **oxygen**."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_equation_products_en",
+                    "caption": "The equation for photosynthesis, and what happens to the glucose made."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b004",
+                    "type": "text",
+                    "text": "Follow the glucose:\n1. Glucose is made in the leaf.\n2. It is changed into **starch** and stored in the leaf for a short time.\n3. Later, some starch is changed into **sucrose**.\n4. Sucrose is carried through the **phloem** to other parts of the plant.\n5. In storage organs, sucrose is changed back into **starch** and stored."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b005",
+                    "type": "bullets",
+                    "items": [
+                      "Fruits",
+                      "Vegetables",
+                      "Yams and tubers",
+                      "Leaves",
+                      "Roots"
+                    ],
+                    "title": "Where plants store starch"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b006",
+                    "type": "text",
+                    "text": "The oxygen made **diffuses out through the stomata** into the air."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why does a plant change glucose into sucrose before sending it to other parts?",
+                    "answer": "Sucrose is the form of sugar that the plant transports in the phloem. Starch cannot be transported because it does not dissolve in water, so the plant changes starch to sucrose for the journey and back to starch for storage.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b008",
+                    "type": "heading",
+                    "text": "Writing the equations"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b009",
+                    "type": "chemical_equation",
+                    "title": "Photosynthesis (word equation)",
+                    "word_equation": "carbon dioxide + water → glucose + oxygen   (light energy, chlorophyll)",
+                    "explanation": "Light energy and chlorophyll are written above and below the arrow because they are needed but are not raw materials."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b010",
+                    "type": "chemical_equation",
+                    "title": "Photosynthesis (balanced chemical equation)",
+                    "equation": "6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g)   (light energy, chlorophyll)",
+                    "explanation": "6 C, 18 O and 12 H atoms on each side, so the equation is balanced."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b011",
+                    "type": "worked_example",
+                    "title": "Checking that the equation is balanced",
+                    "level": "foundation",
+                    "problem": "Show that 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ is balanced.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Count C: left 6 × 1 = 6; right 6",
+                        "explanation": "Carbon is balanced."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Count H: left 6 × 2 = 12; right 12",
+                        "explanation": "Hydrogen is balanced."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Count O: left (6 × 2) + (6 × 1) = 12 + 6 = 18; right 6 + (6 × 2) = 6 + 12 = 18",
+                        "explanation": "Oxygen is balanced."
+                      }
+                    ],
+                    "final_answer": "Every element has the same number of atoms on both sides, so the equation is balanced.",
+                    "common_mistake": "Forgetting the oxygen atoms in water when counting the left side."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b012",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Always write **light energy** above the arrow and **chlorophyll** below it (or both above). Examiners take marks off if these conditions are missing."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b013",
+                    "type": "experiment",
+                    "title": "Assignment 2.2: How plants are adapted to absorb light",
+                    "aim": "To prepare a report on the ways plants absorb sunlight efficiently.",
+                    "materials": [
+                      "Plants around your home or school, a notebook"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Look at the shape, size and arrangement of leaves on different plants.",
+                      "Note how leaves are placed so that they do not shade one another."
+                    ],
+                    "observations": "Leaves are broad and flat, thin, held facing the light, and arranged so that they overlap as little as possible (leaf mosaic). Climbers grow up towards the light.",
+                    "conclusion": "Plants have many adaptations that help their leaves catch as much light as possible.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b014",
+                    "type": "heading",
+                    "text": "Testing a leaf for starch"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b015",
+                    "type": "text",
+                    "text": "Glucose is stored in the leaf as starch, so if a leaf contains starch, photosynthesis has taken place. We test for starch with **iodine solution**: starch turns iodine **blue-black (dark purple)**."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b016",
+                    "type": "text",
+                    "text": "But a green leaf hides the colour, so we must remove the green chlorophyll first."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b017",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_starch_test_en",
+                    "caption": "The steps of the starch test."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b018",
+                    "type": "experiment",
+                    "title": "Activity 2.2: Testing a leaf for starch",
+                    "aim": "To find out whether a leaf contains starch (proof that it has photosynthesised).",
+                    "materials": [
+                      "A beaker, a boiling tube, a tripod, a Bunsen burner, water, alcohol, iodine solution, a leaf from a plant kept in sunlight"
+                    ],
+                    "safety": [
+                      "Alcohol catches fire easily. Never heat it directly over a flame. Heat it only in a water bath, with the flame turned off if possible."
+                    ],
+                    "steps": [
+                      "Pluck a leaf from a plant that was in sunlight and boil it in water for a few minutes.",
+                      "Put the leaf in a boiling tube of alcohol and place the tube in a hot water bath for a few minutes.",
+                      "Take out the leaf and wash it in water.",
+                      "Spread the leaf on a tile and add a few drops of iodine solution."
+                    ],
+                    "observations": "The alcohol turns green and the leaf becomes pale. When iodine is added, the leaf turns blue-black (dark purple).",
+                    "conclusion": "The leaf contains starch, so it has carried out photosynthesis.",
+                    "explanation": "Boiling in water kills the cells and softens the leaf so that alcohol and iodine can get in.\nAlcohol dissolves chlorophyll and removes the green colour, so the colour change can be seen clearly.\nWashing in water softens the leaf again (alcohol makes it brittle).",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b019",
+                    "type": "table",
+                    "headers": [
+                      "Step",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "Boil in water",
+                        "Kill the cells, soften the leaf, make it easy for alcohol and iodine to enter"
+                      ],
+                      [
+                        "Warm in alcohol (water bath)",
+                        "Dissolve and remove chlorophyll"
+                      ],
+                      [
+                        "Use a water bath",
+                        "Alcohol is highly flammable"
+                      ],
+                      [
+                        "Wash in water",
+                        "Soften the brittle leaf, remove alcohol"
+                      ],
+                      [
+                        "Add iodine",
+                        "Blue-black colour shows starch"
+                      ]
+                    ],
+                    "caption": "Why each step of the starch test is done"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b020",
+                    "type": "heading",
+                    "text": "Proving the factors are needed"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b021",
+                    "type": "text",
+                    "text": "To show that something is needed, we compare two leaves that are the same in every way except for that one factor."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b022",
+                    "type": "text",
+                    "text": "First, the plant must be **destarched**: kept in the dark for **48 hours**. In the dark it cannot photosynthesise, so it uses up all the starch already stored in its leaves. Then any starch found later must have been made during the experiment."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b023",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_light_experiment_en",
+                    "caption": "Showing that light is needed."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b024",
+                    "type": "experiment",
+                    "title": "Activity 2.3: Light is needed for photosynthesis",
+                    "aim": "To show that light energy is needed for photosynthesis.",
+                    "materials": [
+                      "A potted plant kept in the dark for 48 hours, black polythene, colourless (clear) polythene, materials for the starch test"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Choose two similar leaves, A and B.",
+                      "Cover part of leaf A with black polythene and part of leaf B with clear polythene.",
+                      "Keep the plant in sunlight for 3–5 hours.",
+                      "Test both leaves for starch."
+                    ],
+                    "observations": "The covered part of leaf A shows no colour change. The covered part of leaf B turns dark purple or blue.",
+                    "conclusion": "Light energy is needed for photosynthesis.",
+                    "explanation": "Black polythene stopped light reaching part of leaf A, so no starch was made there. Clear polythene let light through to leaf B, so starch was made.",
+                    "exam_tip": "Leaf B is the control. It is also covered, so we know the polythene itself did not stop photosynthesis."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b025",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_co2_experiment_en",
+                    "caption": "Showing that carbon dioxide is needed."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b026",
+                    "type": "experiment",
+                    "title": "Activity 2.4: Carbon dioxide is needed for photosynthesis",
+                    "aim": "To show that carbon dioxide is needed for photosynthesis.",
+                    "materials": [
+                      "A potted plant (destarched), two clear polythene bags of the same size, potassium hydroxide (KOH) solution, water, materials for the starch test"
+                    ],
+                    "safety": [
+                      "KOH is corrosive. Wear gloves and eye protection and do not let it touch the leaf or your skin."
+                    ],
+                    "steps": [
+                      "Choose two similar leaves, C and D.",
+                      "Put water in one bag and KOH solution in the other.",
+                      "Put leaf C into the bag with water and leaf D into the bag with KOH. Make both bags air-tight.",
+                      "Keep the plant in sunlight for 3–5 hours.",
+                      "Detach both leaves and test them for starch."
+                    ],
+                    "observations": "Leaf D shows no colour change. Leaf C turns dark purple or blue.",
+                    "conclusion": "Carbon dioxide is needed for photosynthesis.",
+                    "explanation": "KOH absorbs carbon dioxide, so leaf D had no CO₂ and could not make starch. Leaf C (control) had CO₂ and made starch.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b027",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_variegated_leaf_en",
+                    "caption": "Showing that chlorophyll is needed, using a variegated leaf."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b028",
+                    "type": "experiment",
+                    "title": "Activity 2.5: Chlorophyll is needed for photosynthesis",
+                    "aim": "To show that chlorophyll is needed for photosynthesis.",
+                    "materials": [
+                      "A variegated (mosaic) leaf of Hibiscus or Croton, white paper, materials for the starch test"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Pluck a variegated leaf that has been in sunlight.",
+                      "Draw the leaf and mark its green and white areas.",
+                      "Test the leaf for starch and compare it with your drawing."
+                    ],
+                    "observations": "The green areas turn dark purple or blue. The white areas show no colour change.",
+                    "conclusion": "Chlorophyll is needed for photosynthesis.",
+                    "explanation": "The white parts have no chlorophyll, so they cannot absorb light and cannot make starch.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b029",
+                    "type": "heading",
+                    "text": "What about water?"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b030",
+                    "type": "text",
+                    "text": "We **cannot** easily test the need for water in the school laboratory. If we take water away from a plant, the plant wilts and dies, so we could not tell whether photosynthesis stopped because of no water or because the plant died."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b031",
+                    "type": "text",
+                    "text": "Scientists solved this using water containing a special type of oxygen atom, **oxygen-18 (¹⁸O)**. The oxygen gas given out contained ¹⁸O, so it must have come from the water. This shows that water is used in photosynthesis."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b032",
+                    "type": "heading",
+                    "text": "Showing that oxygen is given out"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b033",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_oxygen_hydrilla_en",
+                    "caption": "Collecting the gas given out by Hydrilla in sunlight."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b034",
+                    "type": "experiment",
+                    "title": "Activity 2.6: Oxygen is produced during photosynthesis",
+                    "aim": "To show that oxygen is produced during photosynthesis.",
+                    "materials": [
+                      "A trough, a boiling tube, a glass funnel, an aquatic plant (Hydrilla or Vallisneria), water, a wooden splint"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fill the trough with water and place the plant under an inverted funnel.",
+                      "Fill a boiling tube with water under the water surface and turn it upside down over the stem of the funnel.",
+                      "Place the set-up in sunlight.",
+                      "When the tube is about three-quarters full of gas, remove it (keeping it upside down) and insert a glowing splint."
+                    ],
+                    "observations": "Bubbles of gas rise from the plant and collect at the top of the tube. The glowing splint bursts into a bright flame.",
+                    "conclusion": "The gas given out during photosynthesis is oxygen.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b035",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Antoine Lavoisier was the first scientist to show that green plants give out oxygen in the presence of sunlight."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t02_b036",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Why must a plant be kept in the dark for 48 hours before Activities 2.3 and 2.4?",
+                    "answer": "To remove (use up) the starch already in its leaves. Then any starch found at the end must have been made during the experiment.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c02_t03",
+                "display_order": 3,
+                "title": "Importance of photosynthesis",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b001",
+                    "type": "heading",
+                    "text": "Why photosynthesis matters"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c02_importance_en",
+                    "caption": "The main reasons photosynthesis is important for life on Earth."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b003",
+                    "type": "bullets",
+                    "items": [
+                      "**It makes food.** Light energy is changed into chemical energy stored in food. All organisms depend on this food directly (plant eaters) or indirectly (meat eaters). People cannot carry out photosynthesis artificially, so green plants are essential for life.",
+                      "**It gives out oxygen.** Animals and plants need oxygen for respiration, and burning needs oxygen. Most oxygen in the air comes from photosynthesis.",
+                      "**It removes carbon dioxide.** CO₂ added to the air by respiration and burning is taken in by plants. This keeps the balance of O₂ and CO₂ in the atmosphere.",
+                      "**It keeps the carbon cycle going.** Carbon moves from the air into plants, then to animals, and back to the air."
+                    ],
+                    "title": "Photosynthesis is important because"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b004",
+                    "type": "table",
+                    "headers": [
+                      "Energy taken in",
+                      "Energy stored in",
+                      "Form"
+                    ],
+                    "rows": [
+                      [
+                        "Light energy from the Sun",
+                        "Glucose (food)",
+                        "Chemical energy"
+                      ]
+                    ],
+                    "caption": "Energy change in photosynthesis"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b005",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "When forests are cut down, less CO₂ is removed from the air. This is one reason why planting trees helps to slow down global warming."
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b006",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "A food chain is grass → rabbit → fox. Explain how the fox depends on photosynthesis.",
+                    "answer": "The grass makes food by photosynthesis. The rabbit eats the grass, and the fox eats the rabbit. So the energy in the fox's food came from light captured by grass.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b007",
+                    "type": "heading",
+                    "text": "Answers to the textbook exercise"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b008",
+                    "type": "table",
+                    "headers": [
+                      "Question",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "i Main product",
+                        "1. Glucose"
+                      ],
+                      [
+                        "ii Tissue that transports products to storing organs",
+                        "2. Phloem"
+                      ],
+                      [
+                        "iii Food type translocated to storing organs",
+                        "1. Sucrose"
+                      ],
+                      [
+                        "iv Gas emitted",
+                        "3. Oxygen"
+                      ],
+                      [
+                        "v Solar energy is converted into",
+                        "3. Chemical energy"
+                      ]
+                    ],
+                    "caption": "Exercise 1: correct answers"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b009",
+                    "type": "table",
+                    "headers": [
+                      "Statement",
+                      "✓ or ✗",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "i Starch test shows colour after 48 hours in the dark",
+                        "✗",
+                        "The starch has been used up in the dark"
+                      ],
+                      [
+                        "ii Leaf is boiled in water to dissolve chlorophyll",
+                        "✗",
+                        "Alcohol dissolves chlorophyll; water boiling kills and softens the cells"
+                      ],
+                      [
+                        "iii Photosynthesis takes place in leaves only",
+                        "✗",
+                        "Any green part, such as a green stem, can photosynthesise"
+                      ],
+                      [
+                        "iv Boiling in water increases the permeability of leaves",
+                        "✓",
+                        "Boiling breaks the cell membranes, so alcohol and iodine can enter"
+                      ],
+                      [
+                        "v Photosynthesis takes place only in green plants",
+                        "✗",
+                        "Algae and some bacteria also photosynthesise"
+                      ]
+                    ],
+                    "caption": "Exercise 2: true or false"
+                  },
+                  {
+                    "block_id": "sci_g11_c02_f_t03_b010",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Exercise 3: Grass covered with black polythene for three days turns yellow. Design an experiment to show this.",
+                    "answer": "Choose a patch of grass. Cover one part with black polythene and leave another similar part uncovered (the control). After three days remove the polythene. Observation: the covered grass is yellow, the uncovered grass is green. Conclusion: light is needed for the grass to make chlorophyll; without light the chlorophyll breaks down and is not replaced, so the leaves turn yellow and cannot photosynthesise.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Photosynthesis is the process in which green plant cells use light energy, absorbed by chlorophyll, to make glucose from carbon dioxide and water.",
+                "Water is absorbed by root hairs by osmosis and travels up the xylem to the leaf. CO₂ diffuses in through the stomata.",
+                "Light, carbon dioxide, water and chlorophyll are all needed.",
+                "Glucose is the main product and oxygen is the by-product. Glucose → starch (leaf) → sucrose (phloem) → starch (storage).",
+                "The starch test: boil in water, warm in alcohol in a water bath, wash, add iodine; blue-black means starch.",
+                "Destarched plants (48 h in the dark) are used to show that light, CO₂ and chlorophyll are needed. Hydrilla in sunlight shows that oxygen is given out.",
+                "Photosynthesis provides food for all organisms, oxygen for respiration, keeps the O₂ : CO₂ balance and the carbon cycle."
+              ],
+              "key_formulae": [
+                "6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g)   (light energy, chlorophyll)"
+              ],
+              "essential_exam_points": [
+                "Give the reason for each step of the starch test; this is asked very often.",
+                "In experiments, always name the control leaf and say what is different about the test leaf."
+              ],
+              "learning_checklist": [
+                "Can I write both equations for photosynthesis?",
+                "Can I explain why the plant is destarched and why KOH is used?"
               ]
             }
           }
