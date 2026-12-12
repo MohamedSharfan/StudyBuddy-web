@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 12,
+      "chapter_count": 13,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -9396,6 +9396,973 @@
                 "I can state all the equilibrium conditions with reasons.",
                 "I can solve beam and tension problems.",
                 "I can locate a centre of gravity experimentally."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c13",
+          "chapter_number": 13,
+          "display_order": 13,
+          "chapter_name": "The world of life",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c13_t01",
+              "topic_number": "13.1",
+              "display_order": 1,
+              "title": "Classification of organisms"
+            },
+            {
+              "topic_id": "sci_g10_c13_t02",
+              "topic_number": "13.2",
+              "display_order": 2,
+              "title": "Nomenclature of organisms"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The purpose and principles of biological classification",
+                "Artificial versus natural (phylogenetic) classification and the taxonomic hierarchy",
+                "The three-domain system and the distinguishing features of Archaea, Bacteria and Eukarya",
+                "Diagnostic features, examples and economic importance of Protista, Fungi, Plantae and Animalia",
+                "The diagnostic features of the five main invertebrate phyla and the five vertebrate classes",
+                "Binomial nomenclature and its rules"
+              ],
+              "why_it_matters": "Classification turns the diversity of about 8.7 million species into an organised system that reflects evolutionary history. It lets biologists predict the features of a newly found organism from its group, trace relationships and communicate precisely using scientific names.",
+              "after_this_chapter": "After this chapter you will be able to justify the placement of an organism in a group from its features, compare groups systematically, explain the advantages of natural classification, and apply the rules of binomial nomenclature."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c13_s_t00_b001",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Taxon",
+                    "simple_meaning": "Any group in the classification hierarchy",
+                    "example": "Mammalia, Homo"
+                  },
+                  {
+                    "term": "Phylogeny",
+                    "simple_meaning": "Evolutionary history and relationships of organisms",
+                    "example": "Echinoderms are closely related to chordates"
+                  },
+                  {
+                    "term": "Diploblastic / triploblastic",
+                    "simple_meaning": "Body formed from two / three germ layers",
+                    "example": "Cnidaria / Annelida onwards"
+                  },
+                  {
+                    "term": "Coelom",
+                    "simple_meaning": "Fluid-filled body cavity between the body wall and the gut",
+                    "example": "Present in earthworms"
+                  },
+                  {
+                    "term": "Symmetry",
+                    "simple_meaning": "Arrangement of body parts around an axis",
+                    "example": "Radial (jellyfish), bilateral (insects)"
+                  }
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c13_t01",
+                "display_order": 1,
+                "title": "Classification of organisms",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b001",
+                    "type": "heading",
+                    "text": "Purpose of classification"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b002",
+                    "type": "text",
+                    "text": "Life arose about 3.6 billion years ago as unicellular forms, from which multicellular organisms evolved. Classification groups organisms by shared characteristics into a series of levels."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b003",
+                    "type": "definition",
+                    "term": "Classification",
+                    "definition": "The grouping of organisms into different levels based on their common characteristics.",
+                    "simple_explanation": "Organising living things into a nested set of groups."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b004",
+                    "type": "experiment",
+                    "title": "Activity 13.1: Grouping fifteen organisms",
+                    "aim": "To appreciate the need for agreed criteria in classification.",
+                    "materials": [
+                      "Figure 13.1 or a set of specimen pictures"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Identify the organisms, group them with criteria of your choice, and compare with classmates."
+                    ],
+                    "observations": "Groupings differ between students depending on the criteria chosen.",
+                    "conclusion": "Without agreed criteria classification is subjective. Science uses a standard natural system.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b005",
+                    "type": "bullets",
+                    "items": [
+                      "Simplifies the study of a vast diversity of life.",
+                      "Reveals the distinguishing characteristics of each organism.",
+                      "Allows generalisation: knowledge of a few representatives describes a whole group.",
+                      "Shows relationships, including evolutionary ones, between groups.",
+                      "Helps locate economically useful organisms (e.g. relatives of a medicinal plant)."
+                    ],
+                    "title": "Significance of classification"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b006",
+                    "type": "table",
+                    "headers": [
+                      "Aspect",
+                      "Artificial",
+                      "Natural"
+                    ],
+                    "rows": [
+                      [
+                        "Basis",
+                        "One or a few convenient features (habitat, wings, use)",
+                        "Many features: morphology, physiology, cytology, molecular biology"
+                      ],
+                      [
+                        "Evolutionary relationships",
+                        "Not shown",
+                        "Shown"
+                      ],
+                      [
+                        "Predictive value",
+                        "Low",
+                        "High: members share many features"
+                      ],
+                      [
+                        "Example",
+                        "Ornamental/herbal/poisonous plants; winged/wingless animals",
+                        "Domain → species hierarchy"
+                      ]
+                    ],
+                    "caption": "Artificial vs natural classification"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why is \"winged animals\" a poor natural group?",
+                    "answer": "Birds and insects both have wings, but their wings evolved independently and have different structures (feathered forelimbs versus cuticle outgrowths). Birds are vertebrates and insects are arthropods. A natural classification separates them because nearly all their other features differ.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b008",
+                    "type": "table",
+                    "headers": [
+                      "Level",
+                      "Human",
+                      "Coconut"
+                    ],
+                    "rows": [
+                      [
+                        "Domain",
+                        "Eukarya",
+                        "Eukarya"
+                      ],
+                      [
+                        "Kingdom",
+                        "Animalia",
+                        "Plantae"
+                      ],
+                      [
+                        "Phylum / Division",
+                        "Chordata",
+                        "Magnoliophyta"
+                      ],
+                      [
+                        "Class",
+                        "Mammalia",
+                        "Liliopsida"
+                      ],
+                      [
+                        "Order",
+                        "Primates",
+                        "Arecales"
+                      ],
+                      [
+                        "Family",
+                        "Hominidae",
+                        "Arecaceae"
+                      ],
+                      [
+                        "Genus",
+                        "Homo",
+                        "Cocos"
+                      ],
+                      [
+                        "Species",
+                        "Homo sapiens",
+                        "Cocos nucifera"
+                      ]
+                    ],
+                    "caption": "Taxonomic hierarchy (human and coconut)"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b009",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_taxonomic_hierarchy_en",
+                    "caption": "Each lower level contains fewer and more closely related organisms."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b010",
+                    "type": "table",
+                    "headers": [
+                      "System",
+                      "Scientist",
+                      "Date"
+                    ],
+                    "rows": [
+                      [
+                        "First scientific classification",
+                        "Aristotle",
+                        "4th century BC"
+                      ],
+                      [
+                        "Successful classification; binomial nomenclature",
+                        "Carolus Linnaeus",
+                        "18th century (names, 1753)"
+                      ],
+                      [
+                        "Five-kingdom system",
+                        "Robert Whittaker",
+                        "1969"
+                      ],
+                      [
+                        "Three-domain system",
+                        "Carl Woese",
+                        "1990"
+                      ]
+                    ],
+                    "caption": "History of classification (Exercise 1)"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b011",
+                    "type": "heading",
+                    "text": "Three domains"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b012",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_three_domains_en",
+                    "caption": "Bacteria, Archaea and Eukarya diverged from a common ancestor."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b013",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Archaea",
+                      "Bacteria",
+                      "Eukarya"
+                    ],
+                    "rows": [
+                      [
+                        "Cell",
+                        "Prokaryotic",
+                        "Prokaryotic",
+                        "Eukaryotic"
+                      ],
+                      [
+                        "Habitat",
+                        "Extreme: hot springs, volcanoes, deserts, ocean beds, saline water, polar ice",
+                        "Everywhere; most abundant",
+                        "Varied"
+                      ],
+                      [
+                        "Antibiotics",
+                        "Mostly insensitive",
+                        "Sensitive",
+                        "Insensitive"
+                      ],
+                      [
+                        "Examples",
+                        "Methanogens, halophiles",
+                        "Bacteria, cyanobacteria",
+                        "Protista, Fungi, Plantae, Animalia"
+                      ]
+                    ],
+                    "caption": "The three domains (Exercise 3)"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b014",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_bacterial_cell_en",
+                    "caption": "Bacterial cell: cell wall, membrane, nucleoid DNA, plasmid, ribosomes, pili, flagellum."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b015",
+                    "type": "table",
+                    "headers": [
+                      "Beneficial",
+                      "Harmful"
+                    ],
+                    "rows": [
+                      [
+                        "Curd, yoghurt and cheese production",
+                        "Diseases: tuberculosis, pneumonia, diarrhoea, tetanus, leprosy"
+                      ],
+                      [
+                        "Retting fibres from coconut husk and agave; tanning leather",
+                        "Food spoilage"
+                      ],
+                      [
+                        "Nitrogen fixation raising soil nitrate",
+                        ""
+                      ],
+                      [
+                        "Decomposition and nutrient recycling",
+                        ""
+                      ]
+                    ],
+                    "caption": "Economic importance of bacteria"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b016",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Viruses (first observed by D. J. Ivanovsky, 1892) are not placed in any domain. Outside a host they behave like non-living particles; their only living feature is multiplication inside a host cell."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b017",
+                    "type": "heading",
+                    "text": "Kingdoms of Eukarya"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b018",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Bacteria",
+                      "Protista",
+                      "Fungi"
+                    ],
+                    "rows": [
+                      [
+                        "Organisation",
+                        "Prokaryotic, unicellular",
+                        "Eukaryotic; unicellular or multicellular without tissues",
+                        "Eukaryotic; unicellular (yeast) or mycelium; no tissues"
+                      ],
+                      [
+                        "Wall",
+                        "Present",
+                        "Present in algae",
+                        "Chitin"
+                      ],
+                      [
+                        "Shape",
+                        "Coccus, bacillus, spirillum, vibrio; filaments in cyanobacteria",
+                        "Varied: leaf-like, horseshoe-shaped",
+                        "Cells or hyphae"
+                      ],
+                      [
+                        "Nutrition",
+                        "Mostly heterotrophic; cyanobacteria autotrophic",
+                        "Algae phototrophic; protozoa heterotrophic",
+                        "Heterotrophic, mostly saprophytic"
+                      ],
+                      [
+                        "Reproduction",
+                        "Binary fission; fragmentation and budding in cyanobacteria",
+                        "Binary fission, fragmentation, spores",
+                        "Asexual spores mainly"
+                      ],
+                      [
+                        "Examples",
+                        "Bacteria, cyanobacteria",
+                        "Ulva, Paramecium, Amoeba",
+                        "Mucor, yeast, Agaricus, Penicillium"
+                      ]
+                    ],
+                    "caption": "Bacteria, Protista and Fungi compared"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b019",
+                    "type": "table",
+                    "headers": [
+                      "Group",
+                      "Useful",
+                      "Harmful"
+                    ],
+                    "rows": [
+                      [
+                        "Protista",
+                        "Primary producers in water; lichens (with fungi); agar for culture media; alginic acid for ice cream",
+                        "Amoebiasis, malaria, sleeping sickness"
+                      ],
+                      [
+                        "Fungi",
+                        "Mushrooms as protein food; yeast in bread and alcohol; penicillin; decomposition",
+                        "Pityriasis (Candida); potato late blight; food spoilage"
+                      ]
+                    ],
+                    "caption": "Uses and harms of protists and fungi"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b020",
+                    "type": "experiment",
+                    "title": "Activity 13.2: Mucor on bread",
+                    "aim": "To observe fungal hyphae and spore-producing structures.",
+                    "materials": [
+                      "Moist bread, glass rod, slide, cover slip, microscope"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Keep moistened bread for about two days, mount a little of the mycelium and observe under the microscope."
+                    ],
+                    "observations": "Branched, thread-like hyphae forming a mycelium, with spore-bearing structures (sporangia) on upright hyphae.",
+                    "conclusion": "Mucor is a saprophytic, multicellular fungus that reproduces by spores.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Avoid inhaling spores; wash hands afterwards."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b021",
+                    "type": "heading",
+                    "text": "Kingdom Plantae"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b022",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_plant_classification_en",
+                    "caption": "Plant kingdom groups and examples."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b023",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Non-flowering seedless",
+                      "Gymnosperms",
+                      "Angiosperms"
+                    ],
+                    "rows": [
+                      [
+                        "Flowers",
+                        "No",
+                        "No",
+                        "Yes"
+                      ],
+                      [
+                        "Seeds",
+                        "No (spores)",
+                        "Naked seeds",
+                        "Seeds enclosed in fruit"
+                      ],
+                      [
+                        "Tissues",
+                        "Some thalloid without tissues; others vascular",
+                        "True vascular tissues",
+                        "True vascular tissues"
+                      ],
+                      [
+                        "Habitat",
+                        "Shady, damp places",
+                        "Land; mostly woody trees",
+                        "Land; well adapted to dry conditions"
+                      ],
+                      [
+                        "Examples",
+                        "Marchantia, Pogonatum, Selaginella, Nephrolepis, Salvinia",
+                        "Cycas, Pinus",
+                        "Paddy, coconut, mango, orange"
+                      ]
+                    ],
+                    "caption": "Plant groups compared"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b024",
+                    "type": "experiment",
+                    "title": "Activity 13.3: Monocot and dicot root systems",
+                    "aim": "To compare the root systems of a monocot and a dicot.",
+                    "materials": [
+                      "Paddy or grass plant, Kuppameniya plant, water"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Uproot both, wash the roots and record features of roots and leaves."
+                    ],
+                    "observations": "Paddy/grass: fibrous roots, parallel venation. Kuppameniya: tap root with laterals, reticulate venation.",
+                    "conclusion": "Root system and venation are reliable field characters for separating monocots from dicots.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b025",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_monocot_dicot_en",
+                    "caption": "Monocot versus dicot leaves and roots."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b026",
+                    "type": "table",
+                    "headers": [
+                      "Character",
+                      "Monocot",
+                      "Dicot"
+                    ],
+                    "rows": [
+                      [
+                        "Cotyledons",
+                        "One",
+                        "Two"
+                      ],
+                      [
+                        "Stem",
+                        "Usually unbranched, even diameter",
+                        "Branched, tapering"
+                      ],
+                      [
+                        "Root",
+                        "Fibrous",
+                        "Tap root with laterals"
+                      ],
+                      [
+                        "Venation",
+                        "Parallel",
+                        "Reticulate"
+                      ],
+                      [
+                        "Flower parts",
+                        "Multiples of 3",
+                        "Multiples of 4 or 5"
+                      ],
+                      [
+                        "Secondary growth",
+                        "Absent",
+                        "Present"
+                      ],
+                      [
+                        "Examples",
+                        "Paddy, grass, arecanut",
+                        "Chillies, jak, blue lotus"
+                      ]
+                    ],
+                    "caption": "Monocots vs dicots"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b027",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "\"No secondary growth\" explains why a coconut trunk stays about the same thickness throughout, while a mango trunk becomes thicker at the base as it ages."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b028",
+                    "type": "heading",
+                    "text": "Kingdom Animalia: invertebrates"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b029",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_animal_classification_en",
+                    "caption": "Kingdom Animalia: five invertebrate phyla and five vertebrate classes."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b030",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_invertebrate_body_plans_en",
+                    "caption": "Body plans of four invertebrate phyla."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b031",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Cnidaria",
+                      "Annelida",
+                      "Mollusca",
+                      "Arthropoda",
+                      "Echinodermata"
+                    ],
+                    "rows": [
+                      [
+                        "Germ layers",
+                        "2",
+                        "3",
+                        "3",
+                        "3",
+                        "3"
+                      ],
+                      [
+                        "Body cavity",
+                        "Coelenteron (digestive cavity)",
+                        "Coelom (first to evolve)",
+                        "Coelom (reduced)",
+                        "Coelom",
+                        "Coelom"
+                      ],
+                      [
+                        "Symmetry",
+                        "Radial",
+                        "Bilateral",
+                        "Bilateral",
+                        "Bilateral",
+                        "Pentaradial (adult)"
+                      ],
+                      [
+                        "Segmentation",
+                        "No",
+                        "Yes, internal and external",
+                        "No",
+                        "Yes, grouped into tagmata",
+                        "No"
+                      ],
+                      [
+                        "Key feature",
+                        "Nematocysts; polyp and medusa",
+                        "Segmented worm; setae; clitellum",
+                        "Soft body: head, muscular foot, visceral mass; CaCO₃ shell in some",
+                        "Jointed limbs; chitin exoskeleton",
+                        "Water vascular system; tube feet; spiny skin"
+                      ],
+                      [
+                        "Habitat",
+                        "Aquatic, mostly marine",
+                        "Damp soil, fresh water, sea",
+                        "Land, fresh water, sea",
+                        "All habitats",
+                        "Marine only"
+                      ],
+                      [
+                        "Examples",
+                        "Hydra, sea anemone, jellyfish, coral",
+                        "Earthworm, leech, Nereis",
+                        "Snail, slug, squid, octopus, chiton",
+                        "Insects, spider, scorpion, prawn, crab",
+                        "Starfish, sea urchin, sea cucumber"
+                      ]
+                    ],
+                    "caption": "Invertebrate phyla compared"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b032",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "The coelom lets the gut move independently of the body wall: food can be pushed along the gut while the body moves in another way. Arthropoda is the largest phylum, with about 75% of animal species, about 950,000 species, mostly insects."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b033",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_insect_body_en",
+                    "caption": "Insect: head, thorax, abdomen; three pairs of jointed legs."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b034",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 4: State the uses of coral reefs.",
+                    "answer": "Habitat, food source and breeding ground for many marine organisms; a natural barrier protecting coasts from waves and erosion; support for fisheries and tourism; high biodiversity.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b035",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Echinoderms are radially symmetrical, yet they are said to be closely related to chordates. How can this be?",
+                    "answer": "Relationship is judged by many features, including embryonic development and molecular evidence, not by adult shape alone. Echinoderm larvae are bilaterally symmetrical, and their early development resembles that of chordates.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b036",
+                    "type": "heading",
+                    "text": "Vertebrates"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b037",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_chordate_features_en",
+                    "caption": "Diagnostic chordate features."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b038",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Pisces",
+                      "Amphibia",
+                      "Reptilia",
+                      "Aves",
+                      "Mammalia"
+                    ],
+                    "rows": [
+                      [
+                        "Skin",
+                        "Scales",
+                        "Moist, glandular, no scales",
+                        "Dry, scaly, no glands",
+                        "Feathers; leg scales",
+                        "Hair; sweat and sebaceous glands"
+                      ],
+                      [
+                        "Heart",
+                        "1 atrium, 1 ventricle",
+                        "2 atria, 1 ventricle",
+                        "2 atria, incompletely divided ventricle",
+                        "2 atria, 2 ventricles",
+                        "2 atria, 2 ventricles; complete double circulation"
+                      ],
+                      [
+                        "Respiration",
+                        "Gills",
+                        "Lungs, skin, buccal cavity",
+                        "Lungs",
+                        "Lungs",
+                        "Lungs"
+                      ],
+                      [
+                        "Temperature",
+                        "Poikilothermic",
+                        "Poikilothermic",
+                        "Poikilothermic",
+                        "Homoiothermic",
+                        "Homoiothermic"
+                      ],
+                      [
+                        "Fertilisation / development",
+                        "Mostly external",
+                        "External; metamorphosis",
+                        "Internal",
+                        "Internal",
+                        "Internal; placenta"
+                      ],
+                      [
+                        "Distinctive",
+                        "Fins, lateral line, no eyelids",
+                        "Needs water for life cycle",
+                        "First fully adapted to land",
+                        "Wings, beak, light skeleton",
+                        "Mammary glands, pinnae, RBCs without nuclei"
+                      ]
+                    ],
+                    "caption": "Vertebrate classes compared"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b039",
+                    "type": "image",
+                    "image_ref": "img_g10_c13_vertebrate_classes_en",
+                    "caption": "Vertebrate classes summary."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b040",
+                    "type": "table",
+                    "headers": [
+                      "Chondrichthyes",
+                      "Osteichthyes"
+                    ],
+                    "rows": [
+                      [
+                        "Cartilage skeleton",
+                        "Bony skeleton"
+                      ],
+                      [
+                        "Marine only",
+                        "Marine and fresh water"
+                      ],
+                      [
+                        "About 10% of species",
+                        "About 90% of species"
+                      ],
+                      [
+                        "Gill slits exposed",
+                        "Gills covered by an operculum"
+                      ],
+                      [
+                        "Mouth ventral, anterior",
+                        "Mouth terminal"
+                      ],
+                      [
+                        "Heterocercal tail",
+                        "Homocercal tail"
+                      ],
+                      [
+                        "Shark, skate",
+                        "Seer fish, tilapia, sea horse"
+                      ]
+                    ],
+                    "caption": "Cartilaginous vs bony fish"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b041",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Do not classify by habitat or appearance. Whales and dolphins are mammals (lungs, mammary glands). The bat is a mammal (hair, milk), and Ichthyophis is a legless amphibian, not a snake."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t01_b042",
+                    "type": "worked_example",
+                    "title": "Exercise 5: Tree diagram",
+                    "level": "intermediate",
+                    "problem": "Classify bat, whale, monkey, rat and bear in a tree diagram.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Split 1: aquatic (whale) / terrestrial or aerial (others)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Split 2: flies (bat) / does not fly",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Split 3: grasping hands, arboreal (monkey) / not",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "Split 4: large (bear) / small (rat)",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "Whale | Bat | Monkey | Bear | Rat, separated by these four dichotomous questions. Any criteria that separate the animals unambiguously are acceptable.",
+                    "image_ref": "img_g10_c13_mammal_tree_en"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c13_t02",
+                "display_order": 2,
+                "title": "Nomenclature of organisms",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b001",
+                    "type": "heading",
+                    "text": "The problem with common names"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b002",
+                    "type": "text",
+                    "text": "Common names vary between languages and regions, the same name may refer to different organisms, and common names show no relationships. A universal system was needed."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b003",
+                    "type": "definition",
+                    "term": "Binomial nomenclature",
+                    "definition": "The two-word naming system introduced by Carolus Linnaeus (1753), in which each species is named by its genus followed by a specific epithet.",
+                    "simple_explanation": "Genus + species word, used worldwide."
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b004",
+                    "type": "bullets",
+                    "items": [
+                      "Two epithets: the generic name, then the specific epithet.",
+                      "Latin or Greek (Latinised) words.",
+                      "The genus begins with a capital letter; the specific epithet is all lower case.",
+                      "Italicised in print; each word underlined separately when handwritten."
+                    ],
+                    "title": "Rules (regulated by ICBN for plants and ICZN for animals)"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b005",
+                    "type": "table",
+                    "headers": [
+                      "Organism",
+                      "Scientific name"
+                    ],
+                    "rows": [
+                      [
+                        "Human",
+                        "Homo sapiens"
+                      ],
+                      [
+                        "Asian elephant",
+                        "Elephas maximus"
+                      ],
+                      [
+                        "Sri Lanka jungle fowl",
+                        "Gallus lafayettii"
+                      ],
+                      [
+                        "Asoka pethiya",
+                        "Puntius asoka"
+                      ],
+                      [
+                        "Blue lotus",
+                        "Nymphaea stellata"
+                      ],
+                      [
+                        "Na",
+                        "Mesua nagassarium"
+                      ],
+                      [
+                        "Coconut",
+                        "Cocos nucifera"
+                      ],
+                      [
+                        "Mango",
+                        "Mangifera indica"
+                      ]
+                    ],
+                    "caption": "Examples"
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b006",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why does the genus name give more information than a common name?",
+                    "answer": "All species in one genus share a recent common ancestor and many features. Seeing \"Homo\" or \"Elephas\" immediately places the organism in the hierarchy, which a common name cannot do.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c13_s_t02_b007",
+                    "type": "experiment",
+                    "title": "Activity 13.4: Labelling plants with scientific names",
+                    "aim": "To practise writing scientific names correctly.",
+                    "materials": [
+                      "Labels, reference sources"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Identify plants in the school garden, find their scientific names, write them following the rules and display them."
+                    ],
+                    "observations": "Each plant has a single scientific name, although it has several local names.",
+                    "conclusion": "Binomial names give unambiguous, international identification.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Classification groups organisms by shared features; natural classification reflects evolutionary relationships and has high predictive value.",
+                "Taxonomic levels: domain, kingdom, phylum/division, class, order, family, genus, species.",
+                "Three domains (Woese, 1990): Archaea, Bacteria (prokaryotes) and Eukarya (Protista, Fungi, Plantae, Animalia).",
+                "Plants: seedless non-flowering, gymnosperms, angiosperms (monocots and dicots).",
+                "Invertebrate phyla: Cnidaria, Annelida, Mollusca, Arthropoda, Echinodermata. Vertebrate classes: Pisces, Amphibia, Reptilia, Aves, Mammalia.",
+                "Binomial nomenclature: genus + specific epithet, with set writing rules."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Justify a classification with at least two diagnostic features.",
+                "Comparison tables (domains; bacteria/protista/fungi; monocot/dicot; vertebrate classes) are frequent exam questions.",
+                "Scientific names: capital genus, lower-case epithet, underline each word when handwritten."
+              ],
+              "learning_checklist": [
+                "I can explain why natural classification is preferred.",
+                "I can place an organism in its domain, kingdom and phylum or class with reasons.",
+                "I can compare invertebrate phyla and vertebrate classes.",
+                "I can apply the rules of binomial nomenclature."
               ]
             }
           }
