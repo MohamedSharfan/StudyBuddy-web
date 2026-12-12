@@ -1169,6 +1169,8 @@ function mathsPathways(subject) {
 // Diagrams are copied to public/maths/ta/<file>.svg.
 
 const MATHS_TA_DIAGRAMS = path.join(ROOT, "public", "maths", "ta");
+const MATHS_TA_UPDATED_NOTES = path.join(CONTENT, "maths-ol", "updated_notes");
+const MATHS_TA_UPDATED_PUBLIC = path.join(ROOT, "public", "maths", "ta", "notes");
 
 /** English block label → the block type the notes page styles. */
 const TA_BLOCK_TYPE = {
@@ -1248,6 +1250,7 @@ function taNotes(sections) {
 /** Plain text of a pathway's notes (Tamil): reading time and the AI tutor's search. */
 function taNotesText(n) {
   if (!n) return "";
+  if (n.markdown) return n.markdown;
   const parts = [];
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
@@ -1354,6 +1357,79 @@ function taOrder(ch, list) {
   );
 }
 
+/** Match the English notes import: render the new LaTeX markdown as readable plain maths. */
+function taMarkdownMath(text) {
+  let out = text.replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)");
+  for (let i = 0; i < 8; i++) {
+    const next = out.replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)");
+    if (next === out) break;
+    out = next;
+  }
+  out = out
+    .replace(/\^\s*(?:\{\\circ\}|\\circ)/g, "°")
+    .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+    .replace(/\\hat\{([^{}]*)\}/g, "$1̂")
+    .replace(/\\bar\{([^{}]*)\}/g, "$1̄")
+    .replace(/\\(?:text|mathrm|mathbf|mathbb|boxed|overline|underline)\{([^{}]*)\}/g, "$1")
+    .replace(/\\begin\{(?:aligned|array|cases|matrix|pmatrix|bmatrix)\}(?:\{[^}]*\})?/g, "")
+    .replace(/\\end\{(?:aligned|array|cases|matrix|pmatrix|bmatrix)\}/g, "")
+    .replace(/\\\\/g, "<br>");
+  const symbols = new Map([
+    [String.raw`\times`, "×"], [String.raw`\cdot`, "·"], [String.raw`\div`, "÷"], [String.raw`\pi`, "π"], [String.raw`\theta`, "θ"],
+    [String.raw`\angle`, "∠"], [String.raw`\triangle`, "△"], [String.raw`\parallel`, "∥"], [String.raw`\perp`, "⊥"],
+    [String.raw`\le`, "≤"], [String.raw`\ge`, "≥"], [String.raw`\neq`, "≠"], [String.raw`\ne`, "≠"], [String.raw`\approx`, "≈"],
+    [String.raw`\equiv`, "≡"], [String.raw`\cap`, "∩"], [String.raw`\cup`, "∪"], [String.raw`\in`, "∈"], [String.raw`\notin`, "∉"],
+    [String.raw`\Rightarrow`, "⇒"], [String.raw`\Longrightarrow`, "⇒"], [String.raw`\to`, "→"], [String.raw`\therefore`, "∴"],
+    [String.raw`\pm`, "±"], [String.raw`\mp`, "∓"], [String.raw`\sum`, "Σ"], [String.raw`\log`, "log"], [String.raw`\lg`, "lg"],
+    [String.raw`\sin`, "sin"], [String.raw`\cos`, "cos"], [String.raw`\tan`, "tan"], [String.raw`\circ`, "°"], [String.raw`\%`, "%"],
+    [String.raw`\ldots`, "…"], [String.raw`\dots`, "…"], [String.raw`\cdots`, "⋯"], [String.raw`\quad`, " "], [String.raw`\qquad`, "  "],
+    [String.raw`\,`, " "], [String.raw`\;`, " "], [String.raw`\!`, ""], [String.raw`\left`, ""], [String.raw`\right`, ""],
+    [String.raw`\{`, "{"], [String.raw`\}`, "}"], [String.raw`\_`, "_"], [String.raw`\checkmark`, "✓"], [String.raw`\blacksquare`, "■"],
+    [String.raw`\Longleftrightarrow`, "⇔"], [String.raw`\iff`, "⇔"], [String.raw`\implies`, "⇒"], [String.raw`\propto`, "∝"],
+    [String.raw`\varnothing`, "∅"], [String.raw`\infty`, "∞"], [String.raw`\alpha`, "α"], [String.raw`\beta`, "β"], [String.raw`\gamma`, "γ"],
+    [String.raw`\Delta`, "Δ"], [String.raw`\ell`, "ℓ"], [String.raw`\gtrless`, "≷"], [String.raw`\setminus`, "\\"],
+  ]);
+  for (const [source, target] of [...symbols].sort((a, b) => b[0].length - a[0].length)) out = out.split(source).join(target);
+  const superscripts = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "−": "⁻", "=": "⁼", "(": "⁽", ")": "⁾", n: "ⁿ", x: "ˣ", y: "ʸ" };
+  return out
+    .replace(/\\[a-zA-Z]+/g, "")
+    .replace(/\\[()[\]]/g, "")
+    .replace(/\$\$?/g, "")
+    .replace(/\^\{([^{}]+)\}|\^([0-9])/g, (_match, grouped, single) => [...(grouped ?? single)].map((char) => superscripts[char] ?? char).join(""))
+    .replace(/\\hat\s*([A-Za-z])/g, "$1̂")
+    .replace(/\\bar\s*([A-Za-z])/g, "$1̄");
+}
+
+let taUpdatedNotesCache;
+function taUpdatedNote(grade, number, pathway) {
+  if (taUpdatedNotesCache === undefined) {
+    taUpdatedNotesCache = {};
+    for (const p of PATHWAYS) {
+      const file = path.join(MATHS_TA_UPDATED_NOTES, `Mathematics_Tamil_${p[0].toUpperCase()}${p.slice(1)}_Notes.json`);
+      if (!exists(file)) {
+        taUpdatedNotesCache = null;
+        break;
+      }
+      const data = JSON.parse(read(file));
+      taUpdatedNotesCache[p] = new Map(data.grades.flatMap((g) => g.chapters.map((ch) => [`${g.grade}:${ch.chapter_number}`, ch])));
+    }
+  }
+  if (!taUpdatedNotesCache) return null;
+  const chapter = taUpdatedNotesCache[pathway].get(`${grade}:${number}`);
+  if (!chapter) throw new Error(`Missing updated Tamil Mathematics ${pathway} notes for Grade ${grade}, Chapter ${number}`);
+  const markdown = taMarkdownMath(chapter.content_markdown).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](/maths/ta/notes/assets/$2)");
+  const concepts = [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: match[1], blocks: [] }));
+  return { intro: "", remember: "", markdown, concepts };
+}
+
+function publishTamilNoteAssets() {
+  const assets = path.join(MATHS_TA_UPDATED_NOTES, "assets");
+  if (exists(assets)) {
+    fs.mkdirSync(MATHS_TA_UPDATED_PUBLIC, { recursive: true });
+    fs.cpSync(assets, path.join(MATHS_TA_UPDATED_PUBLIC, "assets"), { recursive: true });
+  }
+}
+
 function readMathsGradeTa(subject, grade) {
   const dir = path.join(CONTENT, subject.dir, `Grade_${grade}_Tamil`);
   const load = (section) => JSON.parse(read(path.join(dir, `Mathematics_Grade${grade}_Tamil_${section}.json`)));
@@ -1368,7 +1444,9 @@ function readMathsGradeTa(subject, grade) {
     .sort((a, b) => a.chapter_sequence - b.chapter_sequence)
     .map((ch) => {
       const id = ch.chapter_id;
-      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, taNotes(ch.pathways?.[p])]));
+      const pathwayNotes = Object.fromEntries(
+        PATHWAYS.map((p) => [p, taUpdatedNote(grade, ch.chapter_sequence, p) || taNotes(ch.pathways?.[p])]),
+      );
       const cardList = cardsBy.get(id)?.cards ?? [];
       const cardOrder = taOrder(cardsBy.get(id), cardList);
       const quizList = quizBy.get(id)?.questions ?? [];
@@ -1948,6 +2026,19 @@ function taPractice(items) {
 /** The notes of one lesson, topic or skill as markdown, in the order a student revises it. */
 function tamilNotesBody(rec, written, practice) {
   const c = rec.content || {};
+  const listField = (value) => (Array.isArray(value) ? value : value ? [value] : []).map(taText).filter(Boolean);
+  const teachingSections = (c.teaching_sections || [])
+    .map((section) => {
+      const body = taText(section.body).replace(/^•\s+/gm, "- ");
+      return [section.heading ? `## ${taText(section.heading)}` : "", body].filter(Boolean).join("\n\n");
+    })
+    .filter(Boolean);
+  const correctVsIncorrect = (c.correct_vs_incorrect || [])
+    .map((item) => [`- **தவறு:** ${taText(item.incorrect)}`, `  **சரி:** ${taText(item.correct)}`].filter(Boolean).join("\n"))
+    .join("\n");
+  const commonlyConfused = (c.commonly_confused || [])
+    .map((item) => `### ${taText(item.concepts)}\n\n${taText(item.difference)}`)
+    .join("\n\n");
   const facts = [
     ["ஆசிரியர்", c.author],
     ["மூலம்", c.source],
@@ -1959,6 +2050,11 @@ function tamilNotesBody(rec, written, practice) {
     taSection("விளக்கம்", c.explanation),
     c.exam_principle ? taQuote("🎓", "தேர்வு நோக்கு", c.exam_principle) : "",
     taSection("பின்னணி", c.background),
+    listField(c.prerequisites).length ? taSection("முன் அறிந்திருக்க வேண்டியது", taList(listField(c.prerequisites))) : "",
+    listField(c.learning_path).length ? taSection("கற்றல் பாதை", taList(listField(c.learning_path))) : "",
+    teachingSections.join("\n\n"),
+    correctVsIncorrect ? taSection("சரியானதும் தவறானதும்", correctVsIncorrect) : "",
+    commonlyConfused ? taSection("குழப்பமடையக்கூடிய கருத்துகள்", commonlyConfused) : "",
     taSection("பாடச் சுருக்கம்", c.summary),
     taSection("முக்கிய கருத்துகள்", taList(c.key_points)),
     taSection("கருப்பொருள்கள்", taList(c.themes)),
@@ -1978,12 +2074,15 @@ function tamilNotesBody(rec, written, practice) {
     taSection("முக்கிய சொற்கள்", taVocabulary(c.important_vocabulary)),
     taQuoteList("⚠️", "பொதுவான தவறுகள்", c.common_mistakes),
     taQuoteList("📝", "தேர்வுக் குறிப்புகள்", c.exam_tips),
+    c.exam_guidance ? taQuote("🎓", "தேர்வு வழிகாட்டல்", c.exam_guidance) : "",
     taQuoteList("📌", "நினைவில் கொள்க", c.remember),
     c.did_you_know ? taQuote("💡", "உங்களுக்குத் தெரியுமா?", c.did_you_know) : "",
     taSection("விரைவு மீட்டல்", taList(c.quick_revision)),
     taSection("நீங்களே முயலுங்கள்", taTryYourself(c.try_yourself)),
     written.length ? taSection("எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", taWritten(written)) : "",
     practice.length ? taSection("எழுத்துப் பயிற்சிகள்", `${taText(practice[0].label || "StudyBuddy Practice Task (not a past-paper question)")}\n\n${taPractice(practice)}`) : "",
+    c.textbook_reference ? `> 📖 **பாடநூல் குறிப்பு:** ${taText(c.textbook_reference)}` : "",
+    c.text_status ? `> 📌 **உரை குறிப்பு:** ${taText(c.text_status)}` : "",
     textbook.length ? `> 📌 **பாடநூலில்:** ${textbook.join(" · ")}` : "",
     rec.past_paper_note ? `> 📝 **கடந்தகால வினாக்கள்:** ${taText(rec.past_paper_note)}` : "",
   ]
@@ -2156,6 +2255,7 @@ const SCIENCE_PATHWAYS = [
 ];
 
 function build() {
+  publishTamilNoteAssets();
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_CATALOG), { recursive: true });
   for (const f of fs.readdirSync(OUT_CHAPTERS)) fs.unlinkSync(path.join(OUT_CHAPTERS, f));
