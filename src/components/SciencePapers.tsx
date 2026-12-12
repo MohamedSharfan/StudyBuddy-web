@@ -55,6 +55,7 @@ export function SciencePapers({
         (mcq.length ? (
           <MathsQuizRunner
             kind="pastpaper"
+            showNumericKeyboard={false}
             itemId={itemId}
             done={done}
             nextHref={nextHref}

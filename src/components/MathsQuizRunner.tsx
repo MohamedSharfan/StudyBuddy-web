@@ -59,6 +59,7 @@ export function MathsQuizRunner({
   nextHref,
   nextLabel,
   kind = "quiz",
+  showNumericKeyboard = true,
 }: {
   questions: RunnerMathsQuestion[];
   /** "pastpaper": Science Paper I practice, which completes the Past papers step. */
@@ -67,6 +68,8 @@ export function MathsQuizRunner({
   done: boolean;
   nextHref?: string;
   nextLabel?: string;
+  /** The keypad is for Mathematics chapter quizzes; other subjects retain their native input. */
+  showNumericKeyboard?: boolean;
 }) {
   const baseOrder = useMemo(() => questions.map((_, i) => i), [questions]);
   const [order, setOrder] = useState(baseOrder);
@@ -77,6 +80,31 @@ export function MathsQuizRunner({
   const [shown, setShown] = useState(false); // problem solving: answer revealed, waiting for self-mark
   const [finished, setFinished] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const insertInputText = (value: string) => {
+    const field = inputRef.current;
+    if (!field) return;
+    const start = field.selectionStart ?? input.length;
+    const end = field.selectionEnd ?? start;
+    const next = `${input.slice(0, start)}${value}${input.slice(end)}`;
+    setInput(next);
+    requestAnimationFrame(() => {
+      field.focus({ preventScroll: true });
+      field.setSelectionRange(start + value.length, start + value.length);
+    });
+  };
+  const eraseInputText = () => {
+    const field = inputRef.current;
+    if (!field) return;
+    const start = field.selectionStart ?? input.length;
+    const end = field.selectionEnd ?? start;
+    if (start === 0 && end === 0) return;
+    const from = start === end ? Math.max(0, start - 1) : start;
+    setInput(`${input.slice(0, from)}${input.slice(end)}`);
+    requestAnimationFrame(() => {
+      field.focus({ preventScroll: true });
+      field.setSelectionRange(from, from);
+    });
+  };
   const { result, pending, claim, clear } = useAward(kind, itemId);
 
   const qi = order[pos];
@@ -304,7 +332,7 @@ export function MathsQuizRunner({
           </div>
         ) : typed(q) ? (
           <form
-            className="mt-6 flex flex-col sm:flex-row gap-3"
+            className="mt-6"
             onSubmit={(e) => {
               e.preventDefault();
               answer(input);
@@ -313,23 +341,40 @@ export function MathsQuizRunner({
             <label className="sr-only" htmlFor="maths-answer">
               Your answer
             </label>
-            <input
-              id="maths-answer"
-              ref={inputRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              disabled={Boolean(picked)}
-              inputMode={q.type === "numeric" ? "decimal" : "text"}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              placeholder={q.type === "numeric" ? "Type your answer, e.g. 22" : q.type === "fill_blank" ? "Type the missing part" : "Type your answer"}
-              className="input math-text flex-1 !text-lg"
-            />
-            {!picked && (
-              <button type="submit" className="btn btn-gold !min-h-[52px]" disabled={!input.trim()}>
-                Check
-              </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                id="maths-answer"
+                ref={inputRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                disabled={Boolean(picked)}
+                inputMode={q.type === "numeric" ? (showNumericKeyboard ? "none" : "decimal") : "text"}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                placeholder={q.type === "numeric" ? "Type your answer, e.g. 22" : q.type === "fill_blank" ? "Type the missing part" : "Type your answer"}
+                className="input math-text flex-1 !text-lg"
+              />
+              {!picked && (
+                <button type="submit" className="btn btn-gold !min-h-[52px]" disabled={!input.trim()}>
+                  Check
+                </button>
+              )}
+            </div>
+            {showNumericKeyboard && q.type === "numeric" && !picked && (
+              <div className="grid grid-cols-6 gap-2 mt-3" aria-label="Math keyboard">
+                {["7", "8", "9", "÷", "×", "⌫", "4", "5", "6", "(", ")", "Clear", "1", "2", "3", ".", "−", "+", "0", "/", "^", "%", "√", "π", "x", "="].map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-label={key === "⌫" ? "Delete previous character" : key === "Clear" ? "Clear answer" : key}
+                    onClick={() => key === "Clear" ? setInput("") : key === "⌫" ? eraseInputText() : insertInputText(key)}
+                    className="min-h-11 rounded-xl border border-line bg-card-2 px-2 font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-electric/40"
+                  >
+                    {key}
+                  </button>
+                ))}
+              </div>
             )}
           </form>
         ) : (
