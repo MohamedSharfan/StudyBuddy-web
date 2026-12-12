@@ -30567,25 +30567,59 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "magnetic materials and magnetic fields",
-              "the magnetic field around a current-carrying wire",
-              "the force on a current in a magnetic field, and how loudspeakers and motors use it",
-              "electromagnetic induction, generators and transformers"
+              "What a magnetic field is and how a compass shows its direction",
+              "That an electric current produces a magnetic field, and how to find its direction (corkscrew rule and right hand grip rule)",
+              "That a current-carrying wire in a magnetic field feels a force, and how to find its direction (Fleming's left hand rule)",
+              "How a loudspeaker and a DC motor work",
+              "What electromagnetic induction is, the factors that affect it, and Fleming's right hand rule",
+              "How an AC dynamo, a moving coil microphone and a bicycle dynamo work; the difference between DC and AC",
+              "How a transformer works, step-up and step-down transformers, and how to calculate voltages and currents"
             ],
-            "why_it_matters": "Fans, speakers, phone chargers, power stations and bicycle lamps all depend on electromagnetism.",
-            "after_this_chapter": "You can use Fleming's rules and the transformer equations, and explain motors and generators."
+            "why_it_matters": "Almost every machine that moves using electricity (fans, pumps, electric cars) uses a motor, and almost all our electricity is produced by generators. Transformers bring electricity from power stations to your home at a safe voltage.",
+            "after_this_chapter": "You will be able to use the three hand rules, explain motors, dynamos and transformers, and solve transformer calculations."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g11_c13_f_t00_b001",
-              "type": "text",
-              "text": "In earlier grades you learnt that like poles repel, unlike poles attract and a compass points north–south."
+              "type": "heading",
+              "text": "Ideas you need first"
             },
             {
               "block_id": "sci_g11_c13_f_t00_b002",
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Magnet",
+                  "simple_meaning": "An object that attracts iron and has a north (N) and a south (S) pole",
+                  "example": "Like poles repel; unlike poles attract"
+                },
+                {
+                  "term": "Magnetic material",
+                  "simple_meaning": "Material attracted by a magnet",
+                  "example": "Iron, steel, nickel"
+                },
+                {
+                  "term": "Current (I)",
+                  "simple_meaning": "Flow of charge; unit ampere (A); conventional current flows from + to −",
+                  "example": ""
+                },
+                {
+                  "term": "Voltage (V)",
+                  "simple_meaning": "Electrical \"push\"; unit volt (V)",
+                  "example": ""
+                },
+                {
+                  "term": "Galvanometer",
+                  "simple_meaning": "A meter that detects very small currents; a centre-zero galvanometer deflects left or right depending on the direction of the current",
+                  "example": ""
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g11_c13_f_t00_b003",
               "type": "callout",
-              "callout_type": "science_around_you",
-              "text": "Large electromagnets in scrap yards lift iron and steel; switching off the current drops the load."
+              "callout_type": "remember_this",
+              "text": "Three directions at right angles: on paper we use arrows for left/right/up/down, a **dot ⊙** for \"coming out of the page towards you\" and a **cross ⊗** for \"going into the page\". (Think of an arrow: you see its point coming at you, its tail feathers going away.)"
             }
           ],
           "topics": [
@@ -30595,43 +30629,110 @@
               "title": "Magnetism",
               "blocks": [
                 {
+                  "block_id": "sci_g11_c13_f_t01_b001",
+                  "type": "heading",
+                  "text": "Two kinds of magnets"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b002",
+                  "type": "text",
+                  "text": "Large **electromagnets** are used to lift scrap iron and steel. There are two main types of magnet:"
+                },
+                {
                   "block_id": "sci_g11_c13_f_t01_b003",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_magnetic_materials_en",
-                  "caption": "What magnets attract."
+                  "type": "table",
+                  "headers": [
+                    "Type",
+                    "Magnetism",
+                    "Examples"
+                  ],
+                  "rows": [
+                    [
+                      "Electromagnet",
+                      "Only while a current flows in its coil",
+                      "Scrap-yard crane, electric bell, relays"
+                    ],
+                    [
+                      "Permanent magnet",
+                      "Always (a property of the material)",
+                      "Fridge magnet, compass needle, loudspeaker magnet"
+                    ]
+                  ],
+                  "caption": "Types of magnet"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t01_b004",
-                  "type": "definition",
-                  "term": "Magnetic field",
-                  "definition": "The region around a magnet where it affects other magnets or moving charges.",
-                  "simple_explanation": "It has both strength and direction."
+                  "type": "text",
+                  "text": "Magnets are used in electric motors, magnetic cards, MRI machines in hospitals and many other instruments."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t01_b005",
                   "type": "image",
-                  "image_ref": "img_g11_c13_bar_magnet_field_en",
-                  "caption": "Field of a bar magnet."
+                  "image_ref": "img_g11_c13_magnetic_materials_en",
+                  "caption": "Objects attracted and not attracted by a magnet."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t01_b006",
                   "type": "text",
-                  "text": "A **compass** is a small magnet on a pivot. In a magnetic field its north end points along the field lines, which go from N to S outside a magnet."
+                  "text": "Objects made of **iron, steel or nickel** are attracted; **plastic, wood, paper, rubber** (and brass, glass) are not."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t01_b007",
-                  "type": "callout",
-                  "callout_type": "did_you_know",
-                  "text": "Some birds use the Earth's magnetic field to find their way."
+                  "type": "heading",
+                  "text": "The magnetic field"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t01_b008",
+                  "type": "definition",
+                  "term": "Magnetic field",
+                  "definition": "The region around a magnet in which it can affect another magnet (or a moving charge).",
+                  "simple_explanation": "The area around a magnet where its \"pull\" can be felt."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b009",
+                  "type": "text",
+                  "text": "We cannot see a magnetic field, but a **compass** (a small, light magnet on a pivot) detects it. With no other magnet nearby, a compass points north–south because of the **Earth's magnetic field**. Some birds use the Earth's field to navigate."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b010",
+                  "type": "experiment",
+                  "title": "Activity 13.1: What makes a compass deflect?",
+                  "aim": "To find which objects produce a magnetic field.",
+                  "materials": [
+                    "A compass; pieces of glass, iron, plastic and brass; a magnet"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Place the compass on a table and let it settle.",
+                    "Bring each object close to the compass, one at a time."
+                  ],
+                  "observations": "The needle deflects only when the magnet is brought near.",
+                  "conclusion": "A magnet produces a magnetic field around it. (A piece of iron is attracted to a magnet but is not itself a magnet unless magnetised.)",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b011",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_bar_magnet_field_en",
+                  "caption": "Field lines around a bar magnet; compasses point along them."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b012",
+                  "type": "bullets",
+                  "items": [
+                    "The **direction** of the field at a point is the direction the compass's N end points.",
+                    "Outside a magnet, field lines go **from N to S**.",
+                    "Where lines are **closer together**, the field is **stronger**.",
+                    "A magnetic field has both **size (strength) and direction**."
+                  ],
+                  "title": "How to read field lines"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t01_b013",
                   "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "Is a brass key attracted by a magnet?",
-                  "answer": "No",
-                  "explanation": "Brass is not a magnetic material.",
-                  "reveal": true
+                  "callout_type": "did_you_know",
+                  "text": "The compass was invented in China in about the 11th century. Natural magnets (lodestone) were known for thousands of years before that."
                 }
               ]
             },
@@ -30641,74 +30742,479 @@
               "title": "Magnetic effect of a current",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c13_f_t02_b009",
+                  "block_id": "sci_g11_c13_f_t02_b001",
+                  "type": "heading",
+                  "text": "A current makes a magnetic field"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b002",
+                  "type": "text",
+                  "text": "The Danish scientist **Hans Christian Ørsted** was the first to notice that a compass near a current-carrying wire deflects."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b003",
+                  "type": "experiment",
+                  "title": "Activity 13.2: Compass near a wire",
+                  "aim": "To show that a current produces a magnetic field.",
+                  "materials": [
+                    "A compass, a straight copper wire, batteries, connecting wires, a switch"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Place the compass on the table. Hold the wire AB above it, along the north–south direction.",
+                    "Close the switch so a current flows from A to B. Watch the needle. Open the switch.",
+                    "Put the compass above the wire and repeat.",
+                    "Reverse the battery (current B to A) and repeat with the compass below and then above."
+                  ],
+                  "observations": "The needle deflects only while current flows. It deflects the opposite way when the compass is moved from below to above the wire, and the opposite way again when the current is reversed.",
+                  "conclusion": "A current produces a magnetic field around the wire. Its direction depends on the direction of the current.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b004",
+                  "type": "heading",
+                  "text": "Direction of the field around a straight wire"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b005",
                   "type": "image",
                   "image_ref": "img_g11_c13_wire_field_en",
-                  "caption": "Field around a wire."
+                  "caption": "Field lines are circles around the wire."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b006",
+                  "type": "text",
+                  "text": "The field lines are **circles around the wire**. Two rules give the direction:"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b007",
+                  "type": "table",
+                  "headers": [
+                    "Rule",
+                    "How to use it"
+                  ],
+                  "rows": [
+                    [
+                      "Maxwell's corkscrew rule",
+                      "Turn a corkscrew (or ordinary screw) so its tip moves in the direction of the current. The direction you turn it is the direction of the field."
+                    ],
+                    [
+                      "Right hand grip rule",
+                      "Grip the wire with your right hand, thumb pointing along the current. Your curled fingers show the field direction."
+                    ]
+                  ],
+                  "caption": "Rules for the field around a wire"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b008",
+                  "type": "text",
+                  "text": "Current flowing **upwards** (towards you if looking down) → field **anticlockwise** seen from above. Reverse the current → the field reverses."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b009",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dot_cross_en",
+                  "caption": "Current from A to B: field comes out of the page above the wire and goes into the page below it."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b010",
-                  "type": "text",
-                  "text": "A current in a wire produces a magnetic field in circles around the wire (Oersted's discovery). Reversing the current reverses the field."
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "A current flows from right to left along a wire drawn on the page. Is the field above the wire into or out of the page?",
+                  "answer": "Into the page (⊗). It is the reverse of the A → B (left to right) case, where the field above is out of the page.",
+                  "reveal": true
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b011",
-                  "type": "definition",
-                  "term": "Right hand grip rule",
-                  "definition": "Hold the wire in the right hand with the thumb along the current; the fingers curl in the direction of the field."
+                  "type": "heading",
+                  "text": "Force on a current-carrying wire in a magnetic field"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b012",
                   "type": "image",
-                  "image_ref": "img_g11_c13_dot_cross_en",
-                  "caption": "Dots and crosses."
+                  "image_ref": "img_g11_c13_force_on_conductor_en",
+                  "caption": "A rod BC rolls along brass rails when a current flows through it between magnet poles."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b013",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_force_on_conductor_en",
-                  "caption": "Force on a conductor."
+                  "type": "experiment",
+                  "title": "Activity 13.3: Force on a conductor",
+                  "aim": "To find whether a force acts on a current-carrying conductor in a magnetic field.",
+                  "materials": [
+                    "A U-shaped magnet, a short metal rod BC, two brass rods (rails) pushed through thick cardboard, two dry cells, a switch"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Place the rails so the rod BC rests on them between the poles of the magnet. Connect the cells and switch to the ends of the rails.",
+                    "Close the switch and watch BC.",
+                    "Reverse the cells and repeat. Then turn the magnet over (swap the poles) and repeat."
+                  ],
+                  "observations": "BC rolls along the rails (away from the magnet). Reversing the current makes it roll the other way. Swapping the poles also reverses the direction.",
+                  "conclusion": "A force acts on a current-carrying conductor in a magnetic field. Its direction depends on the directions of the current and the field.",
+                  "explanation": "",
+                  "exam_tip": ""
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b014",
                   "type": "text",
-                  "text": "A wire carrying a current across a magnetic field feels a **force**. The force is at right angles to both the current and the field."
+                  "text": "The current, the field and the force are all **at right angles** to each other."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b015",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_fleming_rules_en",
-                  "caption": "Fleming's rules."
+                  "type": "bullets",
+                  "items": [
+                    "the **current** is bigger",
+                    "the **length of wire** in the field is longer",
+                    "the **magnetic field** is stronger"
+                  ],
+                  "title": "The force is bigger when"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b016",
-                  "type": "definition",
-                  "term": "Fleming's left hand rule",
-                  "definition": "First finger = Field, seCond finger = Current, thuMb = Motion (force).",
-                  "simple_explanation": "used for motors"
+                  "type": "heading",
+                  "text": "Fleming's left hand rule"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b017",
                   "type": "image",
-                  "image_ref": "img_g11_c13_loudspeaker_en",
-                  "caption": "Loudspeaker."
+                  "image_ref": "img_g11_c13_fleming_rules_en",
+                  "caption": "Fleming's left hand rule (motors) and right hand rule (generators)."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b018",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_dc_motor_en",
-                  "caption": "DC motor."
+                  "type": "text",
+                  "text": "Hold the **thumb, first finger and second finger of your LEFT hand** at right angles to each other."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b019",
-                  "type": "text",
-                  "text": "In a **DC motor** the two sides of the coil are pushed in opposite directions, so the coil turns. A **commutator** reverses the current every half turn so it keeps turning the same way. A motor changes electrical energy into mechanical energy."
+                  "type": "table",
+                  "headers": [
+                    "Finger",
+                    "Shows",
+                    "Memory aid"
+                  ],
+                  "rows": [
+                    [
+                      "First finger",
+                      "Field (N → S)",
+                      "**F**irst = **F**ield"
+                    ],
+                    [
+                      "SeCond finger",
+                      "Current (+ → −)",
+                      "se**C**ond = **C**urrent"
+                    ],
+                    [
+                      "ThuMb",
+                      "Force / Motion",
+                      "thu**M**b = **M**otion"
+                    ]
+                  ],
+                  "caption": "Fleming's left hand rule"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t02_b020",
+                  "type": "worked_example",
+                  "title": "Using Fleming's left hand rule",
+                  "level": "foundation",
+                  "problem": "In Exercise 13.1 (i), the N pole is on the left and the S pole on the right. The current comes out of the page (⊙). Which way is the force on the wire?",
+                  "given": [
+                    "Field: left → right (N to S). Current: towards you."
+                  ],
+                  "required": "Direction of the force",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Point your first finger to the right (field)",
+                      "explanation": "Field goes from N to S"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Point your second finger towards your face (current out of the page)",
+                      "explanation": "⊙ means towards you"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Your thumb now points upwards",
+                      "explanation": "Keep all three at right angles"
+                    }
+                  ],
+                  "final_answer": "The force is upwards (towards the top of the page).",
+                  "common_mistake": "Using the right hand. Motors and forces always use the LEFT hand."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b021",
+                  "type": "table",
+                  "headers": [
+                    "Figure",
+                    "Field",
+                    "Current",
+                    "Force"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "Left → right",
+                      "Out of page ⊙",
+                      "Up"
+                    ],
+                    [
+                      "(ii)",
+                      "Left → right",
+                      "Into page ⊗",
+                      "Down"
+                    ],
+                    [
+                      "(iii)",
+                      "Right → left (S on left)",
+                      "Out of page ⊙",
+                      "Down"
+                    ],
+                    [
+                      "(iv)",
+                      "Right → left",
+                      "Into page ⊗",
+                      "Up"
+                    ]
+                  ],
+                  "caption": "Answers to Exercise 13.1"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b022",
                   "type": "callout",
                   "callout_type": "remember_this",
-                  "text": "Left hand for motors (force); right hand for generators (induced current)."
+                  "text": "Reverse **either** the current **or** the field → the force reverses. Reverse **both** → the force stays the same."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b023",
+                  "type": "heading",
+                  "text": "The loudspeaker"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b024",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_loudspeaker_en",
+                  "caption": "Cross-section of a loudspeaker."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b025",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Job"
+                  ],
+                  "rows": [
+                    [
+                      "Ring magnet (with soft iron frame)",
+                      "Provides a strong magnetic field in the narrow gap"
+                    ],
+                    [
+                      "Coil",
+                      "Carries the varying current; is pushed in and out by the force"
+                    ],
+                    [
+                      "Light cardboard cone",
+                      "Attached to the coil; vibrates and pushes the air to make sound waves"
+                    ]
+                  ],
+                  "caption": "Parts of a loudspeaker"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b026",
+                  "type": "text",
+                  "text": "**How it works:** a current that **varies like the sound wave** flows through the coil. The force on the coil changes size and direction with the current, so the coil and cone **vibrate back and forth**, producing sound."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b027",
+                  "type": "text",
+                  "text": "Energy change: **electrical energy → sound (kinetic) energy**."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b028",
+                  "type": "heading",
+                  "text": "The DC motor"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b029",
+                  "type": "text",
+                  "text": "DC motors drive toy cars, hybrid and electric cars, and electric trains."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b030",
+                  "type": "experiment",
+                  "title": "Activity 13.4: Making a simple motor",
+                  "aim": "To build a simple DC motor.",
+                  "materials": [
+                    "A dry cell, insulated copper wire, two needles with large eyes, clay, cello tape, a knife, a small ring magnet"
+                  ],
+                  "safety": [
+                    "Take care with the knife; the coil wire can get warm."
+                  ],
+                  "steps": [
+                    "Wind about 30 turns of wire round a pen to make a coil. Wrap the free ends round the coil to hold it, leaving two straight ends sticking out on opposite sides.",
+                    "Scrape the insulation off the ends, but only on ONE side (the same side) of each end.",
+                    "Push the ends through the needle eyes. Tape the needles to the two terminals of the dry cell; fix the cell with clay.",
+                    "Fix the ring magnet on the cell, under the coil."
+                  ],
+                  "observations": "The coil spins (give it a small push if it doesn't start).",
+                  "conclusion": "The current in the coil, in the magnet's field, produces forces that turn the coil.",
+                  "explanation": "The two sides of the coil carry current in opposite directions, so they get opposite forces (a turning pair, called a couple). Scraping only half the insulation stops the current for the second half of each turn, otherwise the forces would push the coil back the other way.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b031",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dc_motor_en",
+                  "caption": "DC motor: the forces on the two sides of the coil form a couple; the commutator reverses the current every half turn."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b032",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "What it is",
+                    "Job"
+                  ],
+                  "rows": [
+                    [
+                      "Armature",
+                      "Coil wound on a steel or iron core, on an axle",
+                      "Turns when current flows (produces the couple)"
+                    ],
+                    [
+                      "Magnetic poles",
+                      "Permanent magnet N and S around the armature",
+                      "Provide the magnetic field"
+                    ],
+                    [
+                      "Commutator (split rings)",
+                      "Two half-rings joined to the coil ends; they turn with the coil",
+                      "Reverse the current in the coil every half turn so it keeps turning the same way"
+                    ],
+                    [
+                      "Brushes",
+                      "Carbon blocks pressing on the split rings; do not turn",
+                      "Connect the turning coil to the battery"
+                    ]
+                  ],
+                  "caption": "Main parts of a DC motor"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b033",
+                  "type": "bullets",
+                  "items": [
+                    "Current flows round the coil ABCD. By Fleming's left hand rule, one side (AB) is pushed down and the other (CD) is pushed up, so the coil turns.",
+                    "After half a turn, the split rings have swapped brushes, so the current in the coil is reversed (DCBA).",
+                    "Now the side on the left is again pushed up and the side on the right pushed down, so the coil keeps turning **the same way**.",
+                    "Reversing the battery reverses the direction of rotation."
+                  ],
+                  "title": "How the motor keeps turning"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b034",
+                  "type": "text",
+                  "text": "Energy change: **electrical energy → mechanical (kinetic) energy**."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b035",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "The brushes do **not** rotate; the **split rings** rotate with the coil."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b036",
+                  "type": "heading",
+                  "text": "Answers to Exercise 13.2"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b037",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "To find the direction of the force (motion) on a current-carrying conductor in a magnetic field"
+                    ],
+                    [
+                      "(ii)",
+                      "A = first finger: magnetic field; B = second finger: current; C = thumb: force (motion)"
+                    ],
+                    [
+                      "(iii)",
+                      "The wire swings in a direction at right angles to both the field and the current. Compared with (a): (b) has the poles swapped → opposite direction; (c) has the current reversed → opposite direction; (d) has both reversed → same direction as (a)"
+                    ]
+                  ],
+                  "caption": "Question 1"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b038",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "A: permanent magnet (with its soft iron frame); B: cardboard cone; C: coil"
+                    ],
+                    [
+                      "(ii)",
+                      "It is a varying (alternating) current that changes in the same pattern as the sound"
+                    ],
+                    [
+                      "(iii)",
+                      "The varying current in the coil, in the magnet's field, gives a varying force; the coil and cone vibrate back and forth and make sound waves"
+                    ],
+                    [
+                      "(iv)",
+                      "Electrical energy → sound energy"
+                    ],
+                    [
+                      "(v)",
+                      "Magnet: provides the field; cone: pushes the air to make sound; coil: carries the current and moves the cone"
+                    ]
+                  ],
+                  "caption": "Question 2: loudspeaker"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t02_b039",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "P and Q: brushes"
+                    ],
+                    [
+                      "(ii)",
+                      "X and Y: split rings (commutator)"
+                    ],
+                    [
+                      "(iii)",
+                      "From the + terminal of E: P → X → A → B → C → D → Y → Q → K → back to the − terminal of E"
+                    ],
+                    [
+                      "(iv)",
+                      "Clockwise, seen from the commutator end (AB is pushed down, CD pushed up)"
+                    ],
+                    [
+                      "(v)",
+                      "V and U: magnetic poles that give the field. E: battery that supplies the current. P and Q: brushes that connect the battery to the rotating split rings. X and Y: split rings that reverse the current in the coil every half turn"
+                    ],
+                    [
+                      "(vi)",
+                      "(a) The motor turns the opposite way. (b) The motor turns with a greater force (faster)"
+                    ]
+                  ],
+                  "caption": "Question 3: DC motor"
                 }
               ]
             },
@@ -30718,165 +31224,842 @@
               "title": "Electromagnetic induction",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c13_f_t03_b021",
+                  "block_id": "sci_g11_c13_f_t03_b001",
+                  "type": "heading",
+                  "text": "Making electricity with a magnet"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b002",
+                  "type": "text",
+                  "text": "A motor uses a current and a magnetic field to produce motion. **Electromagnetic induction is the opposite:** motion in a magnetic field produces a voltage (e.m.f.)."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b003",
                   "type": "definition",
                   "term": "Electromagnetic induction",
-                  "definition": "Producing an e.m.f. (voltage) in a conductor when it moves in a magnetic field or the field through it changes."
+                  "definition": "Producing an electromotive force (e.m.f.) across a conductor when it moves in a magnetic field, or when the magnetic field through it changes.",
+                  "simple_explanation": "Making electricity by changing the magnetism through a wire."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b004",
+                  "type": "text",
+                  "text": "**Michael Faraday** discovered this in **1831**. It is used to generate most of the world's electricity, and in magnetic cards (credit cards, ID cards)."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b005",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_induction_demo_en",
+                  "caption": "Moving a magnet into a coil makes the galvanometer deflect."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b006",
+                  "type": "experiment",
+                  "title": "Activity 13.5: Inducing a current",
+                  "aim": "To show electromagnetic induction.",
+                  "materials": [
+                    "A bar magnet, a cardboard reel (inner tube of a thread reel), about 1 m of thin (gauge 28) copper wire, a centre-zero galvanometer"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Wind the wire round the reel to make a coil; connect its ends to the galvanometer.",
+                    "Carry out each movement in the table and note whether the galvanometer deflects."
+                  ],
+                  "observations": "See the table below.",
+                  "conclusion": "The galvanometer deflects only while the distance between the magnet and the coil is changing.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b007",
+                  "type": "table",
+                  "headers": [
+                    "Magnet",
+                    "Coil",
+                    "Deflection?"
+                  ],
+                  "rows": [
+                    [
+                      "Towards the coil",
+                      "Still",
+                      "Yes"
+                    ],
+                    [
+                      "Still near the coil",
+                      "Still",
+                      "No"
+                    ],
+                    [
+                      "Away from the coil",
+                      "Still",
+                      "Yes (opposite way)"
+                    ],
+                    [
+                      "Still",
+                      "Towards the magnet",
+                      "Yes"
+                    ],
+                    [
+                      "Still",
+                      "Away from the magnet",
+                      "Yes (opposite way)"
+                    ],
+                    [
+                      "Away from the coil",
+                      "Away from the magnet",
+                      "Yes"
+                    ],
+                    [
+                      "Towards the coil",
+                      "Moving away at the same speed (gap unchanged)",
+                      "No"
+                    ],
+                    [
+                      "Rapidly towards the coil",
+                      "Still",
+                      "Yes, large"
+                    ],
+                    [
+                      "Slowly towards the coil",
+                      "Still",
+                      "Yes, small"
+                    ]
+                  ],
+                  "caption": "Results of Activity 13.5"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b008",
+                  "type": "bullets",
+                  "items": [
+                    "There is no battery, yet a current flows. The **relative motion** of the magnet and coil produces an **induced e.m.f.**",
+                    "An e.m.f. is induced only when the **magnetic field lines through the coil change** (increase or decrease).",
+                    "Faster change → bigger e.m.f."
+                  ],
+                  "title": "What this shows"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b009",
+                  "type": "bullets",
+                  "items": [
+                    "the coil has **more turns**",
+                    "the magnet is **stronger**",
+                    "the magnet or coil moves **faster**"
+                  ],
+                  "title": "The induced e.m.f. is bigger when"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b010",
+                  "type": "heading",
+                  "text": "Fleming's right hand rule"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b011",
+                  "type": "text",
+                  "text": "For a straight wire moving across a magnetic field, use the **RIGHT hand** (thumb, first and second fingers at right angles):"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b012",
+                  "type": "table",
+                  "headers": [
+                    "Finger",
+                    "Shows"
+                  ],
+                  "rows": [
+                    [
+                      "ThuMb",
+                      "Motion of the conductor"
+                    ],
+                    [
+                      "First finger",
+                      "Field (N → S)"
+                    ],
+                    [
+                      "SeCond finger",
+                      "Induced current"
+                    ]
+                  ],
+                  "caption": "Fleming's right hand rule"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b013",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Left hand = motors** (current in, motion out). **Right hand = generators** (motion in, current out)."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b014",
+                  "type": "table",
+                  "headers": [
+                    "Figure",
+                    "Field",
+                    "Motion",
+                    "Induced current"
+                  ],
+                  "rows": [
+                    [
+                      "(v)",
+                      "Left → right (N left)",
+                      "Up",
+                      "Into the page ⊗"
+                    ],
+                    [
+                      "(vi)",
+                      "Right → left (S left)",
+                      "Up",
+                      "Out of the page ⊙"
+                    ],
+                    [
+                      "(vii)",
+                      "Left → right",
+                      "Down",
+                      "Out of the page ⊙"
+                    ],
+                    [
+                      "(viii)",
+                      "Right → left",
+                      "Down",
+                      "Into the page ⊗"
+                    ]
+                  ],
+                  "caption": "Answers to Exercise 13.3 (v)–(viii): wire seen end-on"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b015",
+                  "type": "text",
+                  "text": "For (i)–(iv), the wire AB runs from the front (A) to the back (B) through the gap between the two blocks. Reading the poles that face each other across the gap: in (i) and (iii) the field in the gap is right → left; in (ii) and (iv) it is left → right. Then: (i) A → B, (ii) B → A, (iii) B → A, (iv) A → B."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b016",
+                  "type": "heading",
+                  "text": "The AC generator (dynamo)"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b017",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_ac_generator_en",
+                  "caption": "AC generator: coil, slip rings, carbon brushes and the induced e.m.f."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b018",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Job"
+                  ],
+                  "rows": [
+                    [
+                      "Coil ABCD on an axle (armature)",
+                      "Turned in the field; e.m.f. is induced in sides AB and CD"
+                    ],
+                    [
+                      "Strong magnet poles N and S",
+                      "Provide the field"
+                    ],
+                    [
+                      "Two slip rings (P, Q)",
+                      "Each joined to one end of the coil; turn with it"
+                    ],
+                    [
+                      "Two carbon brushes (X, Y)",
+                      "Press on the slip rings; connect to the outside circuit"
+                    ]
+                  ],
+                  "caption": "Parts of an AC generator"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b019",
+                  "type": "bullets",
+                  "items": [
+                    "Coil plane **perpendicular** to the field (0°, 180°, 360°): sides move along the field lines, cutting none → **e.m.f. = 0**.",
+                    "Coil plane **parallel** to the field (90°, 270°): sides cut the field lines fastest → **e.m.f. is maximum**.",
+                    "Every half turn, each side changes from moving up to moving down, so the current **changes direction**.",
+                    "The output is an **alternating current**; its graph is a **sine wave**."
+                  ],
+                  "title": "How the output changes as the coil turns"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b020",
+                  "type": "heading",
+                  "text": "Moving coil microphone"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b021",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dynamo_microphone_en",
+                  "caption": "Bicycle dynamo (left) and moving coil microphone (right)."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b022",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_induction_demo_en",
-                  "caption": "Inducing a current."
+                  "type": "text",
+                  "text": "Sound makes the **diaphragm** vibrate. The light **coil** attached to it moves back and forth in the field of a **magnet**, so the field through the coil changes and a small **alternating current** is induced. The current varies in the same pattern as the sound. (It is a loudspeaker working in reverse.)"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b023",
-                  "type": "text",
-                  "text": "A current is induced only while something is **changing** or **moving**. A faster movement, a stronger magnet or more turns give a bigger e.m.f."
+                  "type": "heading",
+                  "text": "Bicycle dynamo"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b024",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_ac_generator_en",
-                  "caption": "AC generator."
+                  "type": "text",
+                  "text": "- The **rough head** touches the tyre and spins fast as the wheel turns.\n- This spins a **cylindrical magnet**.\n- The changing field passes through a **coil wound on soft iron**, and an e.m.f. is induced. The soft iron guides most of the field lines through the coil, so the e.m.f. is larger.\n- As the magnet turns, the field through the coil reverses → the output is **AC**.\n- Ride faster → magnet spins faster → field changes faster → bigger e.m.f. → **brighter lamp**.\n- Energy change: **mechanical (kinetic) energy → electrical energy** (→ light in the lamp)."
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b025",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_dynamo_microphone_en",
-                  "caption": "Dynamo and microphone."
+                  "type": "heading",
+                  "text": "Direct current and alternating current"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b026",
-                  "type": "text",
-                  "text": "A bicycle dynamo changes mechanical energy into electrical energy. The faster you ride, the brighter the lamp."
+                  "type": "table",
+                  "headers": [
+                    "",
+                    "Direct current (DC)",
+                    "Alternating current (AC)"
+                  ],
+                  "rows": [
+                    [
+                      "Direction",
+                      "Stays the same",
+                      "Changes back and forth"
+                    ],
+                    [
+                      "Graph (current against time)",
+                      "Stays on one side of zero (a flat line for steady DC)",
+                      "Goes above and below zero"
+                    ],
+                    [
+                      "Sources",
+                      "Dry cells, car batteries, solar cells",
+                      "AC generators (power stations), bicycle dynamo"
+                    ],
+                    [
+                      "Uses",
+                      "Torches, phones, calculators, car electrics",
+                      "Mains electricity at home (230 V), transformers"
+                    ]
+                  ],
+                  "caption": "DC and AC"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b027",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_transformer_en",
-                  "caption": "Transformer."
+                  "type": "table",
+                  "headers": [
+                    "Graph",
+                    "Type",
+                    "Reason"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "DC",
+                      "Size varies, but always above zero, so the direction never changes"
+                    ],
+                    [
+                      "(b)",
+                      "DC",
+                      "A series of humps, all above zero (like rectified AC)"
+                    ],
+                    [
+                      "(c)",
+                      "AC",
+                      "Goes above and below zero"
+                    ],
+                    [
+                      "(d)",
+                      "DC",
+                      "Always below zero: one direction only (just the opposite direction)"
+                    ],
+                    [
+                      "(e)",
+                      "AC",
+                      "Square wave above and below zero"
+                    ],
+                    [
+                      "(f)",
+                      "DC",
+                      "Pulses, all below zero"
+                    ]
+                  ],
+                  "caption": "Answers to Exercise 13.4 Question 2"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b028",
-                  "type": "definition",
-                  "term": "Transformer",
-                  "definition": "Two coils on a soft iron core that change an alternating voltage to a higher or lower value."
+                  "type": "heading",
+                  "text": "Transformers"
                 },
                 {
                   "block_id": "sci_g11_c13_f_t03_b029",
+                  "type": "text",
+                  "text": "Transformers **change the voltage of an alternating supply**. They are found in power packs, phone chargers, computers and radios."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b030",
+                  "type": "experiment",
+                  "title": "Activity 13.6: Two coils on one iron core",
+                  "aim": "To show that a changing current in one coil induces a current in another.",
+                  "materials": [
+                    "About 2 m of gauge 28 copper wire, a bundle of soft iron wires, two dry cells (3 V), a switch, a centre-zero galvanometer"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Wind about 100 turns of wire round the soft iron bundle. Wind a second similar coil about 1 cm away on the same bundle.",
+                    "Connect the first coil to the cells and switch; connect the second coil to the galvanometer.",
+                    "Switch on, keep it on, switch off, keep it off, and watch the galvanometer each time."
+                  ],
+                  "observations": "Switch turned on: the needle flicks one way, then returns to zero. Switch kept on: no deflection. Switch turned off: the needle flicks the opposite way. Kept off: no deflection.",
+                  "conclusion": "A current is induced in the second coil only while the current (and so the magnetic field) in the first coil is changing.",
+                  "explanation": "The soft iron carries the field of the first coil through the second coil. A steady current gives a steady field, so nothing is induced.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b031",
+                  "type": "text",
+                  "text": "If we connect an **AC supply** to the first coil, its field changes all the time, so an AC voltage is induced in the second coil all the time. This is a **transformer**."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b032",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_transformer_en",
+                  "caption": "A transformer: primary and secondary coils on a soft iron core."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b033",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Description"
+                  ],
+                  "rows": [
+                    [
+                      "Primary coil (input)",
+                      "Connected to the AC supply; Np turns; voltage Vp"
+                    ],
+                    [
+                      "Secondary coil (output)",
+                      "Connected to the load; Ns turns; voltage Vs"
+                    ],
+                    [
+                      "Soft iron core",
+                      "Links the changing magnetic field from the primary to the secondary"
+                    ]
+                  ],
+                  "caption": "Parts of a transformer"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b034",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "A transformer **does not work with steady DC** (from a battery), because a steady current gives no change in the field. It works with AC (or a changing DC)."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b035",
                   "type": "formula",
-                  "name": "Transformer turns rule",
-                  "expression": "Vp ÷ Vs = Np ÷ Ns",
+                  "name": "Transformer voltage equation",
+                  "expression": "Vs ÷ Vp = Ns ÷ Np",
                   "symbols": [
                     {
-                      "symbol": "Vp",
-                      "meaning": "primary voltage",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "Vs",
-                      "meaning": "secondary voltage",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "Np",
-                      "meaning": "primary turns",
+                      "symbol": "Vp = primary (input) voltage (V)",
+                      "meaning": "",
                       "unit": ""
                     },
                     {
-                      "symbol": "Ns",
-                      "meaning": "secondary turns",
+                      "symbol": "Vs = secondary (output) voltage (V)",
+                      "meaning": "",
+                      "unit": ""
+                    },
+                    {
+                      "symbol": "Np = number of turns on the primary coil",
+                      "meaning": "",
+                      "unit": ""
+                    },
+                    {
+                      "symbol": "Ns = number of turns on the secondary coil",
+                      "meaning": "",
                       "unit": ""
                     }
                   ],
                   "rearrangements": [
-                    "Vs = Vp × Ns ÷ Np"
+                    "Vs = Vp × Ns ÷ Np",
+                    "Vp = Vs × Np ÷ Ns"
                   ]
                 },
                 {
-                  "block_id": "sci_g11_c13_f_t03_b030",
-                  "type": "worked_example",
-                  "title": "Secondary voltage",
-                  "level": "basic",
-                  "problem": "A transformer has 500 primary turns and 5000 secondary turns. The primary voltage is 12 V. Find the secondary voltage.",
-                  "given": [
-                    "Np = 500",
-                    "Ns = 5000",
-                    "Vp = 12 V"
+                  "block_id": "sci_g11_c13_f_t03_b036",
+                  "type": "table",
+                  "headers": [
+                    "Type",
+                    "Turns",
+                    "Voltage",
+                    "Example use"
                   ],
-                  "required": "Vs",
+                  "rows": [
+                    [
+                      "Step-up",
+                      "Ns more than Np",
+                      "Vs bigger than Vp",
+                      "Power station → transmission lines; microwave ovens; X-ray tubes"
+                    ],
+                    [
+                      "Step-down",
+                      "Ns fewer than Np",
+                      "Vs smaller than Vp",
+                      "Substations to homes; phone chargers, power packs, radios"
+                    ]
+                  ],
+                  "caption": "Step-up and step-down transformers"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b037",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_transmission_en",
+                  "caption": "From the power station to your home."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b038",
+                  "type": "text",
+                  "text": "Electricity is generated at about **11 kV**, stepped **up** to **220 kV** (or 132 kV) for the national grid, stepped **down** to **22 kV** for distribution, and then to **230 V** for homes."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b039",
+                  "type": "formula",
+                  "name": "Power in an ideal transformer",
+                  "expression": "Vp × Ip = Vs × Is",
+                  "symbols": [
+                    {
+                      "symbol": "Ip = current in the primary coil (A)",
+                      "meaning": "",
+                      "unit": ""
+                    },
+                    {
+                      "symbol": "Is = current in the secondary coil (A)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "Is = Vp × Ip ÷ Vs",
+                    "Ip = Vs × Is ÷ Vp"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b040",
+                  "type": "text",
+                  "text": "We assume **no energy is lost** (100% efficient), so power in = power out (P = V × I). If the voltage goes **up**, the current goes **down**, and the other way round."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b041",
+                  "type": "worked_example",
+                  "title": "Transformer (textbook example)",
+                  "level": "foundation",
+                  "problem": "A transformer has 500 turns on the primary and 5000 on the secondary. 12 V is applied to the primary and 2 A flows in it. Find the secondary voltage and current. What type of transformer is it?",
+                  "given": [
+                    "Np = 500, Ns = 5000, Vp = 12 V, Ip = 2 A"
+                  ],
+                  "required": "Vs, Is, type",
                   "steps": [
                     {
                       "step": 1,
                       "working": "Vs = Vp × Ns ÷ Np",
-                      "explanation": "Rearrange the turns rule."
+                      "explanation": "Use the voltage equation"
                     },
                     {
                       "step": 2,
-                      "working": "Vs = 12 × 5000 ÷ 500 = 120 V",
-                      "explanation": "Calculate."
+                      "working": "Vs = 12 × 5000 ÷ 500 = 12 × 10 = 120 V",
+                      "explanation": "5000 ÷ 500 = 10"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Is = Vp × Ip ÷ Vs",
+                      "explanation": "Power in = power out"
+                    },
+                    {
+                      "step": 4,
+                      "working": "Is = 12 × 2 ÷ 120 = 24 ÷ 120 = 0.2 A",
+                      "explanation": ""
                     }
                   ],
-                  "final_answer": "120 V, a step-up transformer (textbook Example)",
-                  "common_mistake": "Turning the ratio upside down."
+                  "final_answer": "Vs = 120 V, Is = 0.2 A. Ns > Np, so it is a step-up transformer.",
+                  "common_mistake": "Thinking a step-up transformer also steps up the current. The current goes down."
                 },
                 {
-                  "block_id": "sci_g11_c13_f_t03_b031",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_transmission_en",
-                  "caption": "Power transmission."
+                  "block_id": "sci_g11_c13_f_t03_b042",
+                  "type": "worked_example",
+                  "title": "Exercise 13.5 Question 1",
+                  "level": "foundation",
+                  "problem": "Primary 1000 turns, secondary 100 turns, 230 V AC on the primary. Find (i) the secondary voltage and (ii) the secondary current if the primary current is 5 A.",
+                  "given": [
+                    "Np = 1000, Ns = 100, Vp = 230 V, Ip = 5 A"
+                  ],
+                  "required": "Vs and Is",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Vs = 230 × 100 ÷ 1000 = 23 V",
+                      "explanation": "Ns ÷ Np = 1/10"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Is = Vp × Ip ÷ Vs = 230 × 5 ÷ 23",
+                      "explanation": "Power in = 1150 W"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Is = 1150 ÷ 23 = 50 A",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "(i) 23 V; (ii) 50 A. (A step-down transformer: voltage down, current up.)",
+                  "common_mistake": "Multiplying by Np ÷ Ns instead of Ns ÷ Np."
                 },
                 {
-                  "block_id": "sci_g11_c13_f_t03_b032",
-                  "type": "callout",
-                  "callout_type": "common_mistake",
-                  "text": "A transformer does not work with steady DC from a battery; the current must be changing."
+                  "block_id": "sci_g11_c13_f_t03_b043",
+                  "type": "worked_example",
+                  "title": "Exercise 13.5 Question 2",
+                  "level": "foundation",
+                  "problem": "Primary 5000 turns, secondary 500 turns, 230 V supply, 100% efficient. Find (i) the output voltage and (ii) the primary current if the secondary current is 10 A.",
+                  "given": [
+                    "Np = 5000, Ns = 500, Vp = 230 V, Is = 10 A"
+                  ],
+                  "required": "Vs and Ip",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Vs = 230 × 500 ÷ 5000 = 23 V",
+                      "explanation": "Turns ratio 1/10"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Ip = Vs × Is ÷ Vp = 23 × 10 ÷ 230",
+                      "explanation": "Power out = 230 W"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Ip = 230 ÷ 230 = 1 A",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "(i) 23 V; (ii) 1 A.",
+                  "common_mistake": "Swapping Ip and Is."
                 },
                 {
-                  "block_id": "sci_g11_c13_f_t03_b033",
-                  "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "A transformer has fewer turns on the secondary. Is it step-up or step-down?",
-                  "answer": "Step-down",
-                  "explanation": "Fewer secondary turns give a lower voltage.",
-                  "reveal": true
+                  "block_id": "sci_g11_c13_f_t03_b044",
+                  "type": "worked_example",
+                  "title": "Exercise 13.5 Question 3",
+                  "level": "intermediate",
+                  "problem": "Np : Ns = 1 : 10. Vp = 6 V AC. The secondary must supply 20 A. Find (i) Vs, (ii) Ip, (iii) Vp : Vs, (iv) Ip : Is.",
+                  "given": [
+                    "Ns ÷ Np = 10, Vp = 6 V, Is = 20 A"
+                  ],
+                  "required": "Vs, Ip, the two ratios",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Vs = 6 × 10 = 60 V",
+                      "explanation": "Step-up ×10"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Ip = Vs × Is ÷ Vp = 60 × 20 ÷ 6 = 1200 ÷ 6 = 200 A",
+                      "explanation": "Power = 1200 W"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Vp : Vs = 6 : 60 = 1 : 10",
+                      "explanation": "Same as the turns ratio"
+                    },
+                    {
+                      "step": 4,
+                      "working": "Ip : Is = 200 : 20 = 10 : 1",
+                      "explanation": "The current ratio is the turns ratio upside down"
+                    }
+                  ],
+                  "final_answer": "(i) 60 V; (ii) 200 A; (iii) 1 : 10; (iv) 10 : 1.",
+                  "common_mistake": "Expecting the current ratio to equal the turns ratio."
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b045",
+                  "type": "heading",
+                  "text": "Other exercise answers"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b046",
+                  "type": "table",
+                  "headers": [
+                    "DC",
+                    "AC"
+                  ],
+                  "rows": [
+                    [
+                      "Torches, mobile phones, calculators, remote controls (cells/batteries)",
+                      "Household mains: fans, refrigerators, irons, televisions"
+                    ],
+                    [
+                      "Car electrical systems; electroplating and electrolysis",
+                      "Transformers and the national grid"
+                    ],
+                    [
+                      "Solar-panel systems before the inverter",
+                      "Bicycle dynamo lamp"
+                    ]
+                  ],
+                  "caption": "Exercise 13.4 Question 1"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b047",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "When the magnetic field through a coil changes (for example, a magnet moves into or out of it), a voltage is produced and a current flows in a closed circuit"
+                    ],
+                    [
+                      "(ii)",
+                      "From A to B through the galvanometer (for the coil winding as drawn, the coil end facing the magnet becomes a N pole, opposing the approaching N pole)"
+                    ],
+                    [
+                      "(iii)",
+                      "To the left (opposite direction)"
+                    ],
+                    [
+                      "(iv)",
+                      "To the left (opposite direction)"
+                    ],
+                    [
+                      "(v)",
+                      "Number of turns in the coil; strength of the magnet; speed of the magnet"
+                    ]
+                  ],
+                  "caption": "Exercise 13.5 Question 4"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b048",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "A: rough head (driving wheel); B: rotating permanent magnet; C: coil; D: soft iron core"
+                    ],
+                    [
+                      "(ii)",
+                      "Electromagnetic induction"
+                    ],
+                    [
+                      "(iii)",
+                      "The tyre turns the rough head and the magnet. The field through the soft iron and coil keeps changing, so an e.m.f. is induced in the coil"
+                    ],
+                    [
+                      "(iv)",
+                      "Alternating current"
+                    ],
+                    [
+                      "(v)",
+                      "A sine-wave shaped curve above and below the time axis"
+                    ],
+                    [
+                      "(vi)",
+                      "Faster riding → magnet spins faster → faster change of field → bigger e.m.f. and current → brighter lamp"
+                    ],
+                    [
+                      "(vii)",
+                      "Kinetic (mechanical) energy → electrical energy → light (and heat) energy"
+                    ]
+                  ],
+                  "caption": "Exercise 13.5 Question 5: bicycle dynamo"
+                },
+                {
+                  "block_id": "sci_g11_c13_f_t03_b049",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "A",
+                      "Coil: carries the current and moves in the field"
+                    ],
+                    [
+                      "B",
+                      "Cone (diaphragm): moves with the coil"
+                    ],
+                    [
+                      "C",
+                      "Permanent magnet (S pole of the pole piece): provides the field"
+                    ],
+                    [
+                      "D",
+                      "N pole / field in the gap: the region in which the coil moves"
+                    ],
+                    [
+                      "Note",
+                      "The drawing looks like a loudspeaker or moving coil microphone rather than a moving coil galvanometer. The labels above follow the drawing."
+                    ]
+                  ],
+                  "caption": "Exercise 13.5 Question 6"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Field lines go from N to S; a current makes circular field lines around a wire.",
-              "Force on a current in a field: Fleming's left hand rule (motors, loudspeakers).",
-              "Changing field or motion induces an e.m.f.: Fleming's right hand rule (generators, dynamos, microphones).",
-              "Transformer: Vp/Vs = Np/Ns; AC only."
+              "A magnetic field is the region around a magnet where it has an effect; a compass shows its direction (N → S outside a magnet).",
+              "A current produces a circular magnetic field around a wire; use the corkscrew rule or the right hand grip rule for its direction.",
+              "A current-carrying wire in a magnetic field feels a force; use Fleming's LEFT hand rule. The force increases with current, length and field strength.",
+              "Loudspeakers and DC motors use this force. In a DC motor the commutator reverses the current every half turn; electrical → mechanical energy.",
+              "Electromagnetic induction: a changing magnetic field through a conductor induces an e.m.f. Bigger with more turns, a stronger magnet and faster motion. Use Fleming's RIGHT hand rule.",
+              "AC generators, bicycle dynamos and microphones use induction: mechanical → electrical energy. DC flows one way; AC changes direction.",
+              "A transformer changes AC voltages: Vs ÷ Vp = Ns ÷ Np, and for no loss Vp Ip = Vs Is. Step-up: Ns > Np; step-down: Ns < Np."
+            ],
+            "key_formulae": [
+              "Vs ÷ Vp = Ns ÷ Np",
+              "Vp Ip = Vs Is"
             ],
             "essential_exam_points": [
-              "Name the rule (grip, left hand or right hand) you are using."
+              "Always say which hand: LEFT for force/motors, RIGHT for induced current/generators.",
+              "In transformer questions, find the voltage first, then use power in = power out for the current."
             ],
             "learning_checklist": [
-              "I can explain why a bicycle lamp is brighter when I ride faster."
+              "Can I explain why the commutator is needed?",
+              "Can I explain why a transformer does not work with a battery?"
             ]
           }
         },
         "standard": {
           "introduction": {
             "what_you_will_learn": [
-              "magnetic fields, compasses and field patterns",
-              "field of a straight current, corkscrew and grip rules, dot and cross notation",
-              "force on a current-carrying conductor, Fleming's left hand rule, loudspeaker and DC motor",
-              "electromagnetic induction, Fleming's right hand rule, AC dynamo, microphone, bicycle dynamo",
-              "AC and DC, transformers and calculations with Vp/Vs = Np/Ns and VpIp = VsIs"
+              "Describe magnetic fields and represent them with field lines; distinguish electromagnets and permanent magnets",
+              "Determine the field direction around a straight current-carrying conductor (corkscrew and right hand grip rules; dot and cross notation)",
+              "State the factors affecting the force on a current-carrying conductor in a field and apply Fleming's left hand rule",
+              "Explain the action of a loudspeaker and of a DC motor, including the role of the commutator",
+              "Define electromagnetic induction, state the factors affecting the induced e.m.f. and apply Fleming's right hand rule",
+              "Explain the AC generator (with the e.m.f.–angle graph), moving coil microphone and bicycle dynamo; distinguish DC and AC from graphs",
+              "Explain transformer action and solve problems using Vs/Vp = Ns/Np and VpIp = VsIs"
             ],
-            "why_it_matters": "Motor and transformer questions appear regularly in Paper II.",
-            "after_this_chapter": "You can predict directions with Fleming's rules and solve transformer problems."
+            "why_it_matters": "The motor effect and electromagnetic induction are the two principles behind almost all electrical machines: motors, generators, transformers, speakers and microphones. They also explain why electricity is transmitted at very high voltage.",
+            "after_this_chapter": "You should be able to predict directions using the three hand rules, explain energy transformations in each device and carry out transformer calculations, including ratios."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g11_c13_s_t00_b001",
-              "type": "text",
-              "text": "P = VI; AC and DC; energy conversion; Grade 11 Chapter 10 (power transmission voltages)."
+              "type": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "block_id": "sci_g11_c13_s_t00_b002",
+              "type": "bullets",
+              "items": [
+                "Like poles repel, unlike poles attract; iron, steel and nickel are magnetic materials.",
+                "Conventional current flows from the + terminal to the − terminal outside the source.",
+                "Power P = V I (Chapter 10).",
+                "Notation: ⊙ = out of the page (towards the reader); ⊗ = into the page."
+              ]
             }
           ],
           "topics": [
@@ -30886,46 +32069,103 @@
               "title": "Magnetism",
               "blocks": [
                 {
+                  "block_id": "sci_g11_c13_s_t01_b001",
+                  "type": "heading",
+                  "text": "Electromagnets and permanent magnets"
+                },
+                {
                   "block_id": "sci_g11_c13_s_t01_b002",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_magnetic_materials_en",
-                  "caption": "Magnetic materials."
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Electromagnet",
+                    "Permanent magnet"
+                  ],
+                  "rows": [
+                    [
+                      "Origin of magnetism",
+                      "Current in a coil (often with a soft iron core)",
+                      "Property of the material"
+                    ],
+                    [
+                      "Can be switched off",
+                      "Yes",
+                      "No"
+                    ],
+                    [
+                      "Strength adjustable",
+                      "Yes (current, turns)",
+                      "No"
+                    ],
+                    [
+                      "Uses",
+                      "Scrap-metal cranes, relays, electric bells, MRI",
+                      "Compasses, motors, loudspeakers, magnetic catches"
+                    ]
+                  ],
+                  "caption": "Comparison"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t01_b003",
-                  "type": "text",
-                  "text": "Electromagnets are magnetic only while current flows; permanent magnets keep their magnetism. Magnets are used in motors, magnetic cards, MRI machines and robots."
+                  "type": "image",
+                  "image_ref": "img_g11_c13_magnetic_materials_en",
+                  "caption": "Magnetic and non-magnetic objects."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t01_b004",
-                  "type": "experiment",
-                  "title": "Detecting a magnetic field (Activity 13.1)",
-                  "aim": "To show that a magnet produces a magnetic field around it.",
-                  "materials": [
-                    "compass",
-                    "glass",
-                    "iron",
-                    "magnet",
-                    "plastic",
-                    "brass"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Bring each object near the compass in turn."
-                  ],
-                  "observations": "Only the magnet deflects the compass needle.",
-                  "conclusion": "A magnet produces a magnetic field around it."
+                  "type": "heading",
+                  "text": "Magnetic field"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t01_b005",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_bar_magnet_field_en",
-                  "caption": "Field pattern."
+                  "type": "definition",
+                  "term": "Magnetic field",
+                  "definition": "The region around a magnet (or current) within which a force acts on another magnet or on a moving charge.",
+                  "simple_explanation": "The space where a magnet's influence is felt."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t01_b006",
                   "type": "text",
-                  "text": "The magnetic field is a quantity with magnitude and direction; both can change from point to point."
+                  "text": "A magnetic field is a quantity with **magnitude and direction** (both vary from point to point). The direction at a point is the direction in which the N pole of a small compass points."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t01_b007",
+                  "type": "experiment",
+                  "title": "Activity 13.1: Detecting a magnetic field",
+                  "aim": "To identify which objects produce a magnetic field.",
+                  "materials": [
+                    "Compass; pieces of glass, iron, plastic and brass; a magnet"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Bring each object near a settled compass."
+                  ],
+                  "observations": "Only the magnet deflects the needle.",
+                  "conclusion": "A magnet produces a field. Unmagnetised iron is attracted by a magnet but produces no significant field of its own; glass, plastic and brass are non-magnetic.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t01_b008",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_bar_magnet_field_en",
+                  "caption": "Field pattern of a bar magnet."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t01_b009",
+                  "type": "bullets",
+                  "items": [
+                    "Outside a magnet they run from N to S; they never cross.",
+                    "Their density shows field strength (strongest near the poles).",
+                    "The tangent to a line gives the field direction at that point."
+                  ],
+                  "title": "Properties of field lines"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t01_b010",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "Migratory birds are thought to sense the Earth's magnetic field for navigation. The compass itself was developed in China around the 11th century."
                 }
               ]
             },
@@ -30935,135 +32175,379 @@
               "title": "Magnetic effect of a current",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c13_s_t02_b007",
+                  "block_id": "sci_g11_c13_s_t02_b001",
+                  "type": "heading",
+                  "text": "Ørsted's discovery"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b002",
                   "type": "experiment",
-                  "title": "Magnetic effect of a current (Activity 13.2)",
-                  "aim": "To show that a current produces a magnetic field.",
+                  "title": "Activity 13.2: Field around a straight wire",
+                  "aim": "To show that a current produces a magnetic field whose direction depends on the current.",
                   "materials": [
-                    "compass",
-                    "straight copper wire",
-                    "batteries",
-                    "connecting wires",
-                    "switch"
+                    "Compass, straight copper wire, batteries, switch, connecting wires"
                   ],
                   "safety": [],
                   "steps": [
-                    "Hold the wire AB north–south just above the compass and close the switch.",
-                    "Open the switch; then repeat with the compass above the wire, and with the current reversed."
+                    "Hold wire AB along the N–S direction just above a compass; pass a current A → B.",
+                    "Move the compass above the wire; then reverse the current and repeat both positions."
                   ],
-                  "observations": "The needle deflects only while current flows; the deflection reverses when the compass is moved from below to above the wire or when the current is reversed.",
-                  "conclusion": "A current produces a magnetic field whose direction depends on the current direction."
+                  "observations": "The needle deflects only while current flows. Moving the compass from below to above the wire, or reversing the current, reverses the deflection.",
+                  "conclusion": "A current produces a magnetic field around a conductor; the field direction depends on the current direction and is opposite on opposite sides of the wire.",
+                  "explanation": "The field lines are circles around the wire, so they point one way below the wire and the opposite way above it.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b003",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_wire_field_en",
+                  "caption": "Concentric circular field lines around a straight wire."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b004",
+                  "type": "table",
+                  "headers": [
+                    "Rule",
+                    "Statement"
+                  ],
+                  "rows": [
+                    [
+                      "Maxwell's corkscrew rule",
+                      "If a right-handed corkscrew advances in the direction of the current, its direction of rotation gives the direction of the field lines"
+                    ],
+                    [
+                      "Right hand grip rule",
+                      "Grip the conductor in the right hand with the thumb along the current; the fingers curl in the direction of the field"
+                    ]
+                  ],
+                  "caption": "Direction rules"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b005",
+                  "type": "text",
+                  "text": "Current upwards (A → B in Figure 13.10 (a)) → field anticlockwise seen from above; current downwards → clockwise."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b006",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dot_cross_en",
+                  "caption": "Field above and below a wire carrying current from A to B."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b007",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Two long parallel wires carry currents in the same direction. Use the grip rule and the left hand rule to decide whether they attract or repel.",
+                  "answer": "Each wire sits in the other's field. Applying the left hand rule to either wire gives a force towards the other wire: currents in the same direction attract (opposite directions repel).",
+                  "reveal": true
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b008",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_wire_field_en",
-                  "caption": "Corkscrew and grip rules."
+                  "type": "heading",
+                  "text": "The motor effect"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b009",
-                  "type": "definition",
-                  "term": "Maxwell's corkscrew rule",
-                  "definition": "If a corkscrew moves forward in the direction of the current, its direction of turning gives the direction of the field."
+                  "type": "image",
+                  "image_ref": "img_g11_c13_force_on_conductor_en",
+                  "caption": "Rail experiment (Activity 13.3)."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b010",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_dot_cross_en",
-                  "caption": "Dot and cross notation."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t02_b011",
                   "type": "experiment",
-                  "title": "Force on a conductor (Activity 13.3)",
+                  "title": "Activity 13.3: Force on a conductor in a field",
                   "aim": "To show that a current-carrying conductor in a magnetic field experiences a force.",
                   "materials": [
-                    "U-magnet",
-                    "short conductor BC",
-                    "two brass rods",
-                    "card",
-                    "two dry cells",
-                    "switch"
+                    "U-magnet, light conducting rod BC, two brass rails through cardboard, two dry cells, switch"
                   ],
                   "safety": [],
                   "steps": [
-                    "Lay BC across two brass rods between the poles and pass a current.",
-                    "Reverse the current; then reverse the magnet's poles."
+                    "Rest BC on the rails between the poles, with current flowing A → B → C → D.",
+                    "Reverse the current; then invert the magnet."
                   ],
-                  "observations": "BC rolls along the rods; reversing either the current or the field reverses the motion.",
-                  "conclusion": "The force is perpendicular to both the current and the field."
+                  "observations": "BC rolls along the rails away from the magnet; it rolls the other way when either the current or the field is reversed.",
+                  "conclusion": "A force acts on the conductor, perpendicular to both the current and the field.",
+                  "explanation": "The field of the current interacts with the field of the magnet (the field is strengthened on one side of the rod and weakened on the other).",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b011",
+                  "type": "bullets",
+                  "items": [
+                    "Directly proportional to the current I.",
+                    "Directly proportional to the length l of conductor in the field.",
+                    "Directly proportional to the field strength.",
+                    "If the conductor is parallel to the field, there is no force."
+                  ],
+                  "title": "Magnitude of the force (current ⊥ field)"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b012",
                   "type": "image",
-                  "image_ref": "img_g11_c13_force_on_conductor_en",
-                  "caption": "Activity 13.3."
+                  "image_ref": "img_g11_c13_fleming_rules_en",
+                  "caption": "Fleming's rules: note that the two hands give opposite third directions."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b013",
-                  "type": "text",
-                  "text": "The force is directly proportional to the current, the length of conductor in the field and the strength of the field."
+                  "type": "table",
+                  "headers": [
+                    "Digit",
+                    "Quantity"
+                  ],
+                  "rows": [
+                    [
+                      "First finger",
+                      "Field (N → S)"
+                    ],
+                    [
+                      "Second finger",
+                      "Current (+ → −)"
+                    ],
+                    [
+                      "Thumb",
+                      "Force (motion)"
+                    ]
+                  ],
+                  "caption": "Fleming's left hand rule"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b014",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_fleming_rules_en",
-                  "caption": "Fleming's left hand rule."
+                  "type": "table",
+                  "headers": [
+                    "Case",
+                    "Field",
+                    "Current",
+                    "Force"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "→",
+                      "⊙",
+                      "↑ up"
+                    ],
+                    [
+                      "(ii)",
+                      "→",
+                      "⊗",
+                      "↓ down"
+                    ],
+                    [
+                      "(iii)",
+                      "←",
+                      "⊙",
+                      "↓ down"
+                    ],
+                    [
+                      "(iv)",
+                      "←",
+                      "⊗",
+                      "↑ up"
+                    ]
+                  ],
+                  "caption": "Exercise 13.1 answers (N on left in (i), (ii); S on left in (iii), (iv))"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b015",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_loudspeaker_en",
-                  "caption": "Loudspeaker."
+                  "type": "callout",
+                  "callout_type": "exam_tip",
+                  "text": "Check with the rule of two reversals: (iv) reverses both field and current relative to (i), so the force is the same (up)."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b016",
-                  "type": "text",
-                  "text": "In a **loudspeaker** a current that varies with the sound wave flows through a coil in the gap of a ring magnet. The varying force makes the coil and the attached cone vibrate, producing sound (electrical → sound energy)."
+                  "type": "heading",
+                  "text": "The loudspeaker"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b017",
                   "type": "image",
-                  "image_ref": "img_g11_c13_dc_motor_en",
-                  "caption": "DC motor."
+                  "image_ref": "img_g11_c13_loudspeaker_en",
+                  "caption": "Moving-coil loudspeaker."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b018",
-                  "type": "table",
-                  "headers": [
-                    "part",
-                    "job"
-                  ],
-                  "rows": [
-                    [
-                      "armature (coil on iron core)",
-                      "carries current; the couple on it produces rotation"
-                    ],
-                    [
-                      "magnetic poles",
-                      "provide the field"
-                    ],
-                    [
-                      "split rings (commutator)",
-                      "reverse the current in the coil every half turn"
-                    ],
-                    [
-                      "brushes",
-                      "keep contact with the split rings and connect the external supply"
-                    ]
-                  ],
-                  "caption": "Parts of a DC motor"
+                  "type": "text",
+                  "text": "A time-varying current (an audio-frequency signal with the waveform of the sound) flows in a coil located in the radial field of a ring magnet. The force on the coil varies in size and direction with the current, so the coil and the light cardboard cone vibrate, setting up sound waves in the air. The cone is light so it can follow rapid changes; the gap is narrow so the field is strong. Energy: electrical → kinetic → sound."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b019",
-                  "type": "text",
-                  "text": "Reversing the battery reverses the rotation; a stronger magnet or more current gives a larger turning effect. A motor converts electrical energy into mechanical energy."
+                  "type": "heading",
+                  "text": "The DC motor"
                 },
                 {
                   "block_id": "sci_g11_c13_s_t02_b020",
+                  "type": "experiment",
+                  "title": "Activity 13.4: A simple DC motor",
+                  "aim": "To construct a simple motor and explain its action.",
+                  "materials": [
+                    "Dry cell, insulated copper wire, two large-eyed needles, clay, cello tape, knife, ring magnet"
+                  ],
+                  "safety": [
+                    "Use the knife carefully; disconnect when not in use (the coil short-circuits the cell and gets warm)."
+                  ],
+                  "steps": [
+                    "Wind ~30 turns into a coil; leave two straight axle ends on opposite sides.",
+                    "Remove the insulation along one half (the same side) of each axle end.",
+                    "Support the ends in needle eyes taped to the cell terminals; fix the ring magnet on the cell beneath the coil."
+                  ],
+                  "observations": "The coil rotates continuously (after a small push if needed).",
+                  "conclusion": "Opposite forces on the two sides of the coil form a couple that turns the coil.",
+                  "explanation": "After half a turn the sides have swapped places, so with current in the same direction the couple would reverse and the coil would rock back. Half-stripping cuts off the current during that half turn; momentum carries the coil round. A commutator does better: it reverses the current so the couple acts in the same sense in every half turn.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b021",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dc_motor_en",
+                  "caption": "DC motor showing the couple and the commutator."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b022",
+                  "type": "table",
+                  "headers": [
+                    "Component",
+                    "Description",
+                    "Function"
+                  ],
+                  "rows": [
+                    [
+                      "Armature",
+                      "Coil wound on a laminated steel/iron core, on an axle",
+                      "Experiences the couple; the iron core concentrates the field and strengthens the coil mechanically"
+                    ],
+                    [
+                      "Field magnets",
+                      "Permanent magnet poles around the armature",
+                      "Provide the magnetic field"
+                    ],
+                    [
+                      "Commutator",
+                      "Split ring of two insulated half-rings, rotating with the coil",
+                      "Reverses the current in the coil every half revolution"
+                    ],
+                    [
+                      "Brushes",
+                      "Stationary carbon blocks pressing on the commutator",
+                      "Carry current from the external circuit to the rotating coil"
+                    ]
+                  ],
+                  "caption": "Components of a practical DC motor"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b023",
+                  "type": "bullets",
+                  "items": [
+                    "Current enters through brush P and half-ring X, flows A → B → C → D, leaves through Y and brush Q.",
+                    "Left hand rule: force on AB down, on CD up → clockwise rotation.",
+                    "After 180°, P touches Y and Q touches X, so the current in the coil is D → C → B → A; the side now on the left is still pushed up and the side on the right down → rotation continues clockwise.",
+                    "Reversing the supply reverses the direction of rotation; a stronger magnet, larger current or more turns give a larger turning effect."
+                  ],
+                  "title": "Sequence for a coil ABCD between N (left) and S (right), Figure 13.21"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b024",
+                  "type": "text",
+                  "text": "Energy: electrical → mechanical (kinetic)."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b025",
                   "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "In motor diagrams, apply the left hand rule separately to each side of the coil; the forces are opposite and form a couple."
+                  "callout_type": "common_mistake",
+                  "text": "At the instant the coil plane is perpendicular to the field, the forces on AB and CD act along the same line and there is no turning effect; the coil passes this point by its momentum, which is also when the commutator switches."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b026",
+                  "type": "heading",
+                  "text": "Exercise 13.2 answers"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b027",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "To find the direction of the force on a current-carrying conductor in a magnetic field"
+                    ],
+                    [
+                      "(ii)",
+                      "A (first finger): field; B (second finger): current; C (thumb): force/motion"
+                    ],
+                    [
+                      "(iii)",
+                      "The wire swing moves perpendicular to both field and current. Relative to (a): (b) field reversed → opposite motion; (c) current reversed → opposite motion; (d) both reversed → same as (a). (The absolute direction depends on how the 3D sketch is read; the relationships are what the question tests.)"
+                    ]
+                  ],
+                  "caption": "Question 1"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b028",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "A: permanent (ring) magnet and frame; B: cardboard cone; C: coil"
+                    ],
+                    [
+                      "(ii)",
+                      "It is a time-varying (alternating, audio-frequency) current with the waveform of the sound"
+                    ],
+                    [
+                      "(iii)",
+                      "The varying force on the coil in the magnet's field makes the coil and cone vibrate in step with the current, producing sound waves"
+                    ],
+                    [
+                      "(iv)",
+                      "Electrical → kinetic → sound energy"
+                    ],
+                    [
+                      "(v)",
+                      "Magnet: strong steady field; cone: transfers the vibration to the air; coil: carries the signal current and experiences the force"
+                    ]
+                  ],
+                  "caption": "Question 2 (loudspeaker)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t02_b029",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "P and Q: carbon brushes"
+                    ],
+                    [
+                      "(ii)",
+                      "X and Y: split rings of the commutator"
+                    ],
+                    [
+                      "(iii)",
+                      "E(+) → P → X → A → B → C → D → Y → Q → K → E(−) (the long plate of E is joined to the P side)"
+                    ],
+                    [
+                      "(iv)",
+                      "Clockwise viewed from the commutator end (force on AB down, CD up)"
+                    ],
+                    [
+                      "(v)",
+                      "(a) V, U: field poles. (b) E: supply. (c) P, Q: sliding contacts to the rotating commutator. (d) X, Y: reverse the coil current every half turn"
+                    ],
+                    [
+                      "(vi)",
+                      "(a) Direction of rotation reverses. (b) Greater turning effect, so faster rotation (or a larger load can be driven)"
+                    ]
+                  ],
+                  "caption": "Question 3 (DC motor, Figure in Exercise 13.2)"
                 }
               ]
             },
@@ -31073,244 +32557,801 @@
               "title": "Electromagnetic induction",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c13_s_t03_b021",
-                  "type": "experiment",
-                  "title": "Electromagnetic induction (Activity 13.5)",
-                  "aim": "To find when a current is induced in a coil.",
-                  "materials": [
-                    "bar magnet",
-                    "coil of about 1 m of 28-gauge copper wire on a thread reel",
-                    "centre-zero galvanometer"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Connect the coil to the galvanometer.",
-                    "Move the magnet towards, away from and past the coil (and the coil towards and away from the magnet), and hold them still; record any deflection.",
-                    "Compare moving the magnet slowly and quickly."
-                  ],
-                  "observations": "The galvanometer deflects only while there is relative motion; the direction reverses with the direction of motion; faster motion gives a larger deflection.",
-                  "conclusion": "A changing magnetic field through a coil induces an e.m.f.; its size depends on the rate of change."
+                  "block_id": "sci_g11_c13_s_t03_b001",
+                  "type": "heading",
+                  "text": "The principle"
                 },
                 {
-                  "block_id": "sci_g11_c13_s_t03_b022",
+                  "block_id": "sci_g11_c13_s_t03_b002",
+                  "type": "definition",
+                  "term": "Electromagnetic induction",
+                  "definition": "The production of an e.m.f. across a conductor when it is at rest in a changing magnetic field or moves in a constant magnetic field (so that it cuts field lines).",
+                  "simple_explanation": "A changing magnetic field through a circuit makes a voltage."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b003",
+                  "type": "text",
+                  "text": "Faraday published his law of induction in 1831. Applications include generators in power stations, magnetic-stripe cards, microphones and transformers."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b004",
                   "type": "image",
                   "image_ref": "img_g11_c13_induction_demo_en",
                   "caption": "Activity 13.5."
                 },
                 {
-                  "block_id": "sci_g11_c13_s_t03_b023",
-                  "type": "text",
-                  "text": "The induced e.m.f. depends on (i) the number of turns, (ii) the strength of the magnet and (iii) the speed of motion (Faraday, 1831)."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b024",
-                  "type": "definition",
-                  "term": "Fleming's right hand rule",
-                  "definition": "thuMb = Motion of the conductor, First finger = Field, seCond finger = induced Current."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b025",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_fleming_rules_en",
-                  "caption": "Right hand rule."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b026",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_ac_generator_en",
-                  "caption": "AC generator."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b027",
-                  "type": "text",
-                  "text": "In the AC dynamo the e.m.f. is zero when the plane of the coil is perpendicular to the field (sides move along the field lines) and maximum when the plane is parallel to the field (sides cut the lines at right angles). The current reverses every half turn, giving a sine-shaped alternating current. Slip rings and carbon brushes connect the rotating coil to the external circuit."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b028",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_dynamo_microphone_en",
-                  "caption": "Bicycle dynamo and microphone."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b029",
-                  "type": "text",
-                  "text": "Direct current flows in one direction (dry cells, solar cells); alternating current changes direction with time (AC dynamo, mains)."
-                },
-                {
-                  "block_id": "sci_g11_c13_s_t03_b030",
+                  "block_id": "sci_g11_c13_s_t03_b005",
                   "type": "experiment",
-                  "title": "Mutual induction (Activity 13.6)",
-                  "aim": "To show that a changing current in one coil induces a current in a nearby coil.",
+                  "title": "Activity 13.5: Magnet and coil",
+                  "aim": "To investigate the conditions for an induced current.",
                   "materials": [
-                    "about 2 m of 28-gauge copper wire",
-                    "bundle of soft iron wires",
-                    "two dry cells",
-                    "centre-zero galvanometer",
-                    "switch"
+                    "Bar magnet, coil of ~1 m gauge 28 wire on a reel, centre-zero galvanometer"
                   ],
                   "safety": [],
                   "steps": [
-                    "Wind two coils of about 100 turns on the iron bundle, about 1 cm apart.",
-                    "Connect one coil to the cells and switch, and the other to the galvanometer.",
-                    "Close the switch, keep it closed, open it and keep it open."
+                    "Perform the nine relative movements listed and record the galvanometer response."
                   ],
-                  "observations": "The needle kicks one way when the switch closes, the other way when it opens, and is zero while the current is steady or off.",
-                  "conclusion": "An e.m.f. is induced only while the magnetic field is changing; hence transformers need AC."
+                  "observations": "Deflection occurs whenever the separation of magnet and coil changes; none when both are at rest or move together; reversing the motion reverses the deflection; faster motion gives a larger deflection.",
+                  "conclusion": "An e.m.f. is induced only when the magnetic flux (field lines) linking the coil changes; its size depends on the rate of change.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b006",
+                  "type": "table",
+                  "headers": [
+                    "Factor",
+                    "Effect of increasing it"
+                  ],
+                  "rows": [
+                    [
+                      "Number of turns in the coil",
+                      "Larger e.m.f. (each turn contributes)"
+                    ],
+                    [
+                      "Strength of the magnet",
+                      "Larger e.m.f."
+                    ],
+                    [
+                      "Speed of relative motion",
+                      "Larger e.m.f. (faster rate of change of flux)"
+                    ]
+                  ],
+                  "caption": "Factors affecting the induced e.m.f."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b007",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "The direction of the induced current always opposes the change producing it (Lenz's law, beyond this syllabus): pushing a N pole into a coil makes the near end of the coil a N pole, so you must do work, and that work becomes electrical energy."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b008",
+                  "type": "heading",
+                  "text": "Fleming's right hand rule"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b009",
+                  "type": "table",
+                  "headers": [
+                    "Digit",
+                    "Quantity"
+                  ],
+                  "rows": [
+                    [
+                      "First finger",
+                      "Field"
+                    ],
+                    [
+                      "Thumb",
+                      "Motion of the conductor"
+                    ],
+                    [
+                      "Second finger",
+                      "Induced current"
+                    ]
+                  ],
+                  "caption": "Fleming's right hand rule"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b010",
+                  "type": "worked_example",
+                  "title": "Applying the right hand rule",
+                  "level": "intermediate",
+                  "problem": "In Exercise 13.3 (v), a wire perpendicular to the page lies between N (left) and S (right) and moves upwards. Find the induced current.",
+                  "given": [
+                    "Field left → right; motion up"
+                  ],
+                  "required": "Current direction",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Right hand: first finger to the right, thumb up",
+                      "explanation": "Keep the three digits mutually perpendicular"
+                    },
+                    {
+                      "step": 2,
+                      "working": "The second finger points into the page",
+                      "explanation": "Check: with the left hand you would get out of the page, the opposite"
+                    }
+                  ],
+                  "final_answer": "Induced current into the page (⊗).",
+                  "common_mistake": "Using the left hand rule for a generator problem."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b011",
+                  "type": "table",
+                  "headers": [
+                    "Case",
+                    "Field in gap",
+                    "Motion",
+                    "Induced current"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "← (facing poles: N on right block, S on left)",
+                      "Down",
+                      "A → B"
+                    ],
+                    [
+                      "(ii)",
+                      "→",
+                      "Down",
+                      "B → A"
+                    ],
+                    [
+                      "(iii)",
+                      "←",
+                      "Up",
+                      "B → A"
+                    ],
+                    [
+                      "(iv)",
+                      "→",
+                      "Up",
+                      "A → B"
+                    ],
+                    [
+                      "(v)",
+                      "→",
+                      "Up",
+                      "⊗ into page"
+                    ],
+                    [
+                      "(vi)",
+                      "←",
+                      "Up",
+                      "⊙ out of page"
+                    ],
+                    [
+                      "(vii)",
+                      "→",
+                      "Down",
+                      "⊙ out of page"
+                    ],
+                    [
+                      "(viii)",
+                      "←",
+                      "Down",
+                      "⊗ into page"
+                    ]
+                  ],
+                  "caption": "Exercise 13.3 answers"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b012",
+                  "type": "text",
+                  "text": "(For (i)–(iv), AB runs from A at the front to B at the back. The answers assume the field in the gap runs between the facing pole labels of the two blocks.)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b013",
+                  "type": "heading",
+                  "text": "AC generator (dynamo)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b014",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_ac_generator_en",
+                  "caption": "AC generator and the sinusoidal e.m.f."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b015",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Description"
+                  ],
+                  "rows": [
+                    [
+                      "Armature",
+                      "Rectangular coil ABCD of many turns on an axle"
+                    ],
+                    [
+                      "Field magnet",
+                      "Strong N and S poles"
+                    ],
+                    [
+                      "Slip rings P, Q",
+                      "Coaxial copper rings, one joined to each end of the coil (A to P, D to Q)"
+                    ],
+                    [
+                      "Brushes X, Y",
+                      "Carbon, pressing on the slip rings; connect to the external circuit (galvanometer)"
+                    ]
+                  ],
+                  "caption": "Construction"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b016",
+                  "type": "table",
+                  "headers": [
+                    "Position",
+                    "Angle",
+                    "Coil plane relative to field",
+                    "Motion of AB and CD",
+                    "E.m.f."
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "0°",
+                      "Perpendicular",
+                      "Parallel to field lines (no cutting)",
+                      "Zero"
+                    ],
+                    [
+                      "(b)",
+                      "90°",
+                      "Parallel",
+                      "Cutting at right angles (AB up, CD down)",
+                      "Maximum; current ABCD; galvanometer deflects left"
+                    ],
+                    [
+                      "(c)",
+                      "180°",
+                      "Perpendicular",
+                      "Parallel",
+                      "Zero"
+                    ],
+                    [
+                      "(d)",
+                      "270°",
+                      "Parallel",
+                      "AB down, CD up",
+                      "Maximum in reverse; current DCBA; deflects right"
+                    ],
+                    [
+                      "(e)",
+                      "360°",
+                      "Perpendicular",
+                      "Parallel",
+                      "Zero"
+                    ]
+                  ],
+                  "caption": "E.m.f. through one revolution (Figure 13.29)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b017",
+                  "type": "text",
+                  "text": "The current reverses every half revolution, giving a **sinusoidal alternating** output. (The textbook text refers to this graph as Figure 13.28; it is Figure 13.29.)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b018",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "How would the output change if the coil were turned twice as fast?",
+                  "answer": "Field lines are cut twice as fast, so the peak e.m.f. doubles, and each cycle takes half as long (frequency doubles).",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b019",
+                  "type": "heading",
+                  "text": "Moving coil microphone and bicycle dynamo"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b020",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_dynamo_microphone_en",
+                  "caption": "Bicycle dynamo and moving coil microphone."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b021",
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Moving coil microphone",
+                    "Bicycle dynamo"
+                  ],
+                  "rows": [
+                    [
+                      "What moves",
+                      "Light coil attached to the diaphragm",
+                      "Cylindrical permanent magnet, turned by the tyre via the rough head"
+                    ],
+                    [
+                      "What is fixed",
+                      "Magnet",
+                      "Coil wound on a soft iron core"
+                    ],
+                    [
+                      "Why flux changes",
+                      "Coil vibrates in the magnet's field",
+                      "Rotating magnet reverses the field in the soft iron"
+                    ],
+                    [
+                      "Output",
+                      "Small AC following the sound waveform",
+                      "AC; amplitude and frequency rise with speed"
+                    ],
+                    [
+                      "Energy change",
+                      "Sound → electrical",
+                      "Kinetic → electrical"
+                    ]
+                  ],
+                  "caption": "Two induction devices"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b022",
+                  "type": "text",
+                  "text": "The soft iron core guides most field lines through the dynamo coil, increasing the e.m.f. Riding faster increases the rate of change of flux, so the e.m.f., current and lamp brightness all increase."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b023",
+                  "type": "heading",
+                  "text": "DC and AC"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b024",
+                  "type": "table",
+                  "headers": [
+                    "",
+                    "DC",
+                    "AC"
+                  ],
+                  "rows": [
+                    [
+                      "Definition",
+                      "Direction does not vary with time",
+                      "Direction varies with time"
+                    ],
+                    [
+                      "Graph",
+                      "Entirely on one side of the time axis",
+                      "Crosses the time axis"
+                    ],
+                    [
+                      "Sources",
+                      "Dry cells, solar cells, batteries",
+                      "AC generators, dynamos"
+                    ],
+                    [
+                      "Can be used with a transformer",
+                      "No (only if changing)",
+                      "Yes"
+                    ]
+                  ],
+                  "caption": "DC vs AC"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b025",
+                  "type": "text",
+                  "text": "A DC graph need not be a flat line: a current that varies in size but never changes direction is still DC."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b026",
+                  "type": "table",
+                  "headers": [
+                    "Graph",
+                    "Type",
+                    "Reason"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "DC",
+                      "Varies, but always positive"
+                    ],
+                    [
+                      "(b)",
+                      "DC",
+                      "Half-sine humps, never negative (rectified)"
+                    ],
+                    [
+                      "(c)",
+                      "AC",
+                      "Positive and negative values"
+                    ],
+                    [
+                      "(d)",
+                      "DC",
+                      "Always negative: constant direction"
+                    ],
+                    [
+                      "(e)",
+                      "AC",
+                      "Square wave alternating about zero"
+                    ],
+                    [
+                      "(f)",
+                      "DC",
+                      "Pulses all on the negative side"
+                    ]
+                  ],
+                  "caption": "Exercise 13.4 Question 2"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b027",
+                  "type": "table",
+                  "headers": [
+                    "DC uses",
+                    "AC uses"
+                  ],
+                  "rows": [
+                    [
+                      "Torches, phones, laptops (batteries), car electrics, electrolysis and electroplating",
+                      "Domestic mains appliances, industrial motors, transmission through transformers"
+                    ]
+                  ],
+                  "caption": "Exercise 13.4 Question 1"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b028",
+                  "type": "heading",
+                  "text": "Transformers"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b029",
+                  "type": "experiment",
+                  "title": "Activity 13.6: Mutual induction between two coils",
+                  "aim": "To show that a changing current in one coil induces an e.m.f. in a nearby coil.",
+                  "materials": [
+                    "Two ~100-turn coils of gauge 28 wire on a bundle of soft iron wires (1 cm apart), 3 V battery, switch, centre-zero galvanometer"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Connect coil 1 to the battery and switch, and coil 2 to the galvanometer.",
+                    "Observe the galvanometer at switch-on, while on, at switch-off and while off."
+                  ],
+                  "observations": "A momentary deflection at switch-on; zero while on; a momentary deflection in the opposite direction at switch-off; zero while off.",
+                  "conclusion": "An e.m.f. is induced in coil 2 only while the field from coil 1 is changing; growth and decay of the field give opposite e.m.f.s.",
+                  "explanation": "The soft iron links coil 1's field to coil 2. A steady current produces a constant flux, so there is no induction.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b030",
+                  "type": "text",
+                  "text": "With an AC supply on coil 1, the flux changes continuously, so an alternating e.m.f. of the same frequency is induced continuously in coil 2: this is a transformer. Transformers work only with AC (or varying DC), not steady DC."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t03_b031",
                   "type": "image",
                   "image_ref": "img_g11_c13_transformer_en",
-                  "caption": "Transformer."
+                  "caption": "Transformer: primary, secondary and soft iron core."
                 },
                 {
                   "block_id": "sci_g11_c13_s_t03_b032",
                   "type": "formula",
-                  "name": "Turns rule",
-                  "expression": "Vp ÷ Vs = Np ÷ Ns",
+                  "name": "Turns ratio",
+                  "expression": "Vs ÷ Vp = Ns ÷ Np",
                   "symbols": [
                     {
-                      "symbol": "Vp",
-                      "meaning": "primary voltage",
-                      "unit": "V"
+                      "symbol": "Vp, Vs = primary and secondary voltages (V)",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "Vs",
-                      "meaning": "secondary voltage",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "Np, Ns",
-                      "meaning": "numbers of turns",
+                      "symbol": "Np, Ns = numbers of turns",
+                      "meaning": "",
                       "unit": ""
                     }
                   ],
                   "rearrangements": [
-                    "Vs = Vp Ns ÷ Np"
+                    "Vs = Vp Ns ÷ Np",
+                    "Ns = Np Vs ÷ Vp"
                   ]
                 },
                 {
                   "block_id": "sci_g11_c13_s_t03_b033",
                   "type": "formula",
-                  "name": "Power (ideal transformer)",
+                  "name": "Ideal transformer (100% efficiency)",
                   "expression": "Vp Ip = Vs Is",
                   "symbols": [
                     {
-                      "symbol": "Ip",
-                      "meaning": "primary current",
-                      "unit": "A"
-                    },
-                    {
-                      "symbol": "Is",
-                      "meaning": "secondary current",
-                      "unit": "A"
+                      "symbol": "Ip, Is = primary and secondary currents (A)",
+                      "meaning": "",
+                      "unit": ""
                     }
                   ],
                   "rearrangements": [
-                    "Is = Vp Ip ÷ Vs"
+                    "Is ÷ Ip = Vp ÷ Vs = Np ÷ Ns"
                   ]
                 },
                 {
                   "block_id": "sci_g11_c13_s_t03_b034",
+                  "type": "table",
+                  "headers": [
+                    "",
+                    "Step-up",
+                    "Step-down"
+                  ],
+                  "rows": [
+                    [
+                      "Turns",
+                      "Ns > Np",
+                      "Ns < Np"
+                    ],
+                    [
+                      "Voltage",
+                      "Increased",
+                      "Decreased"
+                    ],
+                    [
+                      "Current (ideal)",
+                      "Decreased",
+                      "Increased"
+                    ],
+                    [
+                      "Uses",
+                      "Power stations (11 kV → 132/220 kV); microwave ovens; X-ray tubes",
+                      "Grid substations (220 kV → 22 kV → 230 V); power packs; chargers; radios, computers"
+                    ]
+                  ],
+                  "caption": "Step-up vs step-down"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b035",
+                  "type": "image",
+                  "image_ref": "img_g11_c13_transmission_en",
+                  "caption": "Transmission from power station to home."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b036",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "Power is transmitted at high voltage because, for the same power, a higher voltage means a smaller current. Heat lost in the cables depends on the current (P = I²R), so stepping up the voltage greatly reduces losses in long transmission lines."
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b037",
+                  "type": "bullets",
+                  "items": [
+                    "Heating of the copper coils (resistance).",
+                    "Eddy currents in the core (reduced by using a laminated core or a bundle of iron wires, as in Activity 13.6).",
+                    "Some flux from the primary not linking the secondary."
+                  ],
+                  "title": "Why real transformers are less than 100% efficient"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b038",
                   "type": "worked_example",
-                  "title": "Step-up transformer",
-                  "level": "standard",
+                  "title": "Textbook example",
+                  "level": "intermediate",
                   "problem": "Np = 500, Ns = 5000, Vp = 12 V, Ip = 2 A. Find Vs and Is, and name the type.",
                   "given": [
-                    "Np = 500",
-                    "Ns = 5000",
-                    "Vp = 12 V",
-                    "Ip = 2 A"
+                    "Ns/Np = 10"
                   ],
                   "required": "Vs, Is",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "Vs = 12 × 5000 ÷ 500 = 120 V",
-                      "explanation": "Turns rule."
+                      "working": "Vs = 12 × 5000/500 = 120 V",
+                      "explanation": "Turns ratio"
                     },
                     {
                       "step": 2,
-                      "working": "Is = Vp Ip ÷ Vs = 12 × 2 ÷ 120 = 0.2 A",
-                      "explanation": "Power in = power out."
-                    },
-                    {
-                      "step": 3,
-                      "working": "Ns > Np, so it is step-up.",
-                      "explanation": "Compare turns."
+                      "working": "Is = VpIp/Vs = 24/120 = 0.2 A",
+                      "explanation": "Power conserved: 24 W in, 24 W out"
                     }
                   ],
-                  "final_answer": "120 V; 0.2 A; step-up (textbook Example)"
+                  "final_answer": "120 V, 0.2 A; step-up.",
+                  "common_mistake": "Applying the turns ratio directly to current without inverting it."
                 },
                 {
-                  "block_id": "sci_g11_c13_s_t03_b035",
+                  "block_id": "sci_g11_c13_s_t03_b039",
                   "type": "worked_example",
-                  "title": "Exercise 13.5",
-                  "level": "exam",
-                  "problem": "(1) Np = 1000, Ns = 100, Vp = 230 V, Ip = 5 A. (2) Np = 5000, Ns = 500, Vp = 230 V, Is = 10 A. (3) Np : Ns = 1 : 10, Vp = 6 V, Is = 20 A.",
+                  "title": "Exercise 13.5 Questions 1 and 2",
+                  "level": "intermediate",
+                  "problem": "Q1: Np = 1000, Ns = 100, Vp = 230 V, Ip = 5 A; find Vs and Is. Q2: Np = 5000, Ns = 500, Vp = 230 V, Is = 10 A; find Vs and Ip.",
                   "given": [
-                    "Vp/Vs = Np/Ns",
-                    "VpIp = VsIs"
+                    "Both have Ns/Np = 1/10"
                   ],
-                  "required": "missing values",
+                  "required": "Vs, Is (Q1); Vs, Ip (Q2)",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "(1) Vs = 230 × 100 ÷ 1000 = 23 V; Is = 230 × 5 ÷ 23 = 50 A",
-                      "explanation": "Step-down."
+                      "working": "Q1: Vs = 230 × 100/1000 = 23 V",
+                      "explanation": "Step-down by 10"
                     },
                     {
                       "step": 2,
-                      "working": "(2) Vs = 23 V; Ip = 23 × 10 ÷ 230 = 1 A",
-                      "explanation": "Step-down."
+                      "working": "Q1: Is = 230 × 5/23 = 50 A",
+                      "explanation": "Current up by 10"
                     },
                     {
                       "step": 3,
-                      "working": "(3) Vs = 60 V; Ip = 60 × 20 ÷ 6 = 200 A; Vp : Vs = 1 : 10; Ip : Is = 10 : 1",
-                      "explanation": "Step-up."
+                      "working": "Q2: Vs = 230 × 500/5000 = 23 V",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 4,
+                      "working": "Q2: Ip = 23 × 10/230 = 1 A",
+                      "explanation": "Current in primary is 1/10 of secondary"
                     }
                   ],
-                  "final_answer": "(1) 23 V, 50 A (2) 23 V, 1 A (3) 60 V, 200 A, 1 : 10, 10 : 1 (independently worked; textbook Exercise 13.5)",
-                  "common_mistake": "Thinking a step-up transformer gives more power; it gives higher voltage but lower current."
+                  "final_answer": "Q1: 23 V, 50 A. Q2: 23 V, 1 A.",
+                  "common_mistake": "Forgetting that \"maximum voltage\" in an ideal transformer is just the turns-ratio value."
                 },
                 {
-                  "block_id": "sci_g11_c13_s_t03_b036",
-                  "type": "image",
-                  "image_ref": "img_g11_c13_transmission_en",
-                  "caption": "Transmission."
+                  "block_id": "sci_g11_c13_s_t03_b040",
+                  "type": "worked_example",
+                  "title": "Exercise 13.5 Question 3",
+                  "level": "exam",
+                  "problem": "Np : Ns = 1 : 10, Vp = 6 V, required Is = 20 A, efficiency 100%. Find Vs, Ip, Vp : Vs and Ip : Is.",
+                  "given": [
+                    "Ns/Np = 10"
+                  ],
+                  "required": "Four quantities",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Vs = 6 × 10 = 60 V",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "Ip = VsIs/Vp = 60 × 20/6 = 200 A",
+                      "explanation": "1200 W must be supplied"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Vp : Vs = 1 : 10",
+                      "explanation": "Equal to Np : Ns"
+                    },
+                    {
+                      "step": 4,
+                      "working": "Ip : Is = 200 : 20 = 10 : 1",
+                      "explanation": "Inverse of the turns ratio"
+                    }
+                  ],
+                  "final_answer": "60 V; 200 A; 1 : 10; 10 : 1.",
+                  "common_mistake": "Thinking a step-up transformer gives \"free\" power: the primary must draw a much larger current."
                 },
                 {
-                  "block_id": "sci_g11_c13_s_t03_b037",
-                  "type": "callout",
-                  "callout_type": "think_about_it",
-                  "question": "Exercise 13.5 Q4: if pushing the N pole in makes the galvanometer deflect right, which way does it deflect when the magnet is pulled out, or when the S pole is pushed in?",
-                  "answer": "Left in both cases.",
-                  "explanation": "Reversing the motion or the pole reverses the induced current (independently answered).",
-                  "reveal": true
+                  "block_id": "sci_g11_c13_s_t03_b041",
+                  "type": "heading",
+                  "text": "Exercise 13.5 (Questions 4–6)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b042",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "When the magnetic flux linking a closed coil changes, an e.m.f. is induced and a current flows"
+                    ],
+                    [
+                      "(ii)",
+                      "A → B through the galvanometer. Reasoning (Lenz's law, extension): the induced current makes the coil end facing the magnet a N pole, opposing the approach. For the winding sense drawn, that current travels along the coil from the magnet end towards the far end and leaves at A, so it passes through G from A to B"
+                    ],
+                    [
+                      "(iii)",
+                      "Deflection to the left"
+                    ],
+                    [
+                      "(iv)",
+                      "Deflection to the left"
+                    ],
+                    [
+                      "(v)",
+                      "Number of turns; strength of the magnet; speed of the magnet relative to the coil"
+                    ]
+                  ],
+                  "caption": "Question 4 (Figure 13.40)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b043",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(i)",
+                      "A: rough (knurled) head; B: rotating permanent magnet; C: coil; D: soft iron core"
+                    ],
+                    [
+                      "(ii)",
+                      "Electromagnetic induction"
+                    ],
+                    [
+                      "(iii)",
+                      "The tyre rotates the head and magnet; the flux through the soft iron and coil reverses repeatedly; an alternating e.m.f. is induced in the coil and drives current through the lamp (terminals x and y)"
+                    ],
+                    [
+                      "(iv)",
+                      "Alternating current"
+                    ],
+                    [
+                      "(v)",
+                      "A sine-shaped curve alternating about the time axis"
+                    ],
+                    [
+                      "(vi)",
+                      "Higher speed → faster rotation → faster change of flux → larger e.m.f. and current → brighter lamp"
+                    ],
+                    [
+                      "(vii)",
+                      "Kinetic → electrical → light (and heat)"
+                    ]
+                  ],
+                  "caption": "Question 5 (bicycle dynamo, Figure 13.41)"
+                },
+                {
+                  "block_id": "sci_g11_c13_s_t03_b044",
+                  "type": "table",
+                  "headers": [
+                    "Label",
+                    "Component and function"
+                  ],
+                  "rows": [
+                    [
+                      "A",
+                      "Coil: carries current; moves in the magnetic field"
+                    ],
+                    [
+                      "B",
+                      "Cone/diaphragm attached to the coil"
+                    ],
+                    [
+                      "C",
+                      "Outer pole piece (S) of the permanent magnet: provides the field"
+                    ],
+                    [
+                      "D",
+                      "Central pole (N) and the air gap: radial field in which the coil moves"
+                    ],
+                    [
+                      "Note",
+                      "The figure shows a moving-coil loudspeaker/microphone construction rather than a galvanometer; the labels follow the figure as drawn"
+                    ]
+                  ],
+                  "caption": "Question 6 (Figure 13.42)"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Current → circular field (grip/corkscrew rule); dots out of page, crosses into page.",
-              "F on a current in a field ∝ I, length, field; direction by Fleming's left hand rule.",
-              "Motor: armature, poles, split rings, brushes; electrical → mechanical energy.",
-              "Induction needs change; e.m.f. ∝ turns, field strength, speed; Fleming's right hand rule.",
-              "Transformer: Vp/Vs = Np/Ns, VpIp = VsIs; AC only."
+              "Magnetic fields have magnitude and direction; field lines run N → S outside a magnet; a compass shows the direction.",
+              "A current produces circular field lines around a straight conductor (corkscrew / right hand grip rule).",
+              "A current-carrying conductor in a field experiences a force ∝ current, length and field strength, perpendicular to both (Fleming's left hand rule). Applications: loudspeaker, DC motor, analogue meters.",
+              "In a DC motor the commutator reverses the coil current every half turn so the couple always acts in the same sense; electrical → mechanical energy.",
+              "Electromagnetic induction: a changing flux through a conductor induces an e.m.f. ∝ number of turns, field strength and speed; direction by Fleming's right hand rule.",
+              "AC generator: zero e.m.f. when the coil plane is perpendicular to the field, maximum when parallel; output is sinusoidal AC. Microphone and bicycle dynamo also use induction.",
+              "Transformers work only with changing currents: Vs/Vp = Ns/Np and VpIp = VsIs (ideal). High-voltage transmission reduces current and cable losses."
             ],
             "key_formulae": [
-              "step-up Ns > Np ;; step-down Ns < Np ;; e.m.f. max when coil plane ∥ field"
+              "Vs ÷ Vp = Ns ÷ Np",
+              "Vp Ip = Vs Is"
             ],
             "essential_exam_points": [
-              "Show the formula, substitution and unit in transformer calculations."
+              "State which hand rule, and give all three quantities, in any direction question.",
+              "For transformer currents, use power conservation rather than the turns ratio directly."
             ],
             "learning_checklist": [
-              "I can explain the job of the commutator."
+              "Can I explain the e.m.f.–angle graph of an AC generator position by position?",
+              "Can I explain why the transformer in Activity 13.6 gives only momentary deflections?"
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g11_c14",

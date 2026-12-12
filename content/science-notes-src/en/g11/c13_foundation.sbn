@@ -1,0 +1,487 @@
+@intro
+learn: What a magnetic field is and how a compass shows its direction
+learn: That an electric current produces a magnetic field, and how to find its direction (corkscrew rule and right hand grip rule)
+learn: That a current-carrying wire in a magnetic field feels a force, and how to find its direction (Fleming's left hand rule)
+learn: How a loudspeaker and a DC motor work
+learn: What electromagnetic induction is, the factors that affect it, and Fleming's right hand rule
+learn: How an AC dynamo, a moving coil microphone and a bicycle dynamo work; the difference between DC and AC
+learn: How a transformer works, step-up and step-down transformers, and how to calculate voltages and currents
+why: Almost every machine that moves using electricity (fans, pumps, electric cars) uses a motor, and almost all our electricity is produced by generators. Transformers bring electricity from power stations to your home at a safe voltage.
+after: You will be able to use the three hand rules, explain motors, dynamos and transformers, and solve transformer calculations.
+
+@before
+::h Ideas you need first
+
+::vocab
+Magnet | An object that attracts iron and has a north (N) and a south (S) pole | Like poles repel; unlike poles attract
+Magnetic material | Material attracted by a magnet | Iron, steel, nickel
+Current (I) | Flow of charge; unit ampere (A); conventional current flows from + to − |
+Voltage (V) | Electrical "push"; unit volt (V) |
+Galvanometer | A meter that detects very small currents; a centre-zero galvanometer deflects left or right depending on the direction of the current |
+
+::callout remember_this
+Three directions at right angles: on paper we use arrows for left/right/up/down, a **dot ⊙** for "coming out of the page towards you" and a **cross ⊗** for "going into the page". (Think of an arrow: you see its point coming at you, its tail feathers going away.)
+
+@topic 1 Magnetism
+::h Two kinds of magnets
+
+Large **electromagnets** are used to lift scrap iron and steel. There are two main types of magnet:
+
+::table Types of magnet
+Type | Magnetism | Examples
+Electromagnet | Only while a current flows in its coil | Scrap-yard crane, electric bell, relays
+Permanent magnet | Always (a property of the material) | Fridge magnet, compass needle, loudspeaker magnet
+
+Magnets are used in electric motors, magnetic cards, MRI machines in hospitals and many other instruments.
+
+::img img_g11_c13_magnetic_materials_en | Objects attracted and not attracted by a magnet.
+
+Objects made of **iron, steel or nickel** are attracted; **plastic, wood, paper, rubber** (and brass, glass) are not.
+
+::h The magnetic field
+
+::def Magnetic field
+The region around a magnet in which it can affect another magnet (or a moving charge).
+simple: The area around a magnet where its "pull" can be felt.
+
+We cannot see a magnetic field, but a **compass** (a small, light magnet on a pivot) detects it. With no other magnet nearby, a compass points north–south because of the **Earth's magnetic field**. Some birds use the Earth's field to navigate.
+
+::exp Activity 13.1: What makes a compass deflect?
+aim: To find which objects produce a magnetic field.
+need: A compass; pieces of glass, iron, plastic and brass; a magnet
+step: Place the compass on a table and let it settle.
+step: Bring each object close to the compass, one at a time.
+obs: The needle deflects only when the magnet is brought near.
+concl: A magnet produces a magnetic field around it. (A piece of iron is attracted to a magnet but is not itself a magnet unless magnetised.)
+
+::img img_g11_c13_bar_magnet_field_en | Field lines around a bar magnet; compasses point along them.
+
+::bullets How to read field lines
+- The **direction** of the field at a point is the direction the compass's N end points.
+- Outside a magnet, field lines go **from N to S**.
+- Where lines are **closer together**, the field is **stronger**.
+- A magnetic field has both **size (strength) and direction**.
+
+::callout did_you_know
+The compass was invented in China in about the 11th century. Natural magnets (lodestone) were known for thousands of years before that.
+
+@topic 2 Magnetic effect of a current
+::h A current makes a magnetic field
+
+The Danish scientist **Hans Christian Ørsted** was the first to notice that a compass near a current-carrying wire deflects.
+
+::exp Activity 13.2: Compass near a wire
+aim: To show that a current produces a magnetic field.
+need: A compass, a straight copper wire, batteries, connecting wires, a switch
+step: Place the compass on the table. Hold the wire AB above it, along the north–south direction.
+step: Close the switch so a current flows from A to B. Watch the needle. Open the switch.
+step: Put the compass above the wire and repeat.
+step: Reverse the battery (current B to A) and repeat with the compass below and then above.
+obs: The needle deflects only while current flows. It deflects the opposite way when the compass is moved from below to above the wire, and the opposite way again when the current is reversed.
+concl: A current produces a magnetic field around the wire. Its direction depends on the direction of the current.
+
+::h Direction of the field around a straight wire
+
+::img img_g11_c13_wire_field_en | Field lines are circles around the wire.
+
+The field lines are **circles around the wire**. Two rules give the direction:
+
+::table Rules for the field around a wire
+Rule | How to use it
+Maxwell's corkscrew rule | Turn a corkscrew (or ordinary screw) so its tip moves in the direction of the current. The direction you turn it is the direction of the field.
+Right hand grip rule | Grip the wire with your right hand, thumb pointing along the current. Your curled fingers show the field direction.
+
+Current flowing **upwards** (towards you if looking down) → field **anticlockwise** seen from above. Reverse the current → the field reverses.
+
+::img img_g11_c13_dot_cross_en | Current from A to B: field comes out of the page above the wire and goes into the page below it.
+
+::callout quick_check
+q: A current flows from right to left along a wire drawn on the page. Is the field above the wire into or out of the page?
+a: Into the page (⊗). It is the reverse of the A → B (left to right) case, where the field above is out of the page.
+
+::h Force on a current-carrying wire in a magnetic field
+
+::img img_g11_c13_force_on_conductor_en | A rod BC rolls along brass rails when a current flows through it between magnet poles.
+
+::exp Activity 13.3: Force on a conductor
+aim: To find whether a force acts on a current-carrying conductor in a magnetic field.
+need: A U-shaped magnet, a short metal rod BC, two brass rods (rails) pushed through thick cardboard, two dry cells, a switch
+step: Place the rails so the rod BC rests on them between the poles of the magnet. Connect the cells and switch to the ends of the rails.
+step: Close the switch and watch BC.
+step: Reverse the cells and repeat. Then turn the magnet over (swap the poles) and repeat.
+obs: BC rolls along the rails (away from the magnet). Reversing the current makes it roll the other way. Swapping the poles also reverses the direction.
+concl: A force acts on a current-carrying conductor in a magnetic field. Its direction depends on the directions of the current and the field.
+
+The current, the field and the force are all **at right angles** to each other.
+
+::bullets The force is bigger when
+- the **current** is bigger
+- the **length of wire** in the field is longer
+- the **magnetic field** is stronger
+
+::h Fleming's left hand rule
+
+::img img_g11_c13_fleming_rules_en | Fleming's left hand rule (motors) and right hand rule (generators).
+
+Hold the **thumb, first finger and second finger of your LEFT hand** at right angles to each other.
+
+::table Fleming's left hand rule
+Finger | Shows | Memory aid
+First finger | Field (N → S) | **F**irst = **F**ield
+SeCond finger | Current (+ → −) | se**C**ond = **C**urrent
+ThuMb | Force / Motion | thu**M**b = **M**otion
+
+::example Using Fleming's left hand rule | foundation
+problem: In Exercise 13.1 (i), the N pole is on the left and the S pole on the right. The current comes out of the page (⊙). Which way is the force on the wire?
+given: Field: left → right (N to S). Current: towards you.
+find: Direction of the force
+step: Point your first finger to the right (field) || Field goes from N to S
+step: Point your second finger towards your face (current out of the page) || ⊙ means towards you
+step: Your thumb now points upwards || Keep all three at right angles
+answer: The force is upwards (towards the top of the page).
+mistake: Using the right hand. Motors and forces always use the LEFT hand.
+
+::table Answers to Exercise 13.1
+Figure | Field | Current | Force
+(i) | Left → right | Out of page ⊙ | Up
+(ii) | Left → right | Into page ⊗ | Down
+(iii) | Right → left (S on left) | Out of page ⊙ | Down
+(iv) | Right → left | Into page ⊗ | Up
+
+::callout remember_this
+Reverse **either** the current **or** the field → the force reverses. Reverse **both** → the force stays the same.
+
+::h The loudspeaker
+
+::img img_g11_c13_loudspeaker_en | Cross-section of a loudspeaker.
+
+::table Parts of a loudspeaker
+Part | Job
+Ring magnet (with soft iron frame) | Provides a strong magnetic field in the narrow gap
+Coil | Carries the varying current; is pushed in and out by the force
+Light cardboard cone | Attached to the coil; vibrates and pushes the air to make sound waves
+
+**How it works:** a current that **varies like the sound wave** flows through the coil. The force on the coil changes size and direction with the current, so the coil and cone **vibrate back and forth**, producing sound.
+
+Energy change: **electrical energy → sound (kinetic) energy**.
+
+::h The DC motor
+
+DC motors drive toy cars, hybrid and electric cars, and electric trains.
+
+::exp Activity 13.4: Making a simple motor
+aim: To build a simple DC motor.
+need: A dry cell, insulated copper wire, two needles with large eyes, clay, cello tape, a knife, a small ring magnet
+safety: Take care with the knife; the coil wire can get warm.
+step: Wind about 30 turns of wire round a pen to make a coil. Wrap the free ends round the coil to hold it, leaving two straight ends sticking out on opposite sides.
+step: Scrape the insulation off the ends, but only on ONE side (the same side) of each end.
+step: Push the ends through the needle eyes. Tape the needles to the two terminals of the dry cell; fix the cell with clay.
+step: Fix the ring magnet on the cell, under the coil.
+obs: The coil spins (give it a small push if it doesn't start).
+concl: The current in the coil, in the magnet's field, produces forces that turn the coil.
+why: The two sides of the coil carry current in opposite directions, so they get opposite forces (a turning pair, called a couple). Scraping only half the insulation stops the current for the second half of each turn, otherwise the forces would push the coil back the other way.
+
+::img img_g11_c13_dc_motor_en | DC motor: the forces on the two sides of the coil form a couple; the commutator reverses the current every half turn.
+
+::table Main parts of a DC motor
+Part | What it is | Job
+Armature | Coil wound on a steel or iron core, on an axle | Turns when current flows (produces the couple)
+Magnetic poles | Permanent magnet N and S around the armature | Provide the magnetic field
+Commutator (split rings) | Two half-rings joined to the coil ends; they turn with the coil | Reverse the current in the coil every half turn so it keeps turning the same way
+Brushes | Carbon blocks pressing on the split rings; do not turn | Connect the turning coil to the battery
+
+::bullets How the motor keeps turning
+- Current flows round the coil ABCD. By Fleming's left hand rule, one side (AB) is pushed down and the other (CD) is pushed up, so the coil turns.
+- After half a turn, the split rings have swapped brushes, so the current in the coil is reversed (DCBA).
+- Now the side on the left is again pushed up and the side on the right pushed down, so the coil keeps turning **the same way**.
+- Reversing the battery reverses the direction of rotation.
+
+Energy change: **electrical energy → mechanical (kinetic) energy**.
+
+::callout common_mistake
+The brushes do **not** rotate; the **split rings** rotate with the coil.
+
+::h Answers to Exercise 13.2
+
+::table Question 1
+Part | Answer
+(i) | To find the direction of the force (motion) on a current-carrying conductor in a magnetic field
+(ii) | A = first finger: magnetic field; B = second finger: current; C = thumb: force (motion)
+(iii) | The wire swings in a direction at right angles to both the field and the current. Compared with (a): (b) has the poles swapped → opposite direction; (c) has the current reversed → opposite direction; (d) has both reversed → same direction as (a)
+
+::table Question 2: loudspeaker
+Part | Answer
+(i) | A: permanent magnet (with its soft iron frame); B: cardboard cone; C: coil
+(ii) | It is a varying (alternating) current that changes in the same pattern as the sound
+(iii) | The varying current in the coil, in the magnet's field, gives a varying force; the coil and cone vibrate back and forth and make sound waves
+(iv) | Electrical energy → sound energy
+(v) | Magnet: provides the field; cone: pushes the air to make sound; coil: carries the current and moves the cone
+
+::table Question 3: DC motor
+Part | Answer
+(i) | P and Q: brushes
+(ii) | X and Y: split rings (commutator)
+(iii) | From the + terminal of E: P → X → A → B → C → D → Y → Q → K → back to the − terminal of E
+(iv) | Clockwise, seen from the commutator end (AB is pushed down, CD pushed up)
+(v) | V and U: magnetic poles that give the field. E: battery that supplies the current. P and Q: brushes that connect the battery to the rotating split rings. X and Y: split rings that reverse the current in the coil every half turn
+(vi) | (a) The motor turns the opposite way. (b) The motor turns with a greater force (faster)
+
+@topic 3 Electromagnetic induction
+::h Making electricity with a magnet
+
+A motor uses a current and a magnetic field to produce motion. **Electromagnetic induction is the opposite:** motion in a magnetic field produces a voltage (e.m.f.).
+
+::def Electromagnetic induction
+Producing an electromotive force (e.m.f.) across a conductor when it moves in a magnetic field, or when the magnetic field through it changes.
+simple: Making electricity by changing the magnetism through a wire.
+
+**Michael Faraday** discovered this in **1831**. It is used to generate most of the world's electricity, and in magnetic cards (credit cards, ID cards).
+
+::img img_g11_c13_induction_demo_en | Moving a magnet into a coil makes the galvanometer deflect.
+
+::exp Activity 13.5: Inducing a current
+aim: To show electromagnetic induction.
+need: A bar magnet, a cardboard reel (inner tube of a thread reel), about 1 m of thin (gauge 28) copper wire, a centre-zero galvanometer
+step: Wind the wire round the reel to make a coil; connect its ends to the galvanometer.
+step: Carry out each movement in the table and note whether the galvanometer deflects.
+obs: See the table below.
+concl: The galvanometer deflects only while the distance between the magnet and the coil is changing.
+
+::table Results of Activity 13.5
+Magnet | Coil | Deflection?
+Towards the coil | Still | Yes
+Still near the coil | Still | No
+Away from the coil | Still | Yes (opposite way)
+Still | Towards the magnet | Yes
+Still | Away from the magnet | Yes (opposite way)
+Away from the coil | Away from the magnet | Yes
+Towards the coil | Moving away at the same speed (gap unchanged) | No
+Rapidly towards the coil | Still | Yes, large
+Slowly towards the coil | Still | Yes, small
+
+::bullets What this shows
+- There is no battery, yet a current flows. The **relative motion** of the magnet and coil produces an **induced e.m.f.**
+- An e.m.f. is induced only when the **magnetic field lines through the coil change** (increase or decrease).
+- Faster change → bigger e.m.f.
+
+::bullets The induced e.m.f. is bigger when
+- the coil has **more turns**
+- the magnet is **stronger**
+- the magnet or coil moves **faster**
+
+::h Fleming's right hand rule
+
+For a straight wire moving across a magnetic field, use the **RIGHT hand** (thumb, first and second fingers at right angles):
+
+::table Fleming's right hand rule
+Finger | Shows
+ThuMb | Motion of the conductor
+First finger | Field (N → S)
+SeCond finger | Induced current
+
+::callout remember_this
+**Left hand = motors** (current in, motion out). **Right hand = generators** (motion in, current out).
+
+::table Answers to Exercise 13.3 (v)–(viii): wire seen end-on
+Figure | Field | Motion | Induced current
+(v) | Left → right (N left) | Up | Into the page ⊗
+(vi) | Right → left (S left) | Up | Out of the page ⊙
+(vii) | Left → right | Down | Out of the page ⊙
+(viii) | Right → left | Down | Into the page ⊗
+
+For (i)–(iv), the wire AB runs from the front (A) to the back (B) through the gap between the two blocks. Reading the poles that face each other across the gap: in (i) and (iii) the field in the gap is right → left; in (ii) and (iv) it is left → right. Then: (i) A → B, (ii) B → A, (iii) B → A, (iv) A → B.
+
+::h The AC generator (dynamo)
+
+::img img_g11_c13_ac_generator_en | AC generator: coil, slip rings, carbon brushes and the induced e.m.f.
+
+::table Parts of an AC generator
+Part | Job
+Coil ABCD on an axle (armature) | Turned in the field; e.m.f. is induced in sides AB and CD
+Strong magnet poles N and S | Provide the field
+Two slip rings (P, Q) | Each joined to one end of the coil; turn with it
+Two carbon brushes (X, Y) | Press on the slip rings; connect to the outside circuit
+
+::bullets How the output changes as the coil turns
+- Coil plane **perpendicular** to the field (0°, 180°, 360°): sides move along the field lines, cutting none → **e.m.f. = 0**.
+- Coil plane **parallel** to the field (90°, 270°): sides cut the field lines fastest → **e.m.f. is maximum**.
+- Every half turn, each side changes from moving up to moving down, so the current **changes direction**.
+- The output is an **alternating current**; its graph is a **sine wave**.
+
+::h Moving coil microphone
+
+::img img_g11_c13_dynamo_microphone_en | Bicycle dynamo (left) and moving coil microphone (right).
+
+Sound makes the **diaphragm** vibrate. The light **coil** attached to it moves back and forth in the field of a **magnet**, so the field through the coil changes and a small **alternating current** is induced. The current varies in the same pattern as the sound. (It is a loudspeaker working in reverse.)
+
+::h Bicycle dynamo
+
+- The **rough head** touches the tyre and spins fast as the wheel turns.
+- This spins a **cylindrical magnet**.
+- The changing field passes through a **coil wound on soft iron**, and an e.m.f. is induced. The soft iron guides most of the field lines through the coil, so the e.m.f. is larger.
+- As the magnet turns, the field through the coil reverses → the output is **AC**.
+- Ride faster → magnet spins faster → field changes faster → bigger e.m.f. → **brighter lamp**.
+- Energy change: **mechanical (kinetic) energy → electrical energy** (→ light in the lamp).
+
+::h Direct current and alternating current
+
+::table DC and AC
+ | Direct current (DC) | Alternating current (AC)
+Direction | Stays the same | Changes back and forth
+Graph (current against time) | Stays on one side of zero (a flat line for steady DC) | Goes above and below zero
+Sources | Dry cells, car batteries, solar cells | AC generators (power stations), bicycle dynamo
+Uses | Torches, phones, calculators, car electrics | Mains electricity at home (230 V), transformers
+
+::table Answers to Exercise 13.4 Question 2
+Graph | Type | Reason
+(a) | DC | Size varies, but always above zero, so the direction never changes
+(b) | DC | A series of humps, all above zero (like rectified AC)
+(c) | AC | Goes above and below zero
+(d) | DC | Always below zero: one direction only (just the opposite direction)
+(e) | AC | Square wave above and below zero
+(f) | DC | Pulses, all below zero
+
+::h Transformers
+
+Transformers **change the voltage of an alternating supply**. They are found in power packs, phone chargers, computers and radios.
+
+::exp Activity 13.6: Two coils on one iron core
+aim: To show that a changing current in one coil induces a current in another.
+need: About 2 m of gauge 28 copper wire, a bundle of soft iron wires, two dry cells (3 V), a switch, a centre-zero galvanometer
+step: Wind about 100 turns of wire round the soft iron bundle. Wind a second similar coil about 1 cm away on the same bundle.
+step: Connect the first coil to the cells and switch; connect the second coil to the galvanometer.
+step: Switch on, keep it on, switch off, keep it off, and watch the galvanometer each time.
+obs: Switch turned on: the needle flicks one way, then returns to zero. Switch kept on: no deflection. Switch turned off: the needle flicks the opposite way. Kept off: no deflection.
+concl: A current is induced in the second coil only while the current (and so the magnetic field) in the first coil is changing.
+why: The soft iron carries the field of the first coil through the second coil. A steady current gives a steady field, so nothing is induced.
+
+If we connect an **AC supply** to the first coil, its field changes all the time, so an AC voltage is induced in the second coil all the time. This is a **transformer**.
+
+::img img_g11_c13_transformer_en | A transformer: primary and secondary coils on a soft iron core.
+
+::table Parts of a transformer
+Part | Description
+Primary coil (input) | Connected to the AC supply; Np turns; voltage Vp
+Secondary coil (output) | Connected to the load; Ns turns; voltage Vs
+Soft iron core | Links the changing magnetic field from the primary to the secondary
+
+::callout common_mistake
+A transformer **does not work with steady DC** (from a battery), because a steady current gives no change in the field. It works with AC (or a changing DC).
+
+::formula Transformer voltage equation
+expr: Vs ÷ Vp = Ns ÷ Np
+sym: Vp = primary (input) voltage (V)
+sym: Vs = secondary (output) voltage (V)
+sym: Np = number of turns on the primary coil
+sym: Ns = number of turns on the secondary coil
+rearr: Vs = Vp × Ns ÷ Np
+rearr: Vp = Vs × Np ÷ Ns
+
+::table Step-up and step-down transformers
+Type | Turns | Voltage | Example use
+Step-up | Ns more than Np | Vs bigger than Vp | Power station → transmission lines; microwave ovens; X-ray tubes
+Step-down | Ns fewer than Np | Vs smaller than Vp | Substations to homes; phone chargers, power packs, radios
+
+::img img_g11_c13_transmission_en | From the power station to your home.
+
+Electricity is generated at about **11 kV**, stepped **up** to **220 kV** (or 132 kV) for the national grid, stepped **down** to **22 kV** for distribution, and then to **230 V** for homes.
+
+::formula Power in an ideal transformer
+expr: Vp × Ip = Vs × Is
+sym: Ip = current in the primary coil (A)
+sym: Is = current in the secondary coil (A)
+rearr: Is = Vp × Ip ÷ Vs
+rearr: Ip = Vs × Is ÷ Vp
+
+We assume **no energy is lost** (100% efficient), so power in = power out (P = V × I). If the voltage goes **up**, the current goes **down**, and the other way round.
+
+::example Transformer (textbook example) | foundation
+problem: A transformer has 500 turns on the primary and 5000 on the secondary. 12 V is applied to the primary and 2 A flows in it. Find the secondary voltage and current. What type of transformer is it?
+given: Np = 500, Ns = 5000, Vp = 12 V, Ip = 2 A
+find: Vs, Is, type
+step: Vs = Vp × Ns ÷ Np || Use the voltage equation
+step: Vs = 12 × 5000 ÷ 500 = 12 × 10 = 120 V || 5000 ÷ 500 = 10
+step: Is = Vp × Ip ÷ Vs || Power in = power out
+step: Is = 12 × 2 ÷ 120 = 24 ÷ 120 = 0.2 A ||
+answer: Vs = 120 V, Is = 0.2 A. Ns > Np, so it is a step-up transformer.
+mistake: Thinking a step-up transformer also steps up the current. The current goes down.
+
+::example Exercise 13.5 Question 1 | foundation
+problem: Primary 1000 turns, secondary 100 turns, 230 V AC on the primary. Find (i) the secondary voltage and (ii) the secondary current if the primary current is 5 A.
+given: Np = 1000, Ns = 100, Vp = 230 V, Ip = 5 A
+find: Vs and Is
+step: Vs = 230 × 100 ÷ 1000 = 23 V || Ns ÷ Np = 1/10
+step: Is = Vp × Ip ÷ Vs = 230 × 5 ÷ 23 || Power in = 1150 W
+step: Is = 1150 ÷ 23 = 50 A ||
+answer: (i) 23 V; (ii) 50 A. (A step-down transformer: voltage down, current up.)
+mistake: Multiplying by Np ÷ Ns instead of Ns ÷ Np.
+
+::example Exercise 13.5 Question 2 | foundation
+problem: Primary 5000 turns, secondary 500 turns, 230 V supply, 100% efficient. Find (i) the output voltage and (ii) the primary current if the secondary current is 10 A.
+given: Np = 5000, Ns = 500, Vp = 230 V, Is = 10 A
+find: Vs and Ip
+step: Vs = 230 × 500 ÷ 5000 = 23 V || Turns ratio 1/10
+step: Ip = Vs × Is ÷ Vp = 23 × 10 ÷ 230 || Power out = 230 W
+step: Ip = 230 ÷ 230 = 1 A ||
+answer: (i) 23 V; (ii) 1 A.
+mistake: Swapping Ip and Is.
+
+::example Exercise 13.5 Question 3 | intermediate
+problem: Np : Ns = 1 : 10. Vp = 6 V AC. The secondary must supply 20 A. Find (i) Vs, (ii) Ip, (iii) Vp : Vs, (iv) Ip : Is.
+given: Ns ÷ Np = 10, Vp = 6 V, Is = 20 A
+find: Vs, Ip, the two ratios
+step: Vs = 6 × 10 = 60 V || Step-up ×10
+step: Ip = Vs × Is ÷ Vp = 60 × 20 ÷ 6 = 1200 ÷ 6 = 200 A || Power = 1200 W
+step: Vp : Vs = 6 : 60 = 1 : 10 || Same as the turns ratio
+step: Ip : Is = 200 : 20 = 10 : 1 || The current ratio is the turns ratio upside down
+answer: (i) 60 V; (ii) 200 A; (iii) 1 : 10; (iv) 10 : 1.
+mistake: Expecting the current ratio to equal the turns ratio.
+
+::h Other exercise answers
+
+::table Exercise 13.4 Question 1
+DC | AC
+Torches, mobile phones, calculators, remote controls (cells/batteries) | Household mains: fans, refrigerators, irons, televisions
+Car electrical systems; electroplating and electrolysis | Transformers and the national grid
+Solar-panel systems before the inverter | Bicycle dynamo lamp
+
+::table Exercise 13.5 Question 4
+Part | Answer
+(i) | When the magnetic field through a coil changes (for example, a magnet moves into or out of it), a voltage is produced and a current flows in a closed circuit
+(ii) | From A to B through the galvanometer (for the coil winding as drawn, the coil end facing the magnet becomes a N pole, opposing the approaching N pole)
+(iii) | To the left (opposite direction)
+(iv) | To the left (opposite direction)
+(v) | Number of turns in the coil; strength of the magnet; speed of the magnet
+
+::table Exercise 13.5 Question 5: bicycle dynamo
+Part | Answer
+(i) | A: rough head (driving wheel); B: rotating permanent magnet; C: coil; D: soft iron core
+(ii) | Electromagnetic induction
+(iii) | The tyre turns the rough head and the magnet. The field through the soft iron and coil keeps changing, so an e.m.f. is induced in the coil
+(iv) | Alternating current
+(v) | A sine-wave shaped curve above and below the time axis
+(vi) | Faster riding → magnet spins faster → faster change of field → bigger e.m.f. and current → brighter lamp
+(vii) | Kinetic (mechanical) energy → electrical energy → light (and heat) energy
+
+::table Exercise 13.5 Question 6
+Part | Answer
+A | Coil: carries the current and moves in the field
+B | Cone (diaphragm): moves with the coil
+C | Permanent magnet (S pole of the pole piece): provides the field
+D | N pole / field in the gap: the region in which the coil moves
+Note | The drawing looks like a loudspeaker or moving coil microphone rather than a moving coil galvanometer. The labels above follow the drawing.
+
+@summary
+sum: A magnetic field is the region around a magnet where it has an effect; a compass shows its direction (N → S outside a magnet).
+sum: A current produces a circular magnetic field around a wire; use the corkscrew rule or the right hand grip rule for its direction.
+sum: A current-carrying wire in a magnetic field feels a force; use Fleming's LEFT hand rule. The force increases with current, length and field strength.
+sum: Loudspeakers and DC motors use this force. In a DC motor the commutator reverses the current every half turn; electrical → mechanical energy.
+sum: Electromagnetic induction: a changing magnetic field through a conductor induces an e.m.f. Bigger with more turns, a stronger magnet and faster motion. Use Fleming's RIGHT hand rule.
+sum: AC generators, bicycle dynamos and microphones use induction: mechanical → electrical energy. DC flows one way; AC changes direction.
+sum: A transformer changes AC voltages: Vs ÷ Vp = Ns ÷ Np, and for no loss Vp Ip = Vs Is. Step-up: Ns > Np; step-down: Ns < Np.
+formula: Vs ÷ Vp = Ns ÷ Np
+formula: Vp Ip = Vs Is
+exam: Always say which hand: LEFT for force/motors, RIGHT for induced current/generators.
+exam: In transformer questions, find the voltage first, then use power in = power out for the current.
+check: Can I explain why the commutator is needed?
+check: Can I explain why a transformer does not work with a battery?
