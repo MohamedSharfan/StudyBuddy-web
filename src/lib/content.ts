@@ -58,6 +58,8 @@ export type MathsBlock =
 export type MathsNotes = {
   intro: string;
   remember: string;
+  /** Full chapter Markdown from the English Mathematics notes package. */
+  markdown?: string;
   /** Science: "Before you begin" blocks, shown before the first topic. */
   before?: MathsBlock[];
   /** number: the textbook's topic number ("2.1"), when the package gives it. */

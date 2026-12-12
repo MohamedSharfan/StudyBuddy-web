@@ -996,6 +996,7 @@ function mathsNotes(p) {
   return {
     intro: p.display_introduction || "",
     remember: p.display_foundation_knowledge || "",
+    ...(p.display_markdown ? { markdown: p.display_markdown } : {}),
     concepts: [...(p.concepts || [])]
       .sort((a, b) => a.sequence - b.sequence)
       .map((c) => ({ title: c.display_title, blocks: c.blocks.map(mathsBlock).filter(Boolean) })),

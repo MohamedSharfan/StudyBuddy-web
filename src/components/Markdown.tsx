@@ -233,9 +233,17 @@ const components: Components = {
       </a>
     );
   },
-  // Only the History textbook pictures are shown; their size is in the hash ("…/Fig.webp#640x480").
+  // History pictures carry dimensions in the hash; Mathematics notes use packaged SVGs.
   img({ src, alt }) {
-    if (typeof src !== "string" || !src.startsWith("/history/")) return null;
+    if (typeof src !== "string" || (!src.startsWith("/history/") && !src.startsWith("/maths/notes/"))) return null;
+    if (src.startsWith("/maths/notes/"))
+      return (
+        <span className="note-figure">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
+          {alt && <span className="note-figure-caption">{alt}</span>}
+        </span>
+      );
     const [url, size = ""] = src.split("#");
     const [w, h] = size.split("x").map(Number);
     return (

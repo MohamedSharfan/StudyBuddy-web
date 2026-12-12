@@ -24,6 +24,7 @@ import {
 import type { MathsBlock, MathsDiagram, MathsNotes as Notes } from "@/lib/content";
 import { isNumberColumn } from "@/lib/tables";
 import { MathText } from "@/components/MathText";
+import { Markdown } from "@/components/Markdown";
 import { slugify } from "@/components/Markdown";
 
 /** id of a concept heading (used by the reader's contents list). */
@@ -297,6 +298,7 @@ function SummaryBox({ icon, label, items, tone }: { icon: typeof Lightbulb; labe
  * and pictures. Science adds "Before you begin" and a chapter summary.
  */
 export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }) {
+  if (notes.markdown) return <Markdown className="maths-notes">{notes.markdown}</Markdown>;
   return (
     <div className="prose-sb maths-notes">
       {notes.intro && <MathText text={notes.intro} block />}

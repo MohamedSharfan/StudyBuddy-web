@@ -1,6 +1,6 @@
 """Assembles the 10 StudyBuddy Mathematics (English medium) content files + supporting assets.
 Run:  python -I build.py   (from anywhere; paths are resolved relative to this file)"""
-import sys, os, json, importlib.util, hashlib, random, datetime
+import sys, os, json, importlib.util, hashlib, random, datetime, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import chapters as CHX
 import diagrams as DG
@@ -13,6 +13,8 @@ if os.name == "nt" and not ROOT.startswith("\\\\?\\"):
 SUP = os.path.join(ROOT, "Supporting_Technical_Assets")
 DIAG_DIR = os.path.join(SUP, "Diagram_Assets")
 SCHEMA_VERSION = "1.0.0"
+UPDATED_NOTES = os.path.join(os.path.dirname(HERE), "updated_notes")
+UPDATED_NOTES_PUBLIC = os.path.join(os.path.dirname(HERE), "..", "..", "public", "maths", "notes")
 
 PATHWAYS = [
  {"pathway_id": "foundation", "display_order": 1, "display_name": "Foundation Pathway",
@@ -87,6 +89,51 @@ def chapter_head(ch):
     return {"chapter_id": ch["chapter_id"], "sequence": ch["sequence"], "display_name": ch["display_name"],
             "textbook_reference": ch["textbook"], "subtopics": ch["subtopics"]}
 
+def markdown_math(text):
+    """Turn the LaTeX notation used in the new notes into readable plain math."""
+    text = re.sub(r"\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", text)
+    # Repeat to resolve simple nested fractions from the inside out.
+    for _ in range(8):
+        updated = re.sub(r"\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", text)
+        if updated == text: break
+        text = updated
+    text = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", text)
+    text = re.sub(r"\\hat\{([^{}]*)\}", r"\1̂", text)
+    text = re.sub(r"\\bar\{([^{}]*)\}", r"\1̄", text)
+    text = re.sub(r"\\(?:text|mathrm|mathbf|mathbb|boxed|overline|underline)\{([^{}]*)\}", r"\1", text)
+    text = re.sub(r"\\begin\{(?:aligned|array|cases|matrix|pmatrix|bmatrix)\}(?:\{[^}]*\})?", "", text)
+    text = re.sub(r"\\end\{(?:aligned|array|cases|matrix|pmatrix|bmatrix)\}", "", text)
+    text = text.replace("\\\\", "<br>")
+    symbols = {
+        r"\times": "×", r"\cdot": "·", r"\div": "÷", r"\pi": "π", r"\theta": "θ",
+        r"\angle": "∠", r"\triangle": "△", r"\parallel": "∥", r"\perp": "⊥",
+        r"\le": "≤", r"\ge": "≥", r"\neq": "≠", r"\ne": "≠", r"\approx": "≈",
+        r"\equiv": "≡", r"\cap": "∩", r"\cup": "∪", r"\in": "∈", r"\notin": "∉",
+        r"\Rightarrow": "⇒", r"\Longrightarrow": "⇒", r"\to": "→", r"\therefore": "∴",
+        r"\pm": "±", r"\mp": "∓", r"\sum": "Σ", r"\log": "log", r"\lg": "lg",
+        r"\sin": "sin", r"\cos": "cos", r"\tan": "tan", r"\circ": "°", r"\%": "%",
+        r"\ldots": "…", r"\dots": "…", r"\cdots": "⋯", r"\quad": " ", r"\qquad": "  ",
+        r"\,": " ", r"\;": " ", r"\!": "", r"\left": "", r"\right": "",
+        r"\{": "{", r"\}": "}", r"\_": "_", r"\checkmark": "✓", r"\blacksquare": "■",
+        r"\Longleftrightarrow": "⇔", r"\iff": "⇔", r"\implies": "⇒", r"\propto": "∝",
+        r"\varnothing": "∅", r"\infty": "∞", r"\alpha": "α", r"\beta": "β", r"\gamma": "γ",
+        r"\Delta": "Δ", r"\ell": "ℓ", r"\gtrless": "≷", r"\setminus": "\\",
+    }
+    for source, target in sorted(symbols.items(), key=lambda pair: -len(pair[0])): text = text.replace(source, target)
+    text = re.sub(r"\\(?:[a-zA-Z]+)", "", text)
+    text = text.replace("\\(", "").replace("\\)", "").replace("\\[", "").replace("\\]", "")
+    text = text.replace("$$", "").replace("$", "")
+    text = re.sub(r"\\hat\s*([A-Za-z])", r"\1̂", text)
+    text = re.sub(r"\\bar\s*([A-Za-z])", r"\1̄", text)
+    return text
+
+def updated_markdown_notes(grade, number, pathway, source):
+    chapter = next(c for g in source["grades"] if g["grade"] == grade for c in g["chapters"] if c["chapter_number"] == number)
+    markdown = markdown_math(chapter["content_markdown"])
+    markdown = re.sub(r"!\[([^]]*)\]\((assets/[^)]+)\)", r"![\1](/maths/notes/\2)", markdown)
+    headings = re.findall(r"^##\s+(.+?)\s*#*\s*$", markdown, re.M)
+    return {"display_markdown": markdown, "concepts": [{"display_title": h, "blocks": []} for h in headings]}
+
 def file_head(grade, section, title):
     return {"schema_version": SCHEMA_VERSION, "file_type": "studybuddy_content",
             "generated_on": datetime.date.today().isoformat(),
@@ -98,6 +145,14 @@ def file_head(grade, section, title):
 
 def build(past_papers=None):
     idx = CHX.index(); alts = DG.render_all(DIAG_DIR)
+    new_notes = {}
+    for pathway in ("foundation", "standard"):
+        fn = os.path.join(UPDATED_NOTES, f"Mathematics_English_{pathway.title()}_Notes.json")
+        with open(fn, encoding="utf-8") as fh: new_notes[pathway] = json.load(fh)
+    if os.path.isdir(os.path.join(UPDATED_NOTES, "assets")):
+        if os.path.isdir(UPDATED_NOTES_PUBLIC): shutil.rmtree(UPDATED_NOTES_PUBLIC)
+        os.makedirs(UPDATED_NOTES_PUBLIC, exist_ok=True)
+        shutil.copytree(os.path.join(UPDATED_NOTES, "assets"), os.path.join(UPDATED_NOTES_PUBLIC, "assets"))
     status = {"missing_content_modules": [], "files": {}}
     pp_by_ch = {}
     for q in (past_papers or []):
@@ -114,7 +169,7 @@ def build(past_papers=None):
                 mod = load_module(path, f"g{grade}_c{ch['sequence']:02d}")
             head = chapter_head(ch)
             # ---- notes
-            n = dict(head); n["pathways"] = {p: (notes_for(ch, mod, alts, p) if mod else None) for p in ("foundation", "standard")}
+            n = dict(head); n["pathways"] = {p: updated_markdown_notes(grade, ch["sequence"], p, new_notes[p]) for p in ("foundation", "standard")}
             files["notes"]["chapters"].append(n)
             # ---- flashcards
             cards = []
