@@ -1,0 +1,9 @@
+# Science Notes v2 — generation progress (English medium)
+
+Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -I content/science-notes-src/build_notes.py [--zip]`.
+
+| Grade | Ch | Title | Foundation | Standard |
+|---|---|---|---|---|
+| 10 | 1 | Chemical basis of life | done | done |
+| 10 | 2 | Motion in a straight line | done | done |
+| 10 | 3 | Structure of matter | done | done |

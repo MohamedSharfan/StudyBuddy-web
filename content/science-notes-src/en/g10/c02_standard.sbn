@@ -1,0 +1,343 @@
+@intro
+learn: Distance versus displacement; scalar versus vector quantities
+learn: Speed, mean speed, velocity and mean velocity, including sign conventions for direction
+learn: Acceleration, deceleration and the displacement of a uniformly accelerating body
+learn: Interpreting displacement–time and velocity–time graphs using gradients and areas
+learn: Motion under gravity: free fall and vertical projection
+why: Kinematics is the language of all mechanics. Newton's laws (Chapter 4), momentum, work and energy all build on velocity and acceleration, and multi-stage velocity–time graph problems are an O/L favourite.
+after: You should be able to translate between a description of motion, a data table, a graph and a calculation, and solve multi-stage problems accurately with units and directions.
+
+@before
+::h Notation used in these notes
+
+::table Symbols
+Symbol | Quantity | SI unit
+s | displacement | m
+t | time | s
+u | initial velocity | m s⁻¹
+v | final velocity | m s⁻¹
+a | acceleration | m s⁻²
+g | gravitational acceleration | m s⁻²
+
+The textbook writes the relationships in words; the symbols are just a compact way of writing the same ideas. Units with negative indices: m s⁻¹ = m/s; m s⁻² = (m/s)/s.
+
+::callout remember_this
+Sign convention: choose one direction along the line as positive. Displacements, velocities and accelerations in the opposite direction are negative.
+
+@topic 1 Distance and displacement
+::h Definitions
+
+**Distance** is the total length of the path travelled; it depends on the path. **Displacement** is the change of position from the initial point to the final point in a specified direction; its magnitude is the straight-line distance between the two points.
+
+::img img_g10_c02_distance_vs_displacement_en | From A to B: different paths (320 m, 200 m, 240 m) give different distances, but the displacement is always 160 m east.
+
+::table Scalar and vector quantities
+Scalar (magnitude only) | Vector (magnitude and direction)
+Distance, speed, mass, time | Displacement, velocity, acceleration, weight
+
+Consequences:
+::bullets
+- Distance ≥ magnitude of displacement, always. They are equal only for motion in a straight line without reversal.
+- Displacement can be zero when distance is not (a closed path, such as one lap of a track).
+
+::img img_g10_c02_home_school_en | Home to school: distance 700 m; displacement 500 m along AD.
+
+::h Expressing direction
+
+Direction can be stated along a named line ("500 m along AD"), by compass direction ("160 m east"), or by an angle ("160 m in the direction 70° from north towards west", the example of an athlete who runs 200 m along a curved track from A to B).
+
+::h Collinear displacements
+
+Displacements along the same line are combined by algebraic addition with signs.
+
+::img img_g10_c02_walk_forward_back_en | 60 m forward then 40 m back: distance 100 m, displacement 60 + (−40) = 20 m.
+
+::table Combining collinear displacements (start: 60 m from A to B)
+Second movement | Total distance | Resultant displacement
+40 m forward | 100 m | +100 m
+40 m back | 100 m | +20 m
+60 m back | 120 m | 0
+
+::h Perpendicular displacements
+
+::example Exercise 2.1 | intermediate
+problem: A child walks 40 m east from A to B, then 30 m north to C. Find the distance travelled and the displacement.
+given: AB = 40 m (E); BC = 30 m (N)
+find: Distance; displacement (magnitude and direction)
+step: Distance = 40 + 30 = 70 m || Scalars add arithmetically.
+step: |AC| = √(40² + 30²) = √2500 = 50 m || Perpendicular vectors: Pythagoras.
+step: tan θ = 30 ÷ 40 = 0.75 → θ ≈ 37° north of east || Direction from A (optional precision).
+answer: Distance 70 m; displacement 50 m along AC, about 37° north of east.
+img: img_g10_c02_right_angle_walk_en
+
+@topic 2 Speed
+::h Speed and mean speed
+
+Speed is the rate of change of distance (distance per unit time); it is a scalar.
+
+::formula Speed
+expr: speed = distance ÷ time
+sym: speed | rate of covering distance | m s⁻¹
+rearr: distance = speed × time; time = distance ÷ speed
+
+**Uniform speed:** equal distances in equal time intervals. **Non-uniform speed:** unequal distances in equal intervals; here we use:
+
+::formula Mean (average) speed
+expr: mean speed = total distance travelled ÷ total time taken
+
+::table Uniform and non-uniform speed (both 18 m in 6 s)
+t (s) | 0 | 1 | 2 | 3 | 4 | 5 | 6
+Uniform: d (m) | 0 | 3 | 6 | 9 | 12 | 15 | 18
+Non-uniform: d (m) | 0 | 3 | 5 | 9 | 12 | 16 | 18
+
+Both have a mean speed of 18 ÷ 6 = 3 m s⁻¹, but only the first has a constant speed of 3 m s⁻¹ throughout. A speedometer reads instantaneous speed; a journey of 100 km in 2 h has mean speed 50 km h⁻¹ regardless of stops.
+
+::example Mean speed over two stages | exam
+problem: A bus travels 30 km at 60 km h⁻¹ and then 30 km at 30 km h⁻¹. Find its mean speed for the whole journey.
+given: Stage 1: 30 km at 60 km h⁻¹; Stage 2: 30 km at 30 km h⁻¹
+find: Mean speed
+step: t₁ = 30 ÷ 60 = 0.5 h || time = distance ÷ speed.
+step: t₂ = 30 ÷ 30 = 1.0 h || Second stage takes longer.
+step: Mean speed = total distance ÷ total time = 60 km ÷ 1.5 h = 40 km h⁻¹ || Not the average of 60 and 30.
+answer: 40 km h⁻¹ (≈ 11.1 m s⁻¹)
+mistake: (60 + 30) ÷ 2 = 45 km h⁻¹ is wrong: the bus spends more time at the lower speed, so the mean is weighted towards 30.
+
+::callout exam_tip
+Conversion: km h⁻¹ → m s⁻¹, divide by 3.6 (because 1000 m ÷ 3600 s = 1/3.6). Example: 90 km h⁻¹ = 25 m s⁻¹.
+
+@topic 3 Velocity
+::h Velocity
+
+Velocity is the rate of change of displacement; it is a vector.
+
+::formula Velocity
+expr: velocity = displacement ÷ time
+rearr: displacement = velocity × time (constant velocity only)
+
+**Uniform velocity**: both magnitude and direction are constant (equal displacements in equal intervals along a fixed line). Motion on a curve at constant speed is **not** uniform velocity, because the direction changes.
+
+::table Uniform and non-uniform velocity
+t (s) | 0 | 1 | 2 | 3 | 4
+Uniform: s (m) | 0 | 3 | 6 | 9 | 12
+Non-uniform: s (m) | 0 | 4 | 7 | 9 | 12
+
+For the non-uniform case, mean velocity = 12 m ÷ 4 s = 3 m s⁻¹.
+
+::h Interpreting a displacement table
+
+::table Child on a bicycle (displacement from start)
+t (s) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+s (m) | 0 | 2 | 4 | 6 | 8 | 8 | 8 | 8 | 8 | 4 | 0
+
+::img img_g10_c02_bicycle_st_en | Displacement–time graph of the bicycle ride.
+
+::bullets Analysis
+- 0–4 s: uniform velocity = (8 − 0) ÷ 4 = +2 m s⁻¹.
+- 4–8 s: displacement constant → at rest (v = 0).
+- 8–10 s: v = (0 − 8) ÷ 2 = −4 m s⁻¹, i.e. 4 m s⁻¹ back towards the start.
+- Over 10 s: distance = 16 m, displacement = 0, mean speed = 1.6 m s⁻¹, mean velocity = 0.
+
+::callout think_about_it
+q: Can an object have a non-zero mean speed but zero mean velocity? Give an example.
+a: Yes. The bicycle ride above: total distance 16 m in 10 s gives mean speed 1.6 m s⁻¹, but the child returns to the start, so displacement and hence mean velocity are zero.
+
+@topic 4 Acceleration
+::h Definition
+
+Acceleration is the rate of change of velocity, a vector.
+
+::formula Acceleration
+expr: a = (v − u) ÷ t
+sym: a | acceleration | m s⁻²
+sym: u | initial velocity | m s⁻¹
+sym: v | final velocity | m s⁻¹
+sym: t | time taken | s
+rearr: v = u + at
+rearr: t = (v − u) ÷ a
+
+An acceleration of 2 m s⁻² means the velocity changes by 2 m s⁻¹ every second. Positive a (with motion in the positive direction) means speeding up; negative a means slowing down: **deceleration** (retardation). "Acceleration −3 m s⁻²" ≡ "deceleration 3 m s⁻²".
+
+::table Accelerating and decelerating bodies
+t (s) | 0 | 1 | 2 | 3 | 4 | 5 | 6
+v (m s⁻¹), body 1 | 0 | 2 | 4 | 6 | 8 | 10 | 12
+v (m s⁻¹), body 2 | 12 | 9 | 6 | 3 | 0 | – | –
+
+Body 1: a = (12 − 0) ÷ 6 = +2 m s⁻². Body 2: a = (0 − 12) ÷ 4 = −3 m s⁻² (deceleration 3 m s⁻²).
+
+**Uniform acceleration:** velocity changes by equal amounts in equal times.
+
+::h Displacement under uniform acceleration
+
+For uniform acceleration, velocity changes linearly with time, so the mean velocity is the arithmetic mean of the initial and final velocities:
+
+::formula Displacement with uniform acceleration
+expr: s = ((u + v) ÷ 2) × t
+sym: (u + v) ÷ 2 | mean velocity (valid only for uniform acceleration) | m s⁻¹
+rearr: t = 2s ÷ (u + v)
+
+::callout common_mistake
+(u + v) ÷ 2 is the mean velocity ONLY when acceleration is uniform. For the non-uniform data tables above, the mean velocity must be found as total displacement ÷ total time.
+
+::example Multi-stage motion (textbook Example 2) | intermediate
+problem: From rest, a body accelerates uniformly for 4 s to 12 m s⁻¹, moves at 12 m s⁻¹ for 4 s, then decelerates uniformly to rest in 2 s. Find the acceleration, the deceleration and the total displacement.
+given: u = 0, v = 12 m s⁻¹, t = 4 s; then 12 m s⁻¹ for 4 s; then 12 → 0 in 2 s
+find: a₁, deceleration, total s
+step: a₁ = (12 − 0) ÷ 4 = 3 m s⁻² || a = (v − u) ÷ t.
+step: a₃ = (0 − 12) ÷ 2 = −6 m s⁻² → deceleration 6 m s⁻² || Negative sign = slowing.
+step: s₁ = (0 + 12)/2 × 4 = 24 m; s₂ = 12 × 4 = 48 m; s₃ = (12 + 0)/2 × 2 = 12 m || Mean velocity × time for each stage.
+step: s = 24 + 48 + 12 = 84 m || Sum of stages.
+answer: 3 m s⁻²; 6 m s⁻²; 84 m
+img: img_g10_c02_vt_three_stage_en
+
+::example Finding time and displacement | exam
+problem: A car moving at 20 m s⁻¹ brakes with a uniform deceleration of 4 m s⁻². Find (a) the time to stop and (b) the stopping distance.
+given: u = 20 m s⁻¹; v = 0; a = −4 m s⁻²
+find: t; s
+step: t = (v − u) ÷ a = (0 − 20) ÷ (−4) = 5 s || Rearranged a = (v − u)/t.
+step: s = ((u + v) ÷ 2) × t = (20 + 0)/2 × 5 = 50 m || Uniform deceleration.
+answer: (a) 5 s (b) 50 m
+mistake: Using a = +4 m s⁻² gives t = −5 s, which is meaningless; keep the sign of the deceleration.
+
+::callout try_it_yourself
+q: Exercise 2.2: (1) 0 → 12 m s⁻¹ in 6 s: acceleration? (2) 16 → 4 m s⁻¹ in 4 s: deceleration? (3) from rest, a = 0.5 m s⁻² for 10 s: final velocity? (4) 2 → 6 m s⁻¹ in 4 s: acceleration?
+a: (1) 2 m s⁻² (2) 3 m s⁻² (3) 5 m s⁻¹ (4) 1 m s⁻²
+
+@topic 5 Displacement-time graphs
+::h Construction and gradient
+
+Time on the x-axis, displacement on the y-axis. For uniform velocity the graph is a straight line; for non-uniform velocity it is a curve.
+
+::formula Gradient of a displacement–time graph
+expr: gradient = Δs ÷ Δt = velocity
+
+::img img_g10_c02_st_graph_gradient_en | Gradient from widely spaced points A(1, 3) and B(5, 15): (15 − 3) ÷ (5 − 1) = 3 m s⁻¹.
+
+Choose points far apart to minimise the effect of reading errors on the gradient.
+
+::img img_g10_c02_st_graph_shapes_en | s–t graph shapes: at rest, uniform velocity, increasing velocity.
+
+::table Interpreting s–t graphs
+Feature | Physical meaning
+Horizontal segment | At rest (v = 0)
+Straight line, positive gradient | Uniform velocity away from origin
+Straight line, negative gradient | Uniform velocity back towards the origin
+Steeper line | Greater velocity
+Curve with increasing gradient | Accelerating
+Curve with decreasing gradient | Decelerating
+Line reaches s = 0 again | Body has returned to the start
+
+::callout exam_tip
+For a curved s–t graph, the velocity at an instant is the gradient of the tangent at that point. Most O/L questions use straight segments, but the idea explains why "a curve getting steeper" means acceleration.
+
+@topic 6 Velocity-time graphs
+::h Gradient and area
+
+Time on the x-axis, velocity on the y-axis.
+
+::formula Two facts about v–t graphs
+expr: gradient = Δv ÷ Δt = acceleration; area under graph = displacement
+
+::img img_g10_c02_vt_uniform_accel_en | Uniform acceleration: gradient = 18 ÷ 6 = 3 m s⁻².
+
+::img img_g10_c02_vt_shapes_en | v–t graph shapes: constant velocity, uniform acceleration, uniform deceleration.
+
+::h Why the area gives displacement
+
+For constant velocity, s = v × t, which is the rectangle height × width.
+
+::img img_g10_c02_vt_area_rectangle_en | 6 m s⁻¹ for 8 s: area = 48 m.
+
+For uniform acceleration from rest, s = (v/2) × t = ½ × t × v, which is exactly the triangle area ½ × base × height.
+
+::img img_g10_c02_vt_area_triangle_en | From rest to 12 m s⁻¹ in 4 s: area = ½ × 4 × 12 = 24 m.
+
+More generally, s = ½(u + v)t is the area of a trapezium with parallel sides u and v and width t. The area method therefore works for every combination of uniform-acceleration stages.
+
+::example Decelerating body | intermediate
+problem: A body at 8 m s⁻¹ decelerates uniformly to rest in 4 s. Sketch the v–t graph and find the displacement and deceleration.
+given: u = 8 m s⁻¹; v = 0; t = 4 s
+find: s; deceleration
+step: Graph: straight line from (0, 8) to (4, 0). || Negative gradient.
+step: s = area = ½ × 4 × 8 = 16 m || Triangle.
+step: a = (0 − 8) ÷ 4 = −2 m s⁻² → deceleration 2 m s⁻² || Gradient.
+answer: 16 m; 2 m s⁻²
+
+::example Trapezium problem (textbook) | exam
+problem: From rest, an object reaches 15 m s⁻¹ in 6 s, moves at 15 m s⁻¹ for 6 s, and decelerates to rest in 3 s. Find the acceleration, the deceleration, each stage displacement and the total displacement using a single expression.
+given: O(0,0), A(6,15), B(12,15), C(15,0)
+step: a(OA) = 15 ÷ 6 = 2.5 m s⁻² || Gradient OA.
+step: a(BC) = −15 ÷ 3 = −5 m s⁻² → deceleration 5 m s⁻² || Gradient BC.
+step: Areas: OA 45 m; AB 90 m; BC 22.5 m || ½·6·15; 15·6; ½·3·15.
+step: Single expression: s = ½ × (OC + AB) × height = ½ × (15 + 6) × 15 = 157.5 m || Trapezium area; matches 45 + 90 + 22.5.
+answer: 2.5 m s⁻²; 5 m s⁻²; 45 m, 90 m, 22.5 m; total 157.5 m
+img: img_g10_c02_vt_trapezium_en
+
+::example Reading information from a graph | exam
+problem: A v–t graph rises uniformly from 0 to 6 m s⁻¹ in 6 s, stays at 6 m s⁻¹ until 12 s, then falls uniformly to 0 at 15 s. Find (a) the acceleration in the first 6 s, (b) the distance in the first 6 s, (c) the distance at uniform velocity, (d) the deceleration in the last 3 s.
+step: (a) 6 ÷ 6 = 1 m s⁻² || Gradient.
+step: (b) ½ × 6 × 6 = 18 m || Triangle.
+step: (c) 6 × (12 − 6) = 36 m || Rectangle.
+step: (d) (0 − 6) ÷ 3 = −2 m s⁻² → 2 m s⁻² || Gradient.
+answer: 1 m s⁻²; 18 m; 36 m; 2 m s⁻²
+
+::callout common_mistake
+A horizontal line means "at rest" on an s–t graph but "constant velocity" on a v–t graph. Read the axis label before interpreting.
+
+::callout science_around_you
+Frequent acceleration in heavy traffic costs extra fuel: each acceleration from low speed requires additional engine power. Travelling outside peak hours reduces this energy loss.
+
+@topic 7 Gravitational acceleration
+::h Free fall
+
+A falling body accelerates because the Earth's gravitational force acts on it. This acceleration is **g**, about **9.8 m s⁻²** at sea level (10 m s⁻² is used for convenience). In the absence of air resistance, all bodies fall with the same g regardless of mass.
+
+::table Falling from rest for 4 s (g = 9.8 m s⁻²)
+t (s) | 0 | 1 | 2 | 3 | 4
+v (m s⁻¹) | 0 | 9.8 | 19.6 | 29.4 | 39.2
+
+Height fallen = mean velocity × time = (0 + 39.2)/2 × 4 = 78.4 m (equal to the triangular area under the v–t graph).
+
+::img img_g10_c02_vt_gravity_en | v–t graphs for free fall from rest and for vertical projection upward.
+
+::h Vertical projection
+
+Taking upward as positive, a body projected upward has a = −g. It decelerates, its velocity reaches zero at the maximum height, and the time to the top is u ÷ g.
+
+::example Projection upward | intermediate
+problem: An object is projected vertically upward at 30 m s⁻¹ (g = 10 m s⁻²). Tabulate v against t up to the maximum height, sketch the graph and find the maximum height.
+given: u = +30 m s⁻¹; a = −10 m s⁻²; v = 0 at the top
+find: t to top; maximum height
+step: v: 30, 20, 10, 0 m s⁻¹ at t = 0, 1, 2, 3 s || Velocity decreases by 10 m s⁻¹ per second.
+step: t = (0 − 30) ÷ (−10) = 3 s || t = (v − u) ÷ a.
+step: h = ½ × 3 × 30 = 45 m || Area under v–t graph (or mean velocity 15 m s⁻¹ × 3 s).
+answer: Reaches the top after 3 s; maximum height 45 m
+
+::example Fruit falling | exam
+problem: A fruit detaches and falls for 4 s (g = 10 m s⁻²). Find the velocity on reaching the ground and the height of fall. If instead an object is projected upward at 30 m s⁻¹, how long does it take to return to the point of projection (no air resistance)?
+step: v = 0 + 10 × 4 = 40 m s⁻¹ || v = u + gt.
+step: h = (0 + 40)/2 × 4 = 80 m || Mean velocity × time.
+step: Upward: 3 s to the top (rises 45 m); falling 45 m from rest takes 3 s by symmetry, so total 6 s || The downward motion mirrors the upward motion when air resistance is ignored.
+answer: 40 m s⁻¹; 80 m; 6 s
+
+::callout think_about_it
+q: At the highest point of its path, what are the velocity and the acceleration of a ball thrown vertically upward?
+a: Velocity = 0 (momentarily); acceleration = g = 9.8 m s⁻² downward. The acceleration never becomes zero during the flight; if it did, the ball would stay at the top.
+
+@summary
+sum: Distance (scalar) depends on path; displacement (vector) is the straight-line change of position from start to finish with direction.
+sum: Speed = distance/time (scalar); velocity = displacement/time (vector); mean values use totals for non-uniform motion.
+sum: Acceleration a = (v − u)/t; negative acceleration = deceleration; uniform acceleration means equal velocity changes in equal times.
+sum: For uniform acceleration, s = ½(u + v)t.
+sum: s–t graph gradient = velocity; v–t graph gradient = acceleration; area under v–t graph = displacement.
+sum: g ≈ 9.8 m s⁻²; upward motion has a = −g, v = 0 at maximum height, time to top = u/g.
+formula: speed = distance ÷ time; velocity = displacement ÷ time
+formula: a = (v − u) ÷ t;  v = u + at
+formula: s = ½(u + v)t
+exam: State directions for vectors; distinguish "acceleration = −x" from "deceleration = x".
+exam: In multi-stage v–t problems, compute each area separately and check with the trapezium formula.
+exam: Mean speed over stages is total distance ÷ total time, not the average of the stage speeds.
+check: I can solve distance/displacement problems including perpendicular movements.
+check: I can analyse data tables to identify uniform and non-uniform motion.
+check: I can apply a = (v − u)/t and s = ½(u + v)t with correct signs.
+check: I can extract velocity, acceleration and displacement from graphs.
+check: I can solve free-fall and vertical-projection problems.

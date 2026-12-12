@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 1,
+      "chapter_count": 3,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -1907,6 +1907,4243 @@
                 "I can state the functions of lipids, proteins and nucleic acids.",
                 "I can explain how four properties of water help maintain life.",
                 "I can link the main mineral and vitamin deficiencies to their symptoms in humans and plants."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c02",
+          "chapter_number": 2,
+          "display_order": 2,
+          "chapter_name": "Motion in a straight line",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c02_t01",
+              "topic_number": "2.1",
+              "display_order": 1,
+              "title": "Distance and displacement"
+            },
+            {
+              "topic_id": "sci_g10_c02_t02",
+              "topic_number": "2.2",
+              "display_order": 2,
+              "title": "Speed"
+            },
+            {
+              "topic_id": "sci_g10_c02_t03",
+              "topic_number": "2.3",
+              "display_order": 3,
+              "title": "Velocity"
+            },
+            {
+              "topic_id": "sci_g10_c02_t04",
+              "topic_number": "2.4",
+              "display_order": 4,
+              "title": "Acceleration"
+            },
+            {
+              "topic_id": "sci_g10_c02_t05",
+              "topic_number": "2.5",
+              "display_order": 5,
+              "title": "Displacement-time graphs"
+            },
+            {
+              "topic_id": "sci_g10_c02_t06",
+              "topic_number": "2.6",
+              "display_order": 6,
+              "title": "Velocity-time graphs"
+            },
+            {
+              "topic_id": "sci_g10_c02_t07",
+              "topic_number": "2.7",
+              "display_order": 7,
+              "title": "Gravitational acceleration"
+            }
+          ],
+          "grade": 10,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The difference between distance and displacement, and between scalar and vector quantities",
+                "How to calculate speed, average (mean) speed, velocity and mean velocity",
+                "What acceleration and deceleration mean and how to calculate them",
+                "How to find the displacement of a body that is accelerating uniformly",
+                "How to draw and read displacement–time and velocity–time graphs, using the gradient and the area under the graph",
+                "What gravitational acceleration is, and how to solve problems about falling objects and objects thrown upwards"
+              ],
+              "why_it_matters": "Everything around you moves: buses, bicycles, balls, falling fruits. Physics describes motion with a few exact words and simple formulas. These ideas are the foundation for Newton's laws, forces, work and energy in later chapters, and they appear in almost every O/L paper as calculations and graph questions.",
+              "after_this_chapter": "After this chapter you will be able to describe any straight-line motion in words, in numbers and in graphs, and to solve calculation problems step by step with the correct units."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c02_f_t00_b001",
+                "type": "heading",
+                "text": "Some ideas you need first"
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Physical quantity",
+                    "simple_meaning": "Anything we can measure and express as a number with a unit",
+                    "example": "Length 5 m, time 10 s, mass 2 kg"
+                  },
+                  {
+                    "term": "Unit",
+                    "simple_meaning": "The standard amount used to measure a quantity",
+                    "example": "metre (m), second (s), kilogram (kg)"
+                  },
+                  {
+                    "term": "Rate",
+                    "simple_meaning": "How much something changes in one unit of time (usually one second)",
+                    "example": "\"metres per second\" means metres travelled each second"
+                  },
+                  {
+                    "term": "Straight-line motion",
+                    "simple_meaning": "Motion along a single straight path, forwards or backwards",
+                    "example": "A car on a straight road, a stone falling straight down"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b003",
+                "type": "heading",
+                "text": "Reading units like \"m s⁻¹\""
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b004",
+                "type": "text",
+                "text": "In science, \"per second\" is written using a power of −1:"
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b005",
+                "type": "bullets",
+                "items": [
+                  "m s⁻¹ means **metres per second** (m/s). It is the unit of speed and velocity.",
+                  "m s⁻² means **metres per second per second** (m/s²). It is the unit of acceleration."
+                ]
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b006",
+                "type": "text",
+                "text": "The small \"−1\" simply means \"divided by\". So m s⁻¹ = m ÷ s."
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b007",
+                "type": "heading",
+                "text": "Rearranging a simple formula"
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b008",
+                "type": "text",
+                "text": "Many formulas in this chapter have the form **A = B ÷ C**. You can rearrange them like this:"
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b009",
+                "type": "table",
+                "headers": [
+                  "If you want",
+                  "Use"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "A = B ÷ C"
+                  ],
+                  [
+                    "B",
+                    "B = A × C"
+                  ],
+                  [
+                    "C",
+                    "C = B ÷ A"
+                  ]
+                ],
+                "caption": "The \"triangle\" rule for A = B ÷ C"
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b010",
+                "type": "text",
+                "text": "For example, speed = distance ÷ time, so distance = speed × time, and time = distance ÷ speed."
+              },
+              {
+                "block_id": "sci_g10_c02_f_t00_b011",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "In every calculation in this chapter: (1) write the formula, (2) substitute the numbers **with units**, (3) calculate, (4) write the answer with the **correct unit** (and the direction, if it is a vector)."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c02_t01",
+                "display_order": 1,
+                "title": "Distance and displacement",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b001",
+                    "type": "heading",
+                    "text": "Distance depends on the path"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b002",
+                    "type": "text",
+                    "text": "When you go from home to school, you travel a certain **distance**. But there may be several roads you can take: some shorter, some longer."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b003",
+                    "type": "text",
+                    "text": "Imagine a child going from point A to point B. Point B is 160 m east of A."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b004",
+                    "type": "bullets",
+                    "items": [
+                      "Along path P, the child travels **320 m**.",
+                      "Along path Q, the child travels **200 m**.",
+                      "Along path R, the child travels **240 m**."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b005",
+                    "type": "text",
+                    "text": "So the distance travelled **depends on the path taken**, not just on where you start and finish."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b006",
+                    "type": "definition",
+                    "term": "Distance",
+                    "definition": "The total length of the path travelled by an object.",
+                    "simple_explanation": "Measure along the actual road or track the object followed, including all the bends."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b007",
+                    "type": "heading",
+                    "text": "Displacement depends only on start and finish"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b008",
+                    "type": "text",
+                    "text": "Whichever path the child takes, the final result is the same: the child has moved **160 m from A to B, in a straight line towards the east**. This change of position is called **displacement**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b009",
+                    "type": "definition",
+                    "term": "Displacement",
+                    "definition": "The change of position of an object from one point to another, in a particular direction. Its magnitude (size) is the shortest (straight-line) distance between the starting point and the final point.",
+                    "simple_explanation": "Displacement answers two questions: \"How far from the start are you, in a straight line?\" and \"In which direction?\""
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b010",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_distance_vs_displacement_en",
+                    "caption": "The distance along the curved path is 320 m, but the displacement is 160 m towards the east (the straight line from A to B)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b011",
+                    "type": "heading",
+                    "text": "Scalar and vector quantities"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b012",
+                    "type": "text",
+                    "text": "Distance and displacement are different kinds of quantity."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b013",
+                    "type": "definition",
+                    "term": "Scalar quantity",
+                    "definition": "A physical quantity that is described completely by its magnitude (size) only.",
+                    "simple_explanation": "Examples: distance, speed, mass, time. \"5 kg\" is complete; no direction is needed."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b014",
+                    "type": "definition",
+                    "term": "Vector quantity",
+                    "definition": "A physical quantity that is described by both its magnitude and its direction.",
+                    "simple_explanation": "Examples: displacement, velocity, acceleration, weight. \"50 m\" is not complete for displacement; we must say \"50 m towards the north\"."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b015",
+                    "type": "table",
+                    "headers": [
+                      "Scalar (magnitude only)",
+                      "Vector (magnitude + direction)"
+                    ],
+                    "rows": [
+                      [
+                        "Distance",
+                        "Displacement"
+                      ],
+                      [
+                        "Speed",
+                        "Velocity"
+                      ],
+                      [
+                        "Mass, time",
+                        "Acceleration, weight"
+                      ]
+                    ],
+                    "caption": "Scalars and vectors you meet in this chapter"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b016",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Writing a displacement or velocity without a direction is incomplete. \"The displacement is 160 m\" loses marks; write \"160 m towards the east\" or \"160 m along AB\"."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b017",
+                    "type": "heading",
+                    "text": "Example: from home to school"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b018",
+                    "type": "text",
+                    "text": "A child walks from home (A) to school (D) along three straight parts: 100 m, then 400 m, then 200 m."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b019",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_home_school_en",
+                    "caption": "The child walks 100 m + 400 m + 200 m = 700 m, but the school is only 500 m from home in a straight line (along AD)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b020",
+                    "type": "bullets",
+                    "items": [
+                      "**Distance** travelled = AB + BC + CD = 100 m + 400 m + 200 m = **700 m**",
+                      "**Displacement** = the straight line from home to school = **500 m along AD**"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b021",
+                    "type": "heading",
+                    "text": "Example: a winding path and a running track"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b022",
+                    "type": "bullets",
+                    "items": [
+                      "A child walks along a winding path from A to B and covers **400 m**. The straight-line distance from A to B is 120 m, so the displacement is **120 m along AB**.",
+                      "On a **200 m running track**, an athlete runs 200 m from A to B. The straight line from A to B is 160 m long, in a direction 70° from north towards west. So the displacement is written as **160 m in the direction 70° from north to west**."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b023",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "An athlete runs exactly one full lap of a 400 m track and stops at the starting line. What are the distance and the displacement?",
+                    "answer": "Distance = 400 m. Displacement = 0 m (zero), because the athlete finishes at the starting point.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b024",
+                    "type": "heading",
+                    "text": "Adding displacements along a straight line"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b025",
+                    "type": "text",
+                    "text": "When displacements are along the **same straight line**, we can add or subtract them using ordinary arithmetic. We choose one direction as **positive (+)** and the opposite direction as **negative (−)**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b026",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_walk_forward_back_en",
+                    "caption": "Walking 60 m forward and then 40 m back: the distance is 100 m but the displacement is only 20 m."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b027",
+                    "type": "table",
+                    "headers": [
+                      "What happens next",
+                      "Distance",
+                      "Displacement"
+                    ],
+                    "rows": [
+                      [
+                        "Walks 40 m further forward to C",
+                        "60 + 40 = 100 m",
+                        "60 m + 40 m = 100 m forward"
+                      ],
+                      [
+                        "Walks 40 m back towards A",
+                        "60 + 40 = 100 m",
+                        "60 m + (−40 m) = 20 m forward"
+                      ],
+                      [
+                        "Walks 60 m back to A",
+                        "60 + 60 = 120 m",
+                        "60 m + (−60 m) = 0 (back at the start)"
+                      ]
+                    ],
+                    "caption": "A child walks 60 m from A to B, then..."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b028",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**Distance never decreases** as you keep moving; it just adds up. **Displacement can decrease, become zero, or even become negative** if you move back past the start."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b029",
+                    "type": "heading",
+                    "text": "Exercise 2.1: walking around a corner"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t01_b030",
+                    "type": "worked_example",
+                    "title": "Distance and displacement at a right angle",
+                    "level": "foundation",
+                    "problem": "A child starts at A, walks 40 m east to B, then 30 m north to C. Find (a) the total distance and (b) the displacement.",
+                    "given": [
+                      "AB = 40 m east; BC = 30 m north"
+                    ],
+                    "required": "Distance and displacement",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Distance = AB + BC = 40 m + 30 m = 70 m",
+                        "explanation": "Distance is just the total path length."
+                      },
+                      {
+                        "step": 2,
+                        "working": "The displacement is the straight line AC. Triangle ABC has a right angle at B.",
+                        "explanation": "East and north are at 90° to each other."
+                      },
+                      {
+                        "step": 3,
+                        "working": "AC² = AB² + BC² = 40² + 30² = 1600 + 900 = 2500",
+                        "explanation": "Pythagoras' theorem for a right-angled triangle."
+                      },
+                      {
+                        "step": 4,
+                        "working": "AC = √2500 = 50 m",
+                        "explanation": "Take the square root."
+                      }
+                    ],
+                    "final_answer": "(a) Distance = 70 m. (b) Displacement = 50 m along AC (towards the north-east of A).",
+                    "image_ref": "img_g10_c02_right_angle_walk_en"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t02",
+                "display_order": 2,
+                "title": "Speed",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b001",
+                    "type": "heading",
+                    "text": "What is speed?"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b002",
+                    "type": "text",
+                    "text": "We often hear about road accidents caused by vehicles moving at high speeds. That is why roads have **speed limits**, which we must obey."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b003",
+                    "type": "definition",
+                    "term": "Speed",
+                    "definition": "The rate at which distance is travelled; the distance travelled in unit time (one second).",
+                    "simple_explanation": "Speed tells you how fast something is moving. Speed is a scalar."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b004",
+                    "type": "formula",
+                    "name": "Speed",
+                    "expression": "speed = distance ÷ time",
+                    "symbols": [
+                      {
+                        "symbol": "speed",
+                        "meaning": "how fast the object moves",
+                        "unit": "m s⁻¹"
+                      },
+                      {
+                        "symbol": "distance",
+                        "meaning": "path length travelled",
+                        "unit": "m"
+                      },
+                      {
+                        "symbol": "time",
+                        "meaning": "time taken",
+                        "unit": "s"
+                      }
+                    ],
+                    "rearrangements": [
+                      "distance = speed × time",
+                      "time = distance ÷ speed\n\nBecause distance is in metres (m) and time is in seconds (s), the unit of speed is **metres per second, m s⁻¹**. On roads we often use **kilometres per hour (km h⁻¹)**."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b005",
+                    "type": "heading",
+                    "text": "Uniform (constant) speed"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b006",
+                    "type": "text",
+                    "text": "Look at the distance travelled by an object at each second:"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b007",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6"
+                    ],
+                    "rows": [
+                      [
+                        "Distance d (m)",
+                        "0",
+                        "3",
+                        "6",
+                        "9",
+                        "12",
+                        "15",
+                        "18"
+                      ]
+                    ],
+                    "caption": "Object 1"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b008",
+                    "type": "text",
+                    "text": "In the first second it travels 3 − 0 = 3 m, in the next second 6 − 3 = 3 m, and so on. It travels **3 m in every second**. This is called **uniform (constant) speed**, and the speed is **3 m s⁻¹**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b009",
+                    "type": "definition",
+                    "term": "Uniform speed",
+                    "definition": "Motion in which an object travels equal distances in equal time intervals."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b010",
+                    "type": "heading",
+                    "text": "Non-uniform speed and mean (average) speed"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b011",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6"
+                    ],
+                    "rows": [
+                      [
+                        "Distance d (m)",
+                        "0",
+                        "3",
+                        "5",
+                        "9",
+                        "12",
+                        "16",
+                        "18"
+                      ]
+                    ],
+                    "caption": "Object 2"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b012",
+                    "type": "text",
+                    "text": "This object travels 3 m in the first second, 2 m in the second, 4 m in the third, and so on. The distances are not equal, so its speed is **not uniform**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b013",
+                    "type": "text",
+                    "text": "For such motion we calculate the **mean speed (average speed)**:"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b014",
+                    "type": "formula",
+                    "name": "Mean (average) speed",
+                    "expression": "mean speed = total distance travelled ÷ total time taken",
+                    "symbols": [
+                      {
+                        "symbol": "mean speed",
+                        "meaning": "the steady speed that would cover the same distance in the same time",
+                        "unit": "m s⁻¹\n\nFor Object 2: mean speed = 18 m ÷ 6 s = **3 m s⁻¹**."
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b015",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "A vehicle's **speedometer** shows the speed at that instant (instantaneous speed). On a journey, a bus slows down in traffic, stops for passengers and speeds up on clear roads, so its speed keeps changing. If it travels 100 km from near Colombo to Peradeniya in 2 hours, its average speed = 100 km ÷ 2 h = **50 km h⁻¹**, even though the speedometer showed many different values."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b016",
+                    "type": "worked_example",
+                    "title": "Average speed of a cyclist",
+                    "level": "foundation",
+                    "problem": "A cyclist travels 1200 m in 4 minutes. Find the average speed in m s⁻¹.",
+                    "given": [
+                      "Distance = 1200 m; time = 4 minutes"
+                    ],
+                    "required": "Average speed",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Time = 4 × 60 s = 240 s",
+                        "explanation": "Change minutes to seconds so the unit is m s⁻¹."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Average speed = total distance ÷ total time",
+                        "explanation": "Write the formula first."
+                      },
+                      {
+                        "step": 3,
+                        "working": "= 1200 m ÷ 240 s = 5 m s⁻¹",
+                        "explanation": "1200 ÷ 240 = 5."
+                      }
+                    ],
+                    "final_answer": "Average speed = 5 m s⁻¹",
+                    "common_mistake": "Dividing 1200 by 4 gives 300 metres per MINUTE, not metres per second. Always convert to seconds first."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t02_b017",
+                    "type": "worked_example",
+                    "title": "Converting km h⁻¹ to m s⁻¹",
+                    "level": "foundation",
+                    "problem": "A car travels at 72 km h⁻¹. Express this speed in m s⁻¹.",
+                    "given": [
+                      "Speed = 72 km h⁻¹"
+                    ],
+                    "required": "Speed in m s⁻¹",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "72 km = 72 × 1000 m = 72 000 m",
+                        "explanation": "1 km = 1000 m."
+                      },
+                      {
+                        "step": 2,
+                        "working": "1 h = 60 × 60 s = 3600 s",
+                        "explanation": "1 hour = 3600 seconds."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Speed = 72 000 m ÷ 3600 s = 20 m s⁻¹",
+                        "explanation": "Divide distance by time."
+                      }
+                    ],
+                    "final_answer": "72 km h⁻¹ = 20 m s⁻¹ (shortcut: divide km h⁻¹ by 3.6)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t03",
+                "display_order": 3,
+                "title": "Velocity",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b001",
+                    "type": "heading",
+                    "text": "Speed with a direction"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b002",
+                    "type": "text",
+                    "text": "When we calculate speed, we use distance and ignore direction, so speed is a **scalar**. **Velocity** uses displacement, so it includes direction and is a **vector**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b003",
+                    "type": "definition",
+                    "term": "Velocity",
+                    "definition": "The rate of change of displacement; the displacement per unit time.",
+                    "simple_explanation": "Velocity = how fast AND in which direction."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b004",
+                    "type": "formula",
+                    "name": "Velocity",
+                    "expression": "velocity = displacement ÷ time",
+                    "symbols": [
+                      {
+                        "symbol": "velocity",
+                        "meaning": "rate of change of displacement",
+                        "unit": "m s⁻¹ (with direction)"
+                      },
+                      {
+                        "symbol": "displacement",
+                        "meaning": "change of position in a straight line",
+                        "unit": "m"
+                      },
+                      {
+                        "symbol": "time",
+                        "meaning": "time taken",
+                        "unit": "s"
+                      }
+                    ],
+                    "rearrangements": [
+                      "displacement = velocity × time"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b005",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Speed and velocity have the same unit (m s⁻¹) but they are NOT the same quantity. A car going round a roundabout at a steady 30 km h⁻¹ has a constant **speed**, but its **velocity** keeps changing because its direction keeps changing."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b006",
+                    "type": "heading",
+                    "text": "Uniform (constant) velocity"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b007",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "rows": [
+                      [
+                        "Displacement s (m)",
+                        "0",
+                        "3",
+                        "6",
+                        "9",
+                        "12"
+                      ]
+                    ],
+                    "caption": "Displacement of a body moving in one direction"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b008",
+                    "type": "text",
+                    "text": "The displacement increases by **3 m every second** in the same direction, so the body moves with a **uniform (constant) velocity** of 3 m s⁻¹."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b009",
+                    "type": "definition",
+                    "term": "Uniform velocity",
+                    "definition": "Motion in which neither the magnitude nor the direction of the velocity changes with time.\n\nIf a body moves in a straight line at a constant velocity of 6 m s⁻¹ for 5 s:\ndisplacement = velocity × time = 6 m s⁻¹ × 5 s = **30 m**"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b010",
+                    "type": "heading",
+                    "text": "Non-uniform velocity and mean velocity"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b011",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "rows": [
+                      [
+                        "Displacement s (m)",
+                        "0",
+                        "4",
+                        "7",
+                        "9",
+                        "12"
+                      ]
+                    ],
+                    "caption": "Displacement of another body"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b012",
+                    "type": "text",
+                    "text": "It moves 4 m in the first second, 3 m in the second, 2 m in the third... The velocity is **not uniform**. We calculate the **mean velocity**:"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b013",
+                    "type": "text",
+                    "text": "mean velocity = displacement ÷ time = 12 m ÷ 4 s = **3 m s⁻¹** (in the direction of motion)"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b014",
+                    "type": "heading",
+                    "text": "Worked example: the bicycle ride"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b015",
+                    "type": "text",
+                    "text": "The table shows the displacement of a child riding a bicycle on a straight path, measured from the starting point."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b016",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6",
+                      "7",
+                      "8",
+                      "9",
+                      "10"
+                    ],
+                    "rows": [
+                      [
+                        "Displacement s (m)",
+                        "0",
+                        "2",
+                        "4",
+                        "6",
+                        "8",
+                        "8",
+                        "8",
+                        "8",
+                        "8",
+                        "4",
+                        "0"
+                      ]
+                    ],
+                    "caption": "Bicycle ride"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b017",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_bicycle_st_en",
+                    "caption": "The bicycle ride on a displacement–time graph: moving forward (0–4 s), at rest (4–8 s), and returning to the start (8–10 s)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b018",
+                    "type": "worked_example",
+                    "title": "Reading the motion from the table",
+                    "level": "foundation",
+                    "problem": "Use the bicycle table. (i) Describe the motion in the first 4 s. (ii) Find the rate of change of displacement in the first 4 s. (iii) Give one word for \"rate of change of displacement\". (iv) Describe the motion from 4 s to 8 s. (v) Describe the motion from 8 s to 10 s. (vi) Find the velocity in the last 2 s.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) The displacement increases by 2 m every second, so the child moves forward 8 m with uniform velocity.",
+                        "explanation": "Equal changes in equal times = uniform."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) Rate = change of displacement ÷ time = (8 − 0) m ÷ 4 s = 2 m s⁻¹",
+                        "explanation": "final displacement − initial displacement."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iii) Velocity.",
+                        "explanation": "By definition."
+                      },
+                      {
+                        "step": 4,
+                        "working": "(iv) The displacement stays at 8 m, so the child is not moving (at rest).",
+                        "explanation": "No change of position."
+                      },
+                      {
+                        "step": 5,
+                        "working": "(v) The displacement decreases from 8 m to 0 m: the child moves in the opposite direction and returns to the start at 10 s.",
+                        "explanation": "Decreasing displacement = moving back."
+                      },
+                      {
+                        "step": 6,
+                        "working": "(vi) Velocity = (0 − 8) m ÷ 2 s = −4 m s⁻¹",
+                        "explanation": "The negative sign shows the direction is opposite."
+                      }
+                    ],
+                    "final_answer": "(vi) The velocity is −4 m s⁻¹, which means 4 m s⁻¹ in the opposite direction (back towards the start)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t03_b019",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "In velocity, the **sign** carries the direction. If forward is positive, a negative velocity means moving backwards."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t04",
+                "display_order": 4,
+                "title": "Acceleration",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b001",
+                    "type": "heading",
+                    "text": "When velocity changes"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b002",
+                    "type": "text",
+                    "text": "In everyday life, most objects do not move with uniform velocity. Vehicles speed up, slow down and turn. Each of these is a **change of velocity**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b003",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6"
+                    ],
+                    "rows": [
+                      [
+                        "Velocity v (m s⁻¹)",
+                        "0",
+                        "2",
+                        "4",
+                        "6",
+                        "8",
+                        "10",
+                        "12"
+                      ]
+                    ],
+                    "caption": "Velocity of a body moving in a straight line"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b004",
+                    "type": "text",
+                    "text": "In 6 s, the velocity changed from 0 to 12 m s⁻¹. The change of velocity = final velocity − initial velocity = 12 − 0 = 12 m s⁻¹. Dividing this by the time gives the **rate of change of velocity**, called **acceleration**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b005",
+                    "type": "definition",
+                    "term": "Acceleration",
+                    "definition": "The rate of change of velocity; the change in velocity per unit time.",
+                    "simple_explanation": "Acceleration tells you how quickly the velocity is changing. It is a vector."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b006",
+                    "type": "formula",
+                    "name": "Acceleration",
+                    "expression": "acceleration = (final velocity − initial velocity) ÷ time",
+                    "symbols": [
+                      {
+                        "symbol": "acceleration",
+                        "meaning": "rate of change of velocity",
+                        "unit": "m s⁻²"
+                      },
+                      {
+                        "symbol": "final velocity",
+                        "meaning": "velocity at the end",
+                        "unit": "m s⁻¹"
+                      },
+                      {
+                        "symbol": "initial velocity",
+                        "meaning": "velocity at the start",
+                        "unit": "m s⁻¹"
+                      },
+                      {
+                        "symbol": "time",
+                        "meaning": "time taken for the change",
+                        "unit": "s"
+                      }
+                    ],
+                    "rearrangements": [
+                      "change in velocity = acceleration × time",
+                      "final velocity = initial velocity + (acceleration × time)\n\nFor the table above: acceleration = (12 − 0) m s⁻¹ ÷ 6 s = **2 m s⁻²**."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b007",
+                    "type": "heading",
+                    "text": "What does \"2 m s⁻²\" mean?"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b008",
+                    "type": "text",
+                    "text": "An acceleration of 2 m s⁻² means that the **velocity increases by 2 m s⁻¹ every second**. That is why the unit has \"per second\" twice: (m s⁻¹) per second = m s⁻²."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b009",
+                    "type": "heading",
+                    "text": "Deceleration (negative acceleration)"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b010",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "rows": [
+                      [
+                        "Velocity v (m s⁻¹)",
+                        "12",
+                        "9",
+                        "6",
+                        "3",
+                        "0"
+                      ]
+                    ],
+                    "caption": "A body slowing down"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b011",
+                    "type": "text",
+                    "text": "acceleration = (0 − 12) m s⁻¹ ÷ 4 s = **−3 m s⁻²**"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b012",
+                    "type": "text",
+                    "text": "The negative sign means the velocity is **decreasing** by 3 m s⁻¹ every second. A negative acceleration is called a **deceleration** (or retardation). So an acceleration of −3 m s⁻² is the same as a **deceleration of 3 m s⁻²**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b013",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "If a question asks for the \"deceleration\", give a positive number: \"deceleration = 3 m s⁻²\". If it asks for the \"acceleration\" of a body that is slowing down, give the negative number: \"acceleration = −3 m s⁻²\". Never write \"deceleration = −3 m s⁻²\"."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b014",
+                    "type": "definition",
+                    "term": "Uniform acceleration",
+                    "definition": "Motion in which the velocity increases (or decreases) by the same amount every second."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b015",
+                    "type": "heading",
+                    "text": "Finding displacement when the acceleration is uniform"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b016",
+                    "type": "text",
+                    "text": "When velocity is changing, we cannot simply multiply one velocity by time. But for **uniform** acceleration, the **mean (average) velocity** is exactly halfway between the starting and final velocities."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b017",
+                    "type": "formula",
+                    "name": "Displacement under uniform acceleration",
+                    "expression": "displacement = mean velocity × time = ((initial velocity + final velocity) ÷ 2) × time",
+                    "symbols": [
+                      {
+                        "symbol": "mean velocity",
+                        "meaning": "(u + v) ÷ 2 for uniform acceleration",
+                        "unit": "m s⁻¹"
+                      },
+                      {
+                        "symbol": "time",
+                        "meaning": "time of the motion",
+                        "unit": "s"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b018",
+                    "type": "worked_example",
+                    "title": "Displacement while accelerating",
+                    "level": "foundation",
+                    "problem": "A body starts from rest and accelerates uniformly for 6 s, reaching a velocity of 12 m s⁻¹. Find its displacement in that time.",
+                    "given": [
+                      "Initial velocity = 0 (starts from rest); final velocity = 12 m s⁻¹; time = 6 s"
+                    ],
+                    "required": "Displacement",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Mean velocity = (0 + 12) ÷ 2 = 6 m s⁻¹",
+                        "explanation": "\"From rest\" means initial velocity = 0."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Displacement = mean velocity × time = 6 m s⁻¹ × 6 s",
+                        "explanation": "Uniform acceleration, so we may use the mean velocity."
+                      },
+                      {
+                        "step": 3,
+                        "working": "= 36 m",
+                        "explanation": "6 × 6 = 36."
+                      }
+                    ],
+                    "final_answer": "Displacement = 36 m"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b019",
+                    "type": "worked_example",
+                    "title": "Three stages of a journey",
+                    "level": "intermediate",
+                    "problem": "A body starts from rest, accelerates for 4 s to reach 12 m s⁻¹, then moves at a constant 12 m s⁻¹ for 4 s, and finally decelerates for 2 s to come to rest. Find (i) the acceleration in the first 4 s, (ii) the deceleration in the last 2 s, (iii) the total displacement in 10 s.",
+                    "given": [
+                      "Stage 1: 0 → 12 m s⁻¹ in 4 s; Stage 2: 12 m s⁻¹ for 4 s; Stage 3: 12 → 0 m s⁻¹ in 2 s"
+                    ],
+                    "required": "Acceleration, deceleration, total displacement",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) a = (12 − 0) ÷ 4 = 3 m s⁻²",
+                        "explanation": "Change of velocity ÷ time."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) a = (0 − 12) ÷ 2 = −6 m s⁻², so deceleration = 6 m s⁻²",
+                        "explanation": "Negative acceleration = deceleration."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Stage 1 displacement = ((0 + 12) ÷ 2) × 4 = 6 × 4 = 24 m",
+                        "explanation": "Mean velocity × time."
+                      },
+                      {
+                        "step": 4,
+                        "working": "Stage 2 displacement = 12 × 4 = 48 m",
+                        "explanation": "Constant velocity: velocity × time."
+                      },
+                      {
+                        "step": 5,
+                        "working": "Stage 3 displacement = ((12 + 0) ÷ 2) × 2 = 6 × 2 = 12 m",
+                        "explanation": "Mean velocity × time."
+                      },
+                      {
+                        "step": 6,
+                        "working": "Total = 24 + 48 + 12 = 84 m",
+                        "explanation": "Add the three stages."
+                      }
+                    ],
+                    "final_answer": "(i) 3 m s⁻² (ii) 6 m s⁻² (iii) 84 m from the starting point",
+                    "image_ref": "img_g10_c02_vt_three_stage_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t04_b020",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Exercise 2.2: (1) Velocity increases uniformly from 0 to 12 m s⁻¹ in 6 s. Find the acceleration. (2) Velocity decreases uniformly from 16 m s⁻¹ to 4 m s⁻¹ in 4 s. Find the deceleration. (3) Starting from rest with acceleration 0.5 m s⁻² for 10 s, find the final velocity. (4) Velocity changes from 2 m s⁻¹ to 6 m s⁻¹ in 4 s. Find the acceleration.",
+                    "answer": "(1) 2 m s⁻² (2) 3 m s⁻² (3) 5 m s⁻¹ (4) 1 m s⁻²",
+                    "reveal": true,
+                    "explanation": "(1) (12 − 0) ÷ 6 = 2. (2) (4 − 16) ÷ 4 = −3, so deceleration 3 m s⁻². (3) change in velocity = 0.5 × 10 = 5, final = 0 + 5 = 5 m s⁻¹. (4) (6 − 2) ÷ 4 = 1."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t05",
+                "display_order": 5,
+                "title": "Displacement-time graphs",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b001",
+                    "type": "heading",
+                    "text": "What is a displacement–time graph?"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b002",
+                    "type": "text",
+                    "text": "A **displacement–time graph** shows how the displacement of a body changes with time."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b003",
+                    "type": "bullets",
+                    "items": [
+                      "**Time** is plotted on the **x-axis** (horizontal).",
+                      "**Displacement** is plotted on the **y-axis** (vertical)."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b004",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ],
+                    "rows": [
+                      [
+                        "Displacement s (m)",
+                        "0",
+                        "3",
+                        "6",
+                        "9",
+                        "12",
+                        "15"
+                      ]
+                    ],
+                    "caption": "Data for a moving body"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b005",
+                    "type": "text",
+                    "text": "Plotting these points and joining them gives a **straight line**, because the body moves equal displacements in equal times (uniform velocity)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b006",
+                    "type": "heading",
+                    "text": "The gradient gives the velocity"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b007",
+                    "type": "text",
+                    "text": "The **gradient (slope)** of a straight line tells us how steep it is:"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b008",
+                    "type": "formula",
+                    "name": "Gradient of a straight line",
+                    "expression": "gradient = difference between y-coordinates ÷ difference between x-coordinates",
+                    "symbols": [
+                      {
+                        "symbol": "y-difference",
+                        "meaning": "change in displacement",
+                        "unit": "m"
+                      },
+                      {
+                        "symbol": "x-difference",
+                        "meaning": "change in time",
+                        "unit": "s\n\nOn a displacement–time graph, y-difference ÷ x-difference = displacement ÷ time = **velocity**. So:"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b009",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**Gradient of a displacement–time graph = velocity.** A steeper line means a greater velocity."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b010",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_st_graph_gradient_en",
+                    "caption": "Finding the velocity from a displacement–time graph: gradient = BC ÷ AC = 12 m ÷ 4 s = 3 m s⁻¹."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b011",
+                    "type": "worked_example",
+                    "title": "Velocity from the gradient",
+                    "level": "foundation",
+                    "problem": "Using the graph, choose points A (1 s, 3 m) and B (5 s, 15 m). Find the velocity.",
+                    "given": [
+                      "A = (1, 3); B = (5, 15)"
+                    ],
+                    "required": "Velocity",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Rise BC = 15 m − 3 m = 12 m",
+                        "explanation": "Difference in y-coordinates."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Run AC = 5 s − 1 s = 4 s",
+                        "explanation": "Difference in x-coordinates."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Gradient = 12 m ÷ 4 s = 3 m s⁻¹",
+                        "explanation": "Rise ÷ run."
+                      }
+                    ],
+                    "final_answer": "Velocity = 3 m s⁻¹",
+                    "common_mistake": "Choose two points that are far apart on the line. Using points close together makes reading errors larger, so the answer is less accurate."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b012",
+                    "type": "heading",
+                    "text": "Shapes of displacement–time graphs"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b013",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_st_graph_shapes_en",
+                    "caption": "Displacement–time graph shapes: (a) horizontal line = at rest; (b) straight sloping line = uniform velocity; (c) curve getting steeper = increasing velocity."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b014",
+                    "type": "table",
+                    "headers": [
+                      "Shape of the s–t graph",
+                      "Meaning"
+                    ],
+                    "rows": [
+                      [
+                        "Horizontal straight line",
+                        "Displacement not changing: the body is at rest"
+                      ],
+                      [
+                        "Straight sloping line (upwards)",
+                        "Uniform velocity"
+                      ],
+                      [
+                        "Steeper straight line",
+                        "Greater uniform velocity"
+                      ],
+                      [
+                        "Curve that gets steeper",
+                        "Velocity increasing (accelerating)"
+                      ],
+                      [
+                        "Line sloping downwards",
+                        "Moving back towards the starting point (negative velocity)"
+                      ]
+                    ],
+                    "caption": "What the shape tells you"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t05_b015",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "In the bicycle graph, what is the gradient between 4 s and 8 s, and what does it mean?",
+                    "answer": "The gradient is 0 (the line is horizontal). Velocity is zero: the child is at rest.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t06",
+                "display_order": 6,
+                "title": "Velocity-time graphs",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b001",
+                    "type": "heading",
+                    "text": "What is a velocity–time graph?"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b002",
+                    "type": "text",
+                    "text": "A **velocity–time graph** shows how velocity changes with time: **time on the x-axis**, **velocity on the y-axis**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b003",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "6"
+                    ],
+                    "rows": [
+                      [
+                        "Velocity v (m s⁻¹)",
+                        "0",
+                        "3",
+                        "6",
+                        "9",
+                        "12",
+                        "15",
+                        "18"
+                      ]
+                    ],
+                    "caption": "Data for an accelerating body"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b004",
+                    "type": "text",
+                    "text": "The graph is a straight line because the velocity increases by the same amount (3 m s⁻¹) every second: this is **uniform acceleration**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b005",
+                    "type": "heading",
+                    "text": "The gradient gives the acceleration"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b006",
+                    "type": "text",
+                    "text": "On a velocity–time graph, y-difference ÷ x-difference = change of velocity ÷ time = **acceleration**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_vt_uniform_accel_en",
+                    "caption": "Uniform acceleration: gradient = 18 m s⁻¹ ÷ 6 s = 3 m s⁻²."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b008",
+                    "type": "text",
+                    "text": "acceleration = gradient = (18 − 0) m s⁻¹ ÷ 6 s = **3 m s⁻²**"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b009",
+                    "type": "heading",
+                    "text": "Shapes of velocity–time graphs"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b010",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_vt_shapes_en",
+                    "caption": "Velocity–time graph shapes: (a) horizontal = constant velocity; (b) sloping up = uniform acceleration; (c) sloping down = uniform deceleration."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b011",
+                    "type": "table",
+                    "headers": [
+                      "Shape of the v–t graph",
+                      "Meaning"
+                    ],
+                    "rows": [
+                      [
+                        "Horizontal line (above the axis)",
+                        "Constant velocity (acceleration = 0)"
+                      ],
+                      [
+                        "Straight line sloping up",
+                        "Uniform acceleration"
+                      ],
+                      [
+                        "Straight line sloping down",
+                        "Uniform deceleration"
+                      ],
+                      [
+                        "Line on the time axis (v = 0)",
+                        "At rest"
+                      ]
+                    ],
+                    "caption": "What the shape tells you"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b012",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Do not mix up the two kinds of graph! A **horizontal** line on a **displacement–time** graph means the body is **at rest**. A **horizontal** line on a **velocity–time** graph means the body is **moving at constant velocity**. Always read the y-axis label first."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b013",
+                    "type": "heading",
+                    "text": "The area under the graph gives the displacement"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b014",
+                    "type": "text",
+                    "text": "**Case 1: constant velocity.** A body moves at 6 m s⁻¹ for 8 s.\ndisplacement = velocity × time = 6 × 8 = 48 m.\nOn the graph, this is the area of the **rectangle** under the line: height (6) × width (8) = 48."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b015",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_vt_area_rectangle_en",
+                    "caption": "Constant velocity of 6 m s⁻¹ for 8 s: the area under the graph (a rectangle) = 6 × 8 = 48 m = displacement."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b016",
+                    "type": "text",
+                    "text": "**Case 2: uniform acceleration.** A body starts from rest and reaches 12 m s⁻¹ in 4 s.\ndisplacement = mean velocity × time = (12 ÷ 2) × 4 = 24 m.\nOn the graph, this is the area of the **triangle**: ½ × base × height = ½ × 4 × 12 = 24."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b017",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_vt_area_triangle_en",
+                    "caption": "Uniform acceleration from rest to 12 m s⁻¹ in 4 s: area of the triangle = ½ × 4 × 12 = 24 m = displacement."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b018",
+                    "type": "text",
+                    "text": "Notice that ½ × 4 × 12 is the same as (12 ÷ 2) × 4, which is mean velocity × time. The graph and the formula give the same answer."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b019",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**Area under a velocity–time graph = displacement.**\nRectangle area = length × width. Triangle area = ½ × base × height. Trapezium area = ½ × (sum of the parallel sides) × distance between them."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b020",
+                    "type": "worked_example",
+                    "title": "Deceleration on a graph",
+                    "level": "foundation",
+                    "problem": "A body moving at 8 m s⁻¹ decelerates uniformly and stops in 4 s. Find the displacement during the 4 s.",
+                    "given": [
+                      "Initial velocity = 8 m s⁻¹; final velocity = 0; time = 4 s"
+                    ],
+                    "required": "Displacement",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "The v–t graph is a straight line from (0, 8) down to (4, 0); the area under it is a triangle.",
+                        "explanation": "Sketch the graph first."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Area = ½ × base × height = ½ × 4 × 8",
+                        "explanation": "Base = 4 s, height = 8 m s⁻¹."
+                      },
+                      {
+                        "step": 3,
+                        "working": "= 16 m",
+                        "explanation": "½ × 32 = 16."
+                      }
+                    ],
+                    "final_answer": "Displacement = 16 m"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b021",
+                    "type": "heading",
+                    "text": "A complete problem: accelerate, cruise, stop"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b022",
+                    "type": "worked_example",
+                    "title": "The trapezium graph",
+                    "level": "intermediate",
+                    "problem": "An object starts from rest and reaches 15 m s⁻¹ in 6 s with uniform acceleration. It moves at 15 m s⁻¹ for 6 s, then decelerates uniformly to rest in 3 s. Find: the acceleration in the first 6 s; the displacement in the first 6 s; the displacement at uniform velocity; the deceleration in the last 3 s; the displacement in the last 3 s; and the total displacement.",
+                    "given": [
+                      "O to A: 0 → 15 m s⁻¹ in 6 s; A to B: 15 m s⁻¹ for 6 s (6 s to 12 s); B to C: 15 → 0 m s⁻¹ in 3 s (12 s to 15 s)"
+                    ],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Acceleration = gradient of OA = 15 ÷ 6 = 2.5 m s⁻²",
+                        "explanation": "Rise ÷ run."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Displacement in first 6 s = area under OA = ½ × 6 × 15 = 45 m",
+                        "explanation": "Triangle."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Displacement at uniform velocity = area under AB = 15 × 6 = 90 m",
+                        "explanation": "Rectangle."
+                      },
+                      {
+                        "step": 4,
+                        "working": "Acceleration in last 3 s = (0 − 15) ÷ 3 = −5 m s⁻², so deceleration = 5 m s⁻²",
+                        "explanation": "Negative gradient."
+                      },
+                      {
+                        "step": 5,
+                        "working": "Displacement in last 3 s = ½ × 3 × 15 = 22.5 m",
+                        "explanation": "Triangle."
+                      },
+                      {
+                        "step": 6,
+                        "working": "Total = area of trapezium OABC = ½ × (OC + AB) × height = ½ × (15 + 6) × 15 = 157.5 m",
+                        "explanation": "Check: 45 + 90 + 22.5 = 157.5 m."
+                      }
+                    ],
+                    "final_answer": "2.5 m s⁻²; 45 m; 90 m; 5 m s⁻²; 22.5 m; total 157.5 m",
+                    "image_ref": "img_g10_c02_vt_trapezium_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t06_b023",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "In heavy traffic, vehicles slow down and speed up again and again. Each time a vehicle accelerates from low speed, the engine must produce extra power, which wastes fuel. Travelling at times of low traffic, when vehicles can keep a steady velocity, saves energy."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c02_t07",
+                "display_order": 7,
+                "title": "Gravitational acceleration",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b001",
+                    "type": "heading",
+                    "text": "Why do falling objects speed up?"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b002",
+                    "type": "text",
+                    "text": "When something falls, its velocity increases: it **accelerates**. To cause an acceleration, a **force** must act. The force acting on a falling body is the **gravitational force (pull) of the Earth**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b003",
+                    "type": "definition",
+                    "term": "Gravitational acceleration",
+                    "definition": "The acceleration of a body caused by the Earth's gravitational attraction. Its symbol is g.",
+                    "simple_explanation": "Near the Earth's surface (at sea level), g ≈ 9.8 m s⁻². For easier calculations, we often use g = 10 m s⁻².\n\ng = 9.8 m s⁻² means that the velocity of a **freely falling** body increases by **9.8 m s⁻¹ every second**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b004",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "\"Free fall\" means falling with only gravity acting (we ignore air resistance). In free fall, a heavy and a light object fall with the **same** acceleration g."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b005",
+                    "type": "heading",
+                    "text": "An object falling from rest"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b006",
+                    "type": "text",
+                    "text": "An object falls from rest and takes 4 s to reach the ground."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b007",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "rows": [
+                      [
+                        "Velocity v (m s⁻¹)",
+                        "0",
+                        "9.8",
+                        "19.6",
+                        "29.4",
+                        "39.2"
+                      ]
+                    ],
+                    "caption": "Velocity of a falling body (g = 9.8 m s⁻²)"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b008",
+                    "type": "worked_example",
+                    "title": "Height of a fall",
+                    "level": "foundation",
+                    "problem": "An object falls from rest and reaches the ground in 4 s. Using g = 9.8 m s⁻², find (a) its velocity on reaching the ground, (b) the height it fell.",
+                    "given": [
+                      "Initial velocity = 0; g = 9.8 m s⁻²; time = 4 s"
+                    ],
+                    "required": "Final velocity; height",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) Velocity gained = g × t = 9.8 × 4 = 39.2 m s⁻¹",
+                        "explanation": "Velocity increases by 9.8 m s⁻¹ each second."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Mean velocity = (0 + 39.2) ÷ 2 = 19.6 m s⁻¹",
+                        "explanation": "Uniform acceleration."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Height = mean velocity × time = 19.6 × 4 = 78.4 m",
+                        "explanation": "Or: area of the triangle = ½ × 4 × 39.2."
+                      }
+                    ],
+                    "final_answer": "(a) 39.2 m s⁻¹ downwards (b) 78.4 m"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b009",
+                    "type": "image",
+                    "image_ref": "img_g10_c02_vt_gravity_en",
+                    "caption": "Left: a body falling from rest (area = ½ × 4 × 39.2 = 78.4 m). Right: a body thrown up at 30 m s⁻¹ (with g = 10 m s⁻², it stops after 3 s; area = 45 m = maximum height)."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b010",
+                    "type": "heading",
+                    "text": "An object thrown upwards"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b011",
+                    "type": "text",
+                    "text": "When a body moves **upwards**, gravity pulls it **downwards**, so it **slows down**. If we take upward as positive, the acceleration is **−9.8 m s⁻²** (or −10 m s⁻² for easy calculation). The velocity decreases by 10 m s⁻¹ every second until it becomes **zero at the maximum height**."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b012",
+                    "type": "table",
+                    "headers": [
+                      "Time t (s)",
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "rows": [
+                      [
+                        "Velocity v (m s⁻¹)",
+                        "20",
+                        "10",
+                        "0"
+                      ]
+                    ],
+                    "caption": "A ball thrown up at 20 m s⁻¹ (g = 10 m s⁻²)"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b013",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "At the **maximum height**, the velocity is **zero** for an instant. The acceleration is still g (downwards) at that moment. That is why the body then starts to fall back."
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b014",
+                    "type": "worked_example",
+                    "title": "Maximum height",
+                    "level": "foundation",
+                    "problem": "An object is projected vertically upward at 30 m s⁻¹. Take g = 10 m s⁻². (i) Make a velocity–time table until it reaches maximum height. (ii) Find the maximum height.",
+                    "given": [
+                      "Initial velocity = 30 m s⁻¹ upward; acceleration = −10 m s⁻²"
+                    ],
+                    "required": "Table; maximum height",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "The velocity falls by 10 m s⁻¹ each second: t = 0, 1, 2, 3 s gives v = 30, 20, 10, 0 m s⁻¹",
+                        "explanation": "It reaches maximum height when v = 0, after 3 s."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Maximum height = area under the v–t graph = ½ × 3 × 30",
+                        "explanation": "Triangle with base 3 s and height 30 m s⁻¹."
+                      },
+                      {
+                        "step": 3,
+                        "working": "= 45 m",
+                        "explanation": "½ × 90 = 45."
+                      }
+                    ],
+                    "final_answer": "It takes 3 s to reach the top; maximum height = 45 m"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b015",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "A fruit falls from a tree and takes 4 s to reach the ground. Take g = 10 m s⁻². Find (a) its velocity when it reaches the ground and (b) the height it fell from.",
+                    "answer": "(a) 40 m s⁻¹ (b) 80 m",
+                    "reveal": true,
+                    "explanation": "(a) v = 0 + 10 × 4 = 40 m s⁻¹. (b) height = ½ × 4 × 40 = 80 m. (A fall of 4 s is very long; real fruits fall for much less than 1 s from an ordinary tree.)"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b016",
+                    "type": "heading",
+                    "text": "Summary of formulas in this chapter"
+                  },
+                  {
+                    "block_id": "sci_g10_c02_f_t07_b017",
+                    "type": "table",
+                    "headers": [
+                      "Quantity",
+                      "Formula",
+                      "Unit",
+                      "Scalar / vector"
+                    ],
+                    "rows": [
+                      [
+                        "Speed",
+                        "distance ÷ time",
+                        "m s⁻¹",
+                        "Scalar"
+                      ],
+                      [
+                        "Mean speed",
+                        "total distance ÷ total time",
+                        "m s⁻¹",
+                        "Scalar"
+                      ],
+                      [
+                        "Velocity",
+                        "displacement ÷ time",
+                        "m s⁻¹",
+                        "Vector"
+                      ],
+                      [
+                        "Acceleration",
+                        "change of velocity ÷ time",
+                        "m s⁻²",
+                        "Vector"
+                      ],
+                      [
+                        "Displacement (uniform acceleration)",
+                        "((initial + final velocity) ÷ 2) × time",
+                        "m",
+                        "Vector"
+                      ],
+                      [
+                        "Gradient of s–t graph",
+                        "= velocity",
+                        "m s⁻¹",
+                        ""
+                      ],
+                      [
+                        "Gradient of v–t graph",
+                        "= acceleration",
+                        "m s⁻²",
+                        ""
+                      ],
+                      [
+                        "Area under v–t graph",
+                        "= displacement",
+                        "m",
+                        ""
+                      ]
+                    ],
+                    "caption": "Key relationships"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Distance depends on the path taken; displacement depends only on the start and end points and includes a direction.",
+                "Scalars (distance, speed, mass, time) have magnitude only; vectors (displacement, velocity, acceleration, weight) have magnitude and direction.",
+                "Speed = distance ÷ time (scalar); velocity = displacement ÷ time (vector); both in m s⁻¹.",
+                "For non-uniform motion, mean speed = total distance ÷ total time and mean velocity = displacement ÷ time.",
+                "Acceleration = change of velocity ÷ time (m s⁻²); a negative acceleration is a deceleration.",
+                "For uniform acceleration, displacement = mean velocity × time, where mean velocity = (initial + final) ÷ 2.",
+                "Gradient of a displacement–time graph = velocity; gradient of a velocity–time graph = acceleration; area under a velocity–time graph = displacement.",
+                "Gravitational acceleration g ≈ 9.8 m s⁻² (often 10 m s⁻²); bodies thrown upward decelerate at g and have zero velocity at the maximum height."
+              ],
+              "key_formulae": [
+                "speed = distance ÷ time",
+                "velocity = displacement ÷ time",
+                "acceleration = (final velocity − initial velocity) ÷ time",
+                "displacement = ((initial velocity + final velocity) ÷ 2) × time"
+              ],
+              "essential_exam_points": [
+                "Always give units; give a direction for vectors.",
+                "Convert minutes/hours to seconds before calculating m s⁻¹; 1 km h⁻¹ = 1/3.6 m s⁻¹.",
+                "For v–t graph problems, split the area into triangles and rectangles (or use the trapezium formula) and check by adding the parts."
+              ],
+              "learning_checklist": [
+                "I can explain the difference between distance and displacement with an example.",
+                "I can classify quantities as scalars or vectors.",
+                "I can calculate speed, mean speed, velocity and acceleration with correct units.",
+                "I can find displacement during uniform acceleration.",
+                "I can find velocity from an s–t graph and acceleration and displacement from a v–t graph.",
+                "I can solve problems on falling bodies and bodies thrown vertically upward."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c03",
+          "chapter_number": 3,
+          "display_order": 3,
+          "chapter_name": "Structure of matter",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c03_t01",
+              "topic_number": "3.1",
+              "display_order": 1,
+              "title": "The planetary model of the atom"
+            },
+            {
+              "topic_id": "sci_g10_c03_t02",
+              "topic_number": "3.2",
+              "display_order": 2,
+              "title": "Electronic configuration"
+            },
+            {
+              "topic_id": "sci_g10_c03_t03",
+              "topic_number": "3.3",
+              "display_order": 3,
+              "title": "Modern periodic table"
+            },
+            {
+              "topic_id": "sci_g10_c03_t04",
+              "topic_number": "3.4",
+              "display_order": 4,
+              "title": "Isotopes"
+            },
+            {
+              "topic_id": "sci_g10_c03_t05",
+              "topic_number": "3.5",
+              "display_order": 5,
+              "title": "Patterns seen in the periodic table"
+            },
+            {
+              "topic_id": "sci_g10_c03_t06",
+              "topic_number": "3.6",
+              "display_order": 6,
+              "title": "Metals, non-metals and metalloids"
+            },
+            {
+              "topic_id": "sci_g10_c03_t07",
+              "topic_number": "3.7",
+              "display_order": 7,
+              "title": "Chemical formulae"
+            }
+          ],
+          "grade": 10,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "How matter is classified, and what atoms are made of (protons, neutrons and electrons)",
+                "The planetary (Rutherford–Bohr) model of the atom and energy levels (shells)",
+                "Atomic number, mass number and the standard way of writing them",
+                "How to write the electronic configuration of the first 20 elements",
+                "How the modern periodic table is arranged into periods and groups, and how to find an element's position",
+                "What isotopes are",
+                "How first ionisation energy and electronegativity change across a period and down a group",
+                "The properties and uses of metals, non-metals and metalloids, and the acidic/basic nature of oxides",
+                "How to use valency to write chemical formulae, including compounds with polyatomic ions"
+              ],
+              "why_it_matters": "Everything in chemistry depends on atoms: why sodium explodes in water, why salt is NaCl, why carbon forms millions of compounds. Once you understand how electrons are arranged in an atom, you can predict how an element behaves, where it sits in the periodic table and what formula its compounds will have.",
+              "after_this_chapter": "After this chapter you will be able to describe the structure of an atom, write electronic configurations, place elements in the periodic table, explain the trends in ionisation energy and electronegativity, describe common metals and non-metals, and write chemical formulae correctly."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c03_f_t00_b001",
+                "type": "heading",
+                "text": "What is matter?"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b002",
+                "type": "text",
+                "text": "Everything around us can be put into two big groups: **matter** and **energy**."
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b003",
+                "type": "definition",
+                "term": "Matter",
+                "definition": "Anything that occupies space and has mass.",
+                "simple_explanation": "Air, water, a book and your body are matter. Light and heat are energy, not matter.\n\nMatter can be classified in two ways: by its **physical state** (solid, liquid, gas) and by its **chemical composition** (pure substances or mixtures)."
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b004",
+                "type": "image",
+                "image_ref": "img_g10_c03_matter_classification_en",
+                "caption": "Classification of matter. Pure substances are elements or compounds; mixtures are homogeneous (the same throughout) or heterogeneous (not the same throughout)."
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b005",
+                "type": "table",
+                "headers": [
+                  "Type",
+                  "Meaning",
+                  "Examples"
+                ],
+                "rows": [
+                  [
+                    "Element",
+                    "Made of only one kind of atom",
+                    "Iron (Fe), copper (Cu), oxygen (O₂), nitrogen (N₂)"
+                  ],
+                  [
+                    "Compound",
+                    "Two or more elements chemically combined in a fixed ratio",
+                    "Water (H₂O), carbon dioxide (CO₂)"
+                  ],
+                  [
+                    "Homogeneous mixture",
+                    "Components mixed evenly; looks the same throughout",
+                    "Salt solution, sugar solution"
+                  ],
+                  [
+                    "Heterogeneous mixture",
+                    "Components not evenly mixed; you can see the different parts",
+                    "Lime and water, rice and sand"
+                  ]
+                ],
+                "caption": "Pure substances and mixtures"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b006",
+                "type": "heading",
+                "text": "Atoms and the particles inside them"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b007",
+                "type": "text",
+                "text": "**Atoms** are the building units of matter. But an atom is not a solid ball: it is made of even smaller **subatomic particles**. The three main ones are:"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b008",
+                "type": "table",
+                "headers": [
+                  "Particle",
+                  "Charge",
+                  "Where it is found",
+                  "Relative mass"
+                ],
+                "rows": [
+                  [
+                    "Proton",
+                    "Positive (+)",
+                    "In the nucleus",
+                    "1"
+                  ],
+                  [
+                    "Neutron",
+                    "No charge (0)",
+                    "In the nucleus",
+                    "1 (about the same as a proton)"
+                  ],
+                  [
+                    "Electron",
+                    "Negative (−)",
+                    "Moving around the nucleus",
+                    "about 1/1840 of a proton (very small)"
+                  ]
+                ],
+                "caption": "The three main subatomic particles"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b009",
+                "type": "heading",
+                "text": "The nuclear model: a tiny nucleus"
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b010",
+                "type": "text",
+                "text": "In 1911, **Ernest Rutherford** proposed the **nuclear model** of the atom: at the centre of the atom there is a **very small region called the nucleus**."
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b011",
+                "type": "callout",
+                "callout_type": "did_you_know",
+                "text": "If an atom were the size of a football ground, its nucleus would be smaller than a chickpea at the centre! Almost all of an atom is empty space, yet almost all its mass is in that tiny nucleus."
+              },
+              {
+                "block_id": "sci_g10_c03_f_t00_b012",
+                "type": "bullets",
+                "items": [
+                  "Protons and neutrons are packed together in the nucleus, so the **nucleus is positively charged**.",
+                  "Electrons move around the nucleus.",
+                  "The number of electrons equals the number of protons. Their charges are equal and opposite, so the **atom is electrically neutral** (no overall charge)."
+                ],
+                "title": "Key facts of the nuclear model"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c03_t01",
+                "display_order": 1,
+                "title": "The planetary model of the atom",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b001",
+                    "type": "heading",
+                    "text": "Electrons move like planets"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b002",
+                    "type": "text",
+                    "text": "Rutherford's **planetary model** says that the electrons move around the nucleus, where the positive charge is concentrated, just as planets move around the Sun."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_planetary_model_en",
+                    "caption": "The planetary model of a sodium atom: a nucleus of protons and neutrons, with electrons moving in shells K, L and M."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b004",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "The negative electrons are attracted by the positive nucleus. Why don't they fall into the nucleus?",
+                    "answer": "Because the electrons are moving around the nucleus very fast. Just as the Moon keeps moving around the Earth instead of falling onto it, the fast motion of the electrons keeps them in orbit.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b005",
+                    "type": "heading",
+                    "text": "Shells or energy levels (Bohr's idea)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b006",
+                    "type": "text",
+                    "text": "**Niels Bohr** improved Rutherford's model. He said that electrons move only in **definite paths called shells** around the nucleus."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b007",
+                    "type": "bullets",
+                    "items": [
+                      "Shells are numbered 1, 2, 3, 4 ... or lettered K, L, M, N ..., starting from the one **nearest to the nucleus**.",
+                      "Shells are also called **energy levels** because each shell has a definite energy.",
+                      "The energy **increases** as you go further from the nucleus.",
+                      "But the **gap** between energy levels gets **smaller** further out."
+                    ],
+                    "title": "Facts about shells"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_energy_levels_en",
+                    "caption": "Energy levels: energy increases away from the nucleus, and the levels get closer together."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b009",
+                    "type": "heading",
+                    "text": "How many electrons can each shell hold?"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b010",
+                    "type": "table",
+                    "headers": [
+                      "Energy level",
+                      "Maximum electrons"
+                    ],
+                    "rows": [
+                      [
+                        "1 (K)",
+                        "2"
+                      ],
+                      [
+                        "2 (L)",
+                        "8"
+                      ],
+                      [
+                        "3 (M)",
+                        "18"
+                      ],
+                      [
+                        "4 (N)",
+                        "32"
+                      ]
+                    ],
+                    "caption": "Maximum number of electrons in each energy level"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b011",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "There is a pattern: the maximum number = 2 × (shell number)². Shell 1: 2 × 1² = 2. Shell 2: 2 × 2² = 8. Shell 3: 2 × 3² = 18. Shell 4: 2 × 4² = 32."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b012",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Assignment 3.1: Make a 3-D model of an atom (for example lithium or carbon) using balls of clay, beads or bottle caps for particles, and wire rings for shells.",
+                    "answer": "For carbon (6 protons, 6 neutrons, 6 electrons): put 6 \"proton\" beads and 6 \"neutron\" beads in the centre, 2 electrons on the first ring and 4 on the second ring.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b013",
+                    "type": "heading",
+                    "text": "Atomic number (Z)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b014",
+                    "type": "definition",
+                    "term": "Atomic number (Z)",
+                    "definition": "The number of protons in an atom of an element.",
+                    "simple_explanation": "atomic number = number of protons."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b015",
+                    "type": "bullets",
+                    "items": [
+                      "Every atom of the same element has the **same number of protons**. For example, every sodium atom has 11 protons, so the atomic number of sodium is 11.",
+                      "Different elements have **different** numbers of protons. So **atomic number identifies the element**. If Z = 6, the element must be carbon; no other element has Z = 6.",
+                      "In a neutral atom, number of electrons = number of protons = atomic number."
+                    ],
+                    "title": "Important facts about atomic number"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b016",
+                    "type": "definition",
+                    "term": "Ion",
+                    "definition": "An atom (or group of atoms) that has become charged by losing or gaining electrons.",
+                    "simple_explanation": "In chemical reactions atoms may lose or gain electrons, but the number of protons does not change, so the atomic number of an ion is the same as its atom."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b017",
+                    "type": "heading",
+                    "text": "Mass number (A)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b018",
+                    "type": "text",
+                    "text": "Electrons are extremely light (about 1/1840 of the mass of a proton), so almost all of an atom's mass comes from its **protons and neutrons**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b019",
+                    "type": "definition",
+                    "term": "Mass number (A)",
+                    "definition": "The total number of protons and neutrons in the nucleus of an atom."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b020",
+                    "type": "formula",
+                    "name": "Mass number",
+                    "expression": "mass number (A) = number of protons + number of neutrons",
+                    "symbols": [
+                      {
+                        "symbol": "A",
+                        "meaning": "mass number",
+                        "unit": "(no unit; it is a count)"
+                      },
+                      {
+                        "symbol": "Z",
+                        "meaning": "atomic number = number of protons",
+                        "unit": "(no unit)"
+                      }
+                    ],
+                    "rearrangements": [
+                      "number of neutrons = A − Z"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b021",
+                    "type": "worked_example",
+                    "title": "Particles in a sodium atom",
+                    "level": "foundation",
+                    "problem": "The atomic number of sodium is 11 and a sodium atom contains 12 neutrons. Find its mass number and number of electrons.",
+                    "given": [
+                      "Z = 11; neutrons = 12"
+                    ],
+                    "required": "A; electrons",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Protons = Z = 11",
+                        "explanation": "Atomic number = number of protons."
+                      },
+                      {
+                        "step": 2,
+                        "working": "A = protons + neutrons = 11 + 12 = 23",
+                        "explanation": "Mass number formula."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Electrons = protons = 11",
+                        "explanation": "A neutral atom."
+                      }
+                    ],
+                    "final_answer": "Mass number = 23; electrons = 11"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b022",
+                    "type": "heading",
+                    "text": "Writing atomic number and mass number with the symbol"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b023",
+                    "type": "text",
+                    "text": "There is a standard way: write the **mass number at the top left** and the **atomic number at the bottom left** of the symbol."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b024",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_atom_notation_en",
+                    "caption": "Standard representation: ²³₁₁Na. Mass number 23 (top), atomic number 11 (bottom); neutrons = 23 − 11 = 12."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b025",
+                    "type": "text",
+                    "text": "Written in text, sodium is ²³₁₁Na. In general, ᴬ_Z X, where X is the symbol."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b026",
+                    "type": "worked_example",
+                    "title": "Using the notation",
+                    "level": "foundation",
+                    "problem": "Aluminium has atomic number 13 and mass number 27. (i) Write this in standard form. (ii) How many neutrons are in an aluminium atom?",
+                    "given": [
+                      "Z = 13; A = 27"
+                    ],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Standard form: ²⁷₁₃Al",
+                        "explanation": "Mass number top, atomic number bottom."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Neutrons = A − Z = 27 − 13 = 14",
+                        "explanation": "Subtract."
+                      }
+                    ],
+                    "final_answer": "²⁷₁₃Al; 14 neutrons"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t01_b027",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Students often put the two numbers the wrong way round. Remember: the **bigger** number (mass number) goes on **top**, because it counts more particles (protons + neutrons)."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t02",
+                "display_order": 2,
+                "title": "Electronic configuration",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b001",
+                    "type": "heading",
+                    "text": "Filling the shells"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b002",
+                    "type": "definition",
+                    "term": "Electronic configuration",
+                    "definition": "The way the electrons of an atom are arranged in the energy levels, starting from the level nearest the nucleus and moving outwards.\n\n**Method:** fill the first shell (up to 2), then the second (up to 8), then the third, and so on."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b003",
+                    "type": "worked_example",
+                    "title": "Electronic configuration of sodium",
+                    "level": "foundation",
+                    "problem": "Write the electronic configuration of sodium (Z = 11).",
+                    "given": [
+                      "Z = 11, so 11 electrons"
+                    ],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "First shell (K) takes 2 electrons; 11 − 2 = 9 left",
+                        "explanation": "The first shell is full with 2."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Second shell (L) takes 8; 9 − 8 = 1 left",
+                        "explanation": "The second shell is full with 8."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Third shell (M) takes the last 1",
+                        "explanation": "The remaining electron."
+                      }
+                    ],
+                    "final_answer": "Na: 2, 8, 1"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b004",
+                    "type": "table",
+                    "headers": [
+                      "Element",
+                      "Symbol",
+                      "Atomic number",
+                      "K",
+                      "L",
+                      "M",
+                      "N"
+                    ],
+                    "rows": [
+                      [
+                        "Hydrogen",
+                        "H",
+                        "1",
+                        "1",
+                        "",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Helium",
+                        "He",
+                        "2",
+                        "2",
+                        "",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Lithium",
+                        "Li",
+                        "3",
+                        "2",
+                        "1",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Beryllium",
+                        "Be",
+                        "4",
+                        "2",
+                        "2",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Boron",
+                        "B",
+                        "5",
+                        "2",
+                        "3",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Carbon",
+                        "C",
+                        "6",
+                        "2",
+                        "4",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Nitrogen",
+                        "N",
+                        "7",
+                        "2",
+                        "5",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Oxygen",
+                        "O",
+                        "8",
+                        "2",
+                        "6",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Fluorine",
+                        "F",
+                        "9",
+                        "2",
+                        "7",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Neon",
+                        "Ne",
+                        "10",
+                        "2",
+                        "8",
+                        "",
+                        ""
+                      ],
+                      [
+                        "Sodium",
+                        "Na",
+                        "11",
+                        "2",
+                        "8",
+                        "1",
+                        ""
+                      ],
+                      [
+                        "Magnesium",
+                        "Mg",
+                        "12",
+                        "2",
+                        "8",
+                        "2",
+                        ""
+                      ],
+                      [
+                        "Aluminium",
+                        "Al",
+                        "13",
+                        "2",
+                        "8",
+                        "3",
+                        ""
+                      ],
+                      [
+                        "Silicon",
+                        "Si",
+                        "14",
+                        "2",
+                        "8",
+                        "4",
+                        ""
+                      ],
+                      [
+                        "Phosphorus",
+                        "P",
+                        "15",
+                        "2",
+                        "8",
+                        "5",
+                        ""
+                      ],
+                      [
+                        "Sulphur",
+                        "S",
+                        "16",
+                        "2",
+                        "8",
+                        "6",
+                        ""
+                      ],
+                      [
+                        "Chlorine",
+                        "Cl",
+                        "17",
+                        "2",
+                        "8",
+                        "7",
+                        ""
+                      ],
+                      [
+                        "Argon",
+                        "Ar",
+                        "18",
+                        "2",
+                        "8",
+                        "8",
+                        ""
+                      ],
+                      [
+                        "Potassium",
+                        "K",
+                        "19",
+                        "2",
+                        "8",
+                        "8",
+                        "1"
+                      ],
+                      [
+                        "Calcium",
+                        "Ca",
+                        "20",
+                        "2",
+                        "8",
+                        "8",
+                        "2"
+                      ]
+                    ],
+                    "caption": "Electronic configurations of elements 1 to 20"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b005",
+                    "type": "heading",
+                    "text": "The special rule for potassium and calcium"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b006",
+                    "type": "text",
+                    "text": "The M shell can hold up to 18 electrons. So why is potassium 2, 8, 8, 1 and not 2, 8, 9?"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b007",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**The outermost (last) energy level of an atom can hold at most 8 electrons.** So after argon (2, 8, 8), the next electron goes into the 4th shell. Potassium is 2, 8, 8, 1 and calcium is 2, 8, 8, 2 (not 2, 8, 9 or 2, 8, 10)."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t02_b008",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Write the electronic configurations of (a) oxygen, Z = 8, (b) chlorine, Z = 17, (c) calcium, Z = 20.",
+                    "answer": "(a) 2, 6 (b) 2, 8, 7 (c) 2, 8, 8, 2",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t03",
+                "display_order": 3,
+                "title": "Modern periodic table",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b001",
+                    "type": "heading",
+                    "text": "Why do we need a periodic table?"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b002",
+                    "type": "text",
+                    "text": "More than 115 elements are known. Studying each one separately would be very difficult. So scientists arranged the elements in a table where elements with similar properties come together. The first such **Periodic Table** was made by the Russian scientist **Dmitri Mendeleev**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b003",
+                    "type": "text",
+                    "text": "The **modern periodic table** is based on the **atomic number** and the **electronic configuration**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b004",
+                    "type": "definition",
+                    "term": "Periodic law",
+                    "definition": "The properties of elements are periodic functions of their atomic numbers.",
+                    "simple_explanation": "When the elements are arranged in order of increasing atomic number, elements with similar properties appear again and again at regular intervals, like a repeating pattern."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_periodic_table_long_en",
+                    "caption": "The modern periodic table (long form). Rows are periods; columns are groups."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b006",
+                    "type": "definition",
+                    "term": "Period",
+                    "definition": "A horizontal row of the periodic table."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b007",
+                    "type": "definition",
+                    "term": "Group",
+                    "definition": "A vertical column of the periodic table.\n\nIn Grade 10 we study only the first 20 elements (hydrogen to calcium):"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_periodic_table_1_20_en",
+                    "caption": "The part of the periodic table with elements 1 to 20."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b009",
+                    "type": "heading",
+                    "text": "How to find the period of an element"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b010",
+                    "type": "text",
+                    "text": "The **period** of an element = **the number of energy levels (shells) that contain electrons**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b011",
+                    "type": "table",
+                    "headers": [
+                      "Period",
+                      "Shells containing electrons",
+                      "Elements"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Only K",
+                        "H, He"
+                      ],
+                      [
+                        "2",
+                        "K and L",
+                        "Li to Ne"
+                      ],
+                      [
+                        "3",
+                        "K, L and M",
+                        "Na to Ar"
+                      ],
+                      [
+                        "4",
+                        "K, L, M and N",
+                        "K, Ca"
+                      ]
+                    ],
+                    "caption": "Periods of the first 20 elements"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b012",
+                    "type": "heading",
+                    "text": "How to find the group of an element"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b013",
+                    "type": "text",
+                    "text": "The electrons in the **outermost** energy level are called **valence electrons**. The properties of an element depend mainly on its valence electrons. For example, lithium (2, 1) and sodium (2, 8, 1) both have **one** valence electron, and their properties are very similar."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b014",
+                    "type": "text",
+                    "text": "The **group** of an element = **the number of electrons in its outermost energy level**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b015",
+                    "type": "table",
+                    "headers": [
+                      "Electrons in outer level",
+                      "Group"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "I"
+                      ],
+                      [
+                        "2",
+                        "II"
+                      ],
+                      [
+                        "3",
+                        "III"
+                      ],
+                      [
+                        "4",
+                        "IV"
+                      ],
+                      [
+                        "5",
+                        "V"
+                      ],
+                      [
+                        "6",
+                        "VI"
+                      ],
+                      [
+                        "7",
+                        "VII"
+                      ],
+                      [
+                        "8 (or a full, stable outer shell, like helium with 2)",
+                        "VIII / 0"
+                      ]
+                    ],
+                    "caption": "Groups from the number of outer electrons"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b016",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Helium has only **2** outer electrons but it is in **Group VIII/0**, not Group II. Its only shell is full (the first shell holds a maximum of 2), so it is stable like the other noble gases."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b017",
+                    "type": "heading",
+                    "text": "Finding an element's position: worked examples"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b018",
+                    "type": "worked_example",
+                    "title": "Magnesium",
+                    "level": "foundation",
+                    "problem": "Find the period and group of magnesium (Z = 12).",
+                    "given": [
+                      "Z = 12"
+                    ],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Electronic configuration: 2, 8, 2",
+                        "explanation": "Fill 2, then 8, then the remaining 2."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Number of shells with electrons = 3 → Period 3",
+                        "explanation": "Count the numbers in the configuration."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Outer electrons = 2 → Group II",
+                        "explanation": "The last number."
+                      }
+                    ],
+                    "final_answer": "Magnesium is in Period 3, Group II.",
+                    "image_ref": "img_g10_c03_mg_k_config_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b019",
+                    "type": "worked_example",
+                    "title": "Potassium",
+                    "level": "foundation",
+                    "problem": "Find the period and group of potassium (Z = 19).",
+                    "given": [
+                      "Z = 19"
+                    ],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Electronic configuration: 2, 8, 8, 1",
+                        "explanation": "Outer shell can hold at most 8."
+                      },
+                      {
+                        "step": 2,
+                        "working": "4 shells → Period 4",
+                        "explanation": "Count the shells."
+                      },
+                      {
+                        "step": 3,
+                        "working": "1 outer electron → Group I",
+                        "explanation": "Last number."
+                      }
+                    ],
+                    "final_answer": "Potassium is in Period 4, Group I."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b020",
+                    "type": "table",
+                    "headers": [
+                      "Z",
+                      "Element",
+                      "Configuration",
+                      "Period",
+                      "Group"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "H",
+                        "1",
+                        "1",
+                        "I"
+                      ],
+                      [
+                        "2",
+                        "He",
+                        "2",
+                        "1",
+                        "VIII / 0"
+                      ],
+                      [
+                        "3",
+                        "Li",
+                        "2, 1",
+                        "2",
+                        "I"
+                      ],
+                      [
+                        "4",
+                        "Be",
+                        "2, 2",
+                        "2",
+                        "II"
+                      ],
+                      [
+                        "5",
+                        "B",
+                        "2, 3",
+                        "2",
+                        "III"
+                      ],
+                      [
+                        "6",
+                        "C",
+                        "2, 4",
+                        "2",
+                        "IV"
+                      ],
+                      [
+                        "7",
+                        "N",
+                        "2, 5",
+                        "2",
+                        "V"
+                      ],
+                      [
+                        "8",
+                        "O",
+                        "2, 6",
+                        "2",
+                        "VI"
+                      ],
+                      [
+                        "9",
+                        "F",
+                        "2, 7",
+                        "2",
+                        "VII"
+                      ],
+                      [
+                        "10",
+                        "Ne",
+                        "2, 8",
+                        "2",
+                        "VIII / 0"
+                      ],
+                      [
+                        "11",
+                        "Na",
+                        "2, 8, 1",
+                        "3",
+                        "I"
+                      ],
+                      [
+                        "12",
+                        "Mg",
+                        "2, 8, 2",
+                        "3",
+                        "II"
+                      ],
+                      [
+                        "13",
+                        "Al",
+                        "2, 8, 3",
+                        "3",
+                        "III"
+                      ],
+                      [
+                        "14",
+                        "Si",
+                        "2, 8, 4",
+                        "3",
+                        "IV"
+                      ],
+                      [
+                        "15",
+                        "P",
+                        "2, 8, 5",
+                        "3",
+                        "V"
+                      ],
+                      [
+                        "16",
+                        "S",
+                        "2, 8, 6",
+                        "3",
+                        "VI"
+                      ],
+                      [
+                        "17",
+                        "Cl",
+                        "2, 8, 7",
+                        "3",
+                        "VII"
+                      ],
+                      [
+                        "18",
+                        "Ar",
+                        "2, 8, 8",
+                        "3",
+                        "VIII / 0"
+                      ],
+                      [
+                        "19",
+                        "K",
+                        "2, 8, 8, 1",
+                        "4",
+                        "I"
+                      ],
+                      [
+                        "20",
+                        "Ca",
+                        "2, 8, 8, 2",
+                        "4",
+                        "II"
+                      ]
+                    ],
+                    "caption": "Positions of the first 20 elements"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t03_b021",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "An element has the electronic configuration 2, 8, 6. Which period and group is it in, and what is it?",
+                    "answer": "Period 3 (three shells), Group VI (six outer electrons). It is sulphur (Z = 16).",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t04",
+                "display_order": 4,
+                "title": "Isotopes",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b001",
+                    "type": "heading",
+                    "text": "Same element, different mass"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b002",
+                    "type": "text",
+                    "text": "All atoms of an element have the same number of protons. But they do not always have the same number of **neutrons**. So atoms of the same element can have **different mass numbers**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b003",
+                    "type": "definition",
+                    "term": "Isotopes",
+                    "definition": "Atoms of the same element that have the same atomic number (same number of protons) but different mass numbers (different numbers of neutrons)."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b004",
+                    "type": "heading",
+                    "text": "The isotopes of hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b005",
+                    "type": "text",
+                    "text": "Hydrogen has three isotopes: **protium, deuterium and tritium**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b006",
+                    "type": "table",
+                    "headers": [
+                      "Isotope",
+                      "Protons",
+                      "Neutrons",
+                      "Electrons",
+                      "Atomic number",
+                      "Mass number",
+                      "Standard form"
+                    ],
+                    "rows": [
+                      [
+                        "Protium",
+                        "1",
+                        "0",
+                        "1",
+                        "1",
+                        "1",
+                        "¹₁H"
+                      ],
+                      [
+                        "Deuterium",
+                        "1",
+                        "1",
+                        "1",
+                        "1",
+                        "2",
+                        "²₁H"
+                      ],
+                      [
+                        "Tritium",
+                        "1",
+                        "2",
+                        "1",
+                        "1",
+                        "3",
+                        "³₁H"
+                      ]
+                    ],
+                    "caption": "Isotopes of hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_hydrogen_isotopes_en",
+                    "caption": "The three isotopes of hydrogen: each has one proton and one electron, but 0, 1 or 2 neutrons."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b008",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Isotopes have the **same chemical properties** because they have the same number of electrons arranged in the same way. They differ only in mass."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b009",
+                    "type": "heading",
+                    "text": "The isotopes of chlorine and percentage abundance"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b010",
+                    "type": "text",
+                    "text": "Chlorine has two isotopes: ³⁵₁₇Cl and ³⁷₁₇Cl. They are not present in equal amounts. In every 100 chlorine atoms, about **75 are ³⁵Cl** and **25 are ³⁷Cl**. This is called the **percentage abundance** of each isotope."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b011",
+                    "type": "worked_example",
+                    "title": "Neutrons in chlorine isotopes",
+                    "level": "foundation",
+                    "problem": "How many protons, neutrons and electrons are in an atom of (a) ³⁵₁₇Cl, (b) ³⁷₁₇Cl?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) protons = 17, electrons = 17, neutrons = 35 − 17 = 18",
+                        "explanation": "Neutrons = A − Z."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) protons = 17, electrons = 17, neutrons = 37 − 17 = 20",
+                        "explanation": "Only the neutron number changes."
+                      }
+                    ],
+                    "final_answer": "(a) 17 p, 18 n, 17 e (b) 17 p, 20 n, 17 e"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t04_b012",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Because chlorine is a mixture of 75% ³⁵Cl and 25% ³⁷Cl, the average mass of a chlorine atom is (75 × 35 + 25 × 37) ÷ 100 = 35.5. That is why the relative atomic mass of chlorine is 35.5, not a whole number. You will use this in Chapter 7."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t05",
+                "display_order": 5,
+                "title": "Patterns seen in the periodic table",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b001",
+                    "type": "heading",
+                    "text": "Properties change in a pattern"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b002",
+                    "type": "text",
+                    "text": "The physical and chemical properties of elements change in a regular pattern **across a period (left to right)** and **down a group (top to bottom)**. We study two such properties: **first ionisation energy** and **electronegativity**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b003",
+                    "type": "heading",
+                    "text": "First ionisation energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b004",
+                    "type": "text",
+                    "text": "Electrons (negative) are attracted by the nucleus (positive). To pull an electron away from an atom, **energy must be supplied** to overcome this attraction. When an electron is removed, the atom becomes a **positive ion**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b005",
+                    "type": "definition",
+                    "term": "First ionisation energy",
+                    "definition": "The minimum energy needed to remove one electron from an atom in the gaseous state, to form a unipositive (1+) gaseous ion."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b006",
+                    "type": "chemical_equation",
+                    "title": "First ionisation of sodium",
+                    "equation": "Na(g) → Na⁺(g) + e",
+                    "explanation": "(g) means gaseous state. One electron (e) is removed from a gaseous sodium atom, leaving a sodium ion with one positive charge.\n\nThe energy for one atom is very small, so values are given for **one mole** (6.022 × 10²³ atoms). The unit is **kJ mol⁻¹** (kilojoules per mole). For example, the first ionisation energy of sodium is **495 kJ mol⁻¹**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b007",
+                    "type": "table",
+                    "headers": [
+                      "Period",
+                      "Group I",
+                      "II",
+                      "III",
+                      "IV",
+                      "V",
+                      "VI",
+                      "VII",
+                      "VIII/0"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "H 1310",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "He 2372"
+                      ],
+                      [
+                        "2",
+                        "Li 519",
+                        "Be 897",
+                        "B 799",
+                        "C 1085",
+                        "N 1406",
+                        "O 1314",
+                        "F 1682",
+                        "Ne 2080"
+                      ],
+                      [
+                        "3",
+                        "Na 495",
+                        "Mg 738",
+                        "Al 577",
+                        "Si 786",
+                        "P 1018",
+                        "S 1000",
+                        "Cl 1255",
+                        "Ar 1521"
+                      ],
+                      [
+                        "4",
+                        "K 418",
+                        "Ca 590",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ]
+                    ],
+                    "caption": "First ionisation energies of elements 1–20 (kJ mol⁻¹)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_ionisation_energy_graph_en",
+                    "caption": "First ionisation energy against atomic number: peaks at the noble gases (He, Ne, Ar) and lowest values at the Group I metals (Li, Na, K)."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b009",
+                    "type": "heading",
+                    "text": "Reading the ionisation energy pattern"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b010",
+                    "type": "bullets",
+                    "items": [
+                      "In every period, the **Group I element has the lowest** first ionisation energy.",
+                      "In every period, the **Group VIII (noble gas) element has the highest**.",
+                      "**Across a period** (left to right), the first ionisation energy **generally increases** (with some small dips, for example at B and O).",
+                      "**Down a group**, the first ionisation energy **decreases** (Li 519 → Na 495 → K 418)."
+                    ],
+                    "title": "Trends to remember"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b011",
+                    "type": "heading",
+                    "text": "Why does ionisation energy decrease down a group?"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b012",
+                    "type": "text",
+                    "text": "Going down a group, each element has **one more energy level** than the one above. The outer electrons are **further from the nucleus**, and the inner shells **shield** them, so the nucleus attracts them less strongly. Less energy is needed to remove them."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b013",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why do noble gases have such high ionisation energies?",
+                    "answer": "Their outer shells are full and very stable. Their outer electrons are strongly held by the nucleus, so a lot of energy is needed to remove one. This is also why noble gases hardly react.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b014",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Assignment 3.2: Using the table of ionisation energies, plot a graph of first ionisation energy (y-axis) against atomic number (x-axis) for Z = 1 to 20 on graph paper. Describe the trend across a period and down a group.",
+                    "answer": "Your graph should look like the one above: sharp peaks at He, Ne and Ar; sharp drops to Li, Na and K; a general rise across each period; and a fall down each group.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b015",
+                    "type": "heading",
+                    "text": "Electronegativity"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b016",
+                    "type": "definition",
+                    "term": "Electronegativity",
+                    "definition": "The ability of an atom of an element to attract the electrons of a chemical bond towards itself, when it is bonded to an atom of another element.",
+                    "simple_explanation": "In a bond, the shared electrons are pulled more towards the atom with the higher electronegativity.\n\nElectronegativity is measured on a scale; we use the **Pauling scale**. On this scale, **fluorine has the highest value (4.0)**. Noble gases are not given values because they hardly form bonds."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b017",
+                    "type": "table",
+                    "headers": [
+                      "Period",
+                      "I",
+                      "II",
+                      "III",
+                      "IV",
+                      "V",
+                      "VI",
+                      "VII"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "H 2.1",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ],
+                      [
+                        "2",
+                        "Li 1.0",
+                        "Be 1.5",
+                        "B 2.0",
+                        "C 2.5",
+                        "N 3.0",
+                        "O 3.5",
+                        "F 4.0"
+                      ],
+                      [
+                        "3",
+                        "Na 0.9",
+                        "Mg 1.2",
+                        "Al 1.5",
+                        "Si 1.8",
+                        "P 2.1",
+                        "S 2.5",
+                        "Cl 3.0"
+                      ],
+                      [
+                        "4",
+                        "K 0.8",
+                        "Ca 1.0",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ]
+                    ],
+                    "caption": "Pauling electronegativity values (elements 1–20)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b018",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_electronegativity_graph_en",
+                    "caption": "Electronegativity against atomic number: it rises across periods 2 and 3 to a maximum at fluorine and chlorine, and drops at Na and K."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b019",
+                    "type": "bullets",
+                    "items": [
+                      "**Across a period** (left to right): electronegativity **increases**.",
+                      "**Down a group**: electronegativity **decreases**.",
+                      "The most electronegative element is **fluorine**, at the top right (ignoring noble gases)."
+                    ],
+                    "title": "Trends in electronegativity"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b020",
+                    "type": "table",
+                    "headers": [
+                      "Property",
+                      "Across a period (left → right)",
+                      "Down a group"
+                    ],
+                    "rows": [
+                      [
+                        "First ionisation energy",
+                        "Generally increases",
+                        "Decreases"
+                      ],
+                      [
+                        "Electronegativity",
+                        "Increases",
+                        "Decreases"
+                      ]
+                    ],
+                    "caption": "Summary of trends"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t05_b021",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Learn the trends together: both ionisation energy and electronegativity **increase towards the top right** of the periodic table (fluorine region) and **decrease towards the bottom left** (potassium region)."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t06",
+                "display_order": 6,
+                "title": "Metals, non-metals and metalloids",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b001",
+                    "type": "heading",
+                    "text": "Three kinds of elements"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b002",
+                    "type": "text",
+                    "text": "In the periodic table, there is a **staircase line**:"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b003",
+                    "type": "bullets",
+                    "items": [
+                      "**Metals** are on the **left** of the staircase (more than 80 of the known elements).",
+                      "**Non-metals** are on the **right** (including the noble gases).",
+                      "**Metalloids** are beside the staircase. Their properties are **in between** those of metals and non-metals (for example boron and silicon)."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_periodic_table_long_en",
+                    "caption": "Metals (blue), non-metals (orange), metalloids (green) and noble gases (brown) in the periodic table."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b005",
+                    "type": "heading",
+                    "text": "Metals"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b006",
+                    "type": "text",
+                    "text": "In nature, some metals such as **gold and silver** occur as **native metals** (pure, uncombined). Most metals, such as iron, aluminium, magnesium and sodium, occur as **compounds**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b007",
+                    "type": "table",
+                    "headers": [
+                      "Physical properties",
+                      "Chemical properties"
+                    ],
+                    "rows": [
+                      [
+                        "Metallic lustre (shiny surface)",
+                        "Form positive ions (cations) by losing electrons"
+                      ],
+                      [
+                        "Sonorous (ringing sound when struck)",
+                        "Combine with oxygen to form basic oxides"
+                      ],
+                      [
+                        "Solid at room temperature (except mercury, a liquid)",
+                        "Their oxides dissolve in water to form basic solutions"
+                      ],
+                      [
+                        "Malleable (can be hammered into sheets) and ductile (can be drawn into wires)",
+                        ""
+                      ],
+                      [
+                        "Good conductors of heat and electricity",
+                        ""
+                      ],
+                      [
+                        "Generally high density",
+                        ""
+                      ]
+                    ],
+                    "caption": "Properties of metals"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b008",
+                    "type": "heading",
+                    "text": "Sodium: a very reactive metal"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b009",
+                    "type": "text",
+                    "text": "Sodium is a **Group I** metal. It is **highly reactive**, so it never occurs as the free metal in nature; it exists only as compounds. The main one, **sodium chloride**, is found in sea water."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b010",
+                    "type": "experiment",
+                    "title": "Activity 1: Observing sodium (teacher demonstration)",
+                    "aim": "To observe how sodium is stored and what happens to a freshly cut surface.",
+                    "materials": [
+                      "Sodium metal (stored in paraffin oil or kerosene), forceps, a dry tile, a knife"
+                    ],
+                    "safety": [
+                      "Sodium reacts violently with water and can burn skin. Only your teacher should handle it, with dry forceps and dry apparatus."
+                    ],
+                    "steps": [
+                      "Observe how sodium is stored in the laboratory.",
+                      "Take a piece out with forceps, place it on a dry surface and cut it with a knife.",
+                      "Leave the cut surface for about five minutes and observe."
+                    ],
+                    "observations": "Sodium is kept under paraffin oil. It is soft and easily cut with a knife. The freshly cut surface has a bright silvery lustre, which becomes dull (tarnishes) after a short time.",
+                    "conclusion": "Sodium is a soft, highly reactive metal that reacts quickly with air.",
+                    "explanation": "It is kept under oil to stop it touching air (oxygen and moisture). The shiny surface tarnishes because sodium reacts rapidly with oxygen in the air to form sodium oxide.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b011",
+                    "type": "table",
+                    "headers": [
+                      "Physical properties",
+                      "Chemical properties",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Soft; easily cut with a knife",
+                        "Reacts rapidly with oxygen in air to form the oxide",
+                        "Making sodium cyanide, used to extract gold and silver"
+                      ],
+                      [
+                        "Floats on water (density 0.97 g cm⁻³, less than water)",
+                        "Reacts vigorously with cold water to form sodium hydroxide and hydrogen gas",
+                        "Making sodium amalgam, a reducing agent in organic chemistry"
+                      ],
+                      [
+                        "Conductor of heat and electricity",
+                        "Reacts violently with dilute acids to form a salt and hydrogen (dangerous: never try this)",
+                        "Extracting titanium and zirconium; making indigo dye (denim); yellow street lamps"
+                      ]
+                    ],
+                    "caption": "Sodium: properties and uses"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b012",
+                    "type": "heading",
+                    "text": "Magnesium: a light, reactive metal"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b013",
+                    "type": "text",
+                    "text": "Magnesium does not occur as the free metal. In sea water it is found as **magnesium chloride**. In air it **tarnishes** (gets a dull layer), but rubbing it with sandpaper shows its shiny lustre."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b014",
+                    "type": "table",
+                    "headers": [
+                      "Physical properties",
+                      "Chemical properties",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Good conductor of heat and electricity",
+                        "Burns in air with a bright white flame, forming white magnesium oxide",
+                        "Mixed with aluminium to make the alloy magnalium (strong, corrosion resistant; used in aircraft and vehicle parts)"
+                      ],
+                      [
+                        "Denser than water (1740 kg m⁻³)",
+                        "Does not react with cold water; reacts with hot water to form magnesium hydroxide and hydrogen; with steam forms magnesium oxide and hydrogen",
+                        "Medicines such as milk of magnesia"
+                      ],
+                      [
+                        "",
+                        "Reacts rapidly with dilute acids to form a magnesium salt and hydrogen",
+                        "Protecting iron from corrosion"
+                      ]
+                    ],
+                    "caption": "Magnesium: properties and uses"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b015",
+                    "type": "heading",
+                    "text": "Non-metals"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b016",
+                    "type": "text",
+                    "text": "Non-metals generally have properties **opposite** to those of metals."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b017",
+                    "type": "table",
+                    "headers": [
+                      "Physical properties",
+                      "Chemical properties"
+                    ],
+                    "rows": [
+                      [
+                        "Can be solid (C, S, P, I), liquid (bromine) or gas (Cl₂, F₂, N₂, O₂) at room temperature",
+                        "Form negative ions (anions)"
+                      ],
+                      [
+                        "No metallic lustre",
+                        "Many form acidic oxides (mostly gases) that dissolve in water to form acids"
+                      ],
+                      [
+                        "Cannot be hammered into sheets or drawn into wires; many are brittle",
+                        ""
+                      ],
+                      [
+                        "Poor conductors of heat and electricity (except graphite, which conducts electricity)",
+                        ""
+                      ],
+                      [
+                        "Relatively low density (but diamond has a high density)",
+                        ""
+                      ]
+                    ],
+                    "caption": "Properties of non-metals"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b018",
+                    "type": "heading",
+                    "text": "Nitrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b019",
+                    "type": "text",
+                    "text": "Nitrogen exists as a free, **diatomic gas (N₂)** making up about **78.1% of the atmosphere by volume**. It is also found in plant and animal proteins, soil air, humus, nitrates, nitrites and ammonium compounds."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b020",
+                    "type": "table",
+                    "headers": [
+                      "Properties",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Colourless and odourless; slightly lighter than air; slightly soluble in water",
+                        "Making ammonia on a large scale, then fertilisers and other nitrogen compounds"
+                      ],
+                      [
+                        "Does not support combustion",
+                        "Filling electric bulbs and thermometers (it is unreactive)"
+                      ],
+                      [
+                        "Very unreactive, but at high temperatures reacts with O₂, H₂, C, Si, Mg and Al",
+                        "Providing an unreactive atmosphere when making electronic devices"
+                      ],
+                      [
+                        "In an electric arc (or lightning) combines with oxygen to form nitric oxide, which reacts with air to form acidic nitrogen dioxide",
+                        "Blanketing gas for stored substances; packing milk powder"
+                      ],
+                      [
+                        "Reacts with hydrogen under special conditions to make ammonia (used for fertilisers and explosives)",
+                        "Liquid nitrogen as a coolant; filling vehicle tyres"
+                      ],
+                      [
+                        "When heated with magnesium, forms magnesium nitride",
+                        ""
+                      ]
+                    ],
+                    "caption": "Nitrogen: properties and uses"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b021",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Lightning helps fertilise the soil! The huge energy of lightning makes nitrogen and oxygen in the air combine. The nitrogen oxides dissolve in rain and reach the soil as nitrates, which plants absorb."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b022",
+                    "type": "heading",
+                    "text": "Sulphur"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b023",
+                    "type": "text",
+                    "text": "Sulphur exists in different forms, called **allotropes**: a **crystalline** form (a yellow, brittle solid) and an **amorphous** form (a white powder). It is found free (native) and as sulphates and sulphides, and it is a part of some amino acids."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b024",
+                    "type": "definition",
+                    "term": "Allotropes",
+                    "definition": "Different physical forms of the same element in the same physical state.",
+                    "simple_explanation": "Diamond and graphite are both pure carbon, but their atoms are arranged differently, so they look and behave differently."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b025",
+                    "type": "table",
+                    "headers": [
+                      "Properties",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Poor conductor of electricity",
+                        "Making sulphuric acid; vulcanising rubber"
+                      ],
+                      [
+                        "Insoluble in water; slightly soluble in organic solvents; very soluble in carbon disulphide",
+                        "Making calcium and magnesium sulphites to bleach wood pulp"
+                      ],
+                      [
+                        "Burns in air with a blue flame, forming sulphur dioxide gas",
+                        "Paints, carbon disulphide, matches, crackers, gunpowder"
+                      ],
+                      [
+                        "When heated with many metals, forms metal sulphides",
+                        "Wine, beer and medicines; as a fungicide"
+                      ]
+                    ],
+                    "caption": "Sulphur: properties and uses"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b026",
+                    "type": "heading",
+                    "text": "Carbon"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b027",
+                    "type": "text",
+                    "text": "Carbon is a very abundant non-metal. It occurs in carbon dioxide in the air, in all organic compounds, in living tissues, coal and petroleum. Carbon shows **allotropy**."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b028",
+                    "type": "table",
+                    "headers": [
+                      "Crystalline forms (atoms arranged in order)",
+                      "Amorphous forms (no orderly arrangement)"
+                    ],
+                    "rows": [
+                      [
+                        "Diamond, graphite, fullerene",
+                        "Charcoal, lamp soot, coal"
+                      ]
+                    ],
+                    "caption": "Forms of carbon"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b029",
+                    "type": "image",
+                    "image_ref": "img_g10_c10_graphite_diamond_en",
+                    "caption": "Structures of diamond (each atom bonded to four others in a rigid 3-D network) and graphite (layers of atoms that can slide over each other)."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b030",
+                    "type": "bullets",
+                    "items": [
+                      "Except diamond, the forms of carbon are black solids with fairly low density. **Diamond has the highest density**, is very hard and has a high refractive index (it sparkles).",
+                      "**Diamond is a poor conductor** of electricity, but **graphite is a good conductor**.",
+                      "**Charcoal can absorb (adsorb) gases.**",
+                      "Carbon has low reactivity; it does not react with acids, bases or chlorine. When strongly heated, charcoal burns in oxygen to form carbon dioxide. At high temperatures carbon reacts with calcium oxide to form calcium carbide."
+                    ],
+                    "title": "Properties of carbon"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b031",
+                    "type": "table",
+                    "headers": [
+                      "Form",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Amorphous carbon (soot)",
+                        "Black ink; vulcanising rubber"
+                      ],
+                      [
+                        "Coal",
+                        "Fuel"
+                      ],
+                      [
+                        "Graphite",
+                        "Pencils; electrodes of electrochemical cells; lubricant"
+                      ],
+                      [
+                        "Diamond",
+                        "Jewellery; cutting glass and gems; pivots in machines that are subject to wear"
+                      ],
+                      [
+                        "Charcoal",
+                        "Absorbing gases; purifying water"
+                      ],
+                      [
+                        "Carbon fibres and carbon nanotubes",
+                        "Very light and very strong; used to reinforce goods"
+                      ]
+                    ],
+                    "caption": "Uses of different forms of carbon"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b032",
+                    "type": "heading",
+                    "text": "Metalloids: silicon and boron"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b033",
+                    "type": "text",
+                    "text": "**Silicon** is the most abundant element in the Earth's crust **after oxygen**. It occurs in compounds such as quartz, sand and gems like emerald (crystalline) and clay (amorphous). Its melting point is 1410 °C. **Uses:** making transistors, diodes, solar cells and computer equipment."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b034",
+                    "type": "text",
+                    "text": "**Boron** is a black, crystalline solid (melting point 2200 °C, density 3300 kg m⁻³). It has low reactivity and does not react with air even at high temperatures; amorphous boron reacts with oxygen, nitrogen, nitric acid, concentrated sulphuric acid, carbon and sulphur at very high temperatures. **Uses:** welding metals, skin creams, and heat-resistant glass."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b035",
+                    "type": "heading",
+                    "text": "Acidic, basic and amphoteric oxides"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b036",
+                    "type": "text",
+                    "text": "An **oxide** is a compound formed when an element combines with oxygen. Look at the oxides of the Period 3 elements:"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b037",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_period3_oxides_en",
+                    "caption": "Oxides of Period 3: from strongly basic Na₂O on the left, through amphoteric Al₂O₃, to very strongly acidic Cl₂O₇ on the right."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b038",
+                    "type": "table",
+                    "headers": [
+                      "Element",
+                      "Na",
+                      "Mg",
+                      "Al",
+                      "Si",
+                      "P",
+                      "S",
+                      "Cl"
+                    ],
+                    "rows": [
+                      [
+                        "Oxide",
+                        "Na₂O",
+                        "MgO",
+                        "Al₂O₃",
+                        "SiO₂",
+                        "P₂O₅",
+                        "SO₃",
+                        "Cl₂O₇"
+                      ],
+                      [
+                        "Nature",
+                        "Strongly basic",
+                        "Weakly basic",
+                        "Amphoteric",
+                        "Very weakly acidic",
+                        "Weakly acidic",
+                        "Strongly acidic",
+                        "Very strongly acidic"
+                      ]
+                    ],
+                    "caption": "Oxides of Period 3 elements"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b039",
+                    "type": "definition",
+                    "term": "Amphoteric oxide",
+                    "definition": "An oxide that shows both acidic and basic properties.",
+                    "simple_explanation": "Aluminium oxide is amphoteric: it reacts with both acids and bases."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t06_b040",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Metal oxides are basic (left side); non-metal oxides are acidic (right side). Across a period from left to right, **basicity decreases and acidity increases**."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c03_t07",
+                "display_order": 7,
+                "title": "Chemical formulae",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b001",
+                    "type": "heading",
+                    "text": "Valency: the combining power of an atom"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b002",
+                    "type": "definition",
+                    "term": "Valency",
+                    "definition": "The combining ability (combining power) of an atom of an element, measured relative to hydrogen: the number of hydrogen atoms that one atom of the element can combine with or replace.",
+                    "simple_explanation": "Valency also equals the number of electrons an atom loses or gains, or the number of electron pairs it shares, when it forms bonds.\n\n**Valence electrons** are the electrons in the outermost energy level. The number of valence electrons is generally equal to the element's **highest** valency. Some elements have more than one valency."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b003",
+                    "type": "table",
+                    "headers": [
+                      "Z",
+                      "Element",
+                      "Symbol",
+                      "Valency"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Hydrogen",
+                        "H",
+                        "1"
+                      ],
+                      [
+                        "2",
+                        "Helium",
+                        "He",
+                        "0"
+                      ],
+                      [
+                        "3",
+                        "Lithium",
+                        "Li",
+                        "1"
+                      ],
+                      [
+                        "4",
+                        "Beryllium",
+                        "Be",
+                        "2"
+                      ],
+                      [
+                        "5",
+                        "Boron",
+                        "B",
+                        "3"
+                      ],
+                      [
+                        "6",
+                        "Carbon",
+                        "C",
+                        "4"
+                      ],
+                      [
+                        "7",
+                        "Nitrogen",
+                        "N",
+                        "3"
+                      ],
+                      [
+                        "8",
+                        "Oxygen",
+                        "O",
+                        "2"
+                      ],
+                      [
+                        "9",
+                        "Fluorine",
+                        "F",
+                        "1"
+                      ],
+                      [
+                        "10",
+                        "Neon",
+                        "Ne",
+                        "0"
+                      ],
+                      [
+                        "11",
+                        "Sodium",
+                        "Na",
+                        "1"
+                      ],
+                      [
+                        "12",
+                        "Magnesium",
+                        "Mg",
+                        "2"
+                      ],
+                      [
+                        "13",
+                        "Aluminium",
+                        "Al",
+                        "3"
+                      ],
+                      [
+                        "14",
+                        "Silicon",
+                        "Si",
+                        "4"
+                      ],
+                      [
+                        "15",
+                        "Phosphorus",
+                        "P",
+                        "5, 3"
+                      ],
+                      [
+                        "16",
+                        "Sulphur",
+                        "S",
+                        "6, 2"
+                      ],
+                      [
+                        "17",
+                        "Chlorine",
+                        "Cl",
+                        "7, 1"
+                      ],
+                      [
+                        "18",
+                        "Argon",
+                        "Ar",
+                        "0"
+                      ],
+                      [
+                        "19",
+                        "Potassium",
+                        "K",
+                        "1"
+                      ],
+                      [
+                        "20",
+                        "Calcium",
+                        "Ca",
+                        "2"
+                      ]
+                    ],
+                    "caption": "Valencies of elements 1–20"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b004",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why do noble gases (He, Ne, Ar) have a valency of 0?",
+                    "answer": "Their outer shells are already full and stable, so they do not need to lose, gain or share electrons. They do not normally combine with other atoms.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b005",
+                    "type": "heading",
+                    "text": "What a chemical formula tells you"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b006",
+                    "type": "text",
+                    "text": "A **chemical formula** uses symbols to show the atoms in a compound. The small number written at the bottom right of a symbol (the subscript) tells how many atoms of that element there are. No number means one atom."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b007",
+                    "type": "bullets",
+                    "items": [
+                      "H₂O: 2 hydrogen atoms and 1 oxygen atom in one water molecule.",
+                      "C₆H₁₂O₆: 6 carbon, 12 hydrogen and 6 oxygen atoms in one glucose molecule."
+                    ],
+                    "title": "Examples"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b008",
+                    "type": "text",
+                    "text": "Some formulae do **not** represent molecules. **Sodium chloride** has no separate molecules. It is a huge **ionic lattice** of Na⁺ and Cl⁻ ions arranged alternately, in the ratio 1 : 1. So its formula, NaCl, shows the **ratio** of ions."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b009",
+                    "type": "heading",
+                    "text": "Simple formulae with hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b010",
+                    "type": "bullets",
+                    "items": [
+                      "H has valency 1, O has valency 2 → two H atoms combine with one O atom → **H₂O**",
+                      "N has valency 3 → three H atoms combine with one N atom → **NH₃**",
+                      "C has valency 4 → four H atoms combine with one C atom → **CH₄**"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b011",
+                    "type": "heading",
+                    "text": "Writing formulae by exchanging valencies"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b012",
+                    "type": "text",
+                    "text": "To write the formula of a compound, the combining powers must balance. The easy method is to **exchange (cross over) the valencies**:"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b013",
+                    "type": "bullets",
+                    "items": [
+                      "Write the symbols side by side (metal first).",
+                      "Write the valency above each symbol.",
+                      "Exchange the valencies and write them as subscripts after the other symbol.",
+                      "Simplify if both numbers can be divided by the same number. Do not write the number 1."
+                    ],
+                    "title": "Steps"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b014",
+                    "type": "image",
+                    "image_ref": "img_g10_c03_valency_crossover_en",
+                    "caption": "The cross-over method: exchange the valencies, write them as subscripts and simplify."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b015",
+                    "type": "table",
+                    "headers": [
+                      "Compound",
+                      "Symbols",
+                      "Valencies",
+                      "Cross over",
+                      "Formula"
+                    ],
+                    "rows": [
+                      [
+                        "Sodium chloride",
+                        "Na, Cl",
+                        "1, 1",
+                        "Na₁Cl₁",
+                        "NaCl"
+                      ],
+                      [
+                        "Calcium chloride",
+                        "Ca, Cl",
+                        "2, 1",
+                        "Ca₁Cl₂",
+                        "CaCl₂"
+                      ],
+                      [
+                        "Sodium oxide",
+                        "Na, O",
+                        "1, 2",
+                        "Na₂O₁",
+                        "Na₂O"
+                      ],
+                      [
+                        "Calcium oxide",
+                        "Ca, O",
+                        "2, 2",
+                        "Ca₂O₂ → simplify",
+                        "CaO"
+                      ],
+                      [
+                        "Magnesium nitride",
+                        "Mg, N",
+                        "2, 3",
+                        "Mg₃N₂",
+                        "Mg₃N₂"
+                      ]
+                    ],
+                    "caption": "Worked formulae using valency"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b016",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "For calcium oxide, crossing over gives Ca₂O₂. You must **simplify** (divide by 2) to get **CaO**. A formula shows the simplest ratio of ions in an ionic compound."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b017",
+                    "type": "heading",
+                    "text": "Polyatomic ions (radicals)"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b018",
+                    "type": "definition",
+                    "term": "Polyatomic ion (radical)",
+                    "definition": "A group of atoms of elements, bonded in an orderly arrangement, that carries an overall charge and behaves as a single unit."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b019",
+                    "type": "table",
+                    "headers": [
+                      "Name",
+                      "Formula",
+                      "Valency"
+                    ],
+                    "rows": [
+                      [
+                        "Ammonium",
+                        "NH₄⁺",
+                        "1"
+                      ],
+                      [
+                        "Hydronium",
+                        "H₃O⁺",
+                        "1"
+                      ],
+                      [
+                        "Nitrate",
+                        "NO₃⁻",
+                        "1"
+                      ],
+                      [
+                        "Hydrogencarbonate (bicarbonate)",
+                        "HCO₃⁻",
+                        "1"
+                      ],
+                      [
+                        "Hydroxide",
+                        "OH⁻",
+                        "1"
+                      ],
+                      [
+                        "Permanganate",
+                        "MnO₄⁻",
+                        "1"
+                      ],
+                      [
+                        "Hydrogensulphate (bisulphate)",
+                        "HSO₄⁻",
+                        "1"
+                      ],
+                      [
+                        "Chromate",
+                        "CrO₄²⁻",
+                        "2"
+                      ],
+                      [
+                        "Dichromate",
+                        "Cr₂O₇²⁻",
+                        "2"
+                      ],
+                      [
+                        "Sulphate",
+                        "SO₄²⁻",
+                        "2"
+                      ],
+                      [
+                        "Carbonate",
+                        "CO₃²⁻",
+                        "2"
+                      ],
+                      [
+                        "Phosphate",
+                        "PO₄³⁻",
+                        "3"
+                      ]
+                    ],
+                    "caption": "Some common polyatomic ions"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b020",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "The valency of a polyatomic ion equals the size of its charge. NO₃⁻ → 1, SO₄²⁻ → 2, PO₄³⁻ → 3."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b021",
+                    "type": "heading",
+                    "text": "Formulae with polyatomic ions"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b022",
+                    "type": "text",
+                    "text": "Use the same cross-over method, treating the whole polyatomic ion as one unit. **When there is more than one polyatomic ion in the formula, put it in brackets.**"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b023",
+                    "type": "table",
+                    "headers": [
+                      "Compound",
+                      "Ions",
+                      "Valencies",
+                      "Formula"
+                    ],
+                    "rows": [
+                      [
+                        "Sodium nitrate",
+                        "Na⁺, NO₃⁻",
+                        "1, 1",
+                        "NaNO₃"
+                      ],
+                      [
+                        "Potassium carbonate",
+                        "K⁺, CO₃²⁻",
+                        "1, 2",
+                        "K₂CO₃"
+                      ],
+                      [
+                        "Magnesium nitrate",
+                        "Mg²⁺, NO₃⁻",
+                        "2, 1",
+                        "Mg(NO₃)₂"
+                      ],
+                      [
+                        "Ammonium phosphate",
+                        "NH₄⁺, PO₄³⁻",
+                        "1, 3",
+                        "(NH₄)₃PO₄"
+                      ]
+                    ],
+                    "caption": "Formulae containing polyatomic ions"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b024",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Writing MgNO₃₂ instead of Mg(NO₃)₂ changes the meaning completely. The brackets show that there are **two whole nitrate groups**. Without brackets, it looks like 32 oxygen atoms!"
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b025",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Write formulae for: (a) lithium fluoride, (b) aluminium oxide, (c) ammonium chloride, (d) calcium hydroxide, (e) calcium phosphate, (f) aluminium nitrate.",
+                    "answer": "(a) LiF (b) Al₂O₃ (c) NH₄Cl (d) Ca(OH)₂ (e) Ca₃(PO₄)₂ (f) Al(NO₃)₃",
+                    "reveal": true,
+                    "explanation": "(b) Al 3, O 2 → Al₂O₃. (d) Ca 2, OH 1 → Ca(OH)₂. (e) Ca 2, PO₄ 3 → Ca₃(PO₄)₂. (f) Al 3, NO₃ 1 → Al(NO₃)₃."
+                  },
+                  {
+                    "block_id": "sci_g10_c03_f_t07_b026",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Assignment 3.4: Choose one metal, one non-metal or one metalloid. Make a poster about it: its position in the periodic table, electronic configuration, properties and uses.",
+                    "answer": "Example for silicon: Period 3, Group IV, configuration 2, 8, 4; a metalloid; second most abundant element in the Earth's crust; used in transistors, diodes, solar cells and computer chips.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Matter occupies space and has mass; it is classified by state and by composition (elements, compounds, mixtures).",
+                "Atoms contain protons (+) and neutrons (0) in a tiny nucleus, and electrons (−) moving in shells (energy levels) K, L, M, N holding at most 2, 8, 18, 32 electrons.",
+                "Atomic number Z = number of protons; mass number A = protons + neutrons; neutrons = A − Z; written as ᴬ_Z X.",
+                "Electronic configuration fills shells from the nucleus outwards; the outermost shell holds at most 8 (so K is 2, 8, 8, 1).",
+                "In the modern periodic table, period = number of occupied shells; group = number of outer (valence) electrons.",
+                "Isotopes have the same atomic number but different mass numbers (H: protium, deuterium, tritium; Cl: ³⁵Cl 75%, ³⁷Cl 25%).",
+                "First ionisation energy and electronegativity increase across a period and decrease down a group; fluorine is the most electronegative.",
+                "Metals are lustrous, malleable, ductile conductors forming cations and basic oxides; non-metals form anions and acidic oxides; metalloids are in between.",
+                "Across Period 3, oxides change from basic (Na₂O) through amphoteric (Al₂O₃) to acidic (Cl₂O₇).",
+                "Formulae are written by crossing over valencies and simplifying; polyatomic ions are put in brackets when more than one is present."
+              ],
+              "key_formulae": [
+                "mass number = protons + neutrons",
+                "neutrons = A − Z",
+                "maximum electrons in shell n = 2n²"
+              ],
+              "essential_exam_points": [
+                "The outermost shell holds a maximum of 8 electrons: K = 2, 8, 8, 1; Ca = 2, 8, 8, 2.",
+                "Helium is in Group VIII/0 although it has 2 outer electrons.",
+                "Na(g) → Na⁺(g) + e represents the first ionisation of sodium; values are in kJ mol⁻¹."
+              ],
+              "learning_checklist": [
+                "I can describe the nuclear and planetary models of the atom.",
+                "I can find the numbers of protons, neutrons and electrons from ᴬ_Z X.",
+                "I can write electronic configurations for Z = 1–20 and find the period and group.",
+                "I can define isotopes and give examples.",
+                "I can describe and explain the trends in first ionisation energy and electronegativity.",
+                "I can list properties and uses of sodium, magnesium, nitrogen, sulphur, carbon, silicon and boron.",
+                "I can write formulae of compounds, including those with polyatomic ions."
               ]
             }
           }

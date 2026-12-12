@@ -105,3 +105,35 @@ def burner(s, cx, ybase, flame=True):
     if flame:
         s.path(f"M{cx},{ybase-92} C{cx+16},{ybase-70} {cx+12},{ybase-50} {cx},{ybase-46} C{cx-12},{ybase-50} {cx-16},{ybase-70} {cx},{ybase-92} Z", fill="#fdba74", stroke=ORANGE, sw=1.5)
         s.path(f"M{cx},{ybase-74} C{cx+7},{ybase-62} {cx+5},{ybase-52} {cx},{ybase-49} C{cx-5},{ybase-52} {cx-7},{ybase-62} {cx},{ybase-74} Z", fill="#93c5fd", stroke="none")
+
+
+def graph(s, ox, oy, w, h, xmax, ymax, xstep, ystep, xlabel, ylabel, grid=True, xfmt=str, yfmt=str):
+    """Draw axes with origin (ox,oy) in pixels; returns a function mapping data (x,y) -> pixels."""
+    P = lambda x, y: (ox + x / xmax * w, oy - y / ymax * h)
+    if grid:
+        x = xstep
+        while x <= xmax + 1e-9:
+            s.line(P(x, 0)[0], oy, P(x, 0)[0], oy - h, stroke="#e5e7eb", sw=1); x += xstep
+        y = ystep
+        while y <= ymax + 1e-9:
+            s.line(ox, P(0, y)[1], ox + w, P(0, y)[1], stroke="#e5e7eb", sw=1); y += ystep
+    s.line(ox, oy, ox + w + 15, oy, arrow=True); s.line(ox, oy, ox, oy - h - 15, arrow=True)
+    x = 0
+    while x <= xmax + 1e-9:
+        px = P(x, 0)[0]; s.line(px, oy, px, oy + 5, sw=1); s.text(px, oy + 19, xfmt(round(x, 3)), 12); x += xstep
+    y = ystep
+    while y <= ymax + 1e-9:
+        py = P(0, y)[1]; s.line(ox - 5, py, ox, py, sw=1); s.text(ox - 9, py + 4, yfmt(round(y, 3)), 12, anchor="end"); y += ystep
+    s.text(ox + w, oy + 38, xlabel, 13, anchor="end")
+    s.text(ox - 5, oy - h - 24, ylabel, 13, anchor="start")
+    return P
+
+
+def plot(s, P, pts, color=RED, sw=2.5, dots=False, fill=None, base=0):
+    pp = [P(x, y) for x, y in pts]
+    if fill:
+        poly = [P(pts[0][0], base)] + pp + [P(pts[-1][0], base)]
+        s.add('<polygon points="%s" fill="%s" stroke="none"/>' % (" ".join(f"{x:.1f},{y:.1f}" for x, y in poly), fill))
+    s.add('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (" ".join(f"{x:.1f},{y:.1f}" for x, y in pp), color, sw))
+    if dots:
+        for x, y in pp: s.circle(x, y, 3.5, fill=color, stroke=color, sw=1)
