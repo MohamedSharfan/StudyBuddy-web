@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 17,
+      "chapter_count": 18,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -22946,6 +22946,1036 @@
                 "I can describe Activities 17.1–17.4 and explain their results.",
                 "I can draw and interpret a rate graph.",
                 "I can give daily-life and industrial uses of the factors affecting rate."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c18",
+          "chapter_number": 18,
+          "display_order": 18,
+          "chapter_name": "Work, energy and power",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c18_t01",
+              "topic_number": "18.1",
+              "display_order": 1,
+              "title": "Work"
+            },
+            {
+              "topic_id": "sci_g10_c18_t02",
+              "topic_number": "18.2",
+              "display_order": 2,
+              "title": "Energy"
+            },
+            {
+              "topic_id": "sci_g10_c18_t03",
+              "topic_number": "18.3",
+              "display_order": 3,
+              "title": "Power"
+            }
+          ],
+          "grade": 10,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "What \"work\" means in science and how to calculate it with W = F × d",
+                "What energy is, and the two forms of mechanical energy: kinetic energy and potential energy",
+                "How to calculate kinetic energy (½mv²) and gravitational potential energy (mgh)",
+                "How kinetic energy and potential energy change into each other (bicycle on a hill, a swing)",
+                "How potential energy is used in daily life",
+                "What power is and how to calculate it in watts"
+              ],
+              "why_it_matters": "Lifting a school bag, pumping water to a tank, a hydroelectric power station and the motor of an electric fan all involve work, energy and power. These three ideas let us compare machines and measure how much energy a task needs.",
+              "after_this_chapter": "After this chapter you will be able to calculate work, kinetic energy, potential energy and power, explain energy changes in moving objects, and solve the textbook exercises."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c18_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas and units you need"
+              },
+              {
+                "block_id": "sci_g10_c18_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Force",
+                    "simple_meaning": "A push or a pull; unit newton (N)",
+                    "example": "Pushing a box with 20 N"
+                  },
+                  {
+                    "term": "Displacement",
+                    "simple_meaning": "Distance moved in a particular direction; unit metre (m)",
+                    "example": "The box moves 2 m forward"
+                  },
+                  {
+                    "term": "Mass (m)",
+                    "simple_meaning": "Amount of matter; unit kilogram (kg)",
+                    "example": "A 5 kg bag of rice"
+                  },
+                  {
+                    "term": "Weight (W)",
+                    "simple_meaning": "Force of gravity on a mass: W = m × g",
+                    "example": "5 kg × 10 m s⁻² = 50 N"
+                  },
+                  {
+                    "term": "Gravitational acceleration (g)",
+                    "simple_meaning": "Taken as 10 m s⁻² in this book",
+                    "example": "g = 10 m s⁻²"
+                  },
+                  {
+                    "term": "Velocity (v)",
+                    "simple_meaning": "Speed in a given direction; unit m s⁻¹",
+                    "example": "A dog running at 2 m s⁻¹"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g10_c18_f_t00_b003",
+                "type": "table",
+                "headers": [
+                  "Change",
+                  "How",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "grams → kilograms",
+                    "Divide by 1000",
+                    "500 g = 0.5 kg; 200 g = 0.2 kg"
+                  ],
+                  [
+                    "centimetres → metres",
+                    "Divide by 100",
+                    "80 cm = 0.8 m"
+                  ],
+                  [
+                    "minutes → seconds",
+                    "Multiply by 60",
+                    "1 min = 60 s"
+                  ]
+                ],
+                "caption": "Unit conversions you will need"
+              },
+              {
+                "block_id": "sci_g10_c18_f_t00_b004",
+                "type": "callout",
+                "callout_type": "common_mistake",
+                "text": "Mass and weight are different. Mass is in **kg**; weight is a force in **N**. To lift an object you must push up with a force equal to its **weight**, so always change mass into weight first: W = mg."
+              },
+              {
+                "block_id": "sci_g10_c18_f_t00_b005",
+                "type": "heading",
+                "text": "Squares and square roots"
+              },
+              {
+                "block_id": "sci_g10_c18_f_t00_b006",
+                "type": "text",
+                "text": "v² means v × v. So 4² = 16 and 2² = 4. If v² = 36, then v = √36 = 6, because 6 × 6 = 36."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c18_t01",
+                "display_order": 1,
+                "title": "Work",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b001",
+                    "type": "heading",
+                    "text": "When is work done?"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b002",
+                    "type": "text",
+                    "text": "You learnt earlier that **work is done when a force changes the position (or the shape) of an object**. If you push hard on a wall and it does not move, no work is done on the wall in the scientific sense."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_work_definition_en",
+                    "caption": "1 N moving an object 1 m does 1 J of work; 2 N does 2 J; 3 N does 3 J."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b004",
+                    "type": "text",
+                    "text": "If a constant force of **1 N** moves an object **1 m** in the direction of the force, the work done is **1 joule (1 J)**. A force of 2 N moving it 1 m does 2 J; a force of 3 N does 3 J."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b005",
+                    "type": "definition",
+                    "term": "Work",
+                    "definition": "Work done by a force = magnitude of the force × distance moved in the direction of the force.",
+                    "simple_explanation": "Work = how hard you push × how far it moves (in the direction of the push)."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b006",
+                    "type": "formula",
+                    "name": "Work",
+                    "expression": "W = F × d",
+                    "symbols": [
+                      {
+                        "symbol": "W",
+                        "meaning": "work done",
+                        "unit": "J (joule)"
+                      },
+                      {
+                        "symbol": "F",
+                        "meaning": "force",
+                        "unit": "N"
+                      },
+                      {
+                        "symbol": "d",
+                        "meaning": "distance moved in the direction of the force",
+                        "unit": "m"
+                      }
+                    ],
+                    "rearrangements": [
+                      "F = W ÷ d",
+                      "d = W ÷ F"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b007",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**1 joule = 1 newton × 1 metre (1 J = 1 N m).** Work has only size, no direction."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b008",
+                    "type": "worked_example",
+                    "title": "Example 1: Pushing an object",
+                    "level": "foundation",
+                    "problem": "A force of 7.5 N moves an object 8 m in the direction of the force. Find the work done.",
+                    "given": [
+                      "F = 7.5 N, d = 8 m"
+                    ],
+                    "required": "W",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "W = F × d",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "W = 7.5 N × 8 m = 60 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "60 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b009",
+                    "type": "worked_example",
+                    "title": "Example 2: Lifting a 40 N weight",
+                    "level": "foundation",
+                    "problem": "An object weighs 40 N. Find the work done in lifting it vertically by 2 m.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Force needed upwards = weight = 40 N",
+                        "explanation": "To lift steadily, you push up with a force equal to the weight."
+                      },
+                      {
+                        "step": 2,
+                        "working": "W = 40 N × 2 m = 80 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "80 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b010",
+                    "type": "worked_example",
+                    "title": "Example 3: Lifting a 5 kg mass",
+                    "level": "foundation",
+                    "problem": "An object has a mass of 5 kg. Find the work done in lifting it by 3 m. (g = 10 m s⁻²)",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Weight = mg = 5 kg × 10 m s⁻² = 50 N",
+                        "explanation": "Change mass into weight first."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Force needed = 50 N; height = 3 m",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "W = 50 N × 3 m = 150 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "150 J",
+                    "common_mistake": "Writing W = 5 × 3 = 15 J. The mass (kg) is not a force; you must multiply by g."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b011",
+                    "type": "worked_example",
+                    "title": "Exercise 18.1: Fill in the blanks",
+                    "level": "foundation",
+                    "problem": "Complete the table: (a) F = 20 N, d = 2 m, W = ? (b) F = ?, d = 80 cm, W = 24 J (c) F = 15 N, d = ?, W = 22.5 J (d) F = 0.75 N, d = 8 m, W = ?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) W = 20 × 2 = 40 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 80 cm = 0.8 m; F = W ÷ d = 24 ÷ 0.8 = 30 N",
+                        "explanation": "Change cm to m first."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) d = W ÷ F = 22.5 ÷ 15 = 1.5 m",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) W = 0.75 × 8 = 6 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 40 J (b) 30 N (c) 1.5 m (d) 6 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t01_b012",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "A student holds a heavy bag still for 5 minutes and feels tired. Is any work done on the bag?",
+                    "answer": "No. The bag does not move, so the distance is zero and W = F × 0 = 0. The student's muscles use energy (and feel tired), but no work is done on the bag in the scientific sense.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c18_t02",
+                "display_order": 2,
+                "title": "Energy",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b001",
+                    "type": "heading",
+                    "text": "Energy is the ability to do work"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b002",
+                    "type": "definition",
+                    "term": "Energy",
+                    "definition": "The ability to do work.",
+                    "simple_explanation": "Something has energy if it can make something else move or change."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b003",
+                    "type": "text",
+                    "text": "Energy is measured in the same unit as work: the **joule (J)**. When work is done, energy is transferred. If there is no energy loss, the work done equals the energy used."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b004",
+                    "type": "bullets",
+                    "items": [
+                      "Heat energy",
+                      "Electrical energy",
+                      "Magnetic energy",
+                      "Mechanical energy",
+                      "Light energy",
+                      "Sound energy"
+                    ],
+                    "title": "Some forms of energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b005",
+                    "type": "text",
+                    "text": "In this chapter we study **mechanical energy**, which has two forms: **kinetic energy** and **potential energy**."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b006",
+                    "type": "heading",
+                    "text": "Kinetic energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b007",
+                    "type": "definition",
+                    "term": "Kinetic energy",
+                    "definition": "The energy an object has because of its motion.",
+                    "simple_explanation": "Moving things have kinetic energy. Anything that is not moving has none."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b008",
+                    "type": "experiment",
+                    "title": "Investigation: Pushing a trolley (Fig. 18.4)",
+                    "aim": "To find what the kinetic energy of a moving object depends on.",
+                    "materials": [
+                      "A light trolley, objects of different masses (e.g. balls), a smooth horizontal floor, a metre ruler"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Roll object A along the floor so that it hits trolley B. Measure how far the trolley moves before stopping.",
+                      "Roll the same object faster and measure again.",
+                      "Roll objects of different masses at the same speed towards the trolley and compare."
+                    ],
+                    "observations": "The trolley moves further when the object is faster, and further when the object is heavier.",
+                    "conclusion": "Kinetic energy depends on the mass and the velocity of the moving object.",
+                    "explanation": "The moving object transfers part of its kinetic energy to the trolley. More kinetic energy transferred means the trolley travels further.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c18_ke_trolley_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b009",
+                    "type": "formula",
+                    "name": "Kinetic energy",
+                    "expression": "Eₖ = ½ m v²",
+                    "symbols": [
+                      {
+                        "symbol": "Eₖ",
+                        "meaning": "kinetic energy",
+                        "unit": "J"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "v",
+                        "meaning": "velocity",
+                        "unit": "m s⁻¹"
+                      }
+                    ],
+                    "rearrangements": [
+                      "v² = 2Eₖ ÷ m"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b010",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Only the **velocity** is squared, not the mass. Work it out in this order: **square v first**, then multiply by m, then halve."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b011",
+                    "type": "worked_example",
+                    "title": "Example 1: Kinetic energy of a 6 kg object",
+                    "level": "foundation",
+                    "problem": "An object of mass 6 kg moves at 4 m s⁻¹. Find its kinetic energy.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Eₖ = ½ m v²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "v² = 4 × 4 = 16",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Eₖ = ½ × 6 × 16 = 3 × 16 = 48 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "48 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b012",
+                    "type": "worked_example",
+                    "title": "Example 2: Kinetic energy of a 4 kg object",
+                    "level": "foundation",
+                    "problem": "An object of mass 4 kg moves at 2 m s⁻¹. Find its kinetic energy.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Eₖ = ½ × 4 × 2² = ½ × 4 × 4 = 8 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "8 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b013",
+                    "type": "worked_example",
+                    "title": "Exercise 18.2: Finding the velocity",
+                    "level": "intermediate",
+                    "problem": "(1) A dog of mass 10 kg has 20 J of kinetic energy. Find its velocity. (2) An object of mass 500 g has 9 J of kinetic energy. Find its velocity.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) 20 = ½ × 10 × v² → 20 = 5 × v²",
+                        "explanation": "Substitute into Eₖ = ½mv²."
+                      },
+                      {
+                        "step": 2,
+                        "working": "v² = 20 ÷ 5 = 4 → v = √4 = 2 m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(2) m = 500 g = 0.5 kg",
+                        "explanation": "Change grams to kilograms."
+                      },
+                      {
+                        "step": 4,
+                        "working": "9 = ½ × 0.5 × v² → 9 = 0.25 × v² → v² = 9 ÷ 0.25 = 36 → v = 6 m s⁻¹",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(1) 2 m s⁻¹ (2) 6 m s⁻¹",
+                    "common_mistake": "Forgetting the square root at the end: v² = 36 does not mean v = 36."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b014",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Because velocity is squared, doubling the speed makes the kinetic energy **four times** larger. This is why a car crash at 80 km/h is far more dangerous than one at 40 km/h."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b015",
+                    "type": "heading",
+                    "text": "Potential energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b016",
+                    "type": "definition",
+                    "term": "Potential energy",
+                    "definition": "The energy stored in an object because of its position or because of a change in its shape.",
+                    "simple_explanation": "Stored energy, ready to be used later."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b017",
+                    "type": "text",
+                    "text": "When we lift an object, we do work against gravity. This work is stored in the object as **gravitational potential energy**."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b018",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_pe_lifting_en",
+                    "caption": "Lifting a 3 kg mass by 2 m stores 60 J."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b019",
+                    "type": "worked_example",
+                    "title": "Lifting a 3 kg mass by 2 m (Fig. 18.5)",
+                    "level": "foundation",
+                    "problem": "How much energy is needed to lift a 3 kg mass by 2 m?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Weight = 3 kg × 10 m s⁻² = 30 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Work done = 30 N × 2 m = 60 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "This 60 J is stored in the object as potential energy",
+                        "explanation": "Work done = mass × g × height lifted."
+                      }
+                    ],
+                    "final_answer": "Potential energy = 60 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b020",
+                    "type": "formula",
+                    "name": "Gravitational potential energy",
+                    "expression": "Eₚ = m g h",
+                    "symbols": [
+                      {
+                        "symbol": "Eₚ",
+                        "meaning": "gravitational potential energy",
+                        "unit": "J"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "g",
+                        "meaning": "gravitational acceleration (10 m s⁻²)",
+                        "unit": "m s⁻²"
+                      },
+                      {
+                        "symbol": "h",
+                        "meaning": "vertical height",
+                        "unit": "m"
+                      }
+                    ],
+                    "rearrangements": [
+                      "h = Eₚ ÷ (mg)",
+                      "m = Eₚ ÷ (gh)"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b021",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Three things decide gravitational potential energy: **mass (m)**, **gravitational acceleration (g)** and **height (h)**."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b022",
+                    "type": "experiment",
+                    "title": "Activity 18.1: Dropping a weight from different heights",
+                    "aim": "To show that potential energy increases with height.",
+                    "materials": [
+                      "Clay spread on the floor about 3 cm thick, a fairly heavy weight, a metre ruler"
+                    ],
+                    "safety": [
+                      "Keep feet and hands away from where the weight lands."
+                    ],
+                    "steps": [
+                      "Release the weight from about 0.5 m above the clay and look at the dent it makes.",
+                      "Release it from greater heights, making sure the same part of the weight hits the clay each time.",
+                      "Compare the depth of the dents."
+                    ],
+                    "observations": "The dent gets deeper as the release height increases.",
+                    "conclusion": "The higher the object is, the more potential energy it has.",
+                    "explanation": "The falling weight gives its energy to the clay to make the dent. A deeper dent means more energy, which came from more stored potential energy.",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Use the same weight and the same part of the weight each time, so that only the height changes."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b023",
+                    "type": "experiment",
+                    "title": "Activity 18.2: Dropping bottles of different mass",
+                    "aim": "To show that potential energy increases with mass.",
+                    "materials": [
+                      "A plastic bottle, sand, clay surface, metre ruler"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fill about a quarter of the bottle with sand and drop it from about 1 m onto the clay. Note the dent.",
+                      "Fill the bottle half full and drop it from the same height.",
+                      "Fill it completely and drop it from the same height."
+                    ],
+                    "observations": "The dent gets deeper as the mass of the bottle increases.",
+                    "conclusion": "The potential energy of an object increases as its mass increases.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Keep the height the same each time; only the mass should change."
+                    ],
+                    "image_ref": "img_g10_c18_clay_drop_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b024",
+                    "type": "heading",
+                    "text": "Elastic potential energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b025",
+                    "type": "text",
+                    "text": "When a rubber band or spring is stretched (or squeezed), its shape changes. The work done by the stretching force is stored in it as **elastic potential energy**. When it is released, this energy can make things move, for example a catapult throwing a stone."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b026",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_elastic_pe_en",
+                    "caption": "Work done stretching a spring is stored as elastic potential energy."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b027",
+                    "type": "worked_example",
+                    "title": "Example 1: Potential energy of a 7.5 kg object",
+                    "level": "foundation",
+                    "problem": "Find the gravitational potential energy of a 7.5 kg object at a height of 4 m.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Eₚ = mgh = 7.5 × 10 × 4 = 300 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "300 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b028",
+                    "type": "worked_example",
+                    "title": "Example 2: A fruit on a tree",
+                    "level": "foundation",
+                    "problem": "A fruit of mass 200 g hangs 4 m above the ground. Find its gravitational potential energy.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "m = 200 g = 200 ÷ 1000 kg = 0.2 kg",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Eₚ = 0.2 × 10 × 4 = 8 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "8 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b029",
+                    "type": "heading",
+                    "text": "Kinetic energy and potential energy change into each other"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b030",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_bicycle_hill_en",
+                    "caption": "A bicycle rolling up and down a hill without pedalling."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b031",
+                    "type": "text",
+                    "text": "A cyclist moving fast on a flat road reaches a hill and stops pedalling.\n- **Going up:** the bicycle slows down, so its kinetic energy decreases. It gets higher, so its potential energy increases. **KE → PE.**\n- **At the top:** speed (and kinetic energy) is smallest; potential energy is largest.\n- **Going down:** the bicycle speeds up. Potential energy decreases and kinetic energy increases. **PE → KE.**"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b032",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_swing_en",
+                    "caption": "Energy changes in a swing."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b033",
+                    "type": "table",
+                    "headers": [
+                      "Position",
+                      "Speed",
+                      "Kinetic energy",
+                      "Potential energy"
+                    ],
+                    "rows": [
+                      [
+                        "Lowest point A",
+                        "Greatest",
+                        "Maximum",
+                        "Minimum"
+                      ],
+                      [
+                        "Moving from A to B",
+                        "Decreasing",
+                        "Decreasing",
+                        "Increasing"
+                      ],
+                      [
+                        "Highest point B",
+                        "Zero (stops for an instant)",
+                        "Zero",
+                        "Maximum"
+                      ],
+                      [
+                        "Moving from B back to A",
+                        "Increasing",
+                        "Increasing",
+                        "Decreasing"
+                      ]
+                    ],
+                    "caption": "Energy in a swing (Fig. 18.9)"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b034",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "When an object moves upwards under gravity, it loses kinetic energy, and this lost kinetic energy becomes potential energy. When it falls, potential energy turns back into kinetic energy."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b035",
+                    "type": "heading",
+                    "text": "Uses of potential energy in daily life"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b036",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_pe_uses_en",
+                    "caption": "Hydroelectric power, a pile driver and a sledgehammer all use potential energy."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b037",
+                    "type": "table",
+                    "headers": [
+                      "Example",
+                      "How it works"
+                    ],
+                    "rows": [
+                      [
+                        "Hydroelectric power",
+                        "Water stored in a high reservoir has potential energy. As it falls, this becomes kinetic energy, which turns a turbine to generate electricity."
+                      ],
+                      [
+                        "Pile and tower (pile driver)",
+                        "A heavy pile is lifted by a crane and released. It falls onto loose soil at a building site and presses it firmly before the foundation is laid."
+                      ],
+                      [
+                        "Sledgehammer",
+                        "The lifted hammer has potential energy, which becomes kinetic energy as it falls. It hits an iron wedge in a log, and the wedge splits the wood. The same idea is used to break stones."
+                      ]
+                    ],
+                    "caption": "Using potential energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t02_b038",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Sri Lanka's hydroelectric power stations (such as those of the Mahaweli scheme) use the potential energy of water stored in high reservoirs."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c18_t03",
+                "display_order": 3,
+                "title": "Power",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b001",
+                    "type": "heading",
+                    "text": "How fast is work done?"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b002",
+                    "type": "text",
+                    "text": "Two people may lift the same bag to the same shelf. They do the same work, but the one who does it faster is more **powerful**."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b003",
+                    "type": "definition",
+                    "term": "Power",
+                    "definition": "The amount of work done in unit time; the rate of doing work.",
+                    "simple_explanation": "Power tells you how quickly work is done (or energy is transferred)."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b004",
+                    "type": "formula",
+                    "name": "Power",
+                    "expression": "P = W ÷ t",
+                    "symbols": [
+                      {
+                        "symbol": "P",
+                        "meaning": "power",
+                        "unit": "W (watt) = J s⁻¹"
+                      },
+                      {
+                        "symbol": "W",
+                        "meaning": "work done",
+                        "unit": "J"
+                      },
+                      {
+                        "symbol": "t",
+                        "meaning": "time taken",
+                        "unit": "s"
+                      }
+                    ],
+                    "rearrangements": [
+                      "W = P × t",
+                      "t = W ÷ P"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b005",
+                    "type": "text",
+                    "text": "If 600 J of work is done in 10 s, power = 600 J ÷ 10 s = 60 J s⁻¹. One joule per second is called one **watt**: **1 W = 1 J s⁻¹**. So the power is 60 W."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b006",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "The letter W is used for two things: **W for work** (in the formula) and **W for watt** (the unit). Read carefully: \"P = W ÷ t\" means power = work ÷ time, and the answer is in watts (W)."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_power_example_en",
+                    "caption": "Lifting 5 kg by 8 m in 10 s: power 40 W."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b008",
+                    "type": "worked_example",
+                    "title": "Example 1: Lifting a 5 kg mass",
+                    "level": "foundation",
+                    "problem": "A 5 kg mass is lifted to a height of 8 m in 10 s. Find the power.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Weight = 5 × 10 = 50 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Work done = 50 N × 8 m = 400 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Power = 400 J ÷ 10 s = 40 W",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "40 W"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b009",
+                    "type": "worked_example",
+                    "title": "Example 2: A 100 W machine",
+                    "level": "foundation",
+                    "problem": "How much work does a machine with a power output of 100 W do in one minute?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Time = 1 minute = 60 s",
+                        "explanation": "Always change time into seconds."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Work = power × time = 100 J s⁻¹ × 60 s = 6000 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "6000 J",
+                    "common_mistake": "Using t = 1 (minute). Power in watts needs time in seconds. (The printed book's working says \"during 10 s\" here, but its calculation correctly uses 60 s.)"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b010",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Electrical appliances are labelled with their power: a 60 W bulb transfers 60 J of energy every second; a 1000 W (1 kW) electric iron transfers 1000 J every second."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b011",
+                    "type": "heading",
+                    "text": "Miscellaneous exercises"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b012",
+                    "type": "worked_example",
+                    "title": "Exercise 1: Lifting a bag",
+                    "level": "foundation",
+                    "problem": "(i) A child lifts a 4 kg bag to a height of 1.5 m. Find the work done (g = 10 m s⁻²). (ii) If this took 3 s, find the power.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) Weight = 4 × 10 = 40 N; W = 40 × 1.5 = 60 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) P = 60 J ÷ 3 s = 20 W",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(i) 60 J (ii) 20 W"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b013",
+                    "type": "worked_example",
+                    "title": "Exercise 2: A ball thrown upwards",
+                    "level": "intermediate",
+                    "problem": "An 800 g object is thrown vertically upwards at 20 m s⁻¹. (i) Find its kinetic energy as it is thrown. (ii) How long does it take to reach its maximum height? (iii) What is the maximum height? (iv) What is its potential energy at the maximum height?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) m = 0.8 kg; Eₖ = ½ × 0.8 × 20² = 0.4 × 400 = 160 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) Gravity reduces the velocity by 10 m s⁻¹ every second. From 20 m s⁻¹ to 0: t = 20 ÷ 10 = 2 s",
+                        "explanation": "You met this idea (v = u − gt) in the chapter on motion."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iii) At the top all 160 J of kinetic energy has become potential energy: mgh = 160 → 0.8 × 10 × h = 160 → h = 160 ÷ 8 = 20 m",
+                        "explanation": "We ignore air resistance."
+                      },
+                      {
+                        "step": 4,
+                        "working": "(iv) Eₚ = mgh = 0.8 × 10 × 20 = 160 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(i) 160 J (ii) 2 s (iii) 20 m (iv) 160 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_f_t03_b014",
+                    "type": "worked_example",
+                    "title": "Exercise 3: Climbing stairs",
+                    "level": "foundation",
+                    "problem": "A child of mass 35 kg climbs stairs to a vertical height of 4 m. (i) How much work is done? (ii) If it takes 1 minute, find the power.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) Weight = 35 × 10 = 350 N; W = 350 × 4 = 1400 J",
+                        "explanation": "Only the vertical height counts."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) P = 1400 J ÷ 60 s ≈ 23.3 W",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(i) 1400 J (ii) about 23.3 W"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Work = force × distance moved in the direction of the force; unit joule (J).",
+                "Energy is the ability to do work; also measured in joules. With no energy loss, work done = energy used.",
+                "Mechanical energy has two forms: kinetic energy (motion) and potential energy (position or shape).",
+                "Eₖ = ½mv² depends on mass and velocity; Eₚ = mgh depends on mass, g and height.",
+                "Stretching a spring or rubber band stores elastic potential energy.",
+                "Going up, KE changes to PE; coming down, PE changes to KE (bicycle on a hill, swing).",
+                "Power = work ÷ time; unit watt (W), 1 W = 1 J s⁻¹."
+              ],
+              "key_formulae": [
+                "W = F × d",
+                "Eₖ = ½ m v²",
+                "Eₚ = m g h",
+                "P = W ÷ t"
+              ],
+              "essential_exam_points": [
+                "Change g → kg, cm → m and minutes → s before substituting.",
+                "For lifting problems, use the weight (mg) as the force.",
+                "In Eₖ = ½mv², square only the velocity; when finding v, remember the square root."
+              ],
+              "learning_checklist": [
+                "I can calculate work, kinetic energy, potential energy and power.",
+                "I can describe Activities 18.1 and 18.2 and the trolley investigation.",
+                "I can explain energy changes on a hill and in a swing.",
+                "I can give daily-life uses of potential energy."
               ]
             }
           }

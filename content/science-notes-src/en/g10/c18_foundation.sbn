@@ -1,0 +1,347 @@
+@intro
+learn: What "work" means in science and how to calculate it with W = F × d
+learn: What energy is, and the two forms of mechanical energy: kinetic energy and potential energy
+learn: How to calculate kinetic energy (½mv²) and gravitational potential energy (mgh)
+learn: How kinetic energy and potential energy change into each other (bicycle on a hill, a swing)
+learn: How potential energy is used in daily life
+learn: What power is and how to calculate it in watts
+why: Lifting a school bag, pumping water to a tank, a hydroelectric power station and the motor of an electric fan all involve work, energy and power. These three ideas let us compare machines and measure how much energy a task needs.
+after: After this chapter you will be able to calculate work, kinetic energy, potential energy and power, explain energy changes in moving objects, and solve the textbook exercises.
+
+@before
+::h Ideas and units you need
+
+::vocab
+Force | A push or a pull; unit newton (N) | Pushing a box with 20 N
+Displacement | Distance moved in a particular direction; unit metre (m) | The box moves 2 m forward
+Mass (m) | Amount of matter; unit kilogram (kg) | A 5 kg bag of rice
+Weight (W) | Force of gravity on a mass: W = m × g | 5 kg × 10 m s⁻² = 50 N
+Gravitational acceleration (g) | Taken as 10 m s⁻² in this book | g = 10 m s⁻²
+Velocity (v) | Speed in a given direction; unit m s⁻¹ | A dog running at 2 m s⁻¹
+
+::table Unit conversions you will need
+Change | How | Example
+grams → kilograms | Divide by 1000 | 500 g = 0.5 kg; 200 g = 0.2 kg
+centimetres → metres | Divide by 100 | 80 cm = 0.8 m
+minutes → seconds | Multiply by 60 | 1 min = 60 s
+
+::callout common_mistake
+Mass and weight are different. Mass is in **kg**; weight is a force in **N**. To lift an object you must push up with a force equal to its **weight**, so always change mass into weight first: W = mg.
+
+::h Squares and square roots
+
+v² means v × v. So 4² = 16 and 2² = 4. If v² = 36, then v = √36 = 6, because 6 × 6 = 36.
+
+@topic 1 Work
+::h When is work done?
+
+You learnt earlier that **work is done when a force changes the position (or the shape) of an object**. If you push hard on a wall and it does not move, no work is done on the wall in the scientific sense.
+
+::img img_g10_c18_work_definition_en | 1 N moving an object 1 m does 1 J of work; 2 N does 2 J; 3 N does 3 J.
+
+If a constant force of **1 N** moves an object **1 m** in the direction of the force, the work done is **1 joule (1 J)**. A force of 2 N moving it 1 m does 2 J; a force of 3 N does 3 J.
+
+::def Work
+Work done by a force = magnitude of the force × distance moved in the direction of the force.
+simple: Work = how hard you push × how far it moves (in the direction of the push).
+
+::formula Work
+expr: W = F × d
+sym: W | work done | J (joule)
+sym: F | force | N
+sym: d | distance moved in the direction of the force | m
+rearr: F = W ÷ d
+rearr: d = W ÷ F
+
+::callout remember_this
+**1 joule = 1 newton × 1 metre (1 J = 1 N m).** Work has only size, no direction.
+
+::example Example 1: Pushing an object | foundation
+problem: A force of 7.5 N moves an object 8 m in the direction of the force. Find the work done.
+given: F = 7.5 N, d = 8 m
+find: W
+step: W = F × d ||
+step: W = 7.5 N × 8 m = 60 J ||
+answer: 60 J
+
+::example Example 2: Lifting a 40 N weight | foundation
+problem: An object weighs 40 N. Find the work done in lifting it vertically by 2 m.
+step: Force needed upwards = weight = 40 N || To lift steadily, you push up with a force equal to the weight.
+step: W = 40 N × 2 m = 80 J ||
+answer: 80 J
+
+::example Example 3: Lifting a 5 kg mass | foundation
+problem: An object has a mass of 5 kg. Find the work done in lifting it by 3 m. (g = 10 m s⁻²)
+step: Weight = mg = 5 kg × 10 m s⁻² = 50 N || Change mass into weight first.
+step: Force needed = 50 N; height = 3 m ||
+step: W = 50 N × 3 m = 150 J ||
+answer: 150 J
+mistake: Writing W = 5 × 3 = 15 J. The mass (kg) is not a force; you must multiply by g.
+
+::example Exercise 18.1: Fill in the blanks | foundation
+problem: Complete the table: (a) F = 20 N, d = 2 m, W = ? (b) F = ?, d = 80 cm, W = 24 J (c) F = 15 N, d = ?, W = 22.5 J (d) F = 0.75 N, d = 8 m, W = ?
+step: (a) W = 20 × 2 = 40 J ||
+step: (b) 80 cm = 0.8 m; F = W ÷ d = 24 ÷ 0.8 = 30 N || Change cm to m first.
+step: (c) d = W ÷ F = 22.5 ÷ 15 = 1.5 m ||
+step: (d) W = 0.75 × 8 = 6 J ||
+answer: (a) 40 J (b) 30 N (c) 1.5 m (d) 6 J
+
+::callout think_about_it
+q: A student holds a heavy bag still for 5 minutes and feels tired. Is any work done on the bag?
+a: No. The bag does not move, so the distance is zero and W = F × 0 = 0. The student's muscles use energy (and feel tired), but no work is done on the bag in the scientific sense.
+
+@topic 2 Energy
+::h Energy is the ability to do work
+
+::def Energy
+The ability to do work.
+simple: Something has energy if it can make something else move or change.
+
+Energy is measured in the same unit as work: the **joule (J)**. When work is done, energy is transferred. If there is no energy loss, the work done equals the energy used.
+
+::bullets Some forms of energy
+- Heat energy
+- Electrical energy
+- Magnetic energy
+- Mechanical energy
+- Light energy
+- Sound energy
+
+In this chapter we study **mechanical energy**, which has two forms: **kinetic energy** and **potential energy**.
+
+::h Kinetic energy
+
+::def Kinetic energy
+The energy an object has because of its motion.
+simple: Moving things have kinetic energy. Anything that is not moving has none.
+
+::exp Investigation: Pushing a trolley (Fig. 18.4)
+aim: To find what the kinetic energy of a moving object depends on.
+need: A light trolley, objects of different masses (e.g. balls), a smooth horizontal floor, a metre ruler
+step: Roll object A along the floor so that it hits trolley B. Measure how far the trolley moves before stopping.
+step: Roll the same object faster and measure again.
+step: Roll objects of different masses at the same speed towards the trolley and compare.
+obs: The trolley moves further when the object is faster, and further when the object is heavier.
+concl: Kinetic energy depends on the mass and the velocity of the moving object.
+why: The moving object transfers part of its kinetic energy to the trolley. More kinetic energy transferred means the trolley travels further.
+img: img_g10_c18_ke_trolley_en
+
+::formula Kinetic energy
+expr: Eₖ = ½ m v²
+sym: Eₖ | kinetic energy | J
+sym: m | mass | kg
+sym: v | velocity | m s⁻¹
+rearr: v² = 2Eₖ ÷ m
+
+::callout remember_this
+Only the **velocity** is squared, not the mass. Work it out in this order: **square v first**, then multiply by m, then halve.
+
+::example Example 1: Kinetic energy of a 6 kg object | foundation
+problem: An object of mass 6 kg moves at 4 m s⁻¹. Find its kinetic energy.
+step: Eₖ = ½ m v² ||
+step: v² = 4 × 4 = 16 ||
+step: Eₖ = ½ × 6 × 16 = 3 × 16 = 48 J ||
+answer: 48 J
+
+::example Example 2: Kinetic energy of a 4 kg object | foundation
+problem: An object of mass 4 kg moves at 2 m s⁻¹. Find its kinetic energy.
+step: Eₖ = ½ × 4 × 2² = ½ × 4 × 4 = 8 J ||
+answer: 8 J
+
+::example Exercise 18.2: Finding the velocity | intermediate
+problem: (1) A dog of mass 10 kg has 20 J of kinetic energy. Find its velocity. (2) An object of mass 500 g has 9 J of kinetic energy. Find its velocity.
+step: (1) 20 = ½ × 10 × v² → 20 = 5 × v² || Substitute into Eₖ = ½mv².
+step: v² = 20 ÷ 5 = 4 → v = √4 = 2 m s⁻¹ ||
+step: (2) m = 500 g = 0.5 kg || Change grams to kilograms.
+step: 9 = ½ × 0.5 × v² → 9 = 0.25 × v² → v² = 9 ÷ 0.25 = 36 → v = 6 m s⁻¹ ||
+answer: (1) 2 m s⁻¹ (2) 6 m s⁻¹
+mistake: Forgetting the square root at the end: v² = 36 does not mean v = 36.
+
+::callout did_you_know
+Because velocity is squared, doubling the speed makes the kinetic energy **four times** larger. This is why a car crash at 80 km/h is far more dangerous than one at 40 km/h.
+
+::h Potential energy
+
+::def Potential energy
+The energy stored in an object because of its position or because of a change in its shape.
+simple: Stored energy, ready to be used later.
+
+When we lift an object, we do work against gravity. This work is stored in the object as **gravitational potential energy**.
+
+::img img_g10_c18_pe_lifting_en | Lifting a 3 kg mass by 2 m stores 60 J.
+
+::example Lifting a 3 kg mass by 2 m (Fig. 18.5) | foundation
+problem: How much energy is needed to lift a 3 kg mass by 2 m?
+step: Weight = 3 kg × 10 m s⁻² = 30 N ||
+step: Work done = 30 N × 2 m = 60 J ||
+step: This 60 J is stored in the object as potential energy || Work done = mass × g × height lifted.
+answer: Potential energy = 60 J
+
+::formula Gravitational potential energy
+expr: Eₚ = m g h
+sym: Eₚ | gravitational potential energy | J
+sym: m | mass | kg
+sym: g | gravitational acceleration (10 m s⁻²) | m s⁻²
+sym: h | vertical height | m
+rearr: h = Eₚ ÷ (mg)
+rearr: m = Eₚ ÷ (gh)
+
+::callout remember_this
+Three things decide gravitational potential energy: **mass (m)**, **gravitational acceleration (g)** and **height (h)**.
+
+::exp Activity 18.1: Dropping a weight from different heights
+aim: To show that potential energy increases with height.
+need: Clay spread on the floor about 3 cm thick, a fairly heavy weight, a metre ruler
+safety: Keep feet and hands away from where the weight lands.
+step: Release the weight from about 0.5 m above the clay and look at the dent it makes.
+step: Release it from greater heights, making sure the same part of the weight hits the clay each time.
+step: Compare the depth of the dents.
+care: Use the same weight and the same part of the weight each time, so that only the height changes.
+obs: The dent gets deeper as the release height increases.
+concl: The higher the object is, the more potential energy it has.
+why: The falling weight gives its energy to the clay to make the dent. A deeper dent means more energy, which came from more stored potential energy.
+
+::exp Activity 18.2: Dropping bottles of different mass
+aim: To show that potential energy increases with mass.
+need: A plastic bottle, sand, clay surface, metre ruler
+step: Fill about a quarter of the bottle with sand and drop it from about 1 m onto the clay. Note the dent.
+step: Fill the bottle half full and drop it from the same height.
+step: Fill it completely and drop it from the same height.
+care: Keep the height the same each time; only the mass should change.
+obs: The dent gets deeper as the mass of the bottle increases.
+concl: The potential energy of an object increases as its mass increases.
+img: img_g10_c18_clay_drop_en
+
+::h Elastic potential energy
+
+When a rubber band or spring is stretched (or squeezed), its shape changes. The work done by the stretching force is stored in it as **elastic potential energy**. When it is released, this energy can make things move, for example a catapult throwing a stone.
+
+::img img_g10_c18_elastic_pe_en | Work done stretching a spring is stored as elastic potential energy.
+
+::example Example 1: Potential energy of a 7.5 kg object | foundation
+problem: Find the gravitational potential energy of a 7.5 kg object at a height of 4 m.
+step: Eₚ = mgh = 7.5 × 10 × 4 = 300 J ||
+answer: 300 J
+
+::example Example 2: A fruit on a tree | foundation
+problem: A fruit of mass 200 g hangs 4 m above the ground. Find its gravitational potential energy.
+step: m = 200 g = 200 ÷ 1000 kg = 0.2 kg ||
+step: Eₚ = 0.2 × 10 × 4 = 8 J ||
+answer: 8 J
+
+::h Kinetic energy and potential energy change into each other
+
+::img img_g10_c18_bicycle_hill_en | A bicycle rolling up and down a hill without pedalling.
+
+A cyclist moving fast on a flat road reaches a hill and stops pedalling.
+- **Going up:** the bicycle slows down, so its kinetic energy decreases. It gets higher, so its potential energy increases. **KE → PE.**
+- **At the top:** speed (and kinetic energy) is smallest; potential energy is largest.
+- **Going down:** the bicycle speeds up. Potential energy decreases and kinetic energy increases. **PE → KE.**
+
+::img img_g10_c18_swing_en | Energy changes in a swing.
+
+::table Energy in a swing (Fig. 18.9)
+Position | Speed | Kinetic energy | Potential energy
+Lowest point A | Greatest | Maximum | Minimum
+Moving from A to B | Decreasing | Decreasing | Increasing
+Highest point B | Zero (stops for an instant) | Zero | Maximum
+Moving from B back to A | Increasing | Increasing | Decreasing
+
+::callout remember_this
+When an object moves upwards under gravity, it loses kinetic energy, and this lost kinetic energy becomes potential energy. When it falls, potential energy turns back into kinetic energy.
+
+::h Uses of potential energy in daily life
+
+::img img_g10_c18_pe_uses_en | Hydroelectric power, a pile driver and a sledgehammer all use potential energy.
+
+::table Using potential energy
+Example | How it works
+Hydroelectric power | Water stored in a high reservoir has potential energy. As it falls, this becomes kinetic energy, which turns a turbine to generate electricity.
+Pile and tower (pile driver) | A heavy pile is lifted by a crane and released. It falls onto loose soil at a building site and presses it firmly before the foundation is laid.
+Sledgehammer | The lifted hammer has potential energy, which becomes kinetic energy as it falls. It hits an iron wedge in a log, and the wedge splits the wood. The same idea is used to break stones.
+
+::callout science_around_you
+Sri Lanka's hydroelectric power stations (such as those of the Mahaweli scheme) use the potential energy of water stored in high reservoirs.
+
+@topic 3 Power
+::h How fast is work done?
+
+Two people may lift the same bag to the same shelf. They do the same work, but the one who does it faster is more **powerful**.
+
+::def Power
+The amount of work done in unit time; the rate of doing work.
+simple: Power tells you how quickly work is done (or energy is transferred).
+
+::formula Power
+expr: P = W ÷ t
+sym: P | power | W (watt) = J s⁻¹
+sym: W | work done | J
+sym: t | time taken | s
+rearr: W = P × t
+rearr: t = W ÷ P
+
+If 600 J of work is done in 10 s, power = 600 J ÷ 10 s = 60 J s⁻¹. One joule per second is called one **watt**: **1 W = 1 J s⁻¹**. So the power is 60 W.
+
+::callout common_mistake
+The letter W is used for two things: **W for work** (in the formula) and **W for watt** (the unit). Read carefully: "P = W ÷ t" means power = work ÷ time, and the answer is in watts (W).
+
+::img img_g10_c18_power_example_en | Lifting 5 kg by 8 m in 10 s: power 40 W.
+
+::example Example 1: Lifting a 5 kg mass | foundation
+problem: A 5 kg mass is lifted to a height of 8 m in 10 s. Find the power.
+step: Weight = 5 × 10 = 50 N ||
+step: Work done = 50 N × 8 m = 400 J ||
+step: Power = 400 J ÷ 10 s = 40 W ||
+answer: 40 W
+
+::example Example 2: A 100 W machine | foundation
+problem: How much work does a machine with a power output of 100 W do in one minute?
+step: Time = 1 minute = 60 s || Always change time into seconds.
+step: Work = power × time = 100 J s⁻¹ × 60 s = 6000 J ||
+answer: 6000 J
+mistake: Using t = 1 (minute). Power in watts needs time in seconds. (The printed book's working says "during 10 s" here, but its calculation correctly uses 60 s.)
+
+::callout science_around_you
+Electrical appliances are labelled with their power: a 60 W bulb transfers 60 J of energy every second; a 1000 W (1 kW) electric iron transfers 1000 J every second.
+
+::h Miscellaneous exercises
+
+::example Exercise 1: Lifting a bag | foundation
+problem: (i) A child lifts a 4 kg bag to a height of 1.5 m. Find the work done (g = 10 m s⁻²). (ii) If this took 3 s, find the power.
+step: (i) Weight = 4 × 10 = 40 N; W = 40 × 1.5 = 60 J ||
+step: (ii) P = 60 J ÷ 3 s = 20 W ||
+answer: (i) 60 J (ii) 20 W
+
+::example Exercise 2: A ball thrown upwards | intermediate
+problem: An 800 g object is thrown vertically upwards at 20 m s⁻¹. (i) Find its kinetic energy as it is thrown. (ii) How long does it take to reach its maximum height? (iii) What is the maximum height? (iv) What is its potential energy at the maximum height?
+step: (i) m = 0.8 kg; Eₖ = ½ × 0.8 × 20² = 0.4 × 400 = 160 J ||
+step: (ii) Gravity reduces the velocity by 10 m s⁻¹ every second. From 20 m s⁻¹ to 0: t = 20 ÷ 10 = 2 s || You met this idea (v = u − gt) in the chapter on motion.
+step: (iii) At the top all 160 J of kinetic energy has become potential energy: mgh = 160 → 0.8 × 10 × h = 160 → h = 160 ÷ 8 = 20 m || We ignore air resistance.
+step: (iv) Eₚ = mgh = 0.8 × 10 × 20 = 160 J ||
+answer: (i) 160 J (ii) 2 s (iii) 20 m (iv) 160 J
+
+::example Exercise 3: Climbing stairs | foundation
+problem: A child of mass 35 kg climbs stairs to a vertical height of 4 m. (i) How much work is done? (ii) If it takes 1 minute, find the power.
+step: (i) Weight = 35 × 10 = 350 N; W = 350 × 4 = 1400 J || Only the vertical height counts.
+step: (ii) P = 1400 J ÷ 60 s ≈ 23.3 W ||
+answer: (i) 1400 J (ii) about 23.3 W
+
+@summary
+sum: Work = force × distance moved in the direction of the force; unit joule (J).
+sum: Energy is the ability to do work; also measured in joules. With no energy loss, work done = energy used.
+sum: Mechanical energy has two forms: kinetic energy (motion) and potential energy (position or shape).
+sum: Eₖ = ½mv² depends on mass and velocity; Eₚ = mgh depends on mass, g and height.
+sum: Stretching a spring or rubber band stores elastic potential energy.
+sum: Going up, KE changes to PE; coming down, PE changes to KE (bicycle on a hill, swing).
+sum: Power = work ÷ time; unit watt (W), 1 W = 1 J s⁻¹.
+formula: W = F × d
+formula: Eₖ = ½ m v²
+formula: Eₚ = m g h
+formula: P = W ÷ t
+exam: Change g → kg, cm → m and minutes → s before substituting.
+exam: For lifting problems, use the weight (mg) as the force.
+exam: In Eₖ = ½mv², square only the velocity; when finding v, remember the square root.
+check: I can calculate work, kinetic energy, potential energy and power.
+check: I can describe Activities 18.1 and 18.2 and the trolley investigation.
+check: I can explain energy changes on a hill and in a swing.
+check: I can give daily-life uses of potential energy.

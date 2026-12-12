@@ -1,0 +1,234 @@
+@intro
+learn: Define work and the joule, and apply W = Fd with the displacement measured along the force
+learn: Define energy; derive and use Eₖ = ½mv² and Eₚ = mgh
+learn: Apply conservation of mechanical energy to falling, thrown and swinging objects
+learn: Define power and the watt, and solve multi-step problems involving work, energy and time
+why: Engineers size pumps, lifts and motors from power calculations. Safety engineers use the v² dependence of kinetic energy to set speed limits.
+after: You should be able to solve multi-step mechanical energy and power problems and explain the energy transformations in real situations.
+
+@before
+::h Checklist
+
+::table Prerequisites
+Idea | Reminder
+Weight | W = mg, with g = 10 m s⁻²
+Motion under gravity | v = u − gt for upward motion; a body thrown up stops when v = 0
+SI units | kg, m, s; convert g → kg, cm → m, min → s
+Rearranging | If Eₖ = ½mv², then v = √(2Eₖ ÷ m)
+
+@topic 1 Work
+::h Definition
+
+::def Work
+Work done by a constant force = magnitude of the force × distance moved in the direction of the force.
+simple: 1 J is the work done when a 1 N force moves its point of application 1 m along its own direction.
+
+::img img_g10_c18_work_definition_en | W = Fd for F = 1, 2 and 3 N over 1 m.
+
+::formula Work
+expr: W = F d
+sym: W | work | J = N m
+sym: F | constant force | N
+sym: d | displacement along the force | m
+rearr: F = W ÷ d
+rearr: d = W ÷ F
+
+::callout exam_tip
+Only the displacement **along the force** counts. Lifting a load straight up through 3 m or carrying it up a 10 m ramp to the same height requires the same work against gravity (mgh), if friction is ignored. Carrying a load horizontally at constant height does no work against gravity.
+
+::example Textbook examples 1–3 | foundation
+problem: (1) 7.5 N moves an object 8 m. (2) Lift a 40 N weight 2 m. (3) Lift a 5 kg mass 3 m. Find the work done in each case.
+step: (1) 7.5 × 8 = 60 J ||
+step: (2) 40 × 2 = 80 J ||
+step: (3) mg = 50 N; 50 × 3 = 150 J ||
+answer: 60 J, 80 J, 150 J
+
+::table Exercise 18.1
+Force | Displacement | Work | Working
+20 N | 2 m | 40 J | 20 × 2
+30 N | 80 cm | 24 J | 24 ÷ 0.80
+15 N | 1.5 m | 22.5 J | 22.5 ÷ 15
+0.75 N | 8 m | 6 J | 0.75 × 8
+
+::callout think_about_it
+q: A porter carries a 20 kg bag up stairs of vertical height 6 m and then walks 30 m along a level corridor. How much work does he do against gravity on the bag?
+a: Only the vertical part counts: W = mgh = 20 × 10 × 6 = 1200 J. The level walk does no work against gravity.
+
+@topic 2 Energy
+::h Energy and its forms
+
+Energy is the capacity to do work, measured in joules. Forms include heat, electrical, magnetic, mechanical, light and sound energy. **Mechanical energy = kinetic energy + potential energy.** When work is done on an object (with no losses), its energy increases by exactly that amount.
+
+::h Kinetic energy
+
+::exp Trolley investigation (Fig. 18.4)
+aim: To identify the factors on which kinetic energy depends.
+need: Light trolley, balls of different masses, smooth level floor, ruler
+step: Project a ball at the trolley at different speeds, and then balls of different masses at the same speed.
+step: Measure the distance the trolley travels before stopping.
+care: Change only one variable at a time (speed or mass).
+obs: The distance increases with both the speed and the mass of the ball.
+concl: Kinetic energy depends on mass and velocity.
+why: The trolley's stopping distance is a measure of the energy transferred to it, since friction does work against it over that distance.
+img: img_g10_c18_ke_trolley_en
+
+::formula Kinetic energy
+expr: Eₖ = ½ m v²
+sym: m | mass | kg
+sym: v | velocity | m s⁻¹
+sym: Eₖ | kinetic energy | J
+rearr: v = √(2Eₖ ÷ m)
+rearr: m = 2Eₖ ÷ v²
+
+::example Textbook examples and Exercise 18.2 | intermediate
+problem: (a) 6 kg at 4 m s⁻¹ (b) 4 kg at 2 m s⁻¹: find Eₖ. (c) A 10 kg dog has 20 J; find v. (d) A 500 g object has 9 J; find v.
+step: (a) ½ × 6 × 16 = 48 J ||
+step: (b) ½ × 4 × 4 = 8 J ||
+step: (c) v = √(2 × 20 ÷ 10) = √4 = 2 m s⁻¹ ||
+step: (d) v = √(2 × 9 ÷ 0.5) = √36 = 6 m s⁻¹ ||
+answer: 48 J; 8 J; 2 m s⁻¹; 6 m s⁻¹
+
+::example Effect of speed on kinetic energy | exam
+problem: A 1000 kg car travels at 20 m s⁻¹. (a) Find its kinetic energy. (b) Find its kinetic energy at 40 m s⁻¹. (c) Comment.
+step: (a) ½ × 1000 × 20² = 500 × 400 = 200 000 J = 2 × 10⁵ J ||
+step: (b) ½ × 1000 × 40² = 500 × 1600 = 800 000 J = 8 × 10⁵ J ||
+step: (c) Doubling v multiplies Eₖ by 2² = 4 || The brakes must remove four times as much energy, so the braking distance is about four times as long.
+answer: (a) 2 × 10⁵ J (b) 8 × 10⁵ J (c) Eₖ ∝ v², so it increases fourfold
+
+::h Gravitational potential energy
+
+::img img_g10_c18_pe_lifting_en | Work against gravity is stored as potential energy.
+
+Lifting a mass m steadily through height h requires an upward force equal to its weight, mg, acting through a distance h. The work done is mg × h, and this is stored as gravitational potential energy.
+
+::formula Gravitational potential energy
+expr: Eₚ = m g h
+sym: m | mass | kg
+sym: g | gravitational acceleration | m s⁻²
+sym: h | height above the reference level | m
+rearr: h = Eₚ ÷ (mg)
+
+::exp Activities 18.1 and 18.2: Dents in clay
+aim: To show that gravitational potential energy depends on height and on mass.
+need: Clay layer about 3 cm thick, a heavy weight, a plastic bottle with sand, ruler
+step: Activity 18.1: drop the same weight from increasing heights onto the clay, with the same face striking each time.
+step: Activity 18.2: drop the bottle filled to a quarter, a half and then full with sand from the same height (about 1 m).
+care: Measure the depth of each dent; change only one variable in each activity.
+obs: The dent deepens with greater height (Activity 18.1) and with greater mass (Activity 18.2).
+concl: Eₚ increases with height and with mass, as Eₚ = mgh predicts.
+why: The PE at release becomes KE just before impact, and this KE does the work of deforming the clay.
+img: img_g10_c18_clay_drop_en
+
+::img img_g10_c18_elastic_pe_en | Elastic potential energy in a stretched spring.
+
+Changing the shape of an elastic object (stretching or compressing a spring or rubber band) stores **elastic potential energy**, equal to the work done by the deforming force.
+
+::example Textbook examples | foundation
+problem: (1) Find Eₚ for 7.5 kg at 4 m. (2) Find Eₚ for a 200 g fruit 4 m above the ground.
+step: (1) 7.5 × 10 × 4 = 300 J ||
+step: (2) 0.2 × 10 × 4 = 8 J ||
+answer: 300 J; 8 J
+
+::h Conservation of mechanical energy
+
+In the absence of friction and air resistance, the total mechanical energy is constant: any loss of KE equals the gain in PE, and vice versa.
+
+::img img_g10_c18_bicycle_hill_en | KE → PE going up; PE → KE coming down.
+
+::img img_g10_c18_swing_en | At A, KE is maximum; at B, PE is maximum and v = 0.
+
+::formula Free fall from rest (no air resistance)
+expr: m g h = ½ m v²
+sym: h | height fallen | m
+sym: v | speed after falling h | m s⁻¹
+rearr: v = √(2gh)
+rearr: h = v² ÷ (2g)
+
+::callout remember_this
+Mass cancels: all objects dropped from the same height reach the same speed (ignoring air resistance).
+
+::example Miscellaneous exercise 2: projected vertically | exam
+problem: An 800 g mass is projected vertically upwards at 20 m s⁻¹. Find (i) its initial KE, (ii) the time to reach maximum height, (iii) the maximum height, (iv) the PE at the maximum height.
+step: (i) Eₖ = ½ × 0.8 × 400 = 160 J ||
+step: (ii) v = u − gt → 0 = 20 − 10t → t = 2 s ||
+step: (iii) h = u² ÷ (2g) = 400 ÷ 20 = 20 m || From the energy method: 160 = 0.8 × 10 × h.
+step: (iv) Eₚ = 0.8 × 10 × 20 = 160 J || Equal to the initial KE: energy is conserved.
+answer: 160 J; 2 s; 20 m; 160 J
+
+::example A swing | exam
+problem: A child on a swing rises 0.8 m above the lowest point. Find the speed at the lowest point (ignore friction).
+step: Loss of PE from B to A = gain of KE: mgh = ½mv² ||
+step: v = √(2gh) = √(2 × 10 × 0.8) = √16 = 4 m s⁻¹ ||
+answer: 4 m s⁻¹
+
+::callout common_mistake
+In real swings and bicycles, some energy is changed into heat and sound by friction and air resistance, so the swing rises a little lower each time. Mechanical energy is conserved only in the ideal case; total energy is always conserved.
+
+::table Applications of potential energy
+Device | Transformation
+Hydroelectric scheme | PE of stored water → KE of falling water → KE of turbine → electrical energy
+Pile driver (pile and tower) | Work by crane → PE of raised pile → KE → work compacting the soil
+Sledgehammer and wedge | PE → KE of the hammer → work by the wedge forcing the wood apart
+
+::img img_g10_c18_pe_uses_en | Using stored gravitational potential energy.
+
+@topic 3 Power
+::h Rate of doing work
+
+::def Power
+The work done per unit time (the rate of doing work, or of transferring energy).
+simple: 1 watt = 1 joule per second.
+
+::formula Power
+expr: P = W ÷ t
+sym: P | power | W (watt)
+sym: W | work done or energy transferred | J
+sym: t | time | s
+rearr: W = P t
+rearr: t = W ÷ P
+
+::img img_g10_c18_power_example_en | 400 J in 10 s = 40 W.
+
+::example Textbook examples | foundation
+problem: (1) A 5 kg mass is raised 8 m in 10 s; find the power. (2) Find the work done by a 100 W machine in 1 minute. (3) Find the power when 600 J of work is done in 10 s.
+step: (1) W = 50 × 8 = 400 J; P = 400 ÷ 10 = 40 W ||
+step: (2) W = Pt = 100 × 60 = 6000 J || The printed text says "during 10 s", but 60 s is correct.
+step: (3) P = 600 ÷ 10 = 60 W ||
+answer: 40 W; 6000 J; 60 W
+
+::example Miscellaneous exercises 1 and 3 | intermediate
+problem: (1) A child lifts a 4 kg bag 1.5 m in 3 s: work and power? (3) A 35 kg child climbs 4 m in 1 min: work and power?
+step: (1) W = 40 × 1.5 = 60 J; P = 60 ÷ 3 = 20 W ||
+step: (3) W = 350 × 4 = 1400 J; P = 1400 ÷ 60 ≈ 23.3 W ||
+answer: (1) 60 J, 20 W (3) 1400 J, 23.3 W
+
+::example Pumping water to a tank | exam
+problem: A pump lifts 600 L of water (mass 600 kg) to an overhead tank 12 m high in 2 minutes. (a) Find the useful work done. (b) Find the useful power output. (c) How long would a 300 W pump take?
+step: (a) W = mgh = 600 × 10 × 12 = 72 000 J ||
+step: (b) P = 72 000 ÷ 120 = 600 W || 2 min = 120 s.
+step: (c) t = W ÷ P = 72 000 ÷ 300 = 240 s = 4 min ||
+answer: (a) 72 000 J (b) 600 W (c) 4 minutes
+
+::example Power of a waterfall | exam
+problem: 500 kg of water falls 20 m every second at a small hydroelectric site. What power is available from the falling water?
+step: PE lost per second = mgh = 500 × 10 × 20 = 100 000 J ||
+step: P = 100 000 J ÷ 1 s = 100 000 W = 100 kW ||
+answer: 100 kW (the electrical output is less, because of losses)
+
+@summary
+sum: W = Fd, with d along the force; 1 J = 1 N m.
+sum: Energy is the capacity to do work; mechanical energy = KE + PE.
+sum: Eₖ = ½mv² (∝ v²); Eₚ = mgh; elastic PE is stored by deformation.
+sum: Without friction, mechanical energy is conserved: mgh = ½mv², so v = √(2gh).
+sum: P = W ÷ t; 1 W = 1 J s⁻¹.
+formula: W = F d
+formula: Eₖ = ½ m v²
+formula: Eₚ = m g h
+formula: v = √(2gh)
+formula: P = W ÷ t
+exam: State the energy principle before equating KE and PE.
+exam: Convert all quantities to SI units first.
+exam: For stairs and ramps, use the vertical height in mgh.
+check: I can solve multi-step work–energy–power problems.
+check: I can apply conservation of mechanical energy and explain the losses in real systems.
+check: I can explain the energy transformations in hydroelectric schemes, pile drivers and swings.

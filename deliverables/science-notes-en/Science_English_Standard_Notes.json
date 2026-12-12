@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 17,
+      "chapter_count": 18,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -14615,6 +14615,755 @@
                 "I can explain all four factors with collision theory.",
                 "I can plan a fair test and analyse rate graphs quantitatively.",
                 "I can describe the uses of catalysts in industry, living organisms and vehicles."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c18",
+          "chapter_number": 18,
+          "display_order": 18,
+          "chapter_name": "Work, energy and power",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c18_t01",
+              "topic_number": "18.1",
+              "display_order": 1,
+              "title": "Work"
+            },
+            {
+              "topic_id": "sci_g10_c18_t02",
+              "topic_number": "18.2",
+              "display_order": 2,
+              "title": "Energy"
+            },
+            {
+              "topic_id": "sci_g10_c18_t03",
+              "topic_number": "18.3",
+              "display_order": 3,
+              "title": "Power"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Define work and the joule, and apply W = Fd with the displacement measured along the force",
+                "Define energy; derive and use Eₖ = ½mv² and Eₚ = mgh",
+                "Apply conservation of mechanical energy to falling, thrown and swinging objects",
+                "Define power and the watt, and solve multi-step problems involving work, energy and time"
+              ],
+              "why_it_matters": "Engineers size pumps, lifts and motors from power calculations. Safety engineers use the v² dependence of kinetic energy to set speed limits.",
+              "after_this_chapter": "You should be able to solve multi-step mechanical energy and power problems and explain the energy transformations in real situations."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c18_s_t00_b001",
+                "type": "heading",
+                "text": "Checklist"
+              },
+              {
+                "block_id": "sci_g10_c18_s_t00_b002",
+                "type": "table",
+                "headers": [
+                  "Idea",
+                  "Reminder"
+                ],
+                "rows": [
+                  [
+                    "Weight",
+                    "W = mg, with g = 10 m s⁻²"
+                  ],
+                  [
+                    "Motion under gravity",
+                    "v = u − gt for upward motion; a body thrown up stops when v = 0"
+                  ],
+                  [
+                    "SI units",
+                    "kg, m, s; convert g → kg, cm → m, min → s"
+                  ],
+                  [
+                    "Rearranging",
+                    "If Eₖ = ½mv², then v = √(2Eₖ ÷ m)"
+                  ]
+                ],
+                "caption": "Prerequisites"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c18_t01",
+                "display_order": 1,
+                "title": "Work",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b001",
+                    "type": "heading",
+                    "text": "Definition"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b002",
+                    "type": "definition",
+                    "term": "Work",
+                    "definition": "Work done by a constant force = magnitude of the force × distance moved in the direction of the force.",
+                    "simple_explanation": "1 J is the work done when a 1 N force moves its point of application 1 m along its own direction."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_work_definition_en",
+                    "caption": "W = Fd for F = 1, 2 and 3 N over 1 m."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b004",
+                    "type": "formula",
+                    "name": "Work",
+                    "expression": "W = F d",
+                    "symbols": [
+                      {
+                        "symbol": "W",
+                        "meaning": "work",
+                        "unit": "J = N m"
+                      },
+                      {
+                        "symbol": "F",
+                        "meaning": "constant force",
+                        "unit": "N"
+                      },
+                      {
+                        "symbol": "d",
+                        "meaning": "displacement along the force",
+                        "unit": "m"
+                      }
+                    ],
+                    "rearrangements": [
+                      "F = W ÷ d",
+                      "d = W ÷ F"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b005",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Only the displacement **along the force** counts. Lifting a load straight up through 3 m or carrying it up a 10 m ramp to the same height requires the same work against gravity (mgh), if friction is ignored. Carrying a load horizontally at constant height does no work against gravity."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b006",
+                    "type": "worked_example",
+                    "title": "Textbook examples 1–3",
+                    "level": "foundation",
+                    "problem": "(1) 7.5 N moves an object 8 m. (2) Lift a 40 N weight 2 m. (3) Lift a 5 kg mass 3 m. Find the work done in each case.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) 7.5 × 8 = 60 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(2) 40 × 2 = 80 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(3) mg = 50 N; 50 × 3 = 150 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "60 J, 80 J, 150 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b007",
+                    "type": "table",
+                    "headers": [
+                      "Force",
+                      "Displacement",
+                      "Work",
+                      "Working"
+                    ],
+                    "rows": [
+                      [
+                        "20 N",
+                        "2 m",
+                        "40 J",
+                        "20 × 2"
+                      ],
+                      [
+                        "30 N",
+                        "80 cm",
+                        "24 J",
+                        "24 ÷ 0.80"
+                      ],
+                      [
+                        "15 N",
+                        "1.5 m",
+                        "22.5 J",
+                        "22.5 ÷ 15"
+                      ],
+                      [
+                        "0.75 N",
+                        "8 m",
+                        "6 J",
+                        "0.75 × 8"
+                      ]
+                    ],
+                    "caption": "Exercise 18.1"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t01_b008",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "A porter carries a 20 kg bag up stairs of vertical height 6 m and then walks 30 m along a level corridor. How much work does he do against gravity on the bag?",
+                    "answer": "Only the vertical part counts: W = mgh = 20 × 10 × 6 = 1200 J. The level walk does no work against gravity.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c18_t02",
+                "display_order": 2,
+                "title": "Energy",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b001",
+                    "type": "heading",
+                    "text": "Energy and its forms"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b002",
+                    "type": "text",
+                    "text": "Energy is the capacity to do work, measured in joules. Forms include heat, electrical, magnetic, mechanical, light and sound energy. **Mechanical energy = kinetic energy + potential energy.** When work is done on an object (with no losses), its energy increases by exactly that amount."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b003",
+                    "type": "heading",
+                    "text": "Kinetic energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b004",
+                    "type": "experiment",
+                    "title": "Trolley investigation (Fig. 18.4)",
+                    "aim": "To identify the factors on which kinetic energy depends.",
+                    "materials": [
+                      "Light trolley, balls of different masses, smooth level floor, ruler"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Project a ball at the trolley at different speeds, and then balls of different masses at the same speed.",
+                      "Measure the distance the trolley travels before stopping."
+                    ],
+                    "observations": "The distance increases with both the speed and the mass of the ball.",
+                    "conclusion": "Kinetic energy depends on mass and velocity.",
+                    "explanation": "The trolley's stopping distance is a measure of the energy transferred to it, since friction does work against it over that distance.",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Change only one variable at a time (speed or mass)."
+                    ],
+                    "image_ref": "img_g10_c18_ke_trolley_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b005",
+                    "type": "formula",
+                    "name": "Kinetic energy",
+                    "expression": "Eₖ = ½ m v²",
+                    "symbols": [
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "v",
+                        "meaning": "velocity",
+                        "unit": "m s⁻¹"
+                      },
+                      {
+                        "symbol": "Eₖ",
+                        "meaning": "kinetic energy",
+                        "unit": "J"
+                      }
+                    ],
+                    "rearrangements": [
+                      "v = √(2Eₖ ÷ m)",
+                      "m = 2Eₖ ÷ v²"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b006",
+                    "type": "worked_example",
+                    "title": "Textbook examples and Exercise 18.2",
+                    "level": "intermediate",
+                    "problem": "(a) 6 kg at 4 m s⁻¹ (b) 4 kg at 2 m s⁻¹: find Eₖ. (c) A 10 kg dog has 20 J; find v. (d) A 500 g object has 9 J; find v.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) ½ × 6 × 16 = 48 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) ½ × 4 × 4 = 8 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) v = √(2 × 20 ÷ 10) = √4 = 2 m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) v = √(2 × 9 ÷ 0.5) = √36 = 6 m s⁻¹",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "48 J; 8 J; 2 m s⁻¹; 6 m s⁻¹"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b007",
+                    "type": "worked_example",
+                    "title": "Effect of speed on kinetic energy",
+                    "level": "exam",
+                    "problem": "A 1000 kg car travels at 20 m s⁻¹. (a) Find its kinetic energy. (b) Find its kinetic energy at 40 m s⁻¹. (c) Comment.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) ½ × 1000 × 20² = 500 × 400 = 200 000 J = 2 × 10⁵ J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) ½ × 1000 × 40² = 500 × 1600 = 800 000 J = 8 × 10⁵ J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) Doubling v multiplies Eₖ by 2² = 4",
+                        "explanation": "The brakes must remove four times as much energy, so the braking distance is about four times as long."
+                      }
+                    ],
+                    "final_answer": "(a) 2 × 10⁵ J (b) 8 × 10⁵ J (c) Eₖ ∝ v², so it increases fourfold"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b008",
+                    "type": "heading",
+                    "text": "Gravitational potential energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b009",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_pe_lifting_en",
+                    "caption": "Work against gravity is stored as potential energy."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b010",
+                    "type": "text",
+                    "text": "Lifting a mass m steadily through height h requires an upward force equal to its weight, mg, acting through a distance h. The work done is mg × h, and this is stored as gravitational potential energy."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b011",
+                    "type": "formula",
+                    "name": "Gravitational potential energy",
+                    "expression": "Eₚ = m g h",
+                    "symbols": [
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "g",
+                        "meaning": "gravitational acceleration",
+                        "unit": "m s⁻²"
+                      },
+                      {
+                        "symbol": "h",
+                        "meaning": "height above the reference level",
+                        "unit": "m"
+                      }
+                    ],
+                    "rearrangements": [
+                      "h = Eₚ ÷ (mg)"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b012",
+                    "type": "experiment",
+                    "title": "Activities 18.1 and 18.2: Dents in clay",
+                    "aim": "To show that gravitational potential energy depends on height and on mass.",
+                    "materials": [
+                      "Clay layer about 3 cm thick, a heavy weight, a plastic bottle with sand, ruler"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Activity 18.1: drop the same weight from increasing heights onto the clay, with the same face striking each time.",
+                      "Activity 18.2: drop the bottle filled to a quarter, a half and then full with sand from the same height (about 1 m)."
+                    ],
+                    "observations": "The dent deepens with greater height (Activity 18.1) and with greater mass (Activity 18.2).",
+                    "conclusion": "Eₚ increases with height and with mass, as Eₚ = mgh predicts.",
+                    "explanation": "The PE at release becomes KE just before impact, and this KE does the work of deforming the clay.",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Measure the depth of each dent; change only one variable in each activity."
+                    ],
+                    "image_ref": "img_g10_c18_clay_drop_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b013",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_elastic_pe_en",
+                    "caption": "Elastic potential energy in a stretched spring."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b014",
+                    "type": "text",
+                    "text": "Changing the shape of an elastic object (stretching or compressing a spring or rubber band) stores **elastic potential energy**, equal to the work done by the deforming force."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b015",
+                    "type": "worked_example",
+                    "title": "Textbook examples",
+                    "level": "foundation",
+                    "problem": "(1) Find Eₚ for 7.5 kg at 4 m. (2) Find Eₚ for a 200 g fruit 4 m above the ground.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) 7.5 × 10 × 4 = 300 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(2) 0.2 × 10 × 4 = 8 J",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "300 J; 8 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b016",
+                    "type": "heading",
+                    "text": "Conservation of mechanical energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b017",
+                    "type": "text",
+                    "text": "In the absence of friction and air resistance, the total mechanical energy is constant: any loss of KE equals the gain in PE, and vice versa."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b018",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_bicycle_hill_en",
+                    "caption": "KE → PE going up; PE → KE coming down."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b019",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_swing_en",
+                    "caption": "At A, KE is maximum; at B, PE is maximum and v = 0."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b020",
+                    "type": "formula",
+                    "name": "Free fall from rest (no air resistance)",
+                    "expression": "m g h = ½ m v²",
+                    "symbols": [
+                      {
+                        "symbol": "h",
+                        "meaning": "height fallen",
+                        "unit": "m"
+                      },
+                      {
+                        "symbol": "v",
+                        "meaning": "speed after falling h",
+                        "unit": "m s⁻¹"
+                      }
+                    ],
+                    "rearrangements": [
+                      "v = √(2gh)",
+                      "h = v² ÷ (2g)"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b021",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Mass cancels: all objects dropped from the same height reach the same speed (ignoring air resistance)."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b022",
+                    "type": "worked_example",
+                    "title": "Miscellaneous exercise 2: projected vertically",
+                    "level": "exam",
+                    "problem": "An 800 g mass is projected vertically upwards at 20 m s⁻¹. Find (i) its initial KE, (ii) the time to reach maximum height, (iii) the maximum height, (iv) the PE at the maximum height.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) Eₖ = ½ × 0.8 × 400 = 160 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) v = u − gt → 0 = 20 − 10t → t = 2 s",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iii) h = u² ÷ (2g) = 400 ÷ 20 = 20 m",
+                        "explanation": "From the energy method: 160 = 0.8 × 10 × h."
+                      },
+                      {
+                        "step": 4,
+                        "working": "(iv) Eₚ = 0.8 × 10 × 20 = 160 J",
+                        "explanation": "Equal to the initial KE: energy is conserved."
+                      }
+                    ],
+                    "final_answer": "160 J; 2 s; 20 m; 160 J"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b023",
+                    "type": "worked_example",
+                    "title": "A swing",
+                    "level": "exam",
+                    "problem": "A child on a swing rises 0.8 m above the lowest point. Find the speed at the lowest point (ignore friction).",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Loss of PE from B to A = gain of KE: mgh = ½mv²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "v = √(2gh) = √(2 × 10 × 0.8) = √16 = 4 m s⁻¹",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "4 m s⁻¹"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b024",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "In real swings and bicycles, some energy is changed into heat and sound by friction and air resistance, so the swing rises a little lower each time. Mechanical energy is conserved only in the ideal case; total energy is always conserved."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b025",
+                    "type": "table",
+                    "headers": [
+                      "Device",
+                      "Transformation"
+                    ],
+                    "rows": [
+                      [
+                        "Hydroelectric scheme",
+                        "PE of stored water → KE of falling water → KE of turbine → electrical energy"
+                      ],
+                      [
+                        "Pile driver (pile and tower)",
+                        "Work by crane → PE of raised pile → KE → work compacting the soil"
+                      ],
+                      [
+                        "Sledgehammer and wedge",
+                        "PE → KE of the hammer → work by the wedge forcing the wood apart"
+                      ]
+                    ],
+                    "caption": "Applications of potential energy"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t02_b026",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_pe_uses_en",
+                    "caption": "Using stored gravitational potential energy."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c18_t03",
+                "display_order": 3,
+                "title": "Power",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b001",
+                    "type": "heading",
+                    "text": "Rate of doing work"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b002",
+                    "type": "definition",
+                    "term": "Power",
+                    "definition": "The work done per unit time (the rate of doing work, or of transferring energy).",
+                    "simple_explanation": "1 watt = 1 joule per second."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b003",
+                    "type": "formula",
+                    "name": "Power",
+                    "expression": "P = W ÷ t",
+                    "symbols": [
+                      {
+                        "symbol": "P",
+                        "meaning": "power",
+                        "unit": "W (watt)"
+                      },
+                      {
+                        "symbol": "W",
+                        "meaning": "work done or energy transferred",
+                        "unit": "J"
+                      },
+                      {
+                        "symbol": "t",
+                        "meaning": "time",
+                        "unit": "s"
+                      }
+                    ],
+                    "rearrangements": [
+                      "W = P t",
+                      "t = W ÷ P"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c18_power_example_en",
+                    "caption": "400 J in 10 s = 40 W."
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b005",
+                    "type": "worked_example",
+                    "title": "Textbook examples",
+                    "level": "foundation",
+                    "problem": "(1) A 5 kg mass is raised 8 m in 10 s; find the power. (2) Find the work done by a 100 W machine in 1 minute. (3) Find the power when 600 J of work is done in 10 s.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) W = 50 × 8 = 400 J; P = 400 ÷ 10 = 40 W",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(2) W = Pt = 100 × 60 = 6000 J",
+                        "explanation": "The printed text says \"during 10 s\", but 60 s is correct."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(3) P = 600 ÷ 10 = 60 W",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "40 W; 6000 J; 60 W"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b006",
+                    "type": "worked_example",
+                    "title": "Miscellaneous exercises 1 and 3",
+                    "level": "intermediate",
+                    "problem": "(1) A child lifts a 4 kg bag 1.5 m in 3 s: work and power? (3) A 35 kg child climbs 4 m in 1 min: work and power?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) W = 40 × 1.5 = 60 J; P = 60 ÷ 3 = 20 W",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(3) W = 350 × 4 = 1400 J; P = 1400 ÷ 60 ≈ 23.3 W",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(1) 60 J, 20 W (3) 1400 J, 23.3 W"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b007",
+                    "type": "worked_example",
+                    "title": "Pumping water to a tank",
+                    "level": "exam",
+                    "problem": "A pump lifts 600 L of water (mass 600 kg) to an overhead tank 12 m high in 2 minutes. (a) Find the useful work done. (b) Find the useful power output. (c) How long would a 300 W pump take?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) W = mgh = 600 × 10 × 12 = 72 000 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) P = 72 000 ÷ 120 = 600 W",
+                        "explanation": "2 min = 120 s."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) t = W ÷ P = 72 000 ÷ 300 = 240 s = 4 min",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 72 000 J (b) 600 W (c) 4 minutes"
+                  },
+                  {
+                    "block_id": "sci_g10_c18_s_t03_b008",
+                    "type": "worked_example",
+                    "title": "Power of a waterfall",
+                    "level": "exam",
+                    "problem": "500 kg of water falls 20 m every second at a small hydroelectric site. What power is available from the falling water?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "PE lost per second = mgh = 500 × 10 × 20 = 100 000 J",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "P = 100 000 J ÷ 1 s = 100 000 W = 100 kW",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "100 kW (the electrical output is less, because of losses)"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "W = Fd, with d along the force; 1 J = 1 N m.",
+                "Energy is the capacity to do work; mechanical energy = KE + PE.",
+                "Eₖ = ½mv² (∝ v²); Eₚ = mgh; elastic PE is stored by deformation.",
+                "Without friction, mechanical energy is conserved: mgh = ½mv², so v = √(2gh).",
+                "P = W ÷ t; 1 W = 1 J s⁻¹."
+              ],
+              "key_formulae": [
+                "W = F d",
+                "Eₖ = ½ m v²",
+                "Eₚ = m g h",
+                "v = √(2gh)",
+                "P = W ÷ t"
+              ],
+              "essential_exam_points": [
+                "State the energy principle before equating KE and PE.",
+                "Convert all quantities to SI units first.",
+                "For stairs and ramps, use the vertical height in mgh."
+              ],
+              "learning_checklist": [
+                "I can solve multi-step work–energy–power problems.",
+                "I can apply conservation of mechanical energy and explain the losses in real systems.",
+                "I can explain the energy transformations in hydroelectric schemes, pile drivers and swings."
               ]
             }
           }
