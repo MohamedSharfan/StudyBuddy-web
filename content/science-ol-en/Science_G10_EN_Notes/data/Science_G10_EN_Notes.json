@@ -35526,25 +35526,62 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "what the rate of a reaction means",
-              "how to compare rates by measuring amounts or time",
-              "four factors that change the rate: surface area, temperature, concentration (or pressure) and catalysts",
-              "how these ideas are used at home and in industry"
+              "That chemical reactions take place at very different speeds",
+              "What the rate of a reaction means and the two ways of measuring it",
+              "How surface area, temperature, concentration (and pressure for gases) and catalysts change the rate of a reaction",
+              "How to explain each factor using the idea of collisions between particles",
+              "How knowledge of reaction rates is used at home and in industry"
             ],
-            "why_it_matters": "Food lasts longer in a fridge, chewed food digests faster and small splints burn more easily than a log. These are all about reaction rates.",
-            "after_this_chapter": "You can explain using collisions why a change makes a reaction faster or slower."
+            "why_it_matters": "Why do we keep food in a refrigerator? Why does a doctor tell us to chew food well? Why does a car have a catalytic converter? The answers all come from understanding what makes reactions go faster or slower.",
+            "after_this_chapter": "After this chapter you will be able to measure and compare rates of reaction, explain the effect of each factor with the collision idea, and read and draw rate graphs."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g10_c17_f_t00_b001",
-              "type": "text",
-              "text": "Some reactions are fast (a cracker exploding, petrol burning, zinc fizzing in acid). Others are slow (fruit ripening, digestion, rusting of iron). Reactions can take anything from a second to many years."
+              "type": "heading",
+              "text": "Ideas you need first"
             },
             {
               "block_id": "sci_g10_c17_f_t00_b002",
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Reactant",
+                  "simple_meaning": "A substance that is used up in a reaction",
+                  "example": "Calcium carbonate, hydrochloric acid"
+                },
+                {
+                  "term": "Product",
+                  "simple_meaning": "A new substance formed in a reaction",
+                  "example": "Carbon dioxide"
+                },
+                {
+                  "term": "Particle",
+                  "simple_meaning": "A tiny piece of matter: an atom, molecule or ion",
+                  "example": "A molecule of HCl"
+                },
+                {
+                  "term": "Collision",
+                  "simple_meaning": "Particles hitting each other",
+                  "example": "Acid particles hitting the surface of a marble chip"
+                },
+                {
+                  "term": "Concentration",
+                  "simple_meaning": "How much of a substance is dissolved in a fixed volume of solution",
+                  "example": "Strong (concentrated) or weak (dilute) acid"
+                },
+                {
+                  "term": "Kinetic energy",
+                  "simple_meaning": "Energy of movement; hot particles move faster",
+                  "example": "Particles in hot water"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g10_c17_f_t00_b003",
               "type": "callout",
-              "callout_type": "science_around_you",
-              "text": "Ripening fruit, making yoghurt from milk, digesting food and rusting iron are all chemical reactions with very different speeds."
+              "callout_type": "remember_this",
+              "text": "Particles are always moving. In a liquid or a gas they move around and bump into each other all the time. A reaction can only happen when reactant particles **collide**."
             }
           ],
           "topics": [
@@ -35554,393 +35591,491 @@
               "title": "Factors that affect the rate of reactions",
               "blocks": [
                 {
+                  "block_id": "sci_g10_c17_f_t01_b001",
+                  "type": "heading",
+                  "text": "Fast and slow reactions"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b002",
+                  "type": "text",
+                  "text": "Most of the changes around us are caused by chemical reactions: rusting of iron, ripening of fruit, digestion of food, making yoghurt from milk, burning firewood, zinc reacting with dilute acid, sodium reacting with water, petrol igniting, a firecracker exploding. Some of these happen in a flash; others take days, months or even years."
+                },
+                {
                   "block_id": "sci_g10_c17_f_t01_b003",
-                  "type": "definition",
-                  "term": "Rate of reaction",
-                  "definition": "The amount of change that takes place in unit time.",
-                  "simple_explanation": "Rate = amount of reactant used up ÷ time taken, or amount of product formed ÷ time taken"
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b004",
-                  "type": "formula",
-                  "name": "Rate of reaction",
-                  "expression": "rate = amount of reactant used up ÷ time taken",
-                  "symbols": [
-                    {
-                      "symbol": "rate",
-                      "meaning": "rate of reaction",
-                      "unit": "g min⁻¹ (or g s⁻¹)"
-                    },
-                    {
-                      "symbol": "amount",
-                      "meaning": "mass used or formed",
-                      "unit": "g"
-                    },
-                    {
-                      "symbol": "time",
-                      "meaning": "time taken",
-                      "unit": "min or s"
-                    }
-                  ]
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b005",
-                  "type": "text",
-                  "text": "In CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g) we can watch the calcium carbonate disappear or the carbon dioxide bubble off."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b006",
-                  "type": "bullets",
-                  "items": [
-                    "measure how much reactant is used (or product formed) in a fixed time",
-                    "measure the time taken to use up (or form) a fixed amount"
-                  ],
-                  "title": "Two ways to measure a rate"
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b007",
-                  "type": "text",
-                  "text": "Particles must **collide** for bonds to break and new bonds to form. Anything that gives **more collisions per unit time** makes the reaction faster."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b008",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_factors_overview_en",
-                  "caption": "Four factors, one idea: more collisions."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b009",
                   "type": "table",
                   "headers": [
-                    "Factor",
-                    "Change that speeds up the reaction",
-                    "Everyday example"
+                    "Fast reactions",
+                    "Slow reactions"
                   ],
                   "rows": [
                     [
-                      "Surface area",
-                      "break solids into smaller pieces",
-                      "split wood burns faster; chewing food"
+                      "Explosion of a firecracker",
+                      "Rusting of iron"
                     ],
                     [
-                      "Temperature",
-                      "heat the reactants",
-                      "sugar dissolves and food cooks faster when hot"
+                      "Ignition of petrol in an engine",
+                      "Ripening of fruit"
                     ],
                     [
-                      "Concentration",
-                      "use a more concentrated solution",
-                      "stronger acid fizzes faster"
+                      "Sodium reacting with water",
+                      "Digestion of food"
                     ],
                     [
-                      "Pressure (gases)",
-                      "squeeze gases into a smaller volume",
-                      "industrial gas reactions"
+                      "Zinc reacting with dilute acid",
+                      "Making yoghurt from milk"
                     ],
                     [
-                      "Catalyst",
-                      "add a suitable catalyst",
-                      "MnO₂ with hydrogen peroxide"
+                      "Burning of a match or gas",
+                      "Burning of firewood (compared with an explosion)"
+                    ],
+                    [
+                      "Precipitate forming when BaCl₂ and Na₂SO₄ solutions are mixed",
+                      "Weathering of rocks; souring of milk"
                     ]
                   ],
-                  "caption": "Factors that increase the rate"
+                  "caption": "Assignment 17.1 – Fast and slow reactions"
                 },
                 {
-                  "block_id": "sci_g10_c17_f_t01_b010",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_surface_area_cubes_en",
-                  "caption": "Smaller pieces, more surface."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b011",
-                  "type": "worked_example",
-                  "title": "Surface area of cut cubes",
-                  "level": "basic",
-                  "problem": "A marble cube of side 2 cm is cut into eight cubes of side 1 cm. Compare the surface areas.",
-                  "given": [
-                    "big cube side = 2 cm",
-                    "small cube side = 1 cm",
-                    "8 small cubes"
-                  ],
-                  "required": "total surface areas",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "Big cube: 6 × (2 × 2) = 24 cm²",
-                      "explanation": "A cube has 6 faces."
-                    },
-                    {
-                      "step": 2,
-                      "working": "Small cubes: 8 × 6 × (1 × 1) = 48 cm²",
-                      "explanation": "Same total volume, double the surface."
-                    }
-                  ],
-                  "final_answer": "24 cm² becomes 48 cm², so the acid can react twice as much surface at once."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b012",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_chips_powder_en",
-                  "caption": "Powder reacts faster than chips."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b013",
-                  "type": "definition",
-                  "term": "Catalyst",
-                  "definition": "A substance that increases the rate of a reaction without being chemically used up."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b014",
-                  "type": "definition",
-                  "term": "Inhibitor",
-                  "definition": "A substance that decreases the rate of a reaction.",
-                  "simple_explanation": "e.g. a few drops of sulphuric acid slow the decomposition of hydrogen peroxide"
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b015",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_catalyst_mno2_en",
-                  "caption": "MnO₂ speeds up the decomposition of H₂O₂."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b016",
+                  "block_id": "sci_g10_c17_f_t01_b004",
                   "type": "callout",
-                  "callout_type": "did_you_know",
-                  "text": "Enzymes are biological catalysts. They speed up digestion, respiration and photosynthesis. Some are added to washing powders."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b017",
-                  "type": "callout",
-                  "callout_type": "science_around_you",
-                  "text": "A refrigerator slows the reactions that spoil food because the temperature is low."
-                },
-                {
-                  "block_id": "sci_g10_c17_f_t01_b018",
-                  "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "Which burns faster, one large log or the same mass of thin splints?",
-                  "answer": "Thin splints",
-                  "explanation": "They have a larger surface area, so more air can collide with the wood.",
+                  "callout_type": "think_about_it",
+                  "question": "Is burning firewood fast or slow?",
+                  "answer": "It depends on what you compare it with. A log burns slowly compared with petrol vapour exploding, but quickly compared with rusting. \"Fast\" and \"slow\" are always comparisons.",
                   "reveal": true
-                }
-              ]
-            }
-          ],
-          "chapter_summary": {
-            "summary": [
-              "Rate = amount of change ÷ time.",
-              "Reactions happen when particles collide; more collisions per unit time → faster reaction.",
-              "Surface area, temperature, concentration (pressure for gases) and catalysts change the rate.",
-              "A catalyst is not used up; an inhibitor slows a reaction."
-            ],
-            "essential_exam_points": [
-              "Always explain a rate change in terms of collisions per unit time."
-            ],
-            "learning_checklist": [
-              "I can name four factors that affect rate.",
-              "I can explain why powder reacts faster than lumps."
-            ]
-          }
-        },
-        "standard": {
-          "introduction": {
-            "what_you_will_learn": [
-              "the definition and measurement of rate of reaction",
-              "the collision explanation of the effect of surface area, temperature, concentration and pressure",
-              "catalysts, inhibitors and industrial catalysts",
-              "interpreting graphs of amount against time"
-            ],
-            "why_it_matters": "Rate graphs and \"explain using collisions\" questions appear in Paper II.",
-            "after_this_chapter": "You can design fair tests for each factor, read rate graphs and name industrial catalysts."
-          },
-          "before_you_begin": [
-            {
-              "block_id": "sci_g10_c17_s_t00_b001",
-              "type": "text",
-              "text": "Rate = amount of reactant used up ÷ time, or amount of product formed ÷ time. When a reaction occurs, bonds between reactant particles break and new bonds form; this needs collisions between particles."
-            }
-          ],
-          "topics": [
-            {
-              "topic_id": "sci_g10_c17_t01",
-              "display_order": 1,
-              "title": "Factors that affect the rate of reactions",
-              "blocks": [
+                },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b002",
+                  "block_id": "sci_g10_c17_f_t01_b005",
+                  "type": "heading",
+                  "text": "What is the rate of a reaction?"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b006",
+                  "type": "text",
+                  "text": "During a reaction, reactants are used up and products are formed. For example, when calcium carbonate reacts with hydrochloric acid:"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b007",
+                  "type": "chemical_equation",
+                  "title": "Calcium carbonate and hydrochloric acid",
+                  "equation": "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)",
+                  "explanation": "In this reaction it is easy to see the calcium carbonate disappearing and bubbles of carbon dioxide forming."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b008",
+                  "type": "definition",
+                  "term": "Rate of reaction",
+                  "definition": "The amount of change that takes place in unit time.",
+                  "simple_explanation": "How much reactant is used up, or how much product is made, every second or every minute."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b009",
                   "type": "formula",
                   "name": "Rate of reaction",
-                  "expression": "rate = change in amount ÷ time taken",
+                  "expression": "Rate = amount of reactant used up ÷ time taken",
                   "symbols": [
                     {
-                      "symbol": "amount",
-                      "meaning": "mass, volume or moles",
-                      "unit": "g, cm³ or mol"
+                      "symbol": "Amount",
+                      "meaning": "mass (g), volume of gas (cm³), etc.",
+                      "unit": "g, cm³"
                     },
                     {
-                      "symbol": "time",
-                      "meaning": "s or min",
-                      "unit": ""
+                      "symbol": "Time",
+                      "meaning": "time taken",
+                      "unit": "s, min"
                     }
                   ],
                   "rearrangements": [
-                    "time = change ÷ rate"
+                    "Rate = amount of product formed ÷ time taken"
                   ]
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b003",
-                  "type": "experiment",
-                  "title": "Surface area (Activity 17.1)",
-                  "aim": "To find how surface area affects the rate of reaction.",
-                  "materials": [
-                    "calcium carbonate chips and powder of equal mass",
-                    "dilute hydrochloric acid",
-                    "two beakers",
-                    "stop watch"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Pour equal volumes of acid into two beakers.",
-                    "Add the chips to one beaker and time how long they take to disappear.",
-                    "Repeat with the powder."
-                  ],
-                  "observations": "Bubbles form faster and the powder disappears sooner.",
-                  "conclusion": "A larger surface area increases the rate of reaction.",
-                  "explanation": "More particles of the solid are exposed, so there are more collisions per unit time with acid particles.",
-                  "precautions": [
-                    "use the same mass of CaCO₃",
-                    "use the same volume and concentration of acid",
-                    "keep the temperature the same"
-                  ]
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b004",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_chips_powder_en",
-                  "caption": "Activity 17.1."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b005",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_surface_area_cubes_en",
-                  "caption": "Cutting a cube doubles the surface area."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b006",
-                  "type": "experiment",
-                  "title": "Temperature (Activity 17.2)",
-                  "aim": "To find how temperature affects the rate of reaction.",
-                  "materials": [
-                    "two cleaned iron nails of equal size",
-                    "very dilute potassium permanganate solution",
-                    "dilute sulphuric acid",
-                    "two test tubes",
-                    "stop watch",
-                    "burner"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Put equal volumes of potassium permanganate solution in two tubes and acidify each with equal volumes of sulphuric acid.",
-                    "Heat one tube to a fairly high temperature.",
-                    "Add an iron nail to each and time how long the colour takes to disappear."
-                  ],
-                  "observations": "The heated tube loses its colour in less time.",
-                  "conclusion": "The rate increases as temperature increases.",
-                  "explanation": "At a higher temperature particles have more kinetic energy, so they collide more often per unit time.",
-                  "precautions": [
-                    "use nails of the same size, cleaned the same way",
-                    "use equal volumes"
-                  ]
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b007",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_temperature_kmno4_en",
-                  "caption": "Activity 17.2."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b008",
-                  "type": "experiment",
-                  "title": "Concentration (Activity 17.3)",
-                  "aim": "To find how concentration affects the rate of reaction.",
-                  "materials": [
-                    "three pieces of cleaned magnesium ribbon of equal surface area",
-                    "three test tubes",
-                    "dilute hydrochloric acid",
-                    "water",
-                    "rubber bands"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Mark the 15 ml level on each tube.",
-                    "Add 2.5 ml, 5.0 ml and 7.5 ml of acid and fill each to 15 ml with water.",
-                    "Add a piece of magnesium to each and compare the fizzing."
-                  ],
-                  "observations": "Fizzing is fastest in the tube with 7.5 ml of acid.",
-                  "conclusion": "The rate increases as concentration increases.",
-                  "explanation": "More reactant particles per unit volume gives more collisions per unit time.",
-                  "precautions": [
-                    "keep the total volume the same",
-                    "use ribbon of equal size"
-                  ]
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b009",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_concentration_mg_en",
-                  "caption": "Activity 17.3."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b010",
-                  "type": "text",
-                  "text": "**Pressure (gases):** the same mass of gas in a smaller volume is at higher pressure, so there are more collisions per unit time and the rate increases (Fig. 17.1, B faster than A)."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b011",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_factors_overview_en",
-                  "caption": "Collision explanation of the four factors."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b012",
-                  "type": "experiment",
-                  "title": "A catalyst (Activity 17.4)",
-                  "aim": "To find the effect of manganese dioxide on the decomposition of hydrogen peroxide.",
-                  "materials": [
-                    "two test tubes",
-                    "fresh hydrogen peroxide solution",
-                    "0.2 g manganese dioxide",
-                    "filter paper",
-                    "balance"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Put equal volumes of hydrogen peroxide in two tubes.",
-                    "Add exactly 0.2 g of MnO₂ to one tube and compare the bubbling.",
-                    "When the reaction stops, filter, dry and weigh the MnO₂."
-                  ],
-                  "observations": "Bubbling is much faster with MnO₂; its mass is still 0.2 g.",
-                  "conclusion": "MnO₂ is a catalyst: it speeds up 2H₂O₂(aq) → 2H₂O(l) + O₂(g) and is not used up."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b013",
-                  "type": "image",
-                  "image_ref": "img_g10_c17_catalyst_mno2_en",
-                  "caption": "Activity 17.4."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b014",
+                  "block_id": "sci_g10_c17_f_t01_b010",
                   "type": "bullets",
                   "items": [
-                    "a small amount works on a large amount of reactant",
-                    "each catalyst is specific to a reaction",
-                    "it is not changed chemically, though its physical form may change",
-                    "inhibitors slow reactions (e.g. dilute sulphuric acid slows H₂O₂ decomposition)"
+                    "Measure **how much** reactant is used up (or product formed) in a **fixed time**.",
+                    "Measure **how long** it takes to use up a fixed amount of reactant (or form a fixed amount of product)."
+                  ],
+                  "title": "Two ways to measure the rate"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b011",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Shorter time → faster rate.** If the same amount of reactant is used up in less time, the reaction is faster."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b012",
+                  "type": "worked_example",
+                  "title": "Calculating a rate",
+                  "level": "foundation",
+                  "problem": "4.8 g of calcium carbonate powder is used up in 6 minutes. What is the average rate of the reaction?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Rate = mass used up ÷ time",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "Rate = 4.8 g ÷ 6 min = 0.8 g per minute",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "0.8 g min⁻¹"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b013",
+                  "type": "heading",
+                  "text": "Why do reactions happen? The collision idea"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b014",
+                  "type": "text",
+                  "text": "In a chemical reaction, the bonds between the atoms of the reactants break, and new bonds form to make the products. For this to happen, reactant particles must **collide** with one another. **More collisions per unit time means a faster reaction.**"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b015",
+                  "type": "bullets",
+                  "items": [
+                    "Surface area of the reactants (how finely divided a solid is)",
+                    "Temperature at which the reaction occurs",
+                    "Concentration of the reactants (pressure, for gases)",
+                    "Presence of a catalyst"
+                  ],
+                  "title": "Factors affecting the rate of a reaction"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b016",
+                  "type": "image",
+                  "image_ref": "img_g10_c17_factors_overview_en",
+                  "caption": "Each factor works by changing the number of collisions per unit time."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b017",
+                  "type": "heading",
+                  "text": "1. Surface area of reactants"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b018",
+                  "type": "text",
+                  "text": "A large log is hard to burn, but split into small pieces it burns easily. Doctors tell us to chew food well so that it is digested easily. Why?"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b019",
+                  "type": "text",
+                  "text": "When a solid reacts with a liquid or a gas, the reaction happens only at the **surface** of the solid, because that is the only place where the other particles can touch it. Breaking the solid into smaller pieces exposes more surface."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b020",
+                  "type": "image",
+                  "image_ref": "img_g10_c17_surface_area_cubes_en",
+                  "caption": "Cutting one cube into eight smaller cubes doubles the surface area."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b021",
+                  "type": "worked_example",
+                  "title": "Assignment 17.2: Surface area of marble cubes",
+                  "level": "foundation",
+                  "problem": "A marble cube of side 2 cm is put into dilute hydrochloric acid. Find the area touching the acid. The cube is then cut into 8 cubes of side 1 cm. Find the new total surface area.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Area of one face of the large cube = 2 cm × 2 cm = 4 cm²",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "Total area of 6 faces = 6 × 4 cm² = 24 cm²",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "Area of one face of a small cube = 1 cm × 1 cm = 1 cm²",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 4,
+                      "working": "One small cube: 6 × 1 cm² = 6 cm²; eight small cubes: 8 × 6 cm² = 48 cm²",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "24 cm² for the large cube; 48 cm² for the eight small cubes (double), even though the mass of marble is the same.",
+                  "common_mistake": "Thinking the area stays the same because the mass is the same. Cutting creates new faces."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b022",
+                  "type": "experiment",
+                  "title": "Activity 17.1: Chips or powder?",
+                  "aim": "To find how the surface area of a solid affects the rate of reaction.",
+                  "materials": [
+                    "Calcium carbonate chips and calcium carbonate powder of equal mass, dilute hydrochloric acid, two beakers, a stopwatch"
+                  ],
+                  "safety": [
+                    "Wear safety glasses; do not touch the acid."
+                  ],
+                  "steps": [
+                    "Pour equal volumes of the same dilute hydrochloric acid into two beakers.",
+                    "Add the calcium carbonate chips to one beaker, start the stopwatch, and measure the time taken for the chips to disappear.",
+                    "Repeat with the same mass of calcium carbonate powder in the other beaker."
+                  ],
+                  "observations": "Bubbles form faster with the powder, and the powder disappears in a shorter time than the chips.",
+                  "conclusion": "The rate of reaction increases when the surface area of a solid reactant increases.",
+                  "explanation": "The powder has a much larger surface area, so more acid particles collide with calcium carbonate particles every second.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "Keep everything else the same: the same acid, the same volume, the same mass of calcium carbonate and the same temperature. Only the size of the pieces should change."
+                  ],
+                  "image_ref": "img_g10_c17_chips_powder_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b023",
+                  "type": "table",
+                  "headers": [
+                    "Example",
+                    "How the surface area is increased"
+                  ],
+                  "rows": [
+                    [
+                      "Chewing food well",
+                      "Food is broken into small pieces, so digestive enzymes act faster"
+                    ],
+                    [
+                      "Splitting firewood",
+                      "Small splints catch fire and burn faster than a big log"
+                    ],
+                    [
+                      "Cutting vegetables into small pieces",
+                      "They cook faster"
+                    ],
+                    [
+                      "Using powdered or granulated sugar, salt and detergents",
+                      "They dissolve and act faster"
+                    ],
+                    [
+                      "Grinding coffee beans and spices",
+                      "Flavour is extracted faster"
+                    ],
+                    [
+                      "Using sawdust or wood shavings to light a fire",
+                      "Very fine pieces catch fire easily"
+                    ]
+                  ],
+                  "caption": "Assignment 17.3 – Increasing surface area in daily life"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b024",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Very fine powders of flammable materials such as flour, sawdust or coal dust, spread in air, can burn so fast that they explode. This is why flour mills and coal mines must control dust."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b025",
+                  "type": "heading",
+                  "text": "2. Temperature"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b026",
+                  "type": "text",
+                  "text": "Food spoils because of chemical reactions (caused by microorganisms). A refrigerator or freezer keeps food fresh for a long time because these reactions are **slower at low temperatures**."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b027",
+                  "type": "experiment",
+                  "title": "Activity 17.2: Hot or cold?",
+                  "aim": "To find how temperature affects the rate of a reaction.",
+                  "materials": [
+                    "Two cleaned iron nails of equal size, a very dilute potassium permanganate solution, dilute sulphuric acid, two test tubes, a burner, a stopwatch"
+                  ],
+                  "safety": [
+                    "Heat the test tube gently and point it away from people. Wear safety glasses."
+                  ],
+                  "steps": [
+                    "Put equal volumes of very dilute potassium permanganate solution into two test tubes and acidify each with the same volume of dilute sulphuric acid.",
+                    "Heat one test tube to a fairly high temperature. Keep the other at room temperature.",
+                    "Add one cleaned iron nail to each tube.",
+                    "Measure the time taken for the purple colour to disappear in each tube."
+                  ],
+                  "observations": "The purple colour disappears in a shorter time in the heated tube.",
+                  "conclusion": "The rate of reaction increases as the temperature increases.",
+                  "explanation": "At a higher temperature the particles have more kinetic energy and move faster. They collide more often (and with more energy), so the reaction is faster.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "The nails must be the same size and equally clean, and the solutions must be the same. Only the temperature should differ."
+                  ],
+                  "image_ref": "img_g10_c17_temperature_kmno4_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b028",
+                  "type": "table",
+                  "headers": [
+                    "Situation",
+                    "Effect"
+                  ],
+                  "rows": [
+                    [
+                      "Refrigerators and freezers",
+                      "Low temperature slows down the reactions that spoil food"
+                    ],
+                    [
+                      "Pressure cooker",
+                      "Higher temperature cooks food faster"
+                    ],
+                    [
+                      "Hot water for washing",
+                      "Detergents and stain removal work faster"
+                    ],
+                    [
+                      "Warm place for making yoghurt or dough",
+                      "Microbial reactions go faster"
+                    ]
+                  ],
+                  "caption": "Using temperature in daily life"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b029",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "Sugar dissolving faster in hot water is an example of temperature speeding up a process, but dissolving is a **physical** change. In this chapter we are mainly interested in chemical reactions, though the same particle idea explains both."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b030",
+                  "type": "heading",
+                  "text": "3. Concentration of reactants"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b031",
+                  "type": "experiment",
+                  "title": "Activity 17.3: Strong or weak acid?",
+                  "aim": "To find how the concentration of an acid affects the rate of its reaction with magnesium.",
+                  "materials": [
+                    "Three cleaned pieces of magnesium ribbon of equal surface area, three test tubes, dilute hydrochloric acid, water, rubber bands, a measuring cylinder"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Put 15 ml of water into each test tube, mark the level with a rubber band, and pour the water out.",
+                    "Add 2.5 ml, 5.0 ml and 7.5 ml of dilute hydrochloric acid to the three tubes, then fill each with water up to the mark.",
+                    "Put one piece of magnesium ribbon into each tube and compare the speed of fizzing."
+                  ],
+                  "observations": "The tube with 7.5 ml of acid fizzes fastest, and the tube with 2.5 ml slowest.",
+                  "conclusion": "The rate of reaction increases as the concentration of the reactant increases.",
+                  "explanation": "A more concentrated solution has more acid particles in each unit volume, so more of them hit the magnesium every second.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "Every tube has the same total volume (15 ml) and the same size of magnesium ribbon, so only the concentration of acid is different."
+                  ],
+                  "image_ref": "img_g10_c17_concentration_mg_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b032",
+                  "type": "heading",
+                  "text": "4. Pressure of gaseous reactants"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b033",
+                  "type": "text",
+                  "text": "For reactions between gases, increasing the **pressure** has the same effect as increasing the concentration. In Figure 17.1 the same amount of gas is squeezed into a smaller volume in B, so B is at a higher pressure. The particles are closer together and collide more often, so the reaction in B is faster."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b034",
+                  "type": "table",
+                  "headers": [
+                    "",
+                    "A",
+                    "B"
+                  ],
+                  "rows": [
+                    [
+                      "Mass of reactants",
+                      "Same",
+                      "Same"
+                    ],
+                    [
+                      "Volume",
+                      "Larger",
+                      "Smaller"
+                    ],
+                    [
+                      "Pressure",
+                      "Lower",
+                      "Higher"
+                    ],
+                    [
+                      "Collisions per unit time",
+                      "Fewer",
+                      "More"
+                    ],
+                    [
+                      "Rate",
+                      "Slower",
+                      "Faster"
+                    ]
+                  ],
+                  "caption": "Comparing A and B (Fig. 17.1)"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b035",
+                  "type": "heading",
+                  "text": "5. Catalysts"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b036",
+                  "type": "definition",
+                  "term": "Catalyst",
+                  "definition": "A substance that increases the rate of a chemical reaction without itself being chemically used up in the reaction.",
+                  "simple_explanation": "A helper that speeds up a reaction and is still there, unchanged, at the end."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b037",
+                  "type": "experiment",
+                  "title": "Activity 17.4: Manganese dioxide and hydrogen peroxide",
+                  "aim": "To find the effect of a catalyst on the rate of a reaction.",
+                  "materials": [
+                    "Two test tubes, fresh hydrogen peroxide solution, 0.2 g of manganese dioxide (accurately weighed), filter paper and funnel, a balance"
+                  ],
+                  "safety": [
+                    "Hydrogen peroxide irritates skin and eyes; wear gloves and glasses."
+                  ],
+                  "steps": [
+                    "Pour equal volumes of fresh hydrogen peroxide solution into the two test tubes.",
+                    "Add exactly 0.2 g of manganese dioxide to one tube only.",
+                    "Compare how fast gas bubbles form in the two tubes.",
+                    "When the reaction is over, filter off the manganese dioxide, dry it and weigh it again."
+                  ],
+                  "observations": "Bubbles form much faster in the tube with manganese dioxide. After drying, the manganese dioxide still weighs 0.2 g.",
+                  "conclusion": "Manganese dioxide speeds up the decomposition of hydrogen peroxide and is not used up. It is a catalyst.",
+                  "explanation": "The reaction is 2H₂O₂(aq) → 2H₂O(l) + O₂(g). The bubbles are oxygen. You can confirm this with a glowing splint, which relights.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c17_catalyst_mno2_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b038",
+                  "type": "bullets",
+                  "items": [
+                    "A small amount of catalyst is enough for a large amount of reactants.",
+                    "Catalysts are specific: a catalyst works for a particular reaction.",
+                    "A catalyst is not chemically changed, though its physical form (for example, lumps becoming powder) may change.",
+                    "Catalysts are widely used in industry."
                   ],
                   "title": "Facts about catalysts"
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b015",
+                  "block_id": "sci_g10_c17_f_t01_b039",
+                  "type": "definition",
+                  "term": "Inhibitor",
+                  "definition": "A substance that decreases the rate of a reaction.",
+                  "simple_explanation": "The opposite of a catalyst: it slows a reaction down."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b040",
+                  "type": "text",
+                  "text": "For example, a few drops of sulphuric acid reduce the rate at which hydrogen peroxide decomposes, so it keeps longer in the bottle."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b041",
                   "type": "table",
                   "headers": [
                     "Industrial process",
@@ -35948,95 +36083,845 @@
                   ],
                   "rows": [
                     [
-                      "Haber process (ammonia)",
-                      "porous iron"
+                      "Haber process: making ammonia",
+                      "Porous iron"
                     ],
                     [
-                      "Contact process (sulphuric acid)",
-                      "vanadium pentoxide"
+                      "Contact process: making sulphuric acid",
+                      "Vanadium pentoxide"
                     ],
                     [
-                      "Nitric acid by oxidising ammonia",
-                      "platinum"
+                      "Making nitric acid by oxidising ammonia",
+                      "Platinum"
                     ],
                     [
-                      "Margarine by hydrogenating unsaturated fats",
-                      "nickel"
+                      "Making margarine by hydrogenating unsaturated fats",
+                      "Nickel"
                     ]
                   ],
-                  "caption": "Industrial catalysts (Table 17.1)"
+                  "caption": "Table 17.1 – Catalysts in industry"
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b016",
+                  "block_id": "sci_g10_c17_f_t01_b042",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "**Enzymes** are biological catalysts. They speed up reactions in living things, such as respiration, digestion, photosynthesis and protein synthesis. Some enzymes are added to detergents to help remove food and protein stains."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b043",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "A **catalytic converter** in a vehicle's exhaust uses catalysts to change harmful gases into less harmful ones: 2CO(g) + O₂(g) → 2CO₂(g) and 2NO(g) + 2CO(g) → N₂(g) + 2CO₂(g)."
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b044",
+                  "type": "table",
+                  "headers": [
+                    "Catalyst or enzyme",
+                    "Reaction it speeds up"
+                  ],
+                  "rows": [
+                    [
+                      "Amylase (saliva)",
+                      "Starch → maltose"
+                    ],
+                    [
+                      "Pepsin (stomach)",
+                      "Proteins → polypeptides"
+                    ],
+                    [
+                      "Lipase",
+                      "Fats → fatty acids and glycerol"
+                    ],
+                    [
+                      "Catalase (in liver and potato)",
+                      "2H₂O₂ → 2H₂O + O₂"
+                    ],
+                    [
+                      "Iron",
+                      "N₂ + 3H₂ → 2NH₃"
+                    ],
+                    [
+                      "Nickel",
+                      "Vegetable oil + hydrogen → margarine"
+                    ]
+                  ],
+                  "caption": "Assignment 17.4 – Some catalysts and enzymes (starter list for your booklet)"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b045",
+                  "type": "heading",
+                  "text": "Reading a rate graph (Exercise 5)"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b046",
                   "type": "text",
-                  "text": "A **catalytic converter** in a vehicle exhaust speeds up 2CO(g) + O₂(g) → 2CO₂(g) and 2NO(g) + 2CO(g) → N₂(g) + 2CO₂(g), turning pollutant gases into less harmful ones."
+                  "text": "Equal masses of calcium carbonate chips and powder were each reacted with equal volumes of the same dilute hydrochloric acid. The mass of calcium carbonate used up was recorded every minute."
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b017",
+                  "block_id": "sci_g10_c17_f_t01_b047",
+                  "type": "table",
+                  "headers": [
+                    "Time (min)",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11",
+                    "12"
+                  ],
+                  "rows": [
+                    [
+                      "Chips",
+                      "2.1",
+                      "2.9",
+                      "3.5",
+                      "3.9",
+                      "4.2",
+                      "4.4",
+                      "4.5",
+                      "4.6",
+                      "4.7",
+                      "4.8",
+                      "4.8",
+                      "4.8"
+                    ],
+                    [
+                      "Powder",
+                      "3.1",
+                      "4.0",
+                      "4.4",
+                      "4.6",
+                      "4.7",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8"
+                    ]
+                  ],
+                  "caption": "Exercise 5 data – mass of CaCO₃ used up (g)"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b048",
                   "type": "image",
                   "image_ref": "img_g10_c17_rate_graph_en",
-                  "caption": "Reading a rate graph."
+                  "caption": "Graph of the Exercise 5 data: the powder curve is steeper."
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b018",
-                  "type": "text",
-                  "text": "**Reading a rate graph:** the steeper the curve, the faster the reaction. The curve becomes flat when one reactant is used up. In the textbook data, powder used 3.1 g in the first minute but chips only 2.1 g; both stop at 4.8 g because the same mass of acid reacts."
-                },
-                {
-                  "block_id": "sci_g10_c17_s_t01_b019",
-                  "type": "worked_example",
-                  "title": "Average rate from a table",
-                  "level": "standard",
-                  "problem": "Using the textbook data, find the average rate of using up CaCO₃ in the first 2 minutes for (a) powder (4.0 g) and (b) chips (2.9 g).",
-                  "given": [
-                    "powder 4.0 g in 2 min",
-                    "chips 2.9 g in 2 min"
+                  "block_id": "sci_g10_c17_f_t01_b049",
+                  "type": "bullets",
+                  "items": [
+                    "Put **time** on the horizontal axis and **mass used up** on the vertical axis, and start both curves at (0, 0).",
+                    "A **steeper** curve means a **faster** reaction.",
+                    "Both curves get less steep with time, because the reactants are being used up.",
+                    "When a curve becomes **flat**, the reaction has stopped.",
+                    "Both curves end at the same height (4.8 g), because the same amounts of reactants were used."
                   ],
-                  "required": "average rates",
+                  "title": "How to read the graph"
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b050",
+                  "type": "worked_example",
+                  "title": "Exercise 5: comparing the two rates",
+                  "level": "intermediate",
+                  "problem": "Using the data, (II) state which reaction is faster and (III) explain why.",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "Powder: 4.0 g ÷ 2 min = 2.0 g min⁻¹",
-                      "explanation": "rate = amount ÷ time."
+                      "working": "In the first minute: powder 3.1 g, chips 2.1 g",
+                      "explanation": "More used in the same time → faster."
                     },
                     {
                       "step": 2,
-                      "working": "Chips: 2.9 g ÷ 2 min = 1.45 g min⁻¹",
-                      "explanation": "Same formula."
+                      "working": "The powder reaction stops at 6 min; the chips reaction stops at 10 min",
+                      "explanation": "Same total (4.8 g) in less time → faster."
+                    },
+                    {
+                      "step": 3,
+                      "working": "Average rates: powder 4.8 ÷ 6 = 0.8 g min⁻¹; chips 4.8 ÷ 10 = 0.48 g min⁻¹",
+                      "explanation": ""
                     }
                   ],
-                  "final_answer": "Powder 2.0 g min⁻¹; chips 1.45 g min⁻¹, so the powder reacts faster.",
-                  "common_mistake": "Reading the rate from the flat part of the graph; the rate there is zero."
+                  "final_answer": "(II) The rate is higher with the powder. (III) The powder has a larger surface area in contact with the acid, so there are more collisions per unit time between acid particles and calcium carbonate particles."
                 },
                 {
-                  "block_id": "sci_g10_c17_s_t01_b020",
+                  "block_id": "sci_g10_c17_f_t01_b051",
                   "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "In \"explain\" questions write: the factor → more collisions per unit time → faster rate. For temperature also mention kinetic energy."
+                  "callout_type": "quick_check",
+                  "question": "Exercises 1, 2 and 4: (1) What is meant by the rate of a reaction? (2) Apart from catalysts, name three factors affecting rate. (4) What is a catalyst?",
+                  "answer": "(1) The amount of change (reactant used up or product formed) in unit time. (2) Surface area of reactants, temperature, and concentration of reactants (pressure for gases). (4) A substance that increases the rate of a reaction without being chemically used up.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c17_f_t01_b052",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Exercise 3: Briefly explain how each factor changes the rate.",
+                  "answer": "Larger surface area: more particles exposed, so more collisions per unit time. Higher temperature: particles move faster with more energy, so more (and more energetic) collisions. Higher concentration or pressure: more particles per unit volume, so more collisions per unit time. Catalyst: speeds up the reaction without being used up. Each of the first three increases the rate by increasing the number of collisions per unit time.",
+                  "reveal": true
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Rate = amount of change per unit time; measured by amount in a fixed time or time for a fixed amount.",
-              "Surface area, temperature, concentration/pressure and catalysts increase the rate by increasing effective collisions.",
-              "Catalysts are not consumed; inhibitors slow reactions; enzymes are biological catalysts.",
-              "Industrial catalysts: Fe (Haber), V₂O₅ (Contact), Pt (nitric acid), Ni (margarine)."
+              "Different reactions happen at very different speeds.",
+              "Rate of reaction = amount of change ÷ time taken.",
+              "The rate increases when surface area, temperature or concentration (pressure for gases) increases, or a catalyst is added.",
+              "These factors work by increasing the number of collisions between reactant particles per unit time.",
+              "A catalyst speeds up a reaction and is not used up; an inhibitor slows a reaction down.",
+              "Rate knowledge is used in industry (catalysts such as iron, V₂O₅, Pt, Ni) and at home (refrigerators, chewing food, cutting firewood)."
             ],
             "key_formulae": [
-              "rate = amount used ÷ time ;; steeper graph = faster"
+              "Rate = amount of reactant used up ÷ time",
+              "Rate = amount of product formed ÷ time"
             ],
             "essential_exam_points": [
-              "Keep all other variables constant when testing one factor (fair test)."
+              "In experiments, say which one factor you change and which you keep the same.",
+              "On a graph, a steeper slope means a faster rate; a flat line means the reaction has stopped.",
+              "Explain every factor using \"collisions per unit time\"."
             ],
             "learning_checklist": [
-              "I can describe Activity 17.1–17.4 with a fair test.",
-              "I can interpret a mass–time graph."
+              "I can define rate of reaction and calculate an average rate.",
+              "I can describe Activities 17.1–17.4 and explain their results.",
+              "I can draw and interpret a rate graph.",
+              "I can give daily-life and industrial uses of the factors affecting rate."
+            ]
+          }
+        },
+        "standard": {
+          "introduction": {
+            "what_you_will_learn": [
+              "Define rate of reaction and describe practical methods of measuring it",
+              "Explain the effects of surface area, temperature, concentration, pressure and catalysts in terms of collisions",
+              "Design fair tests and interpret rate–time data and graphs, including gradients and end points",
+              "Distinguish catalysts from inhibitors and relate catalysts to industry, biology and vehicles"
+            ],
+            "why_it_matters": "Industrial chemists must make products quickly but safely; food scientists must slow unwanted reactions. Rate control is central to both.",
+            "after_this_chapter": "You should be able to plan rate experiments, analyse graphs quantitatively, and justify every effect with collision reasoning."
+          },
+          "before_you_begin": [
+            {
+              "block_id": "sci_g10_c17_s_t00_b001",
+              "type": "heading",
+              "text": "Checklist"
+            },
+            {
+              "block_id": "sci_g10_c17_s_t00_b002",
+              "type": "table",
+              "headers": [
+                "Idea",
+                "Reminder"
+              ],
+              "rows": [
+                [
+                  "Particle model",
+                  "Particles in liquids and gases move randomly and collide constantly"
+                ],
+                [
+                  "Kinetic energy",
+                  "Rises with temperature"
+                ],
+                [
+                  "Concentration",
+                  "Amount of solute per unit volume of solution"
+                ],
+                [
+                  "Gradient",
+                  "Change in y ÷ change in x, read from a graph"
+                ]
+              ],
+              "caption": "Prerequisites"
+            }
+          ],
+          "topics": [
+            {
+              "topic_id": "sci_g10_c17_t01",
+              "display_order": 1,
+              "title": "Factors that affect the rate of reactions",
+              "blocks": [
+                {
+                  "block_id": "sci_g10_c17_s_t01_b001",
+                  "type": "heading",
+                  "text": "Rate of reaction"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b002",
+                  "type": "text",
+                  "text": "Reactions range from almost instantaneous (a firecracker, ignition of petrol, precipitation) to extremely slow (rusting, ripening, yoghurt formation, weathering)."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b003",
+                  "type": "table",
+                  "headers": [
+                    "Fast",
+                    "Slow"
+                  ],
+                  "rows": [
+                    [
+                      "Explosion of a firecracker; ignition of petrol; sodium with water; zinc with dilute acid; precipitation of BaSO₄",
+                      "Rusting of iron; ripening of fruit; digestion; making yoghurt; souring of milk; weathering of rock"
+                    ]
+                  ],
+                  "caption": "Assignment 17.1"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b004",
+                  "type": "definition",
+                  "term": "Rate of reaction",
+                  "definition": "The amount of change that takes place in unit time.",
+                  "simple_explanation": "Rate = change ÷ time."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b005",
+                  "type": "formula",
+                  "name": "Average rate",
+                  "expression": "Rate = amount of reactant used up (or product formed) ÷ time taken",
+                  "symbols": [
+                    {
+                      "symbol": "Amount",
+                      "meaning": "mass in g, gas volume in cm³, or moles",
+                      "unit": "g, cm³, mol"
+                    },
+                    {
+                      "symbol": "Time",
+                      "meaning": "time interval",
+                      "unit": "s, min"
+                    }
+                  ],
+                  "rearrangements": [
+                    "Time = amount ÷ rate"
+                  ]
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b006",
+                  "type": "chemical_equation",
+                  "title": "Reference reaction",
+                  "equation": "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)",
+                  "explanation": "Its rate can be followed by the loss of CaCO₃, by the volume of CO₂ produced, or by the loss of mass of the flask as CO₂ escapes."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b007",
+                  "type": "table",
+                  "headers": [
+                    "Approach (textbook)",
+                    "Practical version"
+                  ],
+                  "rows": [
+                    [
+                      "Amount changed in a fixed time",
+                      "Collect CO₂ in a gas syringe and read the volume every 30 s; or weigh the flask on a balance every minute (mass falls as CO₂ escapes)"
+                    ],
+                    [
+                      "Time for a fixed amount of change",
+                      "Time for a piece of solid to disappear (Activity 17.1); time for a colour to fade (Activity 17.2)"
+                    ]
+                  ],
+                  "caption": "Practical methods of measuring rate"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b008",
+                  "type": "callout",
+                  "callout_type": "exam_tip",
+                  "text": "When rate is judged by the **time** for a fixed change, rate ∝ 1 ÷ time: halving the time doubles the rate."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b009",
+                  "type": "heading",
+                  "text": "Collision theory"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b010",
+                  "type": "text",
+                  "text": "Reaction requires bonds in the reactants to break and new bonds to form. This can only happen when reactant particles **collide**, and only collisions with enough energy (and suitable orientation) are successful. Any change that increases the frequency of collisions, or the proportion of collisions that are energetic enough, increases the rate."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b011",
+                  "type": "image",
+                  "image_ref": "img_g10_c17_factors_overview_en",
+                  "caption": "Collision picture for each factor."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b012",
+                  "type": "heading",
+                  "text": "Surface area"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b013",
+                  "type": "image",
+                  "image_ref": "img_g10_c17_surface_area_cubes_en",
+                  "caption": "Same volume, double the surface."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b014",
+                  "type": "worked_example",
+                  "title": "Assignment 17.2 and beyond",
+                  "level": "intermediate",
+                  "problem": "(a) Compare the surface area of one 2 cm marble cube with that of eight 1 cm cubes. (b) What happens if each 1 cm cube is cut again into eight 0.5 cm cubes?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(a) 6 × 2² = 24 cm²; 8 × 6 × 1² = 48 cm²",
+                      "explanation": "Volume is unchanged: 8 cm³."
+                    },
+                    {
+                      "step": 2,
+                      "working": "(b) 64 cubes × 6 × 0.5² = 64 × 1.5 = 96 cm²",
+                      "explanation": "Each halving of the side doubles the area."
+                    }
+                  ],
+                  "final_answer": "(a) 24 cm² → 48 cm² (b) 96 cm²: surface area ∝ 1 ÷ side length for a fixed volume"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b015",
+                  "type": "experiment",
+                  "title": "Activity 17.1: Chips versus powder",
+                  "aim": "To investigate the effect of surface area on rate.",
+                  "materials": [
+                    "Equal masses of CaCO₃ chips and powder, dilute HCl, two beakers, a stopwatch"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Add equal volumes of the same acid to two beakers.",
+                    "Add the chips to one and time how long they take to disappear; repeat with the powder."
+                  ],
+                  "observations": "The powder effervesces more vigorously and disappears sooner.",
+                  "conclusion": "Increasing the surface area of a solid reactant increases the rate.",
+                  "explanation": "Only particles at the surface are accessible to the acid; a larger exposed area gives more collisions per unit time.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "Independent variable: particle size. Dependent variable: time to disappear. Controlled variables: mass of CaCO₃, volume and concentration of acid, temperature."
+                  ],
+                  "image_ref": "img_g10_c17_chips_powder_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b016",
+                  "type": "table",
+                  "headers": [
+                    "Practice",
+                    "Effect"
+                  ],
+                  "rows": [
+                    [
+                      "Chewing food",
+                      "Larger area for digestive enzymes"
+                    ],
+                    [
+                      "Splitting firewood; kindling with shavings",
+                      "Faster ignition and burning"
+                    ],
+                    [
+                      "Chopping vegetables",
+                      "Faster cooking"
+                    ],
+                    [
+                      "Powdered detergents and granulated sugar",
+                      "Faster dissolving and action"
+                    ],
+                    [
+                      "Grinding coffee, spices",
+                      "Faster extraction"
+                    ]
+                  ],
+                  "caption": "Assignment 17.3: Increasing surface area in daily life"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b017",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Fine combustible dust (flour, coal, sawdust) suspended in air can burn so fast that it explodes. Surface area is a serious industrial safety factor."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b018",
+                  "type": "heading",
+                  "text": "Temperature"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b019",
+                  "type": "experiment",
+                  "title": "Activity 17.2: Effect of temperature",
+                  "aim": "To investigate the effect of temperature on rate.",
+                  "materials": [
+                    "Two equal cleaned iron nails, very dilute KMnO₄ solution, dilute H₂SO₄, two test tubes, burner, stopwatch"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Place equal volumes of acidified, very dilute KMnO₄ in two tubes. Heat one.",
+                    "Add one nail to each and time the decolourisation."
+                  ],
+                  "observations": "The warm solution decolourises in less time.",
+                  "conclusion": "Rate increases with temperature.",
+                  "explanation": "At higher temperature the particles have greater kinetic energy: they collide more often and a larger fraction of the collisions has enough energy to react. (This second effect is the more important one.)",
+                  "exam_tip": "",
+                  "precautions": [
+                    "Use equal nails with equally clean surfaces; the only variable is temperature. For a fuller study, use a water bath at several measured temperatures."
+                  ],
+                  "image_ref": "img_g10_c17_temperature_kmno4_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b020",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "Refrigeration slows food spoilage; pressure cookers raise the boiling point so food cooks faster; warm conditions speed up fermentation of yoghurt and dough."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b021",
+                  "type": "heading",
+                  "text": "Concentration and pressure"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b022",
+                  "type": "experiment",
+                  "title": "Activity 17.3: Effect of concentration",
+                  "aim": "To investigate the effect of acid concentration on rate.",
+                  "materials": [
+                    "Three equal pieces of cleaned Mg ribbon, three test tubes, dilute HCl, water, rubber bands"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Mark the 15 ml level on each tube. Add 2.5, 5.0 and 7.5 ml of HCl and make each up to the mark with water.",
+                    "Add the magnesium and compare the effervescence."
+                  ],
+                  "observations": "Effervescence increases from 2.5 ml to 7.5 ml of acid.",
+                  "conclusion": "Rate increases with concentration.",
+                  "explanation": "More reactant particles per unit volume means more collisions with the Mg surface per unit time.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "The total volume is constant, so the amount of HCl per ml (the concentration) is in the ratio 1 : 2 : 3."
+                  ],
+                  "image_ref": "img_g10_c17_concentration_mg_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b023",
+                  "type": "table",
+                  "headers": [
+                    "Condition",
+                    "A",
+                    "B"
+                  ],
+                  "rows": [
+                    [
+                      "Mass of gas",
+                      "Same",
+                      "Same"
+                    ],
+                    [
+                      "Volume",
+                      "Larger",
+                      "Smaller"
+                    ],
+                    [
+                      "Pressure and concentration",
+                      "Lower",
+                      "Higher"
+                    ],
+                    [
+                      "Collision frequency",
+                      "Lower",
+                      "Higher"
+                    ],
+                    [
+                      "Rate",
+                      "Slower",
+                      "Faster"
+                    ]
+                  ],
+                  "caption": "Fig. 17.1: pressure of gases"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b024",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "Pressure affects the rate only when **gases** are reactants. Increasing the pressure on a reaction between a solid and a solution has no significant effect."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b025",
+                  "type": "heading",
+                  "text": "Catalysts and inhibitors"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b026",
+                  "type": "definition",
+                  "term": "Catalyst",
+                  "definition": "A substance that increases the rate of a reaction without being chemically consumed.",
+                  "simple_explanation": "It is recovered unchanged in mass and chemical composition."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b027",
+                  "type": "experiment",
+                  "title": "Activity 17.4: MnO₂ as a catalyst",
+                  "aim": "To show that MnO₂ catalyses the decomposition of H₂O₂ and is not consumed.",
+                  "materials": [
+                    "Two test tubes, fresh H₂O₂ solution, 0.2 g MnO₂ (weighed accurately), filter apparatus, balance"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Put equal volumes of H₂O₂ in two tubes; add 0.2 g MnO₂ to one.",
+                    "Compare the effervescence. Afterwards filter, dry and reweigh the MnO₂."
+                  ],
+                  "observations": "Rapid effervescence with MnO₂; very slow without. The recovered MnO₂ weighs 0.2 g.",
+                  "conclusion": "MnO₂ is a catalyst: it increases the rate and its mass is unchanged.",
+                  "explanation": "2H₂O₂(aq) → 2H₂O(l) + O₂(g). A glowing splint relights in the gas, confirming oxygen.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c17_catalyst_mno2_en"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b028",
+                  "type": "bullets",
+                  "items": [
+                    "Effective in small amounts",
+                    "Specific to particular reactions",
+                    "Chemically unchanged at the end, though the physical form may change (e.g. become finer)",
+                    "A catalyst changes the **rate**, not the **amount** of product: with the same reactants, the final yield is the same, only reached sooner"
+                  ],
+                  "title": "Properties of catalysts"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b029",
+                  "type": "definition",
+                  "term": "Inhibitor",
+                  "definition": "A substance that decreases the rate of a reaction.",
+                  "simple_explanation": "For example, a little dilute H₂SO₄ is added to stabilise hydrogen peroxide solution."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b030",
+                  "type": "table",
+                  "headers": [
+                    "Process",
+                    "Product",
+                    "Catalyst"
+                  ],
+                  "rows": [
+                    [
+                      "Haber process",
+                      "Ammonia (N₂ + 3H₂ → 2NH₃)",
+                      "Porous iron"
+                    ],
+                    [
+                      "Contact process",
+                      "Sulphuric acid (via 2SO₂ + O₂ → 2SO₃)",
+                      "Vanadium pentoxide (V₂O₅)"
+                    ],
+                    [
+                      "Oxidation of ammonia",
+                      "Nitric acid",
+                      "Platinum"
+                    ],
+                    [
+                      "Hydrogenation of unsaturated fats",
+                      "Margarine",
+                      "Nickel"
+                    ]
+                  ],
+                  "caption": "Table 17.1: Industrial catalysts"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b031",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Enzymes are biological catalysts for respiration, digestion, photosynthesis and protein synthesis. They are specific and work best near body temperature; high temperatures denature them, so the rate of an enzyme reaction falls above the optimum, unlike ordinary reactions."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b032",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "Catalytic converters (platinum-group metals) speed up 2CO + O₂ → 2CO₂ and 2NO + 2CO → N₂ + 2CO₂, turning toxic exhaust gases into less harmful ones."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b033",
+                  "type": "table",
+                  "headers": [
+                    "Catalyst",
+                    "Use"
+                  ],
+                  "rows": [
+                    [
+                      "Enzymes: amylase, pepsin, trypsin, lipase",
+                      "Digestion of starch, proteins and fats"
+                    ],
+                    [
+                      "Catalase",
+                      "2H₂O₂ → 2H₂O + O₂ in cells"
+                    ],
+                    [
+                      "Yeast enzymes",
+                      "Fermentation of sugar to ethanol and CO₂"
+                    ],
+                    [
+                      "Iron, V₂O₅, Pt, Ni",
+                      "Ammonia, sulphuric acid, nitric acid, margarine"
+                    ],
+                    [
+                      "Biological detergents (proteases, lipases)",
+                      "Removing protein and fat stains at low temperature"
+                    ]
+                  ],
+                  "caption": "Assignment 17.4: starter material for the booklet"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b034",
+                  "type": "heading",
+                  "text": "Analysing rate data (Exercise 5)"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b035",
+                  "type": "table",
+                  "headers": [
+                    "t / min",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11",
+                    "12"
+                  ],
+                  "rows": [
+                    [
+                      "Chips",
+                      "2.1",
+                      "2.9",
+                      "3.5",
+                      "3.9",
+                      "4.2",
+                      "4.4",
+                      "4.5",
+                      "4.6",
+                      "4.7",
+                      "4.8",
+                      "4.8",
+                      "4.8"
+                    ],
+                    [
+                      "Powder",
+                      "3.1",
+                      "4.0",
+                      "4.4",
+                      "4.6",
+                      "4.7",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8",
+                      "4.8"
+                    ]
+                  ],
+                  "caption": "Mass of CaCO₃ used up (g)"
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b036",
+                  "type": "image",
+                  "image_ref": "img_g10_c17_rate_graph_en",
+                  "caption": "Both curves start at the origin; the gradient is the rate."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b037",
+                  "type": "worked_example",
+                  "title": "Exercise 5 in full",
+                  "level": "exam",
+                  "problem": "(I) Draw both graphs on one grid. (II) Which reaction is faster? (III) Explain. (Extension: rates in the first minute and between minutes 4 and 5; average rates; mass of CO₂ formed in total. Ca = 40, C = 12, O = 16.)",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(I) Time on the x-axis (0–12 min), mass on the y-axis (0–5 g); plot both data sets from (0, 0) and draw smooth curves",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "(II) The powder: its curve is steeper at every early time, and it reaches the final 4.8 g at 6 min instead of 10 min",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "(III) The powder has a far larger surface area exposed to the acid, so there are more collisions per unit time between H⁺ ions (acid particles) and CaCO₃",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 4,
+                      "working": "First minute: powder 3.1 g min⁻¹, chips 2.1 g min⁻¹. Minutes 4–5: powder 0.1 g min⁻¹, chips 0.3 g min⁻¹",
+                      "explanation": "The rate falls as reactants are used up; by then the powder reaction is almost finished."
+                    },
+                    {
+                      "step": 5,
+                      "working": "Average rate to completion: powder 4.8 ÷ 6 = 0.80 g min⁻¹; chips 4.8 ÷ 10 = 0.48 g min⁻¹",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 6,
+                      "working": "CO₂: CaCO₃ (100 g) gives CO₂ (44 g), so 4.8 g gives 4.8 × 44 ÷ 100 = 2.112 g ≈ 2.1 g, in each case",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "The powder reacts faster; the final amount (4.8 g CaCO₃ used, about 2.1 g CO₂) is the same because the quantities of reactants were the same.",
+                  "common_mistake": "Saying the chips \"produce less\" CO₂. They produce the same amount, only more slowly."
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b038",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Why do both curves level off at 4.8 g and not at the full mass of calcium carbonate added?",
+                  "answer": "The reaction stops when one reactant runs out. If the levelling-off mass (4.8 g) is less than the mass of CaCO₃ added, the hydrochloric acid has been used up first (it is the limiting reactant) and some CaCO₃ remains. Since equal masses and equal volumes of acid were used, both reach the same end point.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c17_s_t01_b039",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Exercises 1–4 in brief.",
+                  "answer": "(1) Rate = amount of change per unit time. (2) Surface area, temperature, concentration (pressure for gases). (3) Each increases the number of collisions per unit time: more exposed particles, faster and more energetic particles, or more particles per unit volume. (4) A catalyst increases the rate without being chemically consumed.",
+                  "reveal": true
+                }
+              ]
+            }
+          ],
+          "chapter_summary": {
+            "summary": [
+              "Rate = amount of change ÷ time; measured as amount in a fixed time, or time for a fixed amount.",
+              "Collision theory: reactions need collisions with enough energy; more frequent or more energetic collisions give a faster reaction.",
+              "Rate rises with surface area, temperature, concentration (pressure for gases) and with catalysts; inhibitors reduce it.",
+              "Catalysts are specific, needed only in small amounts, unchanged chemically, and do not change the final yield.",
+              "On a graph of amount against time, the gradient is the rate; a horizontal line means the reaction has finished."
+            ],
+            "key_formulae": [
+              "Rate = Δamount ÷ Δtime",
+              "Rate ∝ 1 ÷ time (for a fixed amount of change)"
+            ],
+            "essential_exam_points": [
+              "Name the independent, dependent and controlled variables in rate experiments.",
+              "Quote numerical evidence from graphs (gradients, times to completion).",
+              "Distinguish rate from yield: catalysts and powders change speed, not the total amount of product."
+            ],
+            "learning_checklist": [
+              "I can explain all four factors with collision theory.",
+              "I can plan a fair test and analyse rate graphs quantitatively.",
+              "I can describe the uses of catalysts in industry, living organisms and vehicles."
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g10_c18",
