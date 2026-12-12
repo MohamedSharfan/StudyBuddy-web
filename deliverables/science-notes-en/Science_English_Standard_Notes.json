@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 3,
+      "chapter_count": 5,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -3992,6 +3992,1258 @@
                 "I can compare metals and non-metals and describe Na, Mg, N, S, C, Si and B.",
                 "I can classify Period 3 oxides and define amphoteric.",
                 "I can write formulae including polyatomic ions."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c04",
+          "chapter_number": 4,
+          "display_order": 4,
+          "chapter_name": "Newton's laws of motion",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c04_t01",
+              "topic_number": "4.1",
+              "display_order": 1,
+              "title": "Nature of force and its effects"
+            },
+            {
+              "topic_id": "sci_g10_c04_t02",
+              "topic_number": "4.2",
+              "display_order": 2,
+              "title": "Momentum"
+            },
+            {
+              "topic_id": "sci_g10_c04_t03",
+              "topic_number": "4.3",
+              "display_order": 3,
+              "title": "Mass and weight"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Force as a vector, its line of action, and the idea of a net (unbalanced) force",
+                "Newton's first law and inertia, applied to vehicles, passengers and seat belts",
+                "How Newton's second law leads to F = ma and to the definition of the newton",
+                "Newton's third law: identifying action–reaction pairs correctly",
+                "Momentum (p = mv) as a vector, and linking momentum changes to force",
+                "Mass versus weight, W = mg, and how weight varies with g"
+              ],
+              "why_it_matters": "Newton's laws are the foundation of mechanics. Together with the equations of motion from Chapter 2, they let you predict how any object will move when forces act on it. Examination questions combine these ideas: finding acceleration from a velocity change, then force; or weight, then mass, then momentum.",
+              "after_this_chapter": "You should be able to explain motion qualitatively using the correct law and to solve multi-step problems that combine F = ma, p = mv, W = mg and a = (v − u)/t."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c04_s_t00_b001",
+                "type": "heading",
+                "text": "Quick recall"
+              },
+              {
+                "block_id": "sci_g10_c04_s_t00_b002",
+                "type": "bullets",
+                "items": [
+                  "Acceleration a = (v − u)/t, unit m s⁻²; a negative value means deceleration.",
+                  "Vectors (displacement, velocity, acceleration, force, momentum) need a direction; scalars (distance, speed, mass, time) do not.",
+                  "Convert masses to kg (÷ 1000 for grams) before substituting."
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c04_t01",
+                "display_order": 1,
+                "title": "Nature of force and its effects",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b001",
+                    "type": "heading",
+                    "text": "Force and net force"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b002",
+                    "type": "text",
+                    "text": "A force is a push or a pull. It can change an object's state of rest or motion (start, stop, speed up, slow down, change direction) and can change its shape. Because the effect depends on direction (pushing a moving cart from behind speeds it up; pushing from the front slows it), **force is a vector**. The straight line through the point of application along the direction of the force is its **line of action**."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b003",
+                    "type": "text",
+                    "text": "When you push a heavy table, it does not move until your push exceeds the maximum resistive force (friction) the floor can supply. While the push is smaller, friction adjusts to equal it, the forces are **balanced**, the net force is zero and the table stays at rest. Once the push is greater, an **unbalanced (net) force** acts and the table accelerates. On a nearly frictionless surface (ice), even a tiny push is unbalanced and starts motion."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c04_unbalanced_force_en",
+                    "caption": "Balanced (net force zero, no motion) versus unbalanced forces (net force, motion begins)."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b005",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "A box at rest is pushed with 40 N to the right while friction acts with 40 N to the left. A second person then adds 15 N to the right. If friction can rise to at most 45 N, does the box move? What is the net force?",
+                    "answer": "Total push = 55 N. Friction can only reach 45 N, so the net force is 55 − 45 = 10 N to the right and the box starts to accelerate to the right.",
+                    "reveal": true,
+                    "explanation": "Friction only matches the applied force up to its maximum (limiting) value; you will study this in Chapter 5."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b006",
+                    "type": "heading",
+                    "text": "Newton's first law and inertia"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b007",
+                    "type": "definition",
+                    "term": "Newton's first law",
+                    "definition": "Until an unbalanced force is applied on it, a body at rest remains stationary and a body in motion continues to move with uniform velocity.\n\nThe tendency of a body to remain at rest or in uniform motion is called **inertia**; it increases with mass. The first law also **defines** force: force is whatever changes a body's state of rest or uniform motion.\n\nMoving bodies on Earth appear to stop \"on their own\" only because resistive forces act. A carom disc struck on a dry board stops after a short distance; when talcum powder reduces friction, the same strike sends it much further. In the limit of zero friction it would never stop."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b008",
+                    "type": "experiment",
+                    "title": "Carom disc and talcum powder",
+                    "aim": "To show that a moving body stops because of a resistive force (friction).",
+                    "materials": [
+                      "Carom board, disc/striker, talcum powder"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Flick the disc with a fingernail and note the distance travelled.",
+                      "Dust the board with talcum powder and flick with about the same force."
+                    ],
+                    "observations": "The disc travels much further on the powdered board.",
+                    "conclusion": "Friction is the force that stops the disc. With less friction, the change in motion is smaller, consistent with Newton's first law.",
+                    "explanation": "",
+                    "exam_tip": "Repeat several times and average the distances to reduce the effect of unequal flicks."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b009",
+                    "type": "image",
+                    "image_ref": "img_g10_c04_inertia_bus_en",
+                    "caption": "Inertia in a bus: forward fall on sudden braking, backward fall on sudden starting."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b010",
+                    "type": "table",
+                    "headers": [
+                      "Situation",
+                      "Force acts on",
+                      "Part with no force",
+                      "That part tends to...",
+                      "Passenger falls"
+                    ],
+                    "rows": [
+                      [
+                        "Moving bus brakes suddenly",
+                        "Feet (friction from floor stops them)",
+                        "Upper body",
+                        "continue moving forward",
+                        "Forward"
+                      ],
+                      [
+                        "Stationary bus starts suddenly",
+                        "Feet (floor drags them forward)",
+                        "Upper body",
+                        "remain at rest",
+                        "Backward"
+                      ]
+                    ],
+                    "caption": "Explaining passenger motion with the first law"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b011",
+                    "type": "text",
+                    "text": "A **seat belt** applies a force to the upper body as well, so the whole body decelerates with the vehicle instead of the upper body continuing forward into the dashboard or windscreen."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b012",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "In \"explain\" questions, a full-mark answer names (1) the part of the body acted on by a force, (2) the part with no force, and (3) states that by Newton's first law (inertia) that part keeps its previous state of motion."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b013",
+                    "type": "heading",
+                    "text": "Newton's second law"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b014",
+                    "type": "definition",
+                    "term": "Newton's second law",
+                    "definition": "The acceleration of a body is directly proportional to the unbalanced force acting on it and inversely proportional to its mass.\n\nSo a ∝ F (m constant) and a ∝ 1/m (F constant). Combining, a ∝ F/m, so F/(ma) = constant. The newton is defined to make this constant 1:"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b015",
+                    "type": "definition",
+                    "term": "1 newton (1 N)",
+                    "definition": "The force that produces an acceleration of 1 m s⁻² in a mass of 1 kg. Hence 1 N = 1 kg m s⁻²."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b016",
+                    "type": "formula",
+                    "name": "Newton's second law",
+                    "expression": "F = ma",
+                    "symbols": [
+                      {
+                        "symbol": "F",
+                        "meaning": "net (unbalanced) force",
+                        "unit": "N"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "a",
+                        "meaning": "acceleration (same direction as F)",
+                        "unit": "m s⁻²"
+                      }
+                    ],
+                    "rearrangements": [
+                      "a = F/m",
+                      "m = F/a"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b017",
+                    "type": "image",
+                    "image_ref": "img_g10_c04_second_law_graphs_en",
+                    "caption": "a–F is a straight line through the origin (gradient 1/m); a–m is a curve showing inverse proportion."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b018",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "In an a–F graph for a trolley, the straight line passes through (6 N, 3 m s⁻²). What is the mass of the trolley? What would the gradient be for a trolley of twice the mass?",
+                    "answer": "m = F/a = 6/3 = 2 kg. The gradient of the a–F graph is a/F = 1/m = 0.5 kg⁻¹; for 4 kg it would be 0.25 kg⁻¹ (a less steep line).",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b019",
+                    "type": "experiment",
+                    "title": "Trolley and rubber bands",
+                    "aim": "To investigate how the acceleration of a trolley depends on (a) the applied force and (b) the mass.",
+                    "materials": [
+                      "Trolley, three identical rubber bands, smooth horizontal surface, slotted masses"
+                    ],
+                    "safety": [
+                      "Avoid over-stretching bands; wear eye protection if available."
+                    ],
+                    "steps": [
+                      "Stretch one rubber band to a fixed length (to the far end of the trolley) and, keeping that extension constant, let it pull the trolley while you move along with it.",
+                      "Repeat with two and then three identical bands stretched to the same length (force 2F and 3F).",
+                      "Return to one band and add one, then two, masses to the trolley."
+                    ],
+                    "observations": "Acceleration increases with the number of bands; for a fixed force, acceleration decreases as mass is added.",
+                    "conclusion": "a increases with F at constant mass and decreases with m at constant force, i.e. a = F/m.",
+                    "explanation": "This is a qualitative demonstration; a quantitative version uses a ticker-timer or light gates to measure a.",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Keeping the extension constant keeps the force constant; identical bands make the forces F, 2F, 3F."
+                    ],
+                    "image_ref": "img_g10_c04_trolley_rubber_bands_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b020",
+                    "type": "worked_example",
+                    "title": "Textbook examples combined",
+                    "level": "foundation",
+                    "problem": "(a) Force to give 5 kg an acceleration of 2 m s⁻². (b) Acceleration of a 6 kg body when 12 N acts along its motion. (c) Mass of an object accelerated at 2 m s⁻² by 8 N.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) F = ma = 5 × 2 = 10 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) a = F/m = 12/6 = 2 m s⁻²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) m = F/a = 8/2 = 4 kg",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 10 N (b) 2 m s⁻² (c) 4 kg"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b021",
+                    "type": "worked_example",
+                    "title": "Exercise 4.1 and Miscellaneous Q3",
+                    "level": "intermediate",
+                    "problem": "Complete: (i) ? N, 3 kg, 2 m s⁻² (ii) 40 N, 10 kg, ? (iii) 30 N, ?, 1.5 m s⁻² (iv) 2 N, 500 kg, ? (v) ?, 10 kg, 2 m s⁻² (vi) 60 N, 12 kg, ? (vii) 4 N, 500 g, ? (viii) 40 N, ?, 5 m s⁻²",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) 3 × 2 = 6 N; (ii) 40/10 = 4 m s⁻²; (iii) 30/1.5 = 20 kg; (iv) 2/500 = 0.004 m s⁻²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(v) 10 × 2 = 20 N; (vi) 60/12 = 5 m s⁻²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(vii) 500 g = 0.5 kg, a = 4/0.5 = 8 m s⁻²; (viii) 40/5 = 8 kg",
+                        "explanation": "Convert grams first."
+                      }
+                    ],
+                    "final_answer": "6 N; 4 m s⁻²; 20 kg; 0.004 m s⁻²; 20 N; 5 m s⁻²; 8 m s⁻²; 8 kg"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b022",
+                    "type": "worked_example",
+                    "title": "Force from a velocity change",
+                    "level": "exam",
+                    "problem": "A 6 kg object speeds up from 5 m s⁻¹ to 13 m s⁻¹ in 5 s. Find the net force. A 12 kg body has 6 N applied along its motion; find its acceleration.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "a = (v − u)/t = (13 − 5)/5 = 1.6 m s⁻²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "F = ma = 6 × 1.6 = 9.6 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Second part: a = F/m = 6/12 = 0.5 m s⁻²",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "9.6 N; 0.5 m s⁻²"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b023",
+                    "type": "worked_example",
+                    "title": "Opposing force",
+                    "level": "intermediate",
+                    "problem": "A 4 kg body moves with uniform velocity. A 6 N force is applied (a) along the motion, (b) opposite to the motion. Find the acceleration in each case.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) a = 6/4 = +1.5 m s⁻² (speeds up)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) a = −6/4 = −1.5 m s⁻², i.e. a deceleration of 1.5 m s⁻²",
+                        "explanation": "Taking the direction of motion as positive."
+                      }
+                    ],
+                    "final_answer": "(a) 1.5 m s⁻² (b) deceleration 1.5 m s⁻²"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b024",
+                    "type": "heading",
+                    "text": "Newton's third law"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b025",
+                    "type": "definition",
+                    "term": "Newton's third law",
+                    "definition": "For every action, there is an equal and opposite reaction.\n\nAn action is a force exerted by body A on body B; the reaction is the force exerted by B on A. The pair are equal in magnitude, opposite in direction, act simultaneously, are of the same kind (both contact, both gravitational…) and act on **different bodies**, so they never cancel."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b026",
+                    "type": "experiment",
+                    "title": "Balloon on a wire",
+                    "aim": "To demonstrate action and reaction.",
+                    "materials": [
+                      "Balloon, drinking straw, cellotape, thread, a straight wire fixed horizontally between two supports"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Thread the straw on the wire. Inflate the balloon, tie the neck with thread and tape the balloon to the straw.",
+                      "Release the thread."
+                    ],
+                    "observations": "The balloon moves along the wire opposite to the direction of the escaping air. (A free balloon released with its neck downwards first shoots upwards.)",
+                    "conclusion": "The balloon's stretched walls push the air out (action); the air pushes the balloon the other way (reaction).",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b027",
+                    "type": "image",
+                    "image_ref": "img_g10_c04_action_reaction_en",
+                    "caption": "Action–reaction pairs: balloon and air, oars and water, two children pushing each other on planks over glass balls."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b028",
+                    "type": "table",
+                    "headers": [
+                      "Example",
+                      "Action",
+                      "Reaction"
+                    ],
+                    "rows": [
+                      [
+                        "Children on planks over glass balls",
+                        "A pushes B",
+                        "B pushes A (both move apart)"
+                      ],
+                      [
+                        "Rowing",
+                        "Oar pushes water backwards",
+                        "Water pushes oar/boat forwards"
+                      ],
+                      [
+                        "Swimming",
+                        "Hands push water backwards",
+                        "Water pushes swimmer forwards"
+                      ],
+                      [
+                        "Walking",
+                        "Foot pushes ground backwards",
+                        "Ground pushes foot forwards (needs friction)"
+                      ],
+                      [
+                        "Gun firing",
+                        "Gun pushes bullet forwards",
+                        "Bullet pushes gun backwards (recoil)"
+                      ],
+                      [
+                        "Book on table",
+                        "Book pushes down on table",
+                        "Table pushes up on book"
+                      ]
+                    ],
+                    "caption": "Identifying action–reaction pairs"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t01_b029",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "For a book resting on a table, the book's **weight** and the table's upward push are equal and opposite, but they are **not** an action–reaction pair: both act on the **same** body (the book) and they are of different kinds. They are balanced forces (first law). The reaction to the book's weight is the book's gravitational pull on the **Earth**."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c04_t02",
+                "display_order": 2,
+                "title": "Momentum",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b001",
+                    "type": "heading",
+                    "text": "Defining momentum"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b002",
+                    "type": "text",
+                    "text": "How hard a body is to stop depends on its mass (a shot-put versus a pen thrown at the same speed) and its velocity (a fast bullet versus the same bullet handed to you). Momentum combines both."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b003",
+                    "type": "definition",
+                    "term": "Momentum",
+                    "definition": "The product of a body's mass and velocity: p = mv. It is a vector in the direction of the velocity; SI unit kg m s⁻¹."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b004",
+                    "type": "formula",
+                    "name": "Momentum",
+                    "expression": "p = mv",
+                    "symbols": [
+                      {
+                        "symbol": "p",
+                        "meaning": "momentum",
+                        "unit": "kg m s⁻¹"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "v",
+                        "meaning": "velocity",
+                        "unit": "m s⁻¹"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b005",
+                    "type": "heading",
+                    "text": "Momentum and force"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b006",
+                    "type": "text",
+                    "text": "Combining F = ma with a = (v − u)/t gives F = m(v − u)/t = (mv − mu)/t. So the net force equals the **rate of change of momentum**. This is why a large change of momentum in a short time needs a large force, and why spreading a change over a longer time (bending your hands when catching a ball, crumple zones and airbags in cars) reduces the force."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b007",
+                    "type": "formula",
+                    "name": "Force as rate of change of momentum",
+                    "expression": "F = (mv − mu) ÷ t",
+                    "symbols": [
+                      {
+                        "symbol": "mv − mu",
+                        "meaning": "change in momentum",
+                        "unit": "kg m s⁻¹"
+                      },
+                      {
+                        "symbol": "t",
+                        "meaning": "time for the change",
+                        "unit": "s"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b008",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "A cricket fielder pulls the hands back while catching a fast ball. The ball's momentum is reduced to zero over a longer time, so the force on the hands is smaller and less painful."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b009",
+                    "type": "worked_example",
+                    "title": "Momentum calculations (textbook and Exercise 4.2)",
+                    "level": "intermediate",
+                    "problem": "Find the momentum: (a) 2000 kg at 20 m s⁻¹ (b) 10 g bullet at 400 m s⁻¹ (c) 800 kg car at 5 m s⁻¹ (d) 600 g at 5 m s⁻¹ (e) 200 g at 4 m s⁻¹. (f) Find the velocity of a 500 g object with momentum 6 kg m s⁻¹.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 2000 × 20 = 40 000 kg m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 0.01 × 400 = 4 kg m s⁻¹",
+                        "explanation": "10 g = 0.01 kg"
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 800 × 5 = 4000 kg m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) 0.6 × 5 = 3 kg m s⁻¹; (e) 0.2 × 4 = 0.8 kg m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "(f) v = p/m = 6/0.5 = 12 m s⁻¹",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "40 000; 4; 4000; 3; 0.8 kg m s⁻¹; 12 m s⁻¹"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b010",
+                    "type": "worked_example",
+                    "title": "Vertical projection",
+                    "level": "intermediate",
+                    "problem": "A 3 kg object is projected upwards at 10 m s⁻¹. Find its momentum (a) at launch, (b) at the highest point. (c) Also find the mass of a body moving at 3 m s⁻¹ with momentum 6 kg m s⁻¹ and the momentum of 750 g moving at 8 m s⁻¹.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) p = 3 × 10 = 30 kg m s⁻¹ upwards",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) v = 0 at the top, so p = 0",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) m = p/v = 6/3 = 2 kg; p = 0.75 × 8 = 6 kg m s⁻¹",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 30 kg m s⁻¹ upwards (b) 0 (c) 2 kg; 6 kg m s⁻¹"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t02_b011",
+                    "type": "worked_example",
+                    "title": "Force from change of momentum",
+                    "level": "exam",
+                    "problem": "A 0.15 kg ball moving at 20 m s⁻¹ is caught and brought to rest. Find the average force on the hands if the catch takes (a) 0.05 s, (b) 0.3 s.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Change in momentum = mv − mu = 0.15 × 0 − 0.15 × 20 = −3 kg m s⁻¹",
+                        "explanation": "The minus sign shows the force opposes the motion."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(a) F = 3 ÷ 0.05 = 60 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(b) F = 3 ÷ 0.3 = 10 N",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 60 N (b) 10 N: increasing the stopping time reduces the force six-fold."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c04_t03",
+                "display_order": 3,
+                "title": "Mass and weight",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b001",
+                    "type": "heading",
+                    "text": "Definitions"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b002",
+                    "type": "definition",
+                    "term": "Mass",
+                    "definition": "The amount of matter in a body; SI unit kg; a scalar that does not depend on location."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b003",
+                    "type": "definition",
+                    "term": "Weight",
+                    "definition": "The gravitational force with which the Earth attracts a body; SI unit N; a vector directed towards the Earth's centre, acting through the body's centre of gravity.\n\nFor a freely falling body, the only force is its weight and the acceleration is g. Applying F = ma:"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b004",
+                    "type": "formula",
+                    "name": "Weight",
+                    "expression": "W = mg",
+                    "symbols": [
+                      {
+                        "symbol": "W",
+                        "meaning": "weight",
+                        "unit": "N"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "kg"
+                      },
+                      {
+                        "symbol": "g",
+                        "meaning": "gravitational acceleration (≈ 9.8 m s⁻² at sea level)",
+                        "unit": "m s⁻²\n\nSo 1 kg weighs 9.8 N and 3 kg weighs 3 × 9.8 = 29.4 N at sea level. Because g decreases with height above sea level, a body weighs slightly less on a mountain top; on the Moon, g is about 1/6 of Earth's, so weight is about 1/6 while mass is unchanged."
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c04_mass_weight_en",
+                    "caption": "The same 60 kg mass weighs 600 N on Earth and 100 N on the Moon (g = 10 m s⁻² on Earth)."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b006",
+                    "type": "table",
+                    "headers": [
+                      "Property",
+                      "Mass",
+                      "Weight"
+                    ],
+                    "rows": [
+                      [
+                        "Definition",
+                        "Quantity of matter",
+                        "Gravitational force on the body"
+                      ],
+                      [
+                        "Scalar/vector",
+                        "Scalar",
+                        "Vector (downwards)"
+                      ],
+                      [
+                        "Unit",
+                        "kg",
+                        "N"
+                      ],
+                      [
+                        "Depends on location?",
+                        "No",
+                        "Yes (varies with g)"
+                      ],
+                      [
+                        "Instrument",
+                        "Beam balance",
+                        "Spring balance"
+                      ]
+                    ],
+                    "caption": "Mass versus weight"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b007",
+                    "type": "worked_example",
+                    "title": "Weight on Earth and Moon",
+                    "level": "foundation",
+                    "problem": "An object has mass 60 kg. Find its weight on Earth (g = 10 m s⁻²) and on the Moon (g = 1/6 of Earth's).",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "W(Earth) = 60 × 10 = 600 N",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "W(Moon) = 600 ÷ 6 = 100 N",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "600 N; 100 N (mass stays 60 kg)"
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b008",
+                    "type": "worked_example",
+                    "title": "Miscellaneous exercise 10",
+                    "level": "exam",
+                    "problem": "The weight of an object is 5 N (g = 10 m s⁻²). At an instant its momentum is 6 kg m s⁻¹. A force opposite to its motion reduces its velocity to 4 m s⁻¹ in 4 s. Find the force.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "m = W/g = 5/10 = 0.5 kg",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "u = p/m = 6/0.5 = 12 m s⁻¹",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "a = (v − u)/t = (4 − 12)/4 = −2 m s⁻²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "F = ma = 0.5 × (−2) = −1 N",
+                        "explanation": "Alternatively F = (mv − mu)/t = (2 − 6)/4 = −1 N."
+                      }
+                    ],
+                    "final_answer": "1 N, acting opposite to the direction of motion.",
+                    "common_mistake": "Using the weight (5 N) as the mass. Weight must be divided by g to get mass."
+                  },
+                  {
+                    "block_id": "sci_g10_c04_s_t03_b009",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "A spring balance on Earth reads 49 N for a stone (g = 9.8 m s⁻²). What would (a) a beam balance and (b) the spring balance read on the Moon?",
+                    "answer": "Mass = 49/9.8 = 5 kg. (a) The beam balance compares masses, so it still balances against 5 kg. (b) The spring balance reads the weight, about 49/6 ≈ 8.2 N.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Force is a vector; only the net (unbalanced) force changes a body's motion. Balanced forces give zero net force.",
+                "First law (inertia): without an unbalanced force, a body stays at rest or in uniform velocity. It explains passenger motion in buses and the need for seat belts.",
+                "Second law: a ∝ F and a ∝ 1/m, giving F = ma with 1 N = 1 kg m s⁻². Net force also equals the rate of change of momentum.",
+                "Third law: action and reaction are equal, opposite, simultaneous and act on different bodies.",
+                "Momentum p = mv, a vector with unit kg m s⁻¹; zero for a body at rest.",
+                "Mass (kg) is constant; weight W = mg (N) varies with g, being about 1/6 as much on the Moon."
+              ],
+              "key_formulae": [
+                "F = ma",
+                "p = mv",
+                "F = (mv − mu) ÷ t",
+                "W = mg"
+              ],
+              "essential_exam_points": [
+                "Show the formula, substitution with units, and the answer with unit and direction.",
+                "Distinguish balanced forces (same body) from action–reaction pairs (different bodies).",
+                "In multi-step problems find the missing quantity in order: mass from weight, velocity from momentum, acceleration from velocities, then force."
+              ],
+              "learning_checklist": [
+                "I can explain inertia-based situations using Newton's first law.",
+                "I can solve problems with F = ma, p = mv and W = mg, converting units correctly.",
+                "I can identify action–reaction pairs and explain why they do not cancel.",
+                "I can explain why weight changes from place to place but mass does not."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c05",
+          "chapter_number": 5,
+          "display_order": 5,
+          "chapter_name": "Friction",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c05_t01",
+              "topic_number": "5.1",
+              "display_order": 1,
+              "title": "Nature of friction"
+            },
+            {
+              "topic_id": "sci_g10_c05_t02",
+              "topic_number": "5.2",
+              "display_order": 2,
+              "title": "Static, limiting and dynamic states of frictional forces"
+            },
+            {
+              "topic_id": "sci_g10_c05_t03",
+              "topic_number": "5.3",
+              "display_order": 3,
+              "title": "Factors affecting the limiting frictional force"
+            },
+            {
+              "topic_id": "sci_g10_c05_t04",
+              "topic_number": "5.4",
+              "display_order": 4,
+              "title": "Practical applications of friction"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Friction as a self-adjusting force that opposes relative motion or the tendency to move",
+                "Static, limiting and dynamic friction and how friction varies with the applied force",
+                "Controlled experiments showing that limiting friction depends on the nature of the surfaces and the normal reaction, but not on the area of contact",
+                "Reducing friction (polishing, lubrication, bearings) and using friction (walking, tyres, ropes, brakes)"
+              ],
+              "why_it_matters": "Friction connects Newton's laws to real motion: it is the resistive force that stops moving objects and the force that lets us walk and brake. Questions test definitions, graph interpretation, experimental design (controlled variables) and applications.",
+              "after_this_chapter": "You should be able to predict the frictional force on an object for any applied force, design and explain fair tests on friction, and justify engineering choices that increase or reduce friction."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c05_s_t00_b001",
+                "type": "heading",
+                "text": "Recall"
+              },
+              {
+                "block_id": "sci_g10_c05_s_t00_b002",
+                "type": "bullets",
+                "items": [
+                  "Net (unbalanced) force changes motion; balanced forces give zero net force (Chapter 4).",
+                  "Weight W = mg acts downwards; on a horizontal surface the **normal reaction** R (the surface's perpendicular push) equals W.",
+                  "A Newton (spring) balance measures force in N."
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c05_t01",
+                "display_order": 1,
+                "title": "Nature of friction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b001",
+                    "type": "heading",
+                    "text": "Friction opposes relative motion"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b002",
+                    "type": "text",
+                    "text": "An object sliding on a surface slows and stops because the surface exerts a force opposite to the motion: **friction**. On a smoother surface the same object slides further, because friction is smaller."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b003",
+                    "type": "definition",
+                    "term": "Frictional force",
+                    "definition": "The force acting between the surfaces of two bodies in contact that opposes their relative motion, or opposes their tendency to move relative to each other.\n\nAt a microscopic level, surfaces are uneven; their irregularities interlock and must be forced past each other."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c05_surface_roughness_en",
+                    "caption": "Interlocking irregularities of dry surfaces; a lubricant film separates the surfaces."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b005",
+                    "type": "heading",
+                    "text": "A self-adjusting force"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b006",
+                    "type": "text",
+                    "text": "When you push a table with a small force, friction is equal and opposite and the table stays at rest. If you push harder, friction **automatically increases** to keep the balance. But friction has a maximum value. Once the applied force exceeds it, the difference is an unbalanced force that starts the motion."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t01_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "A crate on a horizontal floor is pushed with 30 N and does not move. A student says \"the friction must be bigger than 30 N, otherwise it would move.\" Is the student right?",
+                    "answer": "No. If friction were bigger than 30 N there would be a net force backwards and the crate would accelerate backwards, which is impossible. Friction is exactly 30 N (equal and opposite), giving zero net force.\n\nFriction also acts in liquids and gases (viscous drag, air resistance), but this chapter deals with friction between solids.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c05_t02",
+                "display_order": 2,
+                "title": "Static, limiting and dynamic states of frictional forces",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b001",
+                    "type": "heading",
+                    "text": "Three states"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b002",
+                    "type": "table",
+                    "headers": [
+                      "State",
+                      "Situation",
+                      "Magnitude"
+                    ],
+                    "rows": [
+                      [
+                        "Static friction",
+                        "Force applied, no relative motion",
+                        "Equal to the applied force (0 up to the maximum)"
+                      ],
+                      [
+                        "Limiting friction",
+                        "Body on the point of moving",
+                        "Maximum static friction"
+                      ],
+                      [
+                        "Dynamic (kinetic) friction",
+                        "Body in relative motion",
+                        "Slightly less than limiting friction; nearly constant"
+                      ]
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b003",
+                    "type": "experiment",
+                    "title": "Activity 1: Measuring the limiting frictional force",
+                    "aim": "To find the maximum frictional force between a block and a table.",
+                    "materials": [
+                      "Wooden block (≈ 60 N) with a ring, Newton balance, horizontal table"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Attach the balance to the ring and pull horizontally with a very small force.",
+                      "Increase the force gradually and record the reading at the instant the block just begins to move.",
+                      "Continue pulling so that the block slides at a steady (uniform) speed and record the reading."
+                    ],
+                    "observations": "The block stays at rest for small forces; it starts to move at a particular reading; the reading for steady sliding is slightly smaller.",
+                    "conclusion": "Reading at the start of motion = limiting friction. Reading for uniform sliding = dynamic friction, which is slightly smaller.",
+                    "explanation": "At uniform velocity the net force is zero (Newton's first law), so the pull equals the dynamic friction.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c05_friction_balance_setup_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b004",
+                    "type": "definition",
+                    "term": "Static friction",
+                    "definition": "The frictional force acting before motion begins; it equals the applied force and varies with it."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b005",
+                    "type": "definition",
+                    "term": "Limiting frictional force",
+                    "definition": "The maximum frictional force between two surfaces in contact; equal to the minimum force needed to just start relative motion."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b006",
+                    "type": "definition",
+                    "term": "Dynamic friction",
+                    "definition": "The frictional force acting between surfaces in relative motion; slightly less than limiting friction."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c05_friction_graph_en",
+                    "caption": "Frictional force versus applied force: a 45° rise (static friction = applied force) to the limiting value, then a slight drop to dynamic friction."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b008",
+                    "type": "worked_example",
+                    "title": "Net force after motion starts",
+                    "level": "exam",
+                    "problem": "A 5 kg box has limiting friction 30 N and dynamic friction 25 N with a floor. It is pushed horizontally with 20 N, then 30 N, then 40 N. For each, give the friction and the acceleration (if any).",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "20 N < 30 N: static friction = 20 N, net force 0, a = 0",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "30 N: friction reaches the limiting value 30 N; the box is on the point of moving, a = 0",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "40 N > 30 N: the box moves, so friction = dynamic = 25 N",
+                        "explanation": "Use dynamic friction once moving."
+                      },
+                      {
+                        "step": 4,
+                        "working": "Net force = 40 − 25 = 15 N; a = F/m = 15/5 = 3 m s⁻²",
+                        "explanation": "Newton's second law."
+                      }
+                    ],
+                    "final_answer": "20 N, a = 0; 30 N, a = 0 (impending motion); 25 N, a = 3 m s⁻²",
+                    "common_mistake": "Subtracting the limiting friction (30 N) for a moving box; a moving box experiences dynamic friction."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t02_b009",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Explain the shape of the friction graph in three phrases: \"static friction increases equal to the applied force\", \"reaches a maximum called limiting friction\", \"falls slightly to dynamic friction once motion starts\"."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c05_t03",
+                "display_order": 3,
+                "title": "Factors affecting the limiting frictional force",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b001",
+                    "type": "heading",
+                    "text": "Designing fair tests"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b002",
+                    "type": "text",
+                    "text": "Each activity changes **one** independent variable, measures the limiting friction (dependent variable) and keeps everything else constant (controlled variables)."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b003",
+                    "type": "table",
+                    "headers": [
+                      "Activity",
+                      "Independent variable (changed)",
+                      "Controlled variables",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "2",
+                        "Nature of surfaces (sand papers of increasing roughness)",
+                        "Block weight, area, table",
+                        "Limiting friction increases with roughness"
+                      ],
+                      [
+                        "3",
+                        "Area of contact (faces A, B, C of the same block, same sand paper)",
+                        "Weight, nature of surfaces",
+                        "Limiting friction is unchanged"
+                      ],
+                      [
+                        "4",
+                        "Normal reaction (stacking 1, 2, 3 blocks of 20 N each)",
+                        "Nature of surfaces, bottom block",
+                        "Limiting friction increases with R"
+                      ]
+                    ],
+                    "caption": "The three investigations"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c05_friction_factors_en",
+                    "caption": "Nature of surfaces and normal reaction affect limiting friction; area of contact does not."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b005",
+                    "type": "experiment",
+                    "title": "Activity 2: Nature of surfaces",
+                    "aim": "To test whether limiting friction depends on the nature of the surfaces in contact.",
+                    "materials": [
+                      "Wooden block (≈ 60 N), Newton balance, sand papers of different roughness"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Cover the bottom face fully with the finest sand paper (rough side out) and measure the limiting friction.",
+                      "Repeat with progressively rougher sand papers."
+                    ],
+                    "observations": "Limiting friction increases with roughness.",
+                    "conclusion": "Limiting friction depends on the nature of the surfaces in contact.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b006",
+                    "type": "experiment",
+                    "title": "Activity 3: Area of contact",
+                    "aim": "To test whether limiting friction depends on the area of contact.",
+                    "materials": [
+                      "Rectangular block (≈ 60 N) with faces of different areas, identical sand paper on each face, Newton balance"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Measure the limiting friction with the largest face on the table, then with each smaller face."
+                    ],
+                    "observations": "The limiting friction is the same for every face.",
+                    "conclusion": "Limiting friction is independent of the area of contact.",
+                    "explanation": "Reducing the area increases how hard each part of the surfaces is pressed together; the total frictional force stays the same.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b007",
+                    "type": "experiment",
+                    "title": "Activity 4: Normal reaction",
+                    "aim": "To test how limiting friction depends on the normal reaction.",
+                    "materials": [
+                      "Three wooden blocks of 20 N each, Newton balance"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Measure the limiting friction for one block, then with a second and third block stacked on it."
+                    ],
+                    "observations": "Limiting friction increases as blocks are added.",
+                    "conclusion": "Limiting friction increases with the normal reaction (here R = total weight).",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b008",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "In Activity 4 a student obtains 6 N, 12 N and 18 N for 20 N, 40 N and 60 N loads. What relationship does this suggest, and what limiting friction would you predict for 50 N?",
+                    "answer": "Limiting friction is directly proportional to the normal reaction (ratio 6/20 = 0.3 each time). For 50 N, predicted limiting friction = 0.3 × 50 = 15 N.",
+                    "reveal": true,
+                    "explanation": "This constant ratio is called the coefficient of friction; it is beyond the O/L syllabus but explains the pattern."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t03_b009",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "\"A wide tyre grips better because of its larger area.\" According to the laws of friction for solids, limiting friction does not depend on area. (Wide tyres are used for other reasons, such as heat dissipation and stability.)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c05_t04",
+                "display_order": 4,
+                "title": "Practical applications of friction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b001",
+                    "type": "heading",
+                    "text": "Problems caused by friction"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b002",
+                    "type": "text",
+                    "text": "Sliding parts in machines do extra work against friction. This energy is wasted as heat (raising the temperature of the parts) and causes wear."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b003",
+                    "type": "table",
+                    "headers": [
+                      "Method",
+                      "Principle",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Polishing surfaces",
+                        "Reduces surface irregularities",
+                        "Polished shafts and cylinders"
+                      ],
+                      [
+                        "Lubricants (oil, grease, graphite)",
+                        "Thin film separates the surfaces",
+                        "Engine oil, greased axles, graphite in locks"
+                      ],
+                      [
+                        "Ball/roller bearings",
+                        "Replace sliding with rolling",
+                        "Wheel hubs, fans, motors connecting rotating parts to axles"
+                      ]
+                    ],
+                    "caption": "Reducing friction"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c05_friction_applications_en",
+                    "caption": "Ball bearing (rolling reduces friction), tyre grooves (grip), bicycle brakes (friction stops the wheel)."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b005",
+                    "type": "heading",
+                    "text": "Uses of friction"
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b006",
+                    "type": "bullets",
+                    "items": [
+                      "**Walking:** the ground's friction on our feet prevents slipping; on wet or oily floors friction is low and we slip.",
+                      "**Tyres:** treads increase friction and channel water away on wet roads; worn tyres let a water layer form, so vehicles skid. In mud or sand, low friction lets wheels spin without moving forward.",
+                      "**Ropes:** friction between twisted coir fibres keeps the rope from pulling apart; a coir knot is harder to untie than a nylon knot because inter-fibre friction is greater.",
+                      "**Brakes:** bicycle rubber brake pads press on the rim; cars use disc brakes in which pads clamp a disc fixed to the wheel."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c05_disc_brake_en",
+                    "caption": "Disc brake: pads in the calliper press on the rotor; friction converts kinetic energy into heat."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b008",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Brakes become hot after long use on hilly roads because the kinetic energy of the vehicle is converted into heat by friction. Overheated brakes become less effective, so drivers use a low gear on long descents."
+                  },
+                  {
+                    "block_id": "sci_g10_c05_s_t04_b009",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Explain why it is dangerous to drive with worn-out tyres on a rainy day.",
+                    "answer": "Without grooves, water cannot be squeezed out from between the tyre and the road. A water layer reduces friction, so the tyres lose grip, the vehicle can skid, and braking distance increases.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Friction opposes relative motion or the tendency to move between surfaces in contact; it arises from interlocking surface irregularities.",
+                "Static friction equals the applied force up to a maximum, the limiting friction; dynamic friction acts during sliding and is slightly smaller than the limiting friction.",
+                "Limiting friction depends on the nature of the surfaces and on the normal reaction, and is independent of the area of contact.",
+                "Friction wastes energy as heat and causes wear; it is reduced by polishing, lubricants and bearings.",
+                "Friction is essential for walking, tyre grip, ropes and braking."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Use \"dynamic friction\" (not limiting friction) when calculating the net force on a sliding object.",
+                "For experimental questions, name the variable changed, the variable measured and the variables kept constant.",
+                "Give two advantages and two disadvantages of friction with specific examples."
+              ],
+              "learning_checklist": [
+                "I can explain why the frictional force on a stationary object depends on the applied force.",
+                "I can interpret the friction–applied force graph.",
+                "I can describe the fair tests for roughness, area and normal reaction and state their conclusions.",
+                "I can explain methods of reducing friction and uses of friction."
               ]
             }
           }

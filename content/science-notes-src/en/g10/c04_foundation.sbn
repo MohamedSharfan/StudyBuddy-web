@@ -1,0 +1,538 @@
+@intro
+learn: What a force is, what forces can do to an object, and why force is a vector quantity
+learn: What "balanced" and "unbalanced" forces are, and why an object starts to move only when the forces on it are unbalanced
+learn: Newton's first law of motion and how it explains what happens to passengers in a bus and why seat belts save lives
+learn: Newton's second law of motion and how to use F = ma in calculations
+learn: Newton's third law of motion (action and reaction) with everyday examples
+learn: What momentum is and how to calculate it using p = mv
+learn: The difference between mass and weight, and how to calculate weight using W = mg
+why: Every time you walk, ride a bicycle, kick a ball or sit in a bus, Newton's laws are at work. These three laws explain why things start moving, speed up, slow down and stop. They are used to design vehicles, seat belts, rockets and sports equipment. In the O/L examination, Newton's laws, F = ma, momentum and weight appear as both short-answer and calculation questions.
+after: After this chapter you will be able to state Newton's three laws, explain everyday situations using them, and confidently calculate force, mass, acceleration, momentum and weight with the correct units.
+
+@before
+::h Ideas from Chapter 2 that you will need
+
+This chapter builds directly on "Motion in a straight line". Make sure you remember these:
+
+::vocab
+Velocity | Speed in a particular direction (a vector) | 10 m s⁻¹ towards the north
+Uniform velocity | Velocity that does not change: same speed, same direction | A car moving at a steady 20 m s⁻¹ on a straight road
+Acceleration | The rate of change of velocity: change in velocity ÷ time | Speeding up from 0 to 10 m s⁻¹ in 5 s gives 2 m s⁻²
+Deceleration | Negative acceleration: the velocity decreases | A bus slowing down at a bus stop
+Vector quantity | A quantity with both magnitude (size) and direction | Displacement, velocity, acceleration
+Scalar quantity | A quantity with magnitude only | Distance, speed, mass, time
+
+::formula Acceleration (from Chapter 2)
+expr: a = (v − u) ÷ t
+sym: a | acceleration | m s⁻²
+sym: u | initial velocity | m s⁻¹
+sym: v | final velocity | m s⁻¹
+sym: t | time taken | s
+
+::h Mass in kilograms
+
+In this chapter, mass must always be in **kilograms (kg)** before you use it in a formula.
+::bullets
+- 1 kg = 1000 g
+- To change grams into kilograms, divide by 1000. For example, 500 g = 500 ÷ 1000 = 0.5 kg.
+- 10 g = 0.01 kg, 200 g = 0.2 kg, 750 g = 0.75 kg.
+
+::callout common_mistake
+Putting a mass in grams directly into F = ma or p = mv gives an answer 1000 times too large. Always convert grams to kilograms first.
+
+::h Proportion: "directly" and "inversely"
+
+Newton's second law uses the words "directly proportional" and "inversely proportional". Here is what they mean:
+
+::table Two kinds of proportion
+Type | Meaning | Example
+Directly proportional (A ∝ B) | If B doubles, A doubles; if B is halved, A is halved | The cost of rice ∝ the number of kilograms you buy
+Inversely proportional (A ∝ 1/B) | If B doubles, A is halved; if B is halved, A doubles | Time taken to travel 100 km ∝ 1/speed
+
+@topic 1 Nature of force and its effects
+::h What is a force?
+
+In everyday life, whenever we **push** or **pull** something, we apply a **force**. Lifting a bag, squeezing (compressing) a sponge, stretching a rubber band and kicking a ball all involve forces.
+
+::def Force
+A push or a pull acting on an object. A force can start an object moving, stop it, speed it up, slow it down, change its direction, or change its shape.
+simple: A force is a push or a pull. Its unit is the newton (N).
+
+::bullets What a force can do
+- Make a stationary object start moving (pushing a stalled car).
+- Make a moving object move faster (pedalling a bicycle harder).
+- Make a moving object slow down or stop (applying brakes).
+- Change the direction of motion (hitting a cricket ball with a bat).
+- Change the shape of an object (squeezing clay, stretching a spring).
+
+::h Does an object move as soon as we push it?
+
+Try this simple activity.
+
+::exp Pushing a table
+aim: To find out whether an object starts to move as soon as a force is applied to it.
+need: A table (or a heavy box) standing on the floor
+step: Push the table gently in one direction. Notice whether it moves.
+step: Slowly increase your push, little by little.
+step: Keep increasing the push until the table just begins to slide.
+obs: At first, with a small push, the table does not move at all.
+obs: Only when the push becomes large enough does the table start to move.
+concl: An object does not always move as soon as a force acts on it. The applied force must become larger than the force that opposes the motion.
+why: The floor exerts a resistive force on the table, called friction. With a small push, friction becomes equal to your push and cancels it. When your push is larger than the maximum friction, there is an unbalanced force and the table moves.
+safety: Do not push heavy furniture alone; ask a friend to help and keep your feet away from the legs of the table.
+
+Now imagine trying to move a bus by yourself in the same way. It will not move. But if a group of people push it together, it starts to move. The combined force is large enough to overcome the force that opposes the motion.
+
+::h Balanced and unbalanced forces
+
+The force that opposes the motion of an object sliding (or trying to slide) on a surface is called **friction**. You will learn more about it in Chapter 5.
+
+::img img_g10_c04_unbalanced_force_en | Left: the push equals friction, so the net (resultant) force is zero and the table stays at rest. Right: the push is larger than friction, so there is an unbalanced force and the table starts to move.
+
+::def Balanced forces
+Forces acting on an object that cancel each other so that the net (resultant) force is zero.
+simple: Balanced forces are like an equal tug-of-war: nobody wins and nothing changes.
+
+::def Unbalanced force
+The net (resultant) force that remains when the forces acting on an object do not cancel each other.
+simple: An unbalanced force is the "leftover" force that actually changes the motion.
+
+Think of it step by step:
+::bullets
+- You push the table with 20 N, and friction pushes back with 20 N → net force = 20 − 20 = 0 N → the table does not move.
+- You push with 50 N, but friction can only reach a maximum of 35 N → net force = 50 − 35 = 15 N → the table starts moving in the direction of your push.
+
+If the table were on a very smooth surface such as ice, there would be almost no friction. Then even a very small push would be an unbalanced force and would start the table moving.
+
+::callout remember_this
+Whenever an **unbalanced** force acts on an object at rest, the object starts to move. If the forces are **balanced**, the object at rest stays at rest.
+
+::h Force has a direction: force is a vector
+
+Picture a bull pulling a cart loaded with goods.
+::bullets
+- If a person pushes the cart from behind, **in the direction of motion**, the cart moves faster.
+- If the person pushes from the front, **opposite to the direction of motion**, the cart slows down.
+
+The same size of push gives completely different results depending on its direction. So, to describe a force fully, we must give both its **magnitude** (size, in newtons) and its **direction**. That means **force is a vector quantity**.
+
+::def Line of action of a force
+The straight line drawn through the point where a force acts, along the direction of the force.
+simple: In diagrams we draw a force as an arrow. The arrow's direction shows the force's direction, and its length shows how big the force is.
+
+::callout think_about_it
+q: Two friends push a box with 30 N each. What is the net force if (a) they push in the same direction, (b) they push in opposite directions?
+a: (a) 30 + 30 = 60 N in their common direction. (b) 30 − 30 = 0 N, so the forces are balanced and the box does not start moving.
+why: Because force is a vector, you must take directions into account when adding forces.
+
+::h Sir Isaac Newton and the laws of motion
+
+The English scientist Sir Isaac Newton (1643–1727) studied how forces affect motion. He summarised his findings in **three laws of motion**. We will now learn each of them.
+
+::h Newton's first law of motion
+
+::def Newton's first law
+Until an unbalanced force acts on it, a body at rest remains at rest, and a body in motion continues to move with uniform velocity (same speed in the same straight line).
+simple: Objects "keep doing what they are already doing" unless an unbalanced force makes them change.
+
+The first part is easy to accept: we never see a book on a table start sliding by itself. But the second part may seem strange, because in daily life moving things seem to stop "by themselves". A rolling ball slows down and stops. Why?
+
+The answer: they do **not** stop by themselves. A force (usually friction or air resistance) acts on them and slows them down.
+
+::exp Striking a carom disc (striker)
+aim: To show that a moving object stops because of friction, and that it travels further when friction is reduced.
+need: Carom board, carom disc (or striker), talcum powder
+step: Place the disc on the carom board and strike it gently with your fingernail. Note how far it travels before stopping.
+step: Sprinkle a little talcum powder on the board to make the surface smoother.
+step: Strike the disc again with roughly the same force as before. Note how far it travels now.
+obs: Without powder, the disc travels only a short distance before stopping.
+obs: With powder, the disc travels a much longer distance before stopping.
+concl: The disc stops because of the resistive force (friction) of the board. When friction is reduced, the disc moves further. If friction could be made zero, the disc would continue moving without stopping, exactly as Newton's first law says.
+why: Talcum powder fills the tiny bumps on the surface and reduces friction between the disc and the board.
+tip: Try to strike with the same force each time so that your comparison is fair.
+
+::callout common_mistake
+"A force is needed to keep an object moving." This is **wrong**. A force is needed only to **change** motion (start, stop, speed up, slow down, turn). On a frictionless surface, an object would keep moving at constant velocity with no force at all.
+
+::h Inertia: why objects "resist" changes
+
+The property of an object that makes it tend to stay at rest, or keep moving with uniform velocity, is called **inertia**. The larger the mass, the larger the inertia. That is why a loaded lorry is much harder to start moving, or to stop, than a bicycle.
+
+::h Passengers in a bus
+
+::img img_g10_c04_inertia_bus_en | Left: when the bus stops suddenly, a standing passenger falls forward. Right: when the bus starts suddenly, the passenger falls backward.
+
+**Case 1: The bus stops suddenly.** A passenger is standing in a moving bus without holding anything.
+::bullets
+- Before braking, the passenger's whole body is moving forward with the speed of the bus.
+- When the brakes are applied, the floor exerts a force on the passenger's **feet** and brings the feet to rest along with the bus.
+- No such force acts on the **upper part** of the body, so it continues moving forward (first law).
+- Result: the passenger falls **forward**.
+
+**Case 2: The bus starts suddenly.** The passenger is standing in a bus at rest.
+::bullets
+- When the bus starts, the floor exerts a force on the **feet** and gives them a forward velocity.
+- The **upper body** has no force acting on it, so it tends to stay at rest (first law).
+- Result: the feet move forward from under the body and the passenger falls **backward**.
+
+::h Why seat belts must be worn
+
+If a vehicle brakes suddenly, a passenger without a seat belt has an upper body that continues moving forward and may hit the windscreen or the seat in front. A seat belt exerts a force on the **upper part** of the body too, so the whole body slows down together with the vehicle. This prevents serious injuries.
+
+::callout science_around_you
+Head-rests on car seats work the other way round: when a car is hit from behind and suddenly pushed forward, the head tends to stay at rest. The head-rest pushes the head forward with the body, protecting the neck.
+
+::h Newton's second law of motion
+
+The first law tells us that an unbalanced force changes motion. The second law tells us **by how much**.
+
+::def Newton's second law
+The acceleration of a body is directly proportional to the unbalanced force acting on it, and inversely proportional to its mass.
+simple: A bigger force gives a bigger acceleration. A bigger mass gives a smaller acceleration.
+
+Let us break this into two parts.
+
+**Part 1: a ∝ F (for a fixed mass)**
+If the unbalanced force is doubled, the acceleration doubles. If the force is made three times bigger, the acceleration becomes three times bigger.
+
+**Part 2: a ∝ 1/m (for a fixed force)**
+If the mass is doubled, the acceleration is halved. If the mass is made three times bigger, the acceleration becomes one-third.
+
+::img img_g10_c04_second_law_graphs_en | Left: for a fixed mass, acceleration increases in direct proportion to force (straight line through the origin). Right: for a fixed force, acceleration decreases as mass increases (a ∝ 1/m).
+
+Combining both parts: a ∝ F/m, so F ∝ ma, which means F/(ma) is a constant.
+
+Scientists chose the unit of force so that this constant equals exactly 1. They defined:
+
+::def The newton (N)
+One newton is the force that gives a mass of 1 kg an acceleration of 1 m s⁻².
+simple: 1 N = 1 kg × 1 m s⁻², so 1 N = 1 kg m s⁻².
+
+With this definition, Newton's second law becomes the famous equation:
+
+::formula Newton's second law
+expr: F = m × a
+sym: F | unbalanced (resultant) force | N
+sym: m | mass | kg
+sym: a | acceleration | m s⁻²
+rearr: a = F ÷ m
+rearr: m = F ÷ a
+
+::callout remember_this
+The F in F = ma is the **unbalanced (net) force**, not just any single force. If several forces act, first find the net force, then use F = ma.
+
+::h Activity: verifying the second law with a trolley
+
+::exp Trolley pulled by rubber bands
+aim: To show that (1) acceleration increases when the force increases (mass fixed) and (2) acceleration decreases when the mass increases (force fixed).
+need: Trolley, 3 identical rubber bands, a smooth horizontal surface (floor or long bench), some masses (for example, 500 g or 1 kg blocks)
+step: Attach one rubber band to the front of the trolley. Hold the trolley with one hand.
+step: Stretch the rubber band with the other hand until its end reaches the far end of the trolley (a fixed length of stretch).
+step: Release the trolley and walk along with it, keeping the band stretched by the **same amount** all the time. Observe how quickly the trolley speeds up.
+step: Repeat with **two** identical rubber bands stretched by the same amount side by side (twice the force).
+step: Repeat with **three** rubber bands (three times the force).
+step: Now use only one rubber band again, but place a mass on the trolley. Observe the acceleration.
+step: Add a second mass to the trolley and repeat.
+care: Keeping the stretch constant means the force stays constant during each run.
+obs: With 2 bands, the trolley speeds up more quickly than with 1 band; with 3 bands, even more quickly.
+obs: With one band, adding a mass makes the trolley speed up more slowly; adding a second mass makes it slower still.
+concl: For a constant mass, the acceleration increases as the force increases. For a constant force, the acceleration decreases as the mass increases. This agrees with a = F/m.
+why: Identical rubber bands stretched by the same amount each pull with the same force, so 2 bands give 2F and 3 bands give 3F.
+safety: Do not over-stretch the rubber bands; they can snap and hurt your eyes or hand. Keep the floor clear so you do not trip while walking with the trolley.
+img: img_g10_c04_trolley_rubber_bands_en
+
+::h Worked examples using F = ma
+
+::example Finding the force | foundation
+problem: What force is needed to give a 5 kg mass an acceleration of 2 m s⁻²?
+given: m = 5 kg, a = 2 m s⁻²
+find: F
+step: F = m × a || Write the formula first.
+step: F = 5 kg × 2 m s⁻² || Substitute the values with units.
+step: F = 10 kg m s⁻² = 10 N || 1 kg m s⁻² = 1 N.
+answer: F = 10 N
+
+::example Finding the acceleration | foundation
+problem: A force of 12 N is applied to a body of mass 6 kg moving with uniform velocity, in the direction of its motion. Find the acceleration.
+given: F = 12 N, m = 6 kg
+find: a
+step: F = m × a || Formula.
+step: 12 = 6 × a || Substitute.
+step: a = 12 ÷ 6 || Divide both sides by 6.
+step: a = 2 m s⁻² || The body speeds up by 2 m s⁻¹ every second.
+answer: a = 2 m s⁻² (in the direction of the force)
+
+::example Finding the mass | foundation
+problem: An acceleration of 2 m s⁻² is produced when a force of 8 N acts on an object. Find its mass.
+given: F = 8 N, a = 2 m s⁻²
+find: m
+step: F = m × a || Formula.
+step: 8 = m × 2 || Substitute.
+step: m = 8 ÷ 2 = 4 kg || Divide both sides by 2.
+answer: m = 4 kg
+
+::example Exercise 4.1 – completing the table | intermediate
+problem: Fill in the blanks. (i) F = ?, m = 3 kg, a = 2 m s⁻². (ii) F = 40 N, m = 10 kg, a = ?. (iii) F = 30 N, m = ?, a = 1.5 m s⁻². (iv) F = 2 N, m = 500 kg, a = ?
+step: (i) F = ma = 3 × 2 = 6 N || Multiply mass by acceleration.
+step: (ii) a = F ÷ m = 40 ÷ 10 = 4 m s⁻² || Divide force by mass.
+step: (iii) m = F ÷ a = 30 ÷ 1.5 = 20 kg || Divide force by acceleration.
+step: (iv) a = F ÷ m = 2 ÷ 500 = 0.004 m s⁻² || A tiny force on a huge mass gives a tiny acceleration.
+answer: (i) 6 N (ii) 4 m s⁻² (iii) 20 kg (iv) 0.004 m s⁻²
+
+::example Force applied against the motion | intermediate
+problem: A body of mass 4 kg is moving with uniform velocity. (a) A force of 6 N is applied in the direction of motion. Find the acceleration. (b) If the same force is applied opposite to the direction of motion, find the deceleration.
+given: F = 6 N, m = 4 kg
+step: (a) a = F ÷ m = 6 ÷ 4 = 1.5 m s⁻² || The force is along the motion, so the body speeds up.
+step: (b) a = F ÷ m = 6 ÷ 4 = 1.5 m s⁻² || The size is the same, but the force is opposite to the motion.
+step: So the body slows down: deceleration = 1.5 m s⁻² || We can also write the acceleration as −1.5 m s⁻².
+answer: (a) 1.5 m s⁻² (speeding up) (b) deceleration of 1.5 m s⁻² (slowing down)
+mistake: Thinking that a force always speeds an object up. A force opposite to the motion slows it down.
+
+::example Using F = ma with a change in velocity | exam
+problem: An object of mass 6 kg has its velocity increased from 5 m s⁻¹ to 13 m s⁻¹ in 5 s. What unbalanced force acted on it?
+given: m = 6 kg, u = 5 m s⁻¹, v = 13 m s⁻¹, t = 5 s
+find: F
+step: First find the acceleration: a = (v − u) ÷ t || F = ma needs a, so we use the Chapter 2 formula.
+step: a = (13 − 5) ÷ 5 = 8 ÷ 5 = 1.6 m s⁻² || Change in velocity divided by time.
+step: F = m × a = 6 × 1.6 || Now use Newton's second law.
+step: F = 9.6 N || In the direction of motion.
+answer: F = 9.6 N
+
+::callout quick_check
+q: A 2 kg ball and a 4 kg ball are pushed with the same force of 8 N. Which has the greater acceleration, and what is each acceleration?
+a: The 2 kg ball: a = 8 ÷ 2 = 4 m s⁻². The 4 kg ball: a = 8 ÷ 4 = 2 m s⁻². The smaller mass has the larger acceleration.
+
+::h Newton's third law of motion
+
+::def Newton's third law
+For every action, there is an equal and opposite reaction.
+simple: When object A pushes or pulls object B, object B pushes or pulls object A back with a force of the same size in the opposite direction.
+
+Here, an **action** is a force exerted by one object on another object. The **reaction** is the force exerted back on the first object by the second object. Forces always come in such pairs.
+
+::bullets Key features of an action–reaction pair
+- They are **equal in magnitude** (same number of newtons).
+- They are **opposite in direction**.
+- They act on **two different objects** (one on each).
+- They act at the **same time**: one cannot exist without the other.
+
+::callout common_mistake
+"Action and reaction cancel each other, so nothing can ever move." This is wrong. Action and reaction act on **different** objects, so they never cancel each other. Only forces acting on the **same** object can cancel.
+
+::h Activity: a balloon rocket
+
+::exp Air leaving a balloon
+aim: To observe action and reaction using an inflated balloon.
+need: Balloon, thread, a drinking straw, cellotape, a long thin metal wire (or a smooth string)
+step: Part A: Blow up the balloon and hold its opening pointing downwards. Release it.
+step: Part B: Fix a long wire horizontally between two supports and pass it through a drinking straw.
+step: Blow up a balloon, close its opening with thread and tape the balloon to the straw, with the opening pointing along the wire.
+step: Remove the thread so that the air can escape.
+obs: Part A: the balloon first shoots upwards rapidly, then falls down when the air is finished.
+obs: Part B: the balloon moves along the wire in the direction **opposite** to the direction of the escaping air.
+concl: The stretched rubber of the balloon pushes the air out (action). The air pushes back on the balloon (reaction), so the balloon moves the opposite way.
+why: Action = balloon pushes air backwards/downwards. Reaction = air pushes balloon forwards/upwards. They are equal and opposite.
+
+::img img_g10_c04_action_reaction_en | Three examples of action and reaction: a balloon releasing air, oars pushing water while rowing, and two children on planks pushing each other apart.
+
+::h More examples of Newton's third law
+
+::table Action and reaction in daily life
+Situation | Action (force by...) | Reaction (force by...) | Result
+Two children on planks resting on glass balls push each other | Child A's palms push child B | Child B's palms push child A | Both move apart in opposite directions
+Rowing a boat | Oars push water backwards | Water pushes oars (and boat) forwards | The boat moves forward
+Swimming | Swimmer's hands push water backwards | Water pushes swimmer forwards | The swimmer moves forward
+Walking | Foot pushes the ground backwards | Ground pushes the foot forwards | You move forward
+Firing a gun | Gun pushes bullet forwards | Bullet pushes gun backwards | The gun "kicks back" (recoil)
+Rocket / jet engine | Engine pushes hot gases backwards | Gases push engine forwards | Rocket moves forward
+
+::callout did_you_know
+A rocket in space has no air to push against, yet it still moves. It pushes its own exhaust gases out at very high speed, and the gases push the rocket the opposite way. This is Newton's third law at work.
+
+::callout quick_check
+q: Why is it hard to walk on a very smooth, polished floor or on ice?
+a: To walk, your foot must push backwards on the floor (action) so the floor pushes you forwards (reaction). This needs friction. On ice, friction is very small, so your foot slips and the floor cannot push you forward properly.
+
+@topic 2 Momentum
+::h How difficult is it to stop a moving object?
+
+Imagine a friend throws a pen to you. You catch it easily. Now imagine someone throws a shot-put (a heavy iron ball) towards you. Catching it is difficult and painful. But if the same shot-put is handed to you gently, you can take it easily.
+
+Now think of a bullet. Its mass is very small, but once fired from a gun, nobody could think of catching it.
+
+So, how difficult it is to stop a moving object depends on **two** things:
+::bullets
+- its **mass** (a heavier object is harder to stop), and
+- its **velocity** (a faster object is harder to stop).
+
+The quantity that combines both of these is called **momentum**.
+
+::def Momentum
+The product of the mass of a body and its velocity. It is a measure of how difficult it is to stop the motion of the body.
+simple: Momentum = mass × velocity. Heavy and fast means a large momentum.
+
+::formula Momentum
+expr: p = m × v
+sym: p | momentum | kg m s⁻¹
+sym: m | mass | kg
+sym: v | velocity | m s⁻¹
+rearr: m = p ÷ v
+rearr: v = p ÷ m
+
+::bullets Important facts about momentum
+- The unit of momentum is **kg m s⁻¹** (unit of mass × unit of velocity).
+- Momentum is a **vector**: its direction is the same as the direction of the velocity.
+- A body at rest has **zero** momentum (v = 0).
+- When a vehicle speeds up its momentum increases; when it slows down its momentum decreases.
+
+::table Comparing momentum
+Object | Mass | Velocity | Momentum
+Pen thrown gently | 0.01 kg | 5 m s⁻¹ | 0.05 kg m s⁻¹
+Shot-put thrown | 4 kg | 5 m s⁻¹ | 20 kg m s⁻¹
+Bullet | 0.01 kg | 400 m s⁻¹ | 4 kg m s⁻¹
+Bus | 10 000 kg | 20 m s⁻¹ | 200 000 kg m s⁻¹
+
+Notice that the bullet and the pen have the same mass, but the bullet's momentum is 80 times larger because of its huge velocity.
+
+::h Worked examples on momentum
+
+::example Momentum of a vehicle | foundation
+problem: What is the momentum of a body of mass 2000 kg moving at 20 m s⁻¹?
+given: m = 2000 kg, v = 20 m s⁻¹
+find: p
+step: p = m × v || Formula.
+step: p = 2000 × 20 || Substitute.
+step: p = 40 000 kg m s⁻¹ || Multiply.
+answer: p = 40 000 kg m s⁻¹ in the direction of motion
+
+::example Momentum of a bullet (mass in grams) | foundation
+problem: A bullet of mass 10 g moves at 400 m s⁻¹. Find its momentum.
+given: m = 10 g, v = 400 m s⁻¹
+find: p
+step: Convert the mass: 10 g = 10 ÷ 1000 = 0.01 kg || Mass must be in kg.
+step: p = m × v = 0.01 × 400 || Substitute.
+step: p = 4 kg m s⁻¹ || Multiply.
+answer: p = 4 kg m s⁻¹
+mistake: Using 10 instead of 0.01 gives 4000 kg m s⁻¹, which is 1000 times too big.
+
+::example Exercise 4.2 (questions 1–4) | intermediate
+problem: (1) A car of mass 800 kg moves at 5 m s⁻¹. Find its momentum. (2) An object of mass 600 g moves at 5 m s⁻¹. Find its momentum. (3) An object of mass 200 g moves at 4 m s⁻¹. Find its momentum. (4) An object of mass 500 g has momentum 6 kg m s⁻¹. Find its velocity.
+step: (1) p = 800 × 5 = 4000 kg m s⁻¹ || Mass is already in kg.
+step: (2) 600 g = 0.6 kg; p = 0.6 × 5 = 3 kg m s⁻¹ || Convert grams to kg first.
+step: (3) 200 g = 0.2 kg; p = 0.2 × 4 = 0.8 kg m s⁻¹ || Convert, then multiply.
+step: (4) 500 g = 0.5 kg; v = p ÷ m = 6 ÷ 0.5 = 12 m s⁻¹ || Rearranged formula v = p ÷ m.
+answer: (1) 4000 kg m s⁻¹ (2) 3 kg m s⁻¹ (3) 0.8 kg m s⁻¹ (4) 12 m s⁻¹
+
+::example Object thrown upwards | intermediate
+problem: An object of mass 3 kg is projected vertically upwards with an initial velocity of 10 m s⁻¹. (a) What is its momentum at the moment it is projected? (b) What is its momentum at the highest point?
+step: (a) p = m × v = 3 × 10 = 30 kg m s⁻¹ || Direction: vertically upwards.
+step: (b) At the highest point, the object stops for an instant, so v = 0 || It stops before starting to fall back.
+step: p = 3 × 0 = 0 || Zero velocity means zero momentum.
+answer: (a) 30 kg m s⁻¹ upwards (b) 0 kg m s⁻¹
+
+::callout quick_check
+q: A lorry and a bicycle are moving at the same velocity. Which is harder to stop, and why?
+a: The lorry, because it has a much larger mass and therefore a much larger momentum (p = mv).
+
+::callout science_around_you
+Speed limits near schools are low because a vehicle's momentum depends on its velocity. A slower vehicle has less momentum and can be stopped more quickly and safely if a child runs onto the road.
+
+@topic 3 Mass and weight
+::h Mass
+
+::def Mass
+The amount of matter in an object. Its SI unit is the kilogram (kg).
+simple: Mass tells you "how much stuff" an object contains. It does not change when you move the object to another place.
+
+::h Weight
+
+::def Weight
+The force with which an object is attracted towards the Earth (the gravitational force of the Earth acting on it).
+simple: Weight is a pull, a force. So it is measured in newtons (N), not kilograms.
+
+From Chapter 2, you know that an object falling freely accelerates downwards with the **gravitational acceleration, g**. Near the Earth's surface at sea level, g ≈ 9.8 m s⁻² (often rounded to 10 m s⁻² in problems).
+
+Using Newton's second law F = ma, the force causing this acceleration is the weight, and the acceleration is g. So:
+
+::formula Weight
+expr: W = m × g
+sym: W | weight | N
+sym: m | mass | kg
+sym: g | gravitational acceleration | m s⁻² (9.8 m s⁻² near Earth's surface; often taken as 10 m s⁻²)
+rearr: m = W ÷ g
+
+The weight of an object acts through a point called its **centre of gravity**.
+
+::bullets Weight of some masses on Earth (g = 9.8 m s⁻²)
+- 1 kg → W = 1 × 9.8 = 9.8 N
+- 3 kg → W = 3 × 9.8 = 29.4 N
+- 50 kg → W = 50 × 9.8 = 490 N
+
+::h Weight changes from place to place, but mass does not
+
+The value of g is not the same everywhere:
+::bullets
+- As you go higher above sea level, g decreases slightly. So on top of a high mountain, an object weighs a little **less**, but its mass is the **same**.
+- On the Moon, the gravitational acceleration is about **1/6** of that on Earth. So an object weighs about **one-sixth** as much on the Moon as on Earth, but its mass does not change.
+
+::img img_g10_c04_mass_weight_en | A 60 kg object has the same mass on the Earth and on the Moon, but its weight is 600 N on Earth (g = 10 m s⁻²) and only 100 N on the Moon.
+
+::table Mass and weight compared
+Feature | Mass | Weight
+Meaning | Amount of matter in the object | Force of gravity on the object
+Type of quantity | Scalar | Vector (acts downwards, towards the centre of the Earth)
+SI unit | kilogram (kg) | newton (N)
+Changes with place? | No, it is constant everywhere | Yes, it depends on the value of g
+Measured using | Beam balance (compares masses) | Spring balance (measures force)
+
+::callout common_mistake
+In daily life people say "my weight is 50 kg". In science this is wrong: 50 kg is your **mass**. Your weight is 50 × 10 = 500 N (taking g = 10 m s⁻²).
+
+::example Weight on Earth and on the Moon | foundation
+problem: The mass of an object is 60 kg. (i) Find its weight on Earth (g = 10 m s⁻²). (ii) If the gravitational acceleration on the Moon is 1/6 of that on Earth, find its weight on the Moon.
+given: m = 60 kg, g(Earth) = 10 m s⁻²
+step: (i) W = m × g = 60 × 10 = 600 N || Weight on Earth.
+step: (ii) g(Moon) = 10 ÷ 6 m s⁻² || One-sixth of Earth's g.
+step: W(Moon) = 60 × 10/6 = 100 N || Or simply 600 ÷ 6 = 100 N.
+answer: (i) 600 N (ii) 100 N. The mass is still 60 kg on the Moon.
+
+::example Finding mass from weight | intermediate
+problem: An object weighs 5 N on Earth. Taking g = 10 m s⁻², find its mass.
+step: W = m × g, so m = W ÷ g || Rearrange.
+step: m = 5 ÷ 10 = 0.5 kg || Substitute.
+answer: m = 0.5 kg
+
+::example Combining weight, momentum and force | exam
+problem: An object weighs 5 N (g = 10 m s⁻²). At a certain instant its momentum is 6 kg m s⁻¹. A force applied opposite to its motion reduces its velocity to 4 m s⁻¹ in 4 s. Find the force.
+step: Mass: m = W ÷ g = 5 ÷ 10 = 0.5 kg || Use W = mg.
+step: Initial velocity: u = p ÷ m = 6 ÷ 0.5 = 12 m s⁻¹ || Use p = mv.
+step: Acceleration: a = (v − u) ÷ t = (4 − 12) ÷ 4 = −8 ÷ 4 = −2 m s⁻² || Negative because it slows down.
+step: Force: F = m × a = 0.5 × 2 = 1 N || Size of the force.
+answer: A force of 1 N acting opposite to the direction of motion.
+
+::callout quick_check
+q: An astronaut has a mass of 70 kg on Earth. What is the astronaut's mass on the Moon?
+a: Still 70 kg. Mass does not change from place to place; only weight changes.
+
+@summary
+sum: A force is a push or a pull. It can start, stop, speed up, slow down or turn an object, or change its shape. Force is a vector and its SI unit is the newton (N).
+sum: An object at rest starts to move only when an unbalanced (net) force acts on it. If the forces are balanced, the net force is zero.
+sum: Newton's first law: until an unbalanced force acts on it, a body at rest stays at rest and a moving body keeps moving with uniform velocity. This explains why passengers fall forward when a bus brakes and backward when it starts, and why seat belts are needed.
+sum: Newton's second law: acceleration is directly proportional to the unbalanced force and inversely proportional to the mass, giving F = ma. 1 N is the force that gives 1 kg an acceleration of 1 m s⁻².
+sum: Newton's third law: for every action there is an equal and opposite reaction. The two forces act on different bodies (balloon and air, oars and water, swimmer and water).
+sum: Momentum p = mv (unit kg m s⁻¹) is a vector that measures how difficult it is to stop a moving body; it depends on both mass and velocity.
+sum: Mass is the amount of matter (kg) and does not change from place to place. Weight is the gravitational force on a body, W = mg (N), and changes with g; on the Moon weight is about 1/6 of that on Earth.
+formula: F = m × a
+formula: a = (v − u) ÷ t
+formula: p = m × v
+formula: W = m × g
+exam: Always convert grams to kilograms before using F = ma, p = mv or W = mg.
+exam: Learn the exact wording of all three laws; they are frequently asked to be "stated".
+exam: When explaining bus/seat-belt questions, say which part of the body has a force acting on it and which part does not.
+exam: Action and reaction act on different bodies, so they never cancel each other.
+exam: Write the correct unit: N for force and weight, kg m s⁻¹ for momentum, kg for mass.
+check: I can explain what balanced and unbalanced forces are.
+check: I can state Newton's three laws of motion and give an example of each.
+check: I can use F = ma to find force, mass or acceleration.
+check: I can calculate momentum and explain why a body at its highest point has zero momentum.
+check: I can calculate weight using W = mg and explain why weight on the Moon is less than on Earth.

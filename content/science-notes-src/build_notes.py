@@ -42,6 +42,7 @@ FIELD_KEYS = {
     "eq": {"word", "eq", "why"},
     "callout": {"q", "a", "why"},
 }
+JOIN = {"obs", "concl", "why"}  # repeated lines become separate lines of one field
 REPEAT = {"given", "step", "need", "safety", "care", "sym", "rearr"}
 
 
@@ -56,6 +57,8 @@ def parse_fields(kind, lines, where):
             k, v = m.group(1), m.group(2)
             if k in REPEAT:
                 out.setdefault(k, []).append(v)
+            elif k in out and k in JOIN:
+                out[k] = out[k] + "\n" + v
             else:
                 if k in out:
                     err(where, f"duplicate field {k}")

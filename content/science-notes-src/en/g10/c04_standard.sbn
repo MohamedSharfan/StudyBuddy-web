@@ -1,0 +1,270 @@
+@intro
+learn: Force as a vector, its line of action, and the idea of a net (unbalanced) force
+learn: Newton's first law and inertia, applied to vehicles, passengers and seat belts
+learn: How Newton's second law leads to F = ma and to the definition of the newton
+learn: Newton's third law: identifying action–reaction pairs correctly
+learn: Momentum (p = mv) as a vector, and linking momentum changes to force
+learn: Mass versus weight, W = mg, and how weight varies with g
+why: Newton's laws are the foundation of mechanics. Together with the equations of motion from Chapter 2, they let you predict how any object will move when forces act on it. Examination questions combine these ideas: finding acceleration from a velocity change, then force; or weight, then mass, then momentum.
+after: You should be able to explain motion qualitatively using the correct law and to solve multi-step problems that combine F = ma, p = mv, W = mg and a = (v − u)/t.
+
+@before
+::h Quick recall
+
+::bullets
+- Acceleration a = (v − u)/t, unit m s⁻²; a negative value means deceleration.
+- Vectors (displacement, velocity, acceleration, force, momentum) need a direction; scalars (distance, speed, mass, time) do not.
+- Convert masses to kg (÷ 1000 for grams) before substituting.
+
+@topic 1 Nature of force and its effects
+::h Force and net force
+
+A force is a push or a pull. It can change an object's state of rest or motion (start, stop, speed up, slow down, change direction) and can change its shape. Because the effect depends on direction (pushing a moving cart from behind speeds it up; pushing from the front slows it), **force is a vector**. The straight line through the point of application along the direction of the force is its **line of action**.
+
+When you push a heavy table, it does not move until your push exceeds the maximum resistive force (friction) the floor can supply. While the push is smaller, friction adjusts to equal it, the forces are **balanced**, the net force is zero and the table stays at rest. Once the push is greater, an **unbalanced (net) force** acts and the table accelerates. On a nearly frictionless surface (ice), even a tiny push is unbalanced and starts motion.
+
+::img img_g10_c04_unbalanced_force_en | Balanced (net force zero, no motion) versus unbalanced forces (net force, motion begins).
+
+::callout think_about_it
+q: A box at rest is pushed with 40 N to the right while friction acts with 40 N to the left. A second person then adds 15 N to the right. If friction can rise to at most 45 N, does the box move? What is the net force?
+a: Total push = 55 N. Friction can only reach 45 N, so the net force is 55 − 45 = 10 N to the right and the box starts to accelerate to the right.
+why: Friction only matches the applied force up to its maximum (limiting) value; you will study this in Chapter 5.
+
+::h Newton's first law and inertia
+
+::def Newton's first law
+Until an unbalanced force is applied on it, a body at rest remains stationary and a body in motion continues to move with uniform velocity.
+
+The tendency of a body to remain at rest or in uniform motion is called **inertia**; it increases with mass. The first law also **defines** force: force is whatever changes a body's state of rest or uniform motion.
+
+Moving bodies on Earth appear to stop "on their own" only because resistive forces act. A carom disc struck on a dry board stops after a short distance; when talcum powder reduces friction, the same strike sends it much further. In the limit of zero friction it would never stop.
+
+::exp Carom disc and talcum powder
+aim: To show that a moving body stops because of a resistive force (friction).
+need: Carom board, disc/striker, talcum powder
+step: Flick the disc with a fingernail and note the distance travelled.
+step: Dust the board with talcum powder and flick with about the same force.
+obs: The disc travels much further on the powdered board.
+concl: Friction is the force that stops the disc. With less friction, the change in motion is smaller, consistent with Newton's first law.
+tip: Repeat several times and average the distances to reduce the effect of unequal flicks.
+
+::img img_g10_c04_inertia_bus_en | Inertia in a bus: forward fall on sudden braking, backward fall on sudden starting.
+
+::table Explaining passenger motion with the first law
+Situation | Force acts on | Part with no force | That part tends to... | Passenger falls
+Moving bus brakes suddenly | Feet (friction from floor stops them) | Upper body | continue moving forward | Forward
+Stationary bus starts suddenly | Feet (floor drags them forward) | Upper body | remain at rest | Backward
+
+A **seat belt** applies a force to the upper body as well, so the whole body decelerates with the vehicle instead of the upper body continuing forward into the dashboard or windscreen.
+
+::callout exam_tip
+In "explain" questions, a full-mark answer names (1) the part of the body acted on by a force, (2) the part with no force, and (3) states that by Newton's first law (inertia) that part keeps its previous state of motion.
+
+::h Newton's second law
+
+::def Newton's second law
+The acceleration of a body is directly proportional to the unbalanced force acting on it and inversely proportional to its mass.
+
+So a ∝ F (m constant) and a ∝ 1/m (F constant). Combining, a ∝ F/m, so F/(ma) = constant. The newton is defined to make this constant 1:
+
+::def 1 newton (1 N)
+The force that produces an acceleration of 1 m s⁻² in a mass of 1 kg. Hence 1 N = 1 kg m s⁻².
+
+::formula Newton's second law
+expr: F = ma
+sym: F | net (unbalanced) force | N
+sym: m | mass | kg
+sym: a | acceleration (same direction as F) | m s⁻²
+rearr: a = F/m
+rearr: m = F/a
+
+::img img_g10_c04_second_law_graphs_en | a–F is a straight line through the origin (gradient 1/m); a–m is a curve showing inverse proportion.
+
+::callout think_about_it
+q: In an a–F graph for a trolley, the straight line passes through (6 N, 3 m s⁻²). What is the mass of the trolley? What would the gradient be for a trolley of twice the mass?
+a: m = F/a = 6/3 = 2 kg. The gradient of the a–F graph is a/F = 1/m = 0.5 kg⁻¹; for 4 kg it would be 0.25 kg⁻¹ (a less steep line).
+
+::exp Trolley and rubber bands
+aim: To investigate how the acceleration of a trolley depends on (a) the applied force and (b) the mass.
+need: Trolley, three identical rubber bands, smooth horizontal surface, slotted masses
+step: Stretch one rubber band to a fixed length (to the far end of the trolley) and, keeping that extension constant, let it pull the trolley while you move along with it.
+step: Repeat with two and then three identical bands stretched to the same length (force 2F and 3F).
+step: Return to one band and add one, then two, masses to the trolley.
+care: Keeping the extension constant keeps the force constant; identical bands make the forces F, 2F, 3F.
+obs: Acceleration increases with the number of bands; for a fixed force, acceleration decreases as mass is added.
+concl: a increases with F at constant mass and decreases with m at constant force, i.e. a = F/m.
+why: This is a qualitative demonstration; a quantitative version uses a ticker-timer or light gates to measure a.
+safety: Avoid over-stretching bands; wear eye protection if available.
+img: img_g10_c04_trolley_rubber_bands_en
+
+::example Textbook examples combined | foundation
+problem: (a) Force to give 5 kg an acceleration of 2 m s⁻². (b) Acceleration of a 6 kg body when 12 N acts along its motion. (c) Mass of an object accelerated at 2 m s⁻² by 8 N.
+step: (a) F = ma = 5 × 2 = 10 N ||
+step: (b) a = F/m = 12/6 = 2 m s⁻² ||
+step: (c) m = F/a = 8/2 = 4 kg ||
+answer: (a) 10 N (b) 2 m s⁻² (c) 4 kg
+
+::example Exercise 4.1 and Miscellaneous Q3 | intermediate
+problem: Complete: (i) ? N, 3 kg, 2 m s⁻² (ii) 40 N, 10 kg, ? (iii) 30 N, ?, 1.5 m s⁻² (iv) 2 N, 500 kg, ? (v) ?, 10 kg, 2 m s⁻² (vi) 60 N, 12 kg, ? (vii) 4 N, 500 g, ? (viii) 40 N, ?, 5 m s⁻²
+step: (i) 3 × 2 = 6 N; (ii) 40/10 = 4 m s⁻²; (iii) 30/1.5 = 20 kg; (iv) 2/500 = 0.004 m s⁻² ||
+step: (v) 10 × 2 = 20 N; (vi) 60/12 = 5 m s⁻² ||
+step: (vii) 500 g = 0.5 kg, a = 4/0.5 = 8 m s⁻²; (viii) 40/5 = 8 kg || Convert grams first.
+answer: 6 N; 4 m s⁻²; 20 kg; 0.004 m s⁻²; 20 N; 5 m s⁻²; 8 m s⁻²; 8 kg
+
+::example Force from a velocity change | exam
+problem: A 6 kg object speeds up from 5 m s⁻¹ to 13 m s⁻¹ in 5 s. Find the net force. A 12 kg body has 6 N applied along its motion; find its acceleration.
+step: a = (v − u)/t = (13 − 5)/5 = 1.6 m s⁻² ||
+step: F = ma = 6 × 1.6 = 9.6 N ||
+step: Second part: a = F/m = 6/12 = 0.5 m s⁻² ||
+answer: 9.6 N; 0.5 m s⁻²
+
+::example Opposing force | intermediate
+problem: A 4 kg body moves with uniform velocity. A 6 N force is applied (a) along the motion, (b) opposite to the motion. Find the acceleration in each case.
+step: (a) a = 6/4 = +1.5 m s⁻² (speeds up) ||
+step: (b) a = −6/4 = −1.5 m s⁻², i.e. a deceleration of 1.5 m s⁻² || Taking the direction of motion as positive.
+answer: (a) 1.5 m s⁻² (b) deceleration 1.5 m s⁻²
+
+::h Newton's third law
+
+::def Newton's third law
+For every action, there is an equal and opposite reaction.
+
+An action is a force exerted by body A on body B; the reaction is the force exerted by B on A. The pair are equal in magnitude, opposite in direction, act simultaneously, are of the same kind (both contact, both gravitational…) and act on **different bodies**, so they never cancel.
+
+::exp Balloon on a wire
+aim: To demonstrate action and reaction.
+need: Balloon, drinking straw, cellotape, thread, a straight wire fixed horizontally between two supports
+step: Thread the straw on the wire. Inflate the balloon, tie the neck with thread and tape the balloon to the straw.
+step: Release the thread.
+obs: The balloon moves along the wire opposite to the direction of the escaping air. (A free balloon released with its neck downwards first shoots upwards.)
+concl: The balloon's stretched walls push the air out (action); the air pushes the balloon the other way (reaction).
+
+::img img_g10_c04_action_reaction_en | Action–reaction pairs: balloon and air, oars and water, two children pushing each other on planks over glass balls.
+
+::table Identifying action–reaction pairs
+Example | Action | Reaction
+Children on planks over glass balls | A pushes B | B pushes A (both move apart)
+Rowing | Oar pushes water backwards | Water pushes oar/boat forwards
+Swimming | Hands push water backwards | Water pushes swimmer forwards
+Walking | Foot pushes ground backwards | Ground pushes foot forwards (needs friction)
+Gun firing | Gun pushes bullet forwards | Bullet pushes gun backwards (recoil)
+Book on table | Book pushes down on table | Table pushes up on book
+
+::callout common_mistake
+For a book resting on a table, the book's **weight** and the table's upward push are equal and opposite, but they are **not** an action–reaction pair: both act on the **same** body (the book) and they are of different kinds. They are balanced forces (first law). The reaction to the book's weight is the book's gravitational pull on the **Earth**.
+
+@topic 2 Momentum
+::h Defining momentum
+
+How hard a body is to stop depends on its mass (a shot-put versus a pen thrown at the same speed) and its velocity (a fast bullet versus the same bullet handed to you). Momentum combines both.
+
+::def Momentum
+The product of a body's mass and velocity: p = mv. It is a vector in the direction of the velocity; SI unit kg m s⁻¹.
+
+::formula Momentum
+expr: p = mv
+sym: p | momentum | kg m s⁻¹
+sym: m | mass | kg
+sym: v | velocity | m s⁻¹
+
+::h Momentum and force
+
+Combining F = ma with a = (v − u)/t gives F = m(v − u)/t = (mv − mu)/t. So the net force equals the **rate of change of momentum**. This is why a large change of momentum in a short time needs a large force, and why spreading a change over a longer time (bending your hands when catching a ball, crumple zones and airbags in cars) reduces the force.
+
+::formula Force as rate of change of momentum
+expr: F = (mv − mu) ÷ t
+sym: mv − mu | change in momentum | kg m s⁻¹
+sym: t | time for the change | s
+
+::callout science_around_you
+A cricket fielder pulls the hands back while catching a fast ball. The ball's momentum is reduced to zero over a longer time, so the force on the hands is smaller and less painful.
+
+::example Momentum calculations (textbook and Exercise 4.2) | intermediate
+problem: Find the momentum: (a) 2000 kg at 20 m s⁻¹ (b) 10 g bullet at 400 m s⁻¹ (c) 800 kg car at 5 m s⁻¹ (d) 600 g at 5 m s⁻¹ (e) 200 g at 4 m s⁻¹. (f) Find the velocity of a 500 g object with momentum 6 kg m s⁻¹.
+step: (a) 2000 × 20 = 40 000 kg m s⁻¹ ||
+step: (b) 0.01 × 400 = 4 kg m s⁻¹ || 10 g = 0.01 kg
+step: (c) 800 × 5 = 4000 kg m s⁻¹ ||
+step: (d) 0.6 × 5 = 3 kg m s⁻¹; (e) 0.2 × 4 = 0.8 kg m s⁻¹ ||
+step: (f) v = p/m = 6/0.5 = 12 m s⁻¹ ||
+answer: 40 000; 4; 4000; 3; 0.8 kg m s⁻¹; 12 m s⁻¹
+
+::example Vertical projection | intermediate
+problem: A 3 kg object is projected upwards at 10 m s⁻¹. Find its momentum (a) at launch, (b) at the highest point. (c) Also find the mass of a body moving at 3 m s⁻¹ with momentum 6 kg m s⁻¹ and the momentum of 750 g moving at 8 m s⁻¹.
+step: (a) p = 3 × 10 = 30 kg m s⁻¹ upwards ||
+step: (b) v = 0 at the top, so p = 0 ||
+step: (c) m = p/v = 6/3 = 2 kg; p = 0.75 × 8 = 6 kg m s⁻¹ ||
+answer: (a) 30 kg m s⁻¹ upwards (b) 0 (c) 2 kg; 6 kg m s⁻¹
+
+::example Force from change of momentum | exam
+problem: A 0.15 kg ball moving at 20 m s⁻¹ is caught and brought to rest. Find the average force on the hands if the catch takes (a) 0.05 s, (b) 0.3 s.
+step: Change in momentum = mv − mu = 0.15 × 0 − 0.15 × 20 = −3 kg m s⁻¹ || The minus sign shows the force opposes the motion.
+step: (a) F = 3 ÷ 0.05 = 60 N ||
+step: (b) F = 3 ÷ 0.3 = 10 N ||
+answer: (a) 60 N (b) 10 N: increasing the stopping time reduces the force six-fold.
+
+@topic 3 Mass and weight
+::h Definitions
+
+::def Mass
+The amount of matter in a body; SI unit kg; a scalar that does not depend on location.
+
+::def Weight
+The gravitational force with which the Earth attracts a body; SI unit N; a vector directed towards the Earth's centre, acting through the body's centre of gravity.
+
+For a freely falling body, the only force is its weight and the acceleration is g. Applying F = ma:
+
+::formula Weight
+expr: W = mg
+sym: W | weight | N
+sym: m | mass | kg
+sym: g | gravitational acceleration (≈ 9.8 m s⁻² at sea level) | m s⁻²
+
+So 1 kg weighs 9.8 N and 3 kg weighs 3 × 9.8 = 29.4 N at sea level. Because g decreases with height above sea level, a body weighs slightly less on a mountain top; on the Moon, g is about 1/6 of Earth's, so weight is about 1/6 while mass is unchanged.
+
+::img img_g10_c04_mass_weight_en | The same 60 kg mass weighs 600 N on Earth and 100 N on the Moon (g = 10 m s⁻² on Earth).
+
+::table Mass versus weight
+Property | Mass | Weight
+Definition | Quantity of matter | Gravitational force on the body
+Scalar/vector | Scalar | Vector (downwards)
+Unit | kg | N
+Depends on location? | No | Yes (varies with g)
+Instrument | Beam balance | Spring balance
+
+::example Weight on Earth and Moon | foundation
+problem: An object has mass 60 kg. Find its weight on Earth (g = 10 m s⁻²) and on the Moon (g = 1/6 of Earth's).
+step: W(Earth) = 60 × 10 = 600 N ||
+step: W(Moon) = 600 ÷ 6 = 100 N ||
+answer: 600 N; 100 N (mass stays 60 kg)
+
+::example Miscellaneous exercise 10 | exam
+problem: The weight of an object is 5 N (g = 10 m s⁻²). At an instant its momentum is 6 kg m s⁻¹. A force opposite to its motion reduces its velocity to 4 m s⁻¹ in 4 s. Find the force.
+step: m = W/g = 5/10 = 0.5 kg ||
+step: u = p/m = 6/0.5 = 12 m s⁻¹ ||
+step: a = (v − u)/t = (4 − 12)/4 = −2 m s⁻² ||
+step: F = ma = 0.5 × (−2) = −1 N || Alternatively F = (mv − mu)/t = (2 − 6)/4 = −1 N.
+answer: 1 N, acting opposite to the direction of motion.
+mistake: Using the weight (5 N) as the mass. Weight must be divided by g to get mass.
+
+::callout quick_check
+q: A spring balance on Earth reads 49 N for a stone (g = 9.8 m s⁻²). What would (a) a beam balance and (b) the spring balance read on the Moon?
+a: Mass = 49/9.8 = 5 kg. (a) The beam balance compares masses, so it still balances against 5 kg. (b) The spring balance reads the weight, about 49/6 ≈ 8.2 N.
+
+@summary
+sum: Force is a vector; only the net (unbalanced) force changes a body's motion. Balanced forces give zero net force.
+sum: First law (inertia): without an unbalanced force, a body stays at rest or in uniform velocity. It explains passenger motion in buses and the need for seat belts.
+sum: Second law: a ∝ F and a ∝ 1/m, giving F = ma with 1 N = 1 kg m s⁻². Net force also equals the rate of change of momentum.
+sum: Third law: action and reaction are equal, opposite, simultaneous and act on different bodies.
+sum: Momentum p = mv, a vector with unit kg m s⁻¹; zero for a body at rest.
+sum: Mass (kg) is constant; weight W = mg (N) varies with g, being about 1/6 as much on the Moon.
+formula: F = ma
+formula: p = mv
+formula: F = (mv − mu) ÷ t
+formula: W = mg
+exam: Show the formula, substitution with units, and the answer with unit and direction.
+exam: Distinguish balanced forces (same body) from action–reaction pairs (different bodies).
+exam: In multi-step problems find the missing quantity in order: mass from weight, velocity from momentum, acceleration from velocities, then force.
+check: I can explain inertia-based situations using Newton's first law.
+check: I can solve problems with F = ma, p = mv and W = mg, converting units correctly.
+check: I can identify action–reaction pairs and explain why they do not cancel.
+check: I can explain why weight changes from place to place but mass does not.

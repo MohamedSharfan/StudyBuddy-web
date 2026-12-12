@@ -7,3 +7,5 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 1 | Chemical basis of life | done | done |
 | 10 | 2 | Motion in a straight line | done | done |
 | 10 | 3 | Structure of matter | done | done |
+| 10 | 4 | Newton's laws of motion | done | done |
+| 10 | 5 | Friction | done | done |

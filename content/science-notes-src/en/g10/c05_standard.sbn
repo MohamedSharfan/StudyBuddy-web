@@ -1,0 +1,168 @@
+@intro
+learn: Friction as a self-adjusting force that opposes relative motion or the tendency to move
+learn: Static, limiting and dynamic friction and how friction varies with the applied force
+learn: Controlled experiments showing that limiting friction depends on the nature of the surfaces and the normal reaction, but not on the area of contact
+learn: Reducing friction (polishing, lubrication, bearings) and using friction (walking, tyres, ropes, brakes)
+why: Friction connects Newton's laws to real motion: it is the resistive force that stops moving objects and the force that lets us walk and brake. Questions test definitions, graph interpretation, experimental design (controlled variables) and applications.
+after: You should be able to predict the frictional force on an object for any applied force, design and explain fair tests on friction, and justify engineering choices that increase or reduce friction.
+
+@before
+::h Recall
+
+::bullets
+- Net (unbalanced) force changes motion; balanced forces give zero net force (Chapter 4).
+- Weight W = mg acts downwards; on a horizontal surface the **normal reaction** R (the surface's perpendicular push) equals W.
+- A Newton (spring) balance measures force in N.
+
+@topic 1 Nature of friction
+::h Friction opposes relative motion
+
+An object sliding on a surface slows and stops because the surface exerts a force opposite to the motion: **friction**. On a smoother surface the same object slides further, because friction is smaller.
+
+::def Frictional force
+The force acting between the surfaces of two bodies in contact that opposes their relative motion, or opposes their tendency to move relative to each other.
+
+At a microscopic level, surfaces are uneven; their irregularities interlock and must be forced past each other.
+
+::img img_g10_c05_surface_roughness_en | Interlocking irregularities of dry surfaces; a lubricant film separates the surfaces.
+
+::h A self-adjusting force
+
+When you push a table with a small force, friction is equal and opposite and the table stays at rest. If you push harder, friction **automatically increases** to keep the balance. But friction has a maximum value. Once the applied force exceeds it, the difference is an unbalanced force that starts the motion.
+
+::callout think_about_it
+q: A crate on a horizontal floor is pushed with 30 N and does not move. A student says "the friction must be bigger than 30 N, otherwise it would move." Is the student right?
+a: No. If friction were bigger than 30 N there would be a net force backwards and the crate would accelerate backwards, which is impossible. Friction is exactly 30 N (equal and opposite), giving zero net force.
+
+Friction also acts in liquids and gases (viscous drag, air resistance), but this chapter deals with friction between solids.
+
+@topic 2 Static, limiting and dynamic states of frictional forces
+::h Three states
+
+::table
+State | Situation | Magnitude
+Static friction | Force applied, no relative motion | Equal to the applied force (0 up to the maximum)
+Limiting friction | Body on the point of moving | Maximum static friction
+Dynamic (kinetic) friction | Body in relative motion | Slightly less than limiting friction; nearly constant
+
+::exp Activity 1: Measuring the limiting frictional force
+aim: To find the maximum frictional force between a block and a table.
+need: Wooden block (≈ 60 N) with a ring, Newton balance, horizontal table
+step: Attach the balance to the ring and pull horizontally with a very small force.
+step: Increase the force gradually and record the reading at the instant the block just begins to move.
+step: Continue pulling so that the block slides at a steady (uniform) speed and record the reading.
+obs: The block stays at rest for small forces; it starts to move at a particular reading; the reading for steady sliding is slightly smaller.
+concl: Reading at the start of motion = limiting friction. Reading for uniform sliding = dynamic friction, which is slightly smaller.
+why: At uniform velocity the net force is zero (Newton's first law), so the pull equals the dynamic friction.
+img: img_g10_c05_friction_balance_setup_en
+
+::def Static friction
+The frictional force acting before motion begins; it equals the applied force and varies with it.
+
+::def Limiting frictional force
+The maximum frictional force between two surfaces in contact; equal to the minimum force needed to just start relative motion.
+
+::def Dynamic friction
+The frictional force acting between surfaces in relative motion; slightly less than limiting friction.
+
+::img img_g10_c05_friction_graph_en | Frictional force versus applied force: a 45° rise (static friction = applied force) to the limiting value, then a slight drop to dynamic friction.
+
+::example Net force after motion starts | exam
+problem: A 5 kg box has limiting friction 30 N and dynamic friction 25 N with a floor. It is pushed horizontally with 20 N, then 30 N, then 40 N. For each, give the friction and the acceleration (if any).
+step: 20 N < 30 N: static friction = 20 N, net force 0, a = 0 ||
+step: 30 N: friction reaches the limiting value 30 N; the box is on the point of moving, a = 0 ||
+step: 40 N > 30 N: the box moves, so friction = dynamic = 25 N || Use dynamic friction once moving.
+step: Net force = 40 − 25 = 15 N; a = F/m = 15/5 = 3 m s⁻² || Newton's second law.
+answer: 20 N, a = 0; 30 N, a = 0 (impending motion); 25 N, a = 3 m s⁻²
+mistake: Subtracting the limiting friction (30 N) for a moving box; a moving box experiences dynamic friction.
+
+::callout exam_tip
+Explain the shape of the friction graph in three phrases: "static friction increases equal to the applied force", "reaches a maximum called limiting friction", "falls slightly to dynamic friction once motion starts".
+
+@topic 3 Factors affecting the limiting frictional force
+::h Designing fair tests
+
+Each activity changes **one** independent variable, measures the limiting friction (dependent variable) and keeps everything else constant (controlled variables).
+
+::table The three investigations
+Activity | Independent variable (changed) | Controlled variables | Result
+2 | Nature of surfaces (sand papers of increasing roughness) | Block weight, area, table | Limiting friction increases with roughness
+3 | Area of contact (faces A, B, C of the same block, same sand paper) | Weight, nature of surfaces | Limiting friction is unchanged
+4 | Normal reaction (stacking 1, 2, 3 blocks of 20 N each) | Nature of surfaces, bottom block | Limiting friction increases with R
+
+::img img_g10_c05_friction_factors_en | Nature of surfaces and normal reaction affect limiting friction; area of contact does not.
+
+::exp Activity 2: Nature of surfaces
+aim: To test whether limiting friction depends on the nature of the surfaces in contact.
+need: Wooden block (≈ 60 N), Newton balance, sand papers of different roughness
+step: Cover the bottom face fully with the finest sand paper (rough side out) and measure the limiting friction.
+step: Repeat with progressively rougher sand papers.
+obs: Limiting friction increases with roughness.
+concl: Limiting friction depends on the nature of the surfaces in contact.
+
+::exp Activity 3: Area of contact
+aim: To test whether limiting friction depends on the area of contact.
+need: Rectangular block (≈ 60 N) with faces of different areas, identical sand paper on each face, Newton balance
+step: Measure the limiting friction with the largest face on the table, then with each smaller face.
+obs: The limiting friction is the same for every face.
+concl: Limiting friction is independent of the area of contact.
+why: Reducing the area increases how hard each part of the surfaces is pressed together; the total frictional force stays the same.
+
+::exp Activity 4: Normal reaction
+aim: To test how limiting friction depends on the normal reaction.
+need: Three wooden blocks of 20 N each, Newton balance
+step: Measure the limiting friction for one block, then with a second and third block stacked on it.
+obs: Limiting friction increases as blocks are added.
+concl: Limiting friction increases with the normal reaction (here R = total weight).
+
+::callout think_about_it
+q: In Activity 4 a student obtains 6 N, 12 N and 18 N for 20 N, 40 N and 60 N loads. What relationship does this suggest, and what limiting friction would you predict for 50 N?
+a: Limiting friction is directly proportional to the normal reaction (ratio 6/20 = 0.3 each time). For 50 N, predicted limiting friction = 0.3 × 50 = 15 N.
+why: This constant ratio is called the coefficient of friction; it is beyond the O/L syllabus but explains the pattern.
+
+::callout common_mistake
+"A wide tyre grips better because of its larger area." According to the laws of friction for solids, limiting friction does not depend on area. (Wide tyres are used for other reasons, such as heat dissipation and stability.)
+
+@topic 4 Practical applications of friction
+::h Problems caused by friction
+
+Sliding parts in machines do extra work against friction. This energy is wasted as heat (raising the temperature of the parts) and causes wear.
+
+::table Reducing friction
+Method | Principle | Example
+Polishing surfaces | Reduces surface irregularities | Polished shafts and cylinders
+Lubricants (oil, grease, graphite) | Thin film separates the surfaces | Engine oil, greased axles, graphite in locks
+Ball/roller bearings | Replace sliding with rolling | Wheel hubs, fans, motors connecting rotating parts to axles
+
+::img img_g10_c05_friction_applications_en | Ball bearing (rolling reduces friction), tyre grooves (grip), bicycle brakes (friction stops the wheel).
+
+::h Uses of friction
+
+::bullets
+- **Walking:** the ground's friction on our feet prevents slipping; on wet or oily floors friction is low and we slip.
+- **Tyres:** treads increase friction and channel water away on wet roads; worn tyres let a water layer form, so vehicles skid. In mud or sand, low friction lets wheels spin without moving forward.
+- **Ropes:** friction between twisted coir fibres keeps the rope from pulling apart; a coir knot is harder to untie than a nylon knot because inter-fibre friction is greater.
+- **Brakes:** bicycle rubber brake pads press on the rim; cars use disc brakes in which pads clamp a disc fixed to the wheel.
+
+::img img_g10_c05_disc_brake_en | Disc brake: pads in the calliper press on the rotor; friction converts kinetic energy into heat.
+
+::callout science_around_you
+Brakes become hot after long use on hilly roads because the kinetic energy of the vehicle is converted into heat by friction. Overheated brakes become less effective, so drivers use a low gear on long descents.
+
+::callout quick_check
+q: Explain why it is dangerous to drive with worn-out tyres on a rainy day.
+a: Without grooves, water cannot be squeezed out from between the tyre and the road. A water layer reduces friction, so the tyres lose grip, the vehicle can skid, and braking distance increases.
+
+@summary
+sum: Friction opposes relative motion or the tendency to move between surfaces in contact; it arises from interlocking surface irregularities.
+sum: Static friction equals the applied force up to a maximum, the limiting friction; dynamic friction acts during sliding and is slightly smaller than the limiting friction.
+sum: Limiting friction depends on the nature of the surfaces and on the normal reaction, and is independent of the area of contact.
+sum: Friction wastes energy as heat and causes wear; it is reduced by polishing, lubricants and bearings.
+sum: Friction is essential for walking, tyre grip, ropes and braking.
+exam: Use "dynamic friction" (not limiting friction) when calculating the net force on a sliding object.
+exam: For experimental questions, name the variable changed, the variable measured and the variables kept constant.
+exam: Give two advantages and two disadvantages of friction with specific examples.
+check: I can explain why the frictional force on a stationary object depends on the applied force.
+check: I can interpret the friction–applied force graph.
+check: I can describe the fair tests for roughness, area and normal reaction and state their conclusions.
+check: I can explain methods of reducing friction and uses of friction.
