@@ -17230,7 +17230,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 6,
+      "chapter_count": 8,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -25304,6 +25304,1625 @@
               "learning_checklist": [
                 "Can I trace glucose from starch in the mouth to CO₂ leaving the lungs?",
                 "Can I explain why glucose appears in urine in diabetes, using both the pancreas and the nephron?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c07",
+          "chapter_number": 7,
+          "display_order": 7,
+          "chapter_name": "Acids, bases and salts",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c07_t01",
+              "topic_number": "7.1",
+              "display_order": 1,
+              "title": "Acids"
+            },
+            {
+              "topic_id": "sci_g11_c07_t02",
+              "topic_number": "7.2",
+              "display_order": 2,
+              "title": "Bases"
+            },
+            {
+              "topic_id": "sci_g11_c07_t03",
+              "topic_number": "7.3",
+              "display_order": 3,
+              "title": "Salts"
+            },
+            {
+              "topic_id": "sci_g11_c07_t04",
+              "topic_number": "7.4",
+              "display_order": 4,
+              "title": "Neutralisation"
+            }
+          ],
+          "grade": 11,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The definition of acids and bases in terms of H⁺ and OH⁻ ions, and how complete and partial ionisation distinguish strong from weak",
+                "Characteristic reactions of acids with balanced equations and gas tests",
+                "Indicators and the pH scale, including their limitations",
+                "How salts form, how to name and predict them, and why some salts are not neutral",
+                "Neutralisation as an ionic reaction, simple mole calculations, and applications"
+              ],
+              "why_it_matters": "Acid–base chemistry links with Chapter 3 (concentration), Chapter 8 (heat of neutralisation) and Chapter 12 (electrolysis). Examiners like questions that ask you to identify unknown solutions or predict products.",
+              "after_this_chapter": "You will be able to write balanced molecular and ionic equations, choose tests to identify unknown solutions, and calculate quantities in neutralisation."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c07_s_t00_b001",
+                "type": "heading",
+                "text": "Prerequisites"
+              },
+              {
+                "block_id": "sci_g11_c07_s_t00_b002",
+                "type": "text",
+                "text": "- Ions and ionic compounds (G10): NaCl is made of Na⁺ and Cl⁻.\n- Reactivity series (G10): K > Na > Ca > Mg > Al > Zn > Fe > Pb > (H) > Cu > Hg > Ag > Au.\n- Amount of substance and concentration (G11 Ch 3): n = C × V, with V in dm³."
+              },
+              {
+                "block_id": "sci_g11_c07_s_t00_b003",
+                "type": "callout",
+                "callout_type": "try_it_yourself",
+                "question": "Assignment 7.1: Classify lime juice, Jeewani solution, antacid tablets, milk of magnesia, toothpaste, vinegar, salt, lime, soap, vitamin C tablets and saline solution.",
+                "answer": "Acids: lime juice (citric acid), vinegar (acetic acid), vitamin C (ascorbic acid). Bases: antacids, milk of magnesia, toothpaste, lime, soap. Salts: common salt; Jeewani (ORS) and saline solution are salt solutions.",
+                "reveal": true
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c07_t01",
+                "display_order": 1,
+                "title": "Acids",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b001",
+                    "type": "heading",
+                    "text": "Definition and ionisation"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b002",
+                    "type": "definition",
+                    "term": "Acid",
+                    "definition": "A compound that releases H⁺ ions in an aqueous medium.",
+                    "simple_explanation": "A hydrogen-containing compound that gives H⁺ in water."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b003",
+                    "type": "text",
+                    "text": "Containing hydrogen is not enough: methane (CH₄) and glucose contain hydrogen but release no H⁺, so they are not acids."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b004",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_strong_weak_acid_en",
+                    "caption": "Particles in a strong acid and a weak acid."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b005",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Strong acid",
+                      "Weak acid"
+                    ],
+                    "rows": [
+                      [
+                        "Ionisation",
+                        "Complete",
+                        "Partial (reversible)"
+                      ],
+                      [
+                        "Species present",
+                        "H⁺ and anions only",
+                        "Mostly undissociated molecules; few ions"
+                      ],
+                      [
+                        "H⁺ concentration at equal acid concentration",
+                        "High",
+                        "Low"
+                      ],
+                      [
+                        "Typical pH (dilute)",
+                        "About 1",
+                        "About 3–5"
+                      ],
+                      [
+                        "Examples",
+                        "HCl, H₂SO₄, HNO₃",
+                        "CH₃COOH, H₂CO₃, H₃PO₄"
+                      ]
+                    ],
+                    "caption": "Strong and weak acids"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b006",
+                    "type": "chemical_equation",
+                    "title": "Strong acids",
+                    "equation": "HCl(aq) → H⁺(aq) + Cl⁻(aq)",
+                    "explanation": "One-way arrow: complete ionisation. Similarly H₂SO₄ → 2H⁺ + SO₄²⁻ and HNO₃ → H⁺ + NO₃⁻."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b007",
+                    "type": "chemical_equation",
+                    "title": "Weak acid (extension)",
+                    "equation": "CH₃COOH(aq) ⇌ H⁺(aq) + CH₃COO⁻(aq)",
+                    "explanation": "The double arrow shows only a small fraction ionises at any moment."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b008",
+                    "type": "worked_example",
+                    "title": "H⁺ concentration of a strong acid",
+                    "level": "intermediate",
+                    "problem": "Find the H⁺ ion concentration in (a) 0.1 mol dm⁻³ HCl (b) 0.1 mol dm⁻³ H₂SO₄, assuming complete ionisation.",
+                    "given": [
+                      "Both acids 0.1 mol dm⁻³"
+                    ],
+                    "required": "[H⁺]",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "HCl → H⁺ + Cl⁻: 1 mol HCl gives 1 mol H⁺",
+                        "explanation": "One ionisable hydrogen"
+                      },
+                      {
+                        "step": 2,
+                        "working": "[H⁺] = 0.1 mol dm⁻³",
+                        "explanation": "Same as the acid concentration"
+                      },
+                      {
+                        "step": 3,
+                        "working": "H₂SO₄ → 2H⁺ + SO₄²⁻: 1 mol acid gives 2 mol H⁺",
+                        "explanation": "Two ionisable hydrogens (dibasic)"
+                      },
+                      {
+                        "step": 4,
+                        "working": "[H⁺] = 2 × 0.1 = 0.2 mol dm⁻³",
+                        "explanation": "Twice the acid concentration"
+                      }
+                    ],
+                    "final_answer": "(a) 0.1 mol dm⁻³ (b) 0.2 mol dm⁻³",
+                    "common_mistake": "Assuming all acids give one H⁺; check the equation."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b009",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "**Strength ≠ concentration.** Strength is about the fraction ionised; concentration is about the amount per dm³. You can have a dilute strong acid (0.01 mol dm⁻³ HCl) or a concentrated weak acid (glacial acetic acid)."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b010",
+                    "type": "heading",
+                    "text": "Properties and reactions of acids"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b011",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_acid_reactions_en",
+                    "caption": "Characteristic reactions of acids."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b012",
+                    "type": "table",
+                    "headers": [
+                      "Reaction",
+                      "General equation",
+                      "Example",
+                      "Observation/test"
+                    ],
+                    "rows": [
+                      [
+                        "With reactive metals (above H)",
+                        "acid + metal → salt + H₂",
+                        "Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)",
+                        "Effervescence; gas gives a \"pop\" with a burning splint"
+                      ],
+                      [
+                        "With carbonates/bicarbonates",
+                        "acid + carbonate → salt + H₂O + CO₂",
+                        "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)",
+                        "Effervescence; gas turns lime water milky"
+                      ],
+                      [
+                        "With bases",
+                        "acid + base → salt + H₂O",
+                        "H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l)",
+                        "Heat released; indicator changes"
+                      ],
+                      [
+                        "With indicators",
+                        "",
+                        "",
+                        "Blue litmus → red"
+                      ]
+                    ],
+                    "caption": "Reactions of dilute acids"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b013",
+                    "type": "chemical_equation",
+                    "title": "Bicarbonate with acid",
+                    "equation": "NaHCO₃(s) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g)",
+                    "explanation": "The reason baking soda fizzes with lime juice or vinegar."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b014",
+                    "type": "chemical_equation",
+                    "title": "Ionic equation for acid + metal (extension)",
+                    "equation": "Mg(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂(g)",
+                    "explanation": "The Cl⁻ ions are spectators; the reaction is really between the metal and H⁺. This is why all acids show this property."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b015",
+                    "type": "text",
+                    "text": "Other properties: concentrated acids are **corrosive** (hazard symbol); acids taste sour (never taste laboratory chemicals)."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b016",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Equal lengths of magnesium ribbon are added to 1 mol dm⁻³ HCl and 1 mol dm⁻³ CH₃COOH. Which reacts faster, and why?",
+                    "answer": "HCl, because as a strong acid it is fully ionised and has a much higher H⁺ concentration. Given enough time the same total volume of hydrogen forms (equal moles of acid), because the acetic acid keeps ionising as H⁺ is used up.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b017",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_acid_uses_en",
+                    "caption": "Uses of common acids."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b018",
+                    "type": "table",
+                    "headers": [
+                      "Acid",
+                      "Use",
+                      "Property involved"
+                    ],
+                    "rows": [
+                      [
+                        "HCl",
+                        "Removing rust (pickling steel)",
+                        "Reacts with metal oxides"
+                      ],
+                      [
+                        "HCl",
+                        "Gelatin from bones",
+                        "Dissolves calcium phosphate in bone"
+                      ],
+                      [
+                        "HCl + HNO₃ (3 : 1)",
+                        "Aqua regia dissolves gold and platinum",
+                        "Very strong oxidising/complexing mixture"
+                      ],
+                      [
+                        "H₂SO₄",
+                        "Fertilisers: ammonium sulphate, triple superphosphate",
+                        "Reacts with ammonia and rock phosphate"
+                      ],
+                      [
+                        "H₂SO₄",
+                        "Lead–acid battery acid (dilute)",
+                        "Electrolyte"
+                      ],
+                      [
+                        "H₂SO₄ (conc.)",
+                        "Dehydrating agent; drying gases",
+                        "Strong affinity for water"
+                      ],
+                      [
+                        "H₂SO₄",
+                        "Paints, plastics, detergents",
+                        "Industrial raw material"
+                      ],
+                      [
+                        "CH₃COOH",
+                        "Vinegar; coagulating latex; photographic film; paper; synthetic fibres",
+                        "Weak acid; safe in food"
+                      ]
+                    ],
+                    "caption": "Uses of acids and the property used"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t01_b019",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Concentrated sulphuric acid cannot be used to dry a basic gas like ammonia, because it reacts with it."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c07_t02",
+                "display_order": 2,
+                "title": "Bases",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b001",
+                    "type": "heading",
+                    "text": "Definition"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b002",
+                    "type": "definition",
+                    "term": "Base",
+                    "definition": "A compound that increases the OH⁻ ion concentration of an aqueous solution.",
+                    "simple_explanation": "A substance that raises the OH⁻ concentration in water."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b003",
+                    "type": "chemical_equation",
+                    "title": "Strong bases",
+                    "equation": "NaOH(aq) → Na⁺(aq) + OH⁻(aq)",
+                    "explanation": "Complete ionisation; KOH behaves the same way."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b004",
+                    "type": "chemical_equation",
+                    "title": "Weak base (extension)",
+                    "equation": "NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)",
+                    "explanation": "Ammonia molecules react only partly with water, so few OH⁻ ions form. The textbook writes ammonia solution as NH₄OH."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b005",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_bases_en",
+                    "caption": "Strong and weak bases."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b006",
+                    "type": "table",
+                    "headers": [
+                      "Term",
+                      "Meaning",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Base",
+                        "Increases OH⁻ in solution; reacts with acids to form salt + water",
+                        "Metal oxides and hydroxides (CaO, MgO, CuO, NaOH), ammonia"
+                      ],
+                      [
+                        "Alkali",
+                        "A base that dissolves readily in water",
+                        "NaOH, KOH, NH₃(aq), (Ca(OH)₂ slightly)"
+                      ],
+                      [
+                        "Strong base",
+                        "Ionises completely",
+                        "NaOH, KOH"
+                      ],
+                      [
+                        "Weak base",
+                        "Ionises partly",
+                        "Ammonia solution"
+                      ]
+                    ],
+                    "caption": "Bases and alkalis"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b007",
+                    "type": "bullets",
+                    "items": [
+                      "Slippery, soapy feel (they react with oils in skin; strong alkalis are corrosive, so do not touch)",
+                      "React with acids: 2NaOH(aq) + H₂SO₄(aq) → Na₂SO₄(aq) + 2H₂O(l)",
+                      "Turn red litmus blue",
+                      "Bitter taste (do not taste)"
+                    ],
+                    "title": "Properties of bases"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b008",
+                    "type": "table",
+                    "headers": [
+                      "Base",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Sodium hydroxide",
+                        "Soap (saponification of oils), paper, artificial silk (rayon), paints; refining petroleum; laboratory strong base"
+                      ],
+                      [
+                        "Magnesium hydroxide",
+                        "Milk of magnesia, a mild antacid; purification of molasses in the sugar industry"
+                      ]
+                    ],
+                    "caption": "Uses of bases"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b009",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why is milk of magnesia, not sodium hydroxide, used as an antacid?",
+                    "answer": "Mg(OH)₂ is a weak base and only slightly soluble, so it neutralises excess stomach acid gently without damaging tissue. NaOH is a strong, corrosive alkali that would burn the mouth, oesophagus and stomach.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b010",
+                    "type": "heading",
+                    "text": "Indicators"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b011",
+                    "type": "experiment",
+                    "title": "Activity 7.1: Identifying acids and bases with indicators",
+                    "aim": "To classify solutions using litmus, methyl orange and phenolphthalein.",
+                    "materials": [
+                      "Red and blue litmus, methyl orange, phenolphthalein; dilute HCl, dilute H₂SO₄, lime juice, vinegar, dilute NaOH, soap solution"
+                    ],
+                    "safety": [
+                      "Eye protection; rinse spills with water; do not taste."
+                    ],
+                    "steps": [
+                      "Test a fresh sample of each solution with each indicator.",
+                      "Record results in Table 7.1 and compare with Table 7.2."
+                    ],
+                    "observations": "Acids: litmus red, methyl orange red, phenolphthalein colourless.\nNaOH and soap: litmus blue, methyl orange yellow, phenolphthalein pink.",
+                    "conclusion": "HCl, H₂SO₄, lime juice and vinegar are acidic; NaOH and soap solution are basic.",
+                    "explanation": "Indicators are weak acids or bases whose two forms have different colours.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_indicators_en",
+                    "caption": "Indicator colours."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b013",
+                    "type": "table",
+                    "headers": [
+                      "Indicator",
+                      "Acid",
+                      "Base"
+                    ],
+                    "rows": [
+                      [
+                        "Litmus",
+                        "Red",
+                        "Blue"
+                      ],
+                      [
+                        "Phenolphthalein",
+                        "Colourless",
+                        "Pink"
+                      ],
+                      [
+                        "Methyl orange",
+                        "Red",
+                        "Yellow"
+                      ]
+                    ],
+                    "caption": "Indicator colours (Table 7.2)"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b014",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Phenolphthalein is colourless in **both** acid and neutral solutions, so \"colourless\" alone does not prove a solution is acidic."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b015",
+                    "type": "heading",
+                    "text": "The pH scale"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b016",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_ph_scale_en",
+                    "caption": "pH scale with colour code."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b017",
+                    "type": "text",
+                    "text": "- pH 0–14; pH 7 neutral at 25 °C; below 7 acidic; above 7 basic.\n- Acidity increases as pH decreases from 6 to 0; basicity increases from 8 to 14.\n- **pH paper** contains a mixture of indicators, giving a different colour at each pH, so it shows **how** acidic or basic a solution is. Indicators alone give only acid/base."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b018",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Each step of 1 on the pH scale is a **tenfold** change in H⁺ concentration: a solution of pH 3 has ten times more H⁺ than one of pH 4 and a hundred times more than pH 5. (Extension; not required by the textbook.)"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t02_b019",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "pH"
+                    ],
+                    "rows": [
+                      [
+                        "Stomach acid",
+                        "1–2"
+                      ],
+                      [
+                        "Lime juice",
+                        "2"
+                      ],
+                      [
+                        "Vinegar",
+                        "3"
+                      ],
+                      [
+                        "Rain water (with dissolved CO₂)",
+                        "5.6"
+                      ],
+                      [
+                        "Pure water",
+                        "7"
+                      ],
+                      [
+                        "Blood",
+                        "7.4"
+                      ],
+                      [
+                        "Baking soda solution",
+                        "8–9"
+                      ],
+                      [
+                        "Soap",
+                        "9–10"
+                      ],
+                      [
+                        "Household ammonia",
+                        "11"
+                      ],
+                      [
+                        "Dilute NaOH",
+                        "13–14"
+                      ]
+                    ],
+                    "caption": "Typical pH values"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c07_t03",
+                "display_order": 3,
+                "title": "Salts",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b001",
+                    "type": "heading",
+                    "text": "Formation of salts"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_salts_en",
+                    "caption": "Salts formed from acids and bases."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b003",
+                    "type": "text",
+                    "text": "A salt contains the **cation from the base** (metal or NH₄⁺) and the **anion from the acid**."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b004",
+                    "type": "table",
+                    "headers": [
+                      "Reaction",
+                      "Salt"
+                    ],
+                    "rows": [
+                      [
+                        "NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)",
+                        "Sodium chloride"
+                      ],
+                      [
+                        "KOH(aq) + HCl(aq) → KCl(aq) + H₂O(l)",
+                        "Potassium chloride"
+                      ],
+                      [
+                        "Mg(OH)₂ + 2HNO₃(aq) → Mg(NO₃)₂(aq) + 2H₂O(l)",
+                        "Magnesium nitrate"
+                      ],
+                      [
+                        "2KOH(aq) + H₂SO₄(aq) → K₂SO₄(aq) + 2H₂O(l)",
+                        "Potassium sulphate"
+                      ],
+                      [
+                        "Ca(OH)₂(aq) + H₂SO₄(aq) → CaSO₄(s) + 2H₂O(l)",
+                        "Calcium sulphate"
+                      ]
+                    ],
+                    "caption": "Salt-forming reactions"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b005",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "The textbook writes Mg(OH)₂(aq). Magnesium hydroxide is only very slightly soluble; it is usually used as a solid or a suspension (milk of magnesia), so (s) is better."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b006",
+                    "type": "worked_example",
+                    "title": "Balancing a salt-forming equation",
+                    "level": "intermediate",
+                    "problem": "Write the balanced equation for calcium hydroxide reacting with nitric acid.",
+                    "given": [
+                      "Ca(OH)₂ and HNO₃"
+                    ],
+                    "required": "Balanced equation",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Salt: Ca²⁺ with NO₃⁻ → Ca(NO₃)₂",
+                        "explanation": "Two nitrate ions balance one Ca²⁺"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Ca(OH)₂ + HNO₃ → Ca(NO₃)₂ + H₂O (unbalanced)",
+                        "explanation": "Write the formulae first"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Two NO₃ on the right, so 2HNO₃",
+                        "explanation": "Balance nitrate"
+                      },
+                      {
+                        "step": 4,
+                        "working": "2 OH⁻ + 2 H⁺ → 2H₂O",
+                        "explanation": "Balance hydrogen and oxygen"
+                      }
+                    ],
+                    "final_answer": "Ca(OH)₂(aq) + 2HNO₃(aq) → Ca(NO₃)₂(aq) + 2H₂O(l)",
+                    "common_mistake": "Writing CaNO₃; calcium is 2+, so two nitrate ions are needed."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b007",
+                    "type": "heading",
+                    "text": "Nature of salt solutions"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b008",
+                    "type": "table",
+                    "headers": [
+                      "Acid",
+                      "Base",
+                      "Salt solution",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Strong",
+                        "Strong",
+                        "Neutral (pH 7)",
+                        "NaCl, KNO₃, Na₂SO₄"
+                      ],
+                      [
+                        "Strong",
+                        "Weak",
+                        "Acidic (pH < 7)",
+                        "NH₄Cl (from HCl + NH₃)"
+                      ],
+                      [
+                        "Weak",
+                        "Strong",
+                        "Basic (pH > 7)",
+                        "CH₃COONa, Na₂CO₃, NaHCO₃"
+                      ]
+                    ],
+                    "caption": "Acidic, basic and neutral salts"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b009",
+                    "type": "text",
+                    "text": "The textbook gives only the neutral example; the acidic and basic examples are for understanding. Baking soda (NaHCO₃) is basic for this reason, which is why it relieves acidic bee stings."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b010",
+                    "type": "bullets",
+                    "items": [
+                      "Crystalline solids",
+                      "Most dissolve in water (but e.g. CaCO₃, BaSO₄, AgCl do not)",
+                      "High melting and boiling points (ionic compounds)"
+                    ],
+                    "title": "General properties of salts"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t03_b011",
+                    "type": "table",
+                    "headers": [
+                      "Salt",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "NaCl",
+                        "Flavouring and preserving food; raw material for Cl₂, HCl and NaOH; Na₂CO₃ by the Solvay process; glazing earthenware; soap making (salting out); tanning"
+                      ],
+                      [
+                        "CuSO₄",
+                        "Fungicide (Bordeaux mixture); Benedict's and Fehling's reagents; electroplating; paints"
+                      ]
+                    ],
+                    "caption": "Uses of salts"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c07_t04",
+                "display_order": 4,
+                "title": "Neutralisation",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b001",
+                    "type": "heading",
+                    "text": "The ionic view"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_neutralisation_en",
+                    "caption": "H⁺ + OH⁻ → H₂O."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b003",
+                    "type": "text",
+                    "text": "For HCl + NaOH → NaCl + H₂O, write the ions:"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b004",
+                    "type": "text",
+                    "text": "H⁺ + Cl⁻ + Na⁺ + OH⁻ → Na⁺ + Cl⁻ + H₂O"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b005",
+                    "type": "text",
+                    "text": "Na⁺ and Cl⁻ appear on both sides unchanged: they are **spectator ions**. Cancelling them leaves the reaction common to all acid–base reactions:"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b006",
+                    "type": "chemical_equation",
+                    "title": "Neutralisation",
+                    "equation": "H⁺(aq) + OH⁻(aq) → H₂O(l)"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b007",
+                    "type": "definition",
+                    "term": "Neutralisation",
+                    "definition": "The combination of H⁺ ions released by an acid with OH⁻ ions released by a base, forming water.",
+                    "simple_explanation": "H⁺ + OH⁻ → water; the acid and base cancel each other."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b008",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Because the same reaction H⁺ + OH⁻ → H₂O occurs every time, the heat released when any **strong** acid neutralises any **strong** base is nearly the same per mole of water formed. You measure this in Chapter 8."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b009",
+                    "type": "worked_example",
+                    "title": "How much acid neutralises the base?",
+                    "level": "exam",
+                    "problem": "What volume of 0.10 mol dm⁻³ HCl exactly neutralises 25.0 cm³ of 0.20 mol dm⁻³ NaOH?",
+                    "given": [
+                      "C(NaOH) = 0.20 mol dm⁻³; V(NaOH) = 25.0 cm³ = 0.0250 dm³; C(HCl) = 0.10 mol dm⁻³"
+                    ],
+                    "required": "V(HCl)",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "n(NaOH) = C × V = 0.20 × 0.0250 = 0.0050 mol",
+                        "explanation": "Convert cm³ to dm³ first"
+                      },
+                      {
+                        "step": 2,
+                        "working": "HCl + NaOH → NaCl + H₂O, so ratio 1 : 1",
+                        "explanation": "From the balanced equation"
+                      },
+                      {
+                        "step": 3,
+                        "working": "n(HCl) = 0.0050 mol",
+                        "explanation": "Equal moles needed"
+                      },
+                      {
+                        "step": 4,
+                        "working": "V = n ÷ C = 0.0050 ÷ 0.10 = 0.050 dm³",
+                        "explanation": "Rearranging n = CV"
+                      },
+                      {
+                        "step": 5,
+                        "working": "0.050 dm³ × 1000 = 50 cm³",
+                        "explanation": "Back to cm³"
+                      }
+                    ],
+                    "final_answer": "50 cm³ of HCl",
+                    "common_mistake": "For H₂SO₄ the ratio with NaOH is 1 : 2, so only half the moles of acid are needed."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b010",
+                    "type": "experiment",
+                    "title": "Neutralisation followed with an indicator (extension)",
+                    "aim": "To find the volume of acid that neutralises a fixed volume of alkali.",
+                    "materials": [
+                      "Burette, pipette (or measuring cylinder), conical flask, dilute HCl, dilute NaOH, phenolphthalein"
+                    ],
+                    "safety": [
+                      "Eye protection; use a pipette filler, never the mouth."
+                    ],
+                    "steps": [
+                      "Put 25.0 cm³ of NaOH in the flask with 2 drops of phenolphthalein (pink).",
+                      "Add HCl from the burette, swirling, until the pink just disappears. Read the volume.",
+                      "Repeat to get consistent readings."
+                    ],
+                    "observations": "The colour changes sharply at one particular volume (the end point).",
+                    "conclusion": "At the end point the moles of H⁺ added equal the moles of OH⁻ present.",
+                    "explanation": "",
+                    "exam_tip": "This titration technique is taught at A/L; here it simply shows neutralisation is quantitative."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b011",
+                    "type": "heading",
+                    "text": "Applications"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c07_neutralisation_uses_en",
+                    "caption": "Applications of neutralisation."
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b013",
+                    "type": "table",
+                    "headers": [
+                      "Situation",
+                      "Treatment",
+                      "Reasoning"
+                    ],
+                    "rows": [
+                      [
+                        "Hyperacidity (gastritis)",
+                        "Antacid such as Mg(OH)₂ (weak base)",
+                        "Neutralises excess HCl: Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O"
+                      ],
+                      [
+                        "Acidic soil",
+                        "Wood ash (contains K₂CO₃) or quicklime CaO",
+                        "Bases raise soil pH so nutrients become available"
+                      ],
+                      [
+                        "Bee sting (acidic)",
+                        "Baking soda or CaCO₃",
+                        "Weak bases neutralise the acid without harming skin"
+                      ],
+                      [
+                        "Wasp sting (basic)",
+                        "Lime juice or vinegar",
+                        "Weak dilute acids neutralise the base"
+                      ],
+                      [
+                        "Kahambiliya (formic acid)",
+                        "Baking soda solution or soap",
+                        "Weak base neutralises formic acid"
+                      ]
+                    ],
+                    "caption": "Applications and the chemistry behind them"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b014",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why is a weak base (not NaOH) used on a bee sting, even though NaOH would neutralise the acid faster?",
+                    "answer": "A strong alkali is corrosive and would burn the skin; any excess would cause more harm than the sting. A weak base such as NaHCO₃ neutralises the acid and is harmless in excess.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b015",
+                    "type": "heading",
+                    "text": "Exercise answers"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b016",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "i",
+                        "Hydrochloric"
+                      ],
+                      [
+                        "ii",
+                        "Carbon dioxide"
+                      ],
+                      [
+                        "iii",
+                        "Potassium sulphate and water"
+                      ],
+                      [
+                        "iv",
+                        "Nitric acid and magnesium hydroxide"
+                      ],
+                      [
+                        "v",
+                        "Hydrochloric acid, hydrogen, magnesium chloride (sulphuric acid → magnesium sulphate is also correct)"
+                      ]
+                    ],
+                    "caption": "Exercise 1"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b017",
+                    "type": "table",
+                    "headers": [
+                      "Step",
+                      "Procedure",
+                      "Inference"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Dip a blue litmus paper in each solution",
+                        "The one that turns it red is HCl"
+                      ],
+                      [
+                        "2",
+                        "Dip the reddened paper into each of the other two",
+                        "Turns blue again: NaOH. No change: NaCl (neutral)"
+                      ]
+                    ],
+                    "caption": "Exercise 2: blue litmus only"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b018",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "i",
+                        "NH₃(aq), Ca(OH)₂(aq)",
+                        "Bases turn red litmus blue"
+                      ],
+                      [
+                        "ii",
+                        "H₂SO₄(aq), HCl(aq)",
+                        "Fully ionised"
+                      ],
+                      [
+                        "iii",
+                        "NH₃(aq), Ca(OH)₂(aq)",
+                        "Basic solutions"
+                      ],
+                      [
+                        "iv",
+                        "CH₃COOH(aq)",
+                        "Vinegar is dilute acetic acid"
+                      ],
+                      [
+                        "v",
+                        "H₂SO₄",
+                        "Concentrated sulphuric acid is strongly corrosive and dehydrating"
+                      ],
+                      [
+                        "vi",
+                        "H₂SO₄(aq) and Ca(OH)₂(aq)",
+                        "Calcium from the base, sulphate from the acid"
+                      ]
+                    ],
+                    "caption": "Exercise 3"
+                  },
+                  {
+                    "block_id": "sci_g11_c07_s_t04_b019",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "i",
+                        "Sulphuric acid (≈1) < vinegar (≈3) < water (7) < sodium hydroxide (≈13)"
+                      ],
+                      [
+                        "ii",
+                        "Dilute sodium hydroxide: a base does not react with a carbonate (both HCl and acetic acid release CO₂)"
+                      ],
+                      [
+                        "iii",
+                        "A weak base such as sodium bicarbonate (baking soda) solution or soap, which neutralises the formic acid"
+                      ]
+                    ],
+                    "caption": "Exercise 4"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Acid: releases H⁺ in water. Strong acids (HCl, H₂SO₄, HNO₃) ionise completely; weak acids (CH₃COOH, H₂CO₃, H₃PO₄) partially. Strength is not concentration.",
+                "Acids + reactive metals → salt + H₂; + carbonates → salt + H₂O + CO₂; + bases → salt + H₂O; blue litmus → red.",
+                "Base: increases OH⁻ in water. Strong: NaOH, KOH; weak: ammonia solution. Alkalis are soluble bases.",
+                "Litmus red/blue; phenolphthalein colourless/pink; methyl orange red/yellow. pH < 7 acidic, 7 neutral, > 7 basic; pH paper shows degree.",
+                "Salts: cation from the base + anion from the acid. Strong acid + strong base → neutral salt; strong acid + weak base → acidic; weak acid + strong base → basic.",
+                "Neutralisation: H⁺(aq) + OH⁻(aq) → H₂O(l), with spectator ions cancelled. Used for antacids, soil liming and stings."
+              ],
+              "key_formulae": [
+                "H⁺(aq) + OH⁻(aq) → H₂O(l)",
+                "n = C × V (V in dm³)"
+              ],
+              "essential_exam_points": [
+                "Identify-the-solution questions: plan the tests step by step and state the expected result for each solution.",
+                "Show state symbols and balance charges in ionic equations."
+              ],
+              "learning_checklist": [
+                "Can I explain, with ions, why HCl reacts faster than acetic acid of the same concentration?",
+                "Can I predict whether a salt solution is acidic, basic or neutral?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c08",
+          "chapter_number": 8,
+          "display_order": 8,
+          "chapter_name": "Heat changes associated with chemical reactions",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c08_t01",
+              "topic_number": "8.1",
+              "display_order": 1,
+              "title": "Exothermic and endothermic reactions"
+            }
+          ],
+          "grade": 11,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "How to interpret temperature changes as heat released to or absorbed from the surroundings",
+                "Exothermic and endothermic reactions explained by the energy content of reactants and products",
+                "Energy level diagrams, including labelling the energy change",
+                "Calorimetry with a polystyrene cup: method, Q = mcθ, assumptions, sources of error and heat per mole",
+                "Why physical states must be stated, and the role of heat changes in fuels, respiration, photosynthesis and industry"
+              ],
+              "why_it_matters": "Energy changes decide which fuels are useful, why some reactions need constant heating and why neutralisation always warms a solution. The calculation links Chapter 3 (moles) with heat (Chapter 9).",
+              "after_this_chapter": "You will be able to design and evaluate a calorimetry experiment, calculate the heat of reaction per mole and draw a labelled energy level diagram for any given reaction."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c08_s_t00_b001",
+                "type": "heading",
+                "text": "Prerequisites"
+              },
+              {
+                "block_id": "sci_g11_c08_s_t00_b002",
+                "type": "text",
+                "text": "- Q = mcθ (specific heat capacity, G10 physics); c(water) = 4200 J kg⁻¹ °C⁻¹.\n- Amount in solution: n = C × V (V in dm³).\n- Evidence of a chemical reaction: colour change, gas, precipitate, temperature change."
+              },
+              {
+                "block_id": "sci_g11_c08_s_t00_b003",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "\"System\" = the reacting chemicals; \"surroundings\" = the water, container and air. A thermometer measures the temperature of the **surroundings** (the solution), not of the reacting particles themselves."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c08_t01",
+                "display_order": 1,
+                "title": "Exothermic and endothermic reactions",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b001",
+                    "type": "heading",
+                    "text": "Heat changes when solids dissolve"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b002",
+                    "type": "experiment",
+                    "title": "Activity 8.1: NaOH and NH₄Cl in water",
+                    "aim": "To compare the heat changes when two solids dissolve.",
+                    "materials": [
+                      "Two 100 cm³ beakers, water, thermometer, glass rod, solid NaOH, solid NH₄Cl"
+                    ],
+                    "safety": [
+                      "NaOH is corrosive and the dissolving is strongly exothermic: use small amounts, eye protection, spatula."
+                    ],
+                    "steps": [
+                      "Record the temperature of half a beaker of water; add a little NaOH, stir, record the new temperature.",
+                      "Repeat with fresh water and NH₄Cl."
+                    ],
+                    "observations": "NaOH: temperature rises. NH₄Cl: temperature falls.",
+                    "conclusion": "Dissolving NaOH releases heat to the water; dissolving NH₄Cl absorbs heat from the water.",
+                    "explanation": "The size of the temperature change is a measure of the heat exchanged. Dissolving is a physical process, but it shows the same idea as a reaction.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c08_dissolving_temperature_en",
+                    "caption": "Temperature changes when NaOH and NH₄Cl dissolve."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b004",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "\"The temperature increased because of the loss of heat\" (textbook) means the **dissolving substance loses heat to the water**. Always say where the heat goes: \"heat is released by the reaction to the surroundings, so the temperature of the surroundings rises\"."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b005",
+                    "type": "heading",
+                    "text": "Exothermic reactions"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b006",
+                    "type": "experiment",
+                    "title": "Activity 8.2: Mg with dilute HCl",
+                    "aim": "To determine whether the reaction of magnesium with dilute hydrochloric acid releases or absorbs heat.",
+                    "materials": [
+                      "Small beaker, 10 cm³ dilute HCl, 2 cm Mg ribbon, thermometer"
+                    ],
+                    "safety": [
+                      "Hydrogen is flammable; eye protection."
+                    ],
+                    "steps": [
+                      "Record the initial temperature of the acid.",
+                      "Add the magnesium and record the temperature when the reaction stops."
+                    ],
+                    "observations": "Effervescence; the temperature rises.",
+                    "conclusion": "Exothermic.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b007",
+                    "type": "chemical_equation",
+                    "title": "Exothermic",
+                    "word_equation": "Reactants → Products + heat",
+                    "equation": "Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g) + heat"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b008",
+                    "type": "definition",
+                    "term": "Exothermic reaction",
+                    "definition": "A reaction that releases heat to the surroundings because the products have less energy than the reactants.",
+                    "simple_explanation": "Gives heat out; the surroundings get warmer."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b009",
+                    "type": "heading",
+                    "text": "Endothermic reactions"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b010",
+                    "type": "experiment",
+                    "title": "Activity 8.3: Citric acid with sodium bicarbonate",
+                    "aim": "To determine the heat change of the reaction between citric acid and sodium bicarbonate.",
+                    "materials": [
+                      "Citric acid solution, sodium bicarbonate solution, small beaker, thermometer, glass rod"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Record the temperatures of both solutions.",
+                      "Mix 10 cm³ of each, stir, record the lowest temperature."
+                    ],
+                    "observations": "Effervescence (CO₂); the temperature falls.",
+                    "conclusion": "Endothermic.",
+                    "explanation": "",
+                    "exam_tip": "This reaction is used in some \"fizzy\" drink tablets, which feel cool in the mouth."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b011",
+                    "type": "chemical_equation",
+                    "title": "Endothermic",
+                    "word_equation": "Reactants + heat → Products"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b012",
+                    "type": "definition",
+                    "term": "Endothermic reaction",
+                    "definition": "A reaction that absorbs heat from the surroundings because the products have more energy than the reactants.",
+                    "simple_explanation": "Takes heat in; the surroundings get colder."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b013",
+                    "type": "heading",
+                    "text": "Energy level diagrams"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c08_energy_levels_en",
+                    "caption": "Energy level diagrams for exothermic and endothermic reactions."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b015",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Exothermic",
+                      "Endothermic"
+                    ],
+                    "rows": [
+                      [
+                        "Products drawn",
+                        "Below reactants",
+                        "Above reactants"
+                      ],
+                      [
+                        "Arrow",
+                        "Downward, \"energy released\"",
+                        "Upward, \"energy absorbed\""
+                      ],
+                      [
+                        "Energy content",
+                        "Products < reactants",
+                        "Products > reactants"
+                      ],
+                      [
+                        "Surroundings",
+                        "Warm up",
+                        "Cool down"
+                      ]
+                    ],
+                    "caption": "Reading energy level diagrams"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b016",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Why do products have less or more energy? Breaking bonds in the reactants **absorbs** energy, and forming bonds in the products **releases** energy. If more energy is released forming new bonds than is absorbed breaking old ones, the reaction is exothermic; otherwise it is endothermic. Chemists write the change as ΔH: negative for exothermic, positive for endothermic. (Extension; beyond the O/L textbook.)"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b017",
+                    "type": "worked_example",
+                    "title": "Energy level diagram from data",
+                    "level": "intermediate",
+                    "problem": "The reaction 2Na(s) + Cl₂(g) → 2NaCl(s) releases 822 kJ. Describe the energy level diagram and find the heat released per mole of NaCl.",
+                    "given": [
+                      "822 kJ released for 2 mol NaCl formed"
+                    ],
+                    "required": "Diagram; heat per mol NaCl",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Upper level: 2Na(s) + Cl₂(g); lower level: 2NaCl(s)",
+                        "explanation": "Exothermic, so products are lower"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Downward arrow labelled \"822 kJ released\"",
+                        "explanation": "Size of the energy gap"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Per mol NaCl = 822 ÷ 2 = 411 kJ",
+                        "explanation": "The equation forms 2 mol NaCl"
+                      }
+                    ],
+                    "final_answer": "Exothermic diagram with an 822 kJ drop; 411 kJ per mole of NaCl.",
+                    "common_mistake": "The textbook gives \"822 kJ mol⁻¹\"; this means per mole of the reaction as written (2 mol NaCl), not per mole of NaCl."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b018",
+                    "type": "heading",
+                    "text": "Calorimetry: measuring a heat of reaction"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c08_calorimeter_en",
+                    "caption": "Polystyrene cup calorimeter."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b020",
+                    "type": "experiment",
+                    "title": "Activity 8.4: Heat of neutralisation of NaOH and HCl",
+                    "aim": "To determine the heat change when NaOH(aq) reacts with HCl(aq).",
+                    "materials": [
+                      "50 cm³ of 2 mol dm⁻³ NaOH, 50 cm³ of 2 mol dm⁻³ HCl, measuring cylinder, two beakers, 0–100 °C thermometer, polystyrene cup with lid, glass rod"
+                    ],
+                    "safety": [
+                      "Eye protection; both solutions are corrosive."
+                    ],
+                    "steps": [
+                      "Measure 50 cm³ of each solution into separate beakers; record each temperature (rinse and dry the thermometer between readings so the acid and base do not react on it).",
+                      "Mix in the polystyrene cup, cover, stir, and record the highest temperature.",
+                      "Initial temperature = mean of the two starting temperatures."
+                    ],
+                    "observations": "The temperature rises (e.g. by 10 °C).",
+                    "conclusion": "Neutralisation is exothermic.",
+                    "explanation": "Polystyrene is a poor conductor with low heat capacity, so little heat is lost to or absorbed by the container; the lid reduces convection and evaporation; stirring makes the temperature uniform.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b021",
+                    "type": "formula",
+                    "name": "Heat change",
+                    "expression": "Q = m c θ",
+                    "symbols": [
+                      {
+                        "symbol": "Q = heat (J); m = mass of solution (kg); c = specific heat capacity (J kg⁻¹ °C⁻¹); θ = temperature change (°C)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "θ = Q ÷ (m c)",
+                      "m = Q ÷ (c θ)"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b022",
+                    "type": "worked_example",
+                    "title": "Heat of neutralisation per mole",
+                    "level": "exam",
+                    "problem": "In Activity 8.4 the mean initial temperature is 28.0 °C and the highest temperature is 38.0 °C. Calculate (a) the heat released (b) the heat released per mole of water formed.",
+                    "given": [
+                      "Total volume 100 cm³ → m = 0.100 kg; c = 4200 J kg⁻¹ °C⁻¹; θ = 38.0 − 28.0 = 10.0 °C; C = 2 mol dm⁻³; V = 50 cm³ each"
+                    ],
+                    "required": "Q; heat per mole",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Q = mcθ = 0.100 × 4200 × 10.0 = 4200 J = 4.2 kJ",
+                        "explanation": "Heat absorbed by the solution = heat released by the reaction"
+                      },
+                      {
+                        "step": 2,
+                        "working": "n(NaOH) = 2 × 50/1000 = 0.100 mol; n(HCl) = 0.100 mol",
+                        "explanation": "Equal amounts react, forming 0.100 mol H₂O"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Heat per mole = 4.2 kJ ÷ 0.100 mol = 42 kJ mol⁻¹",
+                        "explanation": "Scale up to 1 mol"
+                      }
+                    ],
+                    "final_answer": "(a) 4.2 kJ (b) 42 kJ mol⁻¹ (experimental)",
+                    "common_mistake": "Dividing by 0.200 mol (adding the moles of acid and base). Only 0.100 mol of reaction occurs."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b023",
+                    "type": "table",
+                    "headers": [
+                      "Error",
+                      "Effect",
+                      "Improvement"
+                    ],
+                    "rows": [
+                      [
+                        "Heat lost to air and container",
+                        "Q too small; θ too low",
+                        "Polystyrene cup, lid, work quickly"
+                      ],
+                      [
+                        "Uneven temperature",
+                        "Wrong maximum",
+                        "Stir continuously"
+                      ],
+                      [
+                        "Solution not exactly like water (c, density)",
+                        "Small error in m and c",
+                        "Accept as approximation for dilute solutions"
+                      ],
+                      [
+                        "Thermometer precision",
+                        "Reading error",
+                        "Use a thermometer reading to 0.1 °C or a sensor"
+                      ],
+                      [
+                        "Different starting temperatures",
+                        "Wrong θ",
+                        "Use the mean of the two initial temperatures"
+                      ]
+                    ],
+                    "caption": "Sources of error and improvements"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b024",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "The accepted value for the heat of neutralisation of a strong acid by a strong base is about 57 kJ per mole of water. The school value (about 42 kJ mol⁻¹ in the textbook example) is lower mainly because of heat losses. Since all strong acid–strong base reactions are just H⁺ + OH⁻ → H₂O, they give nearly the same value."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b025",
+                    "type": "worked_example",
+                    "title": "Predicting the temperature rise",
+                    "level": "intermediate",
+                    "problem": "25 cm³ of 2 mol dm⁻³ HCl is mixed with 25 cm³ of 2 mol dm⁻³ NaOH. Using 42 kJ mol⁻¹, predict the temperature rise.",
+                    "given": [
+                      "n = 2 × 25/1000 = 0.050 mol; total volume 50 cm³ → m = 0.050 kg"
+                    ],
+                    "required": "θ",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Q = 0.050 mol × 42 000 J mol⁻¹ = 2100 J",
+                        "explanation": "Heat released by 0.050 mol"
+                      },
+                      {
+                        "step": 2,
+                        "working": "θ = Q ÷ (mc) = 2100 ÷ (0.050 × 4200)",
+                        "explanation": "Rearranged Q = mcθ"
+                      },
+                      {
+                        "step": 3,
+                        "working": "θ = 2100 ÷ 210 = 10 °C",
+                        "explanation": "0.050 × 4200 = 210"
+                      }
+                    ],
+                    "final_answer": "10 °C, the same as with 50 cm³ of each. Halving both the heat and the mass leaves θ unchanged.",
+                    "common_mistake": "Expecting the temperature rise to halve; only the total heat halves."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b026",
+                    "type": "heading",
+                    "text": "Why physical states matter"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b027",
+                    "type": "text",
+                    "text": "Using **solid** NaOH instead of NaOH(aq) gives a larger heat change, because dissolving solid NaOH releases heat as well as the neutralisation. (The textbook equation written as \"HCl(aq) + NaOH(s)\" in this passage refers to that solid case; Activity 8.4 itself uses NaOH(aq).) Therefore an energy change must always be stated with the states: (s), (l), (g), (aq)."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b028",
+                    "type": "heading",
+                    "text": "Exothermic and endothermic processes in life and industry"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b029",
+                    "type": "image",
+                    "image_ref": "img_g11_c08_exo_endo_examples_en",
+                    "caption": "Examples of exothermic and endothermic processes."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b030",
+                    "type": "table",
+                    "headers": [
+                      "Process",
+                      "Type",
+                      "Equation / note"
+                    ],
+                    "rows": [
+                      [
+                        "Combustion of fuels (coal, methane in biogas, petrol)",
+                        "Exothermic",
+                        "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l) + heat; energy for transport and industry"
+                      ],
+                      [
+                        "Neutralisation",
+                        "Exothermic",
+                        "H⁺(aq) + OH⁻(aq) → H₂O(l)"
+                      ],
+                      [
+                        "Cellular respiration",
+                        "Exothermic",
+                        "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy"
+                      ],
+                      [
+                        "Slaking quicklime",
+                        "Exothermic",
+                        "CaO(s) + H₂O(l) → Ca(OH)₂(s)"
+                      ],
+                      [
+                        "Photosynthesis",
+                        "Endothermic",
+                        "6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g), using solar energy and chlorophyll"
+                      ],
+                      [
+                        "Thermal decomposition of limestone",
+                        "Endothermic",
+                        "CaCO₃(s) → CaO(s) + CO₂(g); lime kilns need continuous heating"
+                      ]
+                    ],
+                    "caption": "Applications"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b031",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Respiration and photosynthesis have reverse equations. What does this tell you about their energy changes?",
+                    "answer": "Their energy changes are equal in size and opposite in direction: photosynthesis stores solar energy in glucose (endothermic) and respiration releases that energy (exothermic).",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b032",
+                    "type": "heading",
+                    "text": "Exercise answers"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b033",
+                    "type": "table",
+                    "headers": [
+                      "Item",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(a)",
+                        "Exothermic: releases heat to the surroundings (products have less energy). Endothermic: absorbs heat from the surroundings (products have more energy)."
+                      ],
+                      [
+                        "1. Burning a candle",
+                        "Exothermic"
+                      ],
+                      [
+                        "2. Sodium in water",
+                        "Exothermic"
+                      ],
+                      [
+                        "3. Dissolving urea",
+                        "Endothermic (temperature falls; used in cold packs)"
+                      ],
+                      [
+                        "4. Dissolving glucose",
+                        "Endothermic, but only slightly; the cooling is small"
+                      ],
+                      [
+                        "5. Water on quicklime",
+                        "Exothermic"
+                      ]
+                    ],
+                    "caption": "Exercise 1 (a), (b)"
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b034",
+                    "type": "text",
+                    "text": "**Exercise 1 (c):** energy level diagram with 2Na(s) + Cl₂(g) above, 2NaCl(s) below, and a downward arrow labelled 822 kJ (see worked example above)."
+                  },
+                  {
+                    "block_id": "sci_g11_c08_s_t01_b035",
+                    "type": "worked_example",
+                    "title": "Exercise 2",
+                    "level": "exam",
+                    "problem": "40 cm³ of vinegar is mixed with 60 cm³ of very dilute lime water and the temperature rises by 10 °C. (i) Calculate the heat change. (ii) State the assumptions and whether the reaction is exothermic or endothermic.",
+                    "given": [
+                      "V = 100 cm³ = 1.0 × 10⁻⁴ m³; density = 1000 kg m⁻³; c = 4200 J kg⁻¹ °C⁻¹; θ = 10 °C"
+                    ],
+                    "required": "Q",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "m = density × volume = 1000 × 1.0 × 10⁻⁴ = 0.10 kg",
+                        "explanation": "Use the total volume, converted to m³"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Q = mcθ = 0.10 × 4200 × 10 = 4200 J",
+                        "explanation": "Substitute into Q = mcθ"
+                      }
+                    ],
+                    "final_answer": "(i) 4200 J = 4.2 kJ released. (ii) Assumptions: all heat stays in the solution (no loss to surroundings or container); the solution's density and specific heat capacity equal those of water. The temperature rose, so the reaction is exothermic.",
+                    "common_mistake": "Forgetting that 1 cm³ = 10⁻⁶ m³ when using density in kg m⁻³."
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Every reaction is accompanied by a heat change. Exothermic: heat released, surroundings warm up, products lower in energy. Endothermic: heat absorbed, surroundings cool, products higher in energy.",
+                "Energy level diagrams show reactants and products as levels with an arrow down (exothermic) or up (endothermic) labelled with the energy change.",
+                "Calorimetry: Q = mcθ with m = total mass of solution; assume no heat loss and water-like c and density. Polystyrene cup, lid and stirring reduce error.",
+                "Heat per mole = Q ÷ moles reacting (e.g. 4.2 kJ ÷ 0.1 mol = 42 kJ mol⁻¹ for NaOH + HCl, experimental).",
+                "State symbols matter because dissolving and changes of state have their own heat changes.",
+                "Examples: combustion, neutralisation, respiration and slaking lime are exothermic; photosynthesis and decomposition of CaCO₃ are endothermic."
+              ],
+              "key_formulae": [
+                "Q = m c θ",
+                "Heat per mole = Q ÷ n"
+              ],
+              "essential_exam_points": [
+                "Show units at every step and convert cm³ → g → kg.",
+                "For \"evaluate\" questions, give heat loss as the main error and say whether it makes the value too high or too low."
+              ],
+              "learning_checklist": [
+                "Can I explain why doubling both volumes leaves the temperature rise the same?",
+                "Can I draw and label energy level diagrams for any given reaction?"
               ]
             }
           }

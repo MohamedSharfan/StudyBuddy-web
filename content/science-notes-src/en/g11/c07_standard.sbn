@@ -1,0 +1,341 @@
+@intro
+learn: The definition of acids and bases in terms of H⁺ and OH⁻ ions, and how complete and partial ionisation distinguish strong from weak
+learn: Characteristic reactions of acids with balanced equations and gas tests
+learn: Indicators and the pH scale, including their limitations
+learn: How salts form, how to name and predict them, and why some salts are not neutral
+learn: Neutralisation as an ionic reaction, simple mole calculations, and applications
+why: Acid–base chemistry links with Chapter 3 (concentration), Chapter 8 (heat of neutralisation) and Chapter 12 (electrolysis). Examiners like questions that ask you to identify unknown solutions or predict products.
+after: You will be able to write balanced molecular and ionic equations, choose tests to identify unknown solutions, and calculate quantities in neutralisation.
+
+@before
+::h Prerequisites
+
+- Ions and ionic compounds (G10): NaCl is made of Na⁺ and Cl⁻.
+- Reactivity series (G10): K > Na > Ca > Mg > Al > Zn > Fe > Pb > (H) > Cu > Hg > Ag > Au.
+- Amount of substance and concentration (G11 Ch 3): n = C × V, with V in dm³.
+
+::callout try_it_yourself
+q: Assignment 7.1: Classify lime juice, Jeewani solution, antacid tablets, milk of magnesia, toothpaste, vinegar, salt, lime, soap, vitamin C tablets and saline solution.
+a: Acids: lime juice (citric acid), vinegar (acetic acid), vitamin C (ascorbic acid). Bases: antacids, milk of magnesia, toothpaste, lime, soap. Salts: common salt; Jeewani (ORS) and saline solution are salt solutions.
+
+@topic 1 Acids
+::h Definition and ionisation
+
+::def Acid
+A compound that releases H⁺ ions in an aqueous medium.
+simple: A hydrogen-containing compound that gives H⁺ in water.
+
+Containing hydrogen is not enough: methane (CH₄) and glucose contain hydrogen but release no H⁺, so they are not acids.
+
+::img img_g11_c07_strong_weak_acid_en | Particles in a strong acid and a weak acid.
+
+::table Strong and weak acids
+Feature | Strong acid | Weak acid
+Ionisation | Complete | Partial (reversible)
+Species present | H⁺ and anions only | Mostly undissociated molecules; few ions
+H⁺ concentration at equal acid concentration | High | Low
+Typical pH (dilute) | About 1 | About 3–5
+Examples | HCl, H₂SO₄, HNO₃ | CH₃COOH, H₂CO₃, H₃PO₄
+
+::eq Strong acids
+eq: HCl(aq) → H⁺(aq) + Cl⁻(aq)
+why: One-way arrow: complete ionisation. Similarly H₂SO₄ → 2H⁺ + SO₄²⁻ and HNO₃ → H⁺ + NO₃⁻.
+
+::eq Weak acid (extension)
+eq: CH₃COOH(aq) ⇌ H⁺(aq) + CH₃COO⁻(aq)
+why: The double arrow shows only a small fraction ionises at any moment.
+
+::example H⁺ concentration of a strong acid | intermediate
+problem: Find the H⁺ ion concentration in (a) 0.1 mol dm⁻³ HCl (b) 0.1 mol dm⁻³ H₂SO₄, assuming complete ionisation.
+given: Both acids 0.1 mol dm⁻³
+find: [H⁺]
+step: HCl → H⁺ + Cl⁻: 1 mol HCl gives 1 mol H⁺ || One ionisable hydrogen
+step: [H⁺] = 0.1 mol dm⁻³ || Same as the acid concentration
+step: H₂SO₄ → 2H⁺ + SO₄²⁻: 1 mol acid gives 2 mol H⁺ || Two ionisable hydrogens (dibasic)
+step: [H⁺] = 2 × 0.1 = 0.2 mol dm⁻³ || Twice the acid concentration
+answer: (a) 0.1 mol dm⁻³ (b) 0.2 mol dm⁻³
+mistake: Assuming all acids give one H⁺; check the equation.
+
+::callout common_mistake
+**Strength ≠ concentration.** Strength is about the fraction ionised; concentration is about the amount per dm³. You can have a dilute strong acid (0.01 mol dm⁻³ HCl) or a concentrated weak acid (glacial acetic acid).
+
+::h Properties and reactions of acids
+
+::img img_g11_c07_acid_reactions_en | Characteristic reactions of acids.
+
+::table Reactions of dilute acids
+Reaction | General equation | Example | Observation/test
+With reactive metals (above H) | acid + metal → salt + H₂ | Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g) | Effervescence; gas gives a "pop" with a burning splint
+With carbonates/bicarbonates | acid + carbonate → salt + H₂O + CO₂ | CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g) | Effervescence; gas turns lime water milky
+With bases | acid + base → salt + H₂O | H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l) | Heat released; indicator changes
+With indicators | | | Blue litmus → red
+
+::eq Bicarbonate with acid
+eq: NaHCO₃(s) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g)
+why: The reason baking soda fizzes with lime juice or vinegar.
+
+::eq Ionic equation for acid + metal (extension)
+eq: Mg(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂(g)
+why: The Cl⁻ ions are spectators; the reaction is really between the metal and H⁺. This is why all acids show this property.
+
+Other properties: concentrated acids are **corrosive** (hazard symbol); acids taste sour (never taste laboratory chemicals).
+
+::callout think_about_it
+q: Equal lengths of magnesium ribbon are added to 1 mol dm⁻³ HCl and 1 mol dm⁻³ CH₃COOH. Which reacts faster, and why?
+a: HCl, because as a strong acid it is fully ionised and has a much higher H⁺ concentration. Given enough time the same total volume of hydrogen forms (equal moles of acid), because the acetic acid keeps ionising as H⁺ is used up.
+
+::img img_g11_c07_acid_uses_en | Uses of common acids.
+
+::table Uses of acids and the property used
+Acid | Use | Property involved
+HCl | Removing rust (pickling steel) | Reacts with metal oxides
+HCl | Gelatin from bones | Dissolves calcium phosphate in bone
+HCl + HNO₃ (3 : 1) | Aqua regia dissolves gold and platinum | Very strong oxidising/complexing mixture
+H₂SO₄ | Fertilisers: ammonium sulphate, triple superphosphate | Reacts with ammonia and rock phosphate
+H₂SO₄ | Lead–acid battery acid (dilute) | Electrolyte
+H₂SO₄ (conc.) | Dehydrating agent; drying gases | Strong affinity for water
+H₂SO₄ | Paints, plastics, detergents | Industrial raw material
+CH₃COOH | Vinegar; coagulating latex; photographic film; paper; synthetic fibres | Weak acid; safe in food
+
+::callout exam_tip
+Concentrated sulphuric acid cannot be used to dry a basic gas like ammonia, because it reacts with it.
+
+@topic 2 Bases
+::h Definition
+
+::def Base
+A compound that increases the OH⁻ ion concentration of an aqueous solution.
+simple: A substance that raises the OH⁻ concentration in water.
+
+::eq Strong bases
+eq: NaOH(aq) → Na⁺(aq) + OH⁻(aq)
+why: Complete ionisation; KOH behaves the same way.
+
+::eq Weak base (extension)
+eq: NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)
+why: Ammonia molecules react only partly with water, so few OH⁻ ions form. The textbook writes ammonia solution as NH₄OH.
+
+::img img_g11_c07_bases_en | Strong and weak bases.
+
+::table Bases and alkalis
+Term | Meaning | Examples
+Base | Increases OH⁻ in solution; reacts with acids to form salt + water | Metal oxides and hydroxides (CaO, MgO, CuO, NaOH), ammonia
+Alkali | A base that dissolves readily in water | NaOH, KOH, NH₃(aq), (Ca(OH)₂ slightly)
+Strong base | Ionises completely | NaOH, KOH
+Weak base | Ionises partly | Ammonia solution
+
+::bullets Properties of bases
+- Slippery, soapy feel (they react with oils in skin; strong alkalis are corrosive, so do not touch)
+- React with acids: 2NaOH(aq) + H₂SO₄(aq) → Na₂SO₄(aq) + 2H₂O(l)
+- Turn red litmus blue
+- Bitter taste (do not taste)
+
+::table Uses of bases
+Base | Uses
+Sodium hydroxide | Soap (saponification of oils), paper, artificial silk (rayon), paints; refining petroleum; laboratory strong base
+Magnesium hydroxide | Milk of magnesia, a mild antacid; purification of molasses in the sugar industry
+
+::callout think_about_it
+q: Why is milk of magnesia, not sodium hydroxide, used as an antacid?
+a: Mg(OH)₂ is a weak base and only slightly soluble, so it neutralises excess stomach acid gently without damaging tissue. NaOH is a strong, corrosive alkali that would burn the mouth, oesophagus and stomach.
+
+::h Indicators
+
+::exp Activity 7.1: Identifying acids and bases with indicators
+aim: To classify solutions using litmus, methyl orange and phenolphthalein.
+need: Red and blue litmus, methyl orange, phenolphthalein; dilute HCl, dilute H₂SO₄, lime juice, vinegar, dilute NaOH, soap solution
+safety: Eye protection; rinse spills with water; do not taste.
+step: Test a fresh sample of each solution with each indicator.
+step: Record results in Table 7.1 and compare with Table 7.2.
+obs: Acids: litmus red, methyl orange red, phenolphthalein colourless.
+obs: NaOH and soap: litmus blue, methyl orange yellow, phenolphthalein pink.
+concl: HCl, H₂SO₄, lime juice and vinegar are acidic; NaOH and soap solution are basic.
+why: Indicators are weak acids or bases whose two forms have different colours.
+
+::img img_g11_c07_indicators_en | Indicator colours.
+
+::table Indicator colours (Table 7.2)
+Indicator | Acid | Base
+Litmus | Red | Blue
+Phenolphthalein | Colourless | Pink
+Methyl orange | Red | Yellow
+
+::callout common_mistake
+Phenolphthalein is colourless in **both** acid and neutral solutions, so "colourless" alone does not prove a solution is acidic.
+
+::h The pH scale
+
+::img img_g11_c07_ph_scale_en | pH scale with colour code.
+
+- pH 0–14; pH 7 neutral at 25 °C; below 7 acidic; above 7 basic.
+- Acidity increases as pH decreases from 6 to 0; basicity increases from 8 to 14.
+- **pH paper** contains a mixture of indicators, giving a different colour at each pH, so it shows **how** acidic or basic a solution is. Indicators alone give only acid/base.
+
+::callout did_you_know
+Each step of 1 on the pH scale is a **tenfold** change in H⁺ concentration: a solution of pH 3 has ten times more H⁺ than one of pH 4 and a hundred times more than pH 5. (Extension; not required by the textbook.)
+
+::table Typical pH values
+Substance | pH
+Stomach acid | 1–2
+Lime juice | 2
+Vinegar | 3
+Rain water (with dissolved CO₂) | 5.6
+Pure water | 7
+Blood | 7.4
+Baking soda solution | 8–9
+Soap | 9–10
+Household ammonia | 11
+Dilute NaOH | 13–14
+
+@topic 3 Salts
+::h Formation of salts
+
+::img img_g11_c07_salts_en | Salts formed from acids and bases.
+
+A salt contains the **cation from the base** (metal or NH₄⁺) and the **anion from the acid**.
+
+::table Salt-forming reactions
+Reaction | Salt
+NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l) | Sodium chloride
+KOH(aq) + HCl(aq) → KCl(aq) + H₂O(l) | Potassium chloride
+Mg(OH)₂ + 2HNO₃(aq) → Mg(NO₃)₂(aq) + 2H₂O(l) | Magnesium nitrate
+2KOH(aq) + H₂SO₄(aq) → K₂SO₄(aq) + 2H₂O(l) | Potassium sulphate
+Ca(OH)₂(aq) + H₂SO₄(aq) → CaSO₄(s) + 2H₂O(l) | Calcium sulphate
+
+::callout common_mistake
+The textbook writes Mg(OH)₂(aq). Magnesium hydroxide is only very slightly soluble; it is usually used as a solid or a suspension (milk of magnesia), so (s) is better.
+
+::example Balancing a salt-forming equation | intermediate
+problem: Write the balanced equation for calcium hydroxide reacting with nitric acid.
+given: Ca(OH)₂ and HNO₃
+find: Balanced equation
+step: Salt: Ca²⁺ with NO₃⁻ → Ca(NO₃)₂ || Two nitrate ions balance one Ca²⁺
+step: Ca(OH)₂ + HNO₃ → Ca(NO₃)₂ + H₂O (unbalanced) || Write the formulae first
+step: Two NO₃ on the right, so 2HNO₃ || Balance nitrate
+step: 2 OH⁻ + 2 H⁺ → 2H₂O || Balance hydrogen and oxygen
+answer: Ca(OH)₂(aq) + 2HNO₃(aq) → Ca(NO₃)₂(aq) + 2H₂O(l)
+mistake: Writing CaNO₃; calcium is 2+, so two nitrate ions are needed.
+
+::h Nature of salt solutions
+
+::table Acidic, basic and neutral salts
+Acid | Base | Salt solution | Example
+Strong | Strong | Neutral (pH 7) | NaCl, KNO₃, Na₂SO₄
+Strong | Weak | Acidic (pH < 7) | NH₄Cl (from HCl + NH₃)
+Weak | Strong | Basic (pH > 7) | CH₃COONa, Na₂CO₃, NaHCO₃
+
+The textbook gives only the neutral example; the acidic and basic examples are for understanding. Baking soda (NaHCO₃) is basic for this reason, which is why it relieves acidic bee stings.
+
+::bullets General properties of salts
+- Crystalline solids
+- Most dissolve in water (but e.g. CaCO₃, BaSO₄, AgCl do not)
+- High melting and boiling points (ionic compounds)
+
+::table Uses of salts
+Salt | Uses
+NaCl | Flavouring and preserving food; raw material for Cl₂, HCl and NaOH; Na₂CO₃ by the Solvay process; glazing earthenware; soap making (salting out); tanning
+CuSO₄ | Fungicide (Bordeaux mixture); Benedict's and Fehling's reagents; electroplating; paints
+
+@topic 4 Neutralisation
+::h The ionic view
+
+::img img_g11_c07_neutralisation_en | H⁺ + OH⁻ → H₂O.
+
+For HCl + NaOH → NaCl + H₂O, write the ions:
+
+H⁺ + Cl⁻ + Na⁺ + OH⁻ → Na⁺ + Cl⁻ + H₂O
+
+Na⁺ and Cl⁻ appear on both sides unchanged: they are **spectator ions**. Cancelling them leaves the reaction common to all acid–base reactions:
+
+::eq Neutralisation
+eq: H⁺(aq) + OH⁻(aq) → H₂O(l)
+
+::def Neutralisation
+The combination of H⁺ ions released by an acid with OH⁻ ions released by a base, forming water.
+simple: H⁺ + OH⁻ → water; the acid and base cancel each other.
+
+::callout did_you_know
+Because the same reaction H⁺ + OH⁻ → H₂O occurs every time, the heat released when any **strong** acid neutralises any **strong** base is nearly the same per mole of water formed. You measure this in Chapter 8.
+
+::example How much acid neutralises the base? | exam
+problem: What volume of 0.10 mol dm⁻³ HCl exactly neutralises 25.0 cm³ of 0.20 mol dm⁻³ NaOH?
+given: C(NaOH) = 0.20 mol dm⁻³; V(NaOH) = 25.0 cm³ = 0.0250 dm³; C(HCl) = 0.10 mol dm⁻³
+find: V(HCl)
+step: n(NaOH) = C × V = 0.20 × 0.0250 = 0.0050 mol || Convert cm³ to dm³ first
+step: HCl + NaOH → NaCl + H₂O, so ratio 1 : 1 || From the balanced equation
+step: n(HCl) = 0.0050 mol || Equal moles needed
+step: V = n ÷ C = 0.0050 ÷ 0.10 = 0.050 dm³ || Rearranging n = CV
+step: 0.050 dm³ × 1000 = 50 cm³ || Back to cm³
+answer: 50 cm³ of HCl
+mistake: For H₂SO₄ the ratio with NaOH is 1 : 2, so only half the moles of acid are needed.
+
+::exp Neutralisation followed with an indicator (extension)
+aim: To find the volume of acid that neutralises a fixed volume of alkali.
+need: Burette, pipette (or measuring cylinder), conical flask, dilute HCl, dilute NaOH, phenolphthalein
+safety: Eye protection; use a pipette filler, never the mouth.
+step: Put 25.0 cm³ of NaOH in the flask with 2 drops of phenolphthalein (pink).
+step: Add HCl from the burette, swirling, until the pink just disappears. Read the volume.
+step: Repeat to get consistent readings.
+obs: The colour changes sharply at one particular volume (the end point).
+concl: At the end point the moles of H⁺ added equal the moles of OH⁻ present.
+tip: This titration technique is taught at A/L; here it simply shows neutralisation is quantitative.
+
+::h Applications
+
+::img img_g11_c07_neutralisation_uses_en | Applications of neutralisation.
+
+::table Applications and the chemistry behind them
+Situation | Treatment | Reasoning
+Hyperacidity (gastritis) | Antacid such as Mg(OH)₂ (weak base) | Neutralises excess HCl: Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O
+Acidic soil | Wood ash (contains K₂CO₃) or quicklime CaO | Bases raise soil pH so nutrients become available
+Bee sting (acidic) | Baking soda or CaCO₃ | Weak bases neutralise the acid without harming skin
+Wasp sting (basic) | Lime juice or vinegar | Weak dilute acids neutralise the base
+Kahambiliya (formic acid) | Baking soda solution or soap | Weak base neutralises formic acid
+
+::callout think_about_it
+q: Why is a weak base (not NaOH) used on a bee sting, even though NaOH would neutralise the acid faster?
+a: A strong alkali is corrosive and would burn the skin; any excess would cause more harm than the sting. A weak base such as NaHCO₃ neutralises the acid and is harmless in excess.
+
+::h Exercise answers
+
+::table Exercise 1
+Part | Answer
+i | Hydrochloric
+ii | Carbon dioxide
+iii | Potassium sulphate and water
+iv | Nitric acid and magnesium hydroxide
+v | Hydrochloric acid, hydrogen, magnesium chloride (sulphuric acid → magnesium sulphate is also correct)
+
+::table Exercise 2: blue litmus only
+Step | Procedure | Inference
+1 | Dip a blue litmus paper in each solution | The one that turns it red is HCl
+2 | Dip the reddened paper into each of the other two | Turns blue again: NaOH. No change: NaCl (neutral)
+
+::table Exercise 3
+Part | Answer | Reason
+i | NH₃(aq), Ca(OH)₂(aq) | Bases turn red litmus blue
+ii | H₂SO₄(aq), HCl(aq) | Fully ionised
+iii | NH₃(aq), Ca(OH)₂(aq) | Basic solutions
+iv | CH₃COOH(aq) | Vinegar is dilute acetic acid
+v | H₂SO₄ | Concentrated sulphuric acid is strongly corrosive and dehydrating
+vi | H₂SO₄(aq) and Ca(OH)₂(aq) | Calcium from the base, sulphate from the acid
+
+::table Exercise 4
+Part | Answer
+i | Sulphuric acid (≈1) < vinegar (≈3) < water (7) < sodium hydroxide (≈13)
+ii | Dilute sodium hydroxide: a base does not react with a carbonate (both HCl and acetic acid release CO₂)
+iii | A weak base such as sodium bicarbonate (baking soda) solution or soap, which neutralises the formic acid
+
+@summary
+sum: Acid: releases H⁺ in water. Strong acids (HCl, H₂SO₄, HNO₃) ionise completely; weak acids (CH₃COOH, H₂CO₃, H₃PO₄) partially. Strength is not concentration.
+sum: Acids + reactive metals → salt + H₂; + carbonates → salt + H₂O + CO₂; + bases → salt + H₂O; blue litmus → red.
+sum: Base: increases OH⁻ in water. Strong: NaOH, KOH; weak: ammonia solution. Alkalis are soluble bases.
+sum: Litmus red/blue; phenolphthalein colourless/pink; methyl orange red/yellow. pH < 7 acidic, 7 neutral, > 7 basic; pH paper shows degree.
+sum: Salts: cation from the base + anion from the acid. Strong acid + strong base → neutral salt; strong acid + weak base → acidic; weak acid + strong base → basic.
+sum: Neutralisation: H⁺(aq) + OH⁻(aq) → H₂O(l), with spectator ions cancelled. Used for antacids, soil liming and stings.
+formula: H⁺(aq) + OH⁻(aq) → H₂O(l)
+formula: n = C × V (V in dm³)
+exam: Identify-the-solution questions: plan the tests step by step and state the expected result for each solution.
+exam: Show state symbols and balance charges in ionic equations.
+check: Can I explain, with ions, why HCl reacts faster than acetic acid of the same concentration?
+check: Can I predict whether a salt solution is acidic, basic or neutral?

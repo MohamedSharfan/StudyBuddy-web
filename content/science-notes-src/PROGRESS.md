@@ -30,3 +30,5 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 11 | 4 | Waves and their applications | done | done |
 | 11 | 5 | Geometrical optics | done | done |
 | 11 | 6 | Biological processes in human body | done | done |
+| 11 | 7 | Acids, bases and salts | done | done |
+| 11 | 8 | Heat changes associated with chemical reactions | done | done |

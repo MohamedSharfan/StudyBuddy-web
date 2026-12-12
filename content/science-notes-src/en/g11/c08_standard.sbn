@@ -1,0 +1,206 @@
+@intro
+learn: How to interpret temperature changes as heat released to or absorbed from the surroundings
+learn: Exothermic and endothermic reactions explained by the energy content of reactants and products
+learn: Energy level diagrams, including labelling the energy change
+learn: Calorimetry with a polystyrene cup: method, Q = mcθ, assumptions, sources of error and heat per mole
+learn: Why physical states must be stated, and the role of heat changes in fuels, respiration, photosynthesis and industry
+why: Energy changes decide which fuels are useful, why some reactions need constant heating and why neutralisation always warms a solution. The calculation links Chapter 3 (moles) with heat (Chapter 9).
+after: You will be able to design and evaluate a calorimetry experiment, calculate the heat of reaction per mole and draw a labelled energy level diagram for any given reaction.
+
+@before
+::h Prerequisites
+
+- Q = mcθ (specific heat capacity, G10 physics); c(water) = 4200 J kg⁻¹ °C⁻¹.
+- Amount in solution: n = C × V (V in dm³).
+- Evidence of a chemical reaction: colour change, gas, precipitate, temperature change.
+
+::callout remember_this
+"System" = the reacting chemicals; "surroundings" = the water, container and air. A thermometer measures the temperature of the **surroundings** (the solution), not of the reacting particles themselves.
+
+@topic 1 Exothermic and endothermic reactions
+::h Heat changes when solids dissolve
+
+::exp Activity 8.1: NaOH and NH₄Cl in water
+aim: To compare the heat changes when two solids dissolve.
+need: Two 100 cm³ beakers, water, thermometer, glass rod, solid NaOH, solid NH₄Cl
+safety: NaOH is corrosive and the dissolving is strongly exothermic: use small amounts, eye protection, spatula.
+step: Record the temperature of half a beaker of water; add a little NaOH, stir, record the new temperature.
+step: Repeat with fresh water and NH₄Cl.
+obs: NaOH: temperature rises. NH₄Cl: temperature falls.
+concl: Dissolving NaOH releases heat to the water; dissolving NH₄Cl absorbs heat from the water.
+why: The size of the temperature change is a measure of the heat exchanged. Dissolving is a physical process, but it shows the same idea as a reaction.
+
+::img img_g11_c08_dissolving_temperature_en | Temperature changes when NaOH and NH₄Cl dissolve.
+
+::callout common_mistake
+"The temperature increased because of the loss of heat" (textbook) means the **dissolving substance loses heat to the water**. Always say where the heat goes: "heat is released by the reaction to the surroundings, so the temperature of the surroundings rises".
+
+::h Exothermic reactions
+
+::exp Activity 8.2: Mg with dilute HCl
+aim: To determine whether the reaction of magnesium with dilute hydrochloric acid releases or absorbs heat.
+need: Small beaker, 10 cm³ dilute HCl, 2 cm Mg ribbon, thermometer
+safety: Hydrogen is flammable; eye protection.
+step: Record the initial temperature of the acid.
+step: Add the magnesium and record the temperature when the reaction stops.
+obs: Effervescence; the temperature rises.
+concl: Exothermic.
+
+::eq Exothermic
+word: Reactants → Products + heat
+eq: Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g) + heat
+
+::def Exothermic reaction
+A reaction that releases heat to the surroundings because the products have less energy than the reactants.
+simple: Gives heat out; the surroundings get warmer.
+
+::h Endothermic reactions
+
+::exp Activity 8.3: Citric acid with sodium bicarbonate
+aim: To determine the heat change of the reaction between citric acid and sodium bicarbonate.
+need: Citric acid solution, sodium bicarbonate solution, small beaker, thermometer, glass rod
+step: Record the temperatures of both solutions.
+step: Mix 10 cm³ of each, stir, record the lowest temperature.
+obs: Effervescence (CO₂); the temperature falls.
+concl: Endothermic.
+tip: This reaction is used in some "fizzy" drink tablets, which feel cool in the mouth.
+
+::eq Endothermic
+word: Reactants + heat → Products
+
+::def Endothermic reaction
+A reaction that absorbs heat from the surroundings because the products have more energy than the reactants.
+simple: Takes heat in; the surroundings get colder.
+
+::h Energy level diagrams
+
+::img img_g11_c08_energy_levels_en | Energy level diagrams for exothermic and endothermic reactions.
+
+::table Reading energy level diagrams
+Feature | Exothermic | Endothermic
+Products drawn | Below reactants | Above reactants
+Arrow | Downward, "energy released" | Upward, "energy absorbed"
+Energy content | Products < reactants | Products > reactants
+Surroundings | Warm up | Cool down
+
+::callout did_you_know
+Why do products have less or more energy? Breaking bonds in the reactants **absorbs** energy, and forming bonds in the products **releases** energy. If more energy is released forming new bonds than is absorbed breaking old ones, the reaction is exothermic; otherwise it is endothermic. Chemists write the change as ΔH: negative for exothermic, positive for endothermic. (Extension; beyond the O/L textbook.)
+
+::example Energy level diagram from data | intermediate
+problem: The reaction 2Na(s) + Cl₂(g) → 2NaCl(s) releases 822 kJ. Describe the energy level diagram and find the heat released per mole of NaCl.
+given: 822 kJ released for 2 mol NaCl formed
+find: Diagram; heat per mol NaCl
+step: Upper level: 2Na(s) + Cl₂(g); lower level: 2NaCl(s) || Exothermic, so products are lower
+step: Downward arrow labelled "822 kJ released" || Size of the energy gap
+step: Per mol NaCl = 822 ÷ 2 = 411 kJ || The equation forms 2 mol NaCl
+answer: Exothermic diagram with an 822 kJ drop; 411 kJ per mole of NaCl.
+mistake: The textbook gives "822 kJ mol⁻¹"; this means per mole of the reaction as written (2 mol NaCl), not per mole of NaCl.
+
+::h Calorimetry: measuring a heat of reaction
+
+::img img_g11_c08_calorimeter_en | Polystyrene cup calorimeter.
+
+::exp Activity 8.4: Heat of neutralisation of NaOH and HCl
+aim: To determine the heat change when NaOH(aq) reacts with HCl(aq).
+need: 50 cm³ of 2 mol dm⁻³ NaOH, 50 cm³ of 2 mol dm⁻³ HCl, measuring cylinder, two beakers, 0–100 °C thermometer, polystyrene cup with lid, glass rod
+safety: Eye protection; both solutions are corrosive.
+step: Measure 50 cm³ of each solution into separate beakers; record each temperature (rinse and dry the thermometer between readings so the acid and base do not react on it).
+step: Mix in the polystyrene cup, cover, stir, and record the highest temperature.
+step: Initial temperature = mean of the two starting temperatures.
+obs: The temperature rises (e.g. by 10 °C).
+concl: Neutralisation is exothermic.
+why: Polystyrene is a poor conductor with low heat capacity, so little heat is lost to or absorbed by the container; the lid reduces convection and evaporation; stirring makes the temperature uniform.
+
+::formula Heat change
+expr: Q = m c θ
+sym: Q = heat (J); m = mass of solution (kg); c = specific heat capacity (J kg⁻¹ °C⁻¹); θ = temperature change (°C)
+rearr: θ = Q ÷ (m c)
+rearr: m = Q ÷ (c θ)
+
+::example Heat of neutralisation per mole | exam
+problem: In Activity 8.4 the mean initial temperature is 28.0 °C and the highest temperature is 38.0 °C. Calculate (a) the heat released (b) the heat released per mole of water formed.
+given: Total volume 100 cm³ → m = 0.100 kg; c = 4200 J kg⁻¹ °C⁻¹; θ = 38.0 − 28.0 = 10.0 °C; C = 2 mol dm⁻³; V = 50 cm³ each
+find: Q; heat per mole
+step: Q = mcθ = 0.100 × 4200 × 10.0 = 4200 J = 4.2 kJ || Heat absorbed by the solution = heat released by the reaction
+step: n(NaOH) = 2 × 50/1000 = 0.100 mol; n(HCl) = 0.100 mol || Equal amounts react, forming 0.100 mol H₂O
+step: Heat per mole = 4.2 kJ ÷ 0.100 mol = 42 kJ mol⁻¹ || Scale up to 1 mol
+answer: (a) 4.2 kJ (b) 42 kJ mol⁻¹ (experimental)
+mistake: Dividing by 0.200 mol (adding the moles of acid and base). Only 0.100 mol of reaction occurs.
+
+::table Sources of error and improvements
+Error | Effect | Improvement
+Heat lost to air and container | Q too small; θ too low | Polystyrene cup, lid, work quickly
+Uneven temperature | Wrong maximum | Stir continuously
+Solution not exactly like water (c, density) | Small error in m and c | Accept as approximation for dilute solutions
+Thermometer precision | Reading error | Use a thermometer reading to 0.1 °C or a sensor
+Different starting temperatures | Wrong θ | Use the mean of the two initial temperatures
+
+::callout did_you_know
+The accepted value for the heat of neutralisation of a strong acid by a strong base is about 57 kJ per mole of water. The school value (about 42 kJ mol⁻¹ in the textbook example) is lower mainly because of heat losses. Since all strong acid–strong base reactions are just H⁺ + OH⁻ → H₂O, they give nearly the same value.
+
+::example Predicting the temperature rise | intermediate
+problem: 25 cm³ of 2 mol dm⁻³ HCl is mixed with 25 cm³ of 2 mol dm⁻³ NaOH. Using 42 kJ mol⁻¹, predict the temperature rise.
+given: n = 2 × 25/1000 = 0.050 mol; total volume 50 cm³ → m = 0.050 kg
+find: θ
+step: Q = 0.050 mol × 42 000 J mol⁻¹ = 2100 J || Heat released by 0.050 mol
+step: θ = Q ÷ (mc) = 2100 ÷ (0.050 × 4200) || Rearranged Q = mcθ
+step: θ = 2100 ÷ 210 = 10 °C || 0.050 × 4200 = 210
+answer: 10 °C, the same as with 50 cm³ of each. Halving both the heat and the mass leaves θ unchanged.
+mistake: Expecting the temperature rise to halve; only the total heat halves.
+
+::h Why physical states matter
+
+Using **solid** NaOH instead of NaOH(aq) gives a larger heat change, because dissolving solid NaOH releases heat as well as the neutralisation. (The textbook equation written as "HCl(aq) + NaOH(s)" in this passage refers to that solid case; Activity 8.4 itself uses NaOH(aq).) Therefore an energy change must always be stated with the states: (s), (l), (g), (aq).
+
+::h Exothermic and endothermic processes in life and industry
+
+::img img_g11_c08_exo_endo_examples_en | Examples of exothermic and endothermic processes.
+
+::table Applications
+Process | Type | Equation / note
+Combustion of fuels (coal, methane in biogas, petrol) | Exothermic | CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l) + heat; energy for transport and industry
+Neutralisation | Exothermic | H⁺(aq) + OH⁻(aq) → H₂O(l)
+Cellular respiration | Exothermic | C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy
+Slaking quicklime | Exothermic | CaO(s) + H₂O(l) → Ca(OH)₂(s)
+Photosynthesis | Endothermic | 6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g), using solar energy and chlorophyll
+Thermal decomposition of limestone | Endothermic | CaCO₃(s) → CaO(s) + CO₂(g); lime kilns need continuous heating
+
+::callout think_about_it
+q: Respiration and photosynthesis have reverse equations. What does this tell you about their energy changes?
+a: Their energy changes are equal in size and opposite in direction: photosynthesis stores solar energy in glucose (endothermic) and respiration releases that energy (exothermic).
+
+::h Exercise answers
+
+::table Exercise 1 (a), (b)
+Item | Answer
+(a) | Exothermic: releases heat to the surroundings (products have less energy). Endothermic: absorbs heat from the surroundings (products have more energy).
+1. Burning a candle | Exothermic
+2. Sodium in water | Exothermic
+3. Dissolving urea | Endothermic (temperature falls; used in cold packs)
+4. Dissolving glucose | Endothermic, but only slightly; the cooling is small
+5. Water on quicklime | Exothermic
+
+**Exercise 1 (c):** energy level diagram with 2Na(s) + Cl₂(g) above, 2NaCl(s) below, and a downward arrow labelled 822 kJ (see worked example above).
+
+::example Exercise 2 | exam
+problem: 40 cm³ of vinegar is mixed with 60 cm³ of very dilute lime water and the temperature rises by 10 °C. (i) Calculate the heat change. (ii) State the assumptions and whether the reaction is exothermic or endothermic.
+given: V = 100 cm³ = 1.0 × 10⁻⁴ m³; density = 1000 kg m⁻³; c = 4200 J kg⁻¹ °C⁻¹; θ = 10 °C
+find: Q
+step: m = density × volume = 1000 × 1.0 × 10⁻⁴ = 0.10 kg || Use the total volume, converted to m³
+step: Q = mcθ = 0.10 × 4200 × 10 = 4200 J || Substitute into Q = mcθ
+answer: (i) 4200 J = 4.2 kJ released. (ii) Assumptions: all heat stays in the solution (no loss to surroundings or container); the solution's density and specific heat capacity equal those of water. The temperature rose, so the reaction is exothermic.
+mistake: Forgetting that 1 cm³ = 10⁻⁶ m³ when using density in kg m⁻³.
+
+@summary
+sum: Every reaction is accompanied by a heat change. Exothermic: heat released, surroundings warm up, products lower in energy. Endothermic: heat absorbed, surroundings cool, products higher in energy.
+sum: Energy level diagrams show reactants and products as levels with an arrow down (exothermic) or up (endothermic) labelled with the energy change.
+sum: Calorimetry: Q = mcθ with m = total mass of solution; assume no heat loss and water-like c and density. Polystyrene cup, lid and stirring reduce error.
+sum: Heat per mole = Q ÷ moles reacting (e.g. 4.2 kJ ÷ 0.1 mol = 42 kJ mol⁻¹ for NaOH + HCl, experimental).
+sum: State symbols matter because dissolving and changes of state have their own heat changes.
+sum: Examples: combustion, neutralisation, respiration and slaking lime are exothermic; photosynthesis and decomposition of CaCO₃ are endothermic.
+formula: Q = m c θ
+formula: Heat per mole = Q ÷ n
+exam: Show units at every step and convert cm³ → g → kg.
+exam: For "evaluate" questions, give heat loss as the main error and say whether it makes the value too high or too low.
+check: Can I explain why doubling both volumes leaves the temperature rise the same?
+check: Can I draw and label energy level diagrams for any given reaction?
