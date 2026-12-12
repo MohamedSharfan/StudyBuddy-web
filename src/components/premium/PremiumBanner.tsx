@@ -13,7 +13,7 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
         <span className="flex-1 min-w-0">
           <b className="text-white">Exams Are Almost Here!</b>{" "}
           <span className="text-muted">
-            Unlock {subjects} for just <b className="text-gold">{priceLabel}</b>.
+            Unlock {subjects} for just <b className="inline-block whitespace-nowrap text-gold">{priceLabel}</b>.
           </span>
         </span>
         <span className="font-semibold text-gold flex-none hidden sm:inline">Explore Premium</span>
@@ -28,7 +28,7 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
       <h2 className="display text-2xl sm:text-[1.7rem] font-bold leading-tight mt-2">Exams Are Almost Here!</h2>
       <p className="mt-1.5 text-white">Learn smarter with StudyBuddy Premium.</p>
       <p className="mt-1 text-muted">
-        Unlock {subjects} for just <b className="text-gold">{priceLabel}</b>.
+        Unlock {subjects} for just <b className="inline-block whitespace-nowrap text-gold">{priceLabel}</b>.
       </p>
       <p className="mt-3 text-sm font-semibold text-lilac">Notes • Flashcards • Quizzes • Past Papers</p>
       <p className="text-sm text-muted mt-0.5">Full access until your exams end.</p>
