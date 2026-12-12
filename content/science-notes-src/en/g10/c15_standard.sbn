@@ -1,0 +1,293 @@
+@intro
+learn: Pressure as force per unit area, and its dependence on force and area
+learn: The characteristics of hydrostatic pressure and the derivation of P = hρg
+learn: Pascal's principle of pressure transmission and the analysis of hydraulic machines
+learn: Gas pressure, atmospheric pressure, barometers and applications
+learn: Upthrust, Archimedes' principle and the conditions for floating and sinking, with quantitative applications
+why: Fluid pressure governs engineering from dams and submarines to vehicle brakes and aircraft altimeters. Archimedes' principle underlies ship design, hydrometers, and the measurement of density and purity. These ideas combine force, area, density and equilibrium (Chapter 12).
+after: After this chapter you will be able to derive and apply P = hρg, analyse hydraulic systems including distance moved, convert between pressure units, and solve buoyancy problems using upthrust = Vρg.
+
+@before
+::vocab
+Pressure | Perpendicular force per unit area | Pa = N m⁻²
+Density | Mass per unit volume | ρ(water) = 1000 kg m⁻³
+Fluid | A liquid or a gas | Air, oil
+Incompressible | Volume does not change under pressure | Liquids (to a good approximation)
+Displaced fluid | Fluid pushed aside by an immersed object | Water overflowing from a full can
+
+::callout remember_this
+1 cm² = 10⁻⁴ m². 1 cm³ = 10⁻⁶ m³. Weight W = mg with g = 10 m s⁻².
+
+@topic 1 Pressure
+::def Pressure
+The perpendicular force acting per unit area of a surface.
+simple: P = F ÷ A.
+
+::formula Pressure
+expr: P = F ÷ A
+sym: F | perpendicular force | N
+sym: A | area | m²
+sym: P | pressure (scalar) | Pa (N m⁻²)
+
+::img img_g10_c15_pressure_definition_en | 400 N on 0.2 m² gives 2000 Pa.
+
+::example Examples 1 and 2 (textbook) | foundation
+problem: (1) A 400 N box has a base of 0.2 m². Find the pressure on the table. (2) Soil exerts 150 Pa over 8 m². Find the force.
+step: (1) P = 400 ÷ 0.2 = 2000 Pa ||
+step: (2) F = PA = 150 × 8 = 1200 N ||
+answer: (1) 2000 Pa (2) 1200 N
+
+::example Maximum and minimum pressure | exam
+problem: A brick of weight 30 N measures 0.20 m × 0.10 m × 0.05 m. Find the maximum and minimum pressures it can exert on the ground.
+step: Largest face: 0.20 × 0.10 = 0.020 m² → P_min = 30 ÷ 0.020 = 1500 Pa || Minimum pressure on the largest area.
+step: Smallest face: 0.10 × 0.05 = 0.005 m² → P_max = 30 ÷ 0.005 = 6000 Pa ||
+answer: Maximum 6000 Pa (on the smallest face); minimum 1500 Pa (on the largest face)
+
+@topic 2 Hydrostatic pressure
+::h Characteristics
+
+::bullets Evidence
+- A bag with holes squirts in all directions: pressure acts in all directions.
+- Holes at one level give equal jets: equal pressure at equal depth.
+- Lower holes give faster jets: pressure increases with depth.
+
+::img img_g10_c15_pressure_depth_en | Equal jets at the same level; faster jets from deeper holes.
+
+::exp Activity 15.1: Shape of the liquid column
+aim: To test whether liquid pressure depends on the shape of the column.
+need: Five transparent tubes of different shapes connected to a closed PVC tube, water
+step: Fill the system with water and measure the vertical height of the water in each tube.
+obs: All the heights are equal.
+concl: Pressure depends only on the vertical height, not on the shape or volume of the liquid.
+why: The tube bases are at one level in one connected liquid, so the pressures there are equal. Since P = hρg with the same ρ, equal P requires equal h.
+img: img_g10_c15_shape_independence_en
+
+::callout think_about_it
+q: A funnel-shaped vessel holds much more water than a narrow tube of the same height. Why is the pressure at the bottom the same?
+a: In the wide vessel, the sloping walls support part of the extra water's weight (the walls push back on the water). Only the column directly above each unit area of the base determines the pressure there, and that is hρg in both cases.
+
+::h Derivation of P = hρg
+
+Consider a column of liquid of height h above an area A:
+::bullets
+- Volume = Ah; mass = ρAh; weight = ρAhg
+- Pressure = weight ÷ A = ρAhg ÷ A = **hρg**
+
+::formula Hydrostatic pressure
+expr: P = hρg
+sym: h | vertical depth below the free surface | m
+sym: ρ | density of liquid | kg m⁻³
+sym: g | gravitational acceleration | m s⁻²
+rearr: Total pressure at depth h in an open container = atmospheric pressure + hρg
+
+::example Lake and sea (textbook) | foundation
+problem: Find the water pressure at (a) 1.5 m depth in a lake (ρ = 1000 kg m⁻³) and (b) 10 m depth in the sea (ρ = 1050 kg m⁻³). g = 10 m s⁻².
+step: (a) 1.5 × 1000 × 10 = 15 000 Pa ||
+step: (b) 10 × 1050 × 10 = 105 000 Pa ||
+answer: (a) 15 000 Pa (b) 105 000 Pa
+
+::example Exercise 15.1 | intermediate
+problem: (1) Meaning of 1500 Pa. (2) Pressure of a 10 cm mercury column (13 600 kg m⁻³). (3) Pressure at the bottom of a 1.5 m pond. (4) Sea, 1 km deep (1050 kg m⁻³). (5) A 5 m × 3 m × 2 m tank of liquid (800 kg m⁻³): (a) bottom pressure, (b) force on the bottom.
+step: (1) 1500 N acts on each square metre ||
+step: (2) 0.10 × 13 600 × 10 = 13 600 Pa ||
+step: (3) 1.5 × 1000 × 10 = 15 000 Pa ||
+step: (4) 1000 × 1050 × 10 = 1.05 × 10⁷ Pa ||
+step: (5)(a) 2 × 800 × 10 = 16 000 Pa; (b) F = 16 000 × (5 × 3) = 2.4 × 10⁵ N ||
+answer: (1) 1500 N per m² (2) 13 600 Pa (3) 15 000 Pa (4) 1.05 × 10⁷ Pa (5) 16 000 Pa; 2.4 × 10⁵ N
+why: Check (5)(b): the force on the base equals the weight of the liquid, ρVg = 800 × 30 × 10 = 2.4 × 10⁵ N, as expected for a vessel with vertical sides.
+
+::example Total pressure on a diver | exam
+problem: A diver is 20 m below the surface of the sea (ρ = 1050 kg m⁻³). Atmospheric pressure is 1.0 × 10⁵ Pa. Find (a) the pressure due to the water and (b) the total pressure on the diver.
+step: (a) hρg = 20 × 1050 × 10 = 2.1 × 10⁵ Pa ||
+step: (b) Total = 1.0 × 10⁵ + 2.1 × 10⁵ = 3.1 × 10⁵ Pa || Atmospheric pressure also acts on the water surface.
+answer: (a) 2.1 × 10⁵ Pa (b) 3.1 × 10⁵ Pa, about three times atmospheric pressure
+
+@topic 3 Transmission of pressure through liquids
+::h Pascal's principle
+
+Because liquids are practically incompressible, pressure applied to an enclosed liquid is transmitted undiminished to every part of it.
+
+::img img_g10_c15_hydraulic_press_en | Hydraulic press.
+
+::formula Hydraulic machine
+expr: F₁ ÷ A₁ = F₂ ÷ A₂
+sym: F₁, A₁ | effort and area of the small piston | N, m²
+sym: F₂, A₂ | load and area of the large piston | N, m²
+rearr: F₂ = F₁ × A₂ ÷ A₁
+rearr: Distances (equal volumes of liquid moved): A₁d₁ = A₂d₂
+
+::example Hydraulic press (textbook) | intermediate
+problem: A₁ = 10 cm², A₂ = 200 cm², F₁ = 20 N. Find the pressure and F₂.
+step: P = 20 ÷ (10 × 10⁻⁴) = 2.0 × 10⁴ Pa (= 2 N cm⁻²) ||
+step: F₂ = P × A₂ = 2.0 × 10⁴ × 200 × 10⁻⁴ = 400 N ||
+answer: 2.0 × 10⁴ Pa; 400 N
+
+::example Distance moved in a hoist | exam
+problem: In the press above, the small piston is pushed down 10 cm. How far does the large piston rise? Compare the work done at each piston.
+step: Volume moved: A₁d₁ = A₂d₂ → 10 × 10 = 200 × d₂ → d₂ = 0.5 cm || The liquid is incompressible.
+step: Work in = 20 N × 0.10 m = 2.0 J; work out = 400 N × 0.005 m = 2.0 J ||
+answer: 0.5 cm; the work is equal (2.0 J), so force is gained at the expense of distance.
+why: This is why real hoists use a pump to push oil in repeatedly instead of one very long stroke.
+
+::table Applications
+Device | Analysis
+Vehicle hoist | A compressor pumps oil into the small cylinder; the transmitted pressure × large area lifts the vehicle
+Hydraulic jack | Repeated short strokes of a small piston build up oil under a large piston
+Hydraulic brakes | Pedal → master cylinder (small area) → brake fluid → slave cylinders (larger area) → larger force on the pads, and equal pressure at all wheels
+
+::img img_g10_c15_brake_system_en | Brake system.
+
+::callout think_about_it
+q: Why must brake fluid be a liquid free of air, and why are slave cylinders larger than the master cylinder?
+a: Air is compressible, so bubbles would absorb the pedal movement instead of transmitting the pressure. A larger slave-cylinder area turns the same pressure into a larger clamping force on the pads.
+
+@topic 4 Pressure due to gases
+::h Two origins of gas pressure
+
+Gas pressure arises from the weight of a gas column (atmospheric pressure) and from compressed gas tending to expand.
+
+::exp Activity 15.2: Compressed air and a U-tube
+aim: To show that a compressed gas exerts pressure greater than atmospheric pressure.
+need: U-tube with water, inflated balloon, thread
+step: Note the equal levels in arms X and Y. Attach the inflated balloon to X and release its neck.
+obs: The level in X falls and the level in Y rises.
+concl: The pressure of the compressed air exceeds atmospheric pressure. The level difference h gives the excess pressure, hρg.
+img: img_g10_c15_u_tube_gas_en
+
+::callout exam_tip
+Exercise 15.2 (2)(ii): Use the U-tube (manometer). If the liquid is pushed away from the balloon side, the balloon pressure is greater than atmospheric pressure; if it is drawn towards it, the pressure is less. The excess pressure = hρg, where h is the difference in levels.
+
+::h Atmospheric pressure and barometers
+
+::exp Torricelli's barometer
+aim: To measure atmospheric pressure.
+need: 1 m glass tube closed at one end, mercury, a dish
+step: Fill the tube with mercury, invert it into the dish without admitting air, and measure the vertical height of the column.
+care: Mercury vapour is toxic; teacher demonstration over a tray.
+obs: The column settles at about 76 cm at sea level with a vacuum above it. Tilting or lowering the tube leaves the vertical height unchanged.
+concl: Atmospheric pressure = pressure of a 76 cm Hg column = hρg.
+why: Points at the same level in the mercury are at equal pressure. Outside, atmospheric pressure acts on the surface; inside, only the column acts (vacuum above), so they must be equal.
+img: img_g10_c15_mercury_barometer_en
+
+::example Exercise 15.2 (3) / textbook example | intermediate
+problem: Express 76 cm Hg in Pa (ρ(Hg) = 13 600 kg m⁻³) and find the equivalent water column.
+step: P = 0.76 × 13 600 × 10 = 103 360 Pa ||
+step: h(water) = 103 360 ÷ (1000 × 10) = 10.336 m ||
+answer: 1.0336 × 10⁵ Pa; about 10.3 m of water
+why: A suction pump at ground level can therefore never lift water more than about 10 m, because atmospheric pressure cannot push it higher.
+
+::callout did_you_know
+Atmospheric pressure falls with altitude: about 25 cm Hg at the top of Everest. This is why aircraft altimeters can be aneroid barometers calibrated in metres, and why falling pressure readings warn of stormy weather.
+
+::img img_g10_c15_aneroid_barometer_en | Aneroid barometer: an evacuated metal capsule moves a pointer.
+
+::table Applications of atmospheric pressure
+Application | Explanation
+Straw | Sucking lowers the pressure in the straw below atmospheric; atmospheric pressure on the drink surface pushes the liquid up
+Siphon | At the tube mouth in the higher tank the pressure is atmospheric + hρg; at the lower outlet it is atmospheric; the excess drives the flow while the outlet is below the upper water level
+Rubber sucker | Air is expelled, so the internal pressure is below atmospheric; the external atmospheric pressure presses it on, provided the seal is airtight
+
+::img img_g10_c15_atmospheric_uses_en | Straw, siphon and rubber sucker.
+
+@topic 5 Buoyancy (Archimedes' principle)
+::h Upthrust
+
+A fluid exerts an upward force on any immersed object. This is because the pressure on its lower surface (deeper) is greater than the pressure on its upper surface.
+
+::exp Activity 15.3: Detecting upthrust
+aim: To show that a liquid exerts an upward force.
+need: Spring balance, metal piece, water
+step: Record the balance reading in air, while pulling down by hand, while pushing up by hand, and immersed in water.
+obs: Reading rises when pulled down, and falls when pushed up and when immersed.
+concl: The water exerts an upward force (upthrust). Upthrust = real weight − apparent weight.
+img: img_g10_c15_upthrust_en
+
+::exp Activity 15.4: Archimedes' principle
+aim: To relate upthrust to the weight of displaced liquid.
+need: Metal cube, spring balance, overflow can, beaker, balance
+step: Immerse the cube in stages (just touching, half, fully near the surface, fully deep), recording the balance reading and the mass of overflowed water.
+obs: Balance 1.2, 0.9, 0.6, 0.6 N; beaker with water 1.3, 1.6, 1.9, 1.9 N.
+obs: Upthrust 0, 0.3, 0.6, 0.6 N equals displaced water 0, 0.3, 0.6, 0.6 N.
+concl: Upthrust = weight of fluid displaced, independent of depth once the object is fully immersed.
+
+::def Archimedes' principle
+When an object is partly or completely immersed in a fluid, the upthrust on it equals the weight of the fluid it displaces.
+simple: U = weight of displaced fluid = V(displaced) × ρ(fluid) × g.
+
+::formula Upthrust
+expr: U = V ρ g
+sym: V | volume of fluid displaced (immersed volume) | m³
+sym: ρ | density of the fluid | kg m⁻³
+sym: U | upthrust | N
+rearr: U = real weight − apparent weight
+
+::example Exercise 15.2 (4) | foundation
+problem: A metal piece weighs 20 N in air and 5 N fully immersed in water. Find the upthrust and the weight of water displaced.
+step: U = 20 − 5 = 15 N ||
+step: Weight of displaced water = U = 15 N ||
+answer: 15 N; 15 N
+
+::example Volume and density from upthrust | exam
+problem: For the metal piece above (20 N in air, 5 N in water, ρ(water) = 1000 kg m⁻³, g = 10 m s⁻²), find (a) its volume and (b) its density.
+step: (a) U = Vρg → 15 = V × 1000 × 10 → V = 1.5 × 10⁻³ m³ || The immersed volume equals the object's volume.
+step: (b) Mass = W ÷ g = 20 ÷ 10 = 2.0 kg ||
+step: Density = 2.0 ÷ 1.5 × 10⁻³ ≈ 1333 kg m⁻³ ||
+answer: (a) 1.5 × 10⁻³ m³ (b) about 1.3 × 10³ kg m⁻³
+why: Density ÷ density of water = real weight ÷ loss of weight = 20 ÷ 15. This is how Archimedes could test the purity of a gold crown.
+
+::h Floating and sinking
+
+::exp Activity 15.5: Floating, suspended and sinking objects
+aim: To relate floating and sinking to weight and upthrust.
+need: Object A (floats partly submerged), B (sand-filled bottle that floats fully submerged), C (sinks), spring balance, water
+step: Record each weight in air and the apparent weight in water. Push A fully under and release it.
+obs: A: 1.1 N, apparent 0, U = 1.1 N. B: 1.8 N, apparent 0, U = 1.8 N. C: 2.4 N, apparent 0.5 N, U = 1.9 N.
+obs: A, pushed under, rises back.
+concl: Floating objects have U = W. A sinking object has its maximum U less than W.
+why: Pushing A under increases its displaced volume, so U > W and there is a net upward force until it returns to the position where U = W.
+
+::img img_g10_c15_float_sink_en | Partially submerged, fully submerged (suspended) and sunk.
+
+::table Conditions (U = upthrust when fully immersed)
+Condition | Result | Equivalent density condition
+U < W | Sinks | ρ(object) > ρ(fluid)
+U = W | Floats fully submerged | ρ(object) = ρ(fluid)
+U > W | Floats partly submerged with U = W | ρ(object) < ρ(fluid)
+
+::example Fraction submerged | exam
+problem: A block of wood of density 600 kg m⁻³ floats in water (1000 kg m⁻³). What fraction of its volume is under water?
+step: Floating: weight = upthrust → V(total) × 600 × g = V(immersed) × 1000 × g ||
+step: V(immersed) ÷ V(total) = 600 ÷ 1000 = 0.6 ||
+answer: 0.6 (60%) of its volume is submerged
+why: The same block in sea water (1050 kg m⁻³) would float higher: 600 ÷ 1050 ≈ 0.57.
+
+::h Hydrometer
+
+::img img_g10_c15_hydrometer_en | A hydrometer sinks less in denser liquids.
+
+A weighted glass float (mercury or lead shot in the bulb) floats upright. Since U = W is constant, the displaced volume V = W ÷ (ρg) is smaller in denser liquids, so it floats higher. The scale on the narrow stem is read at the liquid surface, with larger density values lower down. A narrow stem makes small changes in density produce large changes in depth, which improves sensitivity.
+
+::callout science_around_you
+Hydrometers check the density of milk (to detect added water), of battery acid (state of charge), and of latex and sugar syrups in industry.
+
+::callout quick_check
+q: Exercise 15.2 (1): A reservoir is 1.2 m deep. Find the water pressure at the bottom and the force on 200 cm² of the bottom.
+a: P = 1.2 × 1000 × 10 = 12 000 Pa; F = 12 000 × 0.02 = 240 N.
+
+@summary
+sum: P = F ÷ A, in pascals; P = hρg in liquids, independent of the shape of the column.
+sum: Liquids transmit pressure: F₁ ÷ A₁ = F₂ ÷ A₂, with A₁d₁ = A₂d₂ so that work in = work out.
+sum: Atmospheric pressure ≈ 76 cm Hg ≈ 1.03 × 10⁵ Pa at sea level; it decreases with altitude and varies with weather.
+sum: Archimedes: U = weight of displaced fluid = Vρg; U = real weight − apparent weight.
+sum: An object floats if its density is less than the fluid's (U = W); it sinks if its density is greater.
+formula: P = F ÷ A
+formula: P = hρg
+formula: F₁ ÷ A₁ = F₂ ÷ A₂
+formula: U = Vρg
+exam: Show unit conversions (cm² → m²) explicitly.
+exam: State whether a pressure is total or due to the liquid only.
+exam: For floating bodies, write W = U first, then expand both sides.
+check: I can derive and apply P = hρg.
+check: I can analyse hydraulic machines, including distances moved.
+check: I can explain barometers and the applications of atmospheric pressure.
+check: I can solve upthrust, density and floating problems.

@@ -1,0 +1,413 @@
+@intro
+learn: What pressure is and how to calculate it with P = F ÷ A
+learn: The properties of pressure in liquids and how to calculate it with P = hρg
+learn: How liquids transmit pressure, and how hydraulic presses, hoists, jacks and brakes work
+learn: How gases exert pressure, how atmospheric pressure is measured, and everyday uses of atmospheric pressure
+learn: What upthrust is, Archimedes' principle, and why objects float or sink
+learn: How a hydrometer measures the density of a liquid
+why: Pressure explains why a sharp knife cuts easily, why dams are thicker at the bottom, how a small push on a brake pedal stops a heavy vehicle, why you can drink through a straw, and why a huge steel ship floats. These ideas are used by engineers, divers, doctors and mechanics every day.
+after: After this chapter you will be able to calculate pressure in solids and liquids, explain the activities on liquid and gas pressure, solve hydraulic and barometer problems, and use Archimedes' principle to explain floating and sinking.
+
+@before
+::h Ideas and units you need
+
+::vocab
+Force | A push or pull, measured in newtons (N) | Weight of a box
+Area | The size of a surface, measured in square metres (m²) | Bottom of a box: 0.2 m²
+Weight | The force of gravity on a mass: W = mg | 2 kg × 10 m s⁻² = 20 N
+Density (ρ) | Mass per unit volume, in kg m⁻³ | Water: 1000 kg m⁻³
+Fluid | A substance that can flow: a liquid or a gas | Water, air, oil
+Perpendicular | At right angles to a surface | Weight pressing down on a floor
+
+::h Converting area units
+
+::table Area conversions
+From | To m² | Example
+1 cm² | 1 cm² = (0.01 m)² = 0.0001 m² = 10⁻⁴ m² | 10 cm² = 0.001 m² = 10⁻³ m²
+1 mm² | 10⁻⁶ m² | 5 mm² = 5 × 10⁻⁶ m²
+Length in cm to m | Divide by 100 | 76 cm = 0.76 m
+
+::callout common_mistake
+1 m² is **not** 100 cm². It is 100 cm × 100 cm = **10 000 cm²**. So to change cm² into m², divide by 10 000.
+
+@topic 1 Pressure
+::h Force spread over an area
+
+You learnt in earlier grades that the same force can have a different effect depending on the area it acts on. A sharp knife cuts because its force acts on a tiny area. A tractor has wide tyres so it does not sink into mud.
+
+::def Pressure
+The perpendicular force acting on a unit area of a surface.
+simple: Pressure tells you how concentrated a force is: how much force pushes on each square metre.
+
+::formula Pressure
+expr: P = F ÷ A
+sym: P | pressure | N m⁻² = Pa
+sym: F | perpendicular force | N
+sym: A | area | m²
+rearr: F = P × A
+rearr: A = F ÷ P
+
+The unit N m⁻² is named the **pascal (Pa)** after the French scientist Blaise Pascal: **1 Pa = 1 N m⁻²**. Pressure has only a size, so it is a **scalar**.
+
+::img img_g10_c15_pressure_definition_en | A 400 N box on an area of 0.2 m² exerts a pressure of 2000 Pa.
+
+::example Example 1: Box on a table | foundation
+problem: A cube-shaped box of weight 400 N stands on a table. The area of its base is 0.2 m². Find the pressure on the table.
+given: F = 400 N, A = 0.2 m²
+find: P
+step: P = F ÷ A ||
+step: P = 400 N ÷ 0.2 m² ||
+step: P = 2000 Pa ||
+answer: 2000 Pa
+
+::example Example 2: Pile of soil | foundation
+problem: A pile of soil spread over 8 m² exerts a pressure of 150 Pa on the ground. Find the force on the ground.
+step: F = P × A || Rearrange P = F ÷ A.
+step: F = 150 N m⁻² × 8 m² = 1200 N ||
+answer: 1200 N
+
+::example Standing on one foot | intermediate
+problem: A student of weight 500 N stands on both feet; each sole has an area of 0.025 m². Find the pressure on the floor (a) on both feet, (b) on one foot.
+step: (a) Area = 2 × 0.025 = 0.05 m²; P = 500 ÷ 0.05 = 10 000 Pa ||
+step: (b) Area = 0.025 m²; P = 500 ÷ 0.025 = 20 000 Pa || Half the area → double the pressure.
+answer: (a) 10 000 Pa (b) 20 000 Pa
+
+::callout science_around_you
+Pressure in daily life: nails and needles have sharp points (small area, large pressure); school bags have wide straps, and elephants and camels have wide feet (large area, small pressure).
+
+@topic 2 Hydrostatic pressure
+::h Liquids exert pressure too
+
+The weight of a liquid presses on the bottom of its container, so it exerts pressure. The walls of the container also feel this pressure. Pressure caused by a liquid is called **hydrostatic pressure**.
+
+::exp Demonstration 1: Polythene bag with holes
+aim: To show that liquid pressure acts in all directions.
+need: A polythene bag, a pin, water
+step: Make several holes on different sides of a polythene bag.
+step: Fill the bag with water and hold it up.
+obs: Water comes out through every hole, in all directions.
+concl: Liquid pressure acts in every direction.
+
+::exp Demonstration 2: Holes at the same level
+aim: To compare the pressure at points at the same level in a liquid.
+need: A plastic bottle about 25 cm tall, a nail to make holes, water
+step: Make several holes around the bottle at the same height near the bottom.
+step: Fill the bottle with water and watch the jets.
+obs: All the jets travel the same horizontal distance.
+concl: The pressure is the same at all points at the same level in a liquid.
+
+::exp Demonstration 3: Holes at different depths
+aim: To find how liquid pressure changes with depth.
+need: A plastic bottle about 25 cm tall with equally spaced holes from top to bottom, water
+step: Fill the bottle with water and hold it above the ground.
+step: Compare the speed of the water jets from the different holes.
+obs: Water comes out faster from the lower holes.
+concl: Liquid pressure increases with depth.
+why: A faster jet means a greater pressure pushing the water out. The lower holes have more water above them.
+img: img_g10_c15_pressure_depth_en
+
+::exp Activity 15.1: Does the shape of the liquid column matter?
+aim: To find whether the pressure of a liquid depends on the shape of the liquid column.
+need: Five transparent tubes of different shapes (a–e), a PVC tube closed at both ends, water
+step: Fix the five tubes to the PVC tube so that they are all connected.
+step: Fill the system with water.
+step: Measure the vertical height of the water in each tube.
+obs: The water stands at the same vertical height in all the tubes.
+concl: Liquid pressure depends only on the vertical height of the liquid column, not on its shape, width or the amount of liquid.
+why: The bottoms of all the tubes are at the same level in the same liquid, so the pressure there is the same. Equal pressures are produced by columns of equal height, so all the heights are equal.
+img: img_g10_c15_shape_independence_en
+
+::callout remember_this
+**Properties of liquid pressure**
+1. Pressure at a point depends on the height of the liquid above it: the deeper, the greater.
+2. Pressure is the same at all points at the same level.
+3. At a point, pressure acts equally in all directions.
+4. Pressure depends on the vertical height of the column, not on its shape.
+
+::h The formula P = hρg
+
+Think of a column of liquid of height h standing on an area of 1 m².
+::bullets
+- Volume of the column = 1 m² × h = h
+- Mass = density × volume = ρ × h
+- Weight = mass × g = hρg
+- Pressure = weight ÷ area = hρg ÷ 1 = **hρg**
+
+::formula Liquid pressure
+expr: P = hρg
+sym: h | depth (vertical height of liquid above the point) | m
+sym: ρ | density of the liquid | kg m⁻³
+sym: g | acceleration due to gravity (10 m s⁻²) | m s⁻²
+sym: P | pressure due to the liquid | Pa
+rearr: h = P ÷ (ρg)
+
+::img img_g10_c15_pressure_depth_en | Deeper points have more liquid above them, so the pressure is greater.
+
+::example Example 1: Bottom of a lake | foundation
+problem: The water at a point in a lake is 1.5 m deep. Find the pressure due to the water at the bottom. (ρ of water = 1000 kg m⁻³, g = 10 m s⁻²)
+step: P = hρg ||
+step: P = 1.5 m × 1000 kg m⁻³ × 10 m s⁻² ||
+step: P = 15 000 Pa ||
+answer: 15 000 Pa
+
+::example Example 2: Sea water | foundation
+problem: Find the pressure due to sea water at a depth of 10 m. (ρ = 1050 kg m⁻³, g = 10 m s⁻²)
+step: P = 10 × 1050 × 10 = 105 000 Pa ||
+answer: 105 000 Pa
+why: Sea water is denser than fresh water, so at the same depth it exerts a greater pressure.
+
+::example Exercise 15.1 | intermediate
+problem: (1) What is meant by "the pressure at the bottom of a container is 1500 Pa"? (2) Find the pressure of a 10 cm mercury column (ρ = 13 600 kg m⁻³). (3) A pond is 1.5 m deep; find the pressure at the bottom. (4) Find the pressure at the bottom of the sea where the depth is 1 km (ρ = 1050 kg m⁻³). (5) A tank 5 m long, 3 m wide and 2 m deep is filled with a liquid of density 800 kg m⁻³. Find (a) the pressure at the bottom and (b) the force on the bottom. (Take g = 10 m s⁻² and ρ of water = 1000 kg m⁻³.)
+step: (1) A force of 1500 N acts on every 1 m² of the bottom || Meaning of 1 Pa = 1 N m⁻².
+step: (2) h = 10 cm = 0.1 m; P = 0.1 × 13 600 × 10 = 13 600 Pa || Change cm to m first.
+step: (3) P = 1.5 × 1000 × 10 = 15 000 Pa ||
+step: (4) h = 1 km = 1000 m; P = 1000 × 1050 × 10 = 10 500 000 Pa (1.05 × 10⁷ Pa) ||
+step: (5)(a) P = 2 × 800 × 10 = 16 000 Pa || The depth of the tank is 2 m.
+step: (5)(b) Area = 5 × 3 = 15 m²; F = P × A = 16 000 × 15 = 240 000 N ||
+answer: (1) 1500 N on each square metre (2) 13 600 Pa (3) 15 000 Pa (4) 1.05 × 10⁷ Pa (5)(a) 16 000 Pa (b) 240 000 N
+mistake: In (5), using the length or width as h. Only the vertical depth (2 m) goes into P = hρg.
+
+::callout science_around_you
+Dams are built much thicker at the bottom, because water pressure is greatest at the greatest depth. Divers feel pressure in their ears increase as they go deeper.
+
+@topic 3 Transmission of pressure through liquids
+::h Liquids pass on pressure
+
+Liquids cannot be compressed (squashed). So pressure applied at one point of an enclosed liquid is **transmitted** to every other point of the liquid. Machines that use this idea are called **hydraulic machines**.
+
+::img img_g10_c15_hydraulic_press_en | A hydraulic press: a small force on a small piston creates a large force on a large piston.
+
+::example Hydraulic press (textbook) | foundation
+problem: Piston A has an area of 10 cm² and piston B has an area of 200 cm². A force of 20 N is applied to A. Find the pressure in the liquid and the force on B.
+step: Pressure under A: P = F ÷ A = 20 N ÷ 10 cm² = 2 N cm⁻² || In SI units: 20 N ÷ 10⁻³ m² = 20 000 Pa.
+step: The same pressure acts on B: 2 N on every 1 cm² ||
+step: Force on B = 2 N cm⁻² × 200 cm² = 400 N ||
+answer: Pressure = 2 N cm⁻² (20 000 Pa); force on B = 400 N
+
+::formula Hydraulic machine
+expr: F₁ ÷ A₁ = F₂ ÷ A₂
+sym: F₁, A₁ | force and area at the small piston | N, m²
+sym: F₂, A₂ | force and area at the large piston | N, m²
+rearr: F₂ = F₁ × (A₂ ÷ A₁)
+
+::callout remember_this
+The force is multiplied by the ratio of the areas. Here 200 ÷ 10 = 20, so 20 N becomes 20 × 20 = 400 N. The weight of the liquid itself is small compared with these forces, so it is ignored.
+
+::callout common_mistake
+A hydraulic machine does **not** give "free" energy. The small piston must move a much **longer distance** than the large piston. Lifting a car by hand would take a very long push, so real service-station hoists use a pump (compressor) to push oil in.
+
+::table Hydraulic machines
+Machine | How pressure transmission is used
+Hydraulic hoist (service station) | Pressure from the small piston (or a pump) lifts a whole vehicle on the large piston
+Hydraulic jack | A small force on a small piston lifts one side of a vehicle to change a wheel
+Hydraulic brakes | The pedal pushes the master-cylinder piston; brake fluid carries the pressure to the larger slave cylinders at the wheels, which press the pads on the discs or drums with a larger force
+
+::img img_g10_c15_brake_system_en | Hydraulic brake: the pressure is carried by brake fluid from the master cylinder to the slave cylinder.
+
+::example Hydraulic jack | intermediate
+problem: In a hydraulic jack the small piston has an area of 5 cm² and the large piston 500 cm². What force on the small piston can support a load of 6000 N on the large piston?
+step: Pressure needed under the large piston = 6000 N ÷ 500 cm² = 12 N cm⁻² ||
+step: Force on the small piston = 12 N cm⁻² × 5 cm² = 60 N || Same pressure throughout the liquid.
+answer: 60 N
+why: The area ratio is 500 ÷ 5 = 100, so the force is multiplied 100 times: 60 N × 100 = 6000 N.
+
+::callout think_about_it
+q: Why must there be no air bubbles in the brake fluid of a vehicle?
+a: Air can be compressed. When the pedal is pressed, the air bubbles squash instead of transmitting the pressure, so the brakes feel "spongy" and may not work properly.
+
+@topic 4 Pressure due to gases
+::h Gases exert pressure
+
+A gas can produce pressure in two ways:
+::bullets
+- By the **weight of a column of gas**, like a liquid column. This is how **atmospheric pressure** is produced.
+- When a **compressed gas** tries to expand, for example the air in a balloon or a tyre.
+
+::exp Activity 15.2: Pressure of compressed air
+aim: To show that compressed air exerts pressure.
+need: A U-tube, water, a balloon, thread
+step: Pour water into the U-tube. The levels in arms X and Y become equal.
+step: Blow up a balloon and tie its neck loosely with thread so it can be untied easily.
+step: Fix the neck of the balloon onto arm X and tie it tightly.
+step: Carefully undo the first knot so the balloon air can reach the water.
+obs: The water level in arm X falls and the level in arm Y rises.
+concl: The compressed air in the balloon exerts a pressure greater than the atmospheric pressure acting on arm Y.
+why: Before the balloon was attached, both arms had atmospheric pressure on them, so the levels were equal. After it was attached, arm X had extra pressure from the compressed air, which pushed the water down in X and up in Y.
+img: img_g10_c15_u_tube_gas_en
+
+::callout quick_check
+q: Exercise 15.2 (2)(ii): Describe a simple experiment to find whether the pressure inside a balloon is greater or less than atmospheric pressure.
+a: Connect the balloon to one arm of a U-tube containing water (equal levels at first). If the level on the balloon side goes down, the pressure inside the balloon is greater than atmospheric pressure. If it goes up, the pressure is less. If it does not change, the pressures are equal.
+
+::h Atmospheric pressure
+
+The **atmosphere** extends hundreds of kilometres above the Earth. The weight of the air above any point produces a pressure there: **atmospheric pressure**.
+
+::h The mercury barometer
+
+The Italian scientist **Torricelli** first measured atmospheric pressure.
+
+::exp Torricelli's mercury barometer
+aim: To measure atmospheric pressure.
+need: A strong glass tube about 1 m long, closed at one end; mercury; a dish
+step: Fill the tube completely with mercury.
+step: Close the open end, turn the tube upside down and dip it into a dish of mercury without letting air in.
+step: Stand the tube upright and measure the vertical height of the mercury column above the mercury level in the dish.
+care: Mercury is poisonous. This is normally a teacher demonstration, done over a tray.
+obs: The mercury falls a few centimetres and stops at a height of about 76 cm at sea level, leaving an empty space at the top.
+concl: Atmospheric pressure balances a mercury column 76 cm high. The height of the column measures atmospheric pressure.
+why: The pressure at the dish surface (atmospheric pressure) equals the pressure at the same level inside the tube, which is caused only by the mercury column, because the space above it is a vacuum.
+img: img_g10_c15_mercury_barometer_en
+
+::bullets Facts about the mercury barometer
+- The space above the mercury is a **vacuum** (no air can enter).
+- Pushing the tube deeper into the dish or tilting it does **not** change the **vertical height** (76 cm); only the length of mercury in the tube changes.
+- Atmospheric pressure at sea level = **76 cm Hg**. At the top of Mount Everest it is only about **25 cm Hg**, because there is less air above.
+- Atmospheric pressure also changes with the weather.
+
+::example Atmospheric pressure in pascals (Exercise 15.2 (3)) | intermediate
+problem: Atmospheric pressure at sea level is 76 cm Hg. (i) Express it in pascals (ρ of mercury = 13 600 kg m⁻³, g = 10 m s⁻²). (ii) What height of water column (ρ = 1000 kg m⁻³) would this pressure support?
+step: (i) h = 76 cm = 0.76 m; P = hρg = 0.76 × 13 600 × 10 || Change cm to m.
+step: P = 103 360 Pa ||
+step: (ii) h × 1000 × 10 = 103 360 ||
+step: h = 103 360 ÷ 10 000 = 10.336 m ||
+answer: (i) 103 360 Pa (ii) about 10.3 m of water
+why: Water is 13.6 times less dense than mercury, so the water column must be 13.6 times taller: 0.76 × 13.6 = 10.336 m. A water barometer would be impractically tall, which is why mercury is used.
+
+::h The aneroid barometer
+
+An **aneroid barometer** contains no liquid. It has a sealed metal box from which the air has been removed. When the outside pressure changes, the thin walls of the box move in or out, and a lever system turns a pointer over a scale.
+
+::img img_g10_c15_aneroid_barometer_en | Aneroid barometer.
+
+::h Uses of atmospheric pressure
+
+::table Everyday uses of atmospheric pressure
+Use | How it works
+Drinking straw | Sucking removes air from the straw, lowering the pressure inside. Atmospheric pressure on the drink outside pushes the liquid up the straw.
+Siphon | The tube is filled with water and its end lowered into the lower tank. Pressure at the tube end in tank A = atmospheric + water column above it, which is greater than atmospheric pressure at the open end in tank B, so water flows from A to B.
+Rubber sucker | Pressing pushes most of the air out from under the sucker. The pressure inside is now lower than atmospheric, so the air outside holds the sucker against the glass. It works only if no air leaks in at the edges.
+
+::img img_g10_c15_atmospheric_uses_en | Straw, siphon and rubber sucker.
+
+::callout think_about_it
+q: Could you drink through a straw on the Moon?
+a: No. There is no atmosphere on the Moon, so there is no atmospheric pressure to push the liquid up the straw.
+
+@topic 5 Buoyancy (Archimedes' principle)
+::h Upthrust
+
+When you push a piece of wood under water you feel water pushing it back up. A stone feels lighter in water than in air. Water, and every fluid, pushes upwards on objects in it.
+
+::def Upthrust
+The upward force exerted by a fluid on an object that is partly or completely immersed in it.
+simple: The upward push of a liquid or gas on an object in it.
+
+::exp Activity 15.3: Showing upthrust with a spring balance
+aim: To show that a liquid exerts an upward force on an immersed object.
+need: A spring balance, a piece of metal, a beaker of water
+step: (a) Hang the metal on the spring balance and read its weight.
+step: (b) Pull the metal gently downwards with your hand and read the balance.
+step: (c) Push the metal gently upwards and read the balance.
+step: (d) Lower the metal into water and read the balance.
+obs: (b) The reading increases. (c) The reading decreases. (d) The reading decreases, as in (c).
+concl: Because the reading decreases in water just as it did when an upward force acted in (c), the water must exert an upward force (upthrust) on the metal.
+img: img_g10_c15_upthrust_en
+
+::callout remember_this
+**Apparent weight** = the spring balance reading in the fluid. **Upthrust = real weight − apparent weight.**
+
+::exp Activity 15.4: Upthrust and displaced water
+aim: To compare the upthrust with the weight of water displaced.
+need: A metal cube marked halfway, a spring balance, an overflow (displacement) can, a beaker, a second balance
+step: Weigh the metal cube in air and weigh the empty beaker.
+step: Lower the cube into a full overflow can in stages: (a) just touching the water; (b) half submerged; (c) fully submerged near the surface; (d) fully submerged and deeper.
+step: At each stage, read the spring balance and the weight of the beaker with the water that overflowed into it.
+obs: A student's readings: spring balance 1.2, 0.9, 0.6, 0.6 N; beaker with water 1.3, 1.6, 1.9, 1.9 N.
+obs: Upthrust = 1.2 − reading = 0, 0.3, 0.6, 0.6 N.
+obs: Weight of displaced water = beaker reading − 1.3 = 0, 0.3, 0.6, 0.6 N.
+concl: The upthrust always equals the weight of water displaced. Once the cube is fully submerged, going deeper does not change the upthrust.
+
+::def Archimedes' principle
+When an object is partly or completely immersed in a fluid, the upthrust acting on it is equal to the weight of the fluid displaced by the object.
+simple: Upthrust = weight of the fluid pushed out of the way.
+
+::example Exercise 15.2 (4) | foundation
+problem: (i) State Archimedes' principle. (ii) A metal piece weighs 20 N in air and 5 N when completely immersed in water. Find (a) the upthrust and (b) the weight of water displaced.
+step: (i) See the definition above ||
+step: (ii)(a) Upthrust = real weight − apparent weight = 20 − 5 = 15 N ||
+step: (b) By Archimedes' principle, weight of water displaced = upthrust = 15 N ||
+answer: (a) 15 N (b) 15 N
+
+::h Floating and sinking
+
+::img img_g10_c15_float_sink_en | A floats partly submerged, B floats fully submerged, C sinks.
+
+::exp Activity 15.5: Why do some objects float and others sink?
+aim: To compare the weight of an object with the upthrust on it.
+need: Three objects: A (floats partly submerged, e.g. wood), B (floats fully submerged, e.g. a closed bottle with the right amount of sand), C (sinks, e.g. a stone); a spring balance; water
+step: Weigh each object in air.
+step: Measure the apparent weight of each in water: A floating, B floating fully submerged, C sunk (hanging from the balance).
+step: Push A fully under water with your finger and release it.
+obs: A student's results: A 1.1 N in air, 0 N in water, floating; B 1.8 N, 0 N, fully submerged and floating; C 2.4 N, 0.5 N, sank.
+obs: Upthrust: A 1.1 N; B 1.8 N; C 2.4 − 0.5 = 1.9 N.
+obs: When A is pushed under and released, it rises back up.
+concl: A floating object has upthrust equal to its weight. A sinking object has upthrust less than its weight.
+why: When A is pushed fully under water it displaces more water, so the upthrust becomes greater than its weight and pushes it back up until upthrust = weight again.
+
+::table Floating and sinking rules
+If the upthrust on the fully immersed object is… | Then the object…
+Less than its weight | Sinks
+Equal to its weight | Floats fully submerged
+Greater than its weight | Rises and floats partly submerged, with just enough of it under water to make upthrust = weight
+
+::callout remember_this
+For **any floating object**: upthrust = weight of the object = weight of the liquid displaced.
+
+::callout science_around_you
+A steel ship floats because its hollow shape displaces a very large volume of water. The weight of that water equals the weight of the ship. A solid lump of the same steel would sink.
+
+::h The hydrometer
+
+A **hydrometer** measures the density of liquids and solutions. It is a glass tube with a narrow scaled stem and a bulb weighted with mercury or lead shot, so that it floats upright.
+
+::img img_g10_c15_hydrometer_en | A hydrometer floats higher in a denser liquid.
+
+::bullets How it works
+- It floats, so upthrust = its weight, and the weight of liquid displaced is always the same.
+- In a **denser** liquid, a smaller volume gives that weight, so it sinks **less** and floats higher.
+- In a **less dense** liquid, it must sink **deeper** to displace enough liquid.
+- The density is read where the liquid surface meets the scale on the stem.
+
+::callout common_mistake
+On a hydrometer the **larger** density values are at the **bottom** of the stem, because it floats higher in denser liquids.
+
+::example Exercise 15.2 (1) | foundation
+problem: (i) A reservoir is 1.2 m deep. Find the pressure at the bottom due to the water (ρ = 1000 kg m⁻³, g = 10 m s⁻²). (ii) Find the force on an area of 200 cm² at the bottom.
+step: (i) P = 1.2 × 1000 × 10 = 12 000 Pa ||
+step: (ii) A = 200 cm² = 200 ÷ 10 000 = 0.02 m² || Convert cm² to m².
+step: F = P × A = 12 000 × 0.02 = 240 N ||
+answer: (i) 12 000 Pa (ii) 240 N
+
+::callout quick_check
+q: Exercise 15.2 (2)(i): Describe a simple experiment to show that pressure in a liquid increases with depth.
+a: Make holes one above another in a tall plastic bottle, fill it with water and hold it up. Water spurts out faster from the lower holes, showing a greater pressure at greater depth.
+
+@summary
+sum: Pressure = perpendicular force ÷ area; unit N m⁻² = pascal (Pa).
+sum: Liquid pressure acts in all directions, is equal at the same level, increases with depth and does not depend on the shape of the column: P = hρg.
+sum: Liquids transmit pressure, so hydraulic machines multiply force: F₁ ÷ A₁ = F₂ ÷ A₂.
+sum: Gases exert pressure; atmospheric pressure at sea level is 76 cm Hg (about 103 360 Pa), measured with mercury and aneroid barometers.
+sum: Straws, siphons and rubber suckers work because of atmospheric pressure.
+sum: Archimedes' principle: upthrust = weight of fluid displaced. An object sinks if its weight is greater than the full upthrust; a floating object has upthrust equal to its weight.
+formula: P = F ÷ A
+formula: P = hρg
+formula: F₁ ÷ A₁ = F₂ ÷ A₂
+formula: Upthrust = real weight − apparent weight
+exam: Convert cm and cm² to m and m² before using SI formulae.
+exam: In P = hρg, h is the vertical depth below the liquid surface.
+exam: In upthrust problems, first find upthrust = weight in air − weight in liquid.
+check: I can calculate pressure for solids and liquids.
+check: I can describe the activities on liquid pressure and the barometer.
+check: I can solve hydraulic machine problems.
+check: I can apply Archimedes' principle to floating and sinking.
