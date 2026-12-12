@@ -1,0 +1,294 @@
+@intro
+learn: What the turning effect (moment) of a force is
+learn: Why the moment depends on both the size of the force and the perpendicular distance from the axis
+learn: How to calculate a moment in N m and decide whether it is clockwise or anticlockwise
+learn: How to use "clockwise moments = anticlockwise moments" to balance a rod
+learn: What a couple of forces is and how to calculate its moment
+learn: Everyday uses of moments and couples: doors, spanners, pedals, wheelbarrows, taps, screwdrivers and steering wheels
+why: You turn things every day: you open doors, loosen nuts, pedal a bicycle and turn taps. In each case a force makes something rotate instead of moving in a straight line. This chapter explains why a door handle is placed far from the hinges and why a long spanner makes a tight nut easier to loosen. It also prepares you for Chapter 12 (Equilibrium of forces), where you will see when an object stays balanced.
+after: After this chapter you will be able to define the moment of a force, calculate moments and the moment of a couple, solve simple balancing problems, and explain the turning effect in everyday tools.
+
+@before
+::h Ideas you need first
+
+::vocab
+Force | A push or a pull, measured in newtons (N) | The pull you give a door handle
+Pivot (fulcrum) | The fixed point about which something turns | The hinge of a door; the middle of a see-saw
+Axis of rotation | The line about which an object rotates | A vertical line through the hinges of a door
+Perpendicular | At right angles (90°) | The two edges at the corner of a page
+Line of action | The straight line along which a force acts | A line drawn along a rope that is being pulled
+Clockwise | Turning the same way as the hands of a clock | Tightening a normal screw
+Anticlockwise | Turning the opposite way to clock hands | Loosening a normal screw
+
+::h Units you will use
+
+Force is measured in **newtons (N)** and distance in **metres (m)**. A moment is a force multiplied by a distance, so its unit is the **newton metre (N m)**.
+
+::callout common_mistake
+Distances in activities are often given in **centimetres**. Change them to metres before you calculate a moment in N m: divide by 100. For example, 60 cm = 0.6 m and 15 cm = 0.15 m.
+
+::bullets Quick conversion practice
+- 50 cm = 0.5 m
+- 30 cm = 0.3 m
+- 5 cm = 0.05 m
+
+@topic 1 Moment
+::h Forces can make things turn
+
+In earlier chapters, forces pushed, pulled or lifted objects in a straight line. A force can also **turn** (rotate) an object about a point. When you push a door, it does not slide across the room. It swings around its hinges.
+
+This tendency of a force to turn an object about a point or axis is called the **turning effect of a force**.
+
+::exp Activity 1: Opening a door at different points
+aim: To find out how the force needed to open a door depends on where the force is applied.
+need: A door on two hinges, a Newton balance, a rubber sucker clamp (or a loop of string), a metre ruler
+step: Mark four points A, B, C and D at the same height on the door. A is nearest the hinges and D is farthest away.
+step: Fix the Newton balance to point A with the sucker clamp.
+step: Pull the balance at right angles (perpendicular) to the door. Increase the pull slowly and read the force when the door just starts to move.
+step: Measure the perpendicular distance from the line of the hinges to point A.
+step: Repeat for B, C and D. Record force, distance and force × distance in a table.
+care: Always pull at right angles to the door, otherwise part of the force is wasted.
+obs: The largest force is needed at A, nearest the hinges.
+obs: The smallest force is needed at D, farthest from the hinges.
+obs: Force × perpendicular distance has roughly the same value at every point.
+concl: The farther from the axis of rotation the force is applied, the smaller the force needed to turn the door. The turning effect depends on the force and on its perpendicular distance from the axis.
+why: To start turning the door, a certain turning effect is needed. A larger distance supplies part of it, so a smaller force is enough.
+img: img_g10_c11_door_moment_en
+
+The door turns about a vertical line through its hinges. This line is the **axis of rotation** of the door.
+
+::callout science_around_you
+Door handles are fixed at the edge farthest from the hinges. Try pushing a door close to its hinges. You will feel how much harder it is.
+
+::def Moment of a force
+The moment of a force about an axis is the product of the force and the perpendicular distance from the axis to the line of action of the force.
+simple: Moment = how hard you push × how far from the pivot you push (measured at right angles).
+
+::formula Moment of a force
+expr: Moment = F × d
+sym: F | force | N
+sym: d | perpendicular distance from the axis to the line of action of the force | m
+sym: Moment | turning effect of the force | N m
+rearr: F = Moment ÷ d
+rearr: d = Moment ÷ F
+
+::img img_g10_c11_moment_definition_en | The moment of F about O is F × d, where d is measured at right angles to the force.
+
+::callout remember_this
+To make an object move in a straight line you need a **force**. To make an object rotate you need a **moment**: a force acting at a distance from the axis.
+
+::example Moment of a single force | foundation
+problem: A force of 20 N is applied at right angles to a door at a perpendicular distance of 0.8 m from the hinges. Find the moment of the force about the hinges.
+given: F = 20 N, d = 0.8 m
+find: Moment
+step: Moment = F × d || Write the formula.
+step: Moment = 20 N × 0.8 m || Substitute, with units.
+step: Moment = 16 N m ||
+answer: 16 N m
+
+::example Finding the force needed | foundation
+problem: A nut needs a moment of 12 N m to loosen it. A spanner applies the force 0.3 m from the centre of the nut. What force is needed? What force would be needed with a spanner 0.4 m long?
+step: F = Moment ÷ d = 12 ÷ 0.3 = 40 N || Rearrange Moment = F × d.
+step: With the longer spanner: F = 12 ÷ 0.4 = 30 N || Larger distance → smaller force.
+answer: 40 N with the 0.3 m spanner; only 30 N with the 0.4 m spanner
+mistake: Do not multiply 12 by 0.3. You are finding the force, so divide the moment by the distance.
+
+::h Does the moment depend on the size of the force?
+
+::exp Activity 2: Moment and the size of the force
+aim: To show that the moment needed to turn a stick depends on the size of the force when the distance is kept the same.
+need: A long strip of wood, a screw, two rubber washers, a drill, a Newton balance, wire loops, a table or plank
+step: Drill holes at O, A, B, C and D, 15 cm apart along the stick.
+step: Fix the stick to the table at O with the screw and washers, so that it can turn about O.
+step: Attach a wire loop at D (60 cm from O). Hook the Newton balance to it.
+step: Pull at right angles to the stick. Read the smallest force that just starts the stick turning.
+step: Tighten the screw by half a turn and measure the force again. Tighten by another half turn and measure once more.
+obs: Typical readings at D: initial set-up 2 N; after half a turn 5 N; after a full turn 9 N.
+concl: The tighter the stick, the larger the turning effect needed. With the distance fixed, a larger turning effect can be produced only with a larger force. So the moment depends on the size of the force.
+why: The distance (60 cm = 0.6 m) did not change, so the moments were 2 × 0.6 = 1.2 N m, 5 × 0.6 = 3.0 N m and 9 × 0.6 = 5.4 N m. A larger force at the same distance gives a larger moment.
+img: img_g10_c11_stick_activity_en
+
+::h Does the moment depend on the distance?
+
+::exp Activity 3: Moment and the perpendicular distance
+aim: To show that the moment depends on the perpendicular distance from the axis when the force is kept the same.
+need: The stick and screw from Activity 2, a Newton balance, a loop of thread
+step: Loosen the screw back to its starting position. Put the thread loop near A and hook the balance to it.
+step: Find the force (F₁) that just starts the stick turning. Measure the distance from O.
+step: Tighten the screw by about a quarter turn.
+step: Keep pulling with the same force F₁ and slowly slide the loop outwards towards D. Stop when the stick just starts to turn and measure the new distance from O.
+step: Tighten another quarter turn, repeat and measure again.
+obs: Typical results with F₁ = 1.5 N: 15 cm at the start; 32 cm after a quarter turn; 55 cm after half a turn.
+concl: When the force is kept constant, a larger turning effect needs a larger perpendicular distance. So the moment also depends on the perpendicular distance.
+why: Moments: 1.5 × 0.15 = 0.225 N m; 1.5 × 0.32 = 0.48 N m; 1.5 × 0.55 = 0.825 N m. The same force farther out gives a bigger moment.
+
+::table What the three activities show
+Activity | Kept the same | Changed | Result
+1 (door) | Turning needed | Point of the pull | Farther point needs smaller force
+2 (stick) | Distance (60 cm) | Tightness | Tighter needs larger force
+3 (stick) | Force (1.5 N) | Tightness | Tighter needs larger distance
+
+::h Clockwise and anticlockwise moments
+
+A moment always has a **direction of turning**: clockwise or anticlockwise.
+
+::img img_g10_c11_clockwise_anticlockwise_en | F₁ turns the rod clockwise about O and F₂ turns it anticlockwise.
+
+::bullets
+- Clockwise moment = F₁ × d₁
+- Anticlockwise moment = F₂ × d₂
+- If both act together, the resultant moment = F₁ × d₁ − F₂ × d₂ (taking clockwise as positive).
+- If F₁ × d₁ = F₂ × d₂, the two moments cancel. The object does not rotate: it is in **equilibrium**.
+
+::callout remember_this
+**Principle of moments (balancing rule):** When an object does not rotate, the total clockwise moment about any point equals the total anticlockwise moment about that point.
+
+::example Example 1: Balancing a rod | foundation
+problem: A uniform rod AB, 1 m long, is balanced at its centre. (i) A 4 N weight is hung from B. Find the clockwise moment. (ii) Keeping the 4 N weight at B, what weight must be hung at C, 0.4 m from the centre on the other side, to balance the rod again?
+given: Distance of B from the centre = 0.5 m; distance of C = 0.4 m
+step: (i) Clockwise moment = 4 N × 0.5 m = 2 N m || Force × perpendicular distance.
+step: (ii) Let the weight at C be x. Anticlockwise moment = clockwise moment || Balancing rule.
+step: x × 0.4 = 4 × 0.5 ||
+step: x × 0.4 = 2 → x = 2 ÷ 0.4 = 5 N ||
+answer: (i) 2 N m (ii) 5 N
+img: img_g10_c11_balancing_moments_en
+
+::callout quick_check
+q: Why is the weight needed at C (5 N) larger than the weight at B (4 N)?
+a: C is closer to the centre (0.4 m) than B (0.5 m). A force closer to the pivot must be larger to give the same moment.
+
+::example Exercise 11.1 (1) | foundation
+problem: A uniform rod AB, 0.8 m long, is balanced at its centre. A weight of 2 N is hung at one end. How far from the centre, on the other side, must a 4 N weight be hung to balance the rod?
+given: 2 N at 0.4 m from the centre (half of 0.8 m); 4 N at distance x
+step: Moment of 2 N = 2 × 0.4 = 0.8 N m || One end is 0.4 m from the centre.
+step: Moment of 4 N = 4 × x ||
+step: 4x = 0.8 → x = 0.2 m || Clockwise = anticlockwise.
+answer: 0.2 m (20 cm) from the centre
+mistake: Using 0.8 m as the distance. The distance is measured from the pivot (the centre), not from the other end.
+
+::h Moments in everyday life (Exercise 11.1 (2))
+
+::table How the moment helps
+Example | Pivot (axis) | How the moment acts
+Spanner loosening a nut | Centre of the nut | The hand pushes at the end of the handle. A long handle gives a large moment with a small force.
+Bicycle pedal | Axle of the chainwheel | The foot pushes on the pedal at the end of the crank, making a moment that turns the chainwheel. The moment is greatest when the crank is horizontal, because then the push is at right angles to the crank.
+Wheelbarrow | Axle of the wheel | The load is close to the wheel and the hands lift the handles far from it. A small upward force at a large distance balances the large load at a small distance.
+
+::callout think_about_it
+q: Why is it difficult to turn a bicycle pedal when the crank points straight down?
+a: The push of your foot then acts along the crank, through the axle. Its perpendicular distance from the axle is almost zero, so its moment is almost zero.
+
+::callout common_mistake
+The distance in a moment is the **perpendicular** distance from the pivot to the **line of action** of the force. It is not simply "how far along the rod". When the force acts at right angles to the rod, the two are the same. That is why all the activities pull at right angles.
+
+::h Moments about different points
+
+::example Miscellaneous exercise 1 | intermediate
+problem: A rod AB, 1.2 m long, is balanced at its centre. A weight of 10 N is hung at end A. What force must be applied at a point 0.3 m from the centre, on the other side, to balance the rod?
+step: A is 0.6 m from the centre. Anticlockwise moment = 10 × 0.6 = 6 N m || Half of 1.2 m is 0.6 m.
+step: Clockwise moment = F × 0.3 ||
+step: F × 0.3 = 6 → F = 20 N || Balancing rule.
+answer: 20 N, acting downwards at the point 0.3 m from the centre
+
+::example Miscellaneous exercise 2 | exam
+problem: A beam ABC is 8 m long. A is at the left end, B at the centre and C at the right end. A 10 N downward force acts 2 m from A, a 20 N upward force acts at B, and a 10 N downward force acts 2 m from C. Find the sum of the moments of the three forces about (a) A, (b) B and (c) C. Take clockwise as positive.
+step: (a) About A: 10 N down at 2 m → clockwise +20 N m || A downward force to the right of the point turns clockwise.
+step: 20 N up at 4 m → anticlockwise −80 N m; 10 N down at 6 m → clockwise +60 N m || An upward force to the right turns anticlockwise.
+step: Sum about A = 20 − 80 + 60 = 0 N m ||
+step: (b) About B: the 20 N passes through B → 0. Left 10 N at 2 m → anticlockwise −20; right 10 N at 2 m → clockwise +20 || A force through the point has no moment about it.
+step: Sum about B = −20 + 0 + 20 = 0 N m ||
+step: (c) About C: 10 N down at 6 m to the left → −60; 20 N up at 4 m to the left → +80; 10 N down at 2 m to the left → −20 || To the left of the point, down is anticlockwise and up is clockwise.
+step: Sum about C = −60 + 80 − 20 = 0 N m ||
+answer: The sum of the moments is zero about A, about B and about C.
+mistake: Forgetting that a force passing through the chosen point has zero moment about that point.
+img: img_g10_c11_beam_moments_en
+
+::callout did_you_know
+In Miscellaneous exercise 2 the total upward force (20 N) also equals the total downward force (10 N + 10 N). The forces balance and the moments balance about every point, so the beam neither moves nor turns. You will study this in Chapter 12.
+
+@topic 2 The couple of forces
+::h Turning without a fixed pivot
+
+To turn an object with **one** force, the object must be pivoted at a fixed point. A free object can also be turned by using **two** forces at once.
+
+::exp Demonstration: one force or two equal forces
+aim: To compare the force needed to turn a strip with one force and with two equal, opposite forces.
+need: A strip of wood fixed to a table at its centre O by a screw, two Newton balances
+step: Attach one Newton balance at end A and pull at right angles to the strip. Note the force F when the strip just starts to turn.
+step: Now attach balances at both ends A and B. Pull A one way and B the opposite way, both at right angles to the strip and in the same plane.
+step: Note the force on each balance when the strip just starts to turn.
+obs: With two balances, each needs only about half the force (F/2).
+concl: An object can be turned more easily with two equal forces in opposite directions, acting on the same plane at different points.
+why: With one force at A the moment is F × (half the length). With two forces the distance between their lines of action is the whole length, so each force needs to be only half as big to give the same turning effect.
+img: img_g10_c11_couple_en
+
+::def Couple of forces
+Two coplanar forces of equal size acting in opposite directions along two different (parallel) lines of action.
+simple: A couple is a pair of equal, opposite, parallel pushes or pulls that are not in line, so they turn an object without moving it along.
+
+::callout remember_this
+The resultant of a couple is **zero** (the two forces are equal and opposite), so a couple does **not** move the object in a straight line. It only makes it **rotate**, about a point between the two forces.
+
+::formula Moment of a couple
+expr: Moment of a couple = F × d
+sym: F | size of one of the two forces | N
+sym: d | perpendicular distance between the lines of action of the two forces | m
+sym: Moment | turning effect of the couple | N m
+
+::example Moment of a couple | foundation
+problem: Two forces of 10 N act on a thin plank pivoted at O. One force acts downwards at 0.4 m on one side of O and the other acts upwards at 0.3 m on the other side. Find the moment of the couple.
+step: d = distance between the lines of action = 0.4 m + 0.3 m = 0.7 m || The two forces are on opposite sides of O.
+step: Moment = F × d = 10 N × 0.7 m || Use one force only, not both.
+step: Moment = 7 N m ||
+answer: 7 N m
+mistake: Multiplying 20 N (both forces) by 0.7 m. Use the size of **one** force.
+
+::callout did_you_know
+When you turn a pivoted object with one hand, you also create a couple without noticing. Your force and the reaction force at the pivot (Newton's third law) form the pair.
+
+::h Couples in everyday life
+
+::table Applications of a couple
+Example | How the couple acts
+Tap | Fingers push the two sides of the tap head in opposite directions
+Screwdriver | Fingers on opposite sides of the handle push in opposite directions
+Steering wheel | One hand pushes up and the other pulls down; two hands turn it more easily than one
+Turning a key | Thumb and finger push opposite sides of the key head
+Bicycle handlebar | One hand pushes forward while the other pulls back
+
+::img img_g10_c11_turning_applications_en | A spanner uses one force at a long distance; a tap and a steering wheel are turned by couples.
+
+::callout quick_check
+q: Exercise 11.2: Give two examples where force couples are acting.
+a: Any two of: opening or closing a tap; turning a screwdriver; turning a steering wheel with both hands; turning a key in a lock; turning bicycle handlebars.
+
+::callout try_it_yourself
+q: Turn a tight bottle cap first by pushing one side with one finger, then by gripping it with thumb and finger and twisting. Which is easier, and why?
+a: Gripping and twisting is easier. Thumb and finger push in opposite directions on opposite sides, forming a couple, and the moment of a couple uses the whole width of the cap as the distance.
+
+::table Single force compared with a couple
+Feature | Single force on a pivoted object | Couple of forces
+Number of forces | One (plus the pivot's reaction) | Two equal and opposite forces
+Needs a fixed pivot? | Yes | No, it can turn a free object
+Moment | Force × perpendicular distance from the pivot | One force × perpendicular distance between the two forces
+Resultant force | Not zero | Zero
+
+@summary
+sum: The turning effect of a force about an axis is called the moment of the force.
+sum: Moment = force × perpendicular distance from the axis to the line of action of the force. The unit is N m.
+sum: A larger force, or the same force applied farther from the axis, gives a larger moment.
+sum: Moments are clockwise or anticlockwise. An object does not rotate when the clockwise moments equal the anticlockwise moments.
+sum: A couple is two equal, opposite, parallel, coplanar forces with different lines of action. It rotates an object without moving it in a straight line.
+sum: Moment of a couple = one force × perpendicular distance between the lines of action.
+formula: Moment = F × d
+formula: Balanced: F₁ × d₁ = F₂ × d₂
+formula: Moment of a couple = F × d
+exam: Change centimetres to metres before giving a moment in N m.
+exam: Always say whether a moment is clockwise or anticlockwise.
+exam: Measure distances from the pivot, not from the end of the rod.
+exam: For a couple, use one force only.
+check: I can define the moment of a force and give its unit.
+check: I can describe Activities 1–3 and say what each shows.
+check: I can solve balancing problems using clockwise = anticlockwise.
+check: I can define a couple and calculate its moment.
+check: I can explain spanners, pedals, wheelbarrows, taps and steering wheels using moments.

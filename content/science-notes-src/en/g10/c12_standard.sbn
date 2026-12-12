@@ -1,0 +1,167 @@
+@intro
+learn: Equilibrium as the state of zero resultant force (and, for extended bodies, zero resultant moment)
+learn: The conditions for equilibrium under two forces, three parallel coplanar forces and three non-parallel coplanar forces
+learn: Centre of gravity and how to locate it for a lamina
+learn: Quantitative problems combining force balance and moments
+why: Structural design, from bookshelves to suspension bridges, is the science of keeping bodies in equilibrium. The conditions in this chapter combine Chapter 9 (resultants) and Chapter 11 (moments): a body stays at rest only if the forces neither move it nor turn it.
+after: After this chapter you will be able to state and justify the equilibrium conditions, apply them to tensions, reactions and loads, and explain the textbook activities.
+
+@before
+::vocab
+Equilibrium | State in which the resultant force on a body is zero (and it does not start rotating) | A book at rest on a table
+Tension | Force exerted by a taut string along its length | Rope of a swing
+Normal reaction | Force from a surface perpendicular to it | Floor pushing up on your feet
+Coplanar | In a single plane | All forces on a hanging picture
+Concurrent | Lines of action passing through one point | Strings and weight of a hanging frame
+
+::callout remember_this
+From Chapter 11: a body that does not rotate has Σ clockwise moments = Σ anticlockwise moments about any point.
+
+@topic 1 Introduction to equilibrium of forces
+::h Meaning of equilibrium
+
+In a tug-of-war with equal pulls, or for a mass hanging from a spring balance, the forces have a zero resultant and the body remains at rest. Such a body is **in equilibrium** under those forces.
+
+::def Equilibrium of forces
+A body is in equilibrium under a system of forces when their resultant is zero and the forces produce no net turning effect, so the body remains at rest.
+simple: Forces cancel and moments cancel.
+
+::img img_g10_c12_two_force_equilibrium_en | Weight balanced by a normal reaction (book) and by a tension (sphere).
+
+::table Common equilibrium situations
+Body | Forces
+Mass on a spring balance | Weight ↓, spring force ↑
+Sphere on a string | Weight ↓, tension ↑
+Book on a table | Weight ↓, normal reaction ↑
+
+::callout think_about_it
+q: A parachutist falls at a constant velocity. Is the parachutist in equilibrium?
+a: Yes, in the sense used here: the resultant force is zero (air resistance equals weight). By Newton's first law, a body with zero resultant force either stays at rest or moves with constant velocity. This chapter deals with bodies at rest.
+
+@topic 2 Equilibrium of a body under two forces
+::exp Activities 1 and 2: Ring and block pulled by two balances
+aim: To establish the conditions for equilibrium under two forces.
+need: A ring, a cubic wooden block with rings at the centres of opposite faces, two spring (Newton) balances
+step: Pull the ring (on a table) with two balances in opposite directions with various forces, keeping it at rest, and record the readings.
+step: Try to hold the ring at rest with the balances not in one line.
+step: Pull the block from opposite faces with equal and with unequal forces.
+obs: At rest, the two readings are always equal.
+obs: Equilibrium is impossible if the two forces are not collinear.
+obs: With unequal forces, the block moves towards the larger force.
+concl: Two forces are in equilibrium only when they are equal in magnitude, opposite in direction and act along the same line.
+why: If they are equal and opposite but not collinear, they form a couple. The resultant force is zero, but the resultant moment is not, so the body rotates.
+img: img_g10_c12_two_balances_en
+
+::callout remember_this
+Two-force equilibrium: **equal magnitude, opposite direction, same line of action.**
+
+::example Miscellaneous exercise 1 | intermediate
+problem: (i) A 20 N force pulls an object on a horizontal plane. What opposite force keeps it at rest? (ii) What happens if 25 N is applied in the opposite direction?
+step: (i) 20 N, collinear and opposite ||
+step: (ii) Resultant = 5 N towards the 25 N force || F = ma: it accelerates.
+answer: (i) 20 N (ii) A 5 N resultant acts in the direction of the 25 N force, so the object accelerates that way (assuming negligible friction).
+
+::callout quick_check
+q: Miscellaneous exercises 4 and 5: (4) Why does a box on a table not fall? (5) Describe the motion of an object on a horizontal table pulled by two unequal opposite forces.
+a: (4) The table's normal reaction equals the box's weight and acts along the same vertical line in the opposite direction, so the resultant is zero. (5) The resultant equals the difference of the forces and acts towards the larger one. The object accelerates in that direction; on a rough table, friction reduces this resultant.
+
+@topic 3 Equilibrium of a body under three coplanar parallel forces
+::h Examples
+
+A bunch of bananas hung from a light rod held by two strings, a rod resting on two supports, and a child on a swing are all in equilibrium under three parallel, coplanar forces.
+
+::img img_g10_c12_parallel_examples_en | In each case the two upward forces add up to the downward weight.
+
+::exp Activity 3: Metre ruler on two spring balances
+aim: To determine the conditions for equilibrium under three parallel coplanar forces.
+need: Two spring balances, a metre ruler, two rubber bands
+step: Weigh the ruler (W). Suspend it horizontally from the two balances and read F₁ and F₂.
+step: Push one end horizontally, perpendicular to the ruler, and test whether equilibrium is still possible.
+obs: F₁ + F₂ = W.
+obs: Equilibrium is maintained only when the ruler and both balances lie in one vertical plane.
+concl: For three parallel forces: they must be coplanar, one must be opposite to the other two, and the resultant of any two must be equal and opposite to the third.
+img: img_g10_c12_three_parallel_forces_en
+
+::callout exam_tip
+For a body under parallel forces, "F₁ + F₂ = W" only ensures there is no translation. To find **how** the weight is shared, also use the principle of moments. Two unknown tensions need two equations.
+
+::example Rod on two supports | exam
+problem: A uniform beam 4.0 m long weighs 200 N. It rests horizontally on supports at its ends, A and B. A 600 N load is placed 1.0 m from A. Find the reactions R_A and R_B.
+step: Moments about A: R_B × 4.0 = 600 × 1.0 + 200 × 2.0 || The beam's weight acts at its midpoint, 2.0 m from A.
+step: 4R_B = 600 + 400 = 1000 → R_B = 250 N ||
+step: Vertical balance: R_A + R_B = 600 + 200 → R_A = 800 − 250 = 550 N ||
+answer: R_A = 550 N, R_B = 250 N
+why: Check with moments about B: R_A × 4 = 600 × 3 + 200 × 2 = 1800 + 400 = 2200, so R_A = 550 N, which agrees.
+
+::example Off-centre load on a light rod | intermediate
+problem: A light rod PQ, 1.0 m long, hangs horizontally from vertical strings at P and Q. A 60 N load hangs 0.25 m from P. Find both tensions.
+step: Moments about P: T_Q × 1.0 = 60 × 0.25 → T_Q = 15 N ||
+step: T_P = 60 − 15 = 45 N ||
+answer: T_P = 45 N, T_Q = 15 N
+
+@topic 4 Equilibrium of a body under three forces that are not parallel
+::h Picture frame
+
+A framed picture hangs from two strings. The two tensions act along the strings, at an angle, and the weight acts vertically through the centre of gravity. These three forces are coplanar but not parallel.
+
+::def Centre of gravity
+The point through which the entire weight of a body may be considered to act.
+simple: The point where the whole weight seems to act.
+
+::exp Activity 4: Centre of gravity and three concurrent forces
+aim: To locate the centre of gravity of a lamina, and to find the conditions for equilibrium under three non-parallel forces.
+need: A thin rectangular lamina, string, a pin, a sheet of paper on a board
+step: Suspend the lamina freely from three different points in turn. Each time, mark the vertical line through the point of suspension. The intersection is the centre of gravity (G).
+step: Hang the lamina by two strings, like a picture, in a vertical plane. On the paper behind it, mark the lines of the two strings and the vertical through G.
+step: Rotate the lamina to change the plane of one force and observe.
+obs: The three plumb lines intersect at a single point (G).
+obs: The two string lines and the vertical through G are coplanar and meet at one point.
+obs: When the plane of one force is changed, equilibrium returns only when all three forces are coplanar again.
+concl: Three non-parallel forces in equilibrium are coplanar and concurrent, and the resultant of any two is equal and opposite to the third.
+why: If the three lines of action did not meet at one point, the third force would have a moment about the intersection of the other two. The resultant moment would not be zero, and the body would rotate.
+img: img_g10_c12_centre_of_gravity_en
+
+::img img_g10_c12_three_nonparallel_forces_en | The tensions and the weight are concurrent; the resultant of F₁ and F₂ is equal and opposite to W.
+
+::example Symmetrical picture frame | exam
+problem: A 20 N picture hangs from two strings, each making 45° with the vertical, so the strings are at 90° to each other. Find the tension in each string.
+step: By symmetry the tensions are equal (T). The resultant of the two tensions must be 20 N vertically upwards || The resultant of two forces is equal and opposite to the third.
+step: Two equal perpendicular forces T have a resultant √(T² + T²) = T√2 || Pythagoras on the force diagram (a square's diagonal).
+step: T√2 = 20 → T = 20 ÷ 1.414 ≈ 14.1 N ||
+answer: About 14 N in each string
+why: Each tension is less than the weight here, but as the strings become more horizontal the tensions grow very large. This is why a picture wire pulled almost straight can snap.
+
+::callout quick_check
+q: Miscellaneous exercise 3: Three balances A, B and C pull a ring. If the resultant of B and C is known, what must be done to bring the ring to rest?
+a: Apply with A a force equal in magnitude to the resultant of B and C, opposite in direction and along the same line, through the ring and in the same plane.
+
+::h More than three forces
+
+A plank hung by four corner strings is in equilibrium under five forces: the four tensions balance the weight, and their moments about any axis cancel.
+
+::img img_g10_c12_five_forces_en | Equilibrium under five forces.
+
+::callout quick_check
+q: Miscellaneous exercise 2: How should several people push a stalled car?
+a: All in the direction the car is to move, with their forces parallel to its line of motion, so that the forces add to give the maximum resultant.
+
+::table Equilibrium conditions compared
+System | Coplanar? | Geometry | Magnitude condition
+Two forces | Yes (collinear) | Same line | F₁ = F₂, opposite
+Three parallel | Yes | Parallel lines | Sum of two like forces = the opposite force; moments balance
+Three non-parallel | Yes | Concurrent (meet at one point) | Resultant of any two equal and opposite to the third
+
+@summary
+sum: Equilibrium: zero resultant force and no net turning effect, so the body stays at rest.
+sum: Two forces: equal, opposite, collinear.
+sum: Three parallel forces: coplanar, one opposite to the other two, the sum of two equals the third, and moments balance.
+sum: Three non-parallel forces: coplanar, concurrent, and the resultant of any two is equal and opposite to the third.
+sum: The centre of gravity of a lamina is found from the intersection of plumb lines.
+formula: Parallel forces: F₁ + F₂ = W and Σ clockwise moments = Σ anticlockwise moments
+formula: Resultant of two perpendicular forces = √(F₁² + F₂²)
+exam: Use two equations (forces and moments) for two unknown supports.
+exam: For concurrent forces, explain why non-concurrent forces would rotate the body.
+exam: Draw a clear force diagram naming each force before calculating.
+check: I can state all the equilibrium conditions with reasons.
+check: I can solve beam and tension problems.
+check: I can locate a centre of gravity experimentally.

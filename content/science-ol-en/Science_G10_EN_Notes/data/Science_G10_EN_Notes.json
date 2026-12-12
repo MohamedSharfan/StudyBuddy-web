@@ -22146,19 +22146,88 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "what the moment (turning effect) of a force is",
-              "how to calculate a moment",
-              "how to balance clockwise and anticlockwise moments",
-              "what a couple of forces is"
+              "What the turning effect (moment) of a force is",
+              "Why the moment depends on both the size of the force and the perpendicular distance from the axis",
+              "How to calculate a moment in N m and decide whether it is clockwise or anticlockwise",
+              "How to use \"clockwise moments = anticlockwise moments\" to balance a rod",
+              "What a couple of forces is and how to calculate its moment",
+              "Everyday uses of moments and couples: doors, spanners, pedals, wheelbarrows, taps, screwdrivers and steering wheels"
             ],
-            "why_it_matters": "A door is easy to open at the handle but hard near the hinges. A long spanner loosens a tight nut. Both use moments.",
-            "after_this_chapter": "You can calculate moments and solve simple balancing problems."
+            "why_it_matters": "You turn things every day: you open doors, loosen nuts, pedal a bicycle and turn taps. In each case a force makes something rotate instead of moving in a straight line. This chapter explains why a door handle is placed far from the hinges and why a long spanner makes a tight nut easier to loosen. It also prepares you for Chapter 12 (Equilibrium of forces), where you will see when an object stays balanced.",
+            "after_this_chapter": "After this chapter you will be able to define the moment of a force, calculate moments and the moment of a couple, solve simple balancing problems, and explain the turning effect in everyday tools."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g10_c11_f_t00_b001",
+              "type": "heading",
+              "text": "Ideas you need first"
+            },
+            {
+              "block_id": "sci_g10_c11_f_t00_b002",
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Force",
+                  "simple_meaning": "A push or a pull, measured in newtons (N)",
+                  "example": "The pull you give a door handle"
+                },
+                {
+                  "term": "Pivot (fulcrum)",
+                  "simple_meaning": "The fixed point about which something turns",
+                  "example": "The hinge of a door; the middle of a see-saw"
+                },
+                {
+                  "term": "Axis of rotation",
+                  "simple_meaning": "The line about which an object rotates",
+                  "example": "A vertical line through the hinges of a door"
+                },
+                {
+                  "term": "Perpendicular",
+                  "simple_meaning": "At right angles (90°)",
+                  "example": "The two edges at the corner of a page"
+                },
+                {
+                  "term": "Line of action",
+                  "simple_meaning": "The straight line along which a force acts",
+                  "example": "A line drawn along a rope that is being pulled"
+                },
+                {
+                  "term": "Clockwise",
+                  "simple_meaning": "Turning the same way as the hands of a clock",
+                  "example": "Tightening a normal screw"
+                },
+                {
+                  "term": "Anticlockwise",
+                  "simple_meaning": "Turning the opposite way to clock hands",
+                  "example": "Loosening a normal screw"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g10_c11_f_t00_b003",
+              "type": "heading",
+              "text": "Units you will use"
+            },
+            {
+              "block_id": "sci_g10_c11_f_t00_b004",
               "type": "text",
-              "text": "Forces can push, pull and lift. They can also **turn** an object around a fixed point (a pivot or axis). This turning effect is called the **moment** of the force."
+              "text": "Force is measured in **newtons (N)** and distance in **metres (m)**. A moment is a force multiplied by a distance, so its unit is the **newton metre (N m)**."
+            },
+            {
+              "block_id": "sci_g10_c11_f_t00_b005",
+              "type": "callout",
+              "callout_type": "common_mistake",
+              "text": "Distances in activities are often given in **centimetres**. Change them to metres before you calculate a moment in N m: divide by 100. For example, 60 cm = 0.6 m and 15 cm = 0.15 m."
+            },
+            {
+              "block_id": "sci_g10_c11_f_t00_b006",
+              "type": "bullets",
+              "items": [
+                "50 cm = 0.5 m",
+                "30 cm = 0.3 m",
+                "5 cm = 0.05 m"
+              ],
+              "title": "Quick conversion practice"
             }
           ],
           "topics": [
@@ -22168,19 +22237,65 @@
               "title": "Moment",
               "blocks": [
                 {
+                  "block_id": "sci_g10_c11_f_t01_b001",
+                  "type": "heading",
+                  "text": "Forces can make things turn"
+                },
+                {
                   "block_id": "sci_g10_c11_f_t01_b002",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_door_moment_en",
-                  "caption": "The farther from the hinge, the smaller the force needed."
+                  "type": "text",
+                  "text": "In earlier chapters, forces pushed, pulled or lifted objects in a straight line. A force can also **turn** (rotate) an object about a point. When you push a door, it does not slide across the room. It swings around its hinges."
                 },
                 {
                   "block_id": "sci_g10_c11_f_t01_b003",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_moment_definition_en",
-                  "caption": "Moment = force × perpendicular distance."
+                  "type": "text",
+                  "text": "This tendency of a force to turn an object about a point or axis is called the **turning effect of a force**."
                 },
                 {
                   "block_id": "sci_g10_c11_f_t01_b004",
+                  "type": "experiment",
+                  "title": "Activity 1: Opening a door at different points",
+                  "aim": "To find out how the force needed to open a door depends on where the force is applied.",
+                  "materials": [
+                    "A door on two hinges, a Newton balance, a rubber sucker clamp (or a loop of string), a metre ruler"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Mark four points A, B, C and D at the same height on the door. A is nearest the hinges and D is farthest away.",
+                    "Fix the Newton balance to point A with the sucker clamp.",
+                    "Pull the balance at right angles (perpendicular) to the door. Increase the pull slowly and read the force when the door just starts to move.",
+                    "Measure the perpendicular distance from the line of the hinges to point A.",
+                    "Repeat for B, C and D. Record force, distance and force × distance in a table."
+                  ],
+                  "observations": "The largest force is needed at A, nearest the hinges.\nThe smallest force is needed at D, farthest from the hinges.\nForce × perpendicular distance has roughly the same value at every point.",
+                  "conclusion": "The farther from the axis of rotation the force is applied, the smaller the force needed to turn the door. The turning effect depends on the force and on its perpendicular distance from the axis.",
+                  "explanation": "To start turning the door, a certain turning effect is needed. A larger distance supplies part of it, so a smaller force is enough.",
+                  "exam_tip": "",
+                  "precautions": [
+                    "Always pull at right angles to the door, otherwise part of the force is wasted."
+                  ],
+                  "image_ref": "img_g10_c11_door_moment_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b005",
+                  "type": "text",
+                  "text": "The door turns about a vertical line through its hinges. This line is the **axis of rotation** of the door."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b006",
+                  "type": "callout",
+                  "callout_type": "science_around_you",
+                  "text": "Door handles are fixed at the edge farthest from the hinges. Try pushing a door close to its hinges. You will feel how much harder it is."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b007",
+                  "type": "definition",
+                  "term": "Moment of a force",
+                  "definition": "The moment of a force about an axis is the product of the force and the perpendicular distance from the axis to the line of action of the force.",
+                  "simple_explanation": "Moment = how hard you push × how far from the pivot you push (measured at right angles)."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b008",
                   "type": "formula",
                   "name": "Moment of a force",
                   "expression": "Moment = F × d",
@@ -22194,6 +22309,11 @@
                       "symbol": "d",
                       "meaning": "perpendicular distance from the axis to the line of action of the force",
                       "unit": "m"
+                    },
+                    {
+                      "symbol": "Moment",
+                      "meaning": "turning effect of the force",
+                      "unit": "N m"
                     }
                   ],
                   "rearrangements": [
@@ -22202,90 +22322,390 @@
                   ]
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t01_b005",
-                  "type": "definition",
-                  "term": "Moment of a force",
-                  "definition": "The turning effect of a force: force × perpendicular distance from the axis of rotation to the line of action of the force.",
-                  "simple_explanation": "Unit: N m"
-                },
-                {
-                  "block_id": "sci_g10_c11_f_t01_b006",
-                  "type": "callout",
-                  "callout_type": "remember_this",
-                  "text": "Moments are either **clockwise** or **anticlockwise**. When clockwise moment = anticlockwise moment, the object balances."
-                },
-                {
-                  "block_id": "sci_g10_c11_f_t01_b007",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_balancing_moments_en",
-                  "caption": "A balanced rod."
-                },
-                {
-                  "block_id": "sci_g10_c11_f_t01_b008",
-                  "type": "worked_example",
-                  "title": "Finding a moment",
-                  "level": "basic",
-                  "problem": "A force of 20 N is applied at 0.5 m from the hinge of a door. Find the moment.",
-                  "given": [
-                    "F = 20 N",
-                    "d = 0.5 m"
-                  ],
-                  "required": "moment",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "Moment = F × d = 20 × 0.5",
-                      "explanation": "Use the formula."
-                    },
-                    {
-                      "step": 2,
-                      "working": "= 10 N m",
-                      "explanation": "Unit: N m."
-                    }
-                  ],
-                  "final_answer": "10 N m"
-                },
-                {
                   "block_id": "sci_g10_c11_f_t01_b009",
-                  "type": "worked_example",
-                  "title": "Balancing a rod",
-                  "level": "basic",
-                  "problem": "A uniform 1 m rod balances at its centre. A 4 N weight hangs 0.5 m to the right of the centre. What weight hung 0.4 m to the left balances it?",
-                  "given": [
-                    "4 N at 0.5 m",
-                    "x at 0.4 m"
-                  ],
-                  "required": "x",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "Clockwise moment = 4 × 0.5 = 2 N m",
-                      "explanation": "Right side."
-                    },
-                    {
-                      "step": 2,
-                      "working": "Anticlockwise moment = x × 0.4",
-                      "explanation": "Left side."
-                    },
-                    {
-                      "step": 3,
-                      "working": "x × 0.4 = 2, so x = 2 ÷ 0.4 = 5 N",
-                      "explanation": "Balance: the moments are equal."
-                    }
-                  ],
-                  "final_answer": "5 N"
+                  "type": "image",
+                  "image_ref": "img_g10_c11_moment_definition_en",
+                  "caption": "The moment of F about O is F × d, where d is measured at right angles to the force."
                 },
                 {
                   "block_id": "sci_g10_c11_f_t01_b010",
                   "type": "callout",
-                  "callout_type": "science_around_you",
-                  "text": "On a see-saw a heavier child sits closer to the middle to balance a lighter child sitting farther out."
+                  "callout_type": "remember_this",
+                  "text": "To make an object move in a straight line you need a **force**. To make an object rotate you need a **moment**: a force acting at a distance from the axis."
                 },
                 {
                   "block_id": "sci_g10_c11_f_t01_b011",
+                  "type": "worked_example",
+                  "title": "Moment of a single force",
+                  "level": "foundation",
+                  "problem": "A force of 20 N is applied at right angles to a door at a perpendicular distance of 0.8 m from the hinges. Find the moment of the force about the hinges.",
+                  "given": [
+                    "F = 20 N, d = 0.8 m"
+                  ],
+                  "required": "Moment",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Moment = F × d",
+                      "explanation": "Write the formula."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Moment = 20 N × 0.8 m",
+                      "explanation": "Substitute, with units."
+                    },
+                    {
+                      "step": 3,
+                      "working": "Moment = 16 N m",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "16 N m"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b012",
+                  "type": "worked_example",
+                  "title": "Finding the force needed",
+                  "level": "foundation",
+                  "problem": "A nut needs a moment of 12 N m to loosen it. A spanner applies the force 0.3 m from the centre of the nut. What force is needed? What force would be needed with a spanner 0.4 m long?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "F = Moment ÷ d = 12 ÷ 0.3 = 40 N",
+                      "explanation": "Rearrange Moment = F × d."
+                    },
+                    {
+                      "step": 2,
+                      "working": "With the longer spanner: F = 12 ÷ 0.4 = 30 N",
+                      "explanation": "Larger distance → smaller force."
+                    }
+                  ],
+                  "final_answer": "40 N with the 0.3 m spanner; only 30 N with the 0.4 m spanner",
+                  "common_mistake": "Do not multiply 12 by 0.3. You are finding the force, so divide the moment by the distance."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b013",
+                  "type": "heading",
+                  "text": "Does the moment depend on the size of the force?"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b014",
+                  "type": "experiment",
+                  "title": "Activity 2: Moment and the size of the force",
+                  "aim": "To show that the moment needed to turn a stick depends on the size of the force when the distance is kept the same.",
+                  "materials": [
+                    "A long strip of wood, a screw, two rubber washers, a drill, a Newton balance, wire loops, a table or plank"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Drill holes at O, A, B, C and D, 15 cm apart along the stick.",
+                    "Fix the stick to the table at O with the screw and washers, so that it can turn about O.",
+                    "Attach a wire loop at D (60 cm from O). Hook the Newton balance to it.",
+                    "Pull at right angles to the stick. Read the smallest force that just starts the stick turning.",
+                    "Tighten the screw by half a turn and measure the force again. Tighten by another half turn and measure once more."
+                  ],
+                  "observations": "Typical readings at D: initial set-up 2 N; after half a turn 5 N; after a full turn 9 N.",
+                  "conclusion": "The tighter the stick, the larger the turning effect needed. With the distance fixed, a larger turning effect can be produced only with a larger force. So the moment depends on the size of the force.",
+                  "explanation": "The distance (60 cm = 0.6 m) did not change, so the moments were 2 × 0.6 = 1.2 N m, 5 × 0.6 = 3.0 N m and 9 × 0.6 = 5.4 N m. A larger force at the same distance gives a larger moment.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c11_stick_activity_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b015",
+                  "type": "heading",
+                  "text": "Does the moment depend on the distance?"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b016",
+                  "type": "experiment",
+                  "title": "Activity 3: Moment and the perpendicular distance",
+                  "aim": "To show that the moment depends on the perpendicular distance from the axis when the force is kept the same.",
+                  "materials": [
+                    "The stick and screw from Activity 2, a Newton balance, a loop of thread"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Loosen the screw back to its starting position. Put the thread loop near A and hook the balance to it.",
+                    "Find the force (F₁) that just starts the stick turning. Measure the distance from O.",
+                    "Tighten the screw by about a quarter turn.",
+                    "Keep pulling with the same force F₁ and slowly slide the loop outwards towards D. Stop when the stick just starts to turn and measure the new distance from O.",
+                    "Tighten another quarter turn, repeat and measure again."
+                  ],
+                  "observations": "Typical results with F₁ = 1.5 N: 15 cm at the start; 32 cm after a quarter turn; 55 cm after half a turn.",
+                  "conclusion": "When the force is kept constant, a larger turning effect needs a larger perpendicular distance. So the moment also depends on the perpendicular distance.",
+                  "explanation": "Moments: 1.5 × 0.15 = 0.225 N m; 1.5 × 0.32 = 0.48 N m; 1.5 × 0.55 = 0.825 N m. The same force farther out gives a bigger moment.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b017",
+                  "type": "table",
+                  "headers": [
+                    "Activity",
+                    "Kept the same",
+                    "Changed",
+                    "Result"
+                  ],
+                  "rows": [
+                    [
+                      "1 (door)",
+                      "Turning needed",
+                      "Point of the pull",
+                      "Farther point needs smaller force"
+                    ],
+                    [
+                      "2 (stick)",
+                      "Distance (60 cm)",
+                      "Tightness",
+                      "Tighter needs larger force"
+                    ],
+                    [
+                      "3 (stick)",
+                      "Force (1.5 N)",
+                      "Tightness",
+                      "Tighter needs larger distance"
+                    ]
+                  ],
+                  "caption": "What the three activities show"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b018",
+                  "type": "heading",
+                  "text": "Clockwise and anticlockwise moments"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b019",
+                  "type": "text",
+                  "text": "A moment always has a **direction of turning**: clockwise or anticlockwise."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b020",
+                  "type": "image",
+                  "image_ref": "img_g10_c11_clockwise_anticlockwise_en",
+                  "caption": "F₁ turns the rod clockwise about O and F₂ turns it anticlockwise."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b021",
+                  "type": "bullets",
+                  "items": [
+                    "Clockwise moment = F₁ × d₁",
+                    "Anticlockwise moment = F₂ × d₂",
+                    "If both act together, the resultant moment = F₁ × d₁ − F₂ × d₂ (taking clockwise as positive).",
+                    "If F₁ × d₁ = F₂ × d₂, the two moments cancel. The object does not rotate: it is in **equilibrium**."
+                  ]
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b022",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Principle of moments (balancing rule):** When an object does not rotate, the total clockwise moment about any point equals the total anticlockwise moment about that point."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b023",
+                  "type": "worked_example",
+                  "title": "Example 1: Balancing a rod",
+                  "level": "foundation",
+                  "problem": "A uniform rod AB, 1 m long, is balanced at its centre. (i) A 4 N weight is hung from B. Find the clockwise moment. (ii) Keeping the 4 N weight at B, what weight must be hung at C, 0.4 m from the centre on the other side, to balance the rod again?",
+                  "given": [
+                    "Distance of B from the centre = 0.5 m; distance of C = 0.4 m"
+                  ],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(i) Clockwise moment = 4 N × 0.5 m = 2 N m",
+                      "explanation": "Force × perpendicular distance."
+                    },
+                    {
+                      "step": 2,
+                      "working": "(ii) Let the weight at C be x. Anticlockwise moment = clockwise moment",
+                      "explanation": "Balancing rule."
+                    },
+                    {
+                      "step": 3,
+                      "working": "x × 0.4 = 4 × 0.5",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 4,
+                      "working": "x × 0.4 = 2 → x = 2 ÷ 0.4 = 5 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "(i) 2 N m (ii) 5 N",
+                  "image_ref": "img_g10_c11_balancing_moments_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b024",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Why is the weight needed at C (5 N) larger than the weight at B (4 N)?",
+                  "answer": "C is closer to the centre (0.4 m) than B (0.5 m). A force closer to the pivot must be larger to give the same moment.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b025",
+                  "type": "worked_example",
+                  "title": "Exercise 11.1 (1)",
+                  "level": "foundation",
+                  "problem": "A uniform rod AB, 0.8 m long, is balanced at its centre. A weight of 2 N is hung at one end. How far from the centre, on the other side, must a 4 N weight be hung to balance the rod?",
+                  "given": [
+                    "2 N at 0.4 m from the centre (half of 0.8 m); 4 N at distance x"
+                  ],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Moment of 2 N = 2 × 0.4 = 0.8 N m",
+                      "explanation": "One end is 0.4 m from the centre."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Moment of 4 N = 4 × x",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "4x = 0.8 → x = 0.2 m",
+                      "explanation": "Clockwise = anticlockwise."
+                    }
+                  ],
+                  "final_answer": "0.2 m (20 cm) from the centre",
+                  "common_mistake": "Using 0.8 m as the distance. The distance is measured from the pivot (the centre), not from the other end."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b026",
+                  "type": "heading",
+                  "text": "Moments in everyday life (Exercise 11.1 (2))"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b027",
+                  "type": "table",
+                  "headers": [
+                    "Example",
+                    "Pivot (axis)",
+                    "How the moment acts"
+                  ],
+                  "rows": [
+                    [
+                      "Spanner loosening a nut",
+                      "Centre of the nut",
+                      "The hand pushes at the end of the handle. A long handle gives a large moment with a small force."
+                    ],
+                    [
+                      "Bicycle pedal",
+                      "Axle of the chainwheel",
+                      "The foot pushes on the pedal at the end of the crank, making a moment that turns the chainwheel. The moment is greatest when the crank is horizontal, because then the push is at right angles to the crank."
+                    ],
+                    [
+                      "Wheelbarrow",
+                      "Axle of the wheel",
+                      "The load is close to the wheel and the hands lift the handles far from it. A small upward force at a large distance balances the large load at a small distance."
+                    ]
+                  ],
+                  "caption": "How the moment helps"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b028",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Why is it difficult to turn a bicycle pedal when the crank points straight down?",
+                  "answer": "The push of your foot then acts along the crank, through the axle. Its perpendicular distance from the axle is almost zero, so its moment is almost zero.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b029",
                   "type": "callout",
                   "callout_type": "common_mistake",
-                  "text": "Using the distance in cm with N to give N m. Change cm to m first (50 cm = 0.5 m)."
+                  "text": "The distance in a moment is the **perpendicular** distance from the pivot to the **line of action** of the force. It is not simply \"how far along the rod\". When the force acts at right angles to the rod, the two are the same. That is why all the activities pull at right angles."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b030",
+                  "type": "heading",
+                  "text": "Moments about different points"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b031",
+                  "type": "worked_example",
+                  "title": "Miscellaneous exercise 1",
+                  "level": "intermediate",
+                  "problem": "A rod AB, 1.2 m long, is balanced at its centre. A weight of 10 N is hung at end A. What force must be applied at a point 0.3 m from the centre, on the other side, to balance the rod?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "A is 0.6 m from the centre. Anticlockwise moment = 10 × 0.6 = 6 N m",
+                      "explanation": "Half of 1.2 m is 0.6 m."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Clockwise moment = F × 0.3",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "F × 0.3 = 6 → F = 20 N",
+                      "explanation": "Balancing rule."
+                    }
+                  ],
+                  "final_answer": "20 N, acting downwards at the point 0.3 m from the centre"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b032",
+                  "type": "worked_example",
+                  "title": "Miscellaneous exercise 2",
+                  "level": "exam",
+                  "problem": "A beam ABC is 8 m long. A is at the left end, B at the centre and C at the right end. A 10 N downward force acts 2 m from A, a 20 N upward force acts at B, and a 10 N downward force acts 2 m from C. Find the sum of the moments of the three forces about (a) A, (b) B and (c) C. Take clockwise as positive.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(a) About A: 10 N down at 2 m → clockwise +20 N m",
+                      "explanation": "A downward force to the right of the point turns clockwise."
+                    },
+                    {
+                      "step": 2,
+                      "working": "20 N up at 4 m → anticlockwise −80 N m; 10 N down at 6 m → clockwise +60 N m",
+                      "explanation": "An upward force to the right turns anticlockwise."
+                    },
+                    {
+                      "step": 3,
+                      "working": "Sum about A = 20 − 80 + 60 = 0 N m",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 4,
+                      "working": "(b) About B: the 20 N passes through B → 0. Left 10 N at 2 m → anticlockwise −20; right 10 N at 2 m → clockwise +20",
+                      "explanation": "A force through the point has no moment about it."
+                    },
+                    {
+                      "step": 5,
+                      "working": "Sum about B = −20 + 0 + 20 = 0 N m",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 6,
+                      "working": "(c) About C: 10 N down at 6 m to the left → −60; 20 N up at 4 m to the left → +80; 10 N down at 2 m to the left → −20",
+                      "explanation": "To the left of the point, down is anticlockwise and up is clockwise."
+                    },
+                    {
+                      "step": 7,
+                      "working": "Sum about C = −60 + 80 − 20 = 0 N m",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "The sum of the moments is zero about A, about B and about C.",
+                  "common_mistake": "Forgetting that a force passing through the chosen point has zero moment about that point.",
+                  "image_ref": "img_g10_c11_beam_moments_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t01_b033",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "In Miscellaneous exercise 2 the total upward force (20 N) also equals the total downward force (10 N + 10 N). The forces balance and the moments balance about every point, so the beam neither moves nor turns. You will study this in Chapter 12."
                 }
               ]
             },
@@ -22295,100 +22715,276 @@
               "title": "The couple of forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c11_f_t02_b012",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_couple_en",
-                  "caption": "Two equal, opposite forces make a couple."
+                  "block_id": "sci_g10_c11_f_t02_b001",
+                  "type": "heading",
+                  "text": "Turning without a fixed pivot"
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t02_b013",
+                  "block_id": "sci_g10_c11_f_t02_b002",
+                  "type": "text",
+                  "text": "To turn an object with **one** force, the object must be pivoted at a fixed point. A free object can also be turned by using **two** forces at once."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b003",
+                  "type": "experiment",
+                  "title": "Demonstration: one force or two equal forces",
+                  "aim": "To compare the force needed to turn a strip with one force and with two equal, opposite forces.",
+                  "materials": [
+                    "A strip of wood fixed to a table at its centre O by a screw, two Newton balances"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Attach one Newton balance at end A and pull at right angles to the strip. Note the force F when the strip just starts to turn.",
+                    "Now attach balances at both ends A and B. Pull A one way and B the opposite way, both at right angles to the strip and in the same plane.",
+                    "Note the force on each balance when the strip just starts to turn."
+                  ],
+                  "observations": "With two balances, each needs only about half the force (F/2).",
+                  "conclusion": "An object can be turned more easily with two equal forces in opposite directions, acting on the same plane at different points.",
+                  "explanation": "With one force at A the moment is F × (half the length). With two forces the distance between their lines of action is the whole length, so each force needs to be only half as big to give the same turning effect.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c11_couple_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b004",
                   "type": "definition",
                   "term": "Couple of forces",
-                  "definition": "Two equal, parallel forces acting in opposite directions on different lines of action."
+                  "definition": "Two coplanar forces of equal size acting in opposite directions along two different (parallel) lines of action.",
+                  "simple_explanation": "A couple is a pair of equal, opposite, parallel pushes or pulls that are not in line, so they turn an object without moving it along."
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t02_b014",
+                  "block_id": "sci_g10_c11_f_t02_b005",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "The resultant of a couple is **zero** (the two forces are equal and opposite), so a couple does **not** move the object in a straight line. It only makes it **rotate**, about a point between the two forces."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b006",
                   "type": "formula",
                   "name": "Moment of a couple",
-                  "expression": "Moment = F × d",
+                  "expression": "Moment of a couple = F × d",
                   "symbols": [
                     {
                       "symbol": "F",
-                      "meaning": "one of the forces",
+                      "meaning": "size of one of the two forces",
                       "unit": "N"
                     },
                     {
                       "symbol": "d",
-                      "meaning": "perpendicular distance between the lines of action",
+                      "meaning": "perpendicular distance between the lines of action of the two forces",
                       "unit": "m"
+                    },
+                    {
+                      "symbol": "Moment",
+                      "meaning": "turning effect of the couple",
+                      "unit": "N m"
                     }
                   ]
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t02_b015",
-                  "type": "text",
-                  "text": "A couple makes an object **rotate** but does not move it along a line, because the resultant force is zero."
+                  "block_id": "sci_g10_c11_f_t02_b007",
+                  "type": "worked_example",
+                  "title": "Moment of a couple",
+                  "level": "foundation",
+                  "problem": "Two forces of 10 N act on a thin plank pivoted at O. One force acts downwards at 0.4 m on one side of O and the other acts upwards at 0.3 m on the other side. Find the moment of the couple.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "d = distance between the lines of action = 0.4 m + 0.3 m = 0.7 m",
+                      "explanation": "The two forces are on opposite sides of O."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Moment = F × d = 10 N × 0.7 m",
+                      "explanation": "Use one force only, not both."
+                    },
+                    {
+                      "step": 3,
+                      "working": "Moment = 7 N m",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "7 N m",
+                  "common_mistake": "Multiplying 20 N (both forces) by 0.7 m. Use the size of **one** force."
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t02_b016",
+                  "block_id": "sci_g10_c11_f_t02_b008",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "When you turn a pivoted object with one hand, you also create a couple without noticing. Your force and the reaction force at the pivot (Newton's third law) form the pair."
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b009",
+                  "type": "heading",
+                  "text": "Couples in everyday life"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b010",
+                  "type": "table",
+                  "headers": [
+                    "Example",
+                    "How the couple acts"
+                  ],
+                  "rows": [
+                    [
+                      "Tap",
+                      "Fingers push the two sides of the tap head in opposite directions"
+                    ],
+                    [
+                      "Screwdriver",
+                      "Fingers on opposite sides of the handle push in opposite directions"
+                    ],
+                    [
+                      "Steering wheel",
+                      "One hand pushes up and the other pulls down; two hands turn it more easily than one"
+                    ],
+                    [
+                      "Turning a key",
+                      "Thumb and finger push opposite sides of the key head"
+                    ],
+                    [
+                      "Bicycle handlebar",
+                      "One hand pushes forward while the other pulls back"
+                    ]
+                  ],
+                  "caption": "Applications of a couple"
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b011",
                   "type": "image",
                   "image_ref": "img_g10_c11_turning_applications_en",
-                  "caption": "Spanner, tap and steering wheel."
+                  "caption": "A spanner uses one force at a long distance; a tap and a steering wheel are turned by couples."
                 },
                 {
-                  "block_id": "sci_g10_c11_f_t02_b017",
-                  "type": "bullets",
-                  "items": [
-                    "turning a tap",
-                    "turning a screwdriver",
-                    "turning a steering wheel with two hands"
-                  ],
-                  "title": "Examples"
-                },
-                {
-                  "block_id": "sci_g10_c11_f_t02_b018",
+                  "block_id": "sci_g10_c11_f_t02_b012",
                   "type": "callout",
                   "callout_type": "quick_check",
-                  "question": "Two forces of 10 N act on a steering wheel 0.4 m apart. Moment of the couple?",
-                  "answer": "4 N m",
-                  "explanation": "10 × 0.4 = 4 N m",
+                  "question": "Exercise 11.2: Give two examples where force couples are acting.",
+                  "answer": "Any two of: opening or closing a tap; turning a screwdriver; turning a steering wheel with both hands; turning a key in a lock; turning bicycle handlebars.",
                   "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b013",
+                  "type": "callout",
+                  "callout_type": "try_it_yourself",
+                  "question": "Turn a tight bottle cap first by pushing one side with one finger, then by gripping it with thumb and finger and twisting. Which is easier, and why?",
+                  "answer": "Gripping and twisting is easier. Thumb and finger push in opposite directions on opposite sides, forming a couple, and the moment of a couple uses the whole width of the cap as the distance.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c11_f_t02_b014",
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Single force on a pivoted object",
+                    "Couple of forces"
+                  ],
+                  "rows": [
+                    [
+                      "Number of forces",
+                      "One (plus the pivot's reaction)",
+                      "Two equal and opposite forces"
+                    ],
+                    [
+                      "Needs a fixed pivot?",
+                      "Yes",
+                      "No, it can turn a free object"
+                    ],
+                    [
+                      "Moment",
+                      "Force × perpendicular distance from the pivot",
+                      "One force × perpendicular distance between the two forces"
+                    ],
+                    [
+                      "Resultant force",
+                      "Not zero",
+                      "Zero"
+                    ]
+                  ],
+                  "caption": "Single force compared with a couple"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Moment = force × perpendicular distance; unit N m.",
-              "A larger force or a larger distance gives a larger moment.",
-              "Balance: clockwise moment = anticlockwise moment.",
-              "A couple: two equal, opposite, parallel forces; moment = F × d; it rotates without moving the object along a line."
+              "The turning effect of a force about an axis is called the moment of the force.",
+              "Moment = force × perpendicular distance from the axis to the line of action of the force. The unit is N m.",
+              "A larger force, or the same force applied farther from the axis, gives a larger moment.",
+              "Moments are clockwise or anticlockwise. An object does not rotate when the clockwise moments equal the anticlockwise moments.",
+              "A couple is two equal, opposite, parallel, coplanar forces with different lines of action. It rotates an object without moving it in a straight line.",
+              "Moment of a couple = one force × perpendicular distance between the lines of action."
+            ],
+            "key_formulae": [
+              "Moment = F × d",
+              "Balanced: F₁ × d₁ = F₂ × d₂",
+              "Moment of a couple = F × d"
             ],
             "essential_exam_points": [
-              "Always convert distances to metres and write N m."
+              "Change centimetres to metres before giving a moment in N m.",
+              "Always say whether a moment is clockwise or anticlockwise.",
+              "Measure distances from the pivot, not from the end of the rod.",
+              "For a couple, use one force only."
             ],
             "learning_checklist": [
-              "I can calculate a moment.",
-              "I can solve a balancing rod problem."
+              "I can define the moment of a force and give its unit.",
+              "I can describe Activities 1–3 and say what each shows.",
+              "I can solve balancing problems using clockwise = anticlockwise.",
+              "I can define a couple and calculate its moment.",
+              "I can explain spanners, pedals, wheelbarrows, taps and steering wheels using moments."
             ]
           }
         },
         "standard": {
           "introduction": {
             "what_you_will_learn": [
-              "the moment of a force and its dependence on force and perpendicular distance (Activities 1–3)",
-              "clockwise and anticlockwise moments and the condition for rotational equilibrium",
-              "the couple of forces and its moment",
-              "practical applications of moments and couples"
+              "The moment of a force as the measure of its turning effect, and how it is defined using perpendicular distance",
+              "The experimental evidence that the moment depends on both force and perpendicular distance",
+              "Sign conventions for clockwise and anticlockwise moments, resultant moment, and the condition for rotational equilibrium",
+              "The couple of forces: definition, zero resultant, moment, and applications",
+              "Multi-step moment problems, including moments about different points"
             ],
-            "why_it_matters": "Moments are used in levers, equilibrium (Chapter 12) and machines. Exam questions ask for calculations with balanced rods and couples.",
-            "after_this_chapter": "You can calculate resultant moments, solve equilibrium problems and explain applications."
+            "why_it_matters": "Translational motion is governed by the resultant force (Newton's laws). Rotational motion is governed by the resultant moment. Engineers use moments to design spanners, cranes, levers and steering systems. Exam questions often combine the balancing rule with the condition that forces balance, which leads into Chapter 12.",
+            "after_this_chapter": "After this chapter you will be able to analyse turning effects quantitatively, apply the principle of moments about any point, compute the moment of a couple, and explain everyday turning devices."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g10_c11_s_t00_b001",
-              "type": "text",
-              "text": "To move an object in a straight line, a force is needed. To **rotate** an object about an axis, a **moment** is needed. A moment is produced by applying a force at a distance from the axis of rotation."
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Axis of rotation",
+                  "simple_meaning": "The line about which a body rotates",
+                  "example": "Line through a door's hinges"
+                },
+                {
+                  "term": "Line of action",
+                  "simple_meaning": "The infinite line along which a force acts",
+                  "example": "Used to find perpendicular distance"
+                },
+                {
+                  "term": "Perpendicular distance",
+                  "simple_meaning": "Shortest distance from the axis to the line of action",
+                  "example": "Equals the lever length only when the force is at 90°"
+                },
+                {
+                  "term": "Coplanar forces",
+                  "simple_meaning": "Forces that lie in one plane",
+                  "example": "Forces drawn on one sheet of paper"
+                },
+                {
+                  "term": "Uniform rod",
+                  "simple_meaning": "A rod whose weight acts at its midpoint",
+                  "example": "A metre ruler"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g10_c11_s_t00_b002",
+              "type": "callout",
+              "callout_type": "remember_this",
+              "text": "Work in SI units: force in N and distance in m. Then moment is in N m. Convert cm to m first."
             }
           ],
           "topics": [
@@ -22398,31 +22994,21 @@
               "title": "Moment",
               "blocks": [
                 {
+                  "block_id": "sci_g10_c11_s_t01_b001",
+                  "type": "heading",
+                  "text": "From force to moment"
+                },
+                {
                   "block_id": "sci_g10_c11_s_t01_b002",
-                  "type": "experiment",
-                  "title": "Moment depends on perpendicular distance (Activity 1)",
-                  "aim": "To find how the force needed to open a door depends on its distance from the hinges.",
-                  "materials": [
-                    "door",
-                    "newton balance",
-                    "rubber sucker clamp"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Mark points A, B, C, D on the door at different distances from the hinges.",
-                    "At each point pull perpendicularly with the newton balance until the door just moves.",
-                    "Record the force and the perpendicular distance; calculate force × distance."
-                  ],
-                  "observations": "The force needed is smallest at the point farthest from the hinges.",
-                  "conclusion": "The turning effect depends on the perpendicular distance from the axis of rotation.",
-                  "image_ref": "img_g10_c11_door_moment_en"
+                  "type": "text",
+                  "text": "A resultant force changes linear motion. To change rotation about an axis, the force must act at a distance from that axis. The **turning effect** of a force is measured by its **moment**."
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b003",
                   "type": "definition",
-                  "term": "Moment of a force about an axis",
+                  "term": "Moment of a force",
                   "definition": "The product of the force and the perpendicular distance from the axis of rotation to the line of action of the force.",
-                  "simple_explanation": "Unit N m; a vector with a clockwise or anticlockwise sense."
+                  "simple_explanation": "Moment = F × d⊥."
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b004",
@@ -22431,132 +23017,276 @@
                   "expression": "M = F × d",
                   "symbols": [
                     {
-                      "symbol": "M",
-                      "meaning": "moment",
-                      "unit": "N m"
-                    },
-                    {
                       "symbol": "F",
-                      "meaning": "force",
+                      "meaning": "magnitude of the force",
                       "unit": "N"
                     },
                     {
                       "symbol": "d",
-                      "meaning": "perpendicular distance",
+                      "meaning": "perpendicular distance from the axis to the line of action",
                       "unit": "m"
+                    },
+                    {
+                      "symbol": "M",
+                      "meaning": "moment (turning effect)",
+                      "unit": "N m"
                     }
                   ],
                   "rearrangements": [
-                    "F = M/d",
-                    "d = M/F"
+                    "F = M ÷ d",
+                    "d = M ÷ F"
                   ]
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b005",
-                  "type": "experiment",
-                  "title": "Moment depends on the force (Activities 2 and 3)",
-                  "aim": "To show that the moment depends on the size of the force and on the perpendicular distance.",
-                  "materials": [
-                    "wooden stick with holes 15 cm apart",
-                    "screw nail and washers",
-                    "newton balance"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Clamp the stick at O with a screw and pull at D perpendicular to the stick until it just moves.",
-                    "Tighten the screw by half a turn, then a full turn, and measure the force each time.",
-                    "Keeping the force constant, tighten slightly and slide the balance outward until the stick just turns; measure the distance."
-                  ],
-                  "observations": "At fixed distance a larger force is needed as the stick is tightened; at fixed force a larger distance is needed.",
-                  "conclusion": "The moment depends on both the magnitude of the force and its perpendicular distance from the axis."
+                  "type": "image",
+                  "image_ref": "img_g10_c11_moment_definition_en",
+                  "caption": "d is measured at right angles to the line of action of F."
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b006",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_moment_definition_en",
-                  "caption": "Moment = F × d."
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "If a force acts along a line that passes **through** the axis, d = 0 and the moment is zero, however large the force. Pushing a door straight towards its hinges never opens it."
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b007",
-                  "type": "text",
-                  "text": "For a rod pivoted at O with F₁ at d₁ (clockwise) and F₂ at d₂ (anticlockwise): resultant moment = F₁d₁ − F₂d₂ (clockwise positive). If F₁d₁ = F₂d₂ the rod does not rotate: it is in equilibrium."
+                  "type": "heading",
+                  "text": "Experimental evidence"
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b008",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_balancing_moments_en",
-                  "caption": "x × 0.4 = 4 × 0.5."
+                  "type": "experiment",
+                  "title": "Activity 1: Force needed to open a door",
+                  "aim": "To relate the force needed to turn a door to the perpendicular distance from the hinge axis.",
+                  "materials": [
+                    "Door, Newton balance with sucker clamp, metre ruler"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Mark A, B, C, D at equal height, A nearest the hinges.",
+                    "At each point, pull perpendicular to the door and record the reading at which the door just begins to move. Measure the perpendicular distance from the hinge line.",
+                    "Tabulate force, distance and force × distance."
+                  ],
+                  "observations": "The force needed decreases from A to D.\nThe product force × distance is approximately constant.",
+                  "conclusion": "The turning effect required is fixed, and it equals force × perpendicular distance. Increasing d reduces the force needed.",
+                  "explanation": "",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c11_door_moment_en"
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b009",
-                  "type": "worked_example",
-                  "title": "Distance for balance",
-                  "level": "standard",
-                  "problem": "A uniform rod AB of length 0.8 m is balanced at its centre. A 2 N weight hangs at end A. Where must a 4 N weight hang on the other side to restore balance?",
-                  "given": [
-                    "2 N at 0.4 m",
-                    "4 N at distance x"
+                  "type": "experiment",
+                  "title": "Activities 2 and 3: Stick pivoted at O",
+                  "aim": "To show separately that the moment depends on the force (fixed d) and on the perpendicular distance (fixed F).",
+                  "materials": [
+                    "Strip of wood with holes O, A, B, C, D 15 cm apart, screw and rubber washers, Newton balance, wire or thread loops"
                   ],
-                  "required": "x",
+                  "safety": [],
                   "steps": [
-                    {
-                      "step": 1,
-                      "working": "Anticlockwise moment = 2 × 0.4 = 0.8 N m",
-                      "explanation": "End A is 0.4 m from the centre."
-                    },
-                    {
-                      "step": 2,
-                      "working": "4 × x = 0.8",
-                      "explanation": "Moments balance."
-                    },
-                    {
-                      "step": 3,
-                      "working": "x = 0.2 m",
-                      "explanation": "Solve."
-                    }
+                    "Activity 2: fix the stick at O. Pull at D (0.60 m) perpendicular to the stick and record the force that just starts rotation. Tighten the screw by half a turn and repeat, then by a full turn and repeat.",
+                    "Activity 3: loosen the screw again. Find the force F₁ needed near A. Tighten by a quarter turn, keep the force at F₁ and slide the loop outwards until rotation just begins. Record the distance. Repeat after another quarter turn."
                   ],
-                  "final_answer": "0.2 m from the centre on the side of B"
+                  "observations": "Activity 2 (d = 0.60 m): 2 N, 5 N, 9 N, so the moments are 1.2, 3.0 and 5.4 N m.\nActivity 3 (F = 1.5 N): 0.15 m, 0.32 m, 0.55 m, so the moments are 0.225, 0.48 and 0.825 N m.",
+                  "conclusion": "Tightening increases the moment required to start rotation. That moment can be supplied either by a larger force at the same distance or by the same force at a larger distance. So M depends on both F and d.",
+                  "explanation": "Friction at the washer provides an opposing moment. Rotation begins when the applied moment just exceeds it.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c11_stick_activity_en"
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b010",
-                  "type": "worked_example",
-                  "title": "Force needed for balance",
-                  "level": "standard",
-                  "problem": "A rod 1.2 m long is balanced at its centre. A 10 N weight hangs at end A. What force at 0.3 m from the centre on the other side restores balance?",
-                  "given": [
-                    "10 N at 0.6 m",
-                    "F at 0.3 m"
-                  ],
-                  "required": "F",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "10 × 0.6 = 6 N m",
-                      "explanation": "Moment of the 10 N weight."
-                    },
-                    {
-                      "step": 2,
-                      "working": "F × 0.3 = 6, so F = 20 N",
-                      "explanation": "Equal moments."
-                    }
-                  ],
-                  "final_answer": "20 N",
-                  "common_mistake": "Using the full length 1.2 m instead of 0.6 m from the centre."
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "In Activity 3, why must the balance always be held perpendicular to the stick?",
+                  "answer": "Only then is the distance measured along the stick equal to the perpendicular distance to the line of action. At any other angle the true perpendicular distance is smaller, and the calculated moments would be wrong.",
+                  "reveal": true
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b011",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "Draw the rod, mark the pivot and write the distance of each force **from the pivot**, not from the end."
+                  "type": "heading",
+                  "text": "Direction, resultant moment and equilibrium"
                 },
                 {
                   "block_id": "sci_g10_c11_s_t01_b012",
+                  "type": "image",
+                  "image_ref": "img_g10_c11_clockwise_anticlockwise_en",
+                  "caption": "F₁d₁ is clockwise and F₂d₂ is anticlockwise."
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b013",
+                  "type": "text",
+                  "text": "Taking clockwise as positive, the **resultant moment** about O is:\n**M = F₁d₁ − F₂d₂**"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b014",
+                  "type": "bullets",
+                  "items": [
+                    "M > 0: the rod starts to turn clockwise.",
+                    "M < 0: the rod starts to turn anticlockwise.",
+                    "M = 0, i.e. F₁d₁ = F₂d₂: no rotation (rotational equilibrium). This is the **principle of moments**."
+                  ],
+                  "title": "Consequences"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b015",
+                  "type": "worked_example",
+                  "title": "Example 1 (textbook)",
+                  "level": "intermediate",
+                  "problem": "A uniform 1 m rod AB is balanced at its centre. (i) Find the clockwise moment when 4 N is hung at B. (ii) What weight at C, 0.4 m from the centre on the other side, restores balance?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(i) M = 4 × 0.5 = 2 N m (clockwise)",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "(ii) x × 0.4 = 2 → x = 5 N",
+                      "explanation": "Principle of moments about the centre."
+                    }
+                  ],
+                  "final_answer": "(i) 2 N m (ii) 5 N",
+                  "image_ref": "img_g10_c11_balancing_moments_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b016",
+                  "type": "worked_example",
+                  "title": "Exercise 11.1 (1)",
+                  "level": "intermediate",
+                  "problem": "A uniform rod AB, 0.8 m long, is balanced at its centre. A 2 N weight hangs at one end. Where must a 4 N weight hang on the other side to restore balance?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "2 × 0.4 = 4 × x",
+                      "explanation": "The end is 0.4 m from the pivot."
+                    },
+                    {
+                      "step": 2,
+                      "working": "x = 0.8 ÷ 4 = 0.2 m",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "0.2 m from the centre"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b017",
+                  "type": "worked_example",
+                  "title": "Weight of the rod itself",
+                  "level": "exam",
+                  "problem": "A uniform plank 2.0 m long weighs 100 N. It rests on a pivot 0.5 m from end P. What vertical force at P will keep the plank horizontal?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "The weight acts at the midpoint, 1.0 m from P, so 1.0 − 0.5 = 0.5 m from the pivot on the long side",
+                      "explanation": "A uniform body's weight acts at its centre."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Moment of weight about the pivot = 100 × 0.5 = 50 N m",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "Force at P (0.5 m from the pivot, on the other side): F × 0.5 = 50 → F = 100 N",
+                      "explanation": "The force must act downwards at P."
+                    }
+                  ],
+                  "final_answer": "100 N downwards at P",
+                  "common_mistake": "Ignoring the weight of the plank. It is zero only for a \"light\" rod."
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b018",
+                  "type": "worked_example",
+                  "title": "Miscellaneous exercise 1",
+                  "level": "intermediate",
+                  "problem": "A rod AB, 1.2 m long, is balanced at its centre. A 10 N weight is hung at A. What force, 0.3 m from the centre on the other side, restores equilibrium?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "10 × 0.6 = F × 0.3",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "F = 20 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "20 N downwards"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b019",
+                  "type": "worked_example",
+                  "title": "Miscellaneous exercise 2",
+                  "level": "exam",
+                  "problem": "For the 8 m beam (10 N down 2 m from A, 20 N up at the centre B, 10 N down 2 m from C), find the sum of moments about A, B and C (clockwise positive).",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "About A: +10(2) − 20(4) + 10(6) = 20 − 80 + 60 = 0",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "About B: −10(2) + 0 + 10(2) = 0",
+                      "explanation": "The 20 N acts through B."
+                    },
+                    {
+                      "step": 3,
+                      "working": "About C: −10(6) + 20(4) − 10(2) = −60 + 80 − 20 = 0",
+                      "explanation": "Left of the point: down is anticlockwise, up is clockwise."
+                    }
+                  ],
+                  "final_answer": "Zero about all three points",
+                  "image_ref": "img_g10_c11_beam_moments_en"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b020",
                   "type": "callout",
-                  "callout_type": "think_about_it",
-                  "question": "Why is the handle of a spanner long?",
-                  "answer": "A long handle increases the perpendicular distance, so a smaller force gives the same moment.",
-                  "explanation": "M = F × d.",
-                  "reveal": true
+                  "callout_type": "exam_tip",
+                  "text": "When the resultant force is also zero (here 20 N up = 10 N + 10 N down), the sum of moments is the same about **every** point. If the moments are zero about one point, they are zero about all points. Choose the point that removes an unknown force (its moment there is zero), as with B above."
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b021",
+                  "type": "heading",
+                  "text": "Applications (Exercise 11.1 (2))"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t01_b022",
+                  "type": "table",
+                  "headers": [
+                    "Device",
+                    "Axis",
+                    "Analysis"
+                  ],
+                  "rows": [
+                    [
+                      "Spanner",
+                      "Centre of the nut",
+                      "M = F × handle length. A long handle gives the required moment with a smaller force."
+                    ],
+                    [
+                      "Bicycle pedal",
+                      "Chainwheel axle",
+                      "The moment of the foot's force = F × d⊥. d⊥ is greatest (equal to the crank length) when the crank is horizontal, and zero at top and bottom (\"dead centres\")."
+                    ],
+                    [
+                      "Wheelbarrow",
+                      "Wheel axle",
+                      "Effort × (axle to handles) = load × (axle to load). The load placed near the wheel makes the effort small."
+                    ]
+                  ],
+                  "caption": "Moments in tools"
                 }
               ]
             },
@@ -22566,143 +23296,208 @@
               "title": "The couple of forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c11_s_t02_b013",
+                  "block_id": "sci_g10_c11_s_t02_b001",
+                  "type": "heading",
+                  "text": "Rotating a free body"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t02_b002",
+                  "type": "text",
+                  "text": "A single force can rotate a body only if the body is pivoted. The pivot supplies a reaction force, and the applied force and the reaction together form a couple (Newton's third law). Two equal, opposite forces applied to a free body can rotate it directly."
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t02_b003",
                   "type": "definition",
                   "term": "Couple of forces",
-                  "definition": "Two coplanar forces of equal magnitude acting in opposite directions along two different (parallel) lines of action."
+                  "definition": "Two coplanar forces equal in magnitude and opposite in direction, acting along different parallel lines of action.",
+                  "simple_explanation": "Equal, opposite, parallel, not in line."
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b014",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_couple_en",
-                  "caption": "Moment of a couple = F × d."
-                },
-                {
-                  "block_id": "sci_g10_c11_s_t02_b015",
+                  "block_id": "sci_g10_c11_s_t02_b004",
                   "type": "formula",
-                  "name": "Moment of a couple",
+                  "name": "Moment (torque) of a couple",
                   "expression": "M = F × d",
                   "symbols": [
                     {
-                      "symbol": "M",
-                      "meaning": "moment of the couple",
-                      "unit": "N m"
-                    },
-                    {
                       "symbol": "F",
-                      "meaning": "magnitude of one force",
+                      "meaning": "magnitude of either force",
                       "unit": "N"
                     },
                     {
                       "symbol": "d",
-                      "meaning": "perpendicular distance between the lines of action",
+                      "meaning": "perpendicular distance between the two lines of action",
                       "unit": "m"
+                    },
+                    {
+                      "symbol": "M",
+                      "meaning": "moment of the couple",
+                      "unit": "N m"
                     }
                   ]
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b016",
-                  "type": "text",
-                  "text": "The resultant force of a couple is zero, so the object has **no linear displacement**, only rotation. A single force can rotate an object only if it is pivoted; the reaction at the pivot then forms a couple with the applied force (Newton's third law). A couple can rotate even a free object."
+                  "block_id": "sci_g10_c11_s_t02_b005",
+                  "type": "image",
+                  "image_ref": "img_g10_c11_couple_en",
+                  "caption": "Equal and opposite forces with separation d: zero resultant, non-zero moment."
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b017",
+                  "block_id": "sci_g10_c11_s_t02_b006",
                   "type": "experiment",
-                  "title": "Rotating a strip with one force and with a couple",
-                  "aim": "To compare the force needed to rotate a strip with one force and with two opposite forces.",
+                  "title": "Demonstration: one force versus a couple",
+                  "aim": "To compare the forces needed to rotate a centrally pivoted strip with one force and with a couple.",
                   "materials": [
-                    "wooden strip pivoted at its centre",
-                    "two newton balances"
+                    "Strip of wood screwed at its centre O to a table, two Newton balances"
                   ],
                   "safety": [],
                   "steps": [
-                    "Pull one end with one balance until the strip just turns; record F.",
-                    "Pull both ends in opposite directions with two balances until it just turns."
+                    "Pull at end A only, perpendicular to the strip, and record the force F at which rotation starts.",
+                    "Pull A and B simultaneously in opposite directions, perpendicular to the strip and in its plane. Record each reading."
                   ],
-                  "observations": "Each balance reads about F/2 when two opposite forces are used.",
-                  "conclusion": "A couple rotates the strip more easily."
+                  "observations": "Each balance reads about F/2.",
+                  "conclusion": "A couple produces the same turning effect with smaller individual forces.",
+                  "explanation": "For a strip of length L, one force at A gives a moment F × L/2. A couple of forces F′ gives F′ × L. Equal turning effect means F′ × L = F × L/2, so F′ = F/2.",
+                  "exam_tip": ""
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b018",
+                  "block_id": "sci_g10_c11_s_t02_b007",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "A couple has a **zero resultant force**, so it causes **no translation**. Its moment is the same about every point in its plane. This is why a couple can turn a free object about a point between the forces."
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t02_b008",
                   "type": "worked_example",
-                  "title": "Moment of a couple",
-                  "level": "basic",
-                  "problem": "Two 10 N forces act in opposite directions on a plank pivoted at O. One acts 0.4 m from O and the other 0.3 m from O on the opposite side. Find the moment of the couple.",
-                  "given": [
-                    "F = 10 N",
-                    "d = 0.4 + 0.3 = 0.7 m"
-                  ],
-                  "required": "moment of the couple",
+                  "title": "Moment of a couple (further knowledge)",
+                  "level": "intermediate",
+                  "problem": "A thin plank pivoted at O has 10 N acting downwards 0.4 m to one side of O and 10 N acting upwards 0.3 m on the other side. Find the moment of the couple.",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "d = distance between the lines of action = 0.7 m",
-                      "explanation": "Add the two distances."
+                      "working": "d = 0.4 + 0.3 = 0.7 m",
+                      "explanation": "Distance between the lines of action."
                     },
                     {
                       "step": 2,
                       "working": "M = 10 × 0.7 = 7 N m",
-                      "explanation": "M = F × d."
+                      "explanation": ""
                     }
                   ],
-                  "final_answer": "7 N m"
+                  "final_answer": "7 N m\nwhy: Check about O: 10 × 0.4 + 10 × 0.3 = 4 + 3 = 7 N m, both in the same sense, which agrees."
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b019",
-                  "type": "image",
-                  "image_ref": "img_g10_c11_turning_applications_en",
-                  "caption": "Applications."
+                  "block_id": "sci_g10_c11_s_t02_b009",
+                  "type": "worked_example",
+                  "title": "Steering wheel",
+                  "level": "exam",
+                  "problem": "A driver turns a steering wheel of diameter 0.40 m with both hands at opposite ends of a diameter, each applying 15 N tangentially. (a) Find the moment of the couple. (b) What single tangential force at the rim would give the same moment about the centre?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(a) M = F × d = 15 × 0.40 = 6.0 N m",
+                      "explanation": "d is the diameter: the distance between the two lines of action."
+                    },
+                    {
+                      "step": 2,
+                      "working": "(b) One force at the rim acts at radius 0.20 m: F × 0.20 = 6.0 → F = 30 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "(a) 6.0 N m (b) 30 N\nwhy: This is why a wheel is easier to turn with two hands: each hand needs only half the force."
                 },
                 {
-                  "block_id": "sci_g10_c11_s_t02_b020",
+                  "block_id": "sci_g10_c11_s_t02_b010",
                   "type": "table",
                   "headers": [
                     "Example",
-                    "Explanation"
+                    "Forces forming the couple"
                   ],
                   "rows": [
                     [
-                      "Spanner",
-                      "long handle gives a large moment with small force"
+                      "Tap",
+                      "Fingers on opposite sides of the tap head"
                     ],
                     [
-                      "Bicycle pedal",
-                      "force on the pedal turns the crank about the axle"
+                      "Screwdriver",
+                      "Fingers gripping opposite sides of the handle"
                     ],
                     [
-                      "Wheelbarrow",
-                      "load near the wheel needs a small lifting force at the handles"
+                      "Steering wheel",
+                      "Two hands on opposite sides of the rim"
                     ],
                     [
-                      "Tap, screwdriver, steering wheel",
-                      "turned by a couple"
+                      "Key in a lock",
+                      "Thumb and index finger"
                     ]
                   ],
-                  "caption": "Applications"
+                  "caption": "Applications of a couple (Exercise 11.2)"
+                },
+                {
+                  "block_id": "sci_g10_c11_s_t02_b011",
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Moment of a force",
+                    "Moment of a couple"
+                  ],
+                  "rows": [
+                    [
+                      "Forces",
+                      "One force (body must be pivoted)",
+                      "Two equal, opposite, parallel forces"
+                    ],
+                    [
+                      "Resultant force",
+                      "Non-zero",
+                      "Zero"
+                    ],
+                    [
+                      "Distance used",
+                      "Axis to the line of action",
+                      "Between the two lines of action"
+                    ],
+                    [
+                      "Depends on the chosen point?",
+                      "Yes",
+                      "No, the same about any point"
+                    ]
+                  ],
+                  "caption": "Moment of a force compared with moment of a couple"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Moment = F × perpendicular distance (N m); depends on both force and distance.",
-              "Resultant moment = clockwise − anticlockwise; equal moments give rotational equilibrium.",
-              "A couple is two equal, opposite, parallel coplanar forces; moment = F × distance between their lines of action.",
-              "A couple produces rotation without translation."
+              "The moment of a force = force × perpendicular distance from the axis to its line of action (N m).",
+              "Activities with a door and a pivoted stick show that the moment depends on both F and d.",
+              "Resultant moment = Σ clockwise − Σ anticlockwise. Rotational equilibrium needs this to be zero (principle of moments).",
+              "A couple is two equal, opposite, parallel, coplanar forces. Its resultant is zero, but its moment is F × d, so it causes rotation only."
             ],
             "key_formulae": [
-              "M = F × d ;; F₁d₁ = F₂d₂ for balance"
+              "M = F × d⊥",
+              "Equilibrium: Σ clockwise moments = Σ anticlockwise moments",
+              "Moment of a couple = F × (separation of the lines of action)"
             ],
             "essential_exam_points": [
-              "For a couple, d is the distance between the two lines of action."
+              "Include the weight of a uniform rod at its midpoint unless the rod is light.",
+              "Take moments about the point where an unknown force acts, so that it disappears from the equation.",
+              "State the direction (clockwise or anticlockwise) and the unit N m."
             ],
             "learning_checklist": [
-              "I can describe Activities 1–3.",
-              "I can calculate the moment of a couple."
+              "I can define the moment and the couple precisely.",
+              "I can explain the activities and quote their typical data.",
+              "I can solve balancing problems including the rod's own weight.",
+              "I can calculate the moment of a couple and explain why it causes no translation."
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g10_c12",
@@ -22740,25 +23535,63 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "what equilibrium means",
-              "the conditions for equilibrium under two forces",
-              "the conditions for equilibrium under three parallel forces",
-              "the conditions for equilibrium under three non-parallel forces and the centre of gravity"
+              "What it means for an object to be in equilibrium under several forces",
+              "The three conditions for equilibrium under two forces",
+              "The conditions for equilibrium under three parallel coplanar forces",
+              "The conditions for equilibrium under three non-parallel coplanar forces",
+              "How to find the centre of gravity of a flat card (lamina)",
+              "That objects can also be in equilibrium under more than three forces"
             ],
-            "why_it_matters": "A book on a table, a lamp hanging from the ceiling and a picture on a wall all stay still. Balanced forces keep them in equilibrium.",
-            "after_this_chapter": "You can state the conditions for equilibrium and find a missing force."
+            "why_it_matters": "A lamp hanging from the ceiling, a book on a table, a child on a swing and a picture on a wall all stay still even though forces act on them. Understanding why they stay still helps you design shelves, bridges, swings and hangers that do not move, fall or break. This chapter builds on Chapter 9 (resultant forces) and Chapter 11 (moments).",
+            "after_this_chapter": "After this chapter you will be able to state the conditions for equilibrium under two and three forces, explain everyday examples, describe the activities in the textbook, and find the centre of gravity of a lamina."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g10_c12_f_t00_b001",
-              "type": "text",
-              "text": "In a tug-of-war, when both teams pull equally the rope does not move. The forces balance: the rope is in **equilibrium**."
+              "type": "heading",
+              "text": "Ideas you need first"
             },
             {
               "block_id": "sci_g10_c12_f_t00_b002",
-              "type": "definition",
-              "term": "Equilibrium",
-              "definition": "The state of an object when the resultant of all the forces on it is zero, so it stays at rest (or keeps the same motion)."
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Resultant force",
+                  "simple_meaning": "The single force with the same effect as all the forces together",
+                  "example": "8 N and 6 N in the same direction give 14 N"
+                },
+                {
+                  "term": "Weight",
+                  "simple_meaning": "The pull of gravity on an object, acting downwards",
+                  "example": "A 2 kg bag weighs about 20 N"
+                },
+                {
+                  "term": "Tension",
+                  "simple_meaning": "The pull in a stretched string, rope or chain",
+                  "example": "The string holding a hanging lamp"
+                },
+                {
+                  "term": "Normal (perpendicular) reaction",
+                  "simple_meaning": "The push of a surface on an object, at right angles to the surface",
+                  "example": "A table pushing up on a book"
+                },
+                {
+                  "term": "Coplanar",
+                  "simple_meaning": "Lying in the same flat plane",
+                  "example": "Forces drawn on the same sheet of paper"
+                },
+                {
+                  "term": "Line of action",
+                  "simple_meaning": "The line along which a force acts",
+                  "example": "The line of a string"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g10_c12_f_t00_b003",
+              "type": "callout",
+              "callout_type": "remember_this",
+              "text": "From Chapter 9: two equal forces in opposite directions along the same line have a resultant of **zero**."
             }
           ],
           "topics": [
@@ -22768,21 +23601,86 @@
               "title": "Introduction to equilibrium of forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_f_t01_b003",
+                  "block_id": "sci_g10_c12_f_t01_b001",
+                  "type": "heading",
+                  "text": "When forces cancel"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b002",
                   "type": "text",
-                  "text": "An object hanging from a spring balance is pulled down by its **weight** and up by the spring. The two forces balance, so it stays still."
+                  "text": "In a **tug-of-war**, two teams pull a rope in opposite directions."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b003",
+                  "type": "bullets",
+                  "items": [
+                    "If one team pulls harder, the rope moves towards that team.",
+                    "If both teams pull with **equal** forces, the rope does not move. The forces cancel and their sum is zero."
+                  ]
                 },
                 {
                   "block_id": "sci_g10_c12_f_t01_b004",
-                  "type": "definition",
-                  "term": "Tension",
-                  "definition": "The pulling force exerted by a stretched string or rope."
+                  "type": "text",
+                  "text": "When the forces on an object cancel each other and the object stays at rest, we say the object is **in equilibrium** under those forces."
                 },
                 {
                   "block_id": "sci_g10_c12_f_t01_b005",
+                  "type": "definition",
+                  "term": "Equilibrium of forces",
+                  "definition": "An object is in equilibrium under a set of forces when the resultant of those forces is zero, so the object does not start to move.",
+                  "simple_explanation": "Equilibrium means the forces balance, so nothing changes."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b006",
+                  "type": "heading",
+                  "text": "Everyday examples"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b007",
+                  "type": "table",
+                  "headers": [
+                    "Situation",
+                    "Upward force",
+                    "Downward force"
+                  ],
+                  "rows": [
+                    [
+                      "Object hanging from a spring balance",
+                      "Pull of the spring",
+                      "Weight (gravity)"
+                    ],
+                    [
+                      "Sphere hanging on a string",
+                      "Tension in the string (T)",
+                      "Weight (W)"
+                    ],
+                    [
+                      "Book on a table",
+                      "Normal reaction of the table (R)",
+                      "Weight (W)"
+                    ]
+                  ],
+                  "caption": "Objects in equilibrium"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b008",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_two_force_equilibrium_en",
+                  "caption": "A book on a table and a sphere on a string: each is in equilibrium under two forces."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b009",
                   "type": "callout",
-                  "callout_type": "science_around_you",
-                  "text": "A ceiling fan that is switched off hangs still: the tension in its rod balances its weight."
+                  "callout_type": "think_about_it",
+                  "question": "A ceiling fan hangs from a rod and is switched off. Which two forces keep it in equilibrium?",
+                  "answer": "Its weight, acting downwards, and the upward pull (tension) of the rod that holds it.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t01_b010",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Objects can be in equilibrium under two, three or even more forces. In this chapter we study two forces and three forces in detail, and then look at an example with five forces."
                 }
               ]
             },
@@ -22792,34 +23690,136 @@
               "title": "Equilibrium of a body under two forces",
               "blocks": [
                 {
+                  "block_id": "sci_g10_c12_f_t02_b001",
+                  "type": "heading",
+                  "text": "Investigating two forces"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b002",
+                  "type": "experiment",
+                  "title": "Activity 1: A ring pulled by two spring balances",
+                  "aim": "To find the conditions under which a ring stays at rest when pulled by two forces.",
+                  "materials": [
+                    "A metal ring, two spring balances"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Place the ring flat on a table. Hook a spring balance to each side.",
+                    "Pull the two balances in opposite directions and keep the ring at rest.",
+                    "Change how hard you pull, but keep the ring at rest each time. Read both balances.",
+                    "Try to keep the ring at rest while the two balances are not in a straight line."
+                  ],
+                  "observations": "Whenever the ring is at rest, the two balances show the same reading.\nIt is impossible to keep the ring at rest when the two forces are not along the same line.",
+                  "conclusion": "For two forces to keep an object in equilibrium, they must be equal in size, opposite in direction and along the same line.",
+                  "explanation": "",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c12_two_balances_en"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b003",
+                  "type": "experiment",
+                  "title": "Activity 2: A block pulled from two sides",
+                  "aim": "To confirm the condition for equilibrium under two forces using a wooden block.",
+                  "materials": [
+                    "A cube-shaped block of wood, two Newton balances, two rings (hooks)"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Fix the two rings at the centres of two opposite faces of the block.",
+                    "Attach a Newton balance to each ring and pull in opposite directions with different forces.",
+                    "Watch whether the block moves, and compare the readings."
+                  ],
+                  "observations": "When the readings are different, the block moves towards the larger force.\nWhen the readings are equal, the block stays at rest.",
+                  "conclusion": "The block is in equilibrium only when the two opposite forces are equal, so that their resultant is zero.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b004",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Conditions for equilibrium under two forces**\n1. The two forces are **equal in size**.\n2. They act in **opposite directions**.\n3. They act along the **same line of action**."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b005",
+                  "type": "heading",
+                  "text": "Book on a table and object on a string"
+                },
+                {
                   "block_id": "sci_g10_c12_f_t02_b006",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_two_force_equilibrium_en",
-                  "caption": "Two forces in balance."
+                  "type": "text",
+                  "text": "A book lies on a table. Its weight W acts downwards, but it does not fall, because the table pushes up on it with a **normal (perpendicular) reaction** R. W and R are equal, opposite and along the same vertical line, so the book is in equilibrium."
                 },
                 {
                   "block_id": "sci_g10_c12_f_t02_b007",
-                  "type": "bullets",
-                  "items": [
-                    "equal in size",
-                    "opposite in direction",
-                    "along the same line of action"
-                  ],
-                  "title": "Two forces are in equilibrium when they are"
+                  "type": "text",
+                  "text": "An object hanging from a string is held by the **tension** T in the string. T acts upwards along the string and is equal to the weight W."
                 },
                 {
                   "block_id": "sci_g10_c12_f_t02_b008",
-                  "type": "text",
-                  "text": "A book on a table: the table's upward **reaction (R)** equals the book's **weight (W)**."
+                  "type": "worked_example",
+                  "title": "Hanging lamp",
+                  "level": "foundation",
+                  "problem": "A lamp of weight 15 N hangs at rest from a single cord. What is the tension in the cord?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Only two forces act: weight 15 N down and tension T up",
+                      "explanation": "Two-force equilibrium."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Equilibrium → T = W = 15 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "15 N, acting upwards along the cord"
                 },
                 {
                   "block_id": "sci_g10_c12_f_t02_b009",
+                  "type": "worked_example",
+                  "title": "Miscellaneous exercise 1",
+                  "level": "foundation",
+                  "problem": "(i) An object on a horizontal plane is pulled in one direction with a 20 N force. What force must be applied in the opposite direction to keep it at rest? (ii) What happens if 25 N is applied in the opposite direction instead?",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(i) For equilibrium the opposite force must be equal: 20 N, along the same line",
+                      "explanation": "Equal, opposite, same line."
+                    },
+                    {
+                      "step": 2,
+                      "working": "(ii) Resultant = 25 − 20 = 5 N in the direction of the 25 N force",
+                      "explanation": "Not equal → not in equilibrium."
+                    }
+                  ],
+                  "final_answer": "(i) 20 N in the opposite direction along the same line. (ii) The object is not in equilibrium. A resultant of 5 N acts in the direction of the 25 N force, so the object starts moving that way (ignoring friction)."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b010",
                   "type": "callout",
                   "callout_type": "quick_check",
-                  "question": "A 30 N box rests on a table. What is the reaction from the table?",
-                  "answer": "30 N upwards",
-                  "explanation": "R balances W.",
+                  "question": "Miscellaneous exercise 4: A box is on a table. Gravity pulls it down, so why does it not fall?",
+                  "answer": "The table exerts an upward normal reaction on the box, equal in size to its weight and along the same line. The two forces cancel, so the box is in equilibrium.",
                   "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b011",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercise 5: What happens to an object on a smooth horizontal table pulled in opposite directions by two unequal forces?",
+                  "answer": "The forces do not balance. The resultant equals their difference and acts towards the larger force, so the object moves (accelerates) in the direction of the larger force.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t02_b012",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "Two equal and opposite forces are **not** in equilibrium if they act along **different** lines. They then form a **couple** (Chapter 11), which turns the object."
                 }
               ]
             },
@@ -22829,31 +23829,118 @@
               "title": "Equilibrium of a body under three coplanar parallel forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_f_t03_b010",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_three_parallel_forces_en",
-                  "caption": "Two balances hold a ruler."
+                  "block_id": "sci_g10_c12_f_t03_b001",
+                  "type": "heading",
+                  "text": "Three parallel forces"
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t03_b011",
+                  "block_id": "sci_g10_c12_f_t03_b002",
                   "type": "text",
-                  "text": "A metre ruler hung from two spring balances is held by two upward forces F₁ and F₂ and pulled down by its weight W. In equilibrium **F₁ + F₂ = W**."
+                  "text": "Look at a bunch of bananas hung from a **light** horizontal rod, which is held by two strings. The rod, the two strings and the string holding the bananas are all in the same plane, and the three strings are parallel. Three parallel, coplanar forces act on the rod."
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t03_b012",
-                  "type": "bullets",
-                  "items": [
-                    "all three are in the same plane (coplanar)",
-                    "one force is opposite to the other two",
-                    "the sum of two equals the third"
+                  "block_id": "sci_g10_c12_f_t03_b003",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "A **light** rod is one whose weight is so small that we can ignore it. If the rod's weight were included, there would be four forces."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b004",
+                  "type": "text",
+                  "text": "A rod resting on two supports is another example. Its weight acts downwards, and the two supports push upwards with normal reactions. These three forces are parallel and coplanar."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b005",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_parallel_examples_en",
+                  "caption": "Three parallel coplanar forces: a rod on supports, a bunch hung from a light rod, and a child on a swing."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b006",
+                  "type": "experiment",
+                  "title": "Activity 3: Metre ruler hung from two spring balances",
+                  "aim": "To find the conditions for equilibrium under three parallel coplanar forces.",
+                  "materials": [
+                    "Two spring balances, a metre ruler, two rubber bands"
                   ],
-                  "title": "Three parallel forces are in equilibrium when"
+                  "safety": [],
+                  "steps": [
+                    "Weigh the metre ruler with one spring balance and note its weight W.",
+                    "Hang the ruler horizontally from the two spring balances using rubber bands, one near each end.",
+                    "When it is at rest, read the two balances (F₁ and F₂).",
+                    "Try pushing one end of the ruler sideways in the horizontal plane, at right angles to the ruler, and see whether it stays in equilibrium."
+                  ],
+                  "observations": "F₁ + F₂ equals the weight W of the ruler.\nThe ruler is in equilibrium only when the two balances and the ruler lie in the same vertical plane.",
+                  "conclusion": "Three parallel forces keep an object in equilibrium when they are coplanar, one force is opposite in direction to the other two, and the sum of the two forces equals the third force.",
+                  "explanation": "",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c12_three_parallel_forces_en"
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t03_b013",
+                  "block_id": "sci_g10_c12_f_t03_b007",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Conditions for equilibrium under three parallel forces**\n1. The three forces are **coplanar**.\n2. One force acts in the **opposite direction** to the other two.\n3. The resultant of any two forces is **equal in size and opposite in direction** to the third."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b008",
+                  "type": "worked_example",
+                  "title": "Child on a swing",
+                  "level": "foundation",
+                  "problem": "A child of weight 300 N sits in the middle of a swing. Both ropes are vertical. If the tension in one rope is 150 N, find the tension in the other.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Upward forces = downward force: F₁ + F₂ = W",
+                      "explanation": "Three parallel forces."
+                    },
+                    {
+                      "step": 2,
+                      "working": "150 + F₂ = 300",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "F₂ = 150 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "150 N\nwhy: The child is in the middle, so the two ropes share the weight equally."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b009",
+                  "type": "worked_example",
+                  "title": "Load off-centre on a light rod",
+                  "level": "intermediate",
+                  "problem": "A light rod 1.0 m long hangs horizontally from two vertical strings at its ends, P and Q. A 60 N load hangs 0.25 m from P. Find the tension in each string.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Take moments about P: T_Q × 1.0 = 60 × 0.25",
+                      "explanation": "Chapter 11: clockwise = anticlockwise. T_P has no moment about P."
+                    },
+                    {
+                      "step": 2,
+                      "working": "T_Q = 15 N",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "T_P + T_Q = 60 → T_P = 60 − 15 = 45 N",
+                      "explanation": "Upward forces = downward force."
+                    }
+                  ],
+                  "final_answer": "T_P = 45 N, T_Q = 15 N\nwhy: The string nearer the load carries more of the weight."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t03_b010",
                   "type": "callout",
                   "callout_type": "science_around_you",
-                  "text": "A child on a swing: the two ropes pull up and the child's weight pulls down. Tension 1 + tension 2 = weight."
+                  "text": "When two people carry a heavy box on a pole, the person nearer the box carries more of the weight. This is the same as the off-centre load example."
                 }
               ]
             },
@@ -22863,77 +23950,212 @@
               "title": "Equilibrium of a body under three forces that are not parallel",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_f_t04_b014",
+                  "block_id": "sci_g10_c12_f_t04_b001",
+                  "type": "heading",
+                  "text": "A picture on the wall"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b002",
+                  "type": "text",
+                  "text": "A framed picture hangs from a nail by two strings. The tensions F₁ and F₂ in the two strings pull up along the strings at an angle, and the weight W pulls straight down. The three forces are **coplanar**, but they are **not parallel**."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b003",
                   "type": "image",
                   "image_ref": "img_g10_c12_three_nonparallel_forces_en",
-                  "caption": "A picture held by two strings."
+                  "caption": "The two tensions and the weight of the picture: their lines of action meet at one point."
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t04_b015",
-                  "type": "bullets",
-                  "items": [
-                    "they are in the same plane",
-                    "their lines of action meet at one point",
-                    "the resultant of any two is equal and opposite to the third"
-                  ],
-                  "title": "Three non-parallel forces are in equilibrium when"
+                  "block_id": "sci_g10_c12_f_t04_b004",
+                  "type": "heading",
+                  "text": "Centre of gravity"
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t04_b016",
+                  "block_id": "sci_g10_c12_f_t04_b005",
                   "type": "definition",
                   "term": "Centre of gravity",
-                  "definition": "The point where the whole weight of an object can be taken to act."
+                  "definition": "The point through which the whole weight of an object may be considered to act.",
+                  "simple_explanation": "The single \"balance point\" where all of the object's weight seems to act."
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t04_b017",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_centre_of_gravity_en",
-                  "caption": "Finding the centre of gravity of a card."
+                  "block_id": "sci_g10_c12_f_t04_b006",
+                  "type": "experiment",
+                  "title": "Activity 4 (part 1): Finding the centre of gravity of a lamina",
+                  "aim": "To find the centre of gravity of a thin flat sheet (lamina).",
+                  "materials": [
+                    "A thin rectangular lamina (thin metal sheet or cardboard), string, a pin or nail, a pencil"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Make small holes near three different points on the edge of the lamina.",
+                    "Hang the lamina freely from the first hole. Let it come to rest.",
+                    "Mark the vertical line through the hole, along the hanging string (a plumb line), on the lamina.",
+                    "Repeat by hanging it from the second and third holes."
+                  ],
+                  "observations": "The three lines cross at one point.",
+                  "conclusion": "The point where the lines cross is the centre of gravity. The weight of the lamina acts along a vertical line through this point.",
+                  "explanation": "When the lamina hangs at rest, its centre of gravity is always directly below the point of suspension. Each line therefore passes through the centre of gravity, so all the lines meet there.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c12_centre_of_gravity_en"
                 },
                 {
-                  "block_id": "sci_g10_c12_f_t04_b018",
+                  "block_id": "sci_g10_c12_f_t04_b007",
+                  "type": "experiment",
+                  "title": "Activity 4 (part 2): Three non-parallel forces",
+                  "aim": "To find the conditions for equilibrium under three non-parallel forces.",
+                  "materials": [
+                    "The lamina from part 1, two strings, a sheet of paper fixed on a board behind the lamina"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Hang the lamina by two strings, like the framed picture, so that it rests in a vertical plane.",
+                    "On the paper behind it, mark the lines of the two strings and the vertical line through the centre of gravity.",
+                    "Extend the three lines and see where they meet.",
+                    "Twist the lamina to move one string out of the plane and observe what happens."
+                  ],
+                  "observations": "The three lines lie in one plane and pass through one common point.\nWhen the plane is changed, the lamina settles again only after the forces have readjusted to lie in one plane.",
+                  "conclusion": "For three non-parallel forces to be in equilibrium they must be coplanar, their lines of action must meet at a single point, and the resultant of any two must be equal and opposite to the third.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b008",
                   "type": "callout",
-                  "callout_type": "try_it_yourself",
-                  "question": "Cut an odd-shaped piece of cardboard. Hang it from a pin at a corner with a thread and weight (plumb line). Draw along the thread. Repeat from two other corners.",
-                  "answer": "The three lines meet at one point, the centre of gravity.",
-                  "explanation": "The weight always acts vertically through the centre of gravity.",
+                  "callout_type": "remember_this",
+                  "text": "**Conditions for equilibrium under three non-parallel forces**\n1. The forces are **coplanar**.\n2. Their lines of action **meet at one point**.\n3. The resultant of any two forces is **equal in size and opposite in direction** to the third."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b009",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercise 3: A ring is held by three spring balances A, B and C. If the resultant of the forces from B and C is known, what must be done to keep the ring at rest?",
+                  "answer": "Pull with balance A with a force equal in size to the resultant of B and C, in the opposite direction, along the same line, so that all three forces lie in one plane and meet at the ring.",
                   "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b010",
+                  "type": "heading",
+                  "text": "More than three forces"
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b011",
+                  "type": "text",
+                  "text": "Objects can be in equilibrium under more than three forces. A plank hung by four strings at its corners has five forces on it: four tensions upwards and its weight downwards. It stays at rest because the four tensions together balance its weight."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b012",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_five_forces_en",
+                  "caption": "Four tensions balance the weight of the plank: equilibrium under five forces."
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b013",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercise 2: Several people push a car whose engine has stopped. How should each person push?",
+                  "answer": "Everyone should push in the same direction, the direction in which the car should move, along (parallel to) its line of motion. Then all the forces add to give the largest possible resultant.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_f_t04_b014",
+                  "type": "table",
+                  "headers": [
+                    "Number of forces",
+                    "Conditions for equilibrium"
+                  ],
+                  "rows": [
+                    [
+                      "Two",
+                      "Equal size, opposite directions, same line of action"
+                    ],
+                    [
+                      "Three parallel",
+                      "Coplanar; one opposite to the other two; sum of two = third"
+                    ],
+                    [
+                      "Three non-parallel",
+                      "Coplanar; lines of action meet at one point; resultant of any two equal and opposite to the third"
+                    ]
+                  ],
+                  "caption": "Summary of the conditions"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Equilibrium: resultant force is zero.",
-              "Two forces: equal, opposite, on the same line.",
-              "Three parallel forces: coplanar and the sum of two equals the third (opposite).",
-              "Three non-parallel forces: coplanar, lines of action meet at one point."
+              "An object is in equilibrium when the resultant of the forces on it is zero and it stays at rest.",
+              "Two forces are in equilibrium when they are equal, opposite and along the same line.",
+              "Three parallel forces are in equilibrium when they are coplanar, one opposes the other two, and the sum of the two equals the third.",
+              "Three non-parallel forces are in equilibrium when they are coplanar, meet at one point, and any two have a resultant equal and opposite to the third.",
+              "The centre of gravity is the point through which the whole weight of an object acts. For a lamina, find it with plumb lines.",
+              "Equilibrium is also possible under more than three forces."
+            ],
+            "key_formulae": [
+              "Two forces: F₁ = F₂ (opposite, same line)",
+              "Three parallel forces: F₁ + F₂ = W"
             ],
             "essential_exam_points": [
-              "Name the forces: weight (W), reaction (R), tension (T)."
+              "Always state all the conditions for equilibrium, not just \"the forces are equal\".",
+              "Name the forces correctly: weight, tension, normal reaction.",
+              "For hanging rods, use moments (Chapter 11) to find how the load is shared."
             ],
             "learning_checklist": [
-              "I can state the conditions for two-force equilibrium.",
-              "I can find the centre of gravity of a lamina."
+              "I can state the conditions for equilibrium under two forces and under three forces.",
+              "I can describe Activities 1–4 and their conclusions.",
+              "I can find the centre of gravity of a lamina.",
+              "I can solve simple problems on tensions and reactions."
             ]
           }
         },
         "standard": {
           "introduction": {
             "what_you_will_learn": [
-              "equilibrium as zero resultant force",
-              "conditions for equilibrium under two forces (Activities 1–2)",
-              "conditions for equilibrium under three coplanar parallel forces (Activity 3)",
-              "conditions for three non-parallel coplanar forces, the centre of gravity (Activity 4) and systems with more forces"
+              "Equilibrium as the state of zero resultant force (and, for extended bodies, zero resultant moment)",
+              "The conditions for equilibrium under two forces, three parallel coplanar forces and three non-parallel coplanar forces",
+              "Centre of gravity and how to locate it for a lamina",
+              "Quantitative problems combining force balance and moments"
             ],
-            "why_it_matters": "Equilibrium combines resultant forces (Chapter 9) and moments (Chapter 11). Questions often ask for the missing force in a balanced system.",
-            "after_this_chapter": "You can apply all equilibrium conditions to everyday systems and solve for unknown forces."
+            "why_it_matters": "Structural design, from bookshelves to suspension bridges, is the science of keeping bodies in equilibrium. The conditions in this chapter combine Chapter 9 (resultants) and Chapter 11 (moments): a body stays at rest only if the forces neither move it nor turn it.",
+            "after_this_chapter": "After this chapter you will be able to state and justify the equilibrium conditions, apply them to tensions, reactions and loads, and explain the textbook activities."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g10_c12_s_t00_b001",
-              "type": "text",
-              "text": "When forces of equal size act in opposite directions on an object, their resultant is zero and the object stays at rest. The object is then said to be in equilibrium under those forces."
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Equilibrium",
+                  "simple_meaning": "State in which the resultant force on a body is zero (and it does not start rotating)",
+                  "example": "A book at rest on a table"
+                },
+                {
+                  "term": "Tension",
+                  "simple_meaning": "Force exerted by a taut string along its length",
+                  "example": "Rope of a swing"
+                },
+                {
+                  "term": "Normal reaction",
+                  "simple_meaning": "Force from a surface perpendicular to it",
+                  "example": "Floor pushing up on your feet"
+                },
+                {
+                  "term": "Coplanar",
+                  "simple_meaning": "In a single plane",
+                  "example": "All forces on a hanging picture"
+                },
+                {
+                  "term": "Concurrent",
+                  "simple_meaning": "Lines of action passing through one point",
+                  "example": "Strings and weight of a hanging frame"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g10_c12_s_t00_b002",
+              "type": "callout",
+              "callout_type": "remember_this",
+              "text": "From Chapter 11: a body that does not rotate has Σ clockwise moments = Σ anticlockwise moments about any point."
             }
           ],
           "topics": [
@@ -22943,21 +24165,58 @@
               "title": "Introduction to equilibrium of forces",
               "blocks": [
                 {
+                  "block_id": "sci_g10_c12_s_t01_b001",
+                  "type": "heading",
+                  "text": "Meaning of equilibrium"
+                },
+                {
                   "block_id": "sci_g10_c12_s_t01_b002",
-                  "type": "definition",
-                  "term": "Equilibrium of forces",
-                  "definition": "The condition in which the resultant of all forces acting on a body is zero."
+                  "type": "text",
+                  "text": "In a tug-of-war with equal pulls, or for a mass hanging from a spring balance, the forces have a zero resultant and the body remains at rest. Such a body is **in equilibrium** under those forces."
                 },
                 {
                   "block_id": "sci_g10_c12_s_t01_b003",
-                  "type": "text",
-                  "text": "Examples: an object hanging from a spring balance (spring force up, weight down); a sphere on a string (tension T up, weight W down)."
+                  "type": "definition",
+                  "term": "Equilibrium of forces",
+                  "definition": "A body is in equilibrium under a system of forces when their resultant is zero and the forces produce no net turning effect, so the body remains at rest.",
+                  "simple_explanation": "Forces cancel and moments cancel."
                 },
                 {
                   "block_id": "sci_g10_c12_s_t01_b004",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_two_force_equilibrium_en",
+                  "caption": "Weight balanced by a normal reaction (book) and by a tension (sphere)."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t01_b005",
+                  "type": "table",
+                  "headers": [
+                    "Body",
+                    "Forces"
+                  ],
+                  "rows": [
+                    [
+                      "Mass on a spring balance",
+                      "Weight ↓, spring force ↑"
+                    ],
+                    [
+                      "Sphere on a string",
+                      "Weight ↓, tension ↑"
+                    ],
+                    [
+                      "Book on a table",
+                      "Weight ↓, normal reaction ↑"
+                    ]
+                  ],
+                  "caption": "Common equilibrium situations"
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t01_b006",
                   "type": "callout",
-                  "callout_type": "did_you_know",
-                  "text": "A plank hung by four strings at its corners is in equilibrium under **five** forces: four tensions and its weight."
+                  "callout_type": "think_about_it",
+                  "question": "A parachutist falls at a constant velocity. Is the parachutist in equilibrium?",
+                  "answer": "Yes, in the sense used here: the resultant force is zero (air resistance equals weight). By Newton's first law, a body with zero resultant force either stays at rest or moves with constant velocity. This chapter deals with bodies at rest.",
+                  "reveal": true
                 }
               ]
             },
@@ -22967,92 +24226,60 @@
               "title": "Equilibrium of a body under two forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_s_t02_b005",
+                  "block_id": "sci_g10_c12_s_t02_b001",
                   "type": "experiment",
-                  "title": "Two forces on a ring (Activity 1)",
-                  "aim": "To find the conditions for a body to be in equilibrium under two forces.",
+                  "title": "Activities 1 and 2: Ring and block pulled by two balances",
+                  "aim": "To establish the conditions for equilibrium under two forces.",
                   "materials": [
-                    "a ring",
-                    "two spring balances"
+                    "A ring, a cubic wooden block with rings at the centres of opposite faces, two spring (Newton) balances"
                   ],
                   "safety": [],
                   "steps": [
-                    "Place the ring on a table and pull it with two balances in opposite directions.",
-                    "Vary the forces while keeping the ring at rest; record both readings each time.",
-                    "Try to keep the ring at rest with the two forces not on the same line."
+                    "Pull the ring (on a table) with two balances in opposite directions with various forces, keeping it at rest, and record the readings.",
+                    "Try to hold the ring at rest with the balances not in one line.",
+                    "Pull the block from opposite faces with equal and with unequal forces."
                   ],
-                  "observations": "At rest, the two readings are always equal; equilibrium is impossible if the forces are not on the same line.",
-                  "conclusion": "Two forces in equilibrium are equal, opposite and collinear."
+                  "observations": "At rest, the two readings are always equal.\nEquilibrium is impossible if the two forces are not collinear.\nWith unequal forces, the block moves towards the larger force.",
+                  "conclusion": "Two forces are in equilibrium only when they are equal in magnitude, opposite in direction and act along the same line.",
+                  "explanation": "If they are equal and opposite but not collinear, they form a couple. The resultant force is zero, but the resultant moment is not, so the body rotates.",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c12_two_balances_en"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t02_b006",
-                  "type": "experiment",
-                  "title": "Two forces on a block (Activity 2)",
-                  "aim": "To confirm the two-force condition.",
-                  "materials": [
-                    "wooden cube",
-                    "two rings fixed at the centres of opposite faces",
-                    "two newton balances"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Pull the block from both sides with different forces."
-                  ],
-                  "observations": "The block moves when the forces differ; it stays still only when they are equal.",
-                  "conclusion": "Equilibrium requires a zero resultant."
+                  "block_id": "sci_g10_c12_s_t02_b002",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "Two-force equilibrium: **equal magnitude, opposite direction, same line of action.**"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t02_b007",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_two_force_equilibrium_en",
-                  "caption": "R = W and T = W."
-                },
-                {
-                  "block_id": "sci_g10_c12_s_t02_b008",
-                  "type": "table",
-                  "headers": [
-                    "Condition",
-                    "Meaning"
-                  ],
-                  "rows": [
-                    [
-                      "equal magnitude",
-                      "F₁ = F₂"
-                    ],
-                    [
-                      "opposite directions",
-                      "one up, one down (or left/right)"
-                    ],
-                    [
-                      "same line of action",
-                      "collinear"
-                    ]
-                  ],
-                  "caption": "Conditions for two-force equilibrium"
-                },
-                {
-                  "block_id": "sci_g10_c12_s_t02_b009",
+                  "block_id": "sci_g10_c12_s_t02_b003",
                   "type": "worked_example",
-                  "title": "Missing force",
-                  "level": "basic",
-                  "problem": "An object on a horizontal plane is pulled with 20 N. What force in the opposite direction keeps it in equilibrium? What happens if 25 N is applied instead?",
-                  "given": [
-                    "20 N one way"
-                  ],
-                  "required": "balancing force; effect of 25 N",
+                  "title": "Miscellaneous exercise 1",
+                  "level": "intermediate",
+                  "problem": "(i) A 20 N force pulls an object on a horizontal plane. What opposite force keeps it at rest? (ii) What happens if 25 N is applied in the opposite direction?",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "Balancing force = 20 N opposite",
-                      "explanation": "Equal and opposite."
+                      "working": "(i) 20 N, collinear and opposite",
+                      "explanation": ""
                     },
                     {
                       "step": 2,
-                      "working": "With 25 N, resultant = 25 − 20 = 5 N towards the 25 N force",
-                      "explanation": "Unequal forces."
+                      "working": "(ii) Resultant = 5 N towards the 25 N force",
+                      "explanation": "F = ma: it accelerates."
                     }
                   ],
-                  "final_answer": "20 N; with 25 N the object accelerates in the direction of the 25 N force (resultant 5 N)"
+                  "final_answer": "(i) 20 N (ii) A 5 N resultant acts in the direction of the 25 N force, so the object accelerates that way (assuming negligible friction)."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t02_b004",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercises 4 and 5: (4) Why does a box on a table not fall? (5) Describe the motion of an object on a horizontal table pulled by two unequal opposite forces.",
+                  "answer": "(4) The table's normal reaction equals the box's weight and acts along the same vertical line in the opposite direction, so the resultant is zero. (5) The resultant equals the difference of the forces and acts towards the larger one. The object accelerates in that direction; on a rough table, friction reduces this resultant.",
+                  "reveal": true
                 }
               ]
             },
@@ -23062,70 +24289,94 @@
               "title": "Equilibrium of a body under three coplanar parallel forces",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_s_t03_b010",
-                  "type": "text",
-                  "text": "A light rod holding a bunch of bananas, and a rod resting on two supports, are each in equilibrium under **three parallel, coplanar** forces."
+                  "block_id": "sci_g10_c12_s_t03_b001",
+                  "type": "heading",
+                  "text": "Examples"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t03_b011",
+                  "block_id": "sci_g10_c12_s_t03_b002",
+                  "type": "text",
+                  "text": "A bunch of bananas hung from a light rod held by two strings, a rod resting on two supports, and a child on a swing are all in equilibrium under three parallel, coplanar forces."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t03_b003",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_parallel_examples_en",
+                  "caption": "In each case the two upward forces add up to the downward weight."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t03_b004",
                   "type": "experiment",
-                  "title": "Metre ruler on two spring balances (Activity 3)",
-                  "aim": "To find the conditions for equilibrium under three parallel forces.",
+                  "title": "Activity 3: Metre ruler on two spring balances",
+                  "aim": "To determine the conditions for equilibrium under three parallel coplanar forces.",
                   "materials": [
-                    "metre ruler",
-                    "two spring balances",
-                    "two rubber bands"
+                    "Two spring balances, a metre ruler, two rubber bands"
                   ],
                   "safety": [],
                   "steps": [
-                    "Weigh the metre ruler.",
-                    "Hang it horizontally from two balances using rubber bands; read both balances.",
-                    "Try pushing one end sideways (out of the plane) and see if it stays in equilibrium."
+                    "Weigh the ruler (W). Suspend it horizontally from the two balances and read F₁ and F₂.",
+                    "Push one end horizontally, perpendicular to the ruler, and test whether equilibrium is still possible."
                   ],
-                  "observations": "Sum of the two balance readings = weight of the ruler; equilibrium needs all forces in one plane.",
-                  "conclusion": "F₁ + F₂ = W, and the forces must be coplanar."
+                  "observations": "F₁ + F₂ = W.\nEquilibrium is maintained only when the ruler and both balances lie in one vertical plane.",
+                  "conclusion": "For three parallel forces: they must be coplanar, one must be opposite to the other two, and the resultant of any two must be equal and opposite to the third.",
+                  "explanation": "",
+                  "exam_tip": "",
+                  "image_ref": "img_g10_c12_three_parallel_forces_en"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t03_b012",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_three_parallel_forces_en",
-                  "caption": "F₁ + F₂ = W."
+                  "block_id": "sci_g10_c12_s_t03_b005",
+                  "type": "callout",
+                  "callout_type": "exam_tip",
+                  "text": "For a body under parallel forces, \"F₁ + F₂ = W\" only ensures there is no translation. To find **how** the weight is shared, also use the principle of moments. Two unknown tensions need two equations."
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t03_b013",
-                  "type": "bullets",
-                  "items": [
-                    "all three forces are coplanar",
-                    "one force acts opposite to the other two",
-                    "the resultant of two forces is equal and opposite to the third"
-                  ],
-                  "title": "Conditions for three parallel forces"
-                },
-                {
-                  "block_id": "sci_g10_c12_s_t03_b014",
+                  "block_id": "sci_g10_c12_s_t03_b006",
                   "type": "worked_example",
-                  "title": "Swing",
-                  "level": "basic",
-                  "problem": "A child of weight 400 N sits on a swing. One rope pulls up with 220 N. Find the tension in the other rope.",
-                  "given": [
-                    "W = 400 N",
-                    "F₁ = 220 N"
-                  ],
-                  "required": "F₂",
+                  "title": "Rod on two supports",
+                  "level": "exam",
+                  "problem": "A uniform beam 4.0 m long weighs 200 N. It rests horizontally on supports at its ends, A and B. A 600 N load is placed 1.0 m from A. Find the reactions R_A and R_B.",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "F₁ + F₂ = W, so F₂ = 400 − 220 = 180 N",
-                      "explanation": "Upward forces balance the weight."
+                      "working": "Moments about A: R_B × 4.0 = 600 × 1.0 + 200 × 2.0",
+                      "explanation": "The beam's weight acts at its midpoint, 2.0 m from A."
+                    },
+                    {
+                      "step": 2,
+                      "working": "4R_B = 600 + 400 = 1000 → R_B = 250 N",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "Vertical balance: R_A + R_B = 600 + 200 → R_A = 800 − 250 = 550 N",
+                      "explanation": ""
                     }
                   ],
-                  "final_answer": "180 N"
+                  "final_answer": "R_A = 550 N, R_B = 250 N\nwhy: Check with moments about B: R_A × 4 = 600 × 3 + 200 × 2 = 1800 + 400 = 2200, so R_A = 550 N, which agrees."
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t03_b015",
-                  "type": "callout",
-                  "callout_type": "common_mistake",
-                  "text": "Forgetting the weight of a rod. Only a \"light\" rod's weight can be ignored."
+                  "block_id": "sci_g10_c12_s_t03_b007",
+                  "type": "worked_example",
+                  "title": "Off-centre load on a light rod",
+                  "level": "intermediate",
+                  "problem": "A light rod PQ, 1.0 m long, hangs horizontally from vertical strings at P and Q. A 60 N load hangs 0.25 m from P. Find both tensions.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Moments about P: T_Q × 1.0 = 60 × 0.25 → T_Q = 15 N",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 2,
+                      "working": "T_P = 60 − 15 = 45 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "T_P = 45 N, T_Q = 15 N"
                 }
               ]
             },
@@ -23135,73 +24386,167 @@
               "title": "Equilibrium of a body under three forces that are not parallel",
               "blocks": [
                 {
-                  "block_id": "sci_g10_c12_s_t04_b016",
-                  "type": "image",
-                  "image_ref": "img_g10_c12_three_nonparallel_forces_en",
-                  "caption": "Picture frame."
+                  "block_id": "sci_g10_c12_s_t04_b001",
+                  "type": "heading",
+                  "text": "Picture frame"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t04_b017",
+                  "block_id": "sci_g10_c12_s_t04_b002",
+                  "type": "text",
+                  "text": "A framed picture hangs from two strings. The two tensions act along the strings, at an angle, and the weight acts vertically through the centre of gravity. These three forces are coplanar but not parallel."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b003",
                   "type": "definition",
                   "term": "Centre of gravity",
-                  "definition": "The point at which the whole weight of a body may be considered to act."
+                  "definition": "The point through which the entire weight of a body may be considered to act.",
+                  "simple_explanation": "The point where the whole weight seems to act."
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t04_b018",
+                  "block_id": "sci_g10_c12_s_t04_b004",
                   "type": "experiment",
-                  "title": "Centre of gravity and three non-parallel forces (Activity 4)",
-                  "aim": "To find the centre of gravity of a lamina and the conditions for three non-parallel forces in equilibrium.",
+                  "title": "Activity 4: Centre of gravity and three concurrent forces",
+                  "aim": "To locate the centre of gravity of a lamina, and to find the conditions for equilibrium under three non-parallel forces.",
                   "materials": [
-                    "thin rectangular lamina (cardboard or metal sheet)",
-                    "string",
-                    "sheet of paper behind"
+                    "A thin rectangular lamina, string, a pin, a sheet of paper on a board"
                   ],
                   "safety": [],
                   "steps": [
-                    "Hang the lamina from three points in turn and mark the vertical line along the string each time.",
-                    "Hang it with two strings like a picture frame; mark the lines of the strings and the vertical line through the centre of gravity.",
-                    "Change the plane of one force and observe."
+                    "Suspend the lamina freely from three different points in turn. Each time, mark the vertical line through the point of suspension. The intersection is the centre of gravity (G).",
+                    "Hang the lamina by two strings, like a picture, in a vertical plane. On the paper behind it, mark the lines of the two strings and the vertical through G.",
+                    "Rotate the lamina to change the plane of one force and observe."
                   ],
-                  "observations": "The three plumb lines cross at one point. The two string lines and the vertical line through the centre of gravity meet at a common point.",
-                  "conclusion": "For three non-parallel forces in equilibrium: coplanar, lines of action meet at one point, and the resultant of any two is equal and opposite to the third.",
+                  "observations": "The three plumb lines intersect at a single point (G).\nThe two string lines and the vertical through G are coplanar and meet at one point.\nWhen the plane of one force is changed, equilibrium returns only when all three forces are coplanar again.",
+                  "conclusion": "Three non-parallel forces in equilibrium are coplanar and concurrent, and the resultant of any two is equal and opposite to the third.",
+                  "explanation": "If the three lines of action did not meet at one point, the third force would have a moment about the intersection of the other two. The resultant moment would not be zero, and the body would rotate.",
+                  "exam_tip": "",
                   "image_ref": "img_g10_c12_centre_of_gravity_en"
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t04_b019",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "Three non-parallel forces in equilibrium are **concurrent**: their lines of action pass through one point."
+                  "block_id": "sci_g10_c12_s_t04_b005",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_three_nonparallel_forces_en",
+                  "caption": "The tensions and the weight are concurrent; the resultant of F₁ and F₂ is equal and opposite to W."
                 },
                 {
-                  "block_id": "sci_g10_c12_s_t04_b020",
+                  "block_id": "sci_g10_c12_s_t04_b006",
+                  "type": "worked_example",
+                  "title": "Symmetrical picture frame",
+                  "level": "exam",
+                  "problem": "A 20 N picture hangs from two strings, each making 45° with the vertical, so the strings are at 90° to each other. Find the tension in each string.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "By symmetry the tensions are equal (T). The resultant of the two tensions must be 20 N vertically upwards",
+                      "explanation": "The resultant of two forces is equal and opposite to the third."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Two equal perpendicular forces T have a resultant √(T² + T²) = T√2",
+                      "explanation": "Pythagoras on the force diagram (a square's diagonal)."
+                    },
+                    {
+                      "step": 3,
+                      "working": "T√2 = 20 → T = 20 ÷ 1.414 ≈ 14.1 N",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "About 14 N in each string\nwhy: Each tension is less than the weight here, but as the strings become more horizontal the tensions grow very large. This is why a picture wire pulled almost straight can snap."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b007",
                   "type": "callout",
-                  "callout_type": "think_about_it",
-                  "question": "Why does a box on a table not fall although gravity acts on it?",
-                  "answer": "The table exerts an equal and opposite reaction force.",
-                  "explanation": "Weight and reaction are in equilibrium.",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercise 3: Three balances A, B and C pull a ring. If the resultant of B and C is known, what must be done to bring the ring to rest?",
+                  "answer": "Apply with A a force equal in magnitude to the resultant of B and C, opposite in direction and along the same line, through the ring and in the same plane.",
                   "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b008",
+                  "type": "heading",
+                  "text": "More than three forces"
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b009",
+                  "type": "text",
+                  "text": "A plank hung by four corner strings is in equilibrium under five forces: the four tensions balance the weight, and their moments about any axis cancel."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b010",
+                  "type": "image",
+                  "image_ref": "img_g10_c12_five_forces_en",
+                  "caption": "Equilibrium under five forces."
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b011",
+                  "type": "callout",
+                  "callout_type": "quick_check",
+                  "question": "Miscellaneous exercise 2: How should several people push a stalled car?",
+                  "answer": "All in the direction the car is to move, with their forces parallel to its line of motion, so that the forces add to give the maximum resultant.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g10_c12_s_t04_b012",
+                  "type": "table",
+                  "headers": [
+                    "System",
+                    "Coplanar?",
+                    "Geometry",
+                    "Magnitude condition"
+                  ],
+                  "rows": [
+                    [
+                      "Two forces",
+                      "Yes (collinear)",
+                      "Same line",
+                      "F₁ = F₂, opposite"
+                    ],
+                    [
+                      "Three parallel",
+                      "Yes",
+                      "Parallel lines",
+                      "Sum of two like forces = the opposite force; moments balance"
+                    ],
+                    [
+                      "Three non-parallel",
+                      "Yes",
+                      "Concurrent (meet at one point)",
+                      "Resultant of any two equal and opposite to the third"
+                    ]
+                  ],
+                  "caption": "Equilibrium conditions compared"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Equilibrium: resultant force = 0.",
+              "Equilibrium: zero resultant force and no net turning effect, so the body stays at rest.",
               "Two forces: equal, opposite, collinear.",
-              "Three parallel forces: coplanar, one opposite the others, resultant of two = third (F₁ + F₂ = W).",
-              "Three non-parallel forces: coplanar, concurrent, resultant of two equal and opposite to the third.",
-              "Centre of gravity: point where the whole weight acts; found by plumb lines."
+              "Three parallel forces: coplanar, one opposite to the other two, the sum of two equals the third, and moments balance.",
+              "Three non-parallel forces: coplanar, concurrent, and the resultant of any two is equal and opposite to the third.",
+              "The centre of gravity of a lamina is found from the intersection of plumb lines."
+            ],
+            "key_formulae": [
+              "Parallel forces: F₁ + F₂ = W and Σ clockwise moments = Σ anticlockwise moments",
+              "Resultant of two perpendicular forces = √(F₁² + F₂²)"
             ],
             "essential_exam_points": [
-              "State all three conditions, not just \"equal and opposite\"."
+              "Use two equations (forces and moments) for two unknown supports.",
+              "For concurrent forces, explain why non-concurrent forces would rotate the body.",
+              "Draw a clear force diagram naming each force before calculating."
             ],
             "learning_checklist": [
-              "I can describe Activities 1–4.",
-              "I can solve for an unknown force in equilibrium."
+              "I can state all the equilibrium conditions with reasons.",
+              "I can solve beam and tension problems.",
+              "I can locate a centre of gravity experimentally."
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g10_c13",

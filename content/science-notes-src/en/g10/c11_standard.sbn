@@ -1,0 +1,200 @@
+@intro
+learn: The moment of a force as the measure of its turning effect, and how it is defined using perpendicular distance
+learn: The experimental evidence that the moment depends on both force and perpendicular distance
+learn: Sign conventions for clockwise and anticlockwise moments, resultant moment, and the condition for rotational equilibrium
+learn: The couple of forces: definition, zero resultant, moment, and applications
+learn: Multi-step moment problems, including moments about different points
+why: Translational motion is governed by the resultant force (Newton's laws). Rotational motion is governed by the resultant moment. Engineers use moments to design spanners, cranes, levers and steering systems. Exam questions often combine the balancing rule with the condition that forces balance, which leads into Chapter 12.
+after: After this chapter you will be able to analyse turning effects quantitatively, apply the principle of moments about any point, compute the moment of a couple, and explain everyday turning devices.
+
+@before
+::vocab
+Axis of rotation | The line about which a body rotates | Line through a door's hinges
+Line of action | The infinite line along which a force acts | Used to find perpendicular distance
+Perpendicular distance | Shortest distance from the axis to the line of action | Equals the lever length only when the force is at 90°
+Coplanar forces | Forces that lie in one plane | Forces drawn on one sheet of paper
+Uniform rod | A rod whose weight acts at its midpoint | A metre ruler
+
+::callout remember_this
+Work in SI units: force in N and distance in m. Then moment is in N m. Convert cm to m first.
+
+@topic 1 Moment
+::h From force to moment
+
+A resultant force changes linear motion. To change rotation about an axis, the force must act at a distance from that axis. The **turning effect** of a force is measured by its **moment**.
+
+::def Moment of a force
+The product of the force and the perpendicular distance from the axis of rotation to the line of action of the force.
+simple: Moment = F × d⊥.
+
+::formula Moment of a force
+expr: M = F × d
+sym: F | magnitude of the force | N
+sym: d | perpendicular distance from the axis to the line of action | m
+sym: M | moment (turning effect) | N m
+rearr: F = M ÷ d
+rearr: d = M ÷ F
+
+::img img_g10_c11_moment_definition_en | d is measured at right angles to the line of action of F.
+
+::callout common_mistake
+If a force acts along a line that passes **through** the axis, d = 0 and the moment is zero, however large the force. Pushing a door straight towards its hinges never opens it.
+
+::h Experimental evidence
+
+::exp Activity 1: Force needed to open a door
+aim: To relate the force needed to turn a door to the perpendicular distance from the hinge axis.
+need: Door, Newton balance with sucker clamp, metre ruler
+step: Mark A, B, C, D at equal height, A nearest the hinges.
+step: At each point, pull perpendicular to the door and record the reading at which the door just begins to move. Measure the perpendicular distance from the hinge line.
+step: Tabulate force, distance and force × distance.
+obs: The force needed decreases from A to D.
+obs: The product force × distance is approximately constant.
+concl: The turning effect required is fixed, and it equals force × perpendicular distance. Increasing d reduces the force needed.
+img: img_g10_c11_door_moment_en
+
+::exp Activities 2 and 3: Stick pivoted at O
+aim: To show separately that the moment depends on the force (fixed d) and on the perpendicular distance (fixed F).
+need: Strip of wood with holes O, A, B, C, D 15 cm apart, screw and rubber washers, Newton balance, wire or thread loops
+step: Activity 2: fix the stick at O. Pull at D (0.60 m) perpendicular to the stick and record the force that just starts rotation. Tighten the screw by half a turn and repeat, then by a full turn and repeat.
+step: Activity 3: loosen the screw again. Find the force F₁ needed near A. Tighten by a quarter turn, keep the force at F₁ and slide the loop outwards until rotation just begins. Record the distance. Repeat after another quarter turn.
+obs: Activity 2 (d = 0.60 m): 2 N, 5 N, 9 N, so the moments are 1.2, 3.0 and 5.4 N m.
+obs: Activity 3 (F = 1.5 N): 0.15 m, 0.32 m, 0.55 m, so the moments are 0.225, 0.48 and 0.825 N m.
+concl: Tightening increases the moment required to start rotation. That moment can be supplied either by a larger force at the same distance or by the same force at a larger distance. So M depends on both F and d.
+why: Friction at the washer provides an opposing moment. Rotation begins when the applied moment just exceeds it.
+img: img_g10_c11_stick_activity_en
+
+::callout think_about_it
+q: In Activity 3, why must the balance always be held perpendicular to the stick?
+a: Only then is the distance measured along the stick equal to the perpendicular distance to the line of action. At any other angle the true perpendicular distance is smaller, and the calculated moments would be wrong.
+
+::h Direction, resultant moment and equilibrium
+
+::img img_g10_c11_clockwise_anticlockwise_en | F₁d₁ is clockwise and F₂d₂ is anticlockwise.
+
+Taking clockwise as positive, the **resultant moment** about O is:
+**M = F₁d₁ − F₂d₂**
+
+::bullets Consequences
+- M > 0: the rod starts to turn clockwise.
+- M < 0: the rod starts to turn anticlockwise.
+- M = 0, i.e. F₁d₁ = F₂d₂: no rotation (rotational equilibrium). This is the **principle of moments**.
+
+::example Example 1 (textbook) | intermediate
+problem: A uniform 1 m rod AB is balanced at its centre. (i) Find the clockwise moment when 4 N is hung at B. (ii) What weight at C, 0.4 m from the centre on the other side, restores balance?
+step: (i) M = 4 × 0.5 = 2 N m (clockwise) ||
+step: (ii) x × 0.4 = 2 → x = 5 N || Principle of moments about the centre.
+answer: (i) 2 N m (ii) 5 N
+img: img_g10_c11_balancing_moments_en
+
+::example Exercise 11.1 (1) | intermediate
+problem: A uniform rod AB, 0.8 m long, is balanced at its centre. A 2 N weight hangs at one end. Where must a 4 N weight hang on the other side to restore balance?
+step: 2 × 0.4 = 4 × x || The end is 0.4 m from the pivot.
+step: x = 0.8 ÷ 4 = 0.2 m ||
+answer: 0.2 m from the centre
+
+::example Weight of the rod itself | exam
+problem: A uniform plank 2.0 m long weighs 100 N. It rests on a pivot 0.5 m from end P. What vertical force at P will keep the plank horizontal?
+step: The weight acts at the midpoint, 1.0 m from P, so 1.0 − 0.5 = 0.5 m from the pivot on the long side || A uniform body's weight acts at its centre.
+step: Moment of weight about the pivot = 100 × 0.5 = 50 N m ||
+step: Force at P (0.5 m from the pivot, on the other side): F × 0.5 = 50 → F = 100 N || The force must act downwards at P.
+answer: 100 N downwards at P
+mistake: Ignoring the weight of the plank. It is zero only for a "light" rod.
+
+::example Miscellaneous exercise 1 | intermediate
+problem: A rod AB, 1.2 m long, is balanced at its centre. A 10 N weight is hung at A. What force, 0.3 m from the centre on the other side, restores equilibrium?
+step: 10 × 0.6 = F × 0.3 ||
+step: F = 20 N ||
+answer: 20 N downwards
+
+::example Miscellaneous exercise 2 | exam
+problem: For the 8 m beam (10 N down 2 m from A, 20 N up at the centre B, 10 N down 2 m from C), find the sum of moments about A, B and C (clockwise positive).
+step: About A: +10(2) − 20(4) + 10(6) = 20 − 80 + 60 = 0 ||
+step: About B: −10(2) + 0 + 10(2) = 0 || The 20 N acts through B.
+step: About C: −10(6) + 20(4) − 10(2) = −60 + 80 − 20 = 0 || Left of the point: down is anticlockwise, up is clockwise.
+answer: Zero about all three points
+img: img_g10_c11_beam_moments_en
+
+::callout exam_tip
+When the resultant force is also zero (here 20 N up = 10 N + 10 N down), the sum of moments is the same about **every** point. If the moments are zero about one point, they are zero about all points. Choose the point that removes an unknown force (its moment there is zero), as with B above.
+
+::h Applications (Exercise 11.1 (2))
+
+::table Moments in tools
+Device | Axis | Analysis
+Spanner | Centre of the nut | M = F × handle length. A long handle gives the required moment with a smaller force.
+Bicycle pedal | Chainwheel axle | The moment of the foot's force = F × d⊥. d⊥ is greatest (equal to the crank length) when the crank is horizontal, and zero at top and bottom ("dead centres").
+Wheelbarrow | Wheel axle | Effort × (axle to handles) = load × (axle to load). The load placed near the wheel makes the effort small.
+
+@topic 2 The couple of forces
+::h Rotating a free body
+
+A single force can rotate a body only if the body is pivoted. The pivot supplies a reaction force, and the applied force and the reaction together form a couple (Newton's third law). Two equal, opposite forces applied to a free body can rotate it directly.
+
+::def Couple of forces
+Two coplanar forces equal in magnitude and opposite in direction, acting along different parallel lines of action.
+simple: Equal, opposite, parallel, not in line.
+
+::formula Moment (torque) of a couple
+expr: M = F × d
+sym: F | magnitude of either force | N
+sym: d | perpendicular distance between the two lines of action | m
+sym: M | moment of the couple | N m
+
+::img img_g10_c11_couple_en | Equal and opposite forces with separation d: zero resultant, non-zero moment.
+
+::exp Demonstration: one force versus a couple
+aim: To compare the forces needed to rotate a centrally pivoted strip with one force and with a couple.
+need: Strip of wood screwed at its centre O to a table, two Newton balances
+step: Pull at end A only, perpendicular to the strip, and record the force F at which rotation starts.
+step: Pull A and B simultaneously in opposite directions, perpendicular to the strip and in its plane. Record each reading.
+obs: Each balance reads about F/2.
+concl: A couple produces the same turning effect with smaller individual forces.
+why: For a strip of length L, one force at A gives a moment F × L/2. A couple of forces F′ gives F′ × L. Equal turning effect means F′ × L = F × L/2, so F′ = F/2.
+
+::callout remember_this
+A couple has a **zero resultant force**, so it causes **no translation**. Its moment is the same about every point in its plane. This is why a couple can turn a free object about a point between the forces.
+
+::example Moment of a couple (further knowledge) | intermediate
+problem: A thin plank pivoted at O has 10 N acting downwards 0.4 m to one side of O and 10 N acting upwards 0.3 m on the other side. Find the moment of the couple.
+step: d = 0.4 + 0.3 = 0.7 m || Distance between the lines of action.
+step: M = 10 × 0.7 = 7 N m ||
+answer: 7 N m
+why: Check about O: 10 × 0.4 + 10 × 0.3 = 4 + 3 = 7 N m, both in the same sense, which agrees.
+
+::example Steering wheel | exam
+problem: A driver turns a steering wheel of diameter 0.40 m with both hands at opposite ends of a diameter, each applying 15 N tangentially. (a) Find the moment of the couple. (b) What single tangential force at the rim would give the same moment about the centre?
+step: (a) M = F × d = 15 × 0.40 = 6.0 N m || d is the diameter: the distance between the two lines of action.
+step: (b) One force at the rim acts at radius 0.20 m: F × 0.20 = 6.0 → F = 30 N ||
+answer: (a) 6.0 N m (b) 30 N
+why: This is why a wheel is easier to turn with two hands: each hand needs only half the force.
+
+::table Applications of a couple (Exercise 11.2)
+Example | Forces forming the couple
+Tap | Fingers on opposite sides of the tap head
+Screwdriver | Fingers gripping opposite sides of the handle
+Steering wheel | Two hands on opposite sides of the rim
+Key in a lock | Thumb and index finger
+
+::table Moment of a force compared with moment of a couple
+Feature | Moment of a force | Moment of a couple
+Forces | One force (body must be pivoted) | Two equal, opposite, parallel forces
+Resultant force | Non-zero | Zero
+Distance used | Axis to the line of action | Between the two lines of action
+Depends on the chosen point? | Yes | No, the same about any point
+
+@summary
+sum: The moment of a force = force × perpendicular distance from the axis to its line of action (N m).
+sum: Activities with a door and a pivoted stick show that the moment depends on both F and d.
+sum: Resultant moment = Σ clockwise − Σ anticlockwise. Rotational equilibrium needs this to be zero (principle of moments).
+sum: A couple is two equal, opposite, parallel, coplanar forces. Its resultant is zero, but its moment is F × d, so it causes rotation only.
+formula: M = F × d⊥
+formula: Equilibrium: Σ clockwise moments = Σ anticlockwise moments
+formula: Moment of a couple = F × (separation of the lines of action)
+exam: Include the weight of a uniform rod at its midpoint unless the rod is light.
+exam: Take moments about the point where an unknown force acts, so that it disappears from the equation.
+exam: State the direction (clockwise or anticlockwise) and the unit N m.
+check: I can define the moment and the couple precisely.
+check: I can explain the activities and quote their typical data.
+check: I can solve balancing problems including the rod's own weight.
+check: I can calculate the moment of a couple and explain why it causes no translation.
