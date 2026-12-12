@@ -300,6 +300,11 @@ def parse_file(path):
         if cur_kind in ("table", "vocab", "bullets") and not ln.strip() and cur_lines:
             flush()  # a blank line ends a list-like block
             continue
+        if cur_kind not in ("text", "table", "vocab", "bullets") and ln.strip() and cur_lines and not cur_lines[-1].strip():
+            # blank line inside a field block: a following line that is not a field key starts a new paragraph
+            if not (re.match(r"^([a-z]+):", ln) and re.match(r"^([a-z]+):", ln).group(1) in FIELD_KEYS.get(cur_kind, ())):
+                flush()
+                cur_line_no = no
         if cur_kind == "text" and not cur_lines:
             cur_line_no = no
         cur_lines.append(ln)

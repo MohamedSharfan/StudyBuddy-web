@@ -1,0 +1,135 @@
+@intro
+learn: The meaning of resultant (net) force
+learn: Resultants of collinear forces in the same and opposite directions
+learn: Resultants of parallel forces and the experimental verification
+learn: The qualitative direction of the resultant of two inclined forces
+why: The resultant force is the F in F = ma. Every mechanics problem begins by combining the forces on a body into one net force. Questions ask for magnitude and direction, missing forces, and explanations of the verifying activities.
+after: You should be able to find resultants and unknown forces with correct directions, and to explain the activities using equilibrium arguments.
+
+@before
+::h Recall
+
+::bullets
+- Force is a vector measured in newtons; its line of action is the line along which it acts.
+- A body stays at rest (or moves uniformly) when the net force on it is zero (Newton's first law).
+
+@topic 1 The resultant of several forces
+::h Definition
+
+One person cannot push a stalled car; two cannot either; three pushing in the same direction can. Their forces combine into a single larger force.
+
+::def Resultant force
+The single force that produces the same effect as all the forces acting on a body together.
+
+::table Force combinations studied
+Type | Lines of action | Example
+Collinear | Same line | Pulling a fishing net; tug-of-war
+Parallel | Parallel, different lines | Two people pushing a car at different points
+Inclined | At an angle | Two tow ropes at an angle
+
+The maximum resultant is obtained when all forces act in the same direction; forces in different directions partly cancel, so effort is not used productively.
+
+@topic 2 Resultant of two collinear forces
+::h Same direction
+
+::exp Activity 1
+aim: To find the resultant of two collinear forces in the same direction.
+need: Trolley, three Newton balances, two pulleys, ring, string
+step: Attach two strings to a ring on the trolley, pass them over pulleys and attach balances B and C; fix the other end of the trolley to a wall through balance A.
+step: Apply various forces with B and C and record all three readings.
+obs: Reading of A = reading of B + reading of C.
+concl: The resultant of two collinear forces in the same direction is their sum, in the same direction.
+why: The trolley is in equilibrium, so A balances the resultant of B and C.
+img: img_g10_c09_trolley_balances_en
+
+::img img_g10_c09_resultant_same_direction_en | 8 N + 6 N = 14 N.
+
+::h Opposite directions
+
+In a tug-of-war, the rope moves in the direction of the larger force; the resultant is the difference between the forces.
+
+::exp Activity 2
+aim: To find the resultant of two collinear forces in opposite directions.
+need: Trolley, two Newton balances, two smooth pulleys, string
+step: Attach balances A and B via pulleys to opposite ends of the trolley.
+step: Apply 4 N and 4 N; then 4 N (A) and 6 N (B); then 6 N and 6 N.
+obs: No motion; motion towards B; no motion.
+concl: Resultant = difference of the forces, towards the larger; equal opposite forces give zero resultant (equilibrium).
+why: For 4 N and 6 N, R = 6 − 4 = 2 N towards B.
+
+::img img_g10_c09_resultant_opposite_en | 5 N and 2 N in opposite directions give 3 N.
+
+::callout exam_tip
+Adopt a sign convention: take one direction as positive and add algebraically. The sign of the answer gives the direction.
+
+::example Collinear problems (Examples and Exercises 9.1, 9.2) | intermediate
+problem: (a) 8 N and 6 N same direction. (b) 200 N and 100 N; 40 N and 20 N same direction. (c) A 5 N push and a 7 N pull in the same direction. (d) 5 N and 2 N opposite. (e) 15 N and 11 N opposite. (f) 10 N West plus unknown X East gives 5 N West; find X.
+step: (a) 14 N; (b) 300 N, 60 N; (c) 12 N ||
+step: (d) +5 − 2 = +3 N (towards the 5 N); (e) 4 N towards the 15 N ||
+step: (f) Taking West as positive: 10 − X = 5, so X = 5 N (East) ||
+answer: 14 N; 300 N; 60 N; 12 N; 3 N; 4 N; X = 5 N East
+
+::example Combining several collinear forces | exam
+problem: A box is pushed East by 12 N and 9 N, and pulled West by 15 N and 4 N. Find the resultant. What additional force would put the box in equilibrium?
+step: East (+): 12 + 9 = 21 N; West (−): 15 + 4 = 19 N ||
+step: R = 21 − 19 = +2 N, i.e. 2 N East ||
+step: For equilibrium, add 2 N towards the West || The new resultant is zero.
+answer: 2 N East; an additional 2 N West gives equilibrium
+
+@topic 3 Resultant of two parallel forces
+::h Parallel forces in the same direction
+
+Two people push a car at different points with 150 N and 200 N in the same direction. The forces are parallel but not collinear; the resultant is still their sum, 350 N.
+
+::img img_g10_c09_parallel_forces_en | Parallel forces of 150 N and 200 N; resultant 350 N.
+
+::exp Activity 3
+aim: To verify that the resultant of two parallel forces in the same direction equals their sum.
+need: Strip of wood with holes X, Z, Y (Z between X and Y), three Newton balances
+step: Attach A at X and B at Y pulling one way, and C at Z pulling the opposite way, with all strings perpendicular to the strip.
+step: Adjust until the strip is at rest and record the readings.
+obs: Reading of C = reading of A + reading of B.
+concl: The resultant of two parallel forces in the same direction is their sum.
+why: The strip is at rest, so C balances the resultant of A and B. If the strip were also to have no turning, C must act at a point between X and Y (at the midpoint if A = B), an idea developed in Chapters 11 and 12.
+img: img_g10_c09_parallel_strip_en
+
+::example Parallel forces | intermediate
+problem: (a) Two parallel strings pull a trolley with 8 N and 16 N. Find the resultant. (b) The resultant of two parallel pulls is 20 N; one is 12 N. Find the other. (c) Two bulls pull a plough with 100 N and 80 N. Find the resultant.
+step: (a) 8 + 16 = 24 N ||
+step: (b) 20 − 12 = 8 N ||
+step: (c) 100 + 80 = 180 N ||
+answer: 24 N; 8 N; 180 N
+
+@topic 4 Resultant of two inclined forces
+::h Inclined forces
+
+When forces P and Q act along inclined lines of action, the body moves in neither direction P nor Q but in a direction between them. The resultant is smaller than P + Q (some of each force is "used up" against the other's sideways effect), and it lies closer to the larger force.
+
+::img img_g10_c09_inclined_forces_en | The resultant of inclined forces lies between them.
+
+::callout think_about_it
+q: Two forces of 3 N and 4 N act on a point at right angles. Without calculating exactly, state (a) whether the resultant is more or less than 7 N, (b) which force the resultant is closer to.
+a: (a) Less than 7 N (in fact it is 5 N, which you can find by scale drawing). (b) Closer to the 4 N force.
+why: Only collinear forces in the same direction give a resultant equal to their sum; inclined forces partly work against each other.
+
+::example Miscellaneous exercises | exam
+problem: (1) 10 N and 6 N (i) same direction (ii) opposite. (2) Parallel 6 N and 4 N: resultant, and the force that makes the resultant zero. (4) A Newton balance reads 80 N; an extra 500 g mass is hung (g = 10 m s⁻²). (5) 20 N East and 15 N West.
+step: (1) 16 N; 4 N towards the 10 N force ||
+step: (2) 10 N; an equal 10 N force in the opposite direction (placed so that the body does not turn) ||
+step: (4) Extra weight = 0.5 × 10 = 5 N; reading = 80 + 5 = 85 N ||
+step: (5) 5 N East; the trolley moves East ||
+answer: 16 N, 4 N; 10 N, 10 N opposite; 85 N; 5 N East
+
+@summary
+sum: The resultant is the single force equivalent to all the forces acting on a body.
+sum: Collinear forces in the same direction: R = sum; opposite directions: R = difference, towards the larger force.
+sum: Parallel forces in the same direction: R = sum.
+sum: Inclined forces: R acts between the forces and is less than their sum.
+sum: Activities 1–3 use equilibrium: the balance holding the body at rest measures the resultant of the others.
+formula: R = F₁ + F₂ (same direction)
+formula: R = F₁ − F₂ (opposite directions)
+exam: Give magnitude, unit and direction for every resultant.
+exam: Convert masses to weights (W = mg) before combining with forces in newtons.
+check: I can calculate resultants and unknown forces for collinear and parallel forces.
+check: I can explain Activities 1–3 using equilibrium.
+check: I can describe the resultant of inclined forces qualitatively.

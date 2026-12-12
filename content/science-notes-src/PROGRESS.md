@@ -12,3 +12,5 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 6 | Structure and functions of the plant and animal cell | done | done |
 | 10 | 7 | Quantification of elements and compounds | done | done |
 | 10 | 8 | Characteristics of organisms | done | done |
+| 10 | 9 | Resultant of forces | done | done |
+| 10 | 10 | Chemical bonds | done | done |
