@@ -26722,7 +26722,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 13,
+      "chapter_count": 14,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -44402,6 +44402,999 @@
               "learning_checklist": [
                 "Can I explain why the commutator is needed?",
                 "Can I explain why a transformer does not work with a battery?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c14",
+          "chapter_number": 14,
+          "display_order": 14,
+          "chapter_name": "Hydrocarbons and their derivatives",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c14_t01",
+              "topic_number": "14.1",
+              "display_order": 1,
+              "title": "Hydrocarbons"
+            },
+            {
+              "topic_id": "sci_g11_c14_t02",
+              "topic_number": "14.2",
+              "display_order": 2,
+              "title": "Derivatives of ethene"
+            },
+            {
+              "topic_id": "sci_g11_c14_t03",
+              "topic_number": "14.3",
+              "display_order": 3,
+              "title": "Polymers"
+            }
+          ],
+          "grade": 11,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "What organic compounds and hydrocarbons are",
+                "How to show that candle wax contains carbon and hydrogen",
+                "Alkanes: the general formula CnH2n+2, names and structures of the first five",
+                "Alkenes and ethene; why alkenes are more reactive",
+                "The ethene derivatives chloroethene and tetrafluoroethene",
+                "Polymers, monomers and repeating units; polythene, PVC and Teflon",
+                "Natural and artificial polymers; linear, branched and cross-linked polymers; vulcanised rubber",
+                "Advantages and problems of plastics"
+              ],
+              "why_it_matters": "Fuels such as LP gas, petrol and kerosene, and plastics such as polythene bags and PVC pipes, are all made of carbon compounds. Knowing their chemistry helps us use them safely and manage plastic waste.",
+              "after_this_chapter": "You will be able to write formulae and draw structures of alkanes and ethene derivatives, write combustion equations, show how a polymer forms and discuss plastic use."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c14_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas you need first"
+              },
+              {
+                "block_id": "sci_g11_c14_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Covalent bond",
+                    "simple_meaning": "A shared pair of electrons between two atoms; drawn as a line, —",
+                    "example": "C—H"
+                  },
+                  {
+                    "term": "Valency",
+                    "simple_meaning": "Number of bonds an atom usually forms",
+                    "example": "C = 4, H = 1, Cl = 1, F = 1, O = 2"
+                  },
+                  {
+                    "term": "Molecular formula",
+                    "simple_meaning": "Shows the number of each kind of atom in a molecule",
+                    "example": "C₂H₆"
+                  },
+                  {
+                    "term": "Structural formula",
+                    "simple_meaning": "Shows how the atoms are joined",
+                    "example": "H₃C—CH₃ drawn with all bonds"
+                  },
+                  {
+                    "term": "Combustion",
+                    "simple_meaning": "Burning in oxygen",
+                    "example": "Fuel + O₂ → CO₂ + H₂O"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g11_c14_f_t00_b003",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "Every carbon atom in a structure must have **4 bonds**; every hydrogen exactly **1**. A double bond (=) counts as 2."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c14_t01",
+                "display_order": 1,
+                "title": "Hydrocarbons",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b001",
+                    "type": "heading",
+                    "text": "Organic compounds"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b002",
+                    "type": "text",
+                    "text": "Plastics, food, tyres, clothes, paints, cosmetics and agro-chemicals all contain **carbon**. Carbon forms a huge number of compounds, so its chemistry (**organic chemistry**) is studied separately."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b003",
+                    "type": "definition",
+                    "term": "Organic compound",
+                    "definition": "A compound containing carbon (usually with hydrogen; sometimes also O, N, halogens, P, S).",
+                    "simple_explanation": "A carbon compound, like those in living things."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b004",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "CO₂, CO, carbonates (Na₂CO₃) and hydrogencarbonates (NaHCO₃) contain carbon but are **not** counted as organic compounds."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b005",
+                    "type": "definition",
+                    "term": "Hydrocarbon",
+                    "definition": "An organic compound made of carbon and hydrogen only.",
+                    "simple_explanation": "Carbon + hydrogen, nothing else."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_fuels_en",
+                    "caption": "Common fuels and the elements in them (Table 14.1)."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b007",
+                    "type": "text",
+                    "text": "Wax, petrol, methane, LP gas, kerosene and diesel contain only C and H, so they are hydrocarbons. Firewood also contains O and N, so it is **not** a hydrocarbon."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b008",
+                    "type": "heading",
+                    "text": "Testing candle wax for carbon and hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b009",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_candle_test_en",
+                    "caption": "Apparatus for Activity 14.1."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b010",
+                    "type": "experiment",
+                    "title": "Activity 14.1: Does candle wax contain C and H?",
+                    "aim": "To show that candle wax contains carbon and hydrogen.",
+                    "materials": [
+                      "Candle, funnel, U-tube with anhydrous copper sulphate, test tube with lime water, connecting tubes, aspirator (suction pump)"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Set up the apparatus: funnel over the candle → U-tube of anhydrous copper sulphate → lime water → aspirator.",
+                      "Light the candle and switch on the aspirator so the gases from the flame are drawn through."
+                    ],
+                    "observations": "The white anhydrous copper sulphate turns blue. The lime water turns milky.",
+                    "conclusion": "Water (H₂O) and carbon dioxide (CO₂) were formed when wax burned, so wax contains hydrogen and carbon.",
+                    "explanation": "White anhydrous CuSO₄ turns blue with water; lime water turns milky with CO₂. The oxygen in these products comes from the air, but the H and C must come from the wax.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b011",
+                    "type": "text",
+                    "text": "Petroleum fuels from the distillation of crude oil are hydrocarbons. Hydrocarbons are classified by structure as **alkanes, alkenes and alkynes**."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b012",
+                    "type": "heading",
+                    "text": "Alkanes"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b013",
+                    "type": "text",
+                    "text": "**Methane, CH₄**, is the simplest hydrocarbon. It is the main fuel gas in **biogas** (from poultry and farm waste) and in **marsh gas**. **Ethane, C₂H₆**, comes out of oil wells."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b014",
+                    "type": "definition",
+                    "term": "Alkane",
+                    "definition": "A hydrocarbon with only single bonds between its carbon atoms.",
+                    "simple_explanation": "Hydrocarbons with only single C—C bonds."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b015",
+                    "type": "text",
+                    "text": "Alkanes form a family (series) with one **general formula**:"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b016",
+                    "type": "formula",
+                    "name": "General formula of alkanes",
+                    "expression": "CₙH₂ₙ₊₂",
+                    "symbols": [
+                      {
+                        "symbol": "n = number of carbon atoms in the molecule",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "Number of H atoms = 2 × n + 2"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b017",
+                    "type": "worked_example",
+                    "title": "Using the general formula",
+                    "level": "foundation",
+                    "problem": "Find the formulae of the alkanes with 1, 2 and 8 carbon atoms.",
+                    "given": [
+                      "CₙH₂ₙ₊₂"
+                    ],
+                    "required": "Molecular formulae",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "n = 1: H = 2 × 1 + 2 = 4 → CH₄",
+                        "explanation": "Methane"
+                      },
+                      {
+                        "step": 2,
+                        "working": "n = 2: H = 2 × 2 + 2 = 6 → C₂H₆",
+                        "explanation": "Ethane"
+                      },
+                      {
+                        "step": 3,
+                        "working": "n = 8: H = 2 × 8 + 2 = 18 → C₈H₁₈",
+                        "explanation": "Octane, the main alkane in petrol"
+                      }
+                    ],
+                    "final_answer": "CH₄, C₂H₆, C₈H₁₈",
+                    "common_mistake": "Writing 2n + 2 as 2(n + 2)."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b018",
+                    "type": "table",
+                    "headers": [
+                      "n",
+                      "Molecular formula",
+                      "Name",
+                      "Where you meet it"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "CH₄",
+                        "Methane",
+                        "Biogas, marsh gas, natural gas"
+                      ],
+                      [
+                        "2",
+                        "C₂H₆",
+                        "Ethane",
+                        "Gas from oil wells"
+                      ],
+                      [
+                        "3",
+                        "C₃H₈",
+                        "Propane",
+                        "LP gas"
+                      ],
+                      [
+                        "4",
+                        "C₄H₁₀",
+                        "Butane",
+                        "LP gas, lighter fuel"
+                      ],
+                      [
+                        "5",
+                        "C₅H₁₂",
+                        "Pentane",
+                        "Part of petrol"
+                      ]
+                    ],
+                    "caption": "The first five alkanes"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_alkanes_en",
+                    "caption": "Structural formulae of the first five alkanes."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b020",
+                    "type": "bullets",
+                    "items": [
+                      "Draw the carbon atoms in a row, joined by single lines.",
+                      "Give each carbon enough H atoms to make 4 bonds: end carbons get 3 H, middle carbons get 2 H.",
+                      "Count to check: C₃H₈ has 3 + 2 + 3 = 8 H."
+                    ],
+                    "title": "How to draw an alkane structure"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b021",
+                    "type": "experiment",
+                    "title": "Activity 14.2: Models of alkanes",
+                    "aim": "To build models of the alkanes with 1 to 5 carbon atoms.",
+                    "materials": [
+                      "Balls (or clay/fruit pieces) for atoms, sticks for bonds; your teacher's help"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Use one colour for carbon and another for hydrogen. Each carbon has 4 sticks; each hydrogen 1.",
+                      "Build CH₄, then C₂H₆, C₃H₈, C₄H₁₀ and C₅H₁₂."
+                    ],
+                    "observations": "Each carbon is joined to four other atoms.",
+                    "conclusion": "The models match the structural formulae; adding one carbon each time adds a CH₂ unit.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b022",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_butane_structures_en",
+                    "caption": "Butane can also have a branched structure."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b023",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "C₄H₁₀ can be drawn as a straight chain **or** with a branch (a CH₃ group on the middle carbon). C₅H₁₂ has three possible structures. The molecular formula is the same; only the arrangement differs."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b024",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**Petrol** is a mixture of alkanes, mainly **octane, C₈H₁₈**. **LP gas** is mainly **propane (C₃H₈) and butane (C₄H₁₀)**."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b025",
+                    "type": "heading",
+                    "text": "Burning alkanes"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b026",
+                    "type": "text",
+                    "text": "When alkanes burn completely in plenty of air they form **carbon dioxide and water** and release heat."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b027",
+                    "type": "chemical_equation",
+                    "title": "Complete combustion of methane",
+                    "word_equation": "methane + oxygen → carbon dioxide + water",
+                    "equation": "CH₄ + 2O₂ → CO₂ + 2H₂O"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b028",
+                    "type": "worked_example",
+                    "title": "Balancing a combustion equation (Exercise 1 iii)",
+                    "level": "intermediate",
+                    "problem": "Write balanced equations for the complete combustion of propane and of butane.",
+                    "given": [
+                      "Products are CO₂ and H₂O only"
+                    ],
+                    "required": "Balanced equations",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Propane: C₃H₈ + O₂ → CO₂ + H₂O (unbalanced)",
+                        "explanation": "Start with the skeleton"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Balance C: 3CO₂. Balance H: 8 H → 4H₂O",
+                        "explanation": "Do C and H first"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Count O on the right: 3 × 2 + 4 × 1 = 10 O → 5O₂",
+                        "explanation": "Oxygen last"
+                      },
+                      {
+                        "step": 4,
+                        "working": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "Butane: C₄H₁₀ → 4CO₂ + 5H₂O needs 8 + 5 = 13 O, i.e. 6½ O₂",
+                        "explanation": "Half a molecule is not allowed"
+                      },
+                      {
+                        "step": 6,
+                        "working": "Double everything: 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O and 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O",
+                    "common_mistake": "Leaving ½ in the final equation."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b029",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "In **too little air** (incomplete combustion), fuels also give poisonous **carbon monoxide (CO)** and black **soot (carbon)**. The flame is yellow and smoky instead of blue."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b030",
+                    "type": "heading",
+                    "text": "Alkenes"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b031",
+                    "type": "definition",
+                    "term": "Alkene",
+                    "definition": "A hydrocarbon with one or more carbon–carbon double bonds (C=C).",
+                    "simple_explanation": "Hydrocarbons with a C=C double bond."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b032",
+                    "type": "text",
+                    "text": "The simplest alkene is **ethene, C₂H₄**: H₂C=CH₂."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b033",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_ethane_ethene_en",
+                    "caption": "Ethane (single bond) and ethene (double bond)."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b034",
+                    "type": "table",
+                    "headers": [
+                      "",
+                      "Ethane",
+                      "Ethene"
+                    ],
+                    "rows": [
+                      [
+                        "Family",
+                        "Alkane",
+                        "Alkene"
+                      ],
+                      [
+                        "Formula",
+                        "C₂H₆",
+                        "C₂H₄"
+                      ],
+                      [
+                        "C–C bond",
+                        "Single",
+                        "Double"
+                      ],
+                      [
+                        "Reactivity",
+                        "Less reactive",
+                        "More reactive (the double bond can open)"
+                      ]
+                    ],
+                    "caption": "Ethane and ethene"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t01_b035",
+                    "type": "text",
+                    "text": "(Alkynes have a C≡C triple bond.)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c14_t02",
+                "display_order": 2,
+                "title": "Derivatives of ethene",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b001",
+                    "type": "heading",
+                    "text": "Replacing hydrogen atoms in ethene"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b002",
+                    "type": "text",
+                    "text": "If we replace hydrogen atoms in ethene with other atoms, we get **derivatives** of ethene."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_ethene_derivatives_en",
+                    "caption": "Ethene and two of its derivatives."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b004",
+                    "type": "table",
+                    "headers": [
+                      "Name",
+                      "Formula",
+                      "How it is formed from ethene",
+                      "Structure"
+                    ],
+                    "rows": [
+                      [
+                        "Chloroethene (vinyl chloride)",
+                        "C₂H₃Cl",
+                        "One H replaced by Cl",
+                        "H₂C=CHCl"
+                      ],
+                      [
+                        "Tetrafluoroethene",
+                        "C₂F₄",
+                        "All four H replaced by F",
+                        "F₂C=CF₂"
+                      ]
+                    ],
+                    "caption": "Derivatives of ethene"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b005",
+                    "type": "text",
+                    "text": "Ethene and these derivatives are the starting materials (**monomers**) for polythene, PVC and Teflon."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t02_b006",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "How many hydrogen atoms are left in chloroethene, and why?",
+                    "answer": "Three. Ethene has four H; one is replaced by Cl, giving C₂H₃Cl.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c14_t03",
+                "display_order": 3,
+                "title": "Polymers",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b001",
+                    "type": "heading",
+                    "text": "What is a polymer?"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b002",
+                    "type": "text",
+                    "text": "Plastic goods, many clothes and toys are made of **very long chain molecules** built from small repeating units."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b003",
+                    "type": "definition",
+                    "term": "Polymer",
+                    "definition": "A very large molecule formed by joining together a large number of small molecules.",
+                    "simple_explanation": "A long chain made of many small units."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b004",
+                    "type": "definition",
+                    "term": "Monomer",
+                    "definition": "A small molecule that joins with many others to form a polymer.",
+                    "simple_explanation": "One link of the chain."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b005",
+                    "type": "definition",
+                    "term": "Repeating unit",
+                    "definition": "The basic structural unit that repeats along the polymer chain.",
+                    "simple_explanation": "The part of the chain that repeats again and again."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b006",
+                    "type": "text",
+                    "text": "**Polymerisation** is the process of joining monomers to form a polymer."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b007",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_polythene_en",
+                    "caption": "Paper-clip model and the formation of polythene."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b008",
+                    "type": "text",
+                    "text": "A chain of **paper clips** is a good model: each clip is a monomer, the chain is the polymer. Monomers have a low relative molecular mass; polymers have a very high one."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b009",
+                    "type": "heading",
+                    "text": "Polythene (polyethene)"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b010",
+                    "type": "text",
+                    "text": "When ethene polymerises, **one of the two bonds in each C=C opens**, and thousands of ethene molecules join into a long chain."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b011",
+                    "type": "chemical_equation",
+                    "title": "Formation of polythene",
+                    "word_equation": "n ethene → polythene",
+                    "equation": "n CH₂=CH₂ → —(CH₂—CH₂)ₙ—",
+                    "explanation": "n is a very large number. The repeating unit is —CH₂—CH₂—. No atoms are lost: the polymer has the same atoms as all the monomers together."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b012",
+                    "type": "experiment",
+                    "title": "Assignment 14.3: Model of polythene",
+                    "aim": "To model the formation of polythene.",
+                    "materials": [
+                      "Models of ethene molecules (made as in Activity 14.2, but with a double bond)"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Open one bond of each C=C in several ethene models.",
+                      "Use the freed bonds to join the molecules end to end."
+                    ],
+                    "observations": "A long chain of carbon atoms forms, each carbon with 2 H attached.",
+                    "conclusion": "Polythene is a giant molecule made from many ethene units. (The textbook says \"ethane\" models here; ethene is meant.)",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b013",
+                    "type": "worked_example",
+                    "title": "Mass of a polymer molecule",
+                    "level": "intermediate",
+                    "problem": "A polythene molecule is made from 2000 ethene molecules. Find its relative molecular mass. (C = 12, H = 1)",
+                    "given": [
+                      "n = 2000; ethene C₂H₄"
+                    ],
+                    "required": "Mr of the polymer",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Mr of ethene = 2 × 12 + 4 × 1 = 28",
+                        "explanation": "Each monomer adds its whole mass"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Mr of polymer = 2000 × 28 = 56 000",
+                        "explanation": "Nothing is lost in addition polymerisation"
+                      }
+                    ],
+                    "final_answer": "About 56 000",
+                    "common_mistake": "Using the mass of ethane (30) instead of ethene (28)."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b014",
+                    "type": "heading",
+                    "text": "PVC and Teflon"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b015",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_addition_polymers_en",
+                    "caption": "Three addition polymers and their uses."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b016",
+                    "type": "table",
+                    "headers": [
+                      "Polymer",
+                      "Monomer",
+                      "Repeating unit",
+                      "Polymer formula"
+                    ],
+                    "rows": [
+                      [
+                        "Polythene (polyethene)",
+                        "Ethene CH₂=CH₂",
+                        "—CH₂—CH₂—",
+                        "—(CH₂—CH₂)ₙ—"
+                      ],
+                      [
+                        "Polychloroethene (PVC, polyvinyl chloride)",
+                        "Chloroethene CH₂=CHCl",
+                        "—CH₂—CHCl—",
+                        "—(CH₂—CHCl)ₙ—"
+                      ],
+                      [
+                        "Polytetrafluoroethene (PTFE, Teflon)",
+                        "Tetrafluoroethene CF₂=CF₂",
+                        "—CF₂—CF₂—",
+                        "—(CF₂—CF₂)ₙ—"
+                      ]
+                    ],
+                    "caption": "Polymers from ethene and its derivatives"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b017",
+                    "type": "table",
+                    "headers": [
+                      "Polymer",
+                      "Special properties",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Polythene",
+                        "Electrical insulator, waterproof and airtight, light, strong, durable",
+                        "Bottles, toys, polythene sheets and bags, bins, plastic fibres"
+                      ],
+                      [
+                        "PVC",
+                        "Fire-resistant, electrical insulator, waterproof, light",
+                        "Water pipes, gutters, electrical conduits, flexible pipes"
+                      ],
+                      [
+                        "Teflon",
+                        "Heat-resistant, electrical insulator, non-stick",
+                        "Non-stick pans, snow shoes"
+                      ]
+                    ],
+                    "caption": "Properties and uses"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b018",
+                    "type": "heading",
+                    "text": "Natural and artificial polymers"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_natural_artificial_en",
+                    "caption": "Natural and artificial polymers."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b020",
+                    "type": "table",
+                    "headers": [
+                      "Natural polymers",
+                      "Artificial (synthetic) polymers"
+                    ],
+                    "rows": [
+                      [
+                        "Rubber",
+                        "Polythene"
+                      ],
+                      [
+                        "Proteins",
+                        "PVC"
+                      ],
+                      [
+                        "DNA, RNA",
+                        "Teflon"
+                      ],
+                      [
+                        "Starch",
+                        "Polyester, terylene"
+                      ],
+                      [
+                        "Cellulose",
+                        "Nylon, polystyrene, Bakelite"
+                      ]
+                    ],
+                    "caption": "Classification by origin"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b021",
+                    "type": "text",
+                    "text": "**Rubber** is a natural polymer of the monomer **isoprene**, CH₂=C(CH₃)—CH=CH₂. In the polymer the repeating unit is —CH₂—C(CH₃)=CH—CH₂—."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b022",
+                    "type": "heading",
+                    "text": "Linear, branched and cross-linked polymers"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b023",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_polymer_structures_en",
+                    "caption": "Polymer structures."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b024",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "Structure",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Linear",
+                        "Long separate chains",
+                        "Polythene (as studied here)"
+                      ],
+                      [
+                        "Branched (side chains)",
+                        "Chains with side branches attached",
+                        "Low-density polythene"
+                      ],
+                      [
+                        "Cross-linked",
+                        "Chains joined to each other by links",
+                        "Vulcanised rubber, Bakelite"
+                      ]
+                    ],
+                    "caption": "Classification by structure"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b025",
+                    "type": "text",
+                    "text": "**Vulcanisation:** natural rubber is heated with **sulphur**, which forms **cross-links** between the chains. The rubber becomes **harder and less elastic**, suitable for **tyres, tubes and battery cases**."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b026",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Some plastics soften on heating and can be reshaped (they have separate chains). Others, with many cross-links, do not soften and keep their shape when heated."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b027",
+                    "type": "heading",
+                    "text": "Why polymers are popular, and the problems"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b028",
+                    "type": "image",
+                    "image_ref": "img_g11_c14_plastic_issues_en",
+                    "caption": "Advantages and problems of plastics."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b029",
+                    "type": "table",
+                    "headers": [
+                      "Advantages",
+                      "Disadvantages"
+                    ],
+                    "rows": [
+                      [
+                        "Can be made with the properties we need",
+                        "Most are not biodegradable; they collect in the environment"
+                      ],
+                      [
+                        "Easy to shape into any form; can be any colour",
+                        "Burning them releases poisonous gases"
+                      ],
+                      [
+                        "Light, waterproof, durable",
+                        "Block drains (causing flooding and mosquito breeding) and harm animals that swallow them"
+                      ],
+                      [
+                        "Cheap",
+                        "Synthetic clothes (nylon, polyester) do not absorb sweat and feel uncomfortable"
+                      ]
+                    ],
+                    "caption": "Advantages and disadvantages"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b030",
+                    "type": "bullets",
+                    "items": [
+                      "Reduce, reuse and recycle plastics; separate plastic waste.",
+                      "Use biodegradable, photodegradable and water-soluble polymers being developed by chemists.",
+                      "Use natural alternatives where possible (banana leaf, \"kolapatha\", cloth bags).",
+                      "Blend cotton or wool with synthetic fibres to make comfortable clothing."
+                    ],
+                    "title": "Solutions"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b031",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "In the past, lunch packets in Sri Lanka were wrapped in banana leaves or kolapatha. Today polythene is used, but it does not decay, which is why polythene bans and recycling programmes are important."
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b032",
+                    "type": "heading",
+                    "text": "Answers to the exercises"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b033",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Propane C₃H₈; butane C₄H₁₀"
+                      ],
+                      [
+                        "(ii)",
+                        "Propane: CH₃—CH₂—CH₃; butane: CH₃—CH₂—CH₂—CH₃ (draw all C—H bonds as in the alkane diagram)"
+                      ],
+                      [
+                        "(iii)",
+                        "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O; 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O"
+                      ],
+                      [
+                        "(iv)",
+                        "LP gas burns more cleanly: little smoke, soot or ash, so less indoor air pollution, and it saves trees. However, it is a non-renewable fossil fuel and still releases CO₂. Firewood is renewable if trees are replanted, but it is smoky. Overall LP gas is usually considered cleaner for the user's health"
+                      ]
+                    ],
+                    "caption": "Question 1: LP gas"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b034",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Carbon dioxide and water (and heat energy): 2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O"
+                      ],
+                      [
+                        "(ii)",
+                        "Carbon monoxide (CO) and soot (carbon particles); also unburnt hydrocarbons"
+                      ],
+                      [
+                        "(iii)",
+                        "The flame becomes yellow/orange and smoky, and black soot forms on the bottom of pots (a complete flame is blue)"
+                      ]
+                    ],
+                    "caption": "Question 2: petrol"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b035",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Polyethene"
+                      ],
+                      [
+                        "(ii)",
+                        "Ethene, H₂C=CH₂ (draw both C atoms with 2 H each and a double bond between them)"
+                      ],
+                      [
+                        "(iii)",
+                        "Advantages: light, waterproof, cheap, durable, good insulator. Disadvantages: not biodegradable, gives toxic gases when burnt, blocks drains, harms animals"
+                      ]
+                    ],
+                    "caption": "Question 3: polythene"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b036",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "PVC does not rust or corrode; it is light and easy to carry and fix; it is cheaper; it is easy to cut and join; it does not make water rusty"
+                      ],
+                      [
+                        "(ii)",
+                        "Monomer: chloroethene (vinyl chloride), C₂H₃Cl: H₂C=CHCl"
+                      ]
+                    ],
+                    "caption": "Question 4: PVC pipes"
+                  },
+                  {
+                    "block_id": "sci_g11_c14_f_t03_b037",
+                    "type": "table",
+                    "headers": [
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "Starch, cellulose and natural rubber (also proteins, DNA)"
+                      ]
+                    ],
+                    "caption": "Question 5"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Organic compounds contain carbon (except CO, CO₂, carbonates and hydrogencarbonates). Hydrocarbons contain only C and H.",
+                "Burning wax gives H₂O (anhydrous CuSO₄ turns blue) and CO₂ (lime water turns milky), so wax contains H and C.",
+                "Alkanes have only C—C single bonds; general formula CₙH₂ₙ₊₂: methane, ethane, propane, butane, pentane. Petrol is mainly octane; LP gas is propane + butane.",
+                "Alkenes have a C=C double bond and are more reactive; ethene is C₂H₄. Chloroethene (C₂H₃Cl) and tetrafluoroethene (C₂F₄) are ethene derivatives.",
+                "Polymers are very large molecules made of many monomers; one bond of each C=C opens in polymerisation. Polythene, PVC and Teflon come from ethene, chloroethene and tetrafluoroethene.",
+                "Polymers can be natural (rubber, starch, cellulose, proteins, DNA) or artificial (plastics). They can be linear, branched or cross-linked; vulcanised rubber is cross-linked with sulphur.",
+                "Plastics are cheap and useful, but most are not biodegradable and give toxic gases when burnt, so waste must be managed."
+              ],
+              "key_formulae": [
+                "Alkanes: CₙH₂ₙ₊₂",
+                "n CH₂=CH₂ → —(CH₂—CH₂)ₙ—"
+              ],
+              "essential_exam_points": [
+                "When drawing structures, check every C has 4 bonds.",
+                "Balance combustion equations in the order C, H, then O; double if you get a half."
+              ],
+              "learning_checklist": [
+                "Can I draw the monomer and repeating unit of PVC?",
+                "Can I explain why vulcanised rubber is used for tyres?"
               ]
             }
           }
