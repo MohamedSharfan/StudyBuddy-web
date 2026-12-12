@@ -1,7 +1,7 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { OfferButton } from "./PremiumProvider";
 
-/** "Exams Are Almost Here!" banner for the start screen and subject pages while Premium is on. */
+/** Current exam-period banner for the start screen and subject pages while Premium is on. */
 export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact = false, className = "" }: { priceLabel: string; subjects: string; href?: string; compact?: boolean; className?: string }) {
   if (compact)
     return (
@@ -11,7 +11,7 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
       >
         <Sparkles size={18} className="text-gold flex-none" />
         <span className="flex-1 min-w-0">
-          <b className="text-white">Exams Are Almost Here!</b>{" "}
+          <b className="text-white">Exams Are Underway</b>{" "}
           <span className="text-muted">
             Unlock {subjects} for just <b className="inline-block whitespace-nowrap text-gold">{priceLabel}</b>.
           </span>
@@ -25,7 +25,7 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
       <p className="flex items-center gap-2 text-gold font-bold text-sm">
         <Sparkles size={16} /> StudyBuddy Premium
       </p>
-      <h2 className="display text-2xl sm:text-[1.7rem] font-bold leading-tight mt-2">Exams Are Almost Here!</h2>
+      <h2 className="display text-2xl sm:text-[1.7rem] font-bold leading-tight mt-2">Exams Are Underway</h2>
       <p className="mt-1.5 text-white">Learn smarter with StudyBuddy Premium.</p>
       <p className="mt-1 text-muted">
         Unlock {subjects} for just <b className="inline-block whitespace-nowrap text-gold">{priceLabel}</b>.
