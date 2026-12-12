@@ -1,0 +1,616 @@
+@intro
+learn: The defining features of mixtures, and classification by uniformity and by the states of components
+learn: Solutions, solubility, and how temperature, solute, solvent and pressure affect solubility, explained using polarity
+learn: Expressing composition as m/m, V/V, mole fraction, %, ppm, m/V and concentration (n/V), with multi-step calculations
+learn: The technique and sources of error in preparing a standard solution; dilution
+learn: The principle behind each separation technique and how to choose the right one
+learn: Industrial applications: salterns, refining crude oil, liquefied air and essential oils
+why: Quantitative work with solutions (concentration and moles) underpins all later chemistry, and selecting a separation technique from the properties of components is a classic O/L structured and essay question.
+after: You should be able to justify every classification, solve composition and concentration problems confidently, and explain the physical principle behind each separation technique.
+
+@before
+::h Prerequisites
+
+::vocab
+Pure substance | A single element or compound with fixed composition and sharp melting/boiling point | Distilled water
+Polarity | Uneven sharing of electrons giving partial charges δ⁺ and δ⁻ | O–H bonds in water
+Volatile | Evaporates easily; low boiling point | Ethanol, petrol
+Immiscible | Liquids that do not mix, forming layers | Oil and water
+Saturated solution | Holds the maximum solute at that temperature | Salt water with undissolved salt at the bottom
+Molar mass (M) | Mass of 1 mol, g mol⁻¹ | H₂O 18 g mol⁻¹
+
+::eq Key relationships
+eq: n = m ÷ M ; C = n ÷ V ; 1 dm³ = 1000 cm³
+
+@topic 1 Types of mixtures
+::h Defining a mixture
+
+::exp Activities 3.1.1 and 3.1.2: Making and separating a mixture
+aim: To show that the components of a mixture retain their identity and can be separated physically.
+need: Hydrated copper sulphate, naphthalene, mortar and pestle, beakers, a funnel, filter paper, a hand lens, water
+safety: Avoid inhaling naphthalene; wash hands.
+step: Grind copper sulphate and naphthalene together and mix thoroughly.
+step: Add about 50 ml of water to the mixture, stir, and filter.
+step: Dry and examine the residue; observe the filtrate.
+obs: The residue is white naphthalene; the filtrate is blue.
+concl: Copper sulphate (soluble, blue in solution) and naphthalene (insoluble in water) kept their own properties and were separated by a physical method.
+why: No new substance formed, so no chemical change occurred during mixing.
+
+::def Mixture
+Matter consisting of two or more components that are not chemically combined and can be separated by physical methods.
+simple: Components keep their own identities.
+
+::table Mixtures versus compounds
+Feature | Mixture | Compound
+Composition | Variable | Fixed (law of constant composition)
+Properties | Those of the components | New, different from the elements
+Energy change on forming | Usually little | Usually significant (heat given out or absorbed)
+Melting/boiling | Over a range | Sharp, fixed point
+Separation | Physical methods | Chemical methods only
+
+::table Some everyday mixtures (Table 3.1.1)
+Mixture | Components
+Cement mortar | Sand, cement, water
+Cake | Sugar, flour, water, colouring, butter
+Well water | Water, dissolved O₂ and CO₂, salts
+Sea water | Water, dissolved O₂, NaCl, MgCl₂, MgSO₄, CaSO₄
+
+The **degree of mixing** matters: uneven mixing gives patchy paint, unevenly risen cake, and doses of medicine with different amounts of drug.
+
+::h Uniformity: homogeneous and heterogeneous
+
+::exp Activities 3.1.3 and 3.1.4: Clay water versus salt water
+aim: To compare the distribution of components in clay water and in salt water.
+need: Clayey soil, salt, water, beakers, cloth, a shiny metal plate, a dropper
+step: Prepare clay water (10 g in 500 ml) and salt water (10 g in 250 ml); filter each through cloth and leave for an hour.
+step: Compare clearness at the top and bottom.
+step: Evaporate identical drops taken from the top (A) and bottom (B) of each on a metal plate.
+obs: Clay water: clearer at the top; drop B leaves more residue. Salt water: uniformly clear; drops A and B leave equal residue.
+concl: The composition of clay water varies from place to place (heterogeneous); that of salt water is uniform (homogeneous).
+
+::img img_g11_c03_homo_hetero_en | Homogeneous and heterogeneous mixtures.
+
+::table Homogeneous versus heterogeneous
+Feature | Homogeneous | Heterogeneous
+Components visible separately? | No | Yes (often)
+Composition, colour, density, transparency | Same throughout | Vary from place to place
+Other name | Solution | (suspension, emulsion etc.)
+Examples | Salt solution, sugar solution, brass | Clay water, laundry blue in water, mortar, sherbet, fruit salad
+
+::exp Activity 3.1.5: Classifying mixtures
+aim: To classify mixtures made with water.
+need: Salt, washing powder, laundry blue, copper sulphate, KMnO₄, wheat flour, ethyl alcohol, water
+step: Mix each with water and observe for uniformity and settling.
+obs: Salt, copper sulphate, KMnO₄ and ethanol give clear uniform mixtures. Flour and laundry blue give cloudy mixtures whose particles settle.
+concl: The first group are homogeneous; flour and laundry blue mixtures are heterogeneous.
+
+::img img_g11_c03_mixture_classification_en | Classification of two-component mixtures.
+
+::table Naming by state of components (Table 3.1.2)
+Components | Nature | Name
+Wheat flour + water | Heterogeneous | Solid–liquid heterogeneous
+Salt + water | Homogeneous | Solid–liquid homogeneous
+Coconut oil + water | Heterogeneous | Liquid–liquid heterogeneous
+Ethanol + water | Homogeneous | Liquid–liquid homogeneous
+Sugar + salt (crystals) | Heterogeneous | Solid–solid heterogeneous
+Copper + zinc (brass, 65% : 35%) | Homogeneous | Solid–solid homogeneous
+CO₂ + hot water (bubbling) | Heterogeneous | Gas–liquid heterogeneous
+CO₂ + cold water | Homogeneous | Gas–liquid homogeneous
+
+::callout think_about_it
+q: Why is CO₂ with cold water classed as homogeneous but CO₂ with hot water as heterogeneous?
+a: In cold water CO₂ dissolves and is spread uniformly as molecules. In hot water its solubility is low, so the excess forms bubbles, a separate gas phase, making the mixture non-uniform.
+
+::exp Assignment 3.1.1: Classifying mixtures from daily life
+aim: To list mixtures used in the laboratory and at home and classify them in both ways.
+need: A notebook
+step: For each mixture, list its components, state homogeneous or heterogeneous, and name it by the states of its components.
+obs: Examples: dilute HCl (homogeneous, gas–liquid), milk (heterogeneous, liquid–liquid emulsion), bronze (homogeneous, solid–solid), smoke (heterogeneous, solid–gas).
+concl: Most natural and manufactured materials are mixtures.
+
+::h Solutions, solutes and solvents
+
+::img img_g11_c03_solute_solvent_en | Solute + solvent = solution.
+
+The component in excess is the **solvent**; the rest are **solutes**. A solution may contain several solutes (sea water).
+
+::h Solubility
+
+::exp Activities 3.1.6 and 3.1.7: Comparing solubilities
+aim: To find approximately the maximum masses of NaCl and Ca(OH)₂ that dissolve in 100 ml of water.
+need: NaCl (100 g), Ca(OH)₂ (10 g), beakers, water, a glass rod, a balance
+step: Add each solid in small portions to 100 ml of water, stirring until each portion dissolves.
+step: Stop when no more dissolves; weigh the remaining solid and find the mass dissolved by difference.
+step: Repeat with water at about 80 °C.
+obs: About 36 g of NaCl dissolves, but only about 0.2 g of Ca(OH)₂. Slightly more NaCl dissolves in hot water.
+concl: Solubility depends on the solute, and for most solids increases with temperature.
+tip: Ca(OH)₂ is unusual: its solubility actually decreases slightly at higher temperature.
+
+::def Solubility
+The mass of a solute that dissolves in 100 g of a solvent at a given temperature (to form a saturated solution).
+simple: g of solute per 100 g of solvent, at a stated temperature.
+
+Example: at 25 °C, solubility of MgCl₂ in water = 53.0 g; of K₂SO₄ = 12.0 g.
+
+::example Using solubility | intermediate
+problem: The solubility of K₂SO₄ at 25 °C is 12.0 g. What is the greatest mass that dissolves in 250 g of water at 25 °C, and what is the mass fraction of K₂SO₄ in the saturated solution?
+step: In 100 g water: 12.0 g; in 250 g water: 12.0 × 250/100 = 30.0 g || Solubility is per 100 g solvent.
+step: Mass of saturated solution = 250 + 30.0 = 280 g || Solution = solvent + solute.
+step: Mass fraction = 30.0 ÷ 280 = 0.107 || Part over whole.
+answer: 30.0 g; mass fraction ≈ 0.107 (10.7%)
+mistake: Taking the mass fraction as 12/100 = 0.12; solubility is per 100 g of solvent, not per 100 g of solution.
+
+::h Factors affecting solubility
+
+::img img_g11_c03_solubility_factors_en | Factors affecting the solubility of solids and gases.
+
+::exp Activities 3.1.8 and 3.1.9: Nature of solute and solvent
+aim: To show that solubility depends on the solute and on the solvent.
+need: Salt, sugar, water, kerosene, small beakers, a balance
+safety: Keep kerosene away from flames.
+step: Dissolve salt and sugar separately to saturation in 50 ml of water at the same temperature; compare the masses left.
+step: Add 5 g of sugar to 50 ml of water and to 50 ml of kerosene; stir.
+obs: Different masses of salt and sugar dissolve in the same water. Sugar dissolves in water but not in kerosene.
+concl: Both the nature of the solute and the nature of the solvent affect solubility.
+
+::h Polarity and "like dissolves like"
+
+Solutes and solvents are classified as polar or non-polar, and organic or inorganic:
+
+::table Classes of solutes/solvents
+ | Polar | Non-polar
+Organic | Alcohol, formalin, acetone | Hexane, benzene, carbon tetrachloride
+Inorganic | Water, ammonia, hydrogen chloride | Carbon disulphide, liquid CO₂
+
+::img img_g11_c03_like_dissolves_like_en | Like dissolves like.
+
+**Explanation in terms of particles:** a solute dissolves when attractions between solute and solvent particles are comparable with those within the solute and within the solvent. Polar water molecules attract each other strongly (δ⁺ H to δ⁻ O). Non-polar grease molecules cannot attract water molecules strongly enough to break in between them, so they stay separate. Non-polar kerosene molecules mix freely with non-polar grease.
+
+::table Applying the rule
+Solute | Solvent | Result | Reason
+Ethanol (polar) | Water (polar) | Dissolves | Like dissolves like
+Ammonia (polar) | Water (polar) | Dissolves very well | Like dissolves like
+Grease (non-polar) | Kerosene (non-polar) | Dissolves | Like dissolves like
+Jak glue (non-polar) | Kerosene (non-polar) | Dissolves | Like dissolves like
+Grease | Water | Does not dissolve | Unlike polarities
+
+::h Solubility of gases
+
+Gas solubility depends on **temperature** and **pressure**.
+
+::exp Activity 3.1.10: Pressure and gas solubility
+aim: To show the effect of pressure on the solubility of a gas.
+need: An unopened plastic bottle of soda water and an identical bottle containing the same volume of water
+step: Squeeze both bottles; then open the soda bottle and squeeze again.
+obs: The unopened soda bottle is rigid; once opened, gas escapes and the bottle becomes soft.
+concl: CO₂ is dissolved under high pressure. Reducing the pressure lowers its solubility, so gas comes out of solution.
+
+::table Effect of conditions on solubility
+Condition | Most solids in water | Gases in water
+Temperature ↑ | Solubility ↑ | Solubility ↓
+Pressure ↑ | Negligible effect | Solubility ↑
+
+::callout science_around_you
+Hot water discharged from power stations into rivers lowers dissolved oxygen, which can kill fish (thermal pollution).
+
+::callout exam_tip
+For "explain" questions on solubility always name the factor (polarity, temperature or pressure) and then link it: e.g. "pressure decreases when the cap is removed → solubility of CO₂ decreases → excess gas escapes as bubbles".
+
+@topic 2 Composition of mixtures
+::h Why composition must be stated
+
+::exp Activity 3.2.1: Same components, different composition
+aim: To show that solutions of the same solute and solvent can differ in composition.
+need: Two beakers each with 50 ml of water, 0.2 g and 0.4 g of KMnO₄
+step: Dissolve each mass in one beaker.
+obs: The 0.4 g solution is a deeper purple.
+concl: It contains more solute particles per unit volume; composition differs.
+
+::img img_g11_c03_kmno4_concentration_en | Colour intensity reflects composition.
+
+Composition is critical in agrochemical sprays, medicines and laboratory reagents.
+
+::img img_g11_c03_composition_ways_en | Ways of expressing composition.
+
+::table Summary of composition terms
+Term | Definition | Unit
+Mass fraction (m/m) | mass of component ÷ total mass | none
+Volume fraction (V/V) | volume of component ÷ total volume (liquids or gases) | none
+Mole fraction | moles of component ÷ total moles | none
+Percentage | fraction × 100 | %
+Parts per million | fraction × 10⁶ | ppm
+Mass/volume (m/V) | mass of solute ÷ volume of solution | g dm⁻³
+Concentration (n/V) | moles of solute ÷ volume of solution | mol dm⁻³
+
+::callout remember_this
+The fractions of all components in a mixture add up to 1 (and percentages to 100%), whichever fraction type is used.
+
+::h Fractions: worked examples
+
+::example Mass fractions | foundation
+problem: (a) 100 g of solution contains 5 g of solute. (b) 250 g of NaCl solution leaves 10 g of salt on evaporation. Find the mass fractions of solute.
+step: (a) 5 ÷ 100 = 0.05 || Mass of solute ÷ mass of solution.
+step: (b) 10 ÷ 250 = 0.04 || Same method.
+answer: (a) 0.05 (b) 0.04
+
+::example Volume fractions | foundation
+problem: (a) 25 cm³ of ethanol is made up to 250 cm³. Find its volume fraction. (b) How is 500 cm³ of 1/25 (V/V) acetic acid prepared?
+step: (a) 25 ÷ 250 = 0.1 || V of ethanol ÷ total V.
+step: (b) V(acid) = 1/25 × 500 = 20 cm³ || Rearranged formula.
+answer: (a) 0.1 (b) Measure 20 cm³ of acetic acid and make up to a final volume of 500 cm³ with water.
+
+::example Mole fractions | intermediate
+problem: 40 g of NaOH is dissolved in 180 g of water. Find the mole fractions. (Na 23, O 16, H 1)
+step: n(H₂O) = 180 ÷ 18 = 10 mol; n(NaOH) = 40 ÷ 40 = 1 mol || n = m ÷ M.
+step: x(NaOH) = 1 ÷ 11 = 0.091; x(H₂O) = 10 ÷ 11 = 0.909 || Over total moles 11.
+answer: 1/11 and 10/11 (sum = 1)
+
+::example Percentage and ppm | intermediate
+problem: (a) 20 g of dolomite contains 12 g of MgCO₃: give the mass %. (b) A 2.0 kg water sample contains 0.003 g of lead. Give the lead content in ppm.
+step: (a) 12 ÷ 20 = 0.6 → 60% || Fraction × 100.
+step: (b) fraction = 0.003 g ÷ 2000 g = 1.5 × 10⁻⁶ || Same units (g) top and bottom.
+step: ppm = 1.5 × 10⁻⁶ × 10⁶ = 1.5 ppm || Fraction × 10⁶.
+answer: (a) 60% (b) 1.5 ppm
+mistake: Mixing units (g over kg) gives an answer 1000 times too large.
+
+::example Mass/volume | foundation
+problem: 1 dm³ of Jeewani contains 5 g of NaCl. Express its NaCl content as m/V.
+step: 5 g ÷ 1 dm³ = 5 g dm⁻³ || Mass ÷ volume.
+answer: 5 g dm⁻³
+
+::h Concentration (n/V)
+
+::formula Concentration
+expr: C = n ÷ V
+sym: C in mol dm⁻³, n in mol, V in dm³
+rearr: n = C × V
+rearr: m = C × V × M
+
+::example Basic concentration problems | foundation
+problem: (a) 4 mol of NaOH in 2 dm³: find C. (b) Mass of glucose for 1 dm³ and for 500 cm³ of 1 mol dm⁻³ solution.
+step: (a) C = 4 ÷ 2 = 2 mol dm⁻³ || C = n ÷ V.
+step: (b) M = 180 g mol⁻¹. For 1 dm³: m = 1 × 1 × 180 = 180 g || m = C × V × M.
+step: For 0.5 dm³: m = 1 × 0.5 × 180 = 90 g || Convert 500 cm³ to 0.5 dm³.
+answer: (a) 2 mol dm⁻³ (b) 180 g; 90 g
+
+::example Textbook examples 1–4 | intermediate
+problem: Find (1) C for 17 g NaNO₃ in 200 cm³; (2) mass of K₂CO₃ for 500 cm³ of 1 mol dm⁻³; (3) C for 12 g urea in 1 dm³; (4) C for 18 g glucose in 250 cm³.
+step: (1) M = 85; n = 0.2 mol; C = 0.2 ÷ 0.200 = 1 mol dm⁻³ || C = n ÷ V.
+step: (2) M = 138; m = 1 × 0.5 × 138 = 69 g || m = C V M.
+step: (3) M = 60; n = 0.2 mol; C = 0.2 mol dm⁻³ || V = 1 dm³.
+step: (4) n = 0.1 mol; C = 0.1 ÷ 0.250 = 0.4 mol dm⁻³ || C = n ÷ V.
+answer: 1 mol dm⁻³; 69 g; 0.2 mol dm⁻³; 0.4 mol dm⁻³
+
+::example Converting between g dm⁻³ and mol dm⁻³ | exam
+problem: A NaOH solution has a concentration of 8.0 g dm⁻³. (a) Express it in mol dm⁻³. (b) What volume of it contains 0.05 mol of NaOH?
+step: (a) C = 8.0 g dm⁻³ ÷ 40 g mol⁻¹ = 0.20 mol dm⁻³ || Divide m/V by M.
+step: (b) V = n ÷ C = 0.05 ÷ 0.20 = 0.25 dm³ || Rearranged C = n ÷ V.
+step: 0.25 dm³ = 250 cm³ || × 1000.
+answer: (a) 0.20 mol dm⁻³ (b) 250 cm³
+
+::h Preparing a standard solution
+
+A **standard solution** has an accurately known concentration. Units: 1 dm³ = 1 L = 1000 cm³ = 1000 ml; 1 cm³ = 1 ml.
+
+::img img_g11_c03_standard_solution_en | Steps in preparing a standard solution.
+
+::exp Preparing 500 cm³ of 1 mol dm⁻³ NaCl
+aim: To prepare a standard NaCl solution.
+need: NaCl, a chemical (or four-beam) balance, a watch glass, a 500 cm³ volumetric flask and stopper, a funnel, a wash bottle with distilled water
+step: Calculate: m = 1 × 0.500 × 58.5 = 29.25 g.
+step: Weigh 29.25 g accurately on a watch glass.
+step: Transfer through a funnel into the clean flask, washing the watch glass and funnel with distilled water into the flask.
+step: Add distilled water to about 2/3 full; stopper and swirl to dissolve completely.
+step: Add water dropwise until the bottom of the meniscus touches the mark, viewed at eye level.
+step: Stopper, invert several times to mix; label with name, concentration and date.
+obs: A homogeneous solution of exactly 500 cm³.
+concl: C = 0.500 mol ÷ 0.500 dm³ = 1.00 mol dm⁻³.
+why: Dissolving before making up to the mark is necessary because volumes are not exactly additive and dissolving can change temperature (and so volume).
+
+::table Sources of error and their effect
+Error | Effect on actual concentration
+Solid left on the watch glass/funnel | Lower than intended
+Overshooting the mark | Lower than intended
+Reading the mark from above (parallax) so liquid is below the mark | Higher than intended
+Flask wet with distilled water before use | No effect (final volume is fixed by the mark)
+Impure or damp solute | Lower than intended
+
+::exp Activity 3.2.2: Preparing solutions in groups
+aim: To prepare four standard solutions.
+need: Volumetric flasks (250, 100, 500, 250 cm³), NaCl, glucose, urea, CuSO₄, balances
+step: (a) 250 cm³ 1 mol dm⁻³ NaCl: 0.25 × 58.5 = 14.625 g.
+step: (b) 100 cm³ 1 mol dm⁻³ glucose: 0.10 × 180 = 18.0 g.
+step: (c) 500 cm³ 1 mol dm⁻³ urea: 0.50 × 60 = 30.0 g.
+step: (d) 250 cm³ 1 mol dm⁻³ CuSO₄: 0.25 × 159.5 = 39.9 g anhydrous (or 0.25 × 249.5 = 62.4 g of CuSO₄·5H₂O).
+step: Label each with solute, solvent, concentration and date.
+obs: Four labelled standard solutions.
+concl: Mass required = C × V × M in every case.
+
+::h Dilution
+
+Adding solvent lowers concentration but **does not change the moles of solute**.
+
+::formula Dilution (extension)
+expr: C₁V₁ = C₂V₂
+sym: C₁, V₁: concentration and volume before; C₂, V₂: after dilution
+rearr: V₁ = C₂V₂ ÷ C₁
+
+::example Diluting an acid | exam
+problem: What volume of 2.0 mol dm⁻³ HCl is needed to make 250 cm³ of 0.40 mol dm⁻³ HCl?
+step: n needed = 0.40 × 0.250 = 0.10 mol || n = C × V.
+step: V₁ = 0.10 ÷ 2.0 = 0.050 dm³ = 50 cm³ || V = n ÷ C.
+answer: Measure 50 cm³ of the 2.0 mol dm⁻³ acid and make up to 250 cm³ with water (adding acid to water).
+
+::callout common_mistake
+Always add concentrated acid to water slowly, with stirring. The dilution is highly exothermic; adding water to concentrated acid can boil the water locally and spray acid.
+
+@topic 3 Separation of components in mixtures
+::h Choosing a separation method
+
+Natural materials (ores, crude oil, sea water, air, plant material) are mixtures. The choice of method depends on **which physical property differs** between the components.
+
+::table Principle behind each method
+Method | Property difference used
+Mechanical methods | Density, particle size/shape, magnetism, electrical properties
+Evaporation | Volatility (only the unwanted part vaporises; vapour discarded)
+Filtration | Particle size (insoluble solid vs liquid/solution)
+Crystallisation | Solubility; exceeding saturation on concentrating
+Recrystallisation | Change of solubility with temperature; impurities in small amounts stay dissolved
+Solvent extraction | Different solubility in two immiscible solvents
+Distillation | Boiling point (volatility); vapour condensed and collected
+Chromatography | Different attraction to stationary phase vs solubility in mobile phase
+
+::h 3.3.1 Mechanical separation
+
+::img img_g11_c03_mechanical_methods_en | Mechanical separation methods.
+
+::table Mechanical methods (Table 3.3.1)
+Method | Use | Property
+Winnowing | Chaff from rice | Density (light chaff blown away)
+Sieving | Gravel from sand | Particle size
+Sifting | Sand from rice | Density
+Floating | Dud seeds from seed paddy | Density relative to water
+Water stream | Gold from ore | Density
+Magnetic separation | Ilmenite/magnetite from mineral sands | Magnetism
+
+::callout science_around_you
+At Pulmoddai, mineral sands are separated into ilmenite, rutile, zircon and monazite using differences in density, magnetic and electrical properties.
+
+::h 3.3.2 Evaporation
+
+The unwanted volatile component is evaporated and lost; the desired component remains. Examples: salt from sea water; **gold from gold amalgam** (mercury is boiled off and condensed for reuse).
+
+::h 3.3.3 Filtration
+
+A filter's pores let small particles (solvent molecules and dissolved ions) through but retain larger particles. **Residue** stays on the filter; **filtrate** passes through. Examples: coconut milk strainer, filter paper, sand filters at water purification plants.
+
+::img img_g11_c03_filtration_en | Filtration of a soil–salt–water mixture.
+
+::exp Activity 3.3.1: Filtering a soil–salt mixture
+aim: To separate an insoluble solid from a solution, and then the solute from the solvent.
+need: 10 g dry soil, 5 g NaCl, 50 cm³ water, filter paper, funnel, glass rod, beaker, flask, evaporating dish
+step: Stir the soil–salt mixture into the water and filter.
+step: Evaporate about 10 cm³ of filtrate.
+obs: Soil remains as residue; the filtrate is clear; white salt remains after evaporation.
+concl: Filtration separates on particle size; dissolved salt passes through and is recovered by evaporation.
+
+::h 3.3.4 Crystallisation
+
+When a saturated solution is concentrated further, the solute exceeds its solubility and separates as crystals. Used in sugar manufacture (purified, concentrated cane juice) and salt production.
+
+::img img_g11_c03_crystallisation_en | Crystallisation and recrystallisation.
+
+::exp Assignment 3.3.2: Salt by evaporation
+aim: To obtain salt crystals from a concentrated salt solution.
+need: Concentrated salt solution, an evaporating dish, a heat source or sunlight
+step: Heat gently until crystals appear at the edge, then leave to evaporate slowly.
+obs: Cubic crystals of salt form.
+concl: Crystals form once the solution is supersaturated by evaporation.
+
+::h 3.3.5 Recrystallisation
+
+1. Dissolve impure solid in minimum hot solvent (saturated when hot).
+2. Filter hot (removes insoluble impurities; hot so the product does not crystallise in the funnel).
+3. Cool: solubility falls, the solution is now supersaturated with the main solute, and pure crystals form.
+4. Soluble impurities are present in small amounts; the cold solution is not saturated with them, so they remain dissolved.
+
+::exp Activity 3.3.2: Recrystallising salt
+aim: To purify market salt by recrystallisation.
+need: 50 g market salt, 50 cm³ water at about 90 °C, filter paper, funnel, beaker, ice bath
+safety: Take care with hot water and glassware.
+step: Saturate the hot water with salt; filter hot.
+step: Cool the filtrate in ice, swirling gently.
+obs: Small, clear crystals appear.
+concl: Purer crystals are obtained; impurities remain in solution or on the filter.
+why: NaCl's solubility rises only slightly with temperature, so the yield is small; recrystallisation works best for solutes whose solubility rises steeply with temperature.
+
+::h 3.3.6 Solvent extraction
+
+::img img_g11_c03_solvent_extraction_en | Iodine moving from water into CCl₄.
+
+Iodine (non-polar) is only slightly soluble in water (polar) but very soluble in CCl₄ or cyclohexane (non-polar). On shaking, iodine passes into the CCl₄ layer (violet), leaving the water pale. A small volume of CCl₄ extracts most of the iodine from a large volume of water. The layers are separated (separating funnel) and CCl₄ evaporated.
+
+::def Solvent extraction
+Transferring a solute from a solvent in which it is less soluble into another, immiscible solvent in which it is more soluble.
+simple: Pull the solute into a better, non-mixing solvent.
+
+Applications: herbal medicinal extracts using ethanol; essential oils; decaffeination.
+
+::callout think_about_it
+q: Why is ethanol unsuitable for extracting iodine from an aqueous solution, although iodine dissolves well in ethanol?
+a: Ethanol is miscible with water, so no separate layer forms and the iodine cannot be separated from the water.
+
+::h 3.3.7 Distillation
+
+**Distillation** = boiling the mixture and **condensing** the vapour.
+
+::img img_g11_c03_liebig_condenser_en | The Liebig condenser.
+
+::exp Activity 3.3.3: Using a Liebig condenser
+aim: To obtain distilled water from well water.
+need: Distillation flask, thermometer, Liebig condenser, receiver, boiling chips, heat source, clamps
+safety: Add boiling chips; never heat a sealed system; clamp the condenser securely.
+step: Assemble with the condenser sloping downwards; water in at the lower end, out at the upper end; thermometer bulb level with the side arm.
+step: Heat and collect the distillate.
+obs: Distillate collects at about 100 °C; salts remain in the flask.
+concl: Water is separated from non-volatile solutes.
+why: The thermometer bulb at the side arm measures the temperature of the vapour actually entering the condenser.
+
+::h Simple distillation
+
+For a mixture of **one volatile component** and non-volatile components (well water, sea water desalination). No special control is needed.
+
+::img img_g11_c03_simple_distillation_en | Simple distillation.
+
+::h Fractional distillation
+
+For **several volatile components** with **considerably different boiling points**. A fractionating column provides controlled cooling: the vapour repeatedly condenses and re-vaporises, becoming richer in the more volatile component as it rises.
+
+::example Reasoning with boiling points | intermediate
+problem: A mixture contains A (b.p. 80 °C) and B (b.p. 40 °C). Describe what happens on fractional distillation.
+step: The mixture starts boiling just above 40 °C || Below A's boiling point.
+step: The vapour is rich in B; condensing near 40 °C gives mainly B || B is more volatile.
+step: As B is removed, the proportion of A rises and the boiling temperature rises || Composition shifts.
+step: Collecting at about 80 °C gives mainly A || Second fraction.
+answer: B distils first (around 40 °C), then A (around 80 °C), collected as separate fractions.
+
+::img img_g11_c03_fractionating_tower_en | Fractionating tower for crude oil.
+
+::table Crude oil fractions
+Fraction | Approx. b.p. | Leaves tower at | Use
+Refinery gases | < 25 °C | Top | LPG cylinders, chemicals
+Petrol | 40–75 °C | Upper | Vehicle fuel
+Naphtha | 75–150 °C | Upper-middle | Chemicals
+Kerosene | 150–240 °C | Middle | Jet fuel, lamps
+Diesel | 220–250 °C | Middle | Diesel engines
+Lubricating oil | 250–300 °C | Lower | Lubricants
+Furnace oil | > 250 °C | Lower | Ship fuel
+Bitumen | Residue | Bottom | Road surfacing
+
+::callout did_you_know
+Liquefied air (about −200 °C) is fractionally distilled: N₂ boils at −196 °C and O₂ at −183 °C, so nitrogen boils off first. CO₂ (sublimes at −78.5 °C) and water are removed before liquefaction so they do not freeze in the pipes.
+
+::h Steam distillation
+
+Essential oils are volatile, immiscible with water, and have boiling points above 100 °C; heating them to that temperature may decompose them. A mixture of two **immiscible** liquids boils **below** the boiling point of either (below 100 °C here), because each exerts its own vapour pressure. So oil and water co-distil below 100 °C, and the condensate separates into two layers.
+
+::img img_g11_c03_steam_distillation_en | Steam distillation of cinnamon leaves.
+
+::table Comparing types of distillation
+Feature | Simple | Fractional | Steam
+Mixture | One volatile + non-volatile | Several volatile, different b.p. | Heat-sensitive oil immiscible with water
+Special apparatus | Liebig condenser | Fractionating column | Steam generator
+Distillation temperature | b.p. of volatile part | Range | Below 100 °C
+Example | Distilled water | Crude oil, liquid air | Cinnamon leaf oil
+
+::h 3.3.8 Paper chromatography
+
+Separates and identifies **non-volatile** components. **Stationary phase:** paper (cellulose). **Mobile phase:** solvent. Components with strong attraction to the paper move slowly; weakly attracted (more soluble) components move faster.
+
+::img img_g11_c03_chromatography_en | Chromatography of chlorophyll extract.
+
+::exp Activity 3.3.4: Chromatography of a leaf extract
+aim: To separate the pigments in a spinach extract.
+need: Chromatography/filter paper strip, spinach, mortar and pestle, silk cloth, capillary tube, boiling tube, stopper with hook, acetone (or petrol/kerosene)
+safety: Organic solvents are flammable and their vapours harmful; no flames; ventilate.
+step: Prepare a concentrated extract; spot it repeatedly (drying between) on one spot near one end of the strip.
+step: Saturate the tube with solvent vapour; suspend the strip with its end in the solvent and the spot above the surface, not touching the walls.
+step: Remove when the solvent front nears the top; mark the front.
+obs: Separate coloured bands (e.g. yellow-orange carotene near the front, then yellow xanthophylls, then green chlorophylls) appear.
+concl: The leaf pigment is a mixture of several components.
+why: Saturating the tube stops the solvent evaporating from the paper surface, giving an even solvent front.
+
+::bullets Applications
+- Detecting toxins/pesticides in water
+- Detecting unauthorised dyes or harmful additives in food
+- Identifying active plant compounds
+
+::h Application: salt production in salterns
+
+::bullets Site requirements
+- Flat coastal land for easy access to sea water
+- Clayey soil with minimal percolation
+- Hot, dry, sunny, windy climate year-round
+- Low rainfall
+
+::img img_g11_c03_saltern_en | Saltern tanks and the salts deposited.
+
+::table Fractional crystallisation in a saltern
+Stage | Concentration (× sea water) | Precipitates
+Large, shallow tanks | ~2× | CaCO₃
+Medium tanks | ~4× | CaSO₄
+Small tanks | ~10× | NaCl
+Beyond (bittern/mother liquor) | Higher | MgCl₂, MgSO₄
+
+The order shows increasing solubility: **CaCO₃ < CaSO₄ < NaCl < MgCl₂**. Mg salts make salt bitter and deliquescent; heaping salt for about six months lets them absorb moisture and drain away. Pure NaCl is not hygroscopic.
+
+::h Application: essential oils
+
+::table Plant sources
+Plant | Part
+Vetiver | Roots
+Sandalwood | Stem (wood)
+Cinnamon | Bark, root, leaf
+Citronella, lemongrass, eucalyptus | Leaf
+Clove | Floral buds
+Rose, jasmine | Flowers
+Lemon, lime | Fruit
+Nutmeg | Seed
+
+Sri Lankan essential oils include cinnamon leaf and bark oil, citronella, pepper, cardamom, nutmeg, clove bud and eucalyptus oils. Uses: food flavouring (cinnamon bark, pepper, cardamom), medicinal ointments, toothpaste and soap perfumes.
+
+::bullets Extraction methods
+- **Steam distillation** (cinnamon leaf oil)
+- **Solvent extraction** with ether, chloroform or toluene, followed by evaporation of the solvent
+- **Expression** (pressing), e.g. citrus peel oils
+
+::callout try_it_yourself
+q: Assignment 3.3.5: Outline the traditional Sri Lankan method of cinnamon oil extraction.
+a: Leaves (or bark chips) are packed in a vessel over boiling water; steam carries oil vapour through a pipe cooled by water; the condensate collects in a receiver where oil separates from water and is drawn off. It is steam distillation on a village scale.
+
+::h Exercise answers
+
+::table Conceptual questions
+Q | Answer
+1 | Mixture: components not chemically combined, separable physically. Homogeneous: uniform composition. Solvent: component in excess. Solute: other components. Solution: homogeneous mixture. Solubility: mass dissolving in 100 g solvent at a given temperature.
+2 | Uniform composition; same colour, density and transparency throughout; components not seen separately
+3 | A solvent is polar if its molecules have bonds with uneven electron sharing (δ⁺/δ⁻) not cancelled by shape (water); non-polar if they do not (hexane, CCl₄)
+4 | (a) Non-polar latex does not dissolve in polar water. (b) Non-polar Styrofoam dissolves in non-polar petrol. (c) Pressure released → CO₂ solubility falls → bubbles.
+5 | Density
+6 | Similar: both vaporise a component by heating. Different: distillation condenses and keeps the vapour; evaporation discards it.
+9 | (a) and (d)
+10 | MgCl₂ > NaCl > CaSO₄ > CaCO₃
+11 | MgCl₂
+12 | Raise the temperature (or add more solvent)
+13 | CCl₄, cyclohexane
+14 | Iodine from water; herbal extracts / essential oils
+15 | Immiscible with the first solvent; solute more soluble in it
+16 | Difference in boiling points
+17 | Similar: both boil and condense. Different: fractional uses a column and separates several volatile components; simple separates one volatile component from non-volatile ones.
+18 | I: condensate runs down to the receiver. II: jacket fills completely and counter-flow gives maximum cooling.
+19 | Cinnamon leaf, citronella, clove oils
+20 | Paper chromatography
+
+::example Exercises 7 and 8 | intermediate
+problem: (7) Find C for: NaOH 10 g/200 cm³; CaCl₂ 27.75 g/500 cm³; Na₂CO₃ 53 g/2 dm³; HCl 36.5 g/0.5 dm³. (8) Mass of MgCl₂ for 500 cm³ of 0.5 mol dm⁻³ (Mg 24, Cl 35.5).
+step: NaOH: 0.25 mol ÷ 0.2 dm³ = 1.25 mol dm⁻³ || Given.
+step: CaCl₂: 0.25 mol ÷ 0.5 dm³ = 0.50 mol dm⁻³ || M = 111 (printed "11" is a misprint).
+step: Na₂CO₃: 0.50 mol ÷ 2 dm³ = 0.25 mol dm⁻³ || C = n ÷ V.
+step: HCl: 1.0 mol ÷ 0.5 dm³ = 2.0 mol dm⁻³ || C = n ÷ V.
+step: MgCl₂: M = 95; m = 0.5 × 0.5 × 95 = 23.75 g || m = C V M.
+answer: 1.25, 0.50, 0.25, 2.0 mol dm⁻³; 23.75 g of MgCl₂
+
+@summary
+sum: Mixtures: components not chemically combined, variable composition, separable by physical methods; classified as homogeneous (solutions) or heterogeneous, and by the states of components.
+sum: Solubility = mass of solute per 100 g solvent at a stated temperature; depends on temperature and on solute/solvent polarity (like dissolves like). Gas solubility rises with pressure and falls with temperature.
+sum: Composition: m/m, V/V, mole fraction (unitless, sum to 1), %, ppm, m/V (g dm⁻³), concentration n/V (mol dm⁻³).
+sum: Standard solutions: weigh accurately, transfer quantitatively, dissolve, make up exactly to the mark at eye level, mix, label.
+sum: Separation is chosen from the property that differs: density/size (mechanical, filtration), solubility (crystallisation, recrystallisation, solvent extraction), boiling point (evaporation, distillation), attraction to paper (chromatography).
+sum: Salterns: CaCO₃ → CaSO₄ → NaCl crystallise in order of increasing solubility; MgCl₂/MgSO₄ remain in bittern.
+sum: Steam distillation extracts heat-sensitive essential oils below 100 °C.
+formula: C = n ÷ V ; n = m ÷ M ; m = C × V × M
+formula: fraction × 100 = % ; fraction × 10⁶ = ppm ; C₁V₁ = C₂V₂
+exam: Always convert cm³ to dm³ and show units in every line of a concentration calculation.
+exam: For separation questions, name the method AND the property difference that makes it work.
+check: Can I explain like dissolves like in terms of attractions between particles?
+check: Can I predict the effect of each preparation error on the concentration?

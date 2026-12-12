@@ -26,3 +26,4 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 20 | Inheritance | done | done |
 | 11 | 1 | Living tissues | done | done |
 | 11 | 2 | Photosynthesis | done | done |
+| 11 | 3 | Mixtures | done | done |
