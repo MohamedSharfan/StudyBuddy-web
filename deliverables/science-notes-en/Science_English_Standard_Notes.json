@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 19,
+      "chapter_count": 20,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -16312,6 +16312,916 @@
                 "I can apply Ohm's law to components and networks.",
                 "I can read and write colour codes with tolerance ranges.",
                 "I can explain electrical safety using I = V ÷ R."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c20",
+          "chapter_number": 20,
+          "display_order": 20,
+          "chapter_name": "Inheritance",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c20_t01",
+              "topic_number": "20.1",
+              "display_order": 1,
+              "title": "Diversity among organisms"
+            },
+            {
+              "topic_id": "sci_g10_c20_t02",
+              "topic_number": "20.2",
+              "display_order": 2,
+              "title": "Mendel's experiments about inheritance"
+            },
+            {
+              "topic_id": "sci_g10_c20_t03",
+              "topic_number": "20.3",
+              "display_order": 3,
+              "title": "Basic concepts of genetics"
+            },
+            {
+              "topic_id": "sci_g10_c20_t04",
+              "topic_number": "20.4",
+              "display_order": 4,
+              "title": "Heredity of human"
+            },
+            {
+              "topic_id": "sci_g10_c20_t05",
+              "topic_number": "20.5",
+              "display_order": 5,
+              "title": "Sex determination of human"
+            },
+            {
+              "topic_id": "sci_g10_c20_t06",
+              "topic_number": "20.6",
+              "display_order": 6,
+              "title": "Human inherited disorders"
+            },
+            {
+              "topic_id": "sci_g10_c20_t07",
+              "topic_number": "20.7",
+              "display_order": 7,
+              "title": "Genetic engineering"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Distinguish inherited from acquired characteristics and explain intraspecific diversity",
+                "Analyse Mendel's monohybrid experiments and explain them with genes, Punnett squares and probability",
+                "Apply the terms genotype, phenotype, homozygous, heterozygous, dominant, recessive, linkage",
+                "Relate genes to DNA and chromosomes; explain human sex determination",
+                "Solve problems on sex-linked and autosomal recessive disorders",
+                "Evaluate applications and concerns of genetic engineering"
+              ],
+              "why_it_matters": "Genetics underpins plant and animal breeding, genetic counselling, forensic science and biotechnology.",
+              "after_this_chapter": "You should be able to predict and justify offspring ratios, interpret family data, and discuss gene technology critically."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c20_s_t00_b001",
+                "type": "heading",
+                "text": "Checklist"
+              },
+              {
+                "block_id": "sci_g10_c20_s_t00_b002",
+                "type": "table",
+                "headers": [
+                  "Idea",
+                  "Reminder"
+                ],
+                "rows": [
+                  [
+                    "Meiosis",
+                    "Gametes receive one chromosome of each homologous pair (haploid)"
+                  ],
+                  [
+                    "Fertilisation",
+                    "Restores the pairs (diploid zygote)"
+                  ],
+                  [
+                    "Probability",
+                    "Independent events multiply; alternative ways add"
+                  ]
+                ],
+                "caption": "Prerequisites"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c20_t01",
+                "display_order": 1,
+                "title": "Diversity among organisms",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b001",
+                    "type": "heading",
+                    "text": "Inherited and acquired characteristics"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b002",
+                    "type": "text",
+                    "text": "Members of a species share inherited features yet differ among themselves (human complexion, cat coat colour, flower colour in roses and orchids, fruit shape in tomato and brinjal)."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_inherited_traits_en",
+                    "caption": "Contrasting human traits."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b004",
+                    "type": "table",
+                    "headers": [
+                      "Common inherited",
+                      "Rare inherited",
+                      "Acquired (non-inherited)"
+                    ],
+                    "rows": [
+                      [
+                        "Complexion, curly/straight hair, free/attached earlobes, tongue rolling, thumb position when fingers are crossed, dimples, straight/curved thumb, widow's peak",
+                        "Syndactyly, polydactyly, albinism, blue/brown eyes",
+                        "Muscle growth from exercise, corns, scars"
+                      ]
+                    ],
+                    "caption": "Characteristics in humans"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b005",
+                    "type": "experiment",
+                    "title": "Activity 20.1: Family survey",
+                    "aim": "To trace inherited characteristics through the generations of a family.",
+                    "materials": [
+                      "List of traits; data from relatives on both sides"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Tabulate the traits of maternal and paternal relatives; identify traits shared across generations; look for traits that appear in you or your siblings but not in your parents."
+                    ],
+                    "observations": "Most traits are shared with the parents; occasionally a trait absent in the parents appears in a child and can be traced to a grandparent.",
+                    "conclusion": "Traits are inherited and may skip a generation.",
+                    "explanation": "A recessive trait can be carried, hidden, by heterozygous parents and appear in a homozygous recessive child.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t01_b006",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Assignment 20.1: traits such as the colour and pattern of skin or feathers, the shape of the beak, the taste of fruit and the shape of pods are stable across generations, which is evidence that they are inherited."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t02",
+                "display_order": 2,
+                "title": "Mendel's experiments about inheritance",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b001",
+                    "type": "heading",
+                    "text": "Experimental design"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b002",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Experimental value"
+                    ],
+                    "rows": [
+                      [
+                        "Short life cycle, easy to grow",
+                        "Many generations in a short time"
+                      ],
+                      [
+                        "Pure-breeding lines",
+                        "Known parental genotypes"
+                      ],
+                      [
+                        "Clear contrasting characters",
+                        "Unambiguous classification (no intermediates)"
+                      ],
+                      [
+                        "Self-pollinating, can be cross-pollinated",
+                        "Controlled crosses"
+                      ],
+                      [
+                        "Many seeds",
+                        "Large samples reduce chance effects"
+                      ]
+                    ],
+                    "caption": "Why Pisum sativum? (design value)"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b003",
+                    "type": "table",
+                    "headers": [
+                      "Character",
+                      "F₂ dominant",
+                      "F₂ recessive",
+                      "Ratio"
+                    ],
+                    "rows": [
+                      [
+                        "Flower colour",
+                        "705 purple",
+                        "224 white",
+                        "3.15 : 1"
+                      ],
+                      [
+                        "Seed colour",
+                        "6022 yellow",
+                        "2001 green",
+                        "3.01 : 1"
+                      ],
+                      [
+                        "Seed shape",
+                        "5474 round",
+                        "1850 wrinkled",
+                        "2.96 : 1"
+                      ],
+                      [
+                        "Pod shape",
+                        "882 inflated",
+                        "299 constricted",
+                        "2.95 : 1"
+                      ],
+                      [
+                        "Pod colour",
+                        "428 green",
+                        "152 yellow",
+                        "2.82 : 1"
+                      ],
+                      [
+                        "Flower position",
+                        "652 axial",
+                        "207 terminal",
+                        "3.15 : 1"
+                      ],
+                      [
+                        "Plant height",
+                        "787 tall",
+                        "277 short",
+                        "2.84 : 1"
+                      ]
+                    ],
+                    "caption": "Table 20.1 with calculated ratios"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_mendel_results_en",
+                    "caption": "All ratios approximate 3 : 1; the largest sample (seed colour) is closest."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b005",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Assignment 20.2: Why did Mendel use large samples and repeat his experiments?",
+                    "answer": "Gamete combination is random, so small samples can deviate widely from the expected ratio. Large, repeated samples reduce the effect of chance and reveal the true pattern. This is shown in the data: 8023 seeds gave 3.01 : 1, while 580 pods gave 2.82 : 1.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b006",
+                    "type": "heading",
+                    "text": "Genetic explanation"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_monohybrid_cross_en",
+                    "caption": "TT × tt → Tt; Tt × Tt → 1 TT : 2 Tt : 1 tt."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b008",
+                    "type": "table",
+                    "headers": [
+                      "Generation",
+                      "Genotypes",
+                      "Phenotypes"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "TT × tt",
+                        "Tall × short"
+                      ],
+                      [
+                        "Gametes",
+                        "T ; t",
+                        "–"
+                      ],
+                      [
+                        "F₁",
+                        "Tt",
+                        "All tall"
+                      ],
+                      [
+                        "F₁ gametes",
+                        "T, t (1 : 1) from each parent",
+                        "–"
+                      ],
+                      [
+                        "F₂",
+                        "1 TT : 2 Tt : 1 tt",
+                        "3 tall : 1 short"
+                      ]
+                    ],
+                    "caption": "Generations in the monohybrid cross"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b009",
+                    "type": "worked_example",
+                    "title": "Predicting numbers",
+                    "level": "intermediate",
+                    "problem": "An F₂ generation of a monohybrid cross for seed colour has 1200 plants. (a) How many are expected to be green (recessive)? (b) Of the yellow plants, what fraction is expected to be heterozygous? (c) How many plants are expected to be pure-breeding?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 1/4 × 1200 = 300 green",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Yellow = YY + Yy = 1 + 2 parts, so 2/3 are Yy",
+                        "explanation": "Exclude the yy plants first."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) Pure-breeding = YY + yy = 1/4 + 1/4 = 1/2 → 600",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 300 (b) 2/3 (c) 600"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b010",
+                    "type": "worked_example",
+                    "title": "Assignment 20.3: Seed shape",
+                    "level": "foundation",
+                    "problem": "Show a cross for seed shape (R round, r wrinkled) from pure-breeding parents to F₂.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "P: RR × rr → F₁ all Rr (round)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "F₂: RR, Rr, Rr, rr",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "1 RR : 2 Rr : 1 rr; 3 round : 1 wrinkled"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b011",
+                    "type": "heading",
+                    "text": "Probability model"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b012",
+                    "type": "experiment",
+                    "title": "Activity 20.2: Bead model",
+                    "aim": "To model random gamete combination.",
+                    "materials": [
+                      "Two containers, each with 50 red and 50 white beads"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Draw one bead from each container, record the pair, replace the beads; repeat 50 times; pool the class results."
+                    ],
+                    "observations": "RR, RW, WR and WW each occur in about 1/4 of the draws.",
+                    "conclusion": "RR : (RW + WR) : WW ≈ 1 : 2 : 1, matching TT : Tt : tt.",
+                    "explanation": "Each container is a heterozygous parent producing two kinds of gametes in equal numbers. Replacement keeps each probability at 1/2, as in independent fertilisations. Pooling the class results increases the sample size and brings the ratio closer to 1 : 2 : 1.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c20_bead_probability_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t02_b013",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Product rule: P(T from father and T from mother) = 1/2 × 1/2 = 1/4. Sum rule: P(Tt) = P(T♂ t♀) + P(t♂ T♀) = 1/4 + 1/4 = 1/2."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t03",
+                "display_order": 3,
+                "title": "Basic concepts of genetics",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b001",
+                    "type": "heading",
+                    "text": "Terms"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b002",
+                    "type": "table",
+                    "headers": [
+                      "Term",
+                      "Meaning",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Gene",
+                        "DNA base sequence for a particular character, at a fixed locus on a chromosome",
+                        "Gene for seed shape"
+                      ],
+                      [
+                        "Dominant / recessive",
+                        "Expressed in heterozygote / hidden in heterozygote",
+                        "R round / r wrinkled"
+                      ],
+                      [
+                        "Homozygous / heterozygous",
+                        "Identical / different gene pair",
+                        "RR, rr / Rr"
+                      ],
+                      [
+                        "Gene expression (as used in the textbook)",
+                        "The gene pair present for a character",
+                        "Rr"
+                      ],
+                      [
+                        "Genotype / phenotype",
+                        "Gene composition / observable trait",
+                        "Rr / round"
+                      ]
+                    ],
+                    "caption": "Key terms"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_dna_helix_en",
+                    "caption": "DNA double helix (Watson and Crick, 1953)."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b004",
+                    "type": "text",
+                    "text": "DNA: two antiparallel sugar–phosphate strands twisted into a double helix and joined by complementary base pairs A–T and C–G. The base sequence encodes genetic information."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b005",
+                    "type": "worked_example",
+                    "title": "Base pairing",
+                    "level": "foundation",
+                    "problem": "One strand of a DNA segment reads A T T G C A C. Write the complementary strand.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "A ↔ T, C ↔ G",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "T A A C G T G"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_homologous_chromosomes_en",
+                    "caption": "Homologous chromosomes carry alleles at the same locus."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t03_b007",
+                    "type": "text",
+                    "text": "Homologous chromosomes match in length, width and centromere position, and carry genes for the same characters at corresponding loci; one comes from each parent. Mendel's results require the members of a gene pair to **segregate** into different gametes and different gene pairs to assort **independently**. Morgan found that genes on the same chromosome tend to be inherited together (**linkage**), giving ratios that differ from Mendel's predictions."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t04",
+                "display_order": 4,
+                "title": "Heredity of human",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t04_b001",
+                    "type": "heading",
+                    "text": "Chromosome number"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t04_b002",
+                    "type": "text",
+                    "text": "Heredity is the transmission of characters; inheritance is the process. Chromosome number is constant for a species and is independent of complexity."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t04_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_chromosome_numbers_en",
+                    "caption": "Table 20.2 data."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t04_b004",
+                    "type": "table",
+                    "headers": [
+                      "Organism",
+                      "Number"
+                    ],
+                    "rows": [
+                      [
+                        "Garden pea",
+                        "14"
+                      ],
+                      [
+                        "Onion",
+                        "16"
+                      ],
+                      [
+                        "Maize",
+                        "20"
+                      ],
+                      [
+                        "Paddy, tomato",
+                        "24"
+                      ],
+                      [
+                        "Horse",
+                        "33 (textbook value; standard references give 64)"
+                      ],
+                      [
+                        "Mouse",
+                        "40"
+                      ],
+                      [
+                        "Human",
+                        "46"
+                      ],
+                      [
+                        "Chimpanzee",
+                        "48"
+                      ],
+                      [
+                        "Pineapple",
+                        "50"
+                      ],
+                      [
+                        "Carp",
+                        "104"
+                      ]
+                    ],
+                    "caption": "Table 20.2"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t05",
+                "display_order": 5,
+                "title": "Sex determination of human",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t05_b001",
+                    "type": "heading",
+                    "text": "XX and XY"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t05_b002",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_sex_determination_en",
+                    "caption": "The sperm determines the sex."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t05_b003",
+                    "type": "text",
+                    "text": "Humans have 22 pairs of autosomes and one pair of sex chromosomes (XX in females, XY in males). In meiosis the sex chromosomes separate: every egg carries 22 + X; sperms carry 22 + X or 22 + Y in equal numbers."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t05_b004",
+                    "type": "worked_example",
+                    "title": "Probability of sex",
+                    "level": "intermediate",
+                    "problem": "(a) What is the probability that a child is a boy? (b) A couple has two children: what is the probability that both are girls? (c) A couple has three girls: what is the probability that the fourth child is a boy?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 1/2",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 1/2 × 1/2 = 1/4",
+                        "explanation": "Independent events."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 1/2",
+                        "explanation": "Each fertilisation is independent of the previous ones."
+                      }
+                    ],
+                    "final_answer": "(a) 1/2 (b) 1/4 (c) 1/2"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t06",
+                "display_order": 6,
+                "title": "Human inherited disorders",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b001",
+                    "type": "heading",
+                    "text": "Sex-linked recessive inheritance"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b002",
+                    "type": "text",
+                    "text": "The Y chromosome lacks most of the genes on the X, so males are **hemizygous** for X-linked genes: a single recessive allele is expressed. Females need two recessive alleles; heterozygous females are carriers."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_haemophilia_cross_en",
+                    "caption": "XᴴXʰ × XᴴY."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b004",
+                    "type": "table",
+                    "headers": [
+                      "Parents",
+                      "Daughters",
+                      "Sons"
+                    ],
+                    "rows": [
+                      [
+                        "Carrier mother XᴴXʰ × normal father XᴴY",
+                        "1/2 normal, 1/2 carriers",
+                        "1/2 normal, 1/2 haemophilic"
+                      ],
+                      [
+                        "Normal mother XᴴXᴴ × haemophilic father XʰY",
+                        "All carriers",
+                        "All normal"
+                      ],
+                      [
+                        "Carrier mother XᴴXʰ × haemophilic father XʰY",
+                        "1/2 carriers, 1/2 haemophilic",
+                        "1/2 normal, 1/2 haemophilic"
+                      ]
+                    ],
+                    "caption": "Haemophilia crosses (H normal, h haemophilia)"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b005",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "A father passes his X only to his daughters and his Y only to his sons. So an X-linked disorder is never passed from father to son."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_colour_blindness_cross_en",
+                    "caption": "Colour-blind mother × normal father."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b007",
+                    "type": "worked_example",
+                    "title": "Colour blindness",
+                    "level": "exam",
+                    "problem": "Writing X(C) for normal and X(c) for colour blind: (a) a colour-blind woman marries a normal man; (b) a carrier woman marries a colour-blind man. Give the expected children.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) X(c)X(c) × X(C)Y → daughters X(C)X(c) (all carriers); sons X(c)Y (all colour blind)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) X(C)X(c) × X(c)Y → daughters X(C)X(c) carrier or X(c)X(c) colour blind (1 : 1); sons X(C)Y normal or X(c)Y colour blind (1 : 1)",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) all daughters carriers, all sons colour blind (b) half of the daughters and half of the sons colour blind"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b008",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Consanguineous marriages raise the probability that both partners carry the same rare recessive allele inherited from a common ancestor. This is why sex-linked disorders in females, and autosomal recessive disorders such as thalassaemia, become more frequent in such families."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b009",
+                    "type": "heading",
+                    "text": "Mutations and autosomal recessive disorders"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b010",
+                    "type": "text",
+                    "text": "Gene mutations (changes in the DNA of a single gene) may be spontaneous or caused by radiation or chemicals, and are then inherited."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b011",
+                    "type": "table",
+                    "headers": [
+                      "Disorder",
+                      "Defect",
+                      "Affected",
+                      "Carrier"
+                    ],
+                    "rows": [
+                      [
+                        "Albinism",
+                        "Gene for melanin production mutated; white skin, hair and eyelashes",
+                        "aa",
+                        "Aa (normal appearance)"
+                      ],
+                      [
+                        "Thalassaemia",
+                        "Gene for haemoglobin production mutated; reduced haemoglobin causes anaemia",
+                        "tt",
+                        "Tt"
+                      ]
+                    ],
+                    "caption": "Autosomal recessive disorders"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b012",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_recessive_disorder_cross_en",
+                    "caption": "Carrier × carrier gives a 1/4 risk."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b013",
+                    "type": "worked_example",
+                    "title": "Genetic counselling",
+                    "level": "exam",
+                    "problem": "Two normal parents have an albino child. (a) Give the parents' genotypes. (b) What is the probability that their next child is albino? (c) What is the probability that a normally pigmented sibling is a carrier?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) The child is aa, so each parent passed a; the parents look normal, so both are Aa",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Aa × Aa → 1/4 aa",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) The normal children are AA : Aa = 1 : 2, so P(carrier) = 2/3",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) Aa × Aa (b) 1/4 (c) 2/3 (This also answers Exercise 3.)"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b014",
+                    "type": "heading",
+                    "text": "Applying genetics in breeding"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b015",
+                    "type": "text",
+                    "text": "Selective breeding gives high-milk cows, high-laying hens, fast-growing broilers, high-yielding or pest-resistant crops and seedless fruits. Improved wheat raised American farm output; Sri Lankan research and breeding centres apply the same principles to meet the food demand of a growing population."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t06_b016",
+                    "type": "worked_example",
+                    "title": "Exercise 5: Test cross",
+                    "level": "exam",
+                    "problem": "Green (G) is dominant to yellow (g). Using a homozygous yellow plant, determine the genotype of a green-seeded plant.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Cross green (G?) × yellow (gg)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "GG × gg → all Gg, green",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Gg × gg → 1 Gg : 1 gg, green : yellow = 1 : 1",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "Any yellow offspring show that the plant is Gg; a large progeny that is all green indicates GG."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c20_t07",
+                "display_order": 7,
+                "title": "Genetic engineering",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b001",
+                    "type": "heading",
+                    "text": "Recombinant DNA"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b002",
+                    "type": "text",
+                    "text": "Recombinant DNA technology (genetic engineering, gene technology) combines DNA fragments from different sources and alters an organism's genotype by adding or removing DNA."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_recombinant_insulin_en",
+                    "caption": "Human insulin gene → plasmid → E. coli → insulin."
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b004",
+                    "type": "table",
+                    "headers": [
+                      "Field",
+                      "Applications"
+                    ],
+                    "rows": [
+                      [
+                        "Agriculture and food",
+                        "Herbicide- and pest-resistant crops (bacterial genes); golden rice (vitamin A); cold-tolerant tomato (fish gene); more productive cattle and more nutritious milk; GM foods"
+                      ],
+                      [
+                        "Industry",
+                        "Enzymes (amylase), amino acids (MSG), vitamins B12 and E (cyanobacteria), bioremediation of fuel and waste pollution"
+                      ],
+                      [
+                        "Medicine",
+                        "Insulin and growth hormone from bacteria; antibiotic production; genes to stimulate new arteries; gene therapy; DNA fingerprinting in forensic medicine"
+                      ]
+                    ],
+                    "caption": "Applications"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b005",
+                    "type": "table",
+                    "headers": [
+                      "Benefits",
+                      "Concerns"
+                    ],
+                    "rows": [
+                      [
+                        "Higher food production and nutrition",
+                        "Possible ecological effects (gene transfer to wild species, resistant pests)"
+                      ],
+                      [
+                        "Cheaper, safer human medicines",
+                        "Ethical issues in modifying humans"
+                      ],
+                      [
+                        "Diagnosis and treatment of genetic disorders",
+                        "Privacy: misuse of genetic data by insurers and employers"
+                      ],
+                      [
+                        "Forensic identification",
+                        "Unequal access; patenting of life forms"
+                      ]
+                    ],
+                    "caption": "Benefits and concerns"
+                  },
+                  {
+                    "block_id": "sci_g10_c20_s_t07_b006",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercises 1, 2, 4 and 6.",
+                    "answer": "(1) Carrier female XᶜXᵒ: option 2. (2) BB × bb → all Bb, so 0% have a parental genotype: option 4. (4) Both genotype and phenotype change: option 3. (6) Option 3, insurers using genome data to judge applicants, is the harmful effect expected; option 2 also raises ethical issues, but options 1 and 4 are benefits.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Inherited traits cause intraspecific diversity; acquired traits are not inherited.",
+                "Monohybrid cross: F₁ uniform (dominant); F₂ 3 : 1 phenotypes, 1 : 2 : 1 genotypes.",
+                "Segregation of gene pairs into gametes and random fertilisation explain the ratios (product and sum rules).",
+                "Genes are DNA base sequences at loci on homologous chromosomes; linked genes are inherited together.",
+                "Humans: 46 chromosomes; XX female, XY male; the sperm decides the sex.",
+                "X-linked recessive disorders mainly affect males; autosomal recessive disorders need aa; carriers are heterozygous.",
+                "Genetic engineering transfers genes between organisms for agriculture, industry and medicine, with ethical and ecological considerations."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Define symbols; show gametes; give both genotype and phenotype ratios.",
+                "Use the test cross to distinguish homozygous from heterozygous dominant individuals.",
+                "Condition probabilities correctly (e.g. 2/3 carriers among normal offspring of carriers)."
+              ],
+              "learning_checklist": [
+                "I can analyse monohybrid crosses quantitatively.",
+                "I can solve sex-linked and autosomal recessive problems.",
+                "I can evaluate applications of gene technology."
               ]
             }
           }
