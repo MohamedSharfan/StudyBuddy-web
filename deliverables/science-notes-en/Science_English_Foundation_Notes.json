@@ -26722,7 +26722,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 3,
+      "chapter_count": 4,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -30901,6 +30901,1362 @@
               "learning_checklist": [
                 "Can I explain why the salts in a saltern crystallise in a particular order?",
                 "Can I list the steps for preparing a standard solution and the reason for each?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c04",
+          "chapter_number": 4,
+          "display_order": 4,
+          "chapter_name": "Waves and their applications",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c04_t01",
+              "topic_number": "4.1",
+              "display_order": 1,
+              "title": "Mechanical waves"
+            },
+            {
+              "topic_id": "sci_g11_c04_t02",
+              "topic_number": "4.2",
+              "display_order": 2,
+              "title": "Electromagnetic waves"
+            },
+            {
+              "topic_id": "sci_g11_c04_t03",
+              "topic_number": "4.3",
+              "display_order": 3,
+              "title": "Sound"
+            }
+          ],
+          "grade": 11,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "What a wave is, and why a wave carries energy but not the material of the medium",
+                "Mechanical waves: transverse and longitudinal, with crests, troughs, compressions and rarefactions",
+                "Amplitude, wavelength, period, frequency and speed, and how to use v = f λ",
+                "Electromagnetic waves, the electromagnetic spectrum and the uses and dangers of each part",
+                "How sound is produced and travels, why it needs a medium, and its speed in air, water and steel",
+                "Pitch, loudness and quality of sound; the human hearing range; infrasound and ultrasound and their uses",
+                "The three groups of musical instruments and what decides their pitch"
+              ],
+              "why_it_matters": "Waves bring you light from the Sun, music to your ears, calls to your phone and pictures of a baby before it is born. Understanding waves explains how all of these work.",
+              "after_this_chapter": "After this chapter you will be able to describe and draw both kinds of mechanical wave, calculate wave speed, frequency and wavelength, name the parts of the electromagnetic spectrum in order, and explain the characteristics and uses of sound."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c04_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas you need first"
+              },
+              {
+                "block_id": "sci_g11_c04_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Medium",
+                    "simple_meaning": "The material a wave travels through",
+                    "example": "Water, air, a rope, steel"
+                  },
+                  {
+                    "term": "Vibration / oscillation",
+                    "simple_meaning": "A repeated back-and-forth (or up-and-down) movement",
+                    "example": "A plucked guitar string"
+                  },
+                  {
+                    "term": "Displacement",
+                    "simple_meaning": "How far a particle has moved from its rest position",
+                    "example": "2 cm above the rest position"
+                  },
+                  {
+                    "term": "Perpendicular",
+                    "simple_meaning": "At right angles (90°)",
+                    "example": "Up–down is perpendicular to left–right"
+                  },
+                  {
+                    "term": "Parallel",
+                    "simple_meaning": "In the same direction (or opposite), side by side",
+                    "example": "Back–forth along the line of travel"
+                  },
+                  {
+                    "term": "Vacuum",
+                    "simple_meaning": "Space with no particles at all",
+                    "example": "Outer space"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g11_c04_f_t00_b003",
+                "type": "heading",
+                "text": "Powers of ten (you will need these)"
+              },
+              {
+                "block_id": "sci_g11_c04_f_t00_b004",
+                "type": "table",
+                "headers": [
+                  "Written as",
+                  "Means",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "10³",
+                    "1000",
+                    "1 kHz = 10³ Hz"
+                  ],
+                  [
+                    "10⁶",
+                    "1 000 000",
+                    "1 MHz = 10⁶ Hz"
+                  ],
+                  [
+                    "10⁸",
+                    "100 000 000",
+                    "speed of light 3 × 10⁸ m s⁻¹"
+                  ],
+                  [
+                    "10⁻⁹",
+                    "0.000 000 001",
+                    "1 nm = 10⁻⁹ m"
+                  ]
+                ],
+                "caption": "Standard form reminders"
+              },
+              {
+                "block_id": "sci_g11_c04_f_t00_b005",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "A wave moves **energy** from one place to another. The particles of the medium only move back and forth (or up and down) around their rest positions. **They do not travel along with the wave.**"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c04_t01",
+                "display_order": 1,
+                "title": "Mechanical waves",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b001",
+                    "type": "heading",
+                    "text": "What is a wave?"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b002",
+                    "type": "text",
+                    "text": "Drop a pebble into still water: circular ripples spread out. Shake one end of a rope: a disturbance travels along the rope."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b003",
+                    "type": "definition",
+                    "term": "Wave",
+                    "definition": "A disturbance that travels through a medium or through space, carrying energy from one point to another.",
+                    "simple_explanation": "A moving disturbance that carries energy."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b004",
+                    "type": "text",
+                    "text": "If a plastic ball floats on the water, it just bobs **up and down** as the ripples pass. It does not move along with the ripples. Energy reached the ball through the water wave, but the water itself did not travel to the edge of the pond."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b005",
+                    "type": "table",
+                    "headers": [
+                      "Needs a medium",
+                      "Does not need a medium"
+                    ],
+                    "rows": [
+                      [
+                        "Water waves (in water)",
+                        "Light from the Sun"
+                      ],
+                      [
+                        "Waves on a rope (in the rope)",
+                        "Heat (infrared) from the Sun"
+                      ],
+                      [
+                        "Sound (in air, liquids and solids)",
+                        "Radio waves"
+                      ]
+                    ],
+                    "caption": "Waves with and without a medium"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b006",
+                    "type": "heading",
+                    "text": "Mechanical waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b007",
+                    "type": "experiment",
+                    "title": "Activity 4.1: Making a wave on a slinky",
+                    "aim": "To see a wave travel along a slinky.",
+                    "materials": [
+                      "A slinky (a coil of steel wire), a smooth table"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Lay the slinky on the table and hold one end.",
+                      "Shake that end quickly from side to side on the table."
+                    ],
+                    "observations": "A wave travels along the slinky away from your hand.",
+                    "conclusion": "The slinky is the medium; the wave needs it in order to travel.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b008",
+                    "type": "definition",
+                    "term": "Mechanical wave",
+                    "definition": "A wave that needs a material medium to travel.",
+                    "simple_explanation": "A wave that must have something to travel through."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b009",
+                    "type": "text",
+                    "text": "Examples: water waves, sound waves in air, waves on a plucked guitar string."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b010",
+                    "type": "text",
+                    "text": "Mechanical waves are divided into two types, depending on how the particles move compared with the direction the wave travels:\n1. Transverse waves\n2. Longitudinal waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b011",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_wave_types_table_en",
+                    "caption": "Transverse and longitudinal waves compared."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b012",
+                    "type": "heading",
+                    "text": "4.1.1 Transverse waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b013",
+                    "type": "experiment",
+                    "title": "Activity 4.2: Watching ribbons on a slinky",
+                    "aim": "To compare the movement of the slinky coils with the direction of the wave.",
+                    "materials": [
+                      "A slinky, a few small pieces of ribbon"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Tie ribbons to several coils.",
+                      "Shake one end of the slinky from side to side on the table.",
+                      "Watch how the ribbons move."
+                    ],
+                    "observations": "The wave travels along the slinky away from your hand, but each ribbon only moves from side to side.",
+                    "conclusion": "The particles move at right angles to the direction of the wave. This is a transverse wave.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b014",
+                    "type": "definition",
+                    "term": "Transverse wave",
+                    "definition": "A wave in which the particles of the medium move perpendicular (at 90°) to the direction in which the wave travels.",
+                    "simple_explanation": "Particles go up and down; the wave goes along."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b015",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_transverse_wave_en",
+                    "caption": "A transverse wave: crests, troughs and particle motion."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b016",
+                    "type": "bullets",
+                    "items": [
+                      "**Crest:** the highest point, where particles have moved furthest upward.",
+                      "**Trough:** the lowest point, where particles have moved furthest downward."
+                    ],
+                    "title": "Parts of a transverse wave"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b017",
+                    "type": "text",
+                    "text": "Water waves are transverse: a floating ball moves up and down, so the force from the water particles is vertical, while the wave spreads horizontally. A rope tied to a post and shaken up and down also carries a transverse wave."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b018",
+                    "type": "heading",
+                    "text": "4.1.2 Longitudinal waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b019",
+                    "type": "experiment",
+                    "title": "Activity 4.3: Pushing and pulling a slinky",
+                    "aim": "To make a longitudinal wave.",
+                    "materials": [
+                      "A slinky, a piece of ribbon"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fix one end of the slinky. Tie a ribbon to one coil.",
+                      "Push the free end forward and pull it back again and again along the length of the slinky."
+                    ],
+                    "observations": "Bunched-up regions and stretched-out regions travel along the slinky. The ribbon moves forward and back along the slinky's length.",
+                    "conclusion": "The particles move parallel to the direction of the wave. This is a longitudinal wave.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b020",
+                    "type": "bullets",
+                    "items": [
+                      "**Compression:** a region where the coils (particles) are pushed close together.",
+                      "**Rarefaction:** a region where the coils (particles) are spread apart."
+                    ],
+                    "title": "Parts of a longitudinal wave"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b021",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_longitudinal_wave_en",
+                    "caption": "A longitudinal wave: compressions and rarefactions."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b022",
+                    "type": "definition",
+                    "term": "Longitudinal wave",
+                    "definition": "A wave in which the particles of the medium move parallel to the direction in which the wave travels.",
+                    "simple_explanation": "Particles move back and forth along the same line as the wave."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b023",
+                    "type": "text",
+                    "text": "Touch the arm of a sounding tuning fork lightly: you feel it vibrating. Its arms move back and forth and push on the air, making a sound wave. **Sound in air is a longitudinal wave.**"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b024",
+                    "type": "table",
+                    "headers": [
+                      "Transverse waves",
+                      "Longitudinal waves"
+                    ],
+                    "rows": [
+                      [
+                        "Particles move perpendicular to the wave direction",
+                        "Particles move parallel to the wave direction"
+                      ],
+                      [
+                        "Have crests and troughs",
+                        "Have compressions and rarefactions"
+                      ],
+                      [
+                        "Travel along surfaces of liquids and solids, along strings and wires",
+                        "Travel through solids, liquids and gases"
+                      ],
+                      [
+                        "Example: water waves",
+                        "Example: sound waves"
+                      ]
+                    ],
+                    "caption": "Transverse versus longitudinal"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b025",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Wrong: \"In a water wave the water flows towards the shore with the wave.\" Right: water particles mainly move **up and down**. Only the **energy** (the wave shape) travels towards the shore."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b026",
+                    "type": "heading",
+                    "text": "4.1.3 Quantities that describe a wave"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b027",
+                    "type": "text",
+                    "text": "We study simple, smooth (sinusoidal) waves."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b028",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_wave_quantities_en",
+                    "caption": "(a) displacement against distance; (b) displacement of one particle against time."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b029",
+                    "type": "table",
+                    "headers": [
+                      "Quantity",
+                      "Symbol",
+                      "Meaning",
+                      "Unit"
+                    ],
+                    "rows": [
+                      [
+                        "Amplitude",
+                        "a",
+                        "Maximum displacement of a particle from its rest position",
+                        "m (or cm)"
+                      ],
+                      [
+                        "Wavelength",
+                        "λ (lambda)",
+                        "Distance between two nearest particles in the same state of motion, e.g. crest to next crest or trough to next trough",
+                        "m"
+                      ],
+                      [
+                        "Period",
+                        "T",
+                        "Time for one particle to make one complete oscillation (also the time for the wave to move one wavelength)",
+                        "s"
+                      ],
+                      [
+                        "Frequency",
+                        "f",
+                        "Number of oscillations per second",
+                        "hertz (Hz)"
+                      ],
+                      [
+                        "Speed",
+                        "v",
+                        "Distance the wave travels per second",
+                        "m s⁻¹"
+                      ]
+                    ],
+                    "caption": "Wave quantities"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b030",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**1 Hz = one oscillation per second.** Slow back-and-forth motions are often called oscillations; fast ones are called vibrations."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b031",
+                    "type": "formula",
+                    "name": "Frequency and period",
+                    "expression": "f = 1 ÷ T",
+                    "symbols": [
+                      {
+                        "symbol": "f = frequency (Hz), T = period (s)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "T = 1 ÷ f"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b032",
+                    "type": "formula",
+                    "name": "Wave speed",
+                    "expression": "v = f λ",
+                    "symbols": [
+                      {
+                        "symbol": "v = speed (m s⁻¹), f = frequency (Hz), λ = wavelength (m)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "v = λ ÷ T",
+                      "f = v ÷ λ",
+                      "λ = v ÷ f"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b033",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_wave_equation_en",
+                    "caption": "The wave equation."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b034",
+                    "type": "text",
+                    "text": "Why v = f λ? In one period T the wave moves one wavelength λ. Speed = distance ÷ time = λ ÷ T. Since 1/T = f, v = f λ."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b035",
+                    "type": "worked_example",
+                    "title": "Frequency from counting vibrations",
+                    "level": "foundation",
+                    "problem": "A metal blade makes 50 vibrations in 5 seconds. Find the frequency and the period.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "f = number of vibrations ÷ time = 50 ÷ 5",
+                        "explanation": "Vibrations per second."
+                      },
+                      {
+                        "step": 2,
+                        "working": "f = 10 Hz",
+                        "explanation": "Calculate."
+                      },
+                      {
+                        "step": 3,
+                        "working": "T = 1 ÷ f = 1 ÷ 10 = 0.1 s",
+                        "explanation": "Period is the reciprocal."
+                      }
+                    ],
+                    "final_answer": "Frequency 10 Hz; period 0.1 s"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b036",
+                    "type": "worked_example",
+                    "title": "Speed of a water wave",
+                    "level": "foundation",
+                    "problem": "Water waves have a frequency of 2 Hz and a wavelength of 0.5 m. Find their speed.",
+                    "given": [
+                      "f = 2 Hz, λ = 0.5 m"
+                    ],
+                    "required": "v",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "v = f λ",
+                        "explanation": "Write the formula."
+                      },
+                      {
+                        "step": 2,
+                        "working": "v = 2 × 0.5 = 1 m s⁻¹",
+                        "explanation": "Substitute."
+                      }
+                    ],
+                    "final_answer": "1 m s⁻¹"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b037",
+                    "type": "worked_example",
+                    "title": "Wavelength of a sound",
+                    "level": "foundation",
+                    "problem": "A sound of frequency 330 Hz travels in air at 330 m s⁻¹. Find its wavelength.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "λ = v ÷ f",
+                        "explanation": "Rearrange v = f λ."
+                      },
+                      {
+                        "step": 2,
+                        "working": "λ = 330 ÷ 330 = 1 m",
+                        "explanation": "Substitute."
+                      }
+                    ],
+                    "final_answer": "1 m",
+                    "common_mistake": "Multiplying v × f instead of dividing."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b038",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "In a wave diagram, the distance from one crest to the next is 4 cm and the height of a crest above the centre line is 1 cm. State the wavelength and the amplitude.",
+                    "answer": "Wavelength = 4 cm; amplitude = 1 cm. (The amplitude is measured from the centre line, not from trough to crest.)",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t01_b039",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Wrong: amplitude = distance from trough to crest. Right: amplitude = distance from the **centre (rest) line** to a crest (or to a trough). Trough to crest is **twice** the amplitude."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c04_t02",
+                "display_order": 2,
+                "title": "Electromagnetic waves",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b001",
+                    "type": "heading",
+                    "text": "What are electromagnetic waves?"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b002",
+                    "type": "text",
+                    "text": "A radio telescope receives radio waves from distant stars. Radio waves are **electromagnetic (EM) waves**."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_em_wave_en",
+                    "caption": "An electromagnetic wave: electric and magnetic fields at right angles."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b004",
+                    "type": "text",
+                    "text": "- An EM wave is made of an **electric field** and a **magnetic field** that vibrate **at right angles (90°) to each other**.\n- The wave travels **at right angles to both** fields.\n- So EM waves are **transverse** waves.\n- They do **not need a medium**: they travel through a vacuum."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b005",
+                    "type": "table",
+                    "headers": [
+                      "Characteristic",
+                      "Detail"
+                    ],
+                    "rows": [
+                      [
+                        "Medium",
+                        "Not needed; travel through a vacuum"
+                      ],
+                      [
+                        "Speed in a vacuum",
+                        "3 × 10⁸ m s⁻¹ (more exactly 2.998 × 10⁸ m s⁻¹)"
+                      ],
+                      [
+                        "Speed in materials",
+                        "Less than in a vacuum (wavelength also changes)"
+                      ],
+                      [
+                        "Effect of electric or magnetic fields",
+                        "Not affected"
+                      ],
+                      [
+                        "Type",
+                        "Transverse"
+                      ]
+                    ],
+                    "caption": "Characteristics of electromagnetic waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b006",
+                    "type": "formula",
+                    "name": "Speed of EM waves",
+                    "expression": "c = f λ",
+                    "symbols": [
+                      {
+                        "symbol": "c = 3 × 10⁸ m s⁻¹ in a vacuum",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b007",
+                    "type": "worked_example",
+                    "title": "Wavelength of a radio station",
+                    "level": "foundation",
+                    "problem": "A radio station broadcasts at 100 MHz (1 × 10⁸ Hz). Find the wavelength. (c = 3 × 10⁸ m s⁻¹)",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "λ = c ÷ f",
+                        "explanation": "Rearrange c = f λ."
+                      },
+                      {
+                        "step": 2,
+                        "working": "λ = (3 × 10⁸) ÷ (1 × 10⁸)",
+                        "explanation": "Substitute."
+                      },
+                      {
+                        "step": 3,
+                        "working": "λ = 3 m",
+                        "explanation": "The powers of ten cancel."
+                      }
+                    ],
+                    "final_answer": "3 m"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b008",
+                    "type": "heading",
+                    "text": "4.2.1 The electromagnetic spectrum"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b009",
+                    "type": "text",
+                    "text": "The EM waves are grouped into ranges according to their frequency. This set of ranges is the **electromagnetic spectrum**."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_em_spectrum_en",
+                    "caption": "The electromagnetic spectrum."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b011",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "Frequency range (Hz)"
+                    ],
+                    "rows": [
+                      [
+                        "Gamma rays",
+                        "above 3 × 10¹⁹"
+                      ],
+                      [
+                        "X-rays",
+                        "3 × 10¹⁷ to 3 × 10¹⁹"
+                      ],
+                      [
+                        "Ultraviolet rays",
+                        "7.69 × 10¹⁴ to 3 × 10¹⁷"
+                      ],
+                      [
+                        "Visible light",
+                        "4.28 × 10¹⁴ to 7.69 × 10¹⁴"
+                      ],
+                      [
+                        "Infrared rays",
+                        "3 × 10¹² to 4.28 × 10¹⁴"
+                      ],
+                      [
+                        "Microwaves",
+                        "3 × 10⁹ to 3 × 10¹²"
+                      ],
+                      [
+                        "Radio waves",
+                        "below 3 × 10⁹"
+                      ]
+                    ],
+                    "caption": "The electromagnetic spectrum"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b012",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Order by **increasing frequency** (decreasing wavelength): **R**adio, **M**icrowave, **I**nfrared, **V**isible, **U**ltraviolet, **X**-rays, **G**amma. A memory aid: \"**R**ich **M**en **I**n **V**egas **U**se **X**-ray **G**lasses\"."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b013",
+                    "type": "heading",
+                    "text": "4.2.2 Uses of electromagnetic waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_em_uses_en",
+                    "caption": "Uses and dangers of each part of the spectrum."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b015",
+                    "type": "heading",
+                    "text": "Visible light"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b016",
+                    "type": "text",
+                    "text": "The only part our eyes can detect: a narrow band from 4.28 × 10¹⁴ Hz to 7.69 × 10¹⁴ Hz (wavelengths about 690 nm to 400 nm). Violet has the shortest wavelength (highest frequency); then indigo, blue, green, yellow, orange, red as the wavelength increases. These are the seven colours of the rainbow."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b017",
+                    "type": "heading",
+                    "text": "Gamma rays"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b018",
+                    "type": "text",
+                    "text": "- Given out by radioactive elements.\n- Very high frequency and very high energy; can pass through thick steel and concrete.\n- They destroy living cells, so they are used to **kill cancer cells**.\n- Used to **sterilise** food utensils and surgical instruments."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b019",
+                    "type": "heading",
+                    "text": "X-rays"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b020",
+                    "type": "text",
+                    "text": "- Pass easily through soft tissue but are absorbed much more by bone, so they are used to **photograph bones and internal organs**.\n- Used to check airline baggage and cargo containers without opening them.\n- Made by firing fast electrons at a metal target.\n- Too much exposure can cause cancer."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b021",
+                    "type": "heading",
+                    "text": "Ultraviolet (UV) rays"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b022",
+                    "type": "text",
+                    "text": "- \"Ultraviolet\" means \"beyond violet\": higher frequency than violet; invisible to us (bees can detect it).\n- Present in sunlight; also from electric discharges and mercury vapour lamps.\n- Helps the body make **vitamin D**.\n- Too much causes **skin cancer** and **cataract** in the eye.\n- Used to **kill germs** in hospitals; to check hidden marks on bank notes (some chemicals glow in UV); some washing powders contain such chemicals so clothes look brighter in sunlight."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b023",
+                    "type": "heading",
+                    "text": "Infrared (IR) rays"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b024",
+                    "type": "text",
+                    "text": "- Lower frequency than red light; invisible.\n- Given out by hot objects; we feel it as warmth, so it is called **heat radiation**.\n- Our bodies give out IR: **heat photographs** (thermal images) help to detect some diseases.\n- Used in **TV remote controls**, in **physiotherapy**, and many phone and computer cameras can detect it."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b025",
+                    "type": "heading",
+                    "text": "Microwaves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b026",
+                    "type": "text",
+                    "text": "- Used in **RADAR**, **mobile phones** and **microwave ovens**.\n- In an oven, a **magnetron** produces microwaves. Water and fat in food absorb them and heat up.\n- Ovens are built so microwaves do not leak, but it is wise not to stand very close to a working oven. Excessive use of mobile phones is suspected to be harmful."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b027",
+                    "type": "heading",
+                    "text": "Radio waves"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b028",
+                    "type": "text",
+                    "text": "- Longest wavelength, lowest frequency.\n- Used for long-distance communication (radio, TV).\n- Produced by radio-frequency oscillators; sent and received by **antennas (aerials)**.\n- Information is carried by changing the **amplitude** (AM) or **frequency** (FM) of the wave."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t02_b029",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Which EM wave is used (a) in a TV remote, (b) to sterilise surgical instruments, (c) in a microwave oven, (d) to check bank notes?",
+                    "answer": "(a) Infrared (b) Gamma rays (c) Microwaves (d) Ultraviolet",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c04_t03",
+                "display_order": 3,
+                "title": "Sound",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b001",
+                    "type": "heading",
+                    "text": "How sound is made"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b002",
+                    "type": "text",
+                    "text": "All sounds are made by **vibrating objects**.\n- Our **vocal cords** vibrate and make the air vibrate.\n- A **bee** buzzes by moving its wings back and forth very fast.\n- **Crickets** rub their wings together.\n- The male **Hyla tree frog** (South America) pushes air from a balloon-like sac past two stretched membranes, which vibrate. Its call travels about ten times further than other frogs' calls."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b003",
+                    "type": "text",
+                    "text": "The energy that gives us the sensation of hearing is called **acoustic (sound) energy**."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b004",
+                    "type": "heading",
+                    "text": "4.3.1 How sound travels"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b005",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_sound_propagation_en",
+                    "caption": "A loudspeaker making compressions and rarefactions in air."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b006",
+                    "type": "text",
+                    "text": "1. When the loudspeaker membrane moves **forward**, it pushes air molecules together: a **compression**.\n2. When it moves **back**, the air spreads out: a **rarefaction**.\n3. These compressions and rarefactions travel outwards at the same speed. This is the sound wave.\n4. Each air molecule only vibrates back and forth about its own position."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b007",
+                    "type": "text",
+                    "text": "So **sound is a longitudinal wave**."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b008",
+                    "type": "bullets",
+                    "items": [
+                      "Whales communicate using sound in water (about 1400 m s⁻¹ in water).",
+                      "The sound of a distant train is heard clearly through the steel rails (about 5000 m s⁻¹ in steel).",
+                      "Snakes sense vibrations in the ground through their lower jaw bones and \"hear\" footsteps of prey."
+                    ],
+                    "title": "Sound travels through solids and liquids too"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b009",
+                    "type": "heading",
+                    "text": "Sound needs a medium"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_bell_jar_en",
+                    "caption": "The bell-jar experiment."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b011",
+                    "type": "experiment",
+                    "title": "Demonstration: The bell in a bell jar",
+                    "aim": "To show that sound cannot travel through a vacuum.",
+                    "materials": [
+                      "An electric bell, a bell jar, a vacuum pump, a power supply, a switch"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fix the bell inside the bell jar and connect it to the supply outside the jar.",
+                      "Switch the bell on so that it rings.",
+                      "Start the vacuum pump to remove air from the jar."
+                    ],
+                    "observations": "The sound becomes fainter and fainter and finally cannot be heard, although the hammer can still be seen hitting the bell.",
+                    "conclusion": "Sound needs a medium. It cannot travel through a vacuum. Sound waves are mechanical waves.",
+                    "explanation": "Light still reaches your eyes through the vacuum (light is an EM wave), but sound cannot.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b012",
+                    "type": "heading",
+                    "text": "4.3.2 Speed of sound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b013",
+                    "type": "text",
+                    "text": "You see lightning before you hear thunder, although both happen at the same time. Light travels at 3 × 10⁸ m s⁻¹ and reaches you almost instantly; sound is much slower."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_sound_speeds_en",
+                    "caption": "Speed of sound in different media."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b015",
+                    "type": "table",
+                    "headers": [
+                      "Medium",
+                      "Approximate speed"
+                    ],
+                    "rows": [
+                      [
+                        "Dry air at 0 °C",
+                        "330 m s⁻¹"
+                      ],
+                      [
+                        "Dry air at 30 °C",
+                        "350 m s⁻¹"
+                      ],
+                      [
+                        "Water",
+                        "1400 m s⁻¹ (about 4 times faster than in air)"
+                      ],
+                      [
+                        "Steel",
+                        "5000 m s⁻¹"
+                      ]
+                    ],
+                    "caption": "Speed of sound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b016",
+                    "type": "text",
+                    "text": "Sound travels **faster in warmer air**, and much faster in liquids and solids."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b017",
+                    "type": "worked_example",
+                    "title": "How far away is the lightning?",
+                    "level": "foundation",
+                    "problem": "Thunder is heard 3 s after the lightning is seen. Taking the speed of sound as 340 m s⁻¹, how far away is the lightning?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "distance = speed × time",
+                        "explanation": "The light arrives almost at once, so the 3 s is the sound's travel time."
+                      },
+                      {
+                        "step": 2,
+                        "working": "= 340 × 3 = 1020 m",
+                        "explanation": "Substitute."
+                      }
+                    ],
+                    "final_answer": "About 1020 m (about 1 km)"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b018",
+                    "type": "heading",
+                    "text": "4.3.3 Characteristics of sound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b019",
+                    "type": "text",
+                    "text": "The three characteristics that let us tell sounds apart are **pitch**, **loudness** and **quality**."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b020",
+                    "type": "heading",
+                    "text": "Pitch"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b021",
+                    "type": "experiment",
+                    "title": "Activity 4.4: Pitch of a vibrating blade",
+                    "aim": "To find how the pitch of a sound depends on frequency.",
+                    "materials": [
+                      "A hacksaw blade, two blocks of wood, a clamp, a ruler"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Clamp the blade between the blocks so that 10 cm sticks out.",
+                      "Twang the free end and listen.",
+                      "Increase the length sticking out in steps of 5 cm, listening each time."
+                    ],
+                    "observations": "As the free length increases, the blade vibrates more slowly and the sound becomes less sharp (lower).",
+                    "conclusion": "A lower frequency gives a lower pitch. Pitch depends on frequency.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b022",
+                    "type": "definition",
+                    "term": "Pitch",
+                    "definition": "The characteristic of sound, sensed by the ear, that depends on frequency. High frequency means high pitch.",
+                    "simple_explanation": "How high or low a sound is."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b023",
+                    "type": "text",
+                    "text": "The note **middle C** has a frequency of 256 Hz; **higher C** has 512 Hz, so it has twice the pitch."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b024",
+                    "type": "text",
+                    "text": "A **cathode ray oscilloscope (CRO)** connected to a microphone shows the **waveform** of a sound on a screen."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b025",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_pitch_loudness_en",
+                    "caption": "CRO waveforms: pitch depends on frequency; loudness depends on amplitude."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b026",
+                    "type": "heading",
+                    "text": "Loudness"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b027",
+                    "type": "text",
+                    "text": "Tap a drum softly and then hard. Plucking a string harder moves it further from its rest position; more work is done, so more energy goes into the sound and the **amplitude** is larger."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b028",
+                    "type": "definition",
+                    "term": "Loudness",
+                    "definition": "The characteristic of sound that depends on the energy carried by the wave to the ear, that is, on its amplitude. Larger amplitude means louder sound.",
+                    "simple_explanation": "How loud or soft a sound is."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b029",
+                    "type": "heading",
+                    "text": "Quality (timbre)"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b030",
+                    "type": "text",
+                    "text": "A piano and a violin playing the same note at the same loudness still sound different. The difference is the **quality** of the sound."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b031",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_sound_quality_en",
+                    "caption": "The same note on a tuning fork, a violin and a piano."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b032",
+                    "type": "definition",
+                    "term": "Quality of sound",
+                    "definition": "The characteristic of sound that depends on the shape of the waveform.",
+                    "simple_explanation": "What lets you recognise which instrument (or person) made a sound."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b033",
+                    "type": "table",
+                    "headers": [
+                      "Characteristic",
+                      "Depends on",
+                      "On a CRO screen"
+                    ],
+                    "rows": [
+                      [
+                        "Pitch",
+                        "Frequency",
+                        "More waves across the screen = higher pitch"
+                      ],
+                      [
+                        "Loudness",
+                        "Amplitude",
+                        "Taller waves = louder"
+                      ],
+                      [
+                        "Quality",
+                        "Waveform (shape)",
+                        "Different shapes = different instruments"
+                      ]
+                    ],
+                    "caption": "Characteristics of sound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b034",
+                    "type": "heading",
+                    "text": "4.3.4 Hearing range"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b035",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_hearing_range_en",
+                    "caption": "Hearing ranges of humans and some animals."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b036",
+                    "type": "definition",
+                    "term": "Hearing range",
+                    "definition": "The range of frequencies an animal can hear. For humans it is about 20 Hz to 20 000 Hz.",
+                    "simple_explanation": "The lowest to the highest sound you can hear."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b037",
+                    "type": "text",
+                    "text": "- Sounds below 20 Hz: **infrasound**. Elephants can hear these.\n- Sounds above 20 000 Hz: **ultrasound**. Bats, dolphins and rabbits can hear these; dogs hear up to about 40 000 Hz.\n- The highest frequency people can hear gets lower with age."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b038",
+                    "type": "bullets",
+                    "items": [
+                      "**Bats** send out ultrasound while flying at night. The echo from an obstacle tells them where it is, so they avoid it.",
+                      "**Dolphins** use ultrasound to find fish, avoid sharks and communicate."
+                    ],
+                    "title": "Animals using ultrasound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b039",
+                    "type": "heading",
+                    "text": "Uses of ultrasound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b040",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_sonar_en",
+                    "caption": "Finding the depth of the sea using SONAR."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b041",
+                    "type": "text",
+                    "text": "**SONAR** (Sound Navigation and Ranging): a ship sends an ultrasound pulse down; it reflects from the sea bed; the time for the echo to return is measured."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b042",
+                    "type": "formula",
+                    "name": "Depth by echo",
+                    "expression": "depth = (speed × time) ÷ 2",
+                    "symbols": [
+                      {
+                        "symbol": "time = time for the pulse to go down AND come back",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "time = (2 × depth) ÷ speed"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b043",
+                    "type": "worked_example",
+                    "title": "Depth of the sea (Example 1)",
+                    "level": "foundation",
+                    "problem": "An ultrasound pulse returns to the ship 4 s after it was sent. The speed of sound in sea water is 1500 m s⁻¹. Find the depth of the sea.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Distance travelled = 1500 × 4 = 6000 m",
+                        "explanation": "Speed × time."
+                      },
+                      {
+                        "step": 2,
+                        "working": "The pulse went down and back, so depth = 6000 ÷ 2",
+                        "explanation": "Halve the distance."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Depth = 3000 m",
+                        "explanation": "Calculate."
+                      }
+                    ],
+                    "final_answer": "3000 m",
+                    "common_mistake": "Forgetting to divide by 2 gives 6000 m, which is the down-and-back distance."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b044",
+                    "type": "bullets",
+                    "items": [
+                      "Finding shoals of fish and wrecks of sunken ships",
+                      "Ultrasound spectacles for blind people",
+                      "**Scanning** the heart (size, pulse rate, blood pumped per beat) and a **foetus** in the womb",
+                      "**Lithotripsy:** breaking up bladder (kidney) stones of calcium oxalate",
+                      "Detecting dangerous **cracks or air gaps** in aircraft parts (ultrasound does not cross an air gap)",
+                      "Welding/soldering metals (extra knowledge): the vibration makes the metal surfaces rub and heat up"
+                    ],
+                    "title": "Other uses of ultrasound"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b045",
+                    "type": "heading",
+                    "text": "4.3.5 Musical instruments"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b046",
+                    "type": "text",
+                    "text": "A musical sound has a **regular, repeating** waveform. **Noise** (for example, factory machinery) has an **irregular** waveform with no repeating pattern."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b047",
+                    "type": "image",
+                    "image_ref": "img_g11_c04_musical_instruments_en",
+                    "caption": "The three groups of musical instruments."
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b048",
+                    "type": "table",
+                    "headers": [
+                      "Group",
+                      "What vibrates",
+                      "Examples",
+                      "Pitch depends on"
+                    ],
+                    "rows": [
+                      [
+                        "String",
+                        "A stretched string",
+                        "Violin, sitar, guitar, banjo, cello",
+                        "Length of string, tension, mass per unit length"
+                      ],
+                      [
+                        "Percussion",
+                        "A stretched membrane, metal rods or plates",
+                        "Thabla, rabana, dawula, udekki, thammattama (membranes); xylophone (rods); thalampata, bell (plates)",
+                        "Area and tension of the membrane or plate"
+                      ],
+                      [
+                        "Wind",
+                        "An air column",
+                        "Flute, saxophone, trumpet, clarinet",
+                        "Length of the air column"
+                      ]
+                    ],
+                    "caption": "Musical instruments"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b049",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "How does a guitarist play a higher note on the same string?",
+                    "answer": "By pressing the string against a fret, which makes the vibrating length shorter. A shorter string vibrates faster (higher frequency), so the pitch is higher. Tightening the string also raises the pitch.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b050",
+                    "type": "heading",
+                    "text": "Answers to Exercise 4.1"
+                  },
+                  {
+                    "block_id": "sci_g11_c04_f_t03_b051",
+                    "type": "table",
+                    "headers": [
+                      "Question",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "1(i)",
+                        "The energy spreads outwards across the water surface and gradually weakens"
+                      ],
+                      [
+                        "1(ii)",
+                        "The boat bobs up and down but does not move along; waves carry energy, not the water"
+                      ],
+                      [
+                        "1(iv)",
+                        "Transverse waves"
+                      ],
+                      [
+                        "1(v)",
+                        "Water waves are transverse; sound in air is longitudinal"
+                      ],
+                      [
+                        "2(ii)",
+                        "Amplitude = distance AC (or AD): from the rest position A to a maximum displacement"
+                      ],
+                      [
+                        "2(iii)",
+                        "f = 50 ÷ 5 = 10 Hz"
+                      ],
+                      [
+                        "2(iv)",
+                        "Wavelength"
+                      ],
+                      [
+                        "2(v)",
+                        "(a) pitch (b) loudness (c) quality"
+                      ],
+                      [
+                        "3(i)",
+                        "No medium needed; speed 3 × 10⁸ m s⁻¹ in a vacuum; not affected by electric or magnetic fields"
+                      ],
+                      [
+                        "3(ii)",
+                        "(a) 90° (b) 90° to both"
+                      ],
+                      [
+                        "4(a)",
+                        "Wavelength (D and E are neighbouring crests)"
+                      ],
+                      [
+                        "4(b)",
+                        "A and C"
+                      ],
+                      [
+                        "5(i)",
+                        "String: violin, guitar; percussion: thabla, xylophone; wind: flute, trumpet"
+                      ],
+                      [
+                        "5(ii)",
+                        "String: length, tension (mass per unit length). Wind: length of air column. Percussion: area and tension of membrane/plate."
+                      ],
+                      [
+                        "6(i)",
+                        "Holding the bell stops it vibrating; no vibration, no sound"
+                      ],
+                      [
+                        "6(ii)",
+                        "Opening holes changes the length of the vibrating air column, so the frequency and pitch change"
+                      ],
+                      [
+                        "6(iii)",
+                        "Light travels much faster (3 × 10⁸ m s⁻¹) than sound (about 340 m s⁻¹)"
+                      ]
+                    ],
+                    "caption": "Short answers"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "A wave is a disturbance that carries energy through a medium or space without carrying the medium along.",
+                "Mechanical waves need a medium. Transverse: particles move at 90° to the wave (crests, troughs). Longitudinal: particles move parallel to the wave (compressions, rarefactions).",
+                "Amplitude, wavelength (λ), period (T), frequency (f, in Hz) and speed (v) describe a wave; f = 1/T and v = f λ.",
+                "EM waves are transverse, need no medium and travel at 3 × 10⁸ m s⁻¹ in a vacuum. Spectrum (increasing frequency): radio, microwave, infrared, visible, ultraviolet, X-rays, gamma.",
+                "Sound is a longitudinal mechanical wave made by vibrations; it cannot travel through a vacuum. Speed: about 330 m s⁻¹ in air, 1400 m s⁻¹ in water, 5000 m s⁻¹ in steel.",
+                "Pitch depends on frequency, loudness on amplitude, quality on waveform.",
+                "Human hearing range: 20 Hz to 20 000 Hz. Below: infrasound; above: ultrasound, used in SONAR, scanning and lithotripsy.",
+                "String, percussion and wind instruments make regular (periodic) vibrations; noise is irregular."
+              ],
+              "key_formulae": [
+                "v = f λ ; f = 1 ÷ T ; c = 3 × 10⁸ m s⁻¹",
+                "depth = (speed × echo time) ÷ 2"
+              ],
+              "essential_exam_points": [
+                "Remember to halve the echo distance in SONAR questions.",
+                "Learn the EM spectrum in order and one use and one danger of each."
+              ],
+              "learning_checklist": [
+                "Can I draw a transverse wave and mark wavelength and amplitude correctly?",
+                "Can I explain the bell-jar experiment?"
               ]
             }
           }

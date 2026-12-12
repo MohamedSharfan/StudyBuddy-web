@@ -1,0 +1,368 @@
+@intro
+learn: Waves as energy transfer without net transfer of the medium; mechanical versus electromagnetic waves
+learn: Transverse and longitudinal waves; reading displacement–distance and displacement–time graphs
+learn: Amplitude, wavelength, period, frequency and speed; deriving and applying v = f λ
+learn: The nature of EM waves, the spectrum, and the uses and hazards of each region linked to frequency and energy
+learn: Propagation and speed of sound, its characteristics (pitch, loudness, quality) and CRO waveforms
+learn: Hearing range, ultrasound applications including echo calculations, and the physics of musical instruments
+why: Wave ideas are used across physics: optics, communications, medical imaging and acoustics. Exam questions combine graph reading with v = f λ and echo calculations.
+after: You should be able to interpret wave graphs, carry out multi-step wave calculations with standard form, explain applications in terms of wave properties, and link sound characteristics to waveforms.
+
+@before
+::h Prerequisites
+
+::vocab
+Equilibrium (mean) position | The rest position about which a particle oscillates | Centre line of a wave graph
+Oscillation | One complete cycle of motion back to the same state | Rest → up → rest → down → rest
+Standard form | A × 10ⁿ with 1 ≤ A < 10 | 3 × 10⁸
+Reciprocal | 1 divided by a number | Reciprocal of 0.02 is 50
+Echo | A reflected sound wave | Shouting near a cliff
+
+::callout remember_this
+Waves transfer **energy** (and information) without a net transfer of matter. Each particle of a mechanical medium only oscillates about its equilibrium position.
+
+@topic 1 Mechanical waves
+::h Waves and media
+
+::def Wave
+A disturbance propagating through a medium or space, transferring energy from one point to another.
+simple: A travelling disturbance that carries energy.
+
+A floating ball on rippling water only bobs vertically: energy is delivered to it by the wave, yet the water does not move along with the wave. Waves may need a material medium (**mechanical waves**: water, rope, sound) or not (**electromagnetic waves**: light, infrared from the Sun, radio). Radio transmissions reach us through air but do not require air.
+
+::exp Activity 4.1: A wave on a slinky
+aim: To demonstrate wave propagation along a medium.
+need: A slinky on a smooth table
+step: Hold one end and shake it to the left and right on the plane of the table.
+obs: A disturbance propagates along the slinky away from the hand.
+concl: The slinky acts as a medium; this is a mechanical wave.
+
+::def Mechanical wave
+A wave that requires a material medium for its propagation; the particles of the medium participate by oscillating.
+simple: Needs particles to pass the disturbance on.
+
+::img img_g11_c04_wave_types_table_en | Transverse and longitudinal waves compared.
+
+::h 4.1.1 Transverse waves
+
+::exp Activity 4.2: Ribbons on a slinky
+aim: To compare particle motion with the direction of propagation.
+need: A slinky, pieces of ribbon
+step: Tie ribbons at several places; shake one end sideways on the table.
+obs: The wave travels along the slinky; each ribbon oscillates sideways only.
+concl: Particle motion is perpendicular to propagation: a transverse wave.
+
+::img img_g11_c04_transverse_wave_en | Crests, troughs and particle motion in a transverse wave.
+
+::def Transverse wave
+A wave in which the particles of the medium oscillate perpendicular to the direction of propagation.
+simple: Particle motion ⟂ wave direction.
+
+**Crests** are points of maximum positive displacement; **troughs** of maximum negative displacement. Water-surface waves and waves on a string shaken up and down are transverse. Because a floating object is pushed vertically, the water particles' motion is vertical while the wave spreads horizontally.
+
+::callout think_about_it
+q: In a snapshot of a transverse wave travelling to the right, a particle on the leading side of a crest is moving which way?
+a: Upwards. The crest is about to arrive at that particle, so it must be rising. (Particles just behind the crest are moving down.)
+
+::h 4.1.2 Longitudinal waves
+
+::exp Activity 4.3: Longitudinal wave on a slinky
+aim: To produce compressions and rarefactions.
+need: A slinky with one end fixed, a ribbon tied to one coil
+step: Move the free end forward and backward along the axis of the slinky repeatedly.
+obs: Bunched (compressions) and stretched (rarefactions) regions travel along; the ribbon oscillates back and forth along the axis.
+concl: Particle motion is parallel to propagation: a longitudinal wave.
+
+::img img_g11_c04_longitudinal_wave_en | Compressions and rarefactions in a longitudinal wave.
+
+::def Longitudinal wave
+A wave in which the particles oscillate parallel to the direction of propagation, producing compressions and rarefactions.
+simple: Particle motion ∥ wave direction.
+
+A vibrating tuning fork prong repeatedly pushes on neighbouring air, setting up compressions and rarefactions: sound in air is longitudinal.
+
+::table Transverse and longitudinal waves
+Feature | Transverse | Longitudinal
+Particle motion relative to propagation | Perpendicular | Parallel
+Features | Crests and troughs | Compressions and rarefactions
+Media | Surfaces of liquids/solids, strings, wires (and EM waves in vacuum) | Solids, liquids and gases
+Example | Water-surface waves | Sound waves
+
+::callout exam_tip
+Longitudinal mechanical waves can travel through gases; transverse mechanical waves cannot travel through the bulk of a gas or liquid, because these cannot resist sideways (shearing) motion. That is why sound in air must be longitudinal.
+
+::h 4.1.3 Physical quantities of a wave
+
+::img img_g11_c04_wave_quantities_en | Displacement–distance (snapshot) and displacement–time (one particle) graphs.
+
+Two graphs describe a sinusoidal wave:
+- **Displacement against time** for **one** particle (Fig. 4.10): one cycle t₀ → t₄ is one oscillation; its duration is the **period T**.
+- **Displacement against distance** for **all** particles at **one instant** (Fig. 4.11): the repeat distance is the **wavelength λ**. For a transverse wave this graph looks like the wave itself; for a longitudinal wave it is obtained by plotting measured displacements.
+
+::table Definitions
+Quantity | Definition | Read from
+Amplitude (a) | Maximum displacement of a particle from equilibrium | Either graph (peak height)
+Wavelength (λ) | Distance between two nearest particles in the same state of motion (crest–crest, trough–trough) | Displacement–distance graph
+Period (T) | Time for one complete oscillation of a particle; also the time for the wave to advance one λ | Displacement–time graph
+Frequency (f) | Number of oscillations per unit time; unit hertz (Hz) = one oscillation per second | 1/T
+Speed (v) | Distance travelled by the wave per unit time | v = λ/T = f λ
+
+::formula Frequency
+expr: f = 1 ÷ T
+sym: f in Hz, T in s
+
+::formula Wave equation
+expr: v = f λ
+sym: v in m s⁻¹, f in Hz, λ in m
+rearr: v = λ ÷ T
+rearr: λ = v ÷ f
+
+::img img_g11_c04_wave_equation_en | v = f λ.
+
+::example Reading wave graphs | intermediate
+problem: On a displacement–time graph for one particle, the curve repeats every 0.02 s and peaks at 3 mm. On the displacement–distance graph, crests are 0.40 m apart. Find a, T, f, λ and v.
+step: a = 3 mm || Peak displacement.
+step: T = 0.02 s || Repeat time.
+step: f = 1 ÷ 0.02 = 50 Hz || Reciprocal of T.
+step: λ = 0.40 m || Crest-to-crest distance.
+step: v = f λ = 50 × 0.40 = 20 m s⁻¹ || Wave equation.
+answer: a = 3 mm, T = 0.02 s, f = 50 Hz, λ = 0.40 m, v = 20 m s⁻¹
+
+::example Counting waves | intermediate
+problem: A boy counts 12 complete waves passing a post in 6.0 s. The distance between adjacent crests is 1.5 m. Find the wave speed.
+step: Frequency = 12 ÷ 6.0 = 2.0 Hz || Waves passing per second.
+step: v = f λ = 2.0 × 1.5 = 3.0 m s⁻¹ || Wave equation.
+answer: 3.0 m s⁻¹
+
+::callout common_mistake
+Distance between a crest and the **adjacent trough** is **λ/2**, not λ. And trough-to-crest height is **2a**, not a.
+
+@topic 2 Electromagnetic waves
+::h Nature of EM waves
+
+::img img_g11_c04_em_wave_en | Mutually perpendicular electric and magnetic fields.
+
+EM waves consist of oscillating **electric** and **magnetic** fields perpendicular to each other, with propagation perpendicular to both: hence EM waves are **transverse**. No material medium is required.
+
+::table Properties of EM waves
+Property | Statement
+Medium | Not required
+Speed in vacuum | c ≈ 3.00 × 10⁸ m s⁻¹ (precisely 2.998 × 10⁸ m s⁻¹)
+In matter | Slower; frequency unchanged, so wavelength decreases
+External fields | Not deflected by electric or magnetic fields (they carry no charge)
+Type | Transverse
+
+::callout common_mistake
+The textbook prints c as "2.988 × 10⁸ m s⁻¹"; the accepted value is 2.998 × 10⁸ m s⁻¹. Use 3 × 10⁸ m s⁻¹ in calculations.
+
+::example EM wavelengths | intermediate
+problem: Calculate the wavelength of (a) a mobile-phone microwave of 900 MHz, (b) violet light of 7.5 × 10¹⁴ Hz. (c = 3 × 10⁸ m s⁻¹)
+step: (a) λ = c ÷ f = 3 × 10⁸ ÷ 9.0 × 10⁸ || 900 MHz = 9.0 × 10⁸ Hz.
+step: = 0.33 m || ≈ 33 cm.
+step: (b) λ = 3 × 10⁸ ÷ 7.5 × 10¹⁴ = 4.0 × 10⁻⁷ m || Divide the numbers and subtract the powers.
+step: = 400 nm || 1 nm = 10⁻⁹ m.
+answer: (a) 0.33 m (b) 4.0 × 10⁻⁷ m = 400 nm
+
+::h 4.2.1 The electromagnetic spectrum
+
+::img img_g11_c04_em_spectrum_en | The electromagnetic spectrum.
+
+::table Regions of the spectrum
+Type | Frequency (Hz) | Approximate wavelength
+Gamma rays | > 3 × 10¹⁹ | < 10⁻¹¹ m
+X-rays | 3 × 10¹⁷ – 3 × 10¹⁹ | 10⁻⁹ – 10⁻¹¹ m
+Ultraviolet | 7.69 × 10¹⁴ – 3 × 10¹⁷ | 390 nm – 1 nm
+Visible | 4.28 × 10¹⁴ – 7.69 × 10¹⁴ | 700 nm – 390 nm
+Infrared | 3 × 10¹² – 4.28 × 10¹⁴ | 0.1 mm – 700 nm
+Microwaves | 3 × 10⁹ – 3 × 10¹² | 10 cm – 0.1 mm
+Radio waves | < 3 × 10⁹ | > 10 cm
+
+::callout remember_this
+As frequency increases (radio → gamma), wavelength decreases and the **energy** carried increases. Higher-energy radiation (UV, X, gamma) is **ionising** or damaging to cells, which explains both its medical uses and its dangers.
+
+::h 4.2.2 Applications
+
+::img img_g11_c04_em_uses_en | Uses and hazards across the spectrum.
+
+::table Uses and hazards
+Region | Source | Uses | Hazards
+Gamma | Radioactive nuclei | Cancer therapy, sterilising utensils and surgical instruments | Kills/damages living cells; very penetrating (steel, concrete)
+X-rays | Fast electrons hitting a metal target | Imaging bones (absorbed by bone, pass through soft tissue); airport/cargo scanning | Excess exposure causes cancer
+Ultraviolet | Sun, electric discharges, mercury vapour lamps | Vitamin D synthesis; germicidal lamps; detecting security marks on notes; fluorescent brighteners in detergents | Skin cancer, cataract
+Visible | Sun, lamps | Vision; seven colours (violet ~400 nm to red ~690 nm) | Very intense light damages the eye
+Infrared | All warm bodies | Thermal imaging to detect disease, remote controls, physiotherapy, cameras | Burns at high intensity
+Microwaves | Magnetron | RADAR, mobile phones, microwave ovens (absorbed by water and fat) | Heating of tissue; avoid standing close to ovens
+Radio | RF oscillators, antennas | Radio and TV broadcasting, long-distance communication (AM/FM modulation), radio astronomy | Considered low risk
+
+::callout think_about_it
+q: Why do X-ray images show bones as light shapes?
+a: X-ray intensity falls rapidly in bone (strong absorption) but not in soft tissue, so less radiation reaches the detector/film behind bones, which appear light; areas behind soft tissue receive more radiation and appear dark.
+
+@topic 3 Sound
+::h Production of sound
+
+All sound originates from **vibrating objects**: vocal cords, a bee's wings, crickets rubbing wings, the vibrating membranes in the throat sac of the male Hyla tree frog (whose call carries about ten times further than other frogs'). The energy sensed by the ear is **acoustic energy**.
+
+::h 4.3.1 Propagation
+
+::img img_g11_c04_sound_propagation_en | Compressions and rarefactions from a loudspeaker.
+
+A loudspeaker cone moving forward compresses the adjacent air (compression); moving back produces a rarefaction. The pattern of compressions and rarefactions travels outward at constant speed while each molecule oscillates about its mean position. Sound is therefore a **longitudinal mechanical wave**.
+
+::bullets Sound in other media
+- Water (≈ 1400 m s⁻¹): whales communicate over long distances.
+- Steel (≈ 5000 m s⁻¹): a distant train is heard through the rails before through the air.
+- Ground: snakes detect vibrations through the lower jaw bone.
+
+::img img_g11_c04_bell_jar_en | Bell jar experiment.
+
+::exp Bell-jar experiment
+aim: To show that sound requires a medium.
+need: Electric bell inside a bell jar, power supply and switch outside, vacuum pump
+step: Ring the bell, then evacuate the jar with the pump.
+obs: The sound fades progressively and becomes inaudible, while the striker is still seen vibrating.
+concl: Sound cannot travel through a vacuum; it is a mechanical wave.
+why: As air is removed there are fewer particles to transmit the vibrations; light, being an EM wave, still passes through.
+tip: In practice a faint sound may remain because vibrations pass through the bell's mountings and wires to the base.
+
+::h 4.3.2 Speed of sound
+
+::img img_g11_c04_sound_speeds_en | Speed of sound in different media.
+
+::table Speed of sound
+Medium | Speed
+Dry air, 0 °C | ≈ 330 m s⁻¹
+Dry air, 30 °C | ≈ 350 m s⁻¹
+Water | ≈ 1400 m s⁻¹ (≈ 4 × air)
+Steel | ≈ 5000 m s⁻¹
+
+::example Thunder and lightning | intermediate
+problem: Lightning strikes 1.7 km away. Air temperature makes the speed of sound 340 m s⁻¹. (a) How long after the flash is the thunder heard? (b) How long does the light take? Comment.
+step: (a) t = d ÷ v = 1700 ÷ 340 = 5.0 s || Time = distance ÷ speed.
+step: (b) t = 1700 ÷ 3 × 10⁸ = 5.7 × 10⁻⁶ s || Light speed.
+step: Light time is negligible, so the delay ≈ the sound's travel time || Basis of the "count the seconds" rule.
+answer: (a) 5.0 s (b) about 6 microseconds; the delay is due almost entirely to sound's lower speed.
+
+::example Sound through rails and air | exam
+problem: A worker strikes a steel rail. A listener 1000 m away hears two sounds. Find the time between them. (v steel = 5000 m s⁻¹, v air = 340 m s⁻¹)
+step: t(steel) = 1000 ÷ 5000 = 0.20 s || Through the rail.
+step: t(air) = 1000 ÷ 340 = 2.94 s || Through air.
+step: Interval = 2.94 − 0.20 = 2.74 s || Difference.
+answer: About 2.7 s
+
+::h 4.3.3 Characteristics of sound
+
+Sound characteristics are the sensations that let the ear distinguish sounds: **pitch**, **loudness** and **quality**.
+
+::exp Activity 4.4: Pitch and frequency
+aim: To relate pitch to frequency of vibration.
+need: Hacksaw blade, wooden blocks, clamp
+step: Clamp the blade with 10 cm free; twang it and listen.
+step: Increase the free length in 5 cm steps, listening each time.
+obs: Longer free length → slower vibration → lower, less shrill sound.
+concl: Pitch increases with frequency.
+
+::img img_g11_c04_pitch_loudness_en | CRO traces: frequency sets pitch, amplitude sets loudness.
+
+- **Pitch** ↔ **frequency**. Middle C = 256 Hz; higher C = 512 Hz (an octave: frequency doubles).
+- **Loudness** ↔ **energy** reaching the ear ↔ **amplitude**. Plucking harder does more work on the string, giving a larger amplitude and louder sound.
+- **Quality (timbre)** ↔ **waveform**. Same note (same f) at the same loudness from tuning fork, violin and piano gives different waveforms (the instruments add different overtones).
+
+::img img_g11_c04_sound_quality_en | Same pitch, different waveforms.
+
+::table Interpreting CRO traces
+Change in trace | Change in sound
+More cycles across the screen (same time base) | Higher pitch
+Taller trace (same gain) | Louder
+Different shape, same period and height | Different quality (instrument)
+
+::example Using a CRO trace | exam
+problem: On a CRO with time base 1 ms per division, one complete wave occupies 4 divisions. Find the frequency and the wavelength in air (v = 340 m s⁻¹).
+step: T = 4 × 1 ms = 4 ms = 0.004 s || Divisions × time base.
+step: f = 1 ÷ 0.004 = 250 Hz || f = 1/T.
+step: λ = v ÷ f = 340 ÷ 250 = 1.36 m || Wave equation.
+answer: f = 250 Hz; λ = 1.36 m
+
+::h 4.3.4 Hearing range
+
+::img img_g11_c04_hearing_range_en | Hearing ranges of humans and some animals.
+
+Human hearing range ≈ **20 Hz – 20 000 Hz** (upper limit falls with age). **Infrasound** < 20 Hz (elephants); **ultrasound** > 20 000 Hz (bats, dolphins, rabbits; dogs up to ≈ 40 000 Hz).
+
+Bats emit ultrasound and use echoes to locate obstacles (echolocation). Dolphins use ultrasound to locate prey, avoid sharks and communicate.
+
+::h Applications of ultrasound
+
+::img img_g11_c04_sonar_en | SONAR: measuring sea depth.
+
+::formula Echo ranging
+expr: d = v t ÷ 2
+sym: d = distance to the reflector, v = speed of sound in the medium, t = time from emission to return of the echo
+
+::example Sea depth (Example 1) | foundation
+problem: An echo returns 4 s after the pulse is sent; v(sea water) = 1500 m s⁻¹. Find the depth.
+step: d = v t ÷ 2 = 1500 × 4 ÷ 2 || Halve the round trip.
+step: d = 3000 m || Calculate.
+answer: 3000 m
+
+::example Echo from a shoal of fish | exam
+problem: A ship detects two echoes: one from a shoal of fish after 0.40 s and one from the sea bed after 1.60 s. (v = 1500 m s⁻¹) Find the depth of the sea and the distance of the shoal above the sea bed.
+step: Shoal depth = 1500 × 0.40 ÷ 2 = 300 m || Echo-ranging formula.
+step: Sea depth = 1500 × 1.60 ÷ 2 = 1200 m || Same formula.
+step: Height above bed = 1200 − 300 = 900 m || Difference.
+answer: Sea depth 1200 m; shoal 900 m above the sea bed
+
+::table Applications of ultrasound
+Application | Principle
+SONAR: depth, fish shoals, wrecks | Echo timing
+Ultrasound spectacles for the blind | Echo detection of obstacles
+Heart scanning (size, rate, stroke volume); foetal scanning | Reflections at tissue boundaries; safer than X-rays
+Lithotripsy (bladder/kidney stones of calcium oxalate) | Focused high-energy ultrasound shatters the stones
+Flaw detection in aircraft parts | Ultrasound does not cross air gaps, so cracks reflect it
+Ultrasonic welding/soldering | Vibration causes friction and local melting
+
+::h 4.3.5 Musical instruments
+
+Musical sounds have **periodic** waveforms; **noise** (e.g. factory machinery) has an irregular, non-repeating waveform.
+
+::img img_g11_c04_musical_instruments_en | The three families of instruments.
+
+::table Instrument families
+Family | Vibrating part | Examples | Pitch depends on
+String | Stretched string | Violin, sitar, guitar, banjo, cello | Length (shorter → higher), tension (tighter → higher), mass per unit length (lighter → higher)
+Percussion | Membrane, rods or plates | Thabla, rabana, dawula, udekki, thammattama; xylophone; thalampata, bell | Area (smaller → higher) and tension (tighter → higher)
+Wind | Air column | Flute, saxophone, trumpet, clarinet | Length of air column (shorter → higher)
+
+::callout science_around_you
+Tuning a guitar by tightening the peg raises the pitch; thicker (heavier) strings play the lower notes. On a flute, opening holes shortens the effective air column and raises the pitch.
+
+::h Exercise 4.1: model answers
+
+::table Answers
+Q | Answer
+1 (i) | Energy is transferred outward across the surface; it spreads over a larger circle, so the waves become weaker
+1 (ii) | The boat oscillates vertically but is not carried along: waves transfer energy, not matter
+1 (iv), (v) | Transverse; sound in air is longitudinal
+2 (ii) | Amplitude = AC = AD (maximum displacement from the rest position A)
+2 (iii) | f = 50 ÷ 5 = 10 Hz
+2 (iv) | Wavelength
+2 (v) | Pitch; loudness; quality
+3 | No medium needed; 3 × 10⁸ m s⁻¹ in vacuum; unaffected by electric and magnetic fields. Angles: 90° between fields; 90° between each field and the propagation direction
+4 | (a) Wavelength (D and E are successive crests) (b) A and C
+5 (ii) | String: length, tension, mass per unit length. Wind: length of air column. Percussion: area and tension of membrane/plate
+6 | (i) The hand damps the vibration of the bell. (ii) Opening holes changes the length of the vibrating air column, so frequency and pitch change. (iii) Light (3 × 10⁸ m s⁻¹) is about a million times faster than sound (≈ 340 m s⁻¹)
+
+@summary
+sum: Waves transfer energy without net transfer of matter. Mechanical waves need a medium; EM waves do not.
+sum: Transverse: oscillation ⟂ propagation (crests/troughs). Longitudinal: oscillation ∥ propagation (compressions/rarefactions).
+sum: Displacement–time graphs give T and a; displacement–distance graphs give λ and a. f = 1/T, v = f λ.
+sum: EM waves: perpendicular E and B fields, transverse, c = 3 × 10⁸ m s⁻¹; spectrum from radio to gamma with increasing frequency and energy.
+sum: Sound: longitudinal, needs a medium, ≈ 330–350 m s⁻¹ in air, 1400 m s⁻¹ in water, 5000 m s⁻¹ in steel.
+sum: Pitch–frequency, loudness–amplitude, quality–waveform; CRO traces show these.
+sum: Hearing range 20 Hz–20 kHz; ultrasound used in SONAR (d = vt/2), medical scanning, lithotripsy and flaw detection.
+sum: Instrument pitch depends on string length/tension/mass per length, membrane area/tension, or air column length.
+formula: v = f λ ; f = 1 ÷ T ; c = 3 × 10⁸ m s⁻¹ ; d = v t ÷ 2
+exam: Convert MHz, ms and nm to SI units before substituting.
+exam: In CRO questions, period = number of divisions per cycle × time base.
+check: Can I read λ, T and a from the correct graphs?
+check: Can I link the use and the hazard of each EM region to its energy?
