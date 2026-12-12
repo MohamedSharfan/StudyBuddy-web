@@ -1,0 +1,494 @@
+@intro
+learn: How a simple electrochemical cell produces electricity from a chemical reaction
+learn: Half reactions, oxidation and reduction, anode and cathode, and how to find which metal is the anode
+learn: Electrolytes and non-electrolytes, and what happens in an electrolytic cell
+learn: The electrolysis of molten sodium chloride, aqueous sodium chloride, copper sulphate solution and acidified water
+learn: Industrial uses of electrolysis: the Downs cell (sodium) and electroplating
+learn: Why iron rusts, what speeds rusting up or slows it down, and how to prevent rusting
+why: Batteries in phones and torches, gold-plated jewellery, galvanised roofing sheets and rusting gates all involve electrochemistry. Rusting costs a great deal of money every year, so knowing how to prevent it is very useful.
+after: You will be able to identify the anode and cathode in any cell, write half equations, predict the products of electrolysis, design an electroplating set-up and explain each method of rust prevention.
+
+@before
+::h Ideas you need first
+
+::vocab
+Ion | A charged atom or group of atoms | Zn²⁺, H⁺, Cl⁻, SO₄²⁻
+Electron (e) | Tiny negative particle; moves in wires as electric current | Written e or e⁻ in equations
+Activity (reactivity) series | Metals listed from most to least reactive | K Na Ca Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Au
+Aqueous (aq) | Dissolved in water | NaCl(aq)
+Molten / fused (l) | Melted by heating | Molten NaCl at about 800 °C
+
+::callout remember_this
+**OIL RIG**: **O**xidation **I**s **L**oss of electrons; **R**eduction **I**s **G**ain of electrons. And: oxidation at the **A**node, reduction at the **C**athode (both start with vowels / consonants: "An Ox", "Red Cat").
+
+@topic 1 Electrochemical cells
+::h Where we use cells
+
+Toy cars, torches, calculators, computers and mobile phones use **electrochemical cells** (batteries). A car battery is several cells joined together. In a cell, **chemical energy is changed into electrical energy**.
+
+::h Zinc in dilute sulphuric acid
+
+::img img_g11_c12_zinc_acid_en | Zinc reacting with dilute sulphuric acid.
+
+::exp Activity 12.1.1: Zinc in dilute acid
+aim: To observe the reaction of zinc with dilute sulphuric acid.
+need: A small beaker, dilute sulphuric acid, a strip of zinc
+safety: Wear eye protection; the acid is corrosive.
+step: Pour dilute sulphuric acid into the beaker.
+step: Dip part of the zinc strip into the acid and watch.
+obs: Gas bubbles form on the zinc, and the zinc slowly dissolves.
+concl: Zinc reacts with the acid to form zinc sulphate and hydrogen gas.
+
+What is happening:
+1. Zinc atoms leave the metal as **Zn²⁺ ions**, leaving **electrons** behind on the zinc.
+2. **H⁺ ions** from the acid come to the zinc, take the electrons and become **hydrogen gas**.
+
+::eq Half reaction 1 (zinc)
+eq: Zn(s) → Zn²⁺(aq) + 2e
+
+::eq Half reaction 2 (hydrogen ions)
+eq: 2H⁺(aq) + 2e → H₂(g)
+
+::eq Adding the half reactions
+eq: Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)
+why: The 2e on each side cancel. Adding SO₄²⁻ (which does not change) to both sides gives Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g).
+
+::def Half reaction
+An equation that shows one substance losing or gaining electrons.
+simple: Half of the full reaction, showing the electrons.
+
+::h A simple cell (zinc and copper)
+
+::img img_g11_c12_simple_cell_en | A simple zinc–copper cell.
+
+::exp Activity 12.1.2: Making a simple cell
+aim: To produce an electric current from a chemical reaction.
+need: A beaker of dilute sulphuric acid, a zinc strip, a copper strip, connecting wires, an ammeter
+safety: Eye protection; handle acid carefully.
+step: Connect the zinc and copper strips to the ammeter with wires.
+step: Dip both strips into the dilute sulphuric acid.
+obs: The ammeter needle moves; the zinc slowly dissolves; gas bubbles form on the COPPER strip.
+concl: A chemical reaction is producing an electric current. This is an electrochemical cell.
+
+**Why the bubbles are on the copper:** electrons left on the zinc flow **through the wire** to the copper. H⁺ ions take the electrons at the copper surface and form hydrogen.
+
+::def Electrochemical cell
+A set-up that produces an electric current from a chemical reaction.
+simple: A device that turns chemical energy into electricity.
+
+The metal strips dipped in the solution are **electrodes**.
+
+::h Oxidation, reduction, anode and cathode
+
+::table Key terms
+Term | Meaning | In the Zn–Cu cell
+Oxidation | Loss of electrons | Zn → Zn²⁺ + 2e
+Reduction | Gain of electrons | 2H⁺ + 2e → H₂
+Anode | Electrode where oxidation happens | Zinc
+Cathode | Electrode where reduction happens | Copper
+
+::table Electrodes of an electrochemical cell
+Electrode | Metal | Reaction | Terminal | What you see
+Anode | More reactive (higher in the activity series) | Oxidation | Negative (−) | Metal dissolves
+Cathode | Less reactive (lower in the activity series) | Reduction | Positive (+) | Hydrogen bubbles
+
+::callout remember_this
+In a cell: **electrons** flow in the wire from the **anode (−)** to the **cathode (+)**. **Conventional current** is drawn the other way, from **+ to −**.
+
+::h Other cells
+
+::table Three simple cells in dilute sulphuric acid
+Cell | Anode (−) | Cathode (+) | Anode reaction | Cathode reaction | Overall
+Zn and Cu | Zinc | Copper | Zn → Zn²⁺ + 2e | 2H⁺ + 2e → H₂ | Zn + 2H⁺ → Zn²⁺ + H₂
+Fe and Cu | Iron | Copper | Fe → Fe²⁺ + 2e | 2H⁺ + 2e → H₂ | Fe + 2H⁺ → Fe²⁺ + H₂
+Zn and Fe | Zinc | Iron | Zn → Zn²⁺ + 2e | 2H⁺ + 2e → H₂ | Zn + 2H⁺ → Zn²⁺ + H₂
+
+::img img_g11_c12_anode_rule_en | The more reactive metal is the anode.
+
+::callout common_mistake
+**Iron is not always the anode.** It is the anode against copper (iron is more reactive) but the **cathode** against zinc (zinc is more reactive). Always compare the two metals in the activity series.
+
+::example Finding the anode and the overall reaction | foundation
+problem: A zinc strip and an iron strip are dipped in dilute sulphuric acid and joined with a wire. Which is the anode? Write the half reactions and the overall reaction.
+given: Activity series: … Zn > Fe > … > (H) > Cu
+find: Anode, cathode, equations
+step: Zinc is above iron, so zinc is the anode (−) || The more reactive metal loses electrons
+step: Anode: Zn(s) → Zn²⁺(aq) + 2e || Oxidation
+step: Cathode (iron): 2H⁺(aq) + 2e → H₂(g) || Reduction; iron itself does not change
+step: Both have 2e, so just add and cancel the electrons || Electrons lost = electrons gained
+answer: Anode = zinc, cathode = iron. Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)
+mistake: Thinking iron dissolves because iron "usually rusts".
+
+::callout quick_check
+q: A cell is made with magnesium and copper in dilute acid. Which is the anode, and where do bubbles appear?
+a: Magnesium is more reactive, so it is the anode (−) and dissolves. Hydrogen bubbles appear on the copper (cathode, +).
+
+@topic 2 Electrolysis
+::h Which liquids conduct?
+
+A goldsmith coats jewellery with gold using a battery, wires and a solution. This uses **electrolysis**.
+
+::img img_g11_c12_conductivity_test_en | Testing liquids for conduction.
+
+::exp Activity 12.2.1: Which liquids conduct electricity?
+aim: To find which liquids and solutions conduct electricity.
+need: Two carbon electrodes, two 1.5 V cells, ammeter, wires, beakers; coconut oil, kerosene, distilled water, acidified water, salt solution, ethanol
+step: Dip the carbon electrodes into each liquid in turn (rinse and dry them between tests).
+step: Watch the ammeter each time.
+obs: The ammeter deflects only with acidified water and salt solution.
+concl: Acidified water and salt solution conduct electricity; the others do not.
+
+::table Electrolytes and non-electrolytes
+Electrolytes (conduct) | Non-electrolytes (do not conduct)
+Aqueous ionic compounds: NaCl(aq), CuSO₄(aq) | Pure (distilled) water
+Molten ionic compounds: molten NaCl | Organic liquids: petrol, kerosene, paraffin, hexane, ethanol, coconut oil
+Acid solutions: HCl(aq), H₂SO₄(aq) | Solid ionic compounds (e.g. solid NaCl)
+Alkali solutions: NaOH(aq) |
+
+::callout remember_this
+To conduct, a liquid must have **ions that can move**. Solid NaCl has ions but they are fixed, so it does not conduct. When melted or dissolved, the ions are free to move. Covalent liquids (petrol, kerosene) and pure water have almost no ions.
+
+::h The electrolytic cell
+
+An **electrolytic cell** has: a **source of electricity**, an **electrolyte**, **two electrodes** (carbon or platinum) and **connecting wires**.
+
+::def Electrolysis
+Bringing about a chemical change (that would not happen by itself) by passing electricity through an electrolyte.
+simple: Using electricity to split a compound.
+
+::table Rules for electrolysis
+Electrode | Connected to | Ions attracted | Reaction | Name
+Negative | − terminal of battery | Positive ions (cations) | Gain electrons: reduction | Cathode
+Positive | + terminal of battery | Negative ions (anions) | Lose electrons: oxidation | Anode
+
+::bullets Which ion reacts?
+- At the **cathode**, if there are several positive ions, the one from the element **lower in the activity series** is reduced. Example: Na⁺ and H⁺ → H⁺ is reduced (H₂ forms). Cu²⁺ and H⁺ → Cu²⁺ is reduced (copper forms).
+- At the **anode**, Cl⁻ is oxidised to Cl₂ in salt solution; in sulphate solutions OH⁻ is oxidised to O₂.
+- If the **anode is a metal** (other than platinum), the **metal itself** is oxidised and dissolves, instead of the negative ions.
+
+::callout common_mistake
+In electrolysis the **anode is positive**; in an electrochemical cell the **anode is negative**. In **both**, the anode is where **oxidation** happens.
+
+::h Electrolysis of molten sodium chloride
+
+::img img_g11_c12_molten_nacl_en | Electrolysis of molten NaCl.
+
+Molten NaCl contains only Na⁺ and Cl⁻ ions.
+
+::eq At the cathode (−): reduction
+eq: Na⁺(l) + e → Na(l)
+why: Sodium metal is formed.
+
+::eq At the anode (+): oxidation
+eq: 2Cl⁻(l) → Cl₂(g) + 2e
+why: Chlorine gas is formed.
+
+::eq Overall
+eq: 2Na⁺(l) + 2Cl⁻(l) → 2Na(l) + Cl₂(g)
+why: Multiply the cathode equation by 2 so the electrons balance, then add.
+
+::h Electrolysis of aqueous sodium chloride
+
+::img img_g11_c12_aqueous_nacl_en | Electrolysis of salt solution.
+
+::exp Activity 12.2.2: Electrolysis of salt solution
+aim: To observe the electrolysis of aqueous sodium chloride.
+need: Sodium chloride solution, two carbon rods, wires, a 9 V battery
+safety: Chlorine is poisonous: do it in a well-ventilated room and only for a short time.
+step: Connect the carbon rods to the battery and dip them in the salt solution.
+obs: Gas bubbles form at both electrodes.
+concl: Hydrogen forms at the cathode and chlorine at the anode.
+
+Ions present: Na⁺ and Cl⁻ (from the salt), and a very small amount of H⁺ and OH⁻ (from water). In pure water, [H⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol dm⁻³ at 25 °C.
+
+::table Electrolysis of NaCl(aq) with carbon electrodes
+Electrode | Ions arriving | Ion that reacts and why | Equation | Product
+Cathode (−) | Na⁺, H⁺ | H⁺ (hydrogen is below sodium) | 2H⁺(aq) + 2e → H₂(g) | Hydrogen gas
+Anode (+) | Cl⁻, OH⁻ | Cl⁻ (greater tendency to be oxidised here) | 2Cl⁻(aq) → Cl₂(g) + 2e | Chlorine gas
+
+Overall: 2H⁺(aq) + 2Cl⁻(aq) → H₂(g) + Cl₂(g). The **Na⁺ and OH⁻ ions are left**, so the solution becomes **sodium hydroxide**. This is how NaOH is made industrially (diaphragm cell).
+
+::h Electrolysis of copper sulphate solution
+
+::img img_g11_c12_copper_sulphate_en | Electrolysis of copper sulphate with carbon electrodes.
+
+::exp Activity 12.2.3: Electrolysis of copper sulphate
+aim: To observe the electrolysis of aqueous copper sulphate with carbon electrodes.
+need: Copper sulphate solution, two carbon rods, wires, a 9 V battery
+step: Connect the rods to the battery and dip them in the solution.
+obs: Gas bubbles at the anode (+); a pink-brown layer of copper on the cathode (−); the blue colour slowly fades.
+concl: Copper is deposited at the cathode and oxygen is given off at the anode.
+
+::table Electrolysis of CuSO₄(aq) with carbon electrodes
+Electrode | Ions arriving | Ion that reacts | Equation | Observation
+Cathode (−) | Cu²⁺, H⁺ | Cu²⁺ (copper is below hydrogen) | Cu²⁺(aq) + 2e → Cu(s) | Copper coats the cathode; blue colour fades
+Anode (+) | SO₄²⁻, OH⁻ | OH⁻ | 4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e | Oxygen bubbles
+
+::callout did_you_know
+Because water contains so few H⁺ and OH⁻ ions, chemists often write the electrode reactions using water itself: at the cathode 2H₂O(l) + 2e → 2OH⁻(aq) + H₂(g), and at the anode 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e.
+
+::h Electrolysis of acidified water
+
+::img img_g11_c12_water_electrolysis_en | Electrolysis of acidified water.
+
+::exp Activity 12.2.4: Electrolysis of acidified water
+aim: To electrolyse acidified water and collect the gases.
+need: Distilled water with a little dilute sulphuric acid, two carbon rods, a 9 V battery, wires, a plastic cup, two test tubes
+step: Fix the carbon rods through holes in the bottom of the plastic cup and seal around them with wax or sealant.
+step: Fill the cup with acidified water; place a test tube full of the water upside down over each rod.
+step: Connect the battery and observe.
+obs: Gas collects in both tubes; the tube over the cathode collects about twice the volume of gas as the tube over the anode.
+concl: Hydrogen is formed at the cathode and oxygen at the anode, in a 2 : 1 volume ratio.
+
+::table Electrode reactions for acidified water
+Electrode | Reaction | Product
+Cathode (−) | 2H⁺(aq) + 2e → H₂(g) | Hydrogen (larger volume)
+Anode (+) | 4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e | Oxygen
+
+::eq Overall electrolysis of water
+eq: 2H₂O(l) → 2H₂(g) + O₂(g)
+why: 2 molecules of hydrogen for every 1 of oxygen, so twice the volume of hydrogen. (The textbook prints 2H₂O(g) in the anode equation; the water formed is liquid.)
+
+::h Industrial uses of electrolysis
+
+::img img_g11_c12_electrolysis_uses_en | Uses of electrolysis.
+
+::table Uses of electrolysis
+Use | Example
+Extracting reactive metals | Sodium from molten NaCl; aluminium from bauxite
+Refining (purifying) metals | Purifying impure copper
+Electroplating | Gold on silver jewellery; nickel or chromium on steel
+Making chemicals | Sodium hydroxide from brine (diaphragm cell)
+
+::h The Downs cell: making sodium
+
+::img img_g11_c12_downs_cell_en | The Downs cell.
+
+- Electrolyte: **molten sodium chloride** with about **40% calcium chloride** added, which lowers the melting point from about 800 °C (textbook: 840 °C) to about **600 °C**, saving energy.
+- **Cathode** (−): circular **steel**; sodium forms: Na⁺(l) + e → Na(l).
+- **Anode** (+): **graphite**; chlorine forms: 2Cl⁻(l) → Cl₂(g) + 2e.
+- A **steel mesh diaphragm** keeps sodium and chlorine apart, otherwise they would react to form NaCl again.
+- Chlorine is a useful by-product.
+
+::table Uses of the products
+Sodium | Chlorine
+Sodium vapour lamps (yellow street lights) | Killing bacteria in drinking water
+Coolant in nuclear reactors | Bleaching paper, pulp and cloth
+Laboratory experiments | Making hydrochloric acid (with hydrogen)
+ | Making plastics such as PVC
+
+::h Electroplating
+
+::def Electroplating
+Coating an object with a thin layer of metal using electrolysis.
+simple: Using electricity to cover something with metal.
+
+The coating is usually a less reactive metal (tin, copper, silver, chromium, gold) that gives resistance to rusting, an attractive colour, chemical inertness or shine.
+
+::img img_g11_c12_electroplating_en | Copper-plating an iron spoon.
+
+::table Rules for electroplating
+Part | What to use | Example: copper on an iron spoon
+Cathode (−) | The object to be plated | Iron spoon
+Anode (+) | A plate or rod of the plating metal | Copper plate
+Electrolyte | A solution of a salt of the plating metal | Copper sulphate solution
+Concentration | Low, so plating is slow and even | Dilute CuSO₄
+
+::exp Activity 12.2.5: Copper-plating an iron spoon
+aim: To coat an iron spoon with copper.
+need: An iron spoon, a copper plate, wires, copper sulphate solution, a 9 V battery
+step: Connect the spoon to the negative terminal and the copper plate to the positive terminal.
+step: Dip both into the copper sulphate solution at the same time and observe.
+obs: The spoon becomes coated with pink-brown copper; the copper plate slowly gets thinner.
+concl: Copper dissolves from the anode and is deposited on the cathode (the spoon).
+why: Anode: Cu(s) → Cu²⁺(aq) + 2e (the metal anode dissolves rather than OH⁻ being oxidised). Cathode: Cu²⁺(aq) + 2e → Cu(s).
+tip: Clean the spoon well with sandpaper first so the copper sticks.
+
+@topic 3 Corrosion of metals
+::h Corrosion and rusting
+
+::def Corrosion
+The slow chemical change (tarnishing, pitting, colour change) of a metal's surface when it is exposed to air and moisture.
+simple: Metals slowly being eaten away by the air.
+
+Corrosion of **iron or steel** is called **rusting**. Iron is the most used metal (vehicles, ships, bridges, machinery), so rusting costs a lot of money.
+
+::h What does iron need to rust?
+
+::img img_g11_c12_rust_conditions_en | Experiments on the conditions for rusting.
+
+::exp Activity 12.3.1: Is air needed?
+aim: To find out whether air is needed for rusting.
+need: Two boiling tubes, water, coconut oil, two iron nails, a burner, dilute HCl
+safety: Take care with the burner and hot water.
+step: Clean the nails in dilute HCl for about 10 minutes to remove their zinc coating; wash them.
+step: Half fill both tubes with water. Boil the water in tube B for about 5 minutes to remove dissolved air.
+step: Put a nail in each tube and add a layer of coconut oil on top of the boiled water in tube B.
+step: Leave for about two days.
+obs: The nail in tube A (ordinary water) rusts. The nail in tube B (boiled water under oil) does not rust.
+concl: Air is needed for rusting.
+why: Boiling removes dissolved air and the oil layer stops air dissolving again.
+
+::exp Activity 12.3.2: Which part of air?
+aim: To find which gas in the air is used in rusting.
+need: Two boiling tubes, iron wool, a basin of water
+step: Push a lump of damp iron wool to the bottom of one tube and stand it upside down in the water. Stand an empty tube upside down next to it.
+step: Leave for a few days.
+obs: The water rises about 1/5 of the way up the tube with iron wool; it does not rise in the empty tube.
+concl: About 1/5 of the air was used: this is the oxygen. Oxygen is needed for rusting.
+
+::exp Activity 12.3.3: Is water needed?
+aim: To find out whether water is needed for rusting.
+need: Four cleaned nails, two boiling tubes with stoppers, anhydrous calcium chloride (or silica gel)
+step: Push two nails through each stopper so part of each nail is inside the tube and part outside.
+step: Put anhydrous calcium chloride (a drying agent) in tube B only; close both tubes.
+step: Leave for a few days.
+obs: Tube A: the nails rust both inside and outside. Tube B: only the parts outside the tube rust.
+concl: Water (moisture) is needed for rusting.
+
+::callout remember_this
+Iron needs **both oxygen and water** to rust.
+
+::h What happens when iron rusts?
+
+::img img_g11_c12_rust_reactions_en | The chemistry of rusting.
+
+Rusting is an **electrochemical** process, like a tiny cell.
+
+::eq Anodic reaction (oxidation of iron)
+eq: Fe(s) → Fe²⁺(aq) + 2e
+
+::eq Cathodic reaction (reduction of oxygen)
+eq: 2H₂O(l) + O₂(g) + 4e → 4OH⁻(aq)
+
+::eq Overall
+eq: 2Fe(s) + O₂(g) + 2H₂O(l) → 2Fe(OH)₂(s)
+why: Double the iron equation so 4 electrons are lost and 4 are gained. Fe²⁺ and OH⁻ combine to form iron(II) hydroxide.
+
+Fe(OH)₂ reacts further with air: 4Fe(OH)₂(s) + O₂(g) → 2(Fe₂O₃·H₂O)(s) + 2H₂O(l). The reddish-brown **rust** is hydrated iron(III) oxide, written **Fe₂O₃·xH₂O** because the amount of water varies.
+
+::h What speeds up or slows down rusting?
+
+::img img_g11_c12_rust_factors_en | Factors affecting rusting.
+
+::exp Activity 12.3.4: Effect of acids
+aim: To find how acids affect rusting.
+need: Three boiling tubes, three cleaned iron nails, water, lime juice, dilute HCl
+step: Put a nail in each tube; add water to A, water with lime juice to B, water with dilute HCl to C.
+step: Leave for about a day.
+obs: The nails in B and C rust more than the nail in A.
+concl: Acids speed up rusting. (A knife left with lime juice on it rusts quickly.)
+
+::exp Activity 12.3.5: Effect of salt
+aim: To find how salt affects rusting.
+need: Two cleaned nails, two boiling tubes, water, sodium chloride
+step: Put ordinary water in tube A and salt water in tube B, with a nail in each.
+step: Leave for about a day.
+obs: The nail in salt water (B) rusts more.
+concl: Salt speeds up rusting. This is why iron rusts faster near the sea.
+
+::exp Activity 12.3.6: Effect of bases
+aim: To find how bases affect rusting.
+need: Two cleaned nails, two boiling tubes, water, dilute sodium hydroxide solution
+step: Put ordinary water in tube A and NaOH solution in tube B, with a nail in each.
+step: Leave for about a day.
+obs: The nail in water rusts; the nail in NaOH hardly rusts.
+concl: Bases slow down rusting.
+
+::table Factors and rusting
+Factor | Effect
+Oxygen and water | Both essential
+Acids (lime juice, HCl, acidic gases) | Speed up rusting
+Salts (sodium chloride, sea spray) | Speed up rusting
+Bases (sodium hydroxide) | Slow down rusting
+
+::h Preventing rusting
+
+Keep **oxygen and water away** from the iron, or protect it with a more reactive metal.
+
+::img img_g11_c12_rust_prevention_en | Methods of preventing rusting.
+
+::table Barrier methods
+Method | How it works | Examples
+Paint, grease or oil | Coat keeps out air and water | Gates, bicycle chains, machine parts
+Tin coating (tin plating) | Tin layer keeps out air and water | Food cans
+
+::h Sacrificial (cathodic) protection
+
+::img img_g11_c12_sacrificial_test_en | Iron in contact with other metals (Activity 12.3.7).
+
+::exp Activity 12.3.7: Effect of other metals on iron
+aim: To find how contact with other metals affects the rusting of iron.
+need: Five cleaned iron nails; strips of magnesium, zinc, copper and lead; agar; sodium chloride; phenolphthalein; potassium ferricyanide; five petri dishes
+step: Dissolve a little salt, phenolphthalein and potassium ferricyanide in about 250 cm³ of water; boil and stir in a teaspoon of agar.
+step: Put a nail alone in dish 1, and nails in close contact with Mg, Zn, Cu and Pb in dishes 2–5.
+step: Pour the hot agar over the nails; cool and observe after about an hour.
+obs: Dishes 2 (Mg) and 3 (Zn): pink around the nail, no blue. Dishes 4 (Cu) and 5 (Pb): blue around the nail (and pink near the Cu or Pb).
+concl: Mg and Zn protect iron from rusting. Cu and Pb make iron rust faster.
+why: Phenolphthalein turns pink with OH⁻ (cathode reaction); potassium ferricyanide turns blue with Fe²⁺ (iron is being oxidised).
+
+::table Results of Activity 12.3.7
+Iron in contact with | Which metal is the anode (oxidised)? | Does iron rust?
+Magnesium | Magnesium (more reactive than iron) | No: iron is the cathode
+Zinc | Zinc (more reactive than iron) | No: iron is the cathode
+Copper | Iron | Yes, faster than alone
+Lead | Iron | Yes, faster than alone
+
+::def Sacrificial (cathodic) protection
+Protecting iron by putting it in contact with a more reactive metal, which corrodes instead and makes the iron the cathode.
+simple: A more reactive metal "sacrifices" itself to save the iron.
+
+::bullets Uses of sacrificial protection
+- **Galvanising**: coating iron with zinc, for buckets, barbed wire, roofing sheets and GI pipes.
+- **Blocks of magnesium or zinc** attached to ships' hulls (replaced from time to time).
+
+::callout think_about_it
+q: Both a galvanised (zinc-coated) sheet and a tin can are scratched. Which one rusts at the scratch, and why?
+a: The tin can rusts. Tin is less reactive than iron, so at the scratch iron becomes the anode and rusts even faster. On galvanised iron, zinc is more reactive, so the zinc corrodes instead and the iron is still protected.
+
+::h Answers to the textbook exercises
+
+::table Multiple choice
+Q | Answer | Reason
+1 | 2 | Zinc is the anode; H₂ bubbles form at iron (cathode). Current in the wire flows from iron (+) to zinc (−)
+2 | 3 | Iron is more reactive than copper, so it is oxidised: Fe → Fe²⁺ + 2e
+3 | 1 | Water is essential (with oxygen)
+4 | 2 | CO₂ dissolves to form an acid, which speeds up rusting (moisture is essential rather than an accelerator; limewater slows it; grease prevents it)
+5 | 3 | Fe/Cu (A) and Fe/Sn (C): Cu and Sn are less reactive, so iron corrodes
+6 | 2 | Galvanised iron does not rust when scratched: zinc still protects it sacrificially
+7 | 2 | Na⁺ and OH⁻ remain, forming NaOH
+8 | 1 | Cu²⁺ is reduced to copper at the cathode
+9 | 3 | Solid NaCl has no mobile ions
+10 | None as printed | H₂ forms at the cathode and O₂ at the anode; carbon does not dissolve. If option 3 were "at the cathode" (2H₂O + 2e → 2OH⁻ + H₂), it would be correct
+11 | 3 | Galvanising is done by dipping iron in molten zinc, not by electrolysis
+
+::table Essay question 1
+Change | Half equation | Type
+Mg → Mg²⁺ | Mg(s) → Mg²⁺(aq) + 2e | Oxidation
+Al → Al³⁺ | Al(s) → Al³⁺(aq) + 3e | Oxidation
+Na → Na⁺ | Na(s) → Na⁺(aq) + e | Oxidation
+H⁺ → H₂ | 2H⁺(aq) + 2e → H₂(g) | Reduction
+
+::table Essay question 2: zinc–lead cell in dilute sulphuric acid
+Part | Answer
+(i) | Anode: zinc. Cathode: lead
+(ii) | Negative terminal: zinc. Positive terminal: lead
+(iii) | Anodic: Zn(s) → Zn²⁺(aq) + 2e. Cathodic: 2H⁺(aq) + 2e → H₂(g)
+(iv) | Oxidation: the zinc (anodic) reaction. Reduction: the hydrogen (cathodic) reaction
+(v) | Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)
+(vi) | The zinc electrode slowly dissolves; gas bubbles form on the lead electrode
+
+@summary
+sum: Electrochemical cells change chemical energy into electrical energy. The more reactive metal is the anode (oxidation, negative); the less reactive metal is the cathode (reduction, positive). Electrons flow anode → cathode in the wire.
+sum: Oxidation = loss of electrons; reduction = gain of electrons. Half reactions are added (with electrons balanced) to give the overall equation.
+sum: Electrolytes conduct because they contain mobile ions (molten or dissolved ionic compounds, acids, alkalis). In electrolysis the negative electrode is the cathode (reduction) and the positive electrode is the anode (oxidation).
+sum: Molten NaCl gives Na and Cl₂. NaCl(aq) gives H₂, Cl₂ and leaves NaOH. CuSO₄(aq) with carbon gives Cu and O₂. Acidified water gives H₂ and O₂ (2 : 1).
+sum: The Downs cell makes sodium (CaCl₂ lowers the melting point; a steel diaphragm separates Na and Cl₂). In electroplating, the object is the cathode, the plating metal is the anode, and its salt solution is the electrolyte.
+sum: Rusting needs oxygen and water; acids and salts speed it up; bases slow it down. Fe → Fe²⁺ + 2e and 2H₂O + O₂ + 4e → 4OH⁻; rust is Fe₂O₃·xH₂O.
+sum: Prevention: paint, grease, oil or tin (barriers), and galvanising or Mg/Zn blocks (sacrificial protection).
+formula: Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)
+formula: 2Fe(s) + O₂(g) + 2H₂O(l) → 2Fe(OH)₂(s)
+exam: Balance electrons before adding half equations.
+exam: Say "anode = oxidation" for both cells and electrolysis; only the sign (−/+) changes.
+check: Can I predict the products of electrolysis of any of the four electrolytes?
+check: Can I explain why galvanised iron is still protected when scratched?
