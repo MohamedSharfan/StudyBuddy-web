@@ -17230,8 +17230,512 @@
     },
     {
       "grade": 11,
-      "chapter_count": 0,
-      "chapters": []
+      "chapter_count": 1,
+      "chapters": [
+        {
+          "chapter_id": "sci_g11_c01",
+          "chapter_number": 1,
+          "display_order": 1,
+          "chapter_name": "Living tissues",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c01_t01",
+              "topic_number": "1.1",
+              "display_order": 1,
+              "title": "Plant tissues"
+            },
+            {
+              "topic_id": "sci_g11_c01_t02",
+              "topic_number": "1.2",
+              "display_order": 2,
+              "title": "Animal tissues"
+            }
+          ],
+          "grade": 11,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Classify plant tissues and relate each to its location and function",
+                "Explain growth in length and thickness in terms of meristem activity",
+                "Relate the structure of parenchyma, collenchyma, sclerenchyma, xylem and phloem to their functions",
+                "Describe epithelial, connective, muscle and nervous tissues and compare muscle types",
+                "Explain how neuron structure enables impulse transmission"
+              ],
+              "why_it_matters": "Structure–function reasoning about tissues is the basis of plant and animal physiology in the following chapters (photosynthesis, transport, digestion, coordination).",
+              "after_this_chapter": "You should be able to identify tissues from descriptions and micrographs and justify their roles."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c01_s_t00_b001",
+                "type": "heading",
+                "text": "Organisation of life"
+              },
+              {
+                "block_id": "sci_g11_c01_s_t00_b002",
+                "type": "text",
+                "text": "Cell → tissue → organ → system → organism. A **tissue** is a group of cells of common origin modified to perform a particular function."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c01_t01",
+                "display_order": 1,
+                "title": "Plant tissues",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b001",
+                    "type": "heading",
+                    "text": "Observing tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b002",
+                    "type": "experiment",
+                    "title": "Activities 1.1–1.3: Tissues in plant organs",
+                    "aim": "To observe plant tissues and the regions where they occur.",
+                    "materials": [
+                      "Betel leaf lower epidermis, potato section, balsam stem section; banyan prop root or Pandanus/rampe stilt root; pumpkin or Tridax stem section; microscope, hand lens"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Prepare temporary mounts of the betel peel and the potato and balsam sections, and identify groups of similar cells.",
+                      "Examine the tip of a growing aerial root with a hand lens.",
+                      "Examine a transverse section of a dicot stem and identify its tissue layers."
+                    ],
+                    "observations": "Similar cells occur in groups. The root tip is soft and pale while the older region is rough and dark. The stem section shows epidermis, cortex, vascular bundles and pith.",
+                    "conclusion": "Plant organs consist of distinct tissues; actively dividing tissue is localised (A–A' behind the root cap), while mature regions contain specialised permanent tissues (B–B').",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_plant_tissue_chart_en",
+                    "caption": "Classification of plant tissues."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b004",
+                    "type": "heading",
+                    "text": "Meristems"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b005",
+                    "type": "text",
+                    "text": "Meristematic cells are small and living, with a prominent nucleus, dense cytoplasm, no large vacuole, no chloroplasts, many mitochondria and few or no intercellular spaces. These features suit continuous mitosis: the nucleus directs division, the mitochondria supply ATP, and storage features are unnecessary."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_meristem_locations_en",
+                    "caption": "Apical, intercalary and lateral meristems."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b007",
+                    "type": "table",
+                    "headers": [
+                      "Meristem",
+                      "Location",
+                      "Growth"
+                    ],
+                    "rows": [
+                      [
+                        "Apical",
+                        "Shoot and root apices, axillary buds",
+                        "Primary growth in length"
+                      ],
+                      [
+                        "Intercalary",
+                        "Nodes (grasses)",
+                        "Elongation of internodes; regrowth after grazing or mowing"
+                      ],
+                      [
+                        "Lateral (e.g. vascular cambium)",
+                        "Parallel to the long axis in stems and roots of dicots",
+                        "Secondary growth in girth (wood)"
+                      ]
+                    ],
+                    "caption": "Meristems"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b008",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why do monocots such as coconut palms not grow much thicker with age, while mango trees do?",
+                    "answer": "Increase in girth needs a lateral meristem (cambium). Dicots such as mango have cambium; monocots generally lack it, so their stem thickness stays nearly constant.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b009",
+                    "type": "heading",
+                    "text": "Simple permanent tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_simple_tissues_en",
+                    "caption": "Parenchyma, collenchyma and sclerenchyma."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b011",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Parenchyma",
+                      "Collenchyma",
+                      "Sclerenchyma"
+                    ],
+                    "rows": [
+                      [
+                        "State",
+                        "Living",
+                        "Living",
+                        "Dead"
+                      ],
+                      [
+                        "Cell shape",
+                        "Isodiametric",
+                        "Elongated; polygonal in cross-section",
+                        "Fibres long; sclereids short"
+                      ],
+                      [
+                        "Wall",
+                        "Thin, cellulose",
+                        "Unevenly thickened (corners) with cellulose",
+                        "Evenly thickened, lignified, narrow lumen; pits"
+                      ],
+                      [
+                        "Intercellular spaces",
+                        "Present",
+                        "Present or absent",
+                        "Absent"
+                      ],
+                      [
+                        "Location",
+                        "Cortex, pith, mesophyll, fruit flesh, endosperm",
+                        "Just inside the epidermis of herbaceous stems; dicot leaf veins",
+                        "Xylem and phloem fibres; coir, agave, cotton; endocarp of coconut, mango, kaduru; guava and pear; coffee and date seed coats"
+                      ],
+                      [
+                        "Function",
+                        "Photosynthesis, storage of food (potato, carrot) and water (Aloe, Bryophyllum, cactus), support by turgor (balsam)",
+                        "Flexible support of growing organs; photosynthesis in young stems",
+                        "Rigid mechanical support and protection"
+                      ]
+                    ],
+                    "caption": "Simple permanent tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b012",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Collenchyma gives **flexible** support because its cells are living and stretchable, which suits growing parts. Sclerenchyma gives **rigid** support because it is lignified and dead, which suits mature parts."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b013",
+                    "type": "heading",
+                    "text": "Complex permanent tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_xylem_phloem_en",
+                    "caption": "Xylem and phloem cell types."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b015",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Xylem",
+                      "Phloem"
+                    ],
+                    "rows": [
+                      [
+                        "Conducting elements",
+                        "Vessels (end walls fully dissolved) and tracheids",
+                        "Sieve tubes (end walls form sieve plates)"
+                      ],
+                      [
+                        "State of conducting cells",
+                        "Dead, lignified",
+                        "Living, no nucleus; controlled by companion cells"
+                      ],
+                      [
+                        "Other cells",
+                        "Fibres (dead), parenchyma (living, storage)",
+                        "Companion cells, parenchyma (living), fibres (dead)"
+                      ],
+                      [
+                        "Transports",
+                        "Water and mineral ions from the roots",
+                        "Organic food (mainly sucrose) from the leaves: translocation"
+                      ],
+                      [
+                        "Support",
+                        "Significant",
+                        "Minor"
+                      ]
+                    ],
+                    "caption": "Xylem and phloem (Assignment 1.1)"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b016",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why can a sieve tube element survive without a nucleus?",
+                    "answer": "Its adjacent companion cell has a nucleus (and many organelles) that controls and supports the sieve tube element's activities. Lacking a nucleus leaves more space for the flow of sap.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b017",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 1 (I–III) and Exercise 2.",
+                    "answer": "(I) Fibres. (II) Xylem. (III) Parenchyma. Exercise 2: meristematic cells divide and are undifferentiated, with no large vacuole or intercellular spaces; permanent cells do not divide and are differentiated, often with large vacuoles.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t01_b018",
+                    "type": "worked_example",
+                    "title": "Exercise 3: Identifying micrographs",
+                    "level": "intermediate",
+                    "problem": "Identify tissue (a) with uniformly thick red-stained walls, (b) with walls thickened at the corners, (c) with round thin-walled cells and air spaces.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) Uniform lignified thickening → sclerenchyma",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Corner thickening → collenchyma",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) Thin walls, isodiametric cells, spaces → parenchyma",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) Sclerenchyma (b) Collenchyma (c) Parenchyma (identified from the features visible in the small printed images)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c01_t02",
+                "display_order": 2,
+                "title": "Animal tissues",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b001",
+                    "type": "heading",
+                    "text": "Four primary tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_animal_tissues_en",
+                    "caption": "Epithelial, connective, muscle and nervous tissue."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b003",
+                    "type": "table",
+                    "headers": [
+                      "Tissue",
+                      "Key structure",
+                      "Blood supply",
+                      "Functions and examples"
+                    ],
+                    "rows": [
+                      [
+                        "Epithelial",
+                        "Tightly packed cells on a basement membrane; classified by cell shape and number of layers",
+                        "None (nerves present)",
+                        "Protection (epidermis), absorption (gut), perception (tongue, nose), secretion (mucus in the respiratory tract), filtration (Bowman's capsule); capillary walls, thyroid, bladder"
+                      ],
+                      [
+                        "Connective",
+                        "Cells and fibres in an abundant matrix",
+                        "Usually present",
+                        "Connection and support: bone, cartilage, subcutaneous tissue, blood"
+                      ],
+                      [
+                        "Muscle",
+                        "Contractile cells (fibres)",
+                        "Rich",
+                        "Movement; effectors"
+                      ],
+                      [
+                        "Nervous",
+                        "Neurons",
+                        "Present",
+                        "Transmission of impulses"
+                      ]
+                    ],
+                    "caption": "Animal tissues"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b004",
+                    "type": "heading",
+                    "text": "Blood"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b005",
+                    "type": "text",
+                    "text": "Blood is a connective tissue whose matrix (plasma) is not secreted by its cells. It contains erythrocytes, leucocytes and platelets; fibres (fibrin) appear only during clotting. Functions: transport (gases, nutrients, excretory products, hormones), defence (phagocytosis, antibodies) and homeostasis."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b006",
+                    "type": "heading",
+                    "text": "Muscles"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b007",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_muscle_comparison_en",
+                    "caption": "Smooth, skeletal and cardiac muscle compared."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b008",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Smooth",
+                      "Skeletal",
+                      "Cardiac"
+                    ],
+                    "rows": [
+                      [
+                        "Cell form",
+                        "Spindle, unbranched",
+                        "Long cylinders, unbranched",
+                        "Short; joined by intercalated discs"
+                      ],
+                      [
+                        "Nuclei",
+                        "1, central",
+                        "Many, peripheral",
+                        "1"
+                      ],
+                      [
+                        "Striations",
+                        "Absent",
+                        "Present",
+                        "Present"
+                      ],
+                      [
+                        "Control",
+                        "Involuntary",
+                        "Voluntary",
+                        "Involuntary (rhythmic)"
+                      ],
+                      [
+                        "Fatigue",
+                        "Slow",
+                        "Rapid",
+                        "Does not fatigue"
+                      ],
+                      [
+                        "Location",
+                        "Walls of hollow organs",
+                        "Skeleton (biceps, triceps)",
+                        "Heart"
+                      ]
+                    ],
+                    "caption": "Assignment 1.2: muscle comparison"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b009",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why must cardiac muscle never fatigue, and how is it adapted for this?",
+                    "answer": "The heart must contract continuously throughout life. Cardiac muscle has a rich blood supply and many mitochondria for continuous aerobic respiration, and intercalated discs pass excitation rapidly from cell to cell so that the muscle contracts in coordination.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b010",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 1 (iv–vi), Exercise 4 and Exercise 5.",
+                    "answer": "(iv) Cross striations. (v) Epithelial. (vi) Intercalated discs. Exercise 4: cardiac fibres are short, uninucleate and have intercalated discs; skeletal fibres are long and multinucleate. Exercise 5: (a) epithelial, (b) nervous (neuron), (c) skeletal muscle.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b011",
+                    "type": "heading",
+                    "text": "Neurons"
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_neuron_en",
+                    "caption": "A myelinated motor neuron."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b013",
+                    "type": "text",
+                    "text": "Dendrites receive stimuli and conduct impulses towards the cell body; the single axon conducts impulses away from it to synaptic knobs, whose vesicles transmit the signal to the next cell. The myelin sheath, interrupted at nodes of Ranvier, increases the speed of conduction."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c01_neuron_types_en",
+                    "caption": "Reflex-type pathway."
+                  },
+                  {
+                    "block_id": "sci_g11_c01_s_t02_b015",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "Cell body position",
+                      "Conducts"
+                    ],
+                    "rows": [
+                      [
+                        "Sensory",
+                        "In a ganglion, midway along the fibre",
+                        "Receptor → CNS"
+                      ],
+                      [
+                        "Inter (relay)",
+                        "Within the CNS",
+                        "Sensory → motor neuron"
+                      ],
+                      [
+                        "Motor",
+                        "Within the CNS (star-shaped); long axon (> 1 m possible)",
+                        "CNS → effector"
+                      ]
+                    ],
+                    "caption": "Neuron types"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Meristems (apical, intercalary, lateral) produce cells; permanent tissues are differentiated.",
+                "Parenchyma, collenchyma and sclerenchyma differ in whether they are living, in wall thickening and in support role.",
+                "Xylem (vessels, tracheids, fibres, parenchyma) carries water; phloem (sieve tubes, companion cells, fibres, parenchyma) translocates food.",
+                "Animal tissues: epithelial, connective, muscle, nervous.",
+                "Muscle types differ in shape, nuclei, striation, control and fatigue.",
+                "Neurons: dendrite → cell body → axon; myelin speeds conduction; sensory, inter and motor types."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Use comparative tables with matched features.",
+                "Justify identifications with visible features (wall thickening, striations, nuclei)."
+              ],
+              "learning_checklist": [
+                "I can explain the structure–function links of every plant and animal tissue in this chapter."
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
