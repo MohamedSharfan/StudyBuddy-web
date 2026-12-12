@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 7,
+      "chapter_count": 8,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -10786,6 +10786,1174 @@
                 "I can calculate Mr and relative formula mass from a formula.",
                 "I can state the value and meaning of the Avogadro constant.",
                 "I can convert between mass, moles and number of particles."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c08",
+          "chapter_number": 8,
+          "display_order": 8,
+          "chapter_name": "Characteristics of organisms",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c08_t01",
+              "topic_number": "8.1",
+              "display_order": 1,
+              "title": "Cellular organization"
+            },
+            {
+              "topic_id": "sci_g10_c08_t02",
+              "topic_number": "8.2",
+              "display_order": 2,
+              "title": "Nutrition"
+            },
+            {
+              "topic_id": "sci_g10_c08_t03",
+              "topic_number": "8.3",
+              "display_order": 3,
+              "title": "Respiration"
+            },
+            {
+              "topic_id": "sci_g10_c08_t04",
+              "topic_number": "8.4",
+              "display_order": 4,
+              "title": "Irritability and co-ordination"
+            },
+            {
+              "topic_id": "sci_g10_c08_t05",
+              "topic_number": "8.5",
+              "display_order": 5,
+              "title": "Excretion"
+            },
+            {
+              "topic_id": "sci_g10_c08_t06",
+              "topic_number": "8.6",
+              "display_order": 6,
+              "title": "Movement"
+            },
+            {
+              "topic_id": "sci_g10_c08_t07",
+              "topic_number": "8.7",
+              "display_order": 7,
+              "title": "Reproduction"
+            },
+            {
+              "topic_id": "sci_g10_c08_t08",
+              "topic_number": "8.8",
+              "display_order": 8,
+              "title": "Growth and development"
+            }
+          ],
+          "grade": 10,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Why it is not always easy to decide whether something is living or non-living",
+                "The eight characteristics of living organisms",
+                "Cellular organisation: unicellular organisms and the levels of organisation (cell → tissue → organ → system → organism)",
+                "Nutrition (autotrophic and heterotrophic) and the equation for photosynthesis",
+                "Respiration and the experiments that show carbon dioxide is released and oxygen is absorbed",
+                "Irritability and co-ordination, excretion, movement, reproduction, and growth and development",
+                "Why viruses are on the borderline between living and non-living"
+              ],
+              "why_it_matters": "Biology is the study of living things, so the first question is: what makes something alive? The characteristics in this chapter are the foundation for later chapters on the world of life, the human body, photosynthesis, reproduction and inheritance. The two respiration experiments, the auxanometer and the virus are common examination questions.",
+              "after_this_chapter": "After this chapter you will be able to use the characteristics of life to classify things as living or non-living, explain each characteristic with examples, and describe and explain the experiments on respiration and growth."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c08_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas from earlier lessons"
+              },
+              {
+                "block_id": "sci_g10_c08_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Cell",
+                    "simple_meaning": "The basic structural and functional unit of life (Chapter 6)",
+                    "example": "Cheek cell, onion peel cell"
+                  },
+                  {
+                    "term": "Organelle",
+                    "simple_meaning": "A structure inside a cell with a particular job",
+                    "example": "Mitochondrion, chloroplast, nucleus"
+                  },
+                  {
+                    "term": "Chlorophyll",
+                    "simple_meaning": "The green pigment in chloroplasts that absorbs light",
+                    "example": "Gives leaves their green colour"
+                  },
+                  {
+                    "term": "Zygote",
+                    "simple_meaning": "The first cell of a new organism, formed when a sperm and egg fuse",
+                    "example": "A fertilised egg"
+                  },
+                  {
+                    "term": "Lime water",
+                    "simple_meaning": "A solution of calcium hydroxide that turns milky with carbon dioxide",
+                    "example": "The standard test for CO₂"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g10_c08_f_t00_b003",
+                "type": "heading",
+                "text": "Testing for carbon dioxide"
+              },
+              {
+                "block_id": "sci_g10_c08_f_t00_b004",
+                "type": "text",
+                "text": "Carbon dioxide turns clear **lime water milky** (white and cloudy). We use this test in the respiration experiment. Potassium hydroxide (KOH) solution **absorbs** carbon dioxide, so we use it to remove CO₂ from air."
+              },
+              {
+                "block_id": "sci_g10_c08_f_t00_b005",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "Lime water **detects** CO₂ (turns milky). KOH **removes** (absorbs) CO₂."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c08_t01",
+                "display_order": 1,
+                "title": "Cellular organization",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b001",
+                    "type": "heading",
+                    "text": "Living or non-living? It is not always easy"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b002",
+                    "type": "text",
+                    "text": "Think about these three things:"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b003",
+                    "type": "bullets",
+                    "items": [
+                      "**A hen's egg.** It does not move, feed or breathe visibly. Yet if it is incubated for a few weeks, a living chick hatches from it.",
+                      "**A tissue removed from an organism and stored by special preservation methods.** It may look lifeless, but if it is transplanted correctly into another organism, it shows living characteristics again.",
+                      "**A fossil thousands of years old.** DNA taken from some fossils can be used, with gene technology, to obtain new organisms with the old characteristics."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b004",
+                    "type": "text",
+                    "text": "So, just looking at the outside of something cannot always tell us whether it is alive. Not every living thing shows every feature of life at every moment, but every living thing shows **one or more** of them. In some cases, there is no clear line between living and non-living."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b005",
+                    "type": "heading",
+                    "text": "The characteristics of living organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b006",
+                    "type": "bullets",
+                    "items": [
+                      "Cellular organisation",
+                      "Nutrition",
+                      "Respiration",
+                      "Irritability and co-ordination",
+                      "Excretion",
+                      "Movement",
+                      "Reproduction",
+                      "Growth and development"
+                    ],
+                    "title": "The common characteristics of organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b007",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "A useful memory aid: **\"C-N-R-I-E-M-R-G\"**. Make your own sentence such as \"**C**lever **N**imal **R**eads **I**n **E**very **M**orning **R**ain **G**ently\" to remember the order."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b008",
+                    "type": "heading",
+                    "text": "Unicellular organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b009",
+                    "type": "text",
+                    "text": "A **unicellular** organism is made up of only **one cell**: cytoplasm and organelles enclosed by a plasma membrane. This single cell carries out **all** the activities of life. In a unicellular organism we see **organelle-level organisation**: different organelles do different jobs."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b010",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_unicellular_organisms_en",
+                    "caption": "Unicellular organisms seen through a light microscope: Amoeba, Paramecium, Euglena and Chlamydomonas."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b011",
+                    "type": "table",
+                    "headers": [
+                      "Organism",
+                      "Where found",
+                      "How it moves"
+                    ],
+                    "rows": [
+                      [
+                        "Amoeba",
+                        "Pond water, mud",
+                        "Pseudopodia (\"false feet\")"
+                      ],
+                      [
+                        "Paramecium",
+                        "Pond water, hay infusion",
+                        "Cilia (tiny hairs)"
+                      ],
+                      [
+                        "Euglena",
+                        "Pond water",
+                        "Flagellum (whip-like tail)"
+                      ],
+                      [
+                        "Chlamydomonas",
+                        "Pond water",
+                        "Two flagella"
+                      ]
+                    ],
+                    "caption": "Some unicellular organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b012",
+                    "type": "experiment",
+                    "title": "Activity 01: Observing micro-organisms and cells",
+                    "aim": "To observe unicellular organisms and different types of cells under the light microscope.",
+                    "materials": [
+                      "Pond water sample or hay infusion (dried grass soaked in water for a few days), light microscope, slides and cover slips, prepared slides of different cells"
+                    ],
+                    "safety": [
+                      "Pond water may contain germs. Wash your hands with soap after the activity."
+                    ],
+                    "steps": [
+                      "Place a drop of pond water (or hay infusion) on a clean slide and cover it with a cover slip.",
+                      "Observe under low power, then high power. Identify the micro-organisms and draw them.",
+                      "Observe the prepared slides of different cells in the laboratory and identify the cells."
+                    ],
+                    "observations": "Moving unicellular organisms such as Paramecium, Amoeba, Euglena and Chlamydomonas can be seen in the water drop. The prepared slides show cells of many shapes.",
+                    "conclusion": "A single cell can be a complete living organism. In multicellular organisms there are many different types of cells.",
+                    "explanation": "",
+                    "exam_tip": "Hay infusion is a rich source of Paramecium. Collect a little pond water containing some decaying leaves for more variety."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b013",
+                    "type": "heading",
+                    "text": "Multicellular organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b014",
+                    "type": "text",
+                    "text": "A **multicellular** organism begins life as a **single cell, the zygote**, formed when a sperm fertilises an egg. The zygote divides again and again to form an embryo, which grows into a multicellular organism."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b015",
+                    "type": "text",
+                    "text": "The body of a multicellular organism contains many **different kinds of cells**, each suited to a particular function."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b016",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_plant_cell_types_en",
+                    "caption": "Different types of cells in a plant: palisade cells, guard cells, xylem, phloem, root hair cells and pollen grains."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b017",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_human_cell_types_en",
+                    "caption": "Different types of cells in the human body: blood cells, nerve cells, muscle cells and gametes."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b018",
+                    "type": "heading",
+                    "text": "Levels of organisation"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b019",
+                    "type": "text",
+                    "text": "In multicellular organisms, cells are organised into larger and more complex units."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b020",
+                    "type": "definition",
+                    "term": "Tissue",
+                    "definition": "A group of similar cells modified to perform a specific function.",
+                    "simple_explanation": "Many heart muscle cells together make heart muscle tissue."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b021",
+                    "type": "definition",
+                    "term": "Organ",
+                    "definition": "A structure made of different tissues working together to perform a particular function.",
+                    "simple_explanation": "The heart, tongue and eye are organs."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b022",
+                    "type": "definition",
+                    "term": "System",
+                    "definition": "A group of organs working together to perform a major function.",
+                    "simple_explanation": "The heart and blood vessels form the blood circulatory system."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b023",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_levels_of_organisation_en",
+                    "caption": "Levels of organisation in the blood circulatory system: cell → tissue → organ → system → organism."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b024",
+                    "type": "table",
+                    "headers": [
+                      "Level",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Cell",
+                        "Heart muscle cell"
+                      ],
+                      [
+                        "Tissue",
+                        "Heart muscle tissue"
+                      ],
+                      [
+                        "Organ",
+                        "Heart"
+                      ],
+                      [
+                        "System",
+                        "Blood circulatory system"
+                      ],
+                      [
+                        "Organism",
+                        "Human"
+                      ]
+                    ],
+                    "caption": "Levels of organisation (example: blood circulatory system)"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t01_b025",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Arrange these in order from simplest to most complex: organ, cell, organism, tissue, system.",
+                    "answer": "Cell → tissue → organ → system → organism.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t02",
+                "display_order": 2,
+                "title": "Nutrition",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b001",
+                    "type": "heading",
+                    "text": "What is nutrition?"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b002",
+                    "type": "definition",
+                    "term": "Nutrition",
+                    "definition": "The process by which organisms obtain energy and materials for the maintenance of life.",
+                    "simple_explanation": "Nutrition means getting food: for energy, for growth and for repairing worn-out parts."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b003",
+                    "type": "heading",
+                    "text": "Autotrophic nutrition"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b004",
+                    "type": "definition",
+                    "term": "Autotrophic organisms",
+                    "definition": "Organisms that produce their own food (nutrients) by themselves.",
+                    "simple_explanation": "\"Auto\" = self, \"troph\" = feeding. Autotrophs are \"self-feeders\"."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b005",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "Energy used to make food",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Photoautotrophs",
+                        "Light energy",
+                        "Most plants, algae"
+                      ],
+                      [
+                        "Chemoautotrophs",
+                        "Energy from chemical reactions",
+                        "Most (autotrophic) bacteria, e.g. nitrifying bacteria"
+                      ]
+                    ],
+                    "caption": "Two kinds of autotrophs"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b006",
+                    "type": "text",
+                    "text": "Green plants make food in their **chloroplasts** using **chlorophyll** and light energy. This process is called **photosynthesis**."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b007",
+                    "type": "chemical_equation",
+                    "title": "Photosynthesis",
+                    "word_equation": "carbon dioxide + water → glucose + oxygen (in light, with chlorophyll)",
+                    "equation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+                    "explanation": "Light energy is absorbed by chlorophyll and stored as chemical energy in glucose. Oxygen is released as a by-product.\n\nThe food made in the leaves is stored in stems, roots and fruits (for example, starch in potato tubers, sugar in sugar cane)."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b008",
+                    "type": "heading",
+                    "text": "Heterotrophic nutrition"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b009",
+                    "type": "definition",
+                    "term": "Heterotrophic organisms",
+                    "definition": "Organisms that cannot make their own food and depend on food produced by plants or on organic compounds of other living origin.",
+                    "simple_explanation": "\"Hetero\" = other. Heterotrophs feed on other organisms. All animals are heterotrophs.\n\n**Saprophytes** (such as many fungi and bacteria) are heterotrophs that feed on dead and decaying matter. They decompose dead bodies and wastes, returning nutrients to the soil."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b010",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_food_web_en",
+                    "caption": "A food web: energy passes from autotrophs (plants) to heterotrophs, and dead bodies are decomposed by saprophytes."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t02_b011",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Cuscuta (Agasawalliya) is a yellow climbing plant with no green leaves that wraps around other plants. Is it photoautotrophic? Explain.",
+                    "answer": "No. It has no chlorophyll, so it cannot photosynthesise. It is a parasite that absorbs food from its host plant, so it is heterotrophic.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t03",
+                "display_order": 3,
+                "title": "Respiration",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b001",
+                    "type": "heading",
+                    "text": "Why respiration?"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b002",
+                    "type": "text",
+                    "text": "All organisms need energy for their metabolic activities. They get this energy by breaking down food inside their cells."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b003",
+                    "type": "definition",
+                    "term": "Cellular respiration",
+                    "definition": "The process by which stored food (such as glucose) is broken down inside cells to release energy. It is a series of biochemical reactions.",
+                    "simple_explanation": "Respiration releases energy from food. It happens in every living cell, all the time."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b004",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Respiration is **not** the same as breathing. Breathing (inspiration and expiration) is the movement of air into and out of the lungs. Respiration is the chemical process inside cells that releases energy. Breathing supplies the oxygen for respiration and removes the carbon dioxide produced.\n\nWe cannot see respiration directly, but we can observe **breathing (respiratory) movements** in some animals, and we can show by experiments that living things **release carbon dioxide** and **absorb oxygen**."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b005",
+                    "type": "heading",
+                    "text": "Activity 02: Showing that carbon dioxide is released"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b006",
+                    "type": "experiment",
+                    "title": "Experiment to show the release of CO₂ during respiration",
+                    "aim": "To show that a living organism releases carbon dioxide during respiration.",
+                    "materials": [
+                      "Five equal bottles (A–E) with corks, L-shaped glass tubes, rubber tubing, KOH solution, lime water, water, a frog (or germinating seeds), a way to drain water from bottle E (suction)"
+                    ],
+                    "safety": [
+                      "Handle the frog gently and release it unharmed in its habitat afterwards. KOH is corrosive: avoid contact with skin and eyes. The experiment can be done with germinating green gram, paddy, maize or bean seeds instead of an animal."
+                    ],
+                    "steps": [
+                      "Set up the bottles in a row: A contains KOH solution, B contains lime water, C contains the frog (or germinating seeds), D contains lime water, E contains water.",
+                      "Connect the bottles with glass tubes so that air enters at P (through A) and passes through B, C and D to E.",
+                      "Let water drain out of bottle E (by suction). As water leaves E, air is drawn in at P and flows from A towards E.",
+                      "Observe the lime water in B and D over some time.",
+                      "Set up a control apparatus in the same way, but with bottle C empty (no frog)."
+                    ],
+                    "observations": "Lime water in B stays clear.\nAfter some time, lime water in D turns milky.\nIn the control (no organism in C), lime water in D stays clear.",
+                    "conclusion": "The frog (or germinating seeds) releases carbon dioxide during respiration.",
+                    "explanation": "KOH in A absorbs the CO₂ in the incoming air, so the air reaching B and C has no CO₂ (B stays clear, proving this). Any CO₂ that turns D milky must therefore have come from the organism in C.",
+                    "exam_tip": "",
+                    "precautions": [
+                      "All corks must be airtight so that air enters only through P."
+                    ],
+                    "image_ref": "img_g10_c08_co2_respiration_setup_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b007",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Why is bottle B (lime water) placed before the frog?",
+                    "answer": "To prove that all the CO₂ in the incoming air has been removed by the KOH in A. If B stays clear, we know the CO₂ that turns D milky came from the frog.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b008",
+                    "type": "heading",
+                    "text": "Activity 03: Showing that oxygen is absorbed"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b009",
+                    "type": "experiment",
+                    "title": "Experiment to show absorption of oxygen in respiration",
+                    "aim": "To show that germinating seeds absorb oxygen during respiration.",
+                    "materials": [
+                      "Two conical flasks (A and B), germinating seeds, a small test tube containing KOH solution, glass tubes, rubber tubes, two beakers of coloured water"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Put equal amounts of germinating seeds in both flasks.",
+                      "In flask A, place a small test tube containing KOH solution. Flask B has no KOH.",
+                      "Close each flask with a cork fitted with a rubber tube and a bent glass tube whose other end dips into a beaker of coloured water.",
+                      "Wait a short while with the rubber tubes open so that the air pressure inside becomes equal to the outside. Then close (tighten) the rubber tubes.",
+                      "Observe the level of coloured water in the glass tubes after some time."
+                    ],
+                    "observations": "In apparatus A (with KOH), the coloured water rises up the glass tube.\nIn apparatus B (without KOH), there is no change in the water level.",
+                    "conclusion": "Germinating seeds absorb oxygen during respiration.",
+                    "explanation": "In A, the seeds use up O₂, and the CO₂ they release is absorbed by KOH. So the volume of gas in the flask decreases and coloured water is pushed up into the tube. In B, the volume of O₂ absorbed is equal to the volume of CO₂ released, so the gas volume does not change.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c08_o2_respiration_setup_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b010",
+                    "type": "bullets",
+                    "items": [
+                      "The volume of CO₂ already present in the air in the flasks is negligible (very small).",
+                      "During respiration, the volume of O₂ absorbed is equal to the volume of CO₂ released."
+                    ],
+                    "title": "Two assumptions made in this experiment"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b011",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "What would happen in apparatus A if boiled (dead) seeds were used instead of germinating seeds?",
+                    "answer": "The water level would not rise, because dead seeds do not respire and so do not absorb oxygen. This would be a good control.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b012",
+                    "type": "heading",
+                    "text": "Respiratory movements of animals"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b013",
+                    "type": "text",
+                    "text": "Different animals show different breathing movements:"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t03_b014",
+                    "type": "table",
+                    "headers": [
+                      "Animal",
+                      "Movement you can observe"
+                    ],
+                    "rows": [
+                      [
+                        "Frog",
+                        "Throat (floor of the mouth) moves up and down; nostrils open and close"
+                      ],
+                      [
+                        "Tilapia (fish)",
+                        "Mouth opens and closes; gill covers (operculum) move"
+                      ],
+                      [
+                        "Human",
+                        "Chest rises and falls; ribs move"
+                      ],
+                      [
+                        "Dog",
+                        "Chest and abdomen move; panting when hot"
+                      ],
+                      [
+                        "Grasshopper",
+                        "Abdomen expands and contracts"
+                      ]
+                    ],
+                    "caption": "Observing respiratory movements (Assignment 8.3)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t04",
+                "display_order": 4,
+                "title": "Irritability and co-ordination",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b001",
+                    "type": "heading",
+                    "text": "Stimulus and response"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b002",
+                    "type": "text",
+                    "text": "Organisms react to changes in their surroundings."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b003",
+                    "type": "definition",
+                    "term": "Stimulus",
+                    "definition": "A change in the internal or external environment that is strong enough to bring about a response.",
+                    "simple_explanation": "A stimulus is a \"trigger\", such as a loud sound, bright light, a smell or a touch."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b004",
+                    "type": "definition",
+                    "term": "Response",
+                    "definition": "The reaction of an organism to a stimulus.",
+                    "simple_explanation": "Closing your ears with your hands when you hear a loud noise is a response.\n\nStimuli are detected by sense organs: the **eye** (light), **ear** (sound), **nose** (chemicals/smell), **tongue** (chemicals/taste) and **skin** (touch, heat, pressure)."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b005",
+                    "type": "definition",
+                    "term": "Irritability",
+                    "definition": "The ability of an organism to respond to stimuli received from the internal or external environment."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b006",
+                    "type": "definition",
+                    "term": "Co-ordination",
+                    "definition": "The communication between different organs of the body when responding to a stimulus.",
+                    "simple_explanation": "Co-ordination makes the different parts of the body work together. Nerves, muscles and hormones are important in co-ordination."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b007",
+                    "type": "heading",
+                    "text": "Responses in animals and plants"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b008",
+                    "type": "bullets",
+                    "items": [
+                      "Some insects fly **towards light** (e.g. moths around a lamp); others move towards **darkness** (e.g. cockroaches).",
+                      "**Mimosa (Nidikumba)** leaves fold when touched: they are sensitive to **touch**.",
+                      "Leaves of **Thora, Tamarind and Sesbania (Kathurumurunga)** fold at night: they are sensitive to **light**."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t04_b009",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "When you touch a hot pan, you pull your hand away before you even feel the pain. This quick, automatic response is a reflex, an example of co-ordination by the nervous system."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t05",
+                "display_order": 5,
+                "title": "Excretion",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b001",
+                    "type": "heading",
+                    "text": "Metabolism and waste"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b002",
+                    "type": "text",
+                    "text": "Organisms take in materials and use them in many chemical reactions. These reactions produce waste products that must be removed."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b003",
+                    "type": "definition",
+                    "term": "Metabolism",
+                    "definition": "The sum of all the chemical reactions (building up and breaking down of materials) that take place in the cells of a living body."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b004",
+                    "type": "definition",
+                    "term": "Excretion",
+                    "definition": "The removal from the body of waste products produced during metabolism.",
+                    "simple_explanation": "Excretion gets rid of the \"chemical rubbish\" made inside cells."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b005",
+                    "type": "heading",
+                    "text": "Excretory products"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b006",
+                    "type": "text",
+                    "text": "The main excretory products of organisms are **urea, salts, carbon dioxide and water**."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b007",
+                    "type": "table",
+                    "headers": [
+                      "Organ",
+                      "What is excreted"
+                    ],
+                    "rows": [
+                      [
+                        "Kidneys",
+                        "Urine: urea, water, salts (the main organ for nitrogenous waste)"
+                      ],
+                      [
+                        "Skin",
+                        "Sweat: water, salts (and a little urea)"
+                      ],
+                      [
+                        "Lungs",
+                        "Exhaled air: carbon dioxide, water vapour"
+                      ]
+                    ],
+                    "caption": "How the human body excretes"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b008",
+                    "type": "text",
+                    "text": "**Plants** release CO₂ (from respiration) and O₂ (from photosynthesis) through the **stomata** of leaves and **lenticels** of stems. This can also be considered excretion."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b009",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Removing undigested food as faeces is **egestion**, not excretion. Faeces were never part of the body's cells; they are food that was not absorbed. That is why the stomach and large intestine are not excretory organs."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b010",
+                    "type": "heading",
+                    "text": "For extra knowledge"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t05_b011",
+                    "type": "table",
+                    "headers": [
+                      "Term",
+                      "Meaning",
+                      "Energy"
+                    ],
+                    "rows": [
+                      [
+                        "Anabolism",
+                        "Building up complex compounds from simple ones (e.g. photosynthesis, protein synthesis)",
+                        "Energy is stored"
+                      ],
+                      [
+                        "Catabolism",
+                        "Breaking down complex compounds into simple ones (e.g. respiration)",
+                        "Energy is released"
+                      ],
+                      [
+                        "Metabolism",
+                        "All the biochemical reactions in the body = anabolism + catabolism",
+                        "—"
+                      ]
+                    ],
+                    "caption": "Anabolism, catabolism and metabolism"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t06",
+                "display_order": 6,
+                "title": "Movement",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b001",
+                    "type": "heading",
+                    "text": "Why organisms move"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b002",
+                    "type": "text",
+                    "text": "Organisms move to fulfil their needs: to find **food**, to **protect** themselves and for **reproduction**. Movement may involve the whole organism (locomotion) or just a part of it."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b003",
+                    "type": "table",
+                    "headers": [
+                      "Organism",
+                      "Structure used"
+                    ],
+                    "rows": [
+                      [
+                        "Unicellular organisms",
+                        "Cilia (Paramecium), flagella (Euglena, Chlamydomonas), pseudopodia (Amoeba)"
+                      ],
+                      [
+                        "Multicellular animals",
+                        "Muscles, with organs of locomotion such as fins (fish), wings (birds, insects), legs"
+                      ],
+                      [
+                        "Within cells",
+                        "Organelles and cytoplasm can also move"
+                      ]
+                    ],
+                    "caption": "How organisms move"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b004",
+                    "type": "heading",
+                    "text": "Movement in plants"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b005",
+                    "type": "text",
+                    "text": "Plants do not move from place to place, but their parts move, usually by **growing** towards or away from a stimulus."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b006",
+                    "type": "bullets",
+                    "items": [
+                      "The **shoot tip** of a potted plant near a window grows **towards light**.",
+                      "The **root tip** grows **downwards**, in the direction of gravity."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b007",
+                    "type": "text",
+                    "text": "Organisms move in response to many kinds of stimuli: light or darkness, chemical substances, gravity, heat or temperature, vibration or touch."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t06_b008",
+                    "type": "table",
+                    "headers": [
+                      "Mode",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Walking / running",
+                        "Cow, dog, horse"
+                      ],
+                      [
+                        "Jumping / hopping",
+                        "Kangaroo, rabbit"
+                      ],
+                      [
+                        "Climbing",
+                        "Monkey, squirrel"
+                      ],
+                      [
+                        "Swimming",
+                        "Whale, dolphin"
+                      ],
+                      [
+                        "Flying",
+                        "Bat, flying fox"
+                      ]
+                    ],
+                    "caption": "Modes of locomotion in mammals (Assignment 8.4)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t07",
+                "display_order": 7,
+                "title": "Reproduction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t07_b001",
+                    "type": "heading",
+                    "text": "Continuing the species"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t07_b002",
+                    "type": "text",
+                    "text": "If organisms died without producing offspring, their populations would gradually become extinct. So each generation must produce the next one before it dies."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t07_b003",
+                    "type": "definition",
+                    "term": "Reproduction",
+                    "definition": "The production of a new generation by a unicellular or multicellular organism for the continuation of its species."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t07_b004",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "How it happens",
+                      "Offspring",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "Sexual reproduction",
+                        "Gametes from two parents (a sperm and an egg of the same species) fuse to form a zygote",
+                        "Show variation (not identical to parents)",
+                        "Humans, most animals, flowering plants by seeds"
+                      ],
+                      [
+                        "Asexual reproduction",
+                        "A single organism produces offspring without another organism",
+                        "Identical to the parent",
+                        "Vegetative propagation of plants (e.g. stem cuttings, potato tubers), Amoeba dividing into two"
+                      ]
+                    ],
+                    "caption": "Two types of reproduction"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t07_b005",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "The **zygote** is the first cell of a new organism produced by sexual reproduction."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c08_t08",
+                "display_order": 8,
+                "title": "Growth and development",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b001",
+                    "type": "heading",
+                    "text": "Growth"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b002",
+                    "type": "text",
+                    "text": "Multicellular organisms begin life as a single cell, the zygote. It divides many times, and the cells become specialised into tissues. In humans, the zygote develops into an embryo inside the uterus and later into a baby."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b003",
+                    "type": "bullets",
+                    "items": [
+                      "In **multicellular** organisms, growth is mainly due to the **increase in the number of cells** by cell division.",
+                      "In **unicellular** organisms (Paramecium, yeast, Chlamydomonas), growth is the increase in the **size and volume** of the cell.",
+                      "**Cell growth** is the irreversible increase in the dry mass of a cell."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b004",
+                    "type": "definition",
+                    "term": "Development",
+                    "definition": "The increase in complexity of cells and the organism, as cells become specialised (differentiated) for particular functions."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b005",
+                    "type": "bullets",
+                    "items": [
+                      "1. Irreversible increase in the size of cells.",
+                      "2. Increase in the number of cells by cell division.",
+                      "3. Cell differentiation (cells become specialised)."
+                    ],
+                    "title": "Growth and development happen in three steps"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b006",
+                    "type": "heading",
+                    "text": "Activity 04: Measuring plant growth with an auxanometer"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b007",
+                    "type": "text",
+                    "text": "Plants grow very slowly, too slowly for us to see directly. An **auxanometer** magnifies this tiny growth so that it can be observed."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b008",
+                    "type": "experiment",
+                    "title": "Observing plant growth using an auxanometer",
+                    "aim": "To observe the growth of a plant shoot.",
+                    "materials": [
+                      "A potted plant, an auxanometer (a pulley with a long pointer, a scale, a thread, a small weight and a stand)"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Tie one end of a thread to the shoot tip of the potted plant.",
+                      "Pass the thread over the pulley and hang a small weight on the other end so the thread stays tight.",
+                      "Note the position of the pointer on the scale.",
+                      "Observe the position of the pointer again after a few hours and after a day."
+                    ],
+                    "observations": "The pointer moves slowly along the scale.",
+                    "conclusion": "The plant shoot is growing. As the shoot grows taller, the thread loosens and the weight pulls it down, turning the pulley and pointer.",
+                    "explanation": "The pointer is much longer than the radius of the pulley, so a very small growth of the shoot produces a large movement of the pointer tip. The growth is magnified.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c08_auxanometer_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b009",
+                    "type": "heading",
+                    "text": "Is it alive? Applying the characteristics"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b010",
+                    "type": "bullets",
+                    "items": [
+                      "A white thread-like mass on decomposing garbage is the body of a **fungus** (it later produces mushrooms). It is living.",
+                      "**Lichens** on coconut trunks, **ferns** and **orchids** on walls, **mealy bugs** on chilli or papaw plants, and tiny white **eggs** on Sesbania leaflets are all living.",
+                      "**Bacteria** can be dried into a powder, and **yeast** (a fungus used to make bread) is sold as a dried powder. They look non-living but become active when placed in suitable conditions."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b011",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Crystals grow, rocks form by aggregation of soil, and waves move in reservoirs. Why are these not living? (Assignment 8.5)",
+                    "answer": "Crystals and rocks grow only by adding material to the outside, not by taking in nutrients, metabolising and dividing cells. Waves move only because of external forces such as wind, not because of their own energy from respiration or in response to a stimulus. They show none of the other characteristics such as respiration, excretion or reproduction.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b012",
+                    "type": "heading",
+                    "text": "Viruses: living or non-living?"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b013",
+                    "type": "image",
+                    "image_ref": "img_g10_c08_virus_structure_en",
+                    "caption": "Model of a virus (bacteriophage) as seen through the electron microscope: a protein capsid containing nucleic acid, with a tail and tail fibres."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b014",
+                    "type": "bullets",
+                    "items": [
+                      "Extremely small: about 1/1000 of the size of a bacterium; visible only with an electron microscope.",
+                      "**Not considered a cell.** A virus is made of a **nucleic acid** (DNA or RNA) enclosed in a **protein capsid**.",
+                      "Has **no organelles** for metabolic reactions.",
+                      "Becomes active **only inside a host cell**; outside, it behaves like a non-living particle (it can even be crystallised).",
+                      "Viruses of different shapes and sizes are known."
+                    ],
+                    "title": "Features of viruses"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b015",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "The only living feature of a virus is reproduction. When a virus reaches a suitable host cell, it releases its DNA or RNA into the cell. The nucleic acid uses the host cell to make thousands of new virus particles."
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b016",
+                    "type": "table",
+                    "headers": [
+                      "Plants",
+                      "Animals and humans"
+                    ],
+                    "rows": [
+                      [
+                        "Banana bunchy top disease",
+                        "Influenza"
+                      ],
+                      [
+                        "Leaf curl of chillies",
+                        "Common cold"
+                      ],
+                      [
+                        "",
+                        "Dengue"
+                      ],
+                      [
+                        "",
+                        "AIDS"
+                      ]
+                    ],
+                    "caption": "Viral diseases"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b017",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Which statements about viruses are correct? A – A virus is a species of organism. B – A virus has DNA or RNA. C – A virus multiplies only within living cells.",
+                    "answer": "B and C. A virus is not considered a true organism (it is not a cell), so A is not correct.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b018",
+                    "type": "heading",
+                    "text": "Answers to the chapter's multiple-choice exercises"
+                  },
+                  {
+                    "block_id": "sci_g10_c08_f_t08_b019",
+                    "type": "table",
+                    "headers": [
+                      "Question",
+                      "Answer",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "1. Cell → Tissue → ? → System",
+                        "Organ",
+                        "Organs are made of tissues and form systems"
+                      ],
+                      [
+                        "2. Process that produces energy for cells",
+                        "Respiration",
+                        "Breaks down food to release energy"
+                      ],
+                      [
+                        "3. Plant that is not photoautotrophic",
+                        "Cuscuta",
+                        "No chlorophyll; a parasite"
+                      ],
+                      [
+                        "4. Not an excretory organ",
+                        "Stomach",
+                        "Kidney, skin and lungs excrete"
+                      ],
+                      [
+                        "5. Correct statements about viruses",
+                        "B and C",
+                        "A virus is not a cell"
+                      ],
+                      [
+                        "6. All biochemical reactions in the body",
+                        "Metabolism",
+                        "Anabolism + catabolism"
+                      ],
+                      [
+                        "7. Group to which yeast belongs",
+                        "Fungi",
+                        "Yeast is a unicellular fungus"
+                      ],
+                      [
+                        "8. Best definition of a stimulus",
+                        "A change in the external or internal environment strong enough to bring about a response",
+                        "Matches the definition"
+                      ]
+                    ],
+                    "caption": "Exercise answers"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "The characteristics of organisms are cellular organisation, nutrition, respiration, irritability and co-ordination, excretion, movement, reproduction, and growth and development.",
+                "The cell is the basic level of organisation. Multicellular organisms have cell, tissue, organ and system levels.",
+                "Nutrition is obtaining energy and materials to maintain life. Autotrophs (photo- or chemo-) make their own food; heterotrophs depend on others; saprophytes decompose dead matter.",
+                "Cellular respiration breaks down food inside cells to release energy; experiments show that CO₂ is released and O₂ is absorbed.",
+                "Irritability is the ability to respond to stimuli; co-ordination (nerves, muscles, hormones) links organs while responding.",
+                "Excretion is the removal of metabolic waste (urea, salts, CO₂, water).",
+                "Organisms move to obtain food, protection and mates; plants show growth movements towards light and gravity.",
+                "Reproduction (sexual or asexual) continues the species.",
+                "Growth is an irreversible increase in dry mass; development is the increase in complexity through cell differentiation. An auxanometer magnifies plant growth.",
+                "Viruses (nucleic acid in a protein capsid) are acellular and show life only inside host cells."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Be able to list all eight characteristics and give an example of each.",
+                "For the respiration experiments, explain the purpose of KOH, the lime water in B, and the control.",
+                "Distinguish respiration from breathing and excretion from egestion.",
+                "Explain why a virus is considered to be between living and non-living."
+              ],
+              "learning_checklist": [
+                "I can explain why external appearance alone may not show whether something is alive.",
+                "I can describe levels of organisation with an example.",
+                "I can write the word and balanced equations for photosynthesis.",
+                "I can describe and explain the CO₂ and O₂ respiration experiments.",
+                "I can describe how an auxanometer magnifies growth."
               ]
             }
           }
