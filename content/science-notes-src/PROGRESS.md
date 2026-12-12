@@ -22,3 +22,4 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 16 | Changes in matter (Chemical changes) | done | done |
 | 10 | 17 | Rate of reactions | done | done |
 | 10 | 18 | Work, energy and power | done | done |
+| 10 | 19 | Current electricity | done | done |

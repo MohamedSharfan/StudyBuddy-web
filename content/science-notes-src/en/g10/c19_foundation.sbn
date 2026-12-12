@@ -1,0 +1,451 @@
+@intro
+learn: The difference between static electricity and current electricity, and how rubbing produces charges
+learn: Why metals conduct electricity, and the difference between electron flow and conventional current
+learn: What potential difference and electromotive force are, and how to use ammeters and voltmeters
+learn: Ohm's law (V = IR) and how to use it in calculations
+learn: The factors that affect the resistance of a wire
+learn: The types of resistors, including how to read the resistor colour code
+learn: How to find the equivalent resistance of resistors in series and in parallel
+why: Every electrical device at home, from a torch to a television, is a circuit of cells, wires and resistors. Knowing V = IR and how resistors combine lets you work out currents and voltages, choose the right components, and understand electrical safety.
+after: After this chapter you will be able to connect meters correctly, use Ohm's law, read resistor colour codes, and solve series and parallel circuit problems.
+
+@before
+::h Ideas you need first
+
+::vocab
+Atom | The smallest particle of an element; it has a nucleus with electrons around it | A copper atom
+Proton | Positively charged particle in the nucleus | +
+Electron | Negatively charged particle moving around the nucleus | −
+Neutron | Particle in the nucleus with no charge | Neutral
+Conductor | A material that lets electricity pass easily | Copper, aluminium, iron
+Insulator | A material that does not let electricity pass easily | Plastic, rubber, glass
+Circuit | A complete closed path through which current can flow | Cell → wire → bulb → wire → cell
+
+::h Circuit symbols
+
+::table Symbols used in this chapter
+Component | How it is drawn | What it does
+Cell | A long thin line (+) and a short thick line (−) | Supplies electrical energy
+Battery | Two or more cells joined | Larger voltage
+Bulb | A circle with a cross | Gives light
+Switch | A break in the wire with a lever | Opens or closes the circuit
+Ammeter | A circle with A | Measures current
+Voltmeter | A circle with V | Measures potential difference
+Resistor | A small rectangle | Controls (reduces) current
+Rheostat | A resistor with an arrow, or with a sliding contact | Variable resistance
+
+::callout remember_this
+On a cell symbol, the **long line is positive (+)** and the **short line is negative (−)**.
+
+::h Working with fractions (needed for parallel resistors)
+
+To add 1/12 + 1/6, make the bottoms equal: 1/6 = 2/12. So 1/12 + 2/12 = 3/12. If 1/R = 3/12, then R = 12/3 = 4. Turn the fraction upside down at the end.
+
+@topic 1 Static electricity and current electricity
+::h Two forms of electricity
+
+Electricity is a very important form of energy. Bulbs, irons and fans all use it. Electricity has two forms: **static electricity** and **current electricity**. In Grades 7 and 9 you learnt that static electricity consists of charges that stay on the surface of insulators and do not flow.
+
+::img img_g10_c19_static_attraction_en | A straw rubbed with cotton cloth attracts tiny bits of paper.
+
+::exp Investigation: Charging by rubbing
+aim: To show that rubbing some objects gives them the ability to attract light objects.
+need: Drinking straws, a piece of cotton cloth, a plastic comb or pen, tiny bits of paper or rigifoam
+step: Rub a drinking straw well with cotton cloth and bring it near tiny bits of paper.
+step: Bring an unrubbed straw near the paper.
+step: Rub a comb or pen against dry hair and bring it near tiny bits of rigifoam. Repeat with an unrubbed comb.
+obs: The rubbed straw and comb attract the bits of paper and rigifoam. The unrubbed objects do not.
+concl: Rubbing gives these objects static electric charges, which can attract light objects.
+
+::h Where do the charges come from?
+
+::img img_g10_c19_atom_charges_en | An atom, and how rubbing moves electrons from one object to another.
+
+All materials are made of atoms. An atom has **protons (+)** and **neutrons (no charge)** in its centre, the **nucleus**, and **electrons (−)** moving around the nucleus. Only electrons can be removed from an atom easily.
+
+::table Charging by rubbing
+What happens | Result
+The object loses electrons to the cloth | The object becomes **positively (+) charged**
+The object gains electrons from the cloth | The object becomes **negatively (−) charged**
+
+::def Electrostatic charges
+Charges that stay still (stationary) on the surface of an object.
+simple: "Static" means not moving.
+
+::callout common_mistake
+Protons do **not** move when objects are rubbed; they stay in the nucleus. An object becomes positive only because it has **lost electrons**, so it has more protons than electrons.
+
+::h From static charges to current
+
+When stored static charges start to move, they form an electric current.
+
+::exp Activity 19.1: Lighting a neon bulb with static charge
+aim: To show that moving static charges form an electric current.
+need: A piece of PVC tube, a piece of polythene, a neon bulb, connecting wires, a stand
+step: Connect wires to the neon bulb and connect one terminal of the bulb to the earth.
+step: Charge the PVC rod by rubbing it with polythene.
+step: Touch the other terminal of the neon bulb with the charged rod.
+step: Repeat several times and watch the bulb.
+obs: The neon bulb flashes for an instant each time the charged rod touches the terminal.
+concl: When static charges flow through the wire and bulb to the earth, they form an electric current, which lights the bulb.
+img: img_g10_c19_neon_bulb_en
+
+::def Electric current
+A flow of electric charges through a conductor.
+simple: Moving charges.
+
+@topic 2 Electricity flowing through conductors
+::h Why metals conduct
+
+**Conductors** are materials that let a current of electrons pass easily. All metals, such as copper, aluminium and iron, are conductors.
+
+In a metal atom, the electrons in the outermost shell are easily detached. In a piece of metal, many such electrons move about at random in the spaces between the metal ions. These are called **free electrons**. Free electrons are the reason metals conduct electricity.
+
+::h What a cell does
+
+The **negative terminal** of a cell repels electrons; the **positive terminal** attracts them. When a conductor is connected across the terminals, the free electrons all start drifting in one direction: **from the negative terminal, through the conductor, to the positive terminal**.
+
+::img img_g10_c19_current_directions_en | Electrons flow from − to +; conventional current is drawn from + to −.
+
+::table Two directions to remember
+Name | Direction in the external circuit
+Electron flow (actual movement of electrons) | From the negative (−) terminal to the positive (+) terminal
+Conventional current (used in circuit diagrams) | From the positive (+) terminal to the negative (−) terminal
+
+::callout remember_this
+Conventional current was chosen before electrons were discovered. It is always drawn **opposite** to the direction of electron flow. In this book, "current" means conventional current unless electron flow is stated.
+
+::h Measuring current: the ammeter
+
+The SI unit of current is the **ampere (A)**. It is measured with an **ammeter** (or a digital multimeter set as an ammeter).
+
+::img img_g10_c19_ammeter_voltmeter_en | An ammeter is connected in series; a voltmeter is connected in parallel.
+
+::bullets Connecting an ammeter
+- Connect it **in series**: the whole current through the component must also pass through the ammeter.
+- Connect its + terminal towards the + terminal of the cell.
+
+::example Exercise 19.1: Marking current directions | foundation
+problem: Mark the direction of the current with arrow heads in (a) a cell with one bulb, (b) a cell with two bulbs in parallel.
+step: Start at the positive (long) plate of the cell and draw arrows around the circuit to the negative (short) plate || Conventional current flows from + to − through the external circuit.
+step: In (b), at the junction the arrows split into the two branches and join up again at the other junction ||
+answer: See the figure. Arrows leave the + terminal, pass through the bulb(s) and return to the − terminal.
+img: img_g10_c19_current_arrows_en
+
+@topic 3 Potential difference and the electromotive force
+::h A water model
+
+Water flows faster from a tank placed high up, because there is a bigger pressure difference between the tank and the tap. A circuit is similar: the cell is like the water tank, and the **electric pressure difference** that pushes electrons through a conductor is called the **potential difference**.
+
+::img img_g10_c19_water_analogy_en | A height difference drives water; a potential difference drives current.
+
+::table Water and electricity
+Water system | Electric circuit
+Water tank | Cell or battery
+Pressure difference | Potential difference (voltage)
+Flow of water | Electric current
+Pipe | Wire (conductor)
+Narrow pipe or partly closed tap | Resistor
+
+::def Potential difference (p.d.)
+The electric "pressure difference" between two points in a circuit that makes a current flow. Unit: **volt (V)**. It is also called the **voltage**.
+simple: The push that drives the current.
+
+::def Electromotive force (e.m.f.)
+The "force" with which the negative terminal of a source sends electrons into the external circuit. The e.m.f. of a cell equals the potential difference between its terminals when **no current is drawn** from it.
+simple: The total push the cell can give, measured when nothing is connected.
+
+When a current is drawn, the current also passes through the cell itself, and the cell has some resistance of its own. Part of the e.m.f. is used up inside the cell, so the p.d. available to the external circuit is a little **less** than the e.m.f.
+
+::h Measuring potential difference: the voltmeter
+
+The instrument used to measure p.d. is the **voltmeter**. To measure the p.d. between two points, connect its two terminals **across** those two points, that is, **in parallel** with the component.
+
+::callout common_mistake
+**Ammeter in series, voltmeter in parallel.** A voltmeter put in series would stop the current; an ammeter put in parallel could carry too much current and be damaged.
+
+::exp Activity 19.2: Is a potential difference needed for current?
+aim: To show that a current flows only when there is a potential difference.
+need: Two dry cells, connecting wires, a voltmeter, an ammeter, a bulb
+step: Connect the two cells to the bulb in three ways: (1) the + terminals of both cells to the bulb; (2) the − terminals of both cells to the bulb; (3) the + of one cell and the − of the other to the bulb.
+step: In each case, measure the p.d. across the bulb with the voltmeter and the current with the ammeter, and see whether the bulb lights.
+obs: Connections 1 and 2: the voltmeter reads 0, the ammeter reads 0, and the bulb does not light. Connection 3: there is a p.d. across the bulb, a current flows and the bulb lights.
+concl: A current flows through a conductor only when there is a potential difference across it.
+why: In connections 1 and 2, both ends of the bulb are joined to terminals of the same kind (both + or both −), so they are at the same potential and nothing pushes charges through the bulb.
+img: img_g10_c19_cell_connections_en
+
+::table Results of Activity 19.2
+Connection | Current | Potential difference | Bulb
+1 (+ and +) | 0 | 0 | Does not light
+2 (− and −) | 0 | 0 | Does not light
+3 (+ and −) | Flows | About the voltage of the cells | Lights
+
+@topic 4 Relationship between current through a conductor and potential difference across it
+::h Investigating V and I
+
+::exp Activity 19.3: Finding Ohm's law
+aim: To find the relationship between the p.d. across a conductor and the current through it.
+need: A nichrome wire coil, a voltmeter, an ammeter, a rheostat, two dry cells, connecting wires, a switch
+step: Connect the circuit: cells, switch, rheostat, ammeter and nichrome coil in series, with the voltmeter across the coil.
+step: Close the switch, quickly read the voltmeter and ammeter, and open the switch again.
+step: Change the rheostat setting and take another pair of readings. Take at least five sets.
+step: For each set, calculate V ÷ I.
+care: Switch off between readings so that the coil does not heat up: its temperature must stay constant.
+obs: As V increases, I increases, and V ÷ I has (nearly) the same value every time.
+concl: At constant temperature, the current through the conductor is directly proportional to the p.d. across it.
+why: The rheostat changes the total resistance of the circuit, which changes the current and hence the p.d. across the coil. Heating would change the coil's resistance, which is why the switch is opened quickly.
+img: img_g10_c19_ohm_circuit_en
+
+::def Ohm's law
+When the temperature of a conductor stays constant, the current (I) through it is directly proportional to the potential difference (V) across it.
+simple: Double the voltage → double the current (if the temperature does not change).
+
+So V ∝ I, which means **V ÷ I = constant**. This constant is the **resistance (R)** of the conductor. It was discovered by the German scientist Georg Simon Ohm.
+
+::formula Ohm's law
+expr: V = I R
+sym: V | potential difference | V (volt)
+sym: I | current | A (ampere)
+sym: R | resistance | Ω (ohm)
+rearr: I = V ÷ R
+rearr: R = V ÷ I
+
+::callout remember_this
+**1 ohm (1 Ω)** is the resistance of a conductor through which a current of 1 A flows when the p.d. across it is 1 V. Resistance can be measured directly with an **ohmmeter**.
+
+::img img_g10_c19_vi_graph_en | A graph of V against I is a straight line through the origin; its slope is R.
+
+::callout exam_tip
+A triangle can help you remember: put V on top and I and R below. Cover the quantity you want: V = I × R, I = V ÷ R, R = V ÷ I.
+
+::example Example 1: Voltage across a bulb | foundation
+problem: A current of 1.5 A flows through a bulb of resistance 6 Ω. Find the p.d. across it.
+step: V = IR ||
+step: V = 1.5 × 6 = 9 V ||
+answer: 9 V
+
+::example Exercise 19.2 | foundation
+problem: (1) A bulb on a 12 V supply carries 0.5 A. Find its resistance. (2) A 10 Ω coil carries 0.6 A. Find the supply p.d. (3) A 6 Ω coil is connected to a 3 V supply. Find the current.
+step: (1) R = V ÷ I = 12 ÷ 0.5 = 24 Ω ||
+step: (2) V = IR = 0.6 × 10 = 6 V ||
+step: (3) I = V ÷ R = 3 ÷ 6 = 0.5 A ||
+answer: (1) 24 Ω (2) 6 V (3) 0.5 A
+
+@topic 5 Factors affecting the resistance of a conductor
+::h What makes a wire's resistance larger or smaller?
+
+The resistance of a piece of wire depends on:
+- its **cross-sectional area** (thickness);
+- its **length**;
+- the **material** it is made of.
+
+::exp Activity 19.4: Factors affecting resistance
+aim: To find how cross-sectional area, length and material affect resistance.
+need: Three 1 m nichrome wires of different thicknesses; a copper wire and iron wires of the same length as the nichrome wires and the same thickness as the thinnest nichrome wire; iron wires of different lengths; two dry cells; an ammeter; a switch; a wooden board about 1 m × 20 cm
+step: Fix the wires on the board and connect the circuit (cells, switch, ammeter) to a flying lead X.
+step: Connect X to the end of each wire in turn and record the current.
+care: Keep the cells and connections the same so that only the wire changes. A smaller current means a larger resistance.
+obs: (a) Wires 1, 2, 3 (nichrome, thick → thin): the current decreases as the wire gets thinner. (b) Wires 3, 4, 5 (same size, nichrome, copper, iron): the currents differ, largest with copper and smallest with nichrome. (c) Wires 5, 6, 7 (iron, different lengths): the longer the wire, the smaller the current.
+concl: Resistance decreases when the cross-sectional area increases, increases when the length increases, and depends on the material (its resistivity).
+img: img_g10_c19_resistance_factors_en
+
+::table How each factor affects resistance
+Factor | Change | Effect on resistance
+Cross-sectional area | Thicker wire | Smaller resistance
+Length | Longer wire | Larger resistance
+Material | Different metal, same size | Different resistance (copper is low; nichrome is high)
+
+::def Resistivity
+A property of a material that decides how much it resists current, for wires of the same length and thickness.
+simple: Some materials are naturally "harder" for current to pass through than others.
+
+::callout science_around_you
+Copper is used for house wiring because of its low resistance. Nichrome, with a high resistance, is used for the heating coils of electric kettles, irons and heaters.
+
+::callout think_about_it
+q: Why are the cables that carry large currents (for example to an electric cooker) thicker than lamp cables?
+a: A thicker wire has a larger cross-sectional area and therefore a smaller resistance, so it can carry a large current without getting too hot.
+
+@topic 6 Resistors
+::h Controlling current
+
+A tap controls water flow by putting an obstacle in the pipe. In the same way, increasing the resistance in a circuit decreases the current. Components made to have a definite resistance are called **resistors**.
+
+::exp Activity 19.5: Resistors and brightness
+aim: To see how a resistor controls the current in a circuit.
+need: A small torch bulb, a switch, resistors of 5 Ω, 10 Ω and 20 Ω, connecting wires, two dry cells, an ammeter
+step: Connect the bulb, switch, ammeter and cells in series, leaving a gap between two points A and B.
+step: Connect each resistor in turn between A and B and observe the bulb (and the ammeter).
+obs: 5 Ω: brightest; 10 Ω: dimmer; 20 Ω: dimmest (or does not glow). The ammeter reading falls as the resistance increases.
+concl: The current in a circuit decreases as the resistance increases.
+img: img_g10_c19_resistor_brightness_en
+
+::h Types of resistors
+
+::img img_g10_c19_resistor_symbols_en | Circuit symbols for fixed, variable and light dependent resistors.
+
+::table Types of resistors
+Type | How it is made / how it works | Examples and uses
+Fixed value resistor | A thin film of carbon on an insulator, or a coil of high-resistance wire such as nichrome; its value cannot be changed | 10 Ω, 100 Ω, 1.2 kΩ resistors in electronic circuits
+Variable resistor | The resistance can be changed by sliding a contact or turning a knob or screw | Rheostats (laboratory), pre-set resistors (adjusting circuits), volume controls (radios)
+Light dependent resistor (LDR) | Made of materials such as cadmium sulphide; high resistance in the dark, low resistance in light | Automatic street lights and light-controlled circuits
+
+::h The resistor colour code
+
+The value of a resistor is often shown by coloured bands. With four bands, three are close together and the fourth is a little apart. Hold the resistor with the three close bands on the **left**.
+
+::img img_g10_c19_colour_code_en | Reading a four-band resistor: brown, black, red, silver = 1000 Ω ± 10%.
+
+::table Table 19.1 – Colour values
+Colour | Digit (1st and 2nd band) | Multiplier (3rd band)
+Black | 0 | × 1
+Brown | 1 | × 10
+Red | 2 | × 100
+Orange | 3 | × 1000
+Yellow | 4 | × 10 000
+Green | 5 | × 100 000
+Blue | 6 | × 1 000 000
+Violet (purple) | 7 | × 10⁷
+Grey | 8 | × 10⁸
+White | 9 | × 10⁹
+Gold | – | × 0.1
+Silver | – | × 0.01
+
+::table Table 19.2 – Tolerance (4th band)
+Brown | Red | Gold | Silver | No 4th band
+± 1% | ± 2% | ± 5% | ± 10% | ± 20%
+
+::bullets Steps for reading the code
+- Band 1 = first digit; band 2 = second digit.
+- Band 3 = the power of ten to multiply by (how many zeros to add).
+- Band 4 = tolerance: how far the true value may be from the marked value.
+
+::example Example 1: Brown, black, red, silver | foundation
+problem: A resistor has bands brown, black, red, silver. Find (i) its value, (ii) its tolerance, (iii) the range of its true value.
+step: (i) Brown = 1, black = 0 → 10; red → × 10² || 10 × 100 = 1000 Ω
+step: (ii) Silver → ± 10% ||
+step: (iii) 10% of 1000 Ω = 1000 × 10 ÷ 100 = 100 Ω || True value is between 1000 − 100 and 1000 + 100.
+answer: (i) 1000 Ω (ii) ± 10% (iii) 900 Ω to 1100 Ω
+
+::example Exercise 19.3: Orange, orange, yellow, gold | intermediate
+problem: Find the value, tolerance and range of a resistor with bands orange, orange, yellow, gold.
+step: Orange = 3, orange = 3 → 33; yellow → × 10⁴ || 33 × 10 000 = 330 000 Ω = 330 kΩ
+step: Gold → ± 5% ||
+step: 5% of 330 000 = 330 000 × 5 ÷ 100 = 16 500 Ω ||
+step: Range: 330 000 − 16 500 = 313 500 Ω to 330 000 + 16 500 = 346 500 Ω ||
+answer: 330 kΩ, ± 5%, 313.5 kΩ to 346.5 kΩ
+
+::callout remember_this
+1 kΩ (kilo-ohm) = 1000 Ω; 1 MΩ (mega-ohm) = 1 000 000 Ω.
+
+@topic 7 Combination of resistors
+::h Why combine resistors?
+
+When a resistor of the exact value you need is not available, you can join several resistors to make the value. There are two basic ways: **series** and **parallel**. The single resistance that could replace the whole combination is called the **equivalent resistance**.
+
+::h Resistors in series
+
+Resistors are in **series** when they are joined end to end so that **the same current flows through each one**.
+
+For resistors R₁, R₂, R₃ in series with current I: V₁ = IR₁, V₂ = IR₂, V₃ = IR₃. The p.d.s add up to the supply voltage: V = V₁ + V₂ + V₃, so IR = IR₁ + IR₂ + IR₃.
+
+::formula Series combination
+expr: R = R₁ + R₂ + R₃
+sym: R | equivalent resistance | Ω
+sym: R₁, R₂, R₃ | individual resistances | Ω
+
+::img img_g10_c19_series_example_en | 10 Ω and 2 Ω in series on 6 V.
+
+::example Example: Series resistors | foundation
+problem: A 10 Ω and a 2 Ω resistor are connected in series to a 6 V supply. Find (1) the equivalent resistance and (2) the current. (3) Find the p.d. across each resistor.
+step: (1) R = 10 + 2 = 12 Ω ||
+step: (2) I = V ÷ R = 6 ÷ 12 = 0.5 A ||
+step: (3) V₁ = 0.5 × 10 = 5 V; V₂ = 0.5 × 2 = 1 V || Check: 5 + 1 = 6 V, the supply voltage.
+answer: (1) 12 Ω (2) 0.5 A (3) 5 V and 1 V
+
+::callout remember_this
+In series, the equivalent resistance is **bigger than the biggest** resistor.
+
+::h Resistors in parallel
+
+Resistors are in **parallel** when they are connected side by side between the same two points, so that **the current divides** between them. Each resistor has the **same p.d.** (V) across it.
+
+The total current is the sum of the branch currents: I = I₁ + I₂ + I₃. Using Ohm's law: V/R = V/R₁ + V/R₂ + V/R₃.
+
+::formula Parallel combination
+expr: 1/R = 1/R₁ + 1/R₂ + 1/R₃
+sym: R | equivalent resistance | Ω
+rearr: For two resistors: R = (R₁ × R₂) ÷ (R₁ + R₂)
+
+::img img_g10_c19_parallel_example_en | 12 Ω and 6 Ω in parallel on 6 V.
+
+::example Example: Parallel resistors | foundation
+problem: A 12 Ω and a 6 Ω resistor are connected in parallel to a 6 V supply. Find (i) the equivalent resistance, (ii) the total current, (iii) the current in each resistor.
+step: (i) 1/R = 1/12 + 1/6 = 1/12 + 2/12 = 3/12 || Make the bottoms equal.
+step: R = 12 ÷ 3 = 4 Ω || Turn the fraction upside down.
+step: (ii) I = V ÷ R = 6 ÷ 4 = 1.5 A ||
+step: (iii) 12 Ω: I₁ = 6 ÷ 12 = 0.5 A; 6 Ω: I₂ = 6 ÷ 6 = 1 A || Each resistor has the full 6 V across it.
+step: Check: 0.5 + 1 = 1.5 A ✓ ||
+answer: (i) 4 Ω (ii) 1.5 A (iii) 0.5 A and 1 A
+mistake: Forgetting to turn 3/12 upside down and writing R = 3/12 Ω = 0.25 Ω.
+
+::callout remember_this
+In parallel, the equivalent resistance is **smaller than the smallest** resistor. The smaller resistor carries the larger current.
+
+::table Series and parallel compared
+Feature | Series | Parallel
+Current | Same through every resistor | Divides; I = I₁ + I₂ + …
+Potential difference | Divides; V = V₁ + V₂ + … | Same across every resistor
+Equivalent resistance | R = R₁ + R₂ + … (larger) | 1/R = 1/R₁ + 1/R₂ + … (smaller)
+If one bulb breaks | All go out | Others stay on
+
+::example Exercise 19.4 (1): Making 3 Ω and 40 Ω | intermediate
+problem: Ruvan needs 3 Ω and 40 Ω but only has 20 Ω and 9 Ω resistors. How can he make each?
+step: 3 Ω: connect three 9 Ω resistors in parallel: 1/R = 1/9 + 1/9 + 1/9 = 3/9 → R = 3 Ω ||
+step: 40 Ω: connect two 20 Ω resistors in series: R = 20 + 20 = 40 Ω ||
+answer: Three 9 Ω in parallel; two 20 Ω in series
+
+::example Exercise 19.4 (2): A mixed circuit | exam
+problem: Bulb B1 (20 Ω) is between P and Q. Between Q and R, bulbs B2 (6 Ω, with ammeter A1) and B3 (12 Ω, with ammeter A2) are in parallel. Ammeter A3 is in the main wire. A 12 V supply is connected. Find (i) R between Q and R, (ii) R between P and R, (iii) which ammeter shows the total current, (iv) the total current, (v) V between P and Q, (vi) V between Q and R, (vii) the current in B1, (viii) the current if B2 burns out.
+step: (i) 1/R = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 → R = 4 Ω ||
+step: (ii) Series: 20 + 4 = 24 Ω ||
+step: (iii) A3, which is in the main part of the circuit ||
+step: (iv) I = 12 ÷ 24 = 0.5 A ||
+step: (v) V = IR = 0.5 × 20 = 10 V ||
+step: (vi) V = 0.5 × 4 = 2 V || Check: 10 + 2 = 12 V.
+step: (vii) B1 is in the main line, so it carries the total current, 0.5 A ||
+step: (viii) Only B1 and B3 remain, in series: R = 20 + 12 = 32 Ω; I = 12 ÷ 32 = 0.375 A ||
+answer: (i) 4 Ω (ii) 24 Ω (iii) A3 (iv) 0.5 A (v) 10 V (vi) 2 V (vii) 0.5 A (viii) 0.375 A
+img: img_g10_c19_exercise_circuit_en
+
+::h Electric shock (extra knowledge)
+
+::img img_g10_c19_shock_bird_en | A bird on one wire is safe; a person touching a live wire while standing on the ground is not.
+
+A shock happens when the human body becomes part of a path through which current flows. For this, there must be two points of contact at **different** voltages. A bird sitting on one high-voltage wire is safe because both its feet are at the same voltage. A person who touches a live wire while standing on the ground connects the wire to the earth, so current flows through the body.
+
+From Ohm's law, I = V ÷ R: the current through the body is the voltage across it divided by the body's resistance. A higher voltage can drive a larger, dangerous current. Body resistance is not fixed; it is much lower when the skin is wet, which makes shocks more dangerous.
+
+::callout common_mistake
+"It is current that kills, not voltage" is only partly true. Without a large voltage, a large current cannot be driven through the body's resistance. That is why signs warn "DANGER – HIGH VOLTAGE".
+
+@summary
+sum: Rubbing transfers electrons: losing electrons gives + charge, gaining electrons gives − charge.
+sum: An electric current is a flow of charges; metals conduct because of free electrons.
+sum: Electrons flow from − to +; conventional current flows from + to −.
+sum: Current (A) is measured by an ammeter in series; p.d. (V) by a voltmeter in parallel.
+sum: e.m.f. is the p.d. across a cell's terminals when no current is drawn.
+sum: Ohm's law: at constant temperature V ∝ I, so V = IR; resistance is in ohms (Ω).
+sum: Resistance increases with length, decreases with cross-sectional area, and depends on the material.
+sum: Resistors: fixed, variable and LDR; values are read from the colour code.
+sum: Series: R = R₁ + R₂ + R₃. Parallel: 1/R = 1/R₁ + 1/R₂ + 1/R₃.
+formula: V = I R
+formula: R = R₁ + R₂ + R₃
+formula: 1/R = 1/R₁ + 1/R₂ + 1/R₃
+exam: Always state which resistor (or part of the circuit) V, I and R refer to.
+exam: In parallel problems, remember to invert 1/R at the end.
+exam: Check answers: series p.d.s add to the supply; parallel currents add to the total.
+check: I can explain charging by rubbing and current flow in metals.
+check: I can connect ammeters and voltmeters correctly and use V = IR.
+check: I can read a resistor colour code with tolerance.
+check: I can solve series, parallel and mixed resistor problems.

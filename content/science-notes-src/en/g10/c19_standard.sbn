@@ -1,0 +1,286 @@
+@intro
+learn: Explain static charging and current flow in terms of electron transfer and free electrons
+learn: Distinguish electron flow from conventional current; connect ammeters and voltmeters correctly
+learn: Define potential difference and e.m.f., and explain why the terminal p.d. falls when current is drawn
+learn: State and verify Ohm's law, and interpret V–I graphs
+learn: Analyse the factors affecting resistance; read and write resistor colour codes
+learn: Solve series, parallel and mixed resistor networks
+why: Circuit analysis with Ohm's law is the foundation of all electronics and of electrical safety.
+after: You should be able to analyse any combination of resistors, justify meter placement, and explain resistance and shock hazards quantitatively.
+
+@before
+::h Checklist
+
+::table Prerequisites
+Idea | Reminder
+Atomic structure | Nucleus (p⁺, n); electrons (e⁻) around it
+Circuit symbols | Cell: long plate +, short plate −; ammeter (A); voltmeter (V); resistor (rectangle)
+Proportion | y ∝ x means y ÷ x = constant; the graph is a straight line through the origin
+Fractions | 1/a + 1/b = (a + b)/(ab)
+
+@topic 1 Static electricity and current electricity
+::h Static charge
+
+::img img_g10_c19_static_attraction_en | Rubbed insulators attract light objects.
+
+Rubbing transfers **electrons** (never protons) between surfaces. The material that gains electrons becomes negative; the one that loses them becomes equally positive. On insulators the charges cannot move away, so they stay as **electrostatic charges**.
+
+::img img_g10_c19_atom_charges_en | Only electrons are transferred.
+
+::exp Activity 19.1: Static charge as a current
+aim: To show that discharging static charge produces a current.
+need: PVC rod, polythene, neon bulb, wires, stand, earth connection
+step: Earth one terminal of the neon bulb. Charge the PVC rod by rubbing it with polythene and touch it to the other terminal. Repeat.
+obs: The neon bulb flashes briefly at each contact.
+concl: Moving charges constitute an electric current.
+why: The excess charge on the rod flows through the bulb to earth. The flow lasts only an instant because the stored charge is small, unlike a cell, which maintains a continuous flow.
+img: img_g10_c19_neon_bulb_en
+
+::callout think_about_it
+q: Why must the rod be rubbed again before each flash?
+a: Each contact discharges the rod (the charge flows to earth), so new charge must be produced by rubbing.
+
+@topic 2 Electricity flowing through conductors
+::h Free electrons and current
+
+In metals, the outer-shell electrons are detached from their atoms and wander randomly among the positive metal ions as **free electrons**. A cell sets up a potential difference that makes them drift together from the − terminal, through the external circuit, to the + terminal. Conventional current is defined in the **opposite** direction (+ → −).
+
+::img img_g10_c19_current_directions_en | Electron flow and conventional current.
+
+::table Meters
+Meter | Measures | Connection | Reason | Ideal resistance
+Ammeter | Current (A) | In series | All the current must pass through it | Very small, so it does not reduce the current
+Voltmeter | p.d. (V) | In parallel (across the component) | It compares the potentials at two points | Very large, so it takes almost no current
+
+::img img_g10_c19_ammeter_voltmeter_en | Ammeter in series; voltmeter in parallel.
+
+::example Exercise 19.1 | foundation
+problem: Mark the current directions in a single-bulb circuit and in a circuit with two bulbs in parallel.
+step: Arrows leave the + (long) plate and return to the − plate; at the junctions the current divides into the branches and then recombines ||
+answer: See the figure.
+img: img_g10_c19_current_arrows_en
+
+@topic 3 Potential difference and the electromotive force
+::h p.d. and e.m.f.
+
+::img img_g10_c19_water_analogy_en | Pressure difference drives water; potential difference drives current.
+
+::def Potential difference
+The electrical "pressure difference" between two points that drives a current between them; unit volt (V).
+simple: Also called the voltage.
+
+::def Electromotive force
+The driving force of a source; equal to the p.d. across its terminals when no current is drawn.
+simple: The cell's open-circuit voltage.
+
+When current flows, the cell's own (internal) resistance takes part of the e.m.f.:
+
+::formula Terminal p.d. (extension)
+expr: Terminal p.d. = e.m.f. − I r
+sym: I | current drawn | A
+sym: r | internal resistance of the cell | Ω
+rearr: e.m.f. = I (R + r), where R is the external resistance
+
+::example Internal resistance (extension) | exam
+problem: A cell of e.m.f. 1.5 V and internal resistance 0.5 Ω is connected to a 2.5 Ω resistor. Find the current and the terminal p.d.
+step: Total resistance = 2.5 + 0.5 = 3.0 Ω ||
+step: I = 1.5 ÷ 3.0 = 0.5 A ||
+step: p.d. lost inside = 0.5 × 0.5 = 0.25 V; terminal p.d. = 1.5 − 0.25 = 1.25 V || Equivalently, 0.5 × 2.5 = 1.25 V.
+answer: 0.5 A; 1.25 V (less than the e.m.f.)
+
+::exp Activity 19.2: The need for a potential difference
+aim: To show that a current needs a p.d.
+need: Two dry cells, bulb, voltmeter, ammeter, wires
+step: Connect the bulb between (1) the two + terminals, (2) the two − terminals, (3) the + of one cell and the − of the other. Measure V and I each time.
+obs: Only connection 3 gives a non-zero V and I and lights the bulb.
+concl: Current flows only when there is a p.d. across the conductor.
+why: In (1) and (2) the bulb's ends are at equal potentials. In (3) the bulb is across the e.m.f. of a cell.
+img: img_g10_c19_cell_connections_en
+
+@topic 4 Relationship between current through a conductor and potential difference across it
+::h Ohm's law
+
+::exp Activity 19.3: V–I relationship for nichrome
+aim: To verify Ohm's law.
+need: Nichrome coil, voltmeter, ammeter, rheostat, two cells, switch, wires
+step: Set up the series circuit with the voltmeter across the coil. Use the rheostat to obtain at least five pairs of (V, I), switching off between readings.
+step: Tabulate V, I and V ÷ I, and plot V (y-axis) against I (x-axis).
+care: Constant temperature is essential; brief readings prevent heating.
+obs: V ÷ I is constant; the graph is a straight line through the origin.
+concl: V ∝ I at constant temperature (Ohm's law); the gradient is the resistance R.
+img: img_g10_c19_ohm_circuit_en
+
+::formula Ohm's law
+expr: V = I R
+sym: V | p.d. | V
+sym: I | current | A
+sym: R | resistance | Ω
+rearr: R = V ÷ I
+rearr: I = V ÷ R
+
+::img img_g10_c19_vi_graph_en | Gradient of the V–I graph = R.
+
+::callout exam_tip
+If the axes are swapped (I against V), the gradient is 1/R: the steeper line then belongs to the **smaller** resistance. A filament bulb gives a curve, not a straight line, because its temperature rises with current; it does not obey Ohm's law over a wide range.
+
+::example Example and Exercise 19.2 | foundation
+problem: (a) 1.5 A through 6 Ω: find V. (b) 12 V gives 0.5 A: find R. (c) 10 Ω with 0.6 A: find V. (d) 6 Ω on 3 V: find I.
+step: (a) 1.5 × 6 = 9 V ||
+step: (b) 12 ÷ 0.5 = 24 Ω ||
+step: (c) 0.6 × 10 = 6 V ||
+step: (d) 3 ÷ 6 = 0.5 A ||
+answer: 9 V; 24 Ω; 6 V; 0.5 A
+
+::example Reading a data table | intermediate
+problem: A student records V = 1.0, 2.0, 3.0, 4.0 V and I = 0.20, 0.40, 0.61, 0.80 A for a wire. Is Ohm's law obeyed? Find R.
+step: V ÷ I = 5.0, 5.0, 4.9, 5.0 Ω || Constant within experimental error.
+step: Mean R ≈ 5.0 Ω ||
+answer: Yes; R ≈ 5 Ω
+
+@topic 5 Factors affecting the resistance of a conductor
+::h Length, area and material
+
+::exp Activity 19.4: Factors affecting resistance
+aim: To investigate the effect of cross-sectional area, material and length.
+need: Nichrome wires of three thicknesses (1 m); equal copper and iron wires; iron wires of different lengths; cells; ammeter; switch; board
+step: Connect each wire in turn into the same circuit and record the current.
+care: Compare only wires that differ in one factor: 1–3 (area), 3–5 (material), 5–7 (length).
+obs: The current decreases from wire 1 to wire 3 (thinner). Among equal-sized wires, copper > iron > nichrome. Longer iron wires give smaller currents.
+concl: R decreases with area, increases with length, and depends on the material's resistivity.
+img: img_g10_c19_resistance_factors_en
+
+::callout did_you_know
+Quantitatively, R ∝ length ÷ area, so doubling the length doubles R, and doubling the cross-sectional area halves R. (R = ρl ÷ A, where ρ is the resistivity, is studied in later grades.)
+
+::example Applying the factors | intermediate
+problem: A wire has a resistance of 8 Ω. Find the resistance of a wire of the same material that is (a) twice as long, (b) the same length with twice the cross-sectional area, (c) half as long with twice the area.
+step: (a) R ∝ length → 16 Ω ||
+step: (b) R ∝ 1/area → 4 Ω ||
+step: (c) 8 × ½ × ½ = 2 Ω ||
+answer: (a) 16 Ω (b) 4 Ω (c) 2 Ω
+
+@topic 6 Resistors
+::h Types and coding
+
+::exp Activity 19.5: Resistors limit current
+aim: To show that a resistor controls the current.
+need: Torch bulb, switch, 5, 10 and 20 Ω resistors, two cells, ammeter
+step: Insert each resistor in turn in series with the bulb (between A and B).
+obs: The bulb dims and the current falls as R increases.
+concl: Increasing the resistance reduces the current.
+img: img_g10_c19_resistor_brightness_en
+
+::img img_g10_c19_resistor_symbols_en | Resistor symbols.
+
+::table Resistor types
+Type | Principle | Uses
+Fixed | Carbon film or wire-wound (nichrome) | Setting currents in circuits
+Variable (rheostat, pre-set, volume control) | Changes the effective length of the resistive track | Lab current control, circuit calibration, audio volume
+LDR | Cadmium sulphide; resistance falls as the light intensity increases | Automatic lighting, light meters
+
+::img img_g10_c19_colour_code_en | Four-band colour code.
+
+::table Colour code
+Colour | Digit | Multiplier | Tolerance
+Black | 0 | 10⁰ | –
+Brown | 1 | 10¹ | ±1%
+Red | 2 | 10² | ±2%
+Orange | 3 | 10³ | –
+Yellow | 4 | 10⁴ | –
+Green | 5 | 10⁵ | –
+Blue | 6 | 10⁶ | –
+Violet | 7 | 10⁷ | –
+Grey | 8 | 10⁸ | –
+White | 9 | 10⁹ | –
+Gold | – | 10⁻¹ | ±5%
+Silver | – | 10⁻² | ±10%
+(none) | – | – | ±20%
+
+::example Colour code problems | exam
+problem: (a) Brown, black, red, silver. (b) Exercise 19.3: orange, orange, yellow, gold. (c) Write the bands for 4.7 kΩ ± 5%. (d) Read yellow, violet, gold, gold.
+step: (a) 10 × 10² = 1000 Ω ± 10% → 900–1100 Ω ||
+step: (b) 33 × 10⁴ = 330 000 Ω ± 5% (± 16 500 Ω) → 313 500–346 500 Ω ||
+step: (c) 4700 = 47 × 10² → yellow, violet, red, gold ||
+step: (d) 47 × 10⁻¹ = 4.7 Ω ± 5% || Gold as the multiplier means × 0.1.
+answer: (a) 1 kΩ, 900–1100 Ω (b) 330 kΩ, 313.5–346.5 kΩ (c) yellow, violet, red, gold (d) 4.7 Ω ± 5%
+
+@topic 7 Combination of resistors
+::h Series and parallel
+
+::formula Series
+expr: R = R₁ + R₂ + R₃
+sym: I | same through every resistor | A
+sym: V | V = V₁ + V₂ + V₃ | V
+
+::formula Parallel
+expr: 1/R = 1/R₁ + 1/R₂ + 1/R₃
+sym: V | same across every branch | V
+sym: I | I = I₁ + I₂ + I₃ | A
+rearr: Two resistors: R = R₁R₂ ÷ (R₁ + R₂)
+rearr: n equal resistors R₀: R = R₀ ÷ n
+
+::callout remember_this
+Derivations: in series, V = IR₁ + IR₂ + IR₃ = I(R₁ + R₂ + R₃). In parallel, I = V/R₁ + V/R₂ + V/R₃ = V(1/R₁ + 1/R₂ + 1/R₃).
+
+::img img_g10_c19_series_example_en | Series example.
+
+::img img_g10_c19_parallel_example_en | Parallel example.
+
+::example Textbook examples | foundation
+problem: (a) 10 Ω + 2 Ω in series on 6 V. (b) 12 Ω ∥ 6 Ω on 6 V.
+step: (a) R = 12 Ω; I = 0.5 A; V₁₀ = 5 V, V₂ = 1 V ||
+step: (b) R = 12 × 6 ÷ 18 = 4 Ω; I = 1.5 A; I₁₂ = 0.5 A, I₆ = 1 A ||
+answer: (a) 12 Ω, 0.5 A (b) 4 Ω, 1.5 A (0.5 A and 1 A)
+
+::example Exercise 19.4 | exam
+problem: (1) Make 3 Ω and 40 Ω from 20 Ω and 9 Ω resistors. (2) B1 (20 Ω) is in series with B2 (6 Ω) ∥ B3 (12 Ω) on 12 V; answer parts (i)–(viii).
+step: (1) Three 9 Ω in parallel: 9 ÷ 3 = 3 Ω. Two 20 Ω in series: 40 Ω ||
+step: (2)(i) R_QR = 6 × 12 ÷ 18 = 4 Ω; (ii) R_PR = 24 Ω; (iii) A3 ||
+step: (iv) I = 12 ÷ 24 = 0.5 A; (v) V_PQ = 10 V; (vi) V_QR = 2 V; (vii) I_B1 = 0.5 A ||
+step: (viii) R = 20 + 12 = 32 Ω, so I = 0.375 A || Also: I_B2 = 2 ÷ 6 = 0.33 A (A1) and I_B3 = 2 ÷ 12 = 0.17 A (A2) before the failure.
+answer: 3 Ω (3 × 9 Ω parallel); 40 Ω (2 × 20 Ω series); 4 Ω; 24 Ω; A3; 0.5 A; 10 V; 2 V; 0.5 A; 0.375 A
+img: img_g10_c19_exercise_circuit_en
+
+::example Three in parallel | exam
+problem: 2 Ω, 3 Ω and 6 Ω are connected in parallel across 6 V. Find the equivalent resistance, the total current and each branch current.
+step: 1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 6/6 → R = 1 Ω ||
+step: I = 6 ÷ 1 = 6 A ||
+step: Branches: 6 ÷ 2 = 3 A, 6 ÷ 3 = 2 A, 6 ÷ 6 = 1 A (sum 6 A ✓) ||
+answer: 1 Ω; 6 A; 3 A, 2 A, 1 A
+
+::callout think_about_it
+q: Why are household lamps wired in parallel and not in series?
+a: In parallel, each lamp receives the full mains voltage and can be switched independently; if one fails, the others keep working. In series, the voltage would be shared and one failure would break the whole circuit.
+
+::h Electric shock and Ohm's law
+
+::img img_g10_c19_shock_bird_en | A shock needs a p.d. between two contact points.
+
+A current flows through the body only if two points of contact are at different potentials. A bird on one line touches points at (almost) the same potential, so negligible current flows. A person standing on the earth and touching a live wire has the full mains p.d. across the body. By I = V ÷ R, the body current depends on both the voltage and the body's resistance, which varies with the contact path and with moisture. High voltage is dangerous because it can drive a large current through the body's resistance.
+
+::example Estimating shock current | intermediate
+problem: Mains p.d. is 230 V. Estimate the current through a person with (a) dry skin, body resistance about 100 000 Ω; (b) wet skin, about 1000 Ω.
+step: (a) I = 230 ÷ 100 000 = 0.0023 A = 2.3 mA || Felt as a tingle.
+step: (b) I = 230 ÷ 1000 = 0.23 A = 230 mA || Potentially fatal; currents of a few tens of mA through the chest can be deadly.
+answer: (a) about 2.3 mA (b) about 230 mA: wet conditions are far more dangerous
+
+@summary
+sum: Static charging transfers electrons; a flow of charges is a current.
+sum: Free electrons drift − → +; conventional current flows + → −.
+sum: Ammeters go in series (low resistance); voltmeters go in parallel (high resistance).
+sum: e.m.f. = terminal p.d. when no current flows; terminal p.d. falls when current is drawn (internal resistance).
+sum: Ohm's law: V = IR at constant temperature; the gradient of V against I is R.
+sum: R increases with length, decreases with area, and depends on the material.
+sum: Colour code: digit, digit, multiplier, tolerance.
+sum: Series R = ΣR; parallel 1/R = Σ(1/R).
+formula: V = I R
+formula: R = R₁ + R₂ + R₃
+formula: 1/R = 1/R₁ + 1/R₂ + 1/R₃
+formula: R = R₁R₂ ÷ (R₁ + R₂)
+exam: Reduce networks step by step: combine parallel groups first, then add the series parts.
+exam: Verify with checks: Σ p.d.s in series = supply; Σ branch currents = total.
+exam: State "at constant temperature" with Ohm's law.
+check: I can explain charging, conduction and current direction.
+check: I can apply Ohm's law to components and networks.
+check: I can read and write colour codes with tolerance ranges.
+check: I can explain electrical safety using I = V ÷ R.

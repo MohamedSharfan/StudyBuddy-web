@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 18,
+      "chapter_count": 19,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -15364,6 +15364,954 @@
                 "I can solve multi-step work–energy–power problems.",
                 "I can apply conservation of mechanical energy and explain the losses in real systems.",
                 "I can explain the energy transformations in hydroelectric schemes, pile drivers and swings."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c19",
+          "chapter_number": 19,
+          "display_order": 19,
+          "chapter_name": "Current electricity",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c19_t01",
+              "topic_number": "19.1",
+              "display_order": 1,
+              "title": "Static electricity and current electricity"
+            },
+            {
+              "topic_id": "sci_g10_c19_t02",
+              "topic_number": "19.2",
+              "display_order": 2,
+              "title": "Electricity flowing through conductors"
+            },
+            {
+              "topic_id": "sci_g10_c19_t03",
+              "topic_number": "19.3",
+              "display_order": 3,
+              "title": "Potential difference and the electromotive force"
+            },
+            {
+              "topic_id": "sci_g10_c19_t04",
+              "topic_number": "19.4",
+              "display_order": 4,
+              "title": "Relationship between current through a conductor and potential difference across it"
+            },
+            {
+              "topic_id": "sci_g10_c19_t05",
+              "topic_number": "19.5",
+              "display_order": 5,
+              "title": "Factors affecting the resistance of a conductor"
+            },
+            {
+              "topic_id": "sci_g10_c19_t06",
+              "topic_number": "19.6",
+              "display_order": 6,
+              "title": "Resistors"
+            },
+            {
+              "topic_id": "sci_g10_c19_t07",
+              "topic_number": "19.7",
+              "display_order": 7,
+              "title": "Combination of resistors"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Explain static charging and current flow in terms of electron transfer and free electrons",
+                "Distinguish electron flow from conventional current; connect ammeters and voltmeters correctly",
+                "Define potential difference and e.m.f., and explain why the terminal p.d. falls when current is drawn",
+                "State and verify Ohm's law, and interpret V–I graphs",
+                "Analyse the factors affecting resistance; read and write resistor colour codes",
+                "Solve series, parallel and mixed resistor networks"
+              ],
+              "why_it_matters": "Circuit analysis with Ohm's law is the foundation of all electronics and of electrical safety.",
+              "after_this_chapter": "You should be able to analyse any combination of resistors, justify meter placement, and explain resistance and shock hazards quantitatively."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c19_s_t00_b001",
+                "type": "heading",
+                "text": "Checklist"
+              },
+              {
+                "block_id": "sci_g10_c19_s_t00_b002",
+                "type": "table",
+                "headers": [
+                  "Idea",
+                  "Reminder"
+                ],
+                "rows": [
+                  [
+                    "Atomic structure",
+                    "Nucleus (p⁺, n); electrons (e⁻) around it"
+                  ],
+                  [
+                    "Circuit symbols",
+                    "Cell: long plate +, short plate −; ammeter (A); voltmeter (V); resistor (rectangle)"
+                  ],
+                  [
+                    "Proportion",
+                    "y ∝ x means y ÷ x = constant; the graph is a straight line through the origin"
+                  ],
+                  [
+                    "Fractions",
+                    "1/a + 1/b = (a + b)/(ab)"
+                  ]
+                ],
+                "caption": "Prerequisites"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c19_t01",
+                "display_order": 1,
+                "title": "Static electricity and current electricity",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b001",
+                    "type": "heading",
+                    "text": "Static charge"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b002",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_static_attraction_en",
+                    "caption": "Rubbed insulators attract light objects."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b003",
+                    "type": "text",
+                    "text": "Rubbing transfers **electrons** (never protons) between surfaces. The material that gains electrons becomes negative; the one that loses them becomes equally positive. On insulators the charges cannot move away, so they stay as **electrostatic charges**."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_atom_charges_en",
+                    "caption": "Only electrons are transferred."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b005",
+                    "type": "experiment",
+                    "title": "Activity 19.1: Static charge as a current",
+                    "aim": "To show that discharging static charge produces a current.",
+                    "materials": [
+                      "PVC rod, polythene, neon bulb, wires, stand, earth connection"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Earth one terminal of the neon bulb. Charge the PVC rod by rubbing it with polythene and touch it to the other terminal. Repeat."
+                    ],
+                    "observations": "The neon bulb flashes briefly at each contact.",
+                    "conclusion": "Moving charges constitute an electric current.",
+                    "explanation": "The excess charge on the rod flows through the bulb to earth. The flow lasts only an instant because the stored charge is small, unlike a cell, which maintains a continuous flow.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c19_neon_bulb_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t01_b006",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why must the rod be rubbed again before each flash?",
+                    "answer": "Each contact discharges the rod (the charge flows to earth), so new charge must be produced by rubbing.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t02",
+                "display_order": 2,
+                "title": "Electricity flowing through conductors",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b001",
+                    "type": "heading",
+                    "text": "Free electrons and current"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b002",
+                    "type": "text",
+                    "text": "In metals, the outer-shell electrons are detached from their atoms and wander randomly among the positive metal ions as **free electrons**. A cell sets up a potential difference that makes them drift together from the − terminal, through the external circuit, to the + terminal. Conventional current is defined in the **opposite** direction (+ → −)."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_current_directions_en",
+                    "caption": "Electron flow and conventional current."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b004",
+                    "type": "table",
+                    "headers": [
+                      "Meter",
+                      "Measures",
+                      "Connection",
+                      "Reason",
+                      "Ideal resistance"
+                    ],
+                    "rows": [
+                      [
+                        "Ammeter",
+                        "Current (A)",
+                        "In series",
+                        "All the current must pass through it",
+                        "Very small, so it does not reduce the current"
+                      ],
+                      [
+                        "Voltmeter",
+                        "p.d. (V)",
+                        "In parallel (across the component)",
+                        "It compares the potentials at two points",
+                        "Very large, so it takes almost no current"
+                      ]
+                    ],
+                    "caption": "Meters"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_ammeter_voltmeter_en",
+                    "caption": "Ammeter in series; voltmeter in parallel."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t02_b006",
+                    "type": "worked_example",
+                    "title": "Exercise 19.1",
+                    "level": "foundation",
+                    "problem": "Mark the current directions in a single-bulb circuit and in a circuit with two bulbs in parallel.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Arrows leave the + (long) plate and return to the − plate; at the junctions the current divides into the branches and then recombines",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "See the figure.",
+                    "image_ref": "img_g10_c19_current_arrows_en"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t03",
+                "display_order": 3,
+                "title": "Potential difference and the electromotive force",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b001",
+                    "type": "heading",
+                    "text": "p.d. and e.m.f."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b002",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_water_analogy_en",
+                    "caption": "Pressure difference drives water; potential difference drives current."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b003",
+                    "type": "definition",
+                    "term": "Potential difference",
+                    "definition": "The electrical \"pressure difference\" between two points that drives a current between them; unit volt (V).",
+                    "simple_explanation": "Also called the voltage."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b004",
+                    "type": "definition",
+                    "term": "Electromotive force",
+                    "definition": "The driving force of a source; equal to the p.d. across its terminals when no current is drawn.",
+                    "simple_explanation": "The cell's open-circuit voltage."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b005",
+                    "type": "text",
+                    "text": "When current flows, the cell's own (internal) resistance takes part of the e.m.f.:"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b006",
+                    "type": "formula",
+                    "name": "Terminal p.d. (extension)",
+                    "expression": "Terminal p.d. = e.m.f. − I r",
+                    "symbols": [
+                      {
+                        "symbol": "I",
+                        "meaning": "current drawn",
+                        "unit": "A"
+                      },
+                      {
+                        "symbol": "r",
+                        "meaning": "internal resistance of the cell",
+                        "unit": "Ω"
+                      }
+                    ],
+                    "rearrangements": [
+                      "e.m.f. = I (R + r), where R is the external resistance"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b007",
+                    "type": "worked_example",
+                    "title": "Internal resistance (extension)",
+                    "level": "exam",
+                    "problem": "A cell of e.m.f. 1.5 V and internal resistance 0.5 Ω is connected to a 2.5 Ω resistor. Find the current and the terminal p.d.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Total resistance = 2.5 + 0.5 = 3.0 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "I = 1.5 ÷ 3.0 = 0.5 A",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "p.d. lost inside = 0.5 × 0.5 = 0.25 V; terminal p.d. = 1.5 − 0.25 = 1.25 V",
+                        "explanation": "Equivalently, 0.5 × 2.5 = 1.25 V."
+                      }
+                    ],
+                    "final_answer": "0.5 A; 1.25 V (less than the e.m.f.)"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t03_b008",
+                    "type": "experiment",
+                    "title": "Activity 19.2: The need for a potential difference",
+                    "aim": "To show that a current needs a p.d.",
+                    "materials": [
+                      "Two dry cells, bulb, voltmeter, ammeter, wires"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect the bulb between (1) the two + terminals, (2) the two − terminals, (3) the + of one cell and the − of the other. Measure V and I each time."
+                    ],
+                    "observations": "Only connection 3 gives a non-zero V and I and lights the bulb.",
+                    "conclusion": "Current flows only when there is a p.d. across the conductor.",
+                    "explanation": "In (1) and (2) the bulb's ends are at equal potentials. In (3) the bulb is across the e.m.f. of a cell.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c19_cell_connections_en"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t04",
+                "display_order": 4,
+                "title": "Relationship between current through a conductor and potential difference across it",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b001",
+                    "type": "heading",
+                    "text": "Ohm's law"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b002",
+                    "type": "experiment",
+                    "title": "Activity 19.3: V–I relationship for nichrome",
+                    "aim": "To verify Ohm's law.",
+                    "materials": [
+                      "Nichrome coil, voltmeter, ammeter, rheostat, two cells, switch, wires"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Set up the series circuit with the voltmeter across the coil. Use the rheostat to obtain at least five pairs of (V, I), switching off between readings.",
+                      "Tabulate V, I and V ÷ I, and plot V (y-axis) against I (x-axis)."
+                    ],
+                    "observations": "V ÷ I is constant; the graph is a straight line through the origin.",
+                    "conclusion": "V ∝ I at constant temperature (Ohm's law); the gradient is the resistance R.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Constant temperature is essential; brief readings prevent heating."
+                    ],
+                    "image_ref": "img_g10_c19_ohm_circuit_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b003",
+                    "type": "formula",
+                    "name": "Ohm's law",
+                    "expression": "V = I R",
+                    "symbols": [
+                      {
+                        "symbol": "V",
+                        "meaning": "p.d.",
+                        "unit": "V"
+                      },
+                      {
+                        "symbol": "I",
+                        "meaning": "current",
+                        "unit": "A"
+                      },
+                      {
+                        "symbol": "R",
+                        "meaning": "resistance",
+                        "unit": "Ω"
+                      }
+                    ],
+                    "rearrangements": [
+                      "R = V ÷ I",
+                      "I = V ÷ R"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_vi_graph_en",
+                    "caption": "Gradient of the V–I graph = R."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b005",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "If the axes are swapped (I against V), the gradient is 1/R: the steeper line then belongs to the **smaller** resistance. A filament bulb gives a curve, not a straight line, because its temperature rises with current; it does not obey Ohm's law over a wide range."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b006",
+                    "type": "worked_example",
+                    "title": "Example and Exercise 19.2",
+                    "level": "foundation",
+                    "problem": "(a) 1.5 A through 6 Ω: find V. (b) 12 V gives 0.5 A: find R. (c) 10 Ω with 0.6 A: find V. (d) 6 Ω on 3 V: find I.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 1.5 × 6 = 9 V",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 12 ÷ 0.5 = 24 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 0.6 × 10 = 6 V",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) 3 ÷ 6 = 0.5 A",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "9 V; 24 Ω; 6 V; 0.5 A"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t04_b007",
+                    "type": "worked_example",
+                    "title": "Reading a data table",
+                    "level": "intermediate",
+                    "problem": "A student records V = 1.0, 2.0, 3.0, 4.0 V and I = 0.20, 0.40, 0.61, 0.80 A for a wire. Is Ohm's law obeyed? Find R.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "V ÷ I = 5.0, 5.0, 4.9, 5.0 Ω",
+                        "explanation": "Constant within experimental error."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Mean R ≈ 5.0 Ω",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "Yes; R ≈ 5 Ω"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t05",
+                "display_order": 5,
+                "title": "Factors affecting the resistance of a conductor",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t05_b001",
+                    "type": "heading",
+                    "text": "Length, area and material"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t05_b002",
+                    "type": "experiment",
+                    "title": "Activity 19.4: Factors affecting resistance",
+                    "aim": "To investigate the effect of cross-sectional area, material and length.",
+                    "materials": [
+                      "Nichrome wires of three thicknesses (1 m); equal copper and iron wires; iron wires of different lengths; cells; ammeter; switch; board"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect each wire in turn into the same circuit and record the current."
+                    ],
+                    "observations": "The current decreases from wire 1 to wire 3 (thinner). Among equal-sized wires, copper > iron > nichrome. Longer iron wires give smaller currents.",
+                    "conclusion": "R decreases with area, increases with length, and depends on the material's resistivity.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Compare only wires that differ in one factor: 1–3 (area), 3–5 (material), 5–7 (length)."
+                    ],
+                    "image_ref": "img_g10_c19_resistance_factors_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t05_b003",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Quantitatively, R ∝ length ÷ area, so doubling the length doubles R, and doubling the cross-sectional area halves R. (R = ρl ÷ A, where ρ is the resistivity, is studied in later grades.)"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t05_b004",
+                    "type": "worked_example",
+                    "title": "Applying the factors",
+                    "level": "intermediate",
+                    "problem": "A wire has a resistance of 8 Ω. Find the resistance of a wire of the same material that is (a) twice as long, (b) the same length with twice the cross-sectional area, (c) half as long with twice the area.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) R ∝ length → 16 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) R ∝ 1/area → 4 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 8 × ½ × ½ = 2 Ω",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 16 Ω (b) 4 Ω (c) 2 Ω"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t06",
+                "display_order": 6,
+                "title": "Resistors",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b001",
+                    "type": "heading",
+                    "text": "Types and coding"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b002",
+                    "type": "experiment",
+                    "title": "Activity 19.5: Resistors limit current",
+                    "aim": "To show that a resistor controls the current.",
+                    "materials": [
+                      "Torch bulb, switch, 5, 10 and 20 Ω resistors, two cells, ammeter"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Insert each resistor in turn in series with the bulb (between A and B)."
+                    ],
+                    "observations": "The bulb dims and the current falls as R increases.",
+                    "conclusion": "Increasing the resistance reduces the current.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c19_resistor_brightness_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_resistor_symbols_en",
+                    "caption": "Resistor symbols."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b004",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "Principle",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Fixed",
+                        "Carbon film or wire-wound (nichrome)",
+                        "Setting currents in circuits"
+                      ],
+                      [
+                        "Variable (rheostat, pre-set, volume control)",
+                        "Changes the effective length of the resistive track",
+                        "Lab current control, circuit calibration, audio volume"
+                      ],
+                      [
+                        "LDR",
+                        "Cadmium sulphide; resistance falls as the light intensity increases",
+                        "Automatic lighting, light meters"
+                      ]
+                    ],
+                    "caption": "Resistor types"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_colour_code_en",
+                    "caption": "Four-band colour code."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b006",
+                    "type": "table",
+                    "headers": [
+                      "Colour",
+                      "Digit",
+                      "Multiplier",
+                      "Tolerance"
+                    ],
+                    "rows": [
+                      [
+                        "Black",
+                        "0",
+                        "10⁰",
+                        "–"
+                      ],
+                      [
+                        "Brown",
+                        "1",
+                        "10¹",
+                        "±1%"
+                      ],
+                      [
+                        "Red",
+                        "2",
+                        "10²",
+                        "±2%"
+                      ],
+                      [
+                        "Orange",
+                        "3",
+                        "10³",
+                        "–"
+                      ],
+                      [
+                        "Yellow",
+                        "4",
+                        "10⁴",
+                        "–"
+                      ],
+                      [
+                        "Green",
+                        "5",
+                        "10⁵",
+                        "–"
+                      ],
+                      [
+                        "Blue",
+                        "6",
+                        "10⁶",
+                        "–"
+                      ],
+                      [
+                        "Violet",
+                        "7",
+                        "10⁷",
+                        "–"
+                      ],
+                      [
+                        "Grey",
+                        "8",
+                        "10⁸",
+                        "–"
+                      ],
+                      [
+                        "White",
+                        "9",
+                        "10⁹",
+                        "–"
+                      ],
+                      [
+                        "Gold",
+                        "–",
+                        "10⁻¹",
+                        "±5%"
+                      ],
+                      [
+                        "Silver",
+                        "–",
+                        "10⁻²",
+                        "±10%"
+                      ],
+                      [
+                        "(none)",
+                        "–",
+                        "–",
+                        "±20%"
+                      ]
+                    ],
+                    "caption": "Colour code"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t06_b007",
+                    "type": "worked_example",
+                    "title": "Colour code problems",
+                    "level": "exam",
+                    "problem": "(a) Brown, black, red, silver. (b) Exercise 19.3: orange, orange, yellow, gold. (c) Write the bands for 4.7 kΩ ± 5%. (d) Read yellow, violet, gold, gold.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 10 × 10² = 1000 Ω ± 10% → 900–1100 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 33 × 10⁴ = 330 000 Ω ± 5% (± 16 500 Ω) → 313 500–346 500 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 4700 = 47 × 10² → yellow, violet, red, gold",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) 47 × 10⁻¹ = 4.7 Ω ± 5%",
+                        "explanation": "Gold as the multiplier means × 0.1."
+                      }
+                    ],
+                    "final_answer": "(a) 1 kΩ, 900–1100 Ω (b) 330 kΩ, 313.5–346.5 kΩ (c) yellow, violet, red, gold (d) 4.7 Ω ± 5%"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c19_t07",
+                "display_order": 7,
+                "title": "Combination of resistors",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b001",
+                    "type": "heading",
+                    "text": "Series and parallel"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b002",
+                    "type": "formula",
+                    "name": "Series",
+                    "expression": "R = R₁ + R₂ + R₃",
+                    "symbols": [
+                      {
+                        "symbol": "I",
+                        "meaning": "same through every resistor",
+                        "unit": "A"
+                      },
+                      {
+                        "symbol": "V",
+                        "meaning": "V = V₁ + V₂ + V₃",
+                        "unit": "V"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b003",
+                    "type": "formula",
+                    "name": "Parallel",
+                    "expression": "1/R = 1/R₁ + 1/R₂ + 1/R₃",
+                    "symbols": [
+                      {
+                        "symbol": "V",
+                        "meaning": "same across every branch",
+                        "unit": "V"
+                      },
+                      {
+                        "symbol": "I",
+                        "meaning": "I = I₁ + I₂ + I₃",
+                        "unit": "A"
+                      }
+                    ],
+                    "rearrangements": [
+                      "Two resistors: R = R₁R₂ ÷ (R₁ + R₂)",
+                      "n equal resistors R₀: R = R₀ ÷ n"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b004",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Derivations: in series, V = IR₁ + IR₂ + IR₃ = I(R₁ + R₂ + R₃). In parallel, I = V/R₁ + V/R₂ + V/R₃ = V(1/R₁ + 1/R₂ + 1/R₃)."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_series_example_en",
+                    "caption": "Series example."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_parallel_example_en",
+                    "caption": "Parallel example."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b007",
+                    "type": "worked_example",
+                    "title": "Textbook examples",
+                    "level": "foundation",
+                    "problem": "(a) 10 Ω + 2 Ω in series on 6 V. (b) 12 Ω ∥ 6 Ω on 6 V.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) R = 12 Ω; I = 0.5 A; V₁₀ = 5 V, V₂ = 1 V",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) R = 12 × 6 ÷ 18 = 4 Ω; I = 1.5 A; I₁₂ = 0.5 A, I₆ = 1 A",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 12 Ω, 0.5 A (b) 4 Ω, 1.5 A (0.5 A and 1 A)"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b008",
+                    "type": "worked_example",
+                    "title": "Exercise 19.4",
+                    "level": "exam",
+                    "problem": "(1) Make 3 Ω and 40 Ω from 20 Ω and 9 Ω resistors. (2) B1 (20 Ω) is in series with B2 (6 Ω) ∥ B3 (12 Ω) on 12 V; answer parts (i)–(viii).",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) Three 9 Ω in parallel: 9 ÷ 3 = 3 Ω. Two 20 Ω in series: 40 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(2)(i) R_QR = 6 × 12 ÷ 18 = 4 Ω; (ii) R_PR = 24 Ω; (iii) A3",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iv) I = 12 ÷ 24 = 0.5 A; (v) V_PQ = 10 V; (vi) V_QR = 2 V; (vii) I_B1 = 0.5 A",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(viii) R = 20 + 12 = 32 Ω, so I = 0.375 A",
+                        "explanation": "Also: I_B2 = 2 ÷ 6 = 0.33 A (A1) and I_B3 = 2 ÷ 12 = 0.17 A (A2) before the failure."
+                      }
+                    ],
+                    "final_answer": "3 Ω (3 × 9 Ω parallel); 40 Ω (2 × 20 Ω series); 4 Ω; 24 Ω; A3; 0.5 A; 10 V; 2 V; 0.5 A; 0.375 A",
+                    "image_ref": "img_g10_c19_exercise_circuit_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b009",
+                    "type": "worked_example",
+                    "title": "Three in parallel",
+                    "level": "exam",
+                    "problem": "2 Ω, 3 Ω and 6 Ω are connected in parallel across 6 V. Find the equivalent resistance, the total current and each branch current.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 6/6 → R = 1 Ω",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "I = 6 ÷ 1 = 6 A",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "Branches: 6 ÷ 2 = 3 A, 6 ÷ 3 = 2 A, 6 ÷ 6 = 1 A (sum 6 A ✓)",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "1 Ω; 6 A; 3 A, 2 A, 1 A"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b010",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why are household lamps wired in parallel and not in series?",
+                    "answer": "In parallel, each lamp receives the full mains voltage and can be switched independently; if one fails, the others keep working. In series, the voltage would be shared and one failure would break the whole circuit.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b011",
+                    "type": "heading",
+                    "text": "Electric shock and Ohm's law"
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b012",
+                    "type": "image",
+                    "image_ref": "img_g10_c19_shock_bird_en",
+                    "caption": "A shock needs a p.d. between two contact points."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b013",
+                    "type": "text",
+                    "text": "A current flows through the body only if two points of contact are at different potentials. A bird on one line touches points at (almost) the same potential, so negligible current flows. A person standing on the earth and touching a live wire has the full mains p.d. across the body. By I = V ÷ R, the body current depends on both the voltage and the body's resistance, which varies with the contact path and with moisture. High voltage is dangerous because it can drive a large current through the body's resistance."
+                  },
+                  {
+                    "block_id": "sci_g10_c19_s_t07_b014",
+                    "type": "worked_example",
+                    "title": "Estimating shock current",
+                    "level": "intermediate",
+                    "problem": "Mains p.d. is 230 V. Estimate the current through a person with (a) dry skin, body resistance about 100 000 Ω; (b) wet skin, about 1000 Ω.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) I = 230 ÷ 100 000 = 0.0023 A = 2.3 mA",
+                        "explanation": "Felt as a tingle."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) I = 230 ÷ 1000 = 0.23 A = 230 mA",
+                        "explanation": "Potentially fatal; currents of a few tens of mA through the chest can be deadly."
+                      }
+                    ],
+                    "final_answer": "(a) about 2.3 mA (b) about 230 mA: wet conditions are far more dangerous"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Static charging transfers electrons; a flow of charges is a current.",
+                "Free electrons drift − → +; conventional current flows + → −.",
+                "Ammeters go in series (low resistance); voltmeters go in parallel (high resistance).",
+                "e.m.f. = terminal p.d. when no current flows; terminal p.d. falls when current is drawn (internal resistance).",
+                "Ohm's law: V = IR at constant temperature; the gradient of V against I is R.",
+                "R increases with length, decreases with area, and depends on the material.",
+                "Colour code: digit, digit, multiplier, tolerance.",
+                "Series R = ΣR; parallel 1/R = Σ(1/R)."
+              ],
+              "key_formulae": [
+                "V = I R",
+                "R = R₁ + R₂ + R₃",
+                "1/R = 1/R₁ + 1/R₂ + 1/R₃",
+                "R = R₁R₂ ÷ (R₁ + R₂)"
+              ],
+              "essential_exam_points": [
+                "Reduce networks step by step: combine parallel groups first, then add the series parts.",
+                "Verify with checks: Σ p.d.s in series = supply; Σ branch currents = total.",
+                "State \"at constant temperature\" with Ohm's law."
+              ],
+              "learning_checklist": [
+                "I can explain charging, conduction and current direction.",
+                "I can apply Ohm's law to components and networks.",
+                "I can read and write colour codes with tolerance ranges.",
+                "I can explain electrical safety using I = V ÷ R."
               ]
             }
           }
