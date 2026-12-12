@@ -1,0 +1,507 @@
+@intro
+learn: Temperature as mean particle kinetic energy; thermometer design; Celsius, Fahrenheit and Kelvin scales and absolute zero
+learn: Heat as energy in transit, thermal equilibrium and the distinction between heat and temperature
+learn: Heat capacity, specific heat capacity and multi-step calculations with Q = mcθ, including heat exchange (mixtures)
+learn: Changes of state, the heating curve and specific latent heat, with Q = mL
+learn: Thermal expansion of solids, liquids and gases, including the bimetallic strip and apparent expansion of liquids
+learn: Conduction (atomic vibrations and free electrons), convection (density-driven currents) and radiation (electromagnetic waves), and their combined applications
+why: Exam questions on heat combine calculation (Q = mcθ, latent heat, heat exchange) with explanation (sea breezes, vacuum flasks, steam burns). Precise reasoning with particles and energy is what earns full marks.
+after: You will be able to solve multi-stage heat problems, interpret heating and cooling curves quantitatively, and explain heat-transfer devices with the correct mechanism for each part.
+
+@before
+::h Prerequisites
+
+- Kinetic particle model of solids, liquids and gases.
+- Energy is conserved: in an insulated system, heat lost by hot bodies = heat gained by cold bodies.
+- Density = mass ÷ volume; expansion at constant mass lowers density.
+- Electromagnetic spectrum (G11 Ch 4): infrared radiation carries heat.
+
+::callout remember_this
+Keep **temperature** (state of an object, K or °C), **heat** (energy transferred, J) and **internal (thermal) energy** (total kinetic energy of random particle motion, J) separate. A large mass at low temperature can contain more thermal energy than a small mass at high temperature.
+
+@topic 1 Temperature
+::h Temperature and particle motion
+
+::def Temperature
+A measure of the mean kinetic energy of the particles of an object.
+simple: The average "jiggling energy" of the particles.
+
+Touch is unreliable: a metal and a wooden bench at the same temperature feel different, because metal conducts heat away from your hand faster. Thermometers give objective numerical values.
+
+::img img_g11_c09_thermometers_en | Liquid-in-glass and digital thermometers.
+
+::table Choosing a thermometric liquid
+Property | Mercury | Ethanol (alcohol)
+Range as a liquid | −39 °C to 357 °C | −115 °C to 78 °C
+Expansion | Uniform; smaller | Large and uniform, so more sensitive
+Conduction of heat | Good, so responds quickly | Poorer
+Visibility | Opaque, shiny | Must be dyed
+Safety | Toxic vapour | Non-toxic, flammable
+Best for | Higher temperatures (e.g. boiling water) | Very low temperatures (polar regions, freezers)
+
+::bullets Design features of a liquid-in-glass thermometer
+- **Thin-walled bulb:** heat passes quickly, so the reading responds fast.
+- **Narrow capillary bore:** a small volume change gives a large change in length (high sensitivity).
+- **Thick glass stem:** strong, and acts as a lens to magnify the thread.
+- **Digital thermometers** use an electrical property, such as resistance, that changes with temperature.
+
+::h Temperature scales and absolute zero
+
+::img img_g11_c09_temperature_scales_en | Celsius, Kelvin and Fahrenheit scales compared.
+
+::table Fixed points (at 1 atm)
+Scale | Lower fixed point (ice melts) | Upper fixed point (water boils) | Intervals
+Celsius | 0 °C | 100 °C | 100
+Fahrenheit | 32 °F | 212 °F | 180
+Kelvin | 273.15 K | 373.15 K | 100
+
+As particles lose kinetic energy, temperature falls. The lowest possible temperature, **absolute zero**, is −273.15 °C = 0 K (no further energy can be removed). Lord Kelvin defined an absolute scale starting there; its unit, the **kelvin**, is the SI unit, and a 1 K interval equals a 1 °C interval.
+
+::formula Kelvin–Celsius conversion
+expr: T = θ + 273
+sym: T = temperature in kelvin (K)
+sym: θ = temperature in degrees Celsius (°C)
+rearr: θ = T − 273
+
+::formula Celsius–Fahrenheit conversion (extension)
+expr: F = 9θ/5 + 32
+sym: F = temperature in °F
+sym: θ = temperature in °C
+rearr: θ = 5(F − 32)/9
+
+::example Fahrenheit and body temperature | intermediate
+problem: A thermometer reads normal body temperature as 98.6 °F. Convert to °C and K.
+given: F = 98.6 °F
+find: θ and T
+step: Celsius degree = 180/100 = 1.8 Fahrenheit degrees || 100 Celsius divisions span the same range as 180 Fahrenheit divisions
+step: θ = (98.6 − 32) ÷ 1.8 = 66.6 ÷ 1.8 = 37.0 °C || Remove the 32 offset, then rescale
+step: T = 37 + 273 = 310 K || Add 273
+answer: 37 °C = 310 K
+mistake: Dividing by 1.8 before subtracting 32.
+
+::table Exercise 9.1
+Celsius → Kelvin | Kelvin → Celsius
+10 → 283 K; 27 → 300 K; 87 → 360 K | 0 K → −273 °C; 100 K → −173 °C; 273 K → 0 °C
+127 → 400 K; 100 → 373 K | 373 K → 100 °C; 400 K → 127 °C
+
+::callout did_you_know
+The textbook credits the clinical thermometer to "Clifford Olbert"; the physician was Sir Thomas Clifford Allbutt (1836–1925).
+
+@topic 2 Heat
+::h Heat as energy in transit
+
+::def Heat
+Energy transferred from one object to another because of a temperature difference.
+simple: Energy on the move from hot to cold.
+
+Count Rumford (1798) showed that heat is a form of energy (boring cannon produced endless heat); James Joule measured the equivalence of work and heat (1840s). SI unit: **joule**; the calorie (≈ 4.2 J) is also used.
+
+::img img_g11_c09_heat_flow_en | Heat flows from hot iron to cold water.
+
+::exp Activity 9.1: Hot iron in cold water
+aim: To investigate the direction of heat flow and thermal equilibrium.
+need: Heated iron block, vessel of water, thermometer, stirrer
+safety: Tongs for the hot block.
+step: Immerse the block, stir and record the water temperature at intervals.
+obs: Water (and vessel) temperature rises quickly at first, then more slowly, and becomes constant.
+concl: Heat flows from higher to lower temperature until the temperatures are equal (thermal equilibrium); then net heat flow stops.
+why: The rate of heat flow depends on the temperature difference, which shrinks as the two approach each other.
+
+::h Heat capacity and specific heat capacity
+
+::img img_g11_c09_heat_capacity_activity_en | Activity 9.2 set-up.
+
+::exp Activity 9.2: Comparing temperature rises
+aim: To show that temperature rise depends on substance and mass.
+need: Three identical beakers; water (V), coconut oil (V), water (2V); three thermometers; three identical heaters; stirrer
+step: Heat all three for the same time (about 5 min) with identical heaters and record the temperature rises.
+obs: Rise: coconut oil > water (V) > water (2V).
+concl: Same heat supplied gives different temperature rises: the heat capacity depends on the material and the mass.
+care: Identical heaters are assumed to supply equal heat; small differences between flames are a source of error. Equal volumes of oil and water are not exactly equal masses (oil is less dense), which should be noted.
+
+::table Heat capacity vs specific heat capacity
+Quantity | Definition | Symbol | Unit | Depends on
+Heat capacity | Heat to raise the temperature of an object by 1 K | C | J K⁻¹ | Material and mass
+Specific heat capacity | Heat to raise 1 kg of a substance by 1 K | c | J kg⁻¹ K⁻¹ | Material only
+
+::formula Heat capacity and heat
+expr: Q = m c θ
+sym: Q heat (J); m mass (kg); c specific heat capacity (J kg⁻¹ K⁻¹); θ temperature change (K or °C)
+rearr: C = m c, so Q = C θ
+rearr: θ = Q ÷ (m c)
+
+::img img_g11_c09_shc_values_en | Specific heat capacities (Table 9.1).
+
+::table Table 9.1 and what it implies
+Substance | c (J kg⁻¹ K⁻¹) | Consequence
+Water | 4200 | Heats and cools slowly; excellent coolant and heat store; moderates coastal climate
+Ice | 2100 | Half that of water
+Coconut oil | 2200 | Heats about twice as fast as the same mass of water (frying temperatures reached quickly)
+Aluminium | 900 | Cooking pots heat quickly
+Iron | 460 | Heats faster than water
+Copper | 400 | Pot bases heat very quickly
+Mercury | 140 | Small heat absorbed from the object being measured
+Lead | 130 | Very little heat needed per degree
+Concrete | 3000 (as printed; typical published values are about 800–900) |
+
+::callout think_about_it
+q: Why is mercury's low specific heat capacity an advantage in a thermometer?
+a: The thermometer absorbs very little heat from the object to reach its temperature, so it hardly changes the temperature it measures and responds quickly.
+
+::img img_g11_c09_heat_equation_en | The heat equation.
+
+::example Container and contents (textbook Example 4) | intermediate
+problem: A copper vessel (total mass with water 1.6 kg) holds 1.0 kg of water at 25 °C. Find the heat needed to bring the water to 100 °C. (c water 4200, c copper 400 J kg⁻¹ K⁻¹)
+given: m(Cu) = 0.6 kg; m(water) = 1.0 kg; θ = 75 K
+find: Total Q
+step: Q(Cu) = 0.6 × 400 × 75 = 18 000 J || Vessel reaches the same temperature
+step: Q(water) = 1.0 × 4200 × 75 = 315 000 J || The water's share
+step: Q = 333 000 J || Sum
+answer: 3.33 × 10⁵ J. Only about 5% heats the vessel, because copper's c is low.
+mistake: Using the total 1.6 kg with water's c.
+
+::table Exercise 9.2
+Q | Working | Answer
+1 | 2 × 460 × (65 − 25) | 36 800 J
+2 | θ = 14 400 ÷ (0.8 × 900) = 20 K | Final temperature 50 °C
+3 | 0.5 × 840 × 75 + 0.4 × 4200 × 75 = 31 500 + 126 000 | 157 500 J
+
+::h Heat exchange (method of mixtures)
+
+In an insulated system, **heat lost by hot bodies = heat gained by cold bodies** (conservation of energy). This is an extension of the textbook's thermal-equilibrium idea.
+
+::example Final temperature of a mixture | exam
+problem: A 0.50 kg iron block at 200 °C is dropped into 2.0 kg of water at 25 °C. Ignoring the container and losses, find the final temperature. (c iron 460, c water 4200 J kg⁻¹ K⁻¹)
+given: Iron: m = 0.50 kg, c = 460, starts 200 °C. Water: m = 2.0 kg, c = 4200, starts 25 °C
+find: Final temperature T
+step: Heat lost by iron = 0.50 × 460 × (200 − T) = 230(200 − T) || Iron cools from 200 to T
+step: Heat gained by water = 2.0 × 4200 × (T − 25) = 8400(T − 25) || Water warms from 25 to T
+step: 230(200 − T) = 8400(T − 25) || Heat lost = heat gained
+step: 46 000 − 230T = 8400T − 210 000 || Expand
+step: 256 000 = 8630T, so T = 29.7 °C || Collect terms
+answer: About 30 °C. The water's temperature rises only about 5 °C because its heat capacity (8400 J K⁻¹) is far larger than the iron's (230 J K⁻¹).
+mistake: Writing (T − 200) for the iron, which gives a negative heat; always use (higher − lower).
+
+@topic 3 Change of state of matter
+::h Changes of state
+
+::img img_g11_c09_changes_of_state_en | Changes of state with heat absorbed or released.
+
+::table Definitions
+Term | Definition
+Melting point | Temperature at which a solid changes to liquid on heating (at a given pressure)
+Freezing point | Temperature at which a liquid changes to solid on cooling; equal to the melting point
+Boiling point | Temperature at which a liquid vaporises throughout its volume, forming bubbles; depends strongly on pressure
+
+Standard values are quoted at **1 atmosphere**. (Higher pressure raises the boiling point; that is why a pressure cooker cooks faster. Water boils below 100 °C at high altitude.)
+
+::table Melting and boiling points at 1 atm (Tables 9.2 and 9.3)
+Substance | Melting point (°C) | Boiling point (°C)
+Ice / water | 0 | 100
+Paraffin wax | 54 | 
+Naphthalene | 80 | 
+Sulphur | 114 | 
+Lead | 330 | 
+Zinc | 410 | 907
+Aluminium | 660 | 
+Gold | 1063 | 
+Iron | 1535 | 2750
+Copper | | 2310
+Tungsten | 5385 (printed; accepted ≈ 3422) | 
+Ethanol | | 78
+Mercury | | 357
+Oxygen | | −183
+
+::callout common_mistake
+The textbook headings call Table 9.3 "boiling points of some solids" and define latent heat of vaporisation for "a solid substance at its boiling point". Read these as **substances** and **liquids** respectively. Tungsten's melting point is about 3422 °C; 5385 °C (as printed) is close to its boiling point.
+
+::h Latent heat: a particle explanation
+
+::img img_g11_c09_heating_curve_en | Heating curve of water.
+
+- Below the melting point, heat increases the **kinetic energy** of the vibrating particles, so temperature rises.
+- At the melting point, the heat supplied does **work against intermolecular attractions** (breaking bonds), increasing **potential energy**, not kinetic energy, so the **temperature stays constant**.
+- After all the solid has melted, heat again raises kinetic energy and temperature.
+- The same applies at the boiling point, where particles are separated completely.
+
+::def Latent heat
+Heat absorbed or released during a change of state without a change in temperature.
+simple: Heat used to change state rather than to change temperature.
+
+::def Specific latent heat of fusion
+Heat needed to change 1 kg of a solid at its melting point into liquid at the same temperature.
+simple: Heat to melt 1 kg without warming it.
+
+::def Specific latent heat of vaporisation
+Heat needed to change 1 kg of a liquid at its boiling point into vapour at the same temperature.
+simple: Heat to boil away 1 kg without warming it.
+
+::img img_g11_c09_latent_heat_values_en | Specific latent heats of water.
+
+::formula Latent heat
+expr: Q = m L
+sym: Q heat (J); m mass changing state (kg); L specific latent heat (J kg⁻¹)
+rearr: L = Q ÷ m
+
+Water: L(fusion) = 3.36 × 10⁵ J kg⁻¹; L(vaporisation) = 2.26 × 10⁶ J kg⁻¹. Vaporisation needs almost **7 times** as much energy as fusion because the molecules must be separated completely, against all attractions, and must push back the atmosphere.
+
+::example Ice at 0 °C to steam at 100 °C | exam
+problem: Calculate the total heat needed to turn 0.20 kg of ice at 0 °C into steam at 100 °C.
+given: m = 0.20 kg; L(f) = 3.36 × 10⁵ J kg⁻¹; c(water) = 4200 J kg⁻¹ K⁻¹; L(v) = 2.26 × 10⁶ J kg⁻¹
+find: Total Q
+step: Melt: Q₁ = mL(f) = 0.20 × 3.36 × 10⁵ = 67 200 J || Constant 0 °C
+step: Warm: Q₂ = mcθ = 0.20 × 4200 × 100 = 84 000 J || 0 °C → 100 °C
+step: Boil: Q₃ = mL(v) = 0.20 × 2.26 × 10⁶ = 452 000 J || Constant 100 °C
+step: Q = 67 200 + 84 000 + 452 000 = 603 200 J || Add the three stages
+answer: About 6.0 × 10⁵ J; three quarters of it is needed for boiling.
+mistake: Missing a stage; sketch the heating curve and label each section first.
+
+::callout think_about_it
+q: Why does it take much longer to boil a kettle dry than to bring it to the boil?
+a: Heating 1 kg of water from 25 °C to 100 °C needs 1 × 4200 × 75 ≈ 3.2 × 10⁵ J, but boiling it away needs 2.26 × 10⁶ J, about seven times more energy, so at the same power it takes about seven times longer.
+
+::h Evaporation and boiling
+
+::img img_g11_c09_evaporation_boiling_en | Evaporation and boiling.
+
+::table Evaporation vs boiling
+Feature | Evaporation | Boiling
+Temperature | Any temperature below boiling point | Fixed at the boiling point (for a given pressure)
+Where | Surface only | Throughout; bubbles of vapour form inside
+Rate | Slow; increased by higher temperature, larger surface area, wind, low humidity | Rapid; set by the rate of heat supply
+Effect on liquid temperature | Liquid cools | Temperature stays constant
+Particle explanation | Only the most energetic surface molecules escape, so the average KE of those left falls | All the heat supplied provides latent heat
+
+Evaporation of sweat removes large amounts of heat (high latent heat), regulating body temperature. Clay water pots (kale) keep water cool because water seeping through evaporates from the outer surface.
+
+@topic 4 Thermal expansion
+::h Why things expand
+
+When heated, particles vibrate or move more vigorously and their average separation increases, so the material occupies more space. **Mass stays the same, so density decreases.**
+
+::def Thermal expansion
+The increase in length, area or volume of a substance when its temperature rises (contraction is the decrease on cooling).
+simple: Heating makes materials take up more space.
+
+::h Solids
+
+::img img_g11_c09_ball_ring_en | Ball and ring.
+
+::exp Activity 9.3: Ball and ring
+aim: To demonstrate the expansion of a solid.
+need: Metal ball on a handle, ring through which the cold ball just passes, burner
+safety: Handle only by the holder; hot metal looks the same as cold metal.
+step: Pass the cold ball through the ring; heat the ball; try again; cool it and try again.
+obs: When hot, the ball will not pass through; when cooled it passes again.
+concl: Solids expand on heating and contract on cooling.
+tip: Heating the ring instead (not the ball) would enlarge the hole, letting even a slightly hot ball pass, since a hole expands as if it were made of the material.
+
+::img img_g11_c09_expansion_uses_en | Applications and effects of expansion.
+
+::table Expansion: design responses
+Situation | Problem/use | Design
+Cart wheel rim | Use | Hot rim fitted, contracts to grip ("shrink fit")
+Railway lines | Problem: buckling in heat | Expansion gaps; modern long-welded rails pre-tensioned
+Overhead wires | Problem: snapping in cold | Hung with sag
+Metal lid on glass jar | Use | Hot water: metal expands more than glass
+Separating stuck glasses | Use | Cool the inner, warm the outer
+Electric iron, rice cooker | Use | Bimetallic thermostat
+
+::img img_g11_c09_bimetallic_strip_en | Bimetallic strip and thermostat action.
+
+::bullets Bimetallic strip
+- Two metals with different expansion (e.g. brass expands more than iron) are fixed together.
+- On heating, the higher-expansion metal becomes longer, so the strip bends with that metal on the **outside** of the curve.
+- In a thermostat, bending breaks a contact, switching off the heater; on cooling it straightens and remakes the contact, so the temperature cycles around a set value. An adjusting screw changes how far the strip must bend, setting the temperature.
+- (The textbook sometimes calls it a "bipolar strip"; the correct term is bimetallic.)
+
+::callout try_it_yourself
+q: Assignment 9.1: List more uses of the expansion of solids.
+a: Expansion joints in bridges and roads; fire alarms; flashing indicator units; dial thermometers with coiled bimetallic strips; shrink-fitting gears and bearings; rivets fitted hot.
+
+::h Liquids
+
+::img img_g11_c09_liquid_expansion_en | Apparent expansion of a liquid.
+
+::exp Activity 9.4: Expansion of a liquid
+aim: To show that liquids expand more than solids.
+need: Test tube filled with coloured water, stopper and narrow glass tube, beaker of warm water
+step: Mark the initial level A; immerse the tube in warm water and observe.
+obs: The level first falls to B, then rises to C, well above A.
+concl: The glass is heated first and expands, increasing the internal volume (level falls). The water then heats and expands more than the glass (level rises).
+why: What we see (A to C) is the **apparent** expansion: the real expansion of the liquid minus the expansion of the container.
+
+::callout did_you_know
+Water is unusual: between 0 °C and 4 °C it **contracts** when heated, so water is densest at 4 °C. Ponds freeze from the top down and fish survive in the 4 °C water below. (Extension.)
+
+::h Gases
+
+::img img_g11_c09_gas_expansion_en | Expansion of air in a bottle.
+
+::exp Activity 9.5: Expansion of air
+aim: To show that gases expand on heating.
+need: Empty plastic bottle, balloon, ice water, warm water
+step: Cool the open bottle in ice water, fit the balloon, then stand the bottle in warm water.
+obs: The balloon inflates; on removal and cooling it deflates.
+concl: Air expands when heated and contracts when cooled.
+why: Gas particles move faster when heated, striking the walls more often and harder; the balloon stretches until the pressure balances.
+
+Gases expand far more than liquids, which expand more than solids, for the same temperature rise.
+
+@topic 5 Heat transfer
+::h Thermal energy and its transfer
+
+Thermal energy is the kinetic energy (translational, rotational, vibrational) of the random motion of particles. Heat transfer is the spreading of this energy from regions of high temperature (vigorous motion) to low temperature.
+
+::h Conduction
+
+::img img_g11_c09_conduction_en | Conduction through a metal rod.
+
+::def Conduction
+Transfer of heat through a material by collisions between neighbouring particles (and, in metals, by free electrons), without bulk movement of the material.
+simple: Energy passed along by particles bumping into one another.
+
+::bullets Two mechanisms in a metal rod heated at end A
+- **Lattice vibrations:** atoms at A vibrate with larger amplitude and pass energy to neighbours through collisions, atom by atom along to B. This is slow.
+- **Free electrons:** electrons at A gain kinetic energy and travel rapidly through the metal, colliding with atoms far along the rod. This is fast and is why metals conduct heat so well.
+- Non-metals have no free electrons, so they conduct only by vibrations and are insulators.
+- Liquids and gases have widely spaced particles and conduct poorly. (The textbook line "conduction of current through liquids" means conduction of **heat**.)
+
+::table Applications of conductors and insulators
+Use | Material | Reason
+Cooking pot | Aluminium, copper base | Good conductors carry heat to the food
+Pot handle | Wood, plastic | Insulators protect the hand
+Bird's fluffed feathers; woollen clothes | Trapped air | Air is an excellent insulator (and cannot convect when trapped)
+Seal's blubber | Fat | Poor conductor reduces heat loss to icy water
+Roof insulation; cool boxes | Polystyrene, fibre | Trapped air
+
+::h Convection
+
+::img img_g11_c09_convection_en | Convection current in water.
+
+::def Convection
+Transfer of heat in a fluid by the bulk movement of the fluid, caused by density differences: heated fluid expands, becomes less dense and rises; cooler, denser fluid sinks.
+simple: Warm fluid rises and carries heat with it.
+
+A potassium permanganate crystal at the bottom of a beaker, heated from below, traces the current: purple water rises above the flame, crosses the top and sinks on the opposite side.
+
+::table Immersion heater placement (Figure 9.30)
+Heater | Result | Reason
+Near the top | Top water hot, bottom stays cold | Heated water stays at the top; convection does not carry heat downwards; water conducts poorly
+At the bottom | Whole volume heats evenly | Continuous convection current circulates all the water
+
+The same reasoning puts air-conditioner units near the ceiling (cold air sinks) and heaters near the floor.
+
+::img img_g11_c09_sea_land_breeze_en | Sea breeze and land breeze.
+
+::table Sea and land breezes: cause and effect
+Step | Day: sea breeze | Night: land breeze
+1. Surface temperatures | Land (lower c) heats faster than sea | Land cools faster than sea
+2. Warmer air | Above land | Above sea
+3. Convection | Warm air rises over land, low pressure there | Warm air rises over sea, low pressure there
+4. Wind | Cooler air flows from sea to land | Cooler air flows from land to sea
+
+::callout think_about_it
+q: Explain how blowing on hot tea cools it.
+a: Blowing replaces the warm, humid air above the surface with cooler, drier air. This increases the rate of evaporation, which removes latent heat from the tea, and increases convective heat loss from the surface.
+
+::h Radiation
+
+::def Thermal radiation
+Transfer of heat as electromagnetic (mainly infrared) waves from a warm body, requiring no material medium.
+simple: Heat carried by invisible waves, even through empty space.
+
+Every object above absolute zero emits radiation; hotter objects emit more. The Sun's energy crosses about 150 million km of vacuum to reach Earth.
+
+::img img_g11_c09_radiation_surfaces_en | Absorption and reflection by different surfaces.
+
+::table Effect of surface
+Surface | Absorbs | Reflects | Emits (extension)
+Dull black, rough | Most | Least | Best emitter
+White | Little | Much | Poor emitter
+Shiny, polished (silvered) | Least | Most | Poorest emitter
+
+::exp Assignment 9.6: Designing a fair test of surface absorption
+aim: To determine which of a dark, a white and a shiny surface absorbs radiant heat most effectively.
+need: Three identical metal cans painted dull black, white, and left shiny; lids with thermometers; equal masses of water at the same starting temperature; a radiant heater or sunlight; stopwatch
+step: Place the cans the same distance from the heater (or in the same sunlight).
+step: Record each temperature every 2 minutes for 20 minutes; plot temperature against time.
+obs: The black can warms fastest, the white can slower, the shiny can slowest.
+concl: Dark, dull surfaces are the best absorbers; shiny surfaces are the poorest absorbers and best reflectors.
+care: Control variables: can size and material, water mass, starting temperature, distance from source. The independent variable is the surface; the dependent variable is the rate of temperature rise.
+
+::table Applications of radiation
+Application | Explanation
+White clothes for cricket in the sun | Reflect most radiation, reducing heating
+Dark clothing in cold climates | Absorb more radiation
+Blackened pot bottoms, solar water heater panels | Absorb radiation efficiently
+Silvered flask walls; foil around food | Reflect radiation back
+
+::h The vacuum flask: all three methods controlled
+
+::img img_g11_c09_vacuum_flask_en | Vacuum flask.
+
+::table Vacuum flask
+Feature | Heat transfer reduced
+Vacuum between double glass walls | Conduction and convection (no particles to carry heat)
+Silvered surfaces facing the vacuum | Radiation (reflected back towards the source)
+Insulating stopper | Conduction, convection and evaporation through the top
+Insulating supports, outer case | Conduction to the case
+
+It works in both directions: hot drinks stay hot and cold drinks stay cold. Heat is still lost slowly, mainly through the stopper and the glass neck.
+
+::h Exercise 9.3 answers
+
+::table Question 1
+Part | Answer
+(i) | Kelvin; joule
+(ii) | −273 °C (−273.15 °C)
+(iii) | Temperature does not change; state changes
+(iv) | Radiation
+(v) | Quickly; slowly
+
+::table Question 2: cooling curves (graph readings)
+Part | Answer
+(i) | ≈ 50 °C
+(ii) | ≈ 5 min (from ≈ 75 °C to ≈ 45 °C)
+(iii) | ≈ 5 °C (A ≈ 29 °C, B ≈ 24 °C at 15 min)
+(iv) | Cup A
+(v) | Cup A loses heat more slowly through its walls, so its material is the poorer conductor (both cups have the same size, shape and contents)
+(vi) | Room temperature (≈ 20 °C): cooling stops at thermal equilibrium with the surroundings
+
+::table Question 3: vacuum flask
+Part | Answer
+(i) | Keeping hot liquids hot; keeping cold liquids cold
+(ii) | Vacuum (no conduction/convection); silvered walls (reflect radiation); insulating stopper (prevents convection, evaporation and conduction); insulating supports
+(iii) | 0.5 kg × 4200 × 75 = 157 500 J (1.58 × 10⁵ J)
+(iv) | The inner glass wall would contract suddenly and unevenly (thermal shock), setting up stresses that can crack it
+
+::table Question 4
+Part | Answer
+(i) | 0.010 × 4200 × 75 = 3150 J
+(ii) | Each kg of steam releases 2.26 × 10⁶ J of latent heat on condensing at 100 °C before it starts to cool. 10 g of steam gives 22 600 J + 3150 J = 25 750 J on cooling to 25 °C, about 8 times as much as 10 g of boiling water
+
+::table Question 5: paraffin heating curve
+Part | Answer
+(i) | 25 °C
+(ii) | 55 °C
+(iii) | 2 min
+(iv) | Heat is absorbed as latent heat of fusion: it breaks intermolecular attractions while solid and liquid coexist, so kinetic energy (temperature) does not rise
+(v) | Falls from 70 °C to 55 °C, a horizontal section at 55 °C while it freezes and releases latent heat, then falls with a decreasing slope towards 25 °C (cooling slows as it approaches room temperature)
+
+@summary
+sum: Temperature ∝ mean particle kinetic energy; T(K) = θ(°C) + 273; absolute zero 0 K. Thermometer design: thin bulb, narrow bore; mercury for higher, alcohol for lower temperatures.
+sum: Heat is energy transferred down a temperature gradient; net flow stops at thermal equilibrium. Heat lost by hot = heat gained by cold in an insulated system.
+sum: C = mc; Q = mcθ. High c (water 4200) means slow heating and cooling and a large heat store.
+sum: At a change of state the temperature is constant: energy goes into breaking intermolecular attractions. Q = mL; L(f, ice) = 3.36 × 10⁵ J kg⁻¹; L(v, water) = 2.26 × 10⁶ J kg⁻¹.
+sum: Evaporation (surface, any temperature, cools) vs boiling (throughout, at the boiling point).
+sum: Expansion: gases > liquids > solids; density decreases. Bimetallic strips bend toward the less-expanding metal; liquids show apparent expansion.
+sum: Conduction (vibrations, free electrons; solids), convection (density currents; fluids; sea and land breezes), radiation (EM waves; no medium; black absorbs/emits, shiny reflects). The vacuum flask reduces all three.
+formula: T = θ + 273
+formula: Q = m c θ
+formula: Q = m L
+formula: Heat lost = heat gained
+exam: For multi-stage problems, sketch the heating curve and calculate each section separately.
+exam: In explanations, name the mechanism AND the reason (e.g. "vacuum, so no particles to conduct or convect").
+check: Can I calculate the final temperature when a hot object is placed in water?
+check: Can I explain why boiling stays at constant temperature in terms of particle energies?

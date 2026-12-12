@@ -26722,7 +26722,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 8,
+      "chapter_count": 9,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -37558,6 +37558,1797 @@
               "learning_checklist": [
                 "Can I draw both kinds of energy level diagram correctly?",
                 "Can I calculate Q and convert it to kJ per mole?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c09",
+          "chapter_number": 9,
+          "display_order": 9,
+          "chapter_name": "Heat",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c09_t01",
+              "topic_number": "9.1",
+              "display_order": 1,
+              "title": "Temperature"
+            },
+            {
+              "topic_id": "sci_g11_c09_t02",
+              "topic_number": "9.2",
+              "display_order": 2,
+              "title": "Heat"
+            },
+            {
+              "topic_id": "sci_g11_c09_t03",
+              "topic_number": "9.3",
+              "display_order": 3,
+              "title": "Change of state of matter"
+            },
+            {
+              "topic_id": "sci_g11_c09_t04",
+              "topic_number": "9.4",
+              "display_order": 4,
+              "title": "Thermal expansion"
+            },
+            {
+              "topic_id": "sci_g11_c09_t05",
+              "topic_number": "9.5",
+              "display_order": 5,
+              "title": "Heat transfer"
+            }
+          ],
+          "grade": 11,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "What temperature is, how thermometers work, and how to convert between the Celsius and Kelvin scales",
+                "What heat is, which way it flows, and what thermal equilibrium means",
+                "Heat capacity and specific heat capacity, and how to calculate heat using Q = mcθ",
+                "Changes of state, melting and boiling points, and latent heat (fusion and vaporisation)",
+                "The difference between evaporation and boiling",
+                "Thermal expansion of solids, liquids and gases, with everyday uses and problems",
+                "The three ways heat travels: conduction, convection and radiation, with examples such as sea breezes and the vacuum flask"
+              ],
+              "why_it_matters": "Heat is part of daily life in Sri Lanka: cool Nuwara Eliya and hot Trincomalee, drying clothes, cooking rice, gaps in railway lines and a thermos of tea. This chapter explains all of these.",
+              "after_this_chapter": "You will be able to convert temperatures, solve heat calculations step by step, read heating and cooling graphs, and explain everyday heat effects using the correct scientific words."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c09_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas you need first"
+              },
+              {
+                "block_id": "sci_g11_c09_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Particle",
+                    "simple_meaning": "The tiny atoms or molecules that make up matter",
+                    "example": "Water molecules"
+                  },
+                  {
+                    "term": "Kinetic energy",
+                    "simple_meaning": "Energy of motion",
+                    "example": "A moving particle has kinetic energy"
+                  },
+                  {
+                    "term": "Mass (m)",
+                    "simple_meaning": "Amount of matter, measured in kg",
+                    "example": "500 g = 0.5 kg"
+                  },
+                  {
+                    "term": "Density",
+                    "simple_meaning": "Mass per unit volume",
+                    "example": "Hot air is less dense than cold air"
+                  },
+                  {
+                    "term": "Energy",
+                    "simple_meaning": "The ability to do work, measured in joules (J)",
+                    "example": "1 kJ = 1000 J"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g11_c09_f_t00_b003",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "Particles in **solids** vibrate in fixed positions; in **liquids** they move around each other; in **gases** they move freely and fast. Heating makes particles move faster."
+              },
+              {
+                "block_id": "sci_g11_c09_f_t00_b004",
+                "type": "bullets",
+                "items": [
+                  "1 kg = 1000 g, so g ÷ 1000 = kg",
+                  "1 litre (1000 ml) of water has a mass of 1 kg; 500 ml of water = 0.5 kg",
+                  "10⁵ = 100 000; 10⁶ = 1 000 000"
+                ],
+                "title": "Unit conversions you will use"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c09_t01",
+                "display_order": 1,
+                "title": "Temperature",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b001",
+                    "type": "heading",
+                    "text": "What is temperature?"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b002",
+                    "type": "text",
+                    "text": "On TV weather reports, Nuwara Eliya has the lowest temperature and Trincomalee the highest. Ice cream feels cold; tea feels hot. Each of these describes **temperature**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b003",
+                    "type": "definition",
+                    "term": "Temperature",
+                    "definition": "A measure of the mean (average) kinetic energy of the particles that make up an object.",
+                    "simple_explanation": "How fast, on average, the particles are moving: faster particles = hotter object."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b004",
+                    "type": "text",
+                    "text": "Touching gives only a rough idea: it is not accurate and gives no number. So we use a **thermometer**. The first thermometer was invented by **Galileo Galilei** around 1600 AD."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b005",
+                    "type": "heading",
+                    "text": "Thermometers"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_thermometers_en",
+                    "caption": "Glass-mercury, glass-alcohol and digital thermometers."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b007",
+                    "type": "table",
+                    "headers": [
+                      "Thermometer",
+                      "How it works",
+                      "Advantages",
+                      "Drawbacks"
+                    ],
+                    "rows": [
+                      [
+                        "Glass-mercury",
+                        "Mercury in the bulb expands up a very narrow (capillary) tube",
+                        "Mercury expands uniformly; good conductor of heat; liquid from −39 °C to 357 °C; does not wet glass",
+                        "Mercury is toxic, so these are being phased out"
+                      ],
+                      [
+                        "Glass-alcohol",
+                        "Coloured ethanol expands up the tube",
+                        "Ethanol melts at −115 °C, so it measures very low temperatures; expands a lot and uniformly",
+                        "Ethanol boils at 78 °C, so cannot measure high temperatures; must be coloured to be seen"
+                      ],
+                      [
+                        "Digital",
+                        "An electrical property (such as resistance) that changes with temperature",
+                        "Reads directly; quick",
+                        "Needs a battery"
+                      ]
+                    ],
+                    "caption": "Types of thermometer"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b008",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why is the tube of a thermometer so narrow?",
+                    "answer": "The liquid expands only a small amount. In a very narrow tube, even this small change in volume makes the liquid column move a long, easily visible distance, so the thermometer is more sensitive.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b009",
+                    "type": "heading",
+                    "text": "Temperature scales"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_temperature_scales_en",
+                    "caption": "The Celsius, Kelvin and Fahrenheit scales."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b011",
+                    "type": "text",
+                    "text": "**Fixed points** are definite temperatures used to make a scale: the **melting point of pure ice** and the **boiling point of pure water**, both at 1 atmosphere pressure."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b012",
+                    "type": "table",
+                    "headers": [
+                      "Scale",
+                      "Ice melts",
+                      "Water boils",
+                      "Divisions between fixed points"
+                    ],
+                    "rows": [
+                      [
+                        "Celsius (°C)",
+                        "0 °C",
+                        "100 °C",
+                        "100"
+                      ],
+                      [
+                        "Fahrenheit (°F)",
+                        "32 °F",
+                        "212 °F",
+                        "180"
+                      ],
+                      [
+                        "Kelvin (K)",
+                        "273 K (273.15)",
+                        "373 K (373.15)",
+                        "100"
+                      ]
+                    ],
+                    "caption": "Three temperature scales"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b013",
+                    "type": "text",
+                    "text": "**Absolute zero:** Lord Kelvin showed there is a lowest possible temperature, when the particles' kinetic energy becomes zero (in the textbook's simple model). It is **−273 °C** (−273.15 °C), which is **0 K**. Nothing can be colder."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b014",
+                    "type": "text",
+                    "text": "The **kelvin (K)** is the SI (international) unit of temperature. A change of **1 K = a change of 1 °C**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b015",
+                    "type": "formula",
+                    "name": "Celsius and Kelvin",
+                    "expression": "T(K) = θ(°C) + 273",
+                    "symbols": [],
+                    "rearrangements": [
+                      "θ(°C) = T(K) − 273"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b016",
+                    "type": "worked_example",
+                    "title": "Converting temperatures (textbook Example 1)",
+                    "level": "foundation",
+                    "problem": "(a) Convert 50 °C to kelvin. (b) Convert 373 K to °C.",
+                    "given": [
+                      "50 °C; 373 K"
+                    ],
+                    "required": "Temperatures on the other scale",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "50 + 273 = 323 K",
+                        "explanation": "Celsius to kelvin: add 273"
+                      },
+                      {
+                        "step": 2,
+                        "working": "373 − 273 = 100 °C",
+                        "explanation": "Kelvin to Celsius: subtract 273"
+                      }
+                    ],
+                    "final_answer": "(a) 323 K (b) 100 °C. One Celsius division equals one kelvin division.",
+                    "common_mistake": "Writing \"°K\". The kelvin has no degree sign: write 323 K."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b017",
+                    "type": "table",
+                    "headers": [
+                      "°C → K",
+                      "K → °C"
+                    ],
+                    "rows": [
+                      [
+                        "10 °C = 283 K",
+                        "0 K = −273 °C"
+                      ],
+                      [
+                        "27 °C = 300 K",
+                        "100 K = −173 °C"
+                      ],
+                      [
+                        "87 °C = 360 K",
+                        "273 K = 0 °C"
+                      ],
+                      [
+                        "127 °C = 400 K",
+                        "373 K = 100 °C"
+                      ],
+                      [
+                        "100 °C = 373 K",
+                        "400 K = 127 °C"
+                      ]
+                    ],
+                    "caption": "Exercise 9.1 answers"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t01_b018",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "The Celsius scale was introduced by Anders Celsius (1701–1744), Fahrenheit by Gabriel Fahrenheit (1686–1736) and Kelvin by Lord Kelvin (1824–1907). The clinical thermometer was developed by Thomas Clifford Allbutt (1836–1925) (the textbook prints \"Clifford Olbert\")."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c09_t02",
+                "display_order": 2,
+                "title": "Heat",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b001",
+                    "type": "heading",
+                    "text": "What is heat?"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b002",
+                    "type": "text",
+                    "text": "Two identical beakers of water are placed on Bunsen burners; only one burner is lit (Figure 9.8). Only the water over the lit burner gets hotter: something passed from the flame to the water. That something is **heat**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b003",
+                    "type": "definition",
+                    "term": "Heat",
+                    "definition": "The energy transferred from one object to another because of a temperature difference between them.",
+                    "simple_explanation": "Energy that moves from a hotter thing to a colder thing."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b004",
+                    "type": "text",
+                    "text": "Heat is energy, so it is measured in **joules (J)**, the SI unit. The **calorie** is also used."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b005",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "**Heat and temperature are different.** Temperature tells how hot something is (°C or K). Heat is energy that flows (J). A bathtub of warm water holds much more heat energy than a cup of boiling water, even though the cup has a higher temperature."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b006",
+                    "type": "heading",
+                    "text": "Heat flows from hot to cold"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b007",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_heat_flow_en",
+                    "caption": "A hot iron block in cold water."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b008",
+                    "type": "experiment",
+                    "title": "Activity 9.1: Hot iron in cold water",
+                    "aim": "To see which way heat flows.",
+                    "materials": [
+                      "A heated iron block, a vessel of water at room temperature, a thermometer, a stirrer"
+                    ],
+                    "safety": [
+                      "Handle the hot iron with tongs."
+                    ],
+                    "steps": [
+                      "Put the hot iron block into the water.",
+                      "Stir and watch the thermometer."
+                    ],
+                    "observations": "The water temperature rises; the iron cools; after a while both reach the same temperature and the reading stops changing.",
+                    "conclusion": "Heat flows from the hotter body to the colder body until both have the same temperature.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b009",
+                    "type": "text",
+                    "text": "When both are at the same temperature, no more heat flows. This is **thermal equilibrium**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b010",
+                    "type": "bullets",
+                    "items": [
+                      "Heat flows from a higher temperature to a lower temperature (like water flowing downhill).",
+                      "The colder body's temperature rises.",
+                      "The hotter body's temperature falls.",
+                      "Flow stops at thermal equilibrium."
+                    ],
+                    "title": "Heat transfer rules"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b011",
+                    "type": "heading",
+                    "text": "Heat capacity"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_heat_capacity_activity_en",
+                    "caption": "Same heat to water, coconut oil and twice the water."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b013",
+                    "type": "experiment",
+                    "title": "Activity 9.2: Different substances, different temperature rises",
+                    "aim": "To compare the temperature rise of different liquids given the same heat.",
+                    "materials": [
+                      "Three identical beakers, water, coconut oil, three thermometers, three identical heaters (Bunsen burners or candles), a stirrer"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Put a volume V of water in beaker 1, the same volume V of coconut oil in beaker 2, and 2V of water in beaker 3.",
+                      "Record the starting temperatures.",
+                      "Heat all three equally for about 5 minutes, stir, and record the temperatures again."
+                    ],
+                    "observations": "Coconut oil shows the largest rise; water (V) a smaller rise; water (2V) the smallest rise.",
+                    "conclusion": "The same heat gives different temperature rises to different substances and to different masses of the same substance.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b014",
+                    "type": "definition",
+                    "term": "Heat capacity (C)",
+                    "definition": "The amount of heat needed to raise the temperature of an object by one unit (1 K or 1 °C).",
+                    "simple_explanation": "How much heat an object needs to warm up by 1 degree."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b015",
+                    "type": "text",
+                    "text": "Units: **J K⁻¹** or **J °C⁻¹**. It depends on the **substance** and the **mass**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b016",
+                    "type": "definition",
+                    "term": "Specific heat capacity (c)",
+                    "definition": "The amount of heat needed to raise the temperature of a unit mass (1 kg) of a substance by one degree.",
+                    "simple_explanation": "Heat needed to warm 1 kg of a substance by 1 °C."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b017",
+                    "type": "text",
+                    "text": "Units: **J kg⁻¹ K⁻¹** or **J kg⁻¹ °C⁻¹**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b018",
+                    "type": "formula",
+                    "name": "Heat capacity",
+                    "expression": "C = m c",
+                    "symbols": [
+                      {
+                        "symbol": "C = heat capacity (J K⁻¹)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "m = mass (kg)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "c = specific heat capacity (J kg⁻¹ K⁻¹)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_shc_values_en",
+                    "caption": "Specific heat capacities of some substances."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b020",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "c (J kg⁻¹ K⁻¹)",
+                      "Substance",
+                      "c (J kg⁻¹ K⁻¹)"
+                    ],
+                    "rows": [
+                      [
+                        "Water",
+                        "4200",
+                        "Concrete",
+                        "3000 (as printed)"
+                      ],
+                      [
+                        "Ice",
+                        "2100",
+                        "Iron",
+                        "460"
+                      ],
+                      [
+                        "Kerosene",
+                        "2140",
+                        "Asbestos",
+                        "820"
+                      ],
+                      [
+                        "Coconut oil",
+                        "2200",
+                        "Copper",
+                        "400"
+                      ],
+                      [
+                        "Alcohol",
+                        "2500",
+                        "Zinc",
+                        "380"
+                      ],
+                      [
+                        "Rubber",
+                        "1700",
+                        "Mercury",
+                        "140"
+                      ],
+                      [
+                        "Aluminium",
+                        "900",
+                        "Lead",
+                        "130"
+                      ]
+                    ],
+                    "caption": "Specific heat capacities (Table 9.1)"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b021",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "Water has a **very high** specific heat capacity. It warms up slowly and cools down slowly, and it can carry a lot of heat. That is why it is used in car radiators and hot-water bottles, and why the sea warms more slowly than land."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b022",
+                    "type": "heading",
+                    "text": "Calculating heat: Q = mcθ"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b023",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_heat_equation_en",
+                    "caption": "Heat = mass × specific heat capacity × temperature change."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b024",
+                    "type": "text",
+                    "text": "- Heat to warm **1 kg** by **1 °C** = c\n- Heat to warm **m kg** by **1 °C** = m × c\n- Heat to warm **m kg** by **θ °C** = m × c × θ"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b025",
+                    "type": "formula",
+                    "name": "Quantity of heat",
+                    "expression": "Q = m c θ",
+                    "symbols": [
+                      {
+                        "symbol": "Q = heat (J)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "m = mass (kg)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "c = specific heat capacity (J kg⁻¹ K⁻¹)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "θ = temperature change (K or °C; the same number)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ],
+                    "rearrangements": [
+                      "θ = Q ÷ (m c)",
+                      "m = Q ÷ (c θ)",
+                      "c = Q ÷ (m θ)"
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b026",
+                    "type": "worked_example",
+                    "title": "Heating copper",
+                    "level": "foundation",
+                    "problem": "How much heat is needed to raise the temperature of 6 kg of copper by 20 K? (c = 400 J kg⁻¹ K⁻¹)",
+                    "given": [
+                      "m = 6 kg; c = 400 J kg⁻¹ K⁻¹; θ = 20 K"
+                    ],
+                    "required": "Q",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "1 kg by 1 K needs 400 J",
+                        "explanation": "This is c"
+                      },
+                      {
+                        "step": 2,
+                        "working": "6 kg by 1 K needs 6 × 400 = 2400 J",
+                        "explanation": "Multiply by the mass"
+                      },
+                      {
+                        "step": 3,
+                        "working": "6 kg by 20 K needs 2400 × 20 = 48 000 J",
+                        "explanation": "Multiply by the temperature change"
+                      }
+                    ],
+                    "final_answer": "48 000 J",
+                    "common_mistake": "Forgetting to multiply by the temperature change."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b027",
+                    "type": "worked_example",
+                    "title": "Heating water (Example 1)",
+                    "level": "foundation",
+                    "problem": "Find the heat needed to raise 2 kg of water by 10 K.",
+                    "given": [
+                      "m = 2 kg; c = 4200 J kg⁻¹ K⁻¹; θ = 10 K"
+                    ],
+                    "required": "Q",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Q = mcθ = 2 × 4200 × 10",
+                        "explanation": "Substitute"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Q = 84 000 J",
+                        "explanation": "2 × 4200 = 8400; 8400 × 10 = 84 000"
+                      }
+                    ],
+                    "final_answer": "84 000 J (84 kJ)",
+                    "common_mistake": "Using 4.2 instead of 4200."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b028",
+                    "type": "worked_example",
+                    "title": "Mass in grams (Example 2)",
+                    "level": "foundation",
+                    "problem": "An aluminium block of mass 500 g is heated from 30 °C to 50 °C. How much heat is needed? (c = 900 J kg⁻¹ °C⁻¹)",
+                    "given": [
+                      "m = 500 g = 0.5 kg; c = 900; θ = 50 − 30 = 20 °C"
+                    ],
+                    "required": "Q",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "m = 500 ÷ 1000 = 0.5 kg",
+                        "explanation": "Change g to kg"
+                      },
+                      {
+                        "step": 2,
+                        "working": "θ = 50 − 30 = 20 °C",
+                        "explanation": "Temperature change, not the final temperature"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Q = 0.5 × 900 × 20 = 9000 J",
+                        "explanation": "Substitute"
+                      }
+                    ],
+                    "final_answer": "9000 J",
+                    "common_mistake": "Using 500 for the mass, giving an answer 1000 times too big."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b029",
+                    "type": "worked_example",
+                    "title": "Finding the final temperature (Example 3)",
+                    "level": "intermediate",
+                    "problem": "20 000 J of heat is given to 2 kg of copper at 30 °C. What is the final temperature? (c = 400 J kg⁻¹ K⁻¹)",
+                    "given": [
+                      "Q = 20 000 J; m = 2 kg; c = 400; starting temperature 30 °C"
+                    ],
+                    "required": "Final temperature",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "20 000 = 2 × 400 × θ",
+                        "explanation": "Write Q = mcθ"
+                      },
+                      {
+                        "step": 2,
+                        "working": "θ = 20 000 ÷ 800 = 25 °C",
+                        "explanation": "Divide both sides by 2 × 400 = 800"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Final temperature = 30 + 25 = 55 °C",
+                        "explanation": "Add the rise to the starting temperature"
+                      }
+                    ],
+                    "final_answer": "55 °C",
+                    "common_mistake": "Giving 25 °C as the final temperature; 25 °C is only the rise."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b030",
+                    "type": "worked_example",
+                    "title": "Vessel and water together (Example 4)",
+                    "level": "intermediate",
+                    "problem": "A copper vessel holds 1 kg of water at 25 °C. The vessel with the water has a mass of 1.6 kg. How much heat is needed to bring the water to the boil? (c water 4200, c copper 400 J kg⁻¹ K⁻¹)",
+                    "given": [
+                      "Mass of vessel = 1.6 − 1.0 = 0.6 kg; θ = 100 − 25 = 75 °C"
+                    ],
+                    "required": "Total heat",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Vessel: Q = 0.6 × 400 × 75 = 18 000 J",
+                        "explanation": "The vessel heats up too"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Water: Q = 1 × 4200 × 75 = 315 000 J",
+                        "explanation": "Heat for the water"
+                      },
+                      {
+                        "step": 3,
+                        "working": "Total = 18 000 + 315 000 = 333 000 J",
+                        "explanation": "Add both"
+                      }
+                    ],
+                    "final_answer": "333 000 J (333 kJ)",
+                    "common_mistake": "Forgetting that the container also absorbs heat."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t02_b031",
+                    "type": "table",
+                    "headers": [
+                      "Question",
+                      "Working",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(1) 2 kg iron, 25 → 65 °C",
+                        "Q = 2 × 460 × 40",
+                        "36 800 J"
+                      ],
+                      [
+                        "(2) 0.8 kg Al, 14 400 J, from 30 °C",
+                        "θ = 14 400 ÷ (0.8 × 900) = 20 °C",
+                        "50 °C"
+                      ],
+                      [
+                        "(3) 500 g glass + 400 g water, 25 → 100 °C",
+                        "Glass 0.5 × 840 × 75 = 31 500 J; water 0.4 × 4200 × 75 = 126 000 J",
+                        "157 500 J"
+                      ]
+                    ],
+                    "caption": "Exercise 9.2 answers"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c09_t03",
+                "display_order": 3,
+                "title": "Change of state of matter",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b001",
+                    "type": "heading",
+                    "text": "Changes of state"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_changes_of_state_en",
+                    "caption": "Changes of state."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b003",
+                    "type": "text",
+                    "text": "Heating ice turns it into water, then into steam. Cooling reverses this. Changing from one state (solid, liquid, gas) to another is a **change of state**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b004",
+                    "type": "table",
+                    "headers": [
+                      "Change",
+                      "Name",
+                      "Heat"
+                    ],
+                    "rows": [
+                      [
+                        "Solid → liquid",
+                        "Melting (fusion)",
+                        "Absorbed"
+                      ],
+                      [
+                        "Liquid → solid",
+                        "Freezing (solidification)",
+                        "Released"
+                      ],
+                      [
+                        "Liquid → gas",
+                        "Boiling / evaporation (vaporisation)",
+                        "Absorbed"
+                      ],
+                      [
+                        "Gas → liquid",
+                        "Condensation",
+                        "Released"
+                      ]
+                    ],
+                    "caption": "Names of the changes"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b005",
+                    "type": "definition",
+                    "term": "Melting point",
+                    "definition": "The temperature at which a solid changes into a liquid when heated.",
+                    "simple_explanation": "The temperature where a solid melts."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b006",
+                    "type": "definition",
+                    "term": "Freezing point",
+                    "definition": "The temperature at which a liquid changes into a solid when cooled.",
+                    "simple_explanation": "The temperature where a liquid freezes."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b007",
+                    "type": "text",
+                    "text": "For a given substance, **melting point = freezing point** (water: 0 °C). Both depend on pressure, so values are given at **1 atmosphere**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b008",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "Melting point (°C)",
+                      "Substance",
+                      "Melting point (°C)"
+                    ],
+                    "rows": [
+                      [
+                        "Ice",
+                        "0",
+                        "Zinc",
+                        "410 (accepted ≈ 420)"
+                      ],
+                      [
+                        "Paraffin wax",
+                        "54",
+                        "Aluminium",
+                        "660"
+                      ],
+                      [
+                        "Naphthalene",
+                        "80",
+                        "Gold",
+                        "1063"
+                      ],
+                      [
+                        "Sulphur",
+                        "114",
+                        "Iron",
+                        "1535"
+                      ],
+                      [
+                        "Lead",
+                        "330 (accepted ≈ 327)",
+                        "Tungsten",
+                        "printed 5385 (accepted ≈ 3422)"
+                      ]
+                    ],
+                    "caption": "Melting points at 1 atm (Table 9.2)"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b009",
+                    "type": "definition",
+                    "term": "Boiling point",
+                    "definition": "The temperature at which a liquid boils, changing to vapour with bubbles forming inside the liquid.",
+                    "simple_explanation": "The temperature where a liquid bubbles and turns to gas."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b010",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "Water",
+                      "Ethanol",
+                      "Mercury",
+                      "Zinc",
+                      "Copper",
+                      "Iron",
+                      "Oxygen"
+                    ],
+                    "rows": [
+                      [
+                        "Boiling point (°C)",
+                        "100",
+                        "78",
+                        "357",
+                        "907",
+                        "2310",
+                        "2750",
+                        "−183"
+                      ]
+                    ],
+                    "caption": "Boiling points at 1 atm (Table 9.3)"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b011",
+                    "type": "heading",
+                    "text": "Latent heat"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_heating_curve_en",
+                    "caption": "Heating curve of water: flat parts are changes of state."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b013",
+                    "type": "text",
+                    "text": "When ice below 0 °C is heated steadily:\n1. Its temperature rises to 0 °C.\n2. At 0 °C it **melts**, and the temperature **stays at 0 °C** until all the ice has melted. The heat is used to break the bonds (overcome the attraction) between molecules.\n3. Then the water's temperature rises to 100 °C.\n4. At 100 °C it **boils**, and the temperature **stays at 100 °C** until all the water is steam.\n5. Then the steam gets hotter."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b014",
+                    "type": "definition",
+                    "term": "Latent heat",
+                    "definition": "The heat absorbed or released by a substance during a change of state, without any change in its temperature.",
+                    "simple_explanation": "\"Hidden\" heat used to change state, not to raise temperature."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b015",
+                    "type": "table",
+                    "headers": [
+                      "Name",
+                      "Change",
+                      "Heat"
+                    ],
+                    "rows": [
+                      [
+                        "Latent heat of fusion",
+                        "Solid → liquid at the melting point",
+                        "Absorbed (the same amount is released on freezing)"
+                      ],
+                      [
+                        "Latent heat of vaporisation",
+                        "Liquid → gas at the boiling point",
+                        "Absorbed (the same amount is released on condensing)"
+                      ]
+                    ],
+                    "caption": "Two kinds of latent heat"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b016",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_latent_heat_values_en",
+                    "caption": "Specific latent heats of water."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b017",
+                    "type": "table",
+                    "headers": [
+                      "Quantity",
+                      "Meaning",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "Specific latent heat of fusion of ice",
+                        "Heat to change 1 kg of ice at 0 °C into water at 0 °C",
+                        "3.36 × 10⁵ J kg⁻¹ (336 000 J)"
+                      ],
+                      [
+                        "Specific latent heat of vaporisation of water",
+                        "Heat to change 1 kg of water at 100 °C into steam at 100 °C",
+                        "2.26 × 10⁶ J kg⁻¹ (2 260 000 J)"
+                      ]
+                    ],
+                    "caption": "Specific latent heats of water"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b018",
+                    "type": "formula",
+                    "name": "Latent heat",
+                    "expression": "Q = m L",
+                    "symbols": [
+                      {
+                        "symbol": "Q = heat (J)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "m = mass changing state (kg)",
+                        "meaning": "",
+                        "unit": ""
+                      },
+                      {
+                        "symbol": "L = specific latent heat (J kg⁻¹)",
+                        "meaning": "",
+                        "unit": ""
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b019",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "The formula Q = mL is not printed in the textbook, but it follows directly from the definition (L = heat per kilogram). Use **Q = mcθ** when the **temperature changes**, and **Q = mL** when the **state changes** at constant temperature."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b020",
+                    "type": "worked_example",
+                    "title": "Melting ice",
+                    "level": "foundation",
+                    "problem": "How much heat is needed to melt 2 kg of ice at 0 °C into water at 0 °C?",
+                    "given": [
+                      "m = 2 kg; L = 3.36 × 10⁵ J kg⁻¹"
+                    ],
+                    "required": "Q",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Q = m × L",
+                        "explanation": "The temperature does not change, so use latent heat"
+                      },
+                      {
+                        "step": 2,
+                        "working": "Q = 2 × 336 000 = 672 000 J",
+                        "explanation": "Multiply"
+                      }
+                    ],
+                    "final_answer": "672 000 J (6.72 × 10⁵ J)",
+                    "common_mistake": "Using Q = mcθ; θ is zero during melting, so it would give 0."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b021",
+                    "type": "heading",
+                    "text": "Evaporation and boiling"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b022",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_evaporation_boiling_en",
+                    "caption": "Evaporation and boiling compared."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b023",
+                    "type": "text",
+                    "text": "Changing liquid to gas is **vaporisation**. It happens in two ways."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b024",
+                    "type": "table",
+                    "headers": [
+                      "Evaporation",
+                      "Boiling"
+                    ],
+                    "rows": [
+                      [
+                        "At any temperature below the boiling point",
+                        "Only at the boiling point"
+                      ],
+                      [
+                        "Only at the surface",
+                        "Throughout the liquid (bubbles form inside)"
+                      ],
+                      [
+                        "Slow",
+                        "Fast"
+                      ],
+                      [
+                        "Absorbs latent heat, so cools the liquid and surroundings",
+                        "Absorbs latent heat; temperature stays constant"
+                      ]
+                    ],
+                    "caption": "Evaporation and boiling"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b025",
+                    "type": "text",
+                    "text": "Evaporation helps to dry clothes. **Sweat** evaporating from the skin takes a large amount of latent heat from the body, which cools us."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t03_b026",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Why do clothes dry faster on a warm, sunny day than on a rainy day?",
+                    "answer": "Higher temperature gives the water molecules more energy, so they evaporate faster; on rainy days the air is already full of water vapour, so evaporation is slow.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c09_t04",
+                "display_order": 4,
+                "title": "Thermal expansion",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b001",
+                    "type": "heading",
+                    "text": "What is thermal expansion?"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b002",
+                    "type": "text",
+                    "text": "Two glasses stuck one inside the other can be separated by pouring **cold water into the inner one** (it contracts) and standing the **outer one in warm water** (it expands)."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b003",
+                    "type": "definition",
+                    "term": "Thermal expansion",
+                    "definition": "The increase in length, area or volume of a substance when its temperature increases.",
+                    "simple_explanation": "Things get bigger when heated."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b004",
+                    "type": "text",
+                    "text": "The decrease in size when cooled is **contraction**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b005",
+                    "type": "heading",
+                    "text": "Expansion of solids"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_ball_ring_en",
+                    "caption": "The ball and ring experiment."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b007",
+                    "type": "experiment",
+                    "title": "Activity 9.3: Ball and ring",
+                    "aim": "To show that solids expand when heated.",
+                    "materials": [
+                      "A metal ball on a holder, a ring through which the cold ball just passes, a Bunsen burner"
+                    ],
+                    "safety": [
+                      "The heated ball is very hot: do not touch; use the holder."
+                    ],
+                    "steps": [
+                      "Pass the cold ball through the ring.",
+                      "Heat the ball strongly and try again.",
+                      "Let the ball cool and try again."
+                    ],
+                    "observations": "The cold ball passes through; the hot ball does not; after cooling it passes through again.",
+                    "conclusion": "Solids expand when heated and contract when cooled.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b008",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_expansion_uses_en",
+                    "caption": "Uses and problems of expansion."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b009",
+                    "type": "table",
+                    "headers": [
+                      "Situation",
+                      "What is done",
+                      "Why"
+                    ],
+                    "rows": [
+                      [
+                        "Iron rim on a wooden cart wheel",
+                        "Rim made slightly small, heated to expand, fitted, then cooled",
+                        "It contracts and grips the wheel tightly"
+                      ],
+                      [
+                        "Railway lines",
+                        "Small gaps left between rails",
+                        "Rails can expand on hot days without bending"
+                      ],
+                      [
+                        "Telephone and power cables",
+                        "Hung loosely (sagging) between posts",
+                        "They can contract on cold nights without snapping"
+                      ],
+                      [
+                        "Tight metal lid on a glass bottle",
+                        "Pour hot water over the lid",
+                        "Metal expands more than glass, so the lid loosens"
+                      ],
+                      [
+                        "Iron, rice cooker",
+                        "Bimetallic strip",
+                        "Controls temperature automatically"
+                      ]
+                    ],
+                    "caption": "Effects and uses of expansion of solids"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b010",
+                    "type": "heading",
+                    "text": "The bimetallic strip"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b011",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_bimetallic_strip_en",
+                    "caption": "A bimetallic strip bends when heated."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b012",
+                    "type": "text",
+                    "text": "- Two strips of **different metals** (for example brass and iron) are riveted together.\n- When heated, one metal expands **more** than the other, so the strip **bends**, curving towards the metal that expands less.\n- In an electric iron the strip is part of the circuit: when it gets hot, it bends away from the contact and **switches the heater off**; when it cools, it straightens and switches it on again. This keeps the temperature steady."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b013",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Assignment 9.1: Find other uses of the expansion of solids.",
+                    "answer": "Examples: fire alarms and thermostats (bimetallic strips); expansion joints in bridges and concrete roads; gaps in concrete floors; shrink-fitting metal parts in machines; dial thermometers with a coiled bimetallic strip.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b014",
+                    "type": "heading",
+                    "text": "Expansion of liquids"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b015",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_liquid_expansion_en",
+                    "caption": "Liquid level first falls, then rises."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b016",
+                    "type": "experiment",
+                    "title": "Activity 9.4: Expansion of a liquid",
+                    "aim": "To show that liquids expand when heated.",
+                    "materials": [
+                      "A test tube full of coloured water, a stopper with a glass tube, a beaker of warm water"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fit the stopper so the water rises into the glass tube; mark the level A.",
+                      "Stand the test tube in warm water and watch."
+                    ],
+                    "observations": "The level first drops a little (to B), then rises well above A (to C).",
+                    "conclusion": "The glass heats and expands first, so the level drops; then the liquid heats and expands more than the glass, so the level rises.",
+                    "explanation": "Liquids expand more than solids for the same temperature rise.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b017",
+                    "type": "text",
+                    "text": "Liquid thermometers use the expansion of mercury or alcohol."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b018",
+                    "type": "heading",
+                    "text": "Expansion of gases"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_gas_expansion_en",
+                    "caption": "A balloon on a bottle shows gas expansion."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b020",
+                    "type": "experiment",
+                    "title": "Activity 9.5: Expansion of air",
+                    "aim": "To show that gases expand when heated.",
+                    "materials": [
+                      "An empty plastic bottle, a balloon, a vessel of ice water, a vessel of warm water"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Stand the open bottle in ice water for a while to cool the air inside.",
+                      "Fit a balloon over the mouth.",
+                      "Stand the bottle in warm water."
+                    ],
+                    "observations": "The balloon inflates slightly. When the bottle is taken out and cools, the balloon shrinks.",
+                    "conclusion": "Air expands when heated and contracts when cooled.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t04_b021",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "For the same temperature rise, **gases expand most, liquids less, solids least**."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c09_t05",
+                "display_order": 5,
+                "title": "Heat transfer",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b001",
+                    "type": "heading",
+                    "text": "Three ways heat travels"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b002",
+                    "type": "text",
+                    "text": "A spoon in hot tea gets warm at its far end; your hand above a fire feels warm. Heat moves from places of **higher temperature to lower temperature**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b003",
+                    "type": "text",
+                    "text": "Thermal energy is the kinetic energy of the random motion of particles. Heat transfer spreads this energy from fast-moving particles (hot) to slower ones (cold). There are three methods: **conduction, convection and radiation**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b004",
+                    "type": "heading",
+                    "text": "Conduction"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b005",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_conduction_en",
+                    "caption": "Conduction along a metal rod."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b006",
+                    "type": "definition",
+                    "term": "Conduction",
+                    "definition": "The transfer of heat through a substance by collisions between its particles, passing energy from one particle to the next, without the substance itself moving.",
+                    "simple_explanation": "Heat passed along from particle to particle."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b007",
+                    "type": "text",
+                    "text": "- It is the main way heat travels through **solids**.\n- When one end of a rod is heated, the atoms there vibrate more strongly and bump into their neighbours, passing the energy along.\n- **Metals** also have **free electrons**, which move quickly and carry energy fast, so metals are **good conductors**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b008",
+                    "type": "table",
+                    "headers": [
+                      "Good conductors",
+                      "Poor conductors (insulators)"
+                    ],
+                    "rows": [
+                      [
+                        "Silver, copper, aluminium, iron, mercury",
+                        "Wood, plastic, asbestos, clay, wool, air, water"
+                      ]
+                    ],
+                    "caption": "Conductors and insulators"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b009",
+                    "type": "text",
+                    "text": "Liquids and gases are poor conductors because their particles are far apart. Water is a very poor conductor of heat."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b010",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "A bird fluffs up its feathers to trap air, a poor conductor, so it stays warm. Seals keep warm in icy water because of a thick layer of fat (blubber), which conducts heat poorly. Pot handles are made of wood or plastic for the same reason."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b011",
+                    "type": "heading",
+                    "text": "Convection"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b012",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_convection_en",
+                    "caption": "Convection current shown with a potassium permanganate crystal."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b013",
+                    "type": "text",
+                    "text": "- Put a crystal of potassium permanganate at the bottom of a beaker of water and heat just under it.\n- The purple colour rises above the flame, spreads across the top and sinks at the far side.\n- Heated water **expands**, becomes **less dense** and **rises**; cooler, denser water **sinks** to take its place. This circulation is a **convection current**."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b014",
+                    "type": "definition",
+                    "term": "Convection",
+                    "definition": "The transfer of heat in liquids and gases by the movement of the heated fluid itself: warm, less dense fluid rises and cool, denser fluid sinks.",
+                    "simple_explanation": "Hot liquid or gas rises and carries the heat with it."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b015",
+                    "type": "text",
+                    "text": "Leaves above a fire move because hot air rises."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b016",
+                    "type": "table",
+                    "headers": [
+                      "Heater position",
+                      "What happens"
+                    ],
+                    "rows": [
+                      [
+                        "Only at the top of the water",
+                        "Top water gets hot; bottom stays cool, because convection currents do not flow downward"
+                      ],
+                      [
+                        "At the bottom of the water",
+                        "All the water heats evenly, because hot water rises and cold water sinks continuously"
+                      ]
+                    ],
+                    "caption": "Immersion heater (Figure 9.30)"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b017",
+                    "type": "heading",
+                    "text": "Sea breeze and land breeze"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b018",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_sea_land_breeze_en",
+                    "caption": "Sea breeze (day) and land breeze (night)."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b019",
+                    "type": "table",
+                    "headers": [
+                      "",
+                      "Sea breeze (day)",
+                      "Land breeze (night)"
+                    ],
+                    "rows": [
+                      [
+                        "Which heats/cools faster?",
+                        "Land heats faster than sea (lower specific heat capacity)",
+                        "Land cools faster than sea"
+                      ],
+                      [
+                        "Warmer surface",
+                        "Land",
+                        "Sea"
+                      ],
+                      [
+                        "Air rises over",
+                        "Land (low pressure there)",
+                        "Sea (low pressure there)"
+                      ],
+                      [
+                        "Wind blows",
+                        "From sea to land",
+                        "From land to sea"
+                      ]
+                    ],
+                    "caption": "Sea and land breezes"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b020",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why does blowing on a cup of hot tea cool it faster?",
+                    "answer": "Blowing removes the warm, moist air above the tea and replaces it with cooler, drier air. This speeds up evaporation (which takes latent heat from the tea) and carries heat away by convection.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b021",
+                    "type": "heading",
+                    "text": "Radiation"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b022",
+                    "type": "text",
+                    "text": "You feel the heat of a fire from the side, where hot air is not rising, and the Sun's heat reaches us through about 150 million km of empty space. This is neither conduction nor convection."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b023",
+                    "type": "definition",
+                    "term": "Thermal radiation",
+                    "definition": "The transfer of heat as electromagnetic waves from a warm body, without needing a material medium.",
+                    "simple_explanation": "Heat that travels as invisible rays, even through a vacuum."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b024",
+                    "type": "table",
+                    "headers": [
+                      "Method",
+                      "Needs a medium?",
+                      "Main in",
+                      "How"
+                    ],
+                    "rows": [
+                      [
+                        "Conduction",
+                        "Yes",
+                        "Solids",
+                        "Particle collisions; free electrons in metals"
+                      ],
+                      [
+                        "Convection",
+                        "Yes",
+                        "Liquids and gases",
+                        "The heated fluid moves"
+                      ],
+                      [
+                        "Radiation",
+                        "No",
+                        "Any, including a vacuum",
+                        "Electromagnetic waves"
+                      ]
+                    ],
+                    "caption": "Comparing the three methods"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b025",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_radiation_surfaces_en",
+                    "caption": "How different surfaces absorb and reflect radiation."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b026",
+                    "type": "bullets",
+                    "items": [
+                      "**Dark (black) and rough** surfaces **absorb** most radiation and reflect little.",
+                      "**Shiny (polished) and white** surfaces **reflect** most radiation and absorb little."
+                    ],
+                    "title": "Absorbing and reflecting radiation"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b027",
+                    "type": "experiment",
+                    "title": "Assignment 9.6: Which surface absorbs radiation best?",
+                    "aim": "To compare the absorption of radiation by dark, white and shiny surfaces.",
+                    "materials": [
+                      "Three identical tins (one painted dull black, one painted white, one shiny), equal volumes of water, three thermometers, sunlight or a lamp"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Fill each tin with the same volume of water at the same temperature.",
+                      "Place them the same distance from the heat source.",
+                      "Record the temperature every 5 minutes for 30 minutes."
+                    ],
+                    "observations": "The black tin's temperature rises fastest; the shiny tin's rises slowest.",
+                    "conclusion": "Dull black surfaces are the best absorbers; shiny surfaces are the poorest (best reflectors).",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Keep everything else the same (fair test): same water mass, same distance, same starting temperature."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b028",
+                    "type": "table",
+                    "headers": [
+                      "Example",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "Cricketers wear white in the sun",
+                        "White reflects radiation, so they stay cooler"
+                      ],
+                      [
+                        "Dark clothes in cold climates",
+                        "Dark colours absorb more radiation"
+                      ],
+                      [
+                        "Black-bottomed cooking pots",
+                        "Absorb radiation well, so heat faster"
+                      ],
+                      [
+                        "Silvered inner walls of a vacuum flask",
+                        "Reflect radiation back, so heat is not lost or gained"
+                      ]
+                    ],
+                    "caption": "Radiation in daily life"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b029",
+                    "type": "heading",
+                    "text": "The vacuum (thermos) flask"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b030",
+                    "type": "image",
+                    "image_ref": "img_g11_c09_vacuum_flask_en",
+                    "caption": "Parts of a vacuum flask."
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b031",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Stops"
+                    ],
+                    "rows": [
+                      [
+                        "Vacuum between the double walls",
+                        "Conduction and convection (no particles)"
+                      ],
+                      [
+                        "Silvered walls",
+                        "Radiation (reflected back)"
+                      ],
+                      [
+                        "Insulating stopper (lid)",
+                        "Convection and evaporation from the top; conduction"
+                      ],
+                      [
+                        "Insulating supports and outer case",
+                        "Conduction to the outside"
+                      ]
+                    ],
+                    "caption": "How a vacuum flask reduces heat transfer"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b032",
+                    "type": "heading",
+                    "text": "Answers to Exercise 9.3"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b033",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Kelvin (K); joule (J)"
+                      ],
+                      [
+                        "(ii)",
+                        "−273 °C (−273.15 °C)"
+                      ],
+                      [
+                        "(iii)",
+                        "Temperature; state"
+                      ],
+                      [
+                        "(iv)",
+                        "Radiation"
+                      ],
+                      [
+                        "(v)",
+                        "Quickly; slowly"
+                      ]
+                    ],
+                    "caption": "Question 1"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b034",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer (read from the graph)"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "About 50 °C"
+                      ],
+                      [
+                        "(ii)",
+                        "About 5 minutes (from about 75 °C to 45 °C)"
+                      ],
+                      [
+                        "(iii)",
+                        "About 5 °C (cup A about 29 °C, cup B about 24 °C)"
+                      ],
+                      [
+                        "(iv)",
+                        "Cup A"
+                      ],
+                      [
+                        "(v)",
+                        "Cup A cools more slowly, so less heat passes through its walls: it is the poorer conductor"
+                      ],
+                      [
+                        "(vi)",
+                        "Room temperature (about 20 °C)"
+                      ]
+                    ],
+                    "caption": "Question 2: cooling curves"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b035",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "To keep hot things hot and cold things cold"
+                      ],
+                      [
+                        "(ii)",
+                        "Vacuum (stops conduction and convection); silvered walls (reflect radiation); insulating stopper (stops convection and evaporation); insulating supports"
+                      ],
+                      [
+                        "(iii)",
+                        "500 ml = 0.5 kg; Q = 0.5 × 4200 × (100 − 25) = 157 500 J"
+                      ],
+                      [
+                        "(iv)",
+                        "The hot inner glass wall would contract suddenly and unevenly and could crack"
+                      ]
+                    ],
+                    "caption": "Question 3: vacuum flask"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b036",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Q = 0.010 × 4200 × 75 = 3150 J"
+                      ],
+                      [
+                        "(ii)",
+                        "Steam at 100 °C first gives out its large latent heat of vaporisation (2.26 × 10⁶ J kg⁻¹) when it condenses on the skin, and then gives out the same heat as boiling water while cooling. So it gives far more heat to the skin."
+                      ]
+                    ],
+                    "caption": "Question 4"
+                  },
+                  {
+                    "block_id": "sci_g11_c09_f_t05_b037",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "25 °C"
+                      ],
+                      [
+                        "(ii)",
+                        "55 °C"
+                      ],
+                      [
+                        "(iii)",
+                        "After 2 minutes"
+                      ],
+                      [
+                        "(iv)",
+                        "The heat supplied is used as latent heat of fusion to melt the paraffin (break the bonds), so the temperature does not rise"
+                      ],
+                      [
+                        "(v)",
+                        "Sketch: temperature falls from 70 °C to 55 °C, stays flat at 55 °C while the paraffin solidifies (releasing latent heat), then falls gradually to room temperature (25 °C)"
+                      ]
+                    ],
+                    "caption": "Question 5: paraffin heating graph"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Temperature measures the mean kinetic energy of particles. SI unit kelvin; T(K) = θ(°C) + 273; absolute zero is 0 K = −273 °C.",
+                "Heat is energy transferred because of a temperature difference; unit joule. It flows from hot to cold until thermal equilibrium.",
+                "Heat capacity C = mc (J K⁻¹); specific heat capacity c (J kg⁻¹ K⁻¹). Heat Q = mcθ. Water has a high c (4200).",
+                "During a change of state the temperature is constant; the heat is latent heat (fusion of ice 3.36 × 10⁵ J kg⁻¹; vaporisation of water 2.26 × 10⁶ J kg⁻¹).",
+                "Evaporation: any temperature, surface only, cools. Boiling: at the boiling point, throughout the liquid.",
+                "Solids, liquids and gases expand when heated (gases most). Uses: rims, rail gaps, sagging wires, bimetallic strips.",
+                "Conduction (solids, particle collisions, free electrons), convection (fluids, density currents, sea/land breezes), radiation (electromagnetic waves, no medium; black absorbs, shiny reflects)."
+              ],
+              "key_formulae": [
+                "T(K) = θ(°C) + 273",
+                "Q = m c θ",
+                "C = m c",
+                "Q = m L"
+              ],
+              "essential_exam_points": [
+                "Always change grams to kilograms and use the temperature CHANGE in Q = mcθ.",
+                "In graph questions, flat parts mean a change of state at constant temperature."
+              ],
+              "learning_checklist": [
+                "Can I explain why steam burns are worse than boiling water burns?",
+                "Can I explain the sea breeze using specific heat capacity and convection?"
               ]
             }
           }
