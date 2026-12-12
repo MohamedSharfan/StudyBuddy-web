@@ -1,0 +1,518 @@
+@intro
+learn: Explain environmental equilibrium and the hierarchy of ecological organisation
+learn: Analyse population change, sigmoid and J-shaped growth curves and carrying capacity
+learn: Interpret food chains, food webs, trophic levels and number, biomass and energy pyramids; apply the 10% energy-transfer rule
+learn: Explain the carbon and nitrogen cycles, naming the organisms and processes involved
+learn: Relate pollutants to their sources and to environmental effects: acid rain, global warming, ozone depletion, smog, biomagnification, eutrophication
+learn: Link lifestyle change to non-communicable disease, with chronic kidney disease (CKD) in Sri Lanka as a case study
+learn: Evaluate strategies for sustainable development: sustainable agriculture, traditional knowledge, footprints, food miles, 4R waste management, energy management and environmental law
+why: Environmental questions combine biology, chemistry and physics and affect daily life in Sri Lanka: CKD, dengue, human–elephant conflict, energy shortages and plastic pollution all link back to ecological balance.
+after: You should be able to explain ecological processes quantitatively where possible, trace each pollutant from source to effect, and justify sustainable choices with evidence.
+
+@before
+::h Prerequisites
+
+::bullets
+- Photosynthesis and respiration equations; producers and consumers (earlier grades).
+- Acids and pH (Chapter 7); hydrocarbons and polymers (Chapter 14).
+- Kidney structure and function, and blood glucose regulation (Chapter 6).
+
+@topic 1 Organizational levels and interactions of biosphere
+::h Environmental equilibrium
+
+The environment comprises the **abiotic** component (soil, water, air) and the **biotic** component (plants, animals, microorganisms), together with environmental conditions (temperature, rainfall, humidity, light). Their balanced relationship is **environmental equilibrium**. Natural systems tolerate and recover from small disturbances (resilience), but large or continuous human pressures can push them past recovery.
+
+::h Hierarchy of organisation
+
+::img img_g11_c15_organization_levels_en | Individual → population → community → ecosystem → biosphere.
+
+::table Levels of organisation
+Level | Definition | Sri Lankan example
+Individual | A single organism of a species | One elephant
+Population | Individuals of one species in a defined area at a defined time | 5,879 elephants in Yala (2011)
+Community | All interacting populations in an area | Mangrove plant community, Negombo lagoon
+Ecosystem | Community + abiotic environment, interacting | A pond, a decaying log, a forest, a rocky beach
+Biosphere | All parts of the Earth (lithosphere, hydrosphere, atmosphere) inhabited by life | The Earth's living layer
+
+::def Species
+A group of similar organisms that can interbreed naturally to produce fertile offspring.
+simple: Organisms of the same kind that can breed together.
+
+::img img_g11_c15_pond_ecosystem_en | Biotic–abiotic interactions in a pond.
+
+::h Population dynamics
+
+::def Population density
+The number of individuals of a species per unit area of habitat.
+simple: How many per square kilometre (or square metre).
+
+::img img_g11_c15_population_factors_en | Births and immigration add; deaths and emigration subtract.
+
+::formula Population change
+expr: ΔN = (B + I) − (D + E)
+sym: B = births, D = deaths, I = immigration, E = emigration
+rearr: Growth when B + I > D + E; stable when equal
+
+::example Population change and density | intermediate
+problem: A deer population of 400 in a 20 km² reserve has 60 births, 25 deaths, 10 immigrants and 5 emigrants in a year. Find the new population and the change in density.
+given: N₀ = 400; B = 60, D = 25, I = 10, E = 5; area 20 km²
+find: N₁ and densities
+step: ΔN = (60 + 10) − (25 + 5) = 70 − 30 = 40 || Gains minus losses
+step: N₁ = 400 + 40 = 440 ||
+step: Density: 400 ÷ 20 = 20 km⁻² → 440 ÷ 20 = 22 km⁻² ||
+answer: 440 deer; density rises from 20 to 22 per km² (10% growth).
+mistake: Forgetting migration terms.
+
+::img img_g11_c15_growth_curve_en | Sigmoid (S-shaped) growth curve.
+
+::table Phases of the sigmoid curve
+Phase | Growth rate | Explanation
+1 Lag | Slow | Few, scattered breeders; adjusting to the habitat
+2 Exponential (log) | Maximum | Abundant resources; B ≫ D
+3 Deceleration | Falling | Environmental resistance: competition, food shortage, disease, predation, parasitism
+4 Stationary | ≈ 0 | B ≈ D; dynamic equilibrium at the carrying capacity (K)
+
+::img img_g11_c15_human_growth_en | J-shaped human growth.
+
+Human population: 1 billion took ~300 000 years; the next billion 130 years; reaching 4 billion took only 15 more years. The J-shape reflects falling death rates (medicine, sanitation), technology and increased food production, so the human population has so far escaped the normal limiting factors.
+
+::callout think_about_it
+q: Assignment 15.2: The world population in 2013 was about 7.1 billion. Estimate when it would double.
+a: At ~1.1% per year, doubling time ≈ 70 ÷ 1.1 ≈ 64 years, i.e. around 2075–2080. But the global growth rate is falling, and UN projections suggest a peak near 10–10.5 billion later this century, so a full doubling may not occur. Any graph-based prediction assumes current trends continue.
+
+@topic 2 Mechanisms involved in maintaining the equilibrium of ecosystems
+::h Food chains, webs and trophic levels
+
+::img img_g11_c15_food_chain_en | Food chain with trophic levels.
+
+::img img_g11_c15_food_web_en | Food web (Figure 15.7).
+
+::table Nutritional groups
+Group | Nutrition | Examples
+Photo-autotrophs | Light energy; inorganic → organic | Green plants, algae
+Chemo-autotrophs | Chemical energy from inorganic reactions | Nitrifying bacteria
+Primary consumers | Herbivores | Grasshopper, rabbit, rat
+Secondary consumers | Carnivores/omnivores eating herbivores | Toad, hornbill
+Tertiary/quaternary consumers | Carnivores | Cobra, python, hawk
+Decomposers | Saprophytic breakdown of dead matter and wastes | Bacteria, fungi
+
+Food webs give ecosystems **stability**: an organism with several food sources survives the loss of one, and predators switching between prey prevent any one prey population from exploding. (The textbook also says food webs help avoid "bioaccumulation"; the clearer point is stability.)
+
+::exp Assignment 15.4: Observing feeding relationships
+aim: To record feeding relationships in the local environment.
+need: Field notebook
+step: Observe organisms feeding (birds, insects, lizards, spiders) over several days.
+step: Record who eats what and classify each organism by mode of nutrition and trophic level.
+obs: Many organisms feed at more than one trophic level (e.g. omnivores).
+concl: Real feeding relationships form webs, not single chains.
+
+::h Ecological pyramids
+
+::img img_g11_c15_number_pyramids_en | Upright (grassland) and inverted (coconut tree) pyramids of numbers.
+
+::table Comparing pyramids
+Pyramid | Quantity | Unit | Can it be inverted? | Why
+Numbers | Individuals per level | m⁻² | Yes | Size of individuals differs: one coconut tree supports many beetles; parasites outnumber hosts
+Biomass | Dry mass per level | g m⁻² (standing crop; textbook writes g m⁻² yr⁻¹) | Occasionally (aquatic) | Phytoplankton reproduce quickly, so a small standing crop can feed a larger zooplankton biomass
+Energy | Energy flow per level | kJ m⁻² yr⁻¹ | Never | Energy is lost at every transfer (second law of thermodynamics)
+
+::img img_g11_c15_energy_pyramid_en | Energy pyramid: 10 000 J → 1000 J → 100 J → 10 J.
+
+::img img_g11_c15_energy_dissipation_en | Energy budget of a cow.
+
+Of the energy in a cow's food, about 60% is used in respiration (lost as heat), 30% is lost in faeces and excretion, and only about 10% is built into body tissue. Hence the **~10% rule**, and food chains rarely exceed four or five links.
+
+::example Efficiency of short and long food chains | exam
+problem: Plants fix 100 000 kJ. Compare the energy reaching an elephant (plant → elephant) with that reaching a hawk in plant → grasshopper → toad → snake → hawk.
+given: ~10% transfer per link
+find: Energy at the top of each chain
+step: Elephant: 1 link → 100 000 × 0.1 = 10 000 kJ ||
+step: Hawk: 4 links → 100 000 × 0.1⁴ = 10 kJ || 0.1 × 0.1 × 0.1 × 0.1 = 0.0001
+step: Ratio 10 000 ÷ 10 = 1000 ||
+answer: 10 000 kJ vs 10 kJ: the short chain delivers 1000 times more energy to its top consumer.
+mistake: Multiplying by 0.1 once for the whole chain.
+
+::callout science_around_you
+The same reasoning shows why a field of rice feeds far more people directly than if the rice were first fed to animals that people then eat.
+
+::h Biogeochemical cycles
+
+::def Biogeochemical cycle
+The cyclic circulation of essential elements between living organisms and the atmosphere, hydrosphere and lithosphere.
+simple: The recycling of elements through living and non-living parts of the Earth.
+
+::img img_g11_c15_carbon_cycle_en | Carbon cycle.
+
+::table Carbon cycle: processes and their direction
+Removes CO₂ from the atmosphere | Returns CO₂ to the atmosphere
+Photosynthesis | Respiration (all organisms, including decomposers)
+Dissolving in oceans; formation of carbonate rocks (sedimentation) | Combustion of fossil fuels and biomass
+Fossilisation locks carbon away (when decomposition is prevented, over millions of years) | Decomposition of dead matter by microorganisms
+
+Human activity (burning fossil fuels, deforestation) adds CO₂ faster than photosynthesis and oceans remove it, so atmospheric CO₂ rises.
+
+::img img_g11_c15_nitrogen_cycle_en | Nitrogen cycle.
+
+::table Nitrogen cycle
+Process | Conversion | Agents
+Biological fixation | N₂ → NH₄⁺ | Azotobacter (free-living); Rhizobium (legume root nodules)
+Atmospheric fixation | N₂ + O₂ → NO, NO₂ | Lightning
+Industrial fixation | N₂ → fertilisers | Fertiliser manufacture
+Nitrification | NH₄⁺ → NO₂⁻ → NO₃⁻ | Nitrosomonas; Nitrobacter (chemo-autotrophs)
+Assimilation | NO₃⁻ → plant protein → animal protein | Plants, food chains
+Ammonification | Organic N in dead matter and wastes → NH₄⁺ | Decomposers
+Denitrification | NO₃⁻ → N₂ | Pseudomonas, Thiobacillus
+
+::callout exam_tip
+Legumes (beans, peas, gliricidia) enrich soil with nitrogen because of Rhizobium; this is why legumes are used in crop rotation and as green manure.
+
+@topic 3 Different environmental pollutants and their effects
+::h Pollution and pollutant categories
+
+::def Environmental pollution
+The release of substances into the environment that have deleterious effects on it.
+simple: Harmful substances added to soil, water or air.
+
+::exp Activity 15.1: Surveying school waste
+aim: To identify and classify the waste in the school.
+need: Notebook; gloves
+safety: Avoid touching sharp objects, chemical containers or e-waste.
+step: Survey the school premises and list waste materials.
+step: Classify them (I) as decomposing or non-decomposing and (II) as food, polythene/plastic, metal, paper/cardboard, glass/porcelain, electronic.
+step: Use the relative amounts to decide which types of bin are needed most.
+obs: Polythene, plastic, paper and food waste usually dominate.
+concl: Source separation allows composting of organic waste and recycling of the rest.
+
+::table Pollutants, sources and effects
+Pollutant | Main sources | Main effects
+Agrochemicals (fertilisers, pesticides) | Over-application in farming | Eutrophication, poisoning, biomagnification, suspected link to CKD
+Hydrocarbons | Methane from marshes and garbage; fuel use; oils and grease | Greenhouse effect (CH₄); smog (unburnt HCs)
+Greenhouse gases (CO₂, CH₄, CFCs, N₂O, H₂O) | Fossil fuels, deforestation, decay, refrigerants | Global warming
+Heavy metals (Hg, As, Cr, Cd, Pb, Cu, Mn, Zn) | Industry, mining, electroplating, pigments, agrochemicals (As), leaded petrol (Pb), coal, thermometers, CFL bulbs (Hg) | Toxicity, biomagnification, kidney and nerve damage
+Particulate matter (soot, ash, dust, asbestos, droplets) | Combustion, construction, industry | Respiratory disease
+SO₂ | Coal and petroleum combustion, burning vulcanised rubber, bacteria, volcanoes | Acid rain, respiratory irritation
+NOₓ | Lightning; high-temperature combustion in engines | Acid rain, photochemical smog, ozone destruction (NO)
+CFCs | Old refrigerants, aerosols | Ozone depletion; greenhouse effect
+E-waste | Discarded electronics | Pb, Hg, Cd, Be, As and PVC released into soil and water
+Nuclear waste | Nuclear power and weapons | Long-lived radioactivity
+
+The 2014 gazette banned glyphosate, propanil, carbaryl, chlorpyrifos and carbofuran in Sri Lanka. LD₅₀ (the dose that kills 50% of a test population) measures a pesticide's acute toxicity: a lower LD₅₀ means a more toxic substance.
+
+::callout common_mistake
+The textbook lists SO₂ and "oxides of nitrogen" among greenhouse gases. SO₂ is not a significant greenhouse gas (its sulphate aerosols actually cool), and among nitrogen oxides only N₂O is a major greenhouse gas. The main greenhouse gases are CO₂, CH₄, N₂O, CFCs and water vapour.
+
+::h Acid rain
+
+::img img_g11_c15_acid_rain_en | Formation and effects of acid rain.
+
+::eq Formation of acids in rain
+word: sulphur dioxide + water → sulphurous acid; sulphurous acid + oxygen → sulphuric acid
+eq: SO₂ + H₂O → H₂SO₃;  2H₂SO₃ + O₂ → 2H₂SO₄;  SO₃ + H₂O → H₂SO₄
+why: NO₂ similarly forms nitric acid. Unpolluted rain has pH ≈ 5.6 because of dissolved CO₂ (carbonic acid); acid rain has a lower pH.
+
+::table Effects of acid rain
+Biological | Physical/chemical
+Damage to forests and crops | Dissolves limestone and marble (CaCO₃ + acid → soluble salt + CO₂)
+Acidification kills aquatic life | Corrodes metal structures and statues
+Reduces mineral uptake by roots (nutrients leached) | Mobilises toxic metals (e.g. Al, heavy metals) into reservoirs
+
+::exp Activity 15.2: Measuring rain acidity
+aim: To compare the pH of the first rain after a drought with that of normal rain.
+need: Clean collecting vessels, universal indicator or pH paper
+step: Collect each sample without contamination and test immediately.
+obs: The first rain after a dry spell usually has a lower pH.
+concl: Acidic gases and particles accumulate during dry weather and are washed out by the first rain.
+
+::h Domestic chemical waste
+
+::table Food additives (textbook extra knowledge)
+Purpose | Examples
+Colourings | FD&C Blue No. 1, FD&C Red No. 40, beta carotene
+Sweeteners | Sucrose, glucose, fructose
+Flavour enhancer | Monosodium glutamate (MSG)
+Preservatives | Ascorbic acid, BHA, BHT, EDTA, sodium benzoate, calcium propionate, sodium nitrate
+Stabilisers | Gelatine, pectin
+Leavening agents | Sodium hydrogencarbonate, calcium carbonate, monocalcium phosphate
+Bleaching agent | Sulphur dioxide
+Nutrients restored | Thiamine, riboflavin, folic acid, ascorbic acid
+
+E-numbers identify additives approved in the EU. The textbook links excessive intake of various additives to allergies, digestive upsets, obesity and other disorders; the strength of evidence varies greatly between additives, so the sensible conclusion is to limit highly processed and fast food.
+
+::exp Activities 15.3 and 15.4: Investigating additives
+aim: To identify additives in packaged and fast foods and research their purposes and possible effects.
+need: Food labels; reference sources
+step: Record each E-number or named additive, its purpose and reported effects in a table (food type, ingredients, possible defects).
+obs: Processed foods commonly contain several additives.
+concl: Reading labels allows informed choices.
+
+::table Cleaning agents, medicines and cosmetics
+Group | Key facts
+Soap | Made from plant oils (e.g. coconut oil) or animal fat with NaOH or KOH; forms scum and little lather in hard water
+Synthetic detergents | Lather in hard water; phosphates cause eutrophication; foam ("detergent swans") harms aquatic life; damage to coral reefs near hotels
+Medicines | Antacids (MgCO₃, Al(OH)₃ gel, Mg(OH)₂); risk from self-medication and long-term use without advice
+Antiseptics vs disinfectants | Antiseptics (iodine, surgical spirit, boric acid) are safe on living tissue; disinfectants (phenol, chlorine, alcohol) are for surfaces. Overuse in toilets kills decomposer microbes
+Cosmetics | Lead in lipsticks; mercury and melanin-suppressing compounds in skin-lightening creams increase UV damage and skin cancer risk; hair dyes and bleaches can cause allergies
+Paints | Pigment (metal oxides/salts, metal powders) + binder + vehicle (turpentine or water)
+
+::h Persistent organic pollutants
+
+::table Characteristics of POPs
+Feature | Consequence
+Persistent (resist degradation) | Remain for decades
+Lipid-soluble | Stored in fatty tissue, not excreted
+Mobile | Spread far from their source
+Highly toxic | Birth defects, cancers, mental defects, immune and reproductive damage
+
+The "dirty dozen": industrial chemicals (hexachlorobenzene, PCBs), combustion by-products (dioxins, furans) and pesticides (aldrin, chlordane, DDT, dieldrin, endrin, heptachlor, mirex, toxaphene). Burning plastic waste releases dioxins and furans.
+
+::h Global effects
+
+::img img_g11_c15_greenhouse_effect_en | Greenhouse effect.
+
+The Earth's temperature is set by a balance between incoming solar energy and outgoing infrared radiation. Greenhouse gases absorb some of the outgoing infrared and re-radiate part of it back to the surface. This natural effect keeps the Earth habitable; increased concentrations enhance it, causing **global warming**: rising land, ocean and air temperatures, melting glaciers and sea ice, rising sea levels and changed climate patterns. (The textbook's wording "energy received from the sun is refracted away" should read: heat radiated by the Earth is trapped.)
+
+::img img_g11_c15_ozone_depletion_en | Ozone depletion.
+
+::table Stratospheric ozone
+Point | Detail
+Natural cycle | UV splits O₂ into O atoms; O + O₂ → O₃; O₃ absorbs UV and splits again, a balanced cycle that absorbs harmful UV
+Destruction | UV releases Cl atoms from CFCs; each Cl atom catalytically destroys many O₃ molecules. NO also destroys O₃
+Location | Mainly about 15–35 km up (textbook: about 25 km)
+Effects of thinning | More UV-B at the surface: cataracts, skin cancer (mutations), suppressed immunity, reduced photosynthesis and crop yields
+Response | Montreal Protocol phased out CFCs; the ozone layer is slowly recovering
+
+::table Photochemical smog
+Formation | Effects
+NOₓ and unburnt hydrocarbons from vehicles react in sunlight to form secondary pollutants: ozone, aldehydes, PAN, PBN | Respiratory irritation (cough, wheeze), eye irritation, plant damage and lower yields, reduced visibility, degradation of rubber and fabrics
+
+::h Biomagnification and eutrophication
+
+::img img_g11_c15_biomagnification_en | Concentration rises from 0.000 002 mg/l in water to 160 mg/l in the top predator.
+
+::example Magnification factor | intermediate
+problem: Using Figure 15.30, by what factor is the pollutant concentrated from the water (0.000 002 mg/l) to plankton (0.005 mg/l), and from water to the top predator (160 mg/l)?
+given: Concentrations from the figure
+find: Two magnification factors
+step: Plankton: 0.005 ÷ 0.000 002 = 2500 || 5 × 10⁻³ ÷ 2 × 10⁻⁶
+step: Top predator: 160 ÷ 0.000 002 = 80 000 000 || 1.6 × 10² ÷ 2 × 10⁻⁶ = 8 × 10⁷
+answer: 2500 times in plankton; 80 million times in the top predator.
+mistake: Subtracting concentrations instead of dividing.
+
+::bullets Why some substances biomagnify (DDT, PCBs, Hg)
+- They are not easily degraded or excreted.
+- They are fat-soluble, so they are stored in tissues.
+- Each consumer eats many prey over its lifetime, accumulating their combined load.
+
+::img img_g11_c15_eutrophication_en | Eutrophication sequence.
+
+::table Eutrophication
+Stage | What happens
+Nutrient input | Nitrate and phosphate from fertiliser run-off, detergents, sewage and industry
+Algal bloom | Rapid algal growth forms a green surface scum
+Death and decay | Algae die; aerobic decomposers use up dissolved oxygen; anaerobic bacteria produce H₂S, NH₃ and CH₄ (odours)
+Consequences | Loss of transparency, unusable water, death of fish and plants (loss of biodiversity), loss of aesthetic value; some blue-green algae release toxins
+
+::h Indirect effects
+
+::table Indirect effects of pollution
+Effect | Example or mechanism
+Habitat loss | Elephants raid villages and crops when forests are cleared
+Desertification | Deforestation, salinisation, warming and irregular monsoons make land barren
+Reduced crop yields | Polluted air, water and soil; exhausted land
+Damage to the built environment | Acid rain and heat damage statues, marble, limestone, plaster and paintings (e.g. Taj Mahal)
+Health | Spread of infectious (dengue) and non-infectious diseases
+Loss of biodiversity and invasive species | Released ornamental fish and plants; giant mimosa, trout, andara, lantana outcompete natives
+Radiation | Ozone thinning; nuclear accidents: Fukushima (Japan, 2011), Chernobyl (Ukraine, USSR, 1986; the textbook says Russia)
+Economic cost | Restoration and health care
+
+@topic 4 Factors that affect the life style of humans and problems created
+::h Drivers of lifestyle change
+
+::table Drivers
+Driver | Description | Environmental and health consequences
+Industrialisation | Shift from agriculture to manufacturing and services (from c. AD 1800 in Western Europe) | Pollution, sedentary work
+Urbanisation | Concentration of people in cities | Congestion, waste, air pollution, stress
+Commercial agriculture | Large-scale cash cropping with improved varieties, agrochemicals and machinery | Agrochemical exposure, soil degradation, monocultures
+Irrigation systems | Tanks, canals, dams and tunnels | Expanded farming; possible water-quality problems
+Resource- and energy-intensive living | Machines replace labour; more harmful materials | Low exercise, more waste and emissions
+
+::img img_g11_c15_lifestyle_diseases_en | Lifestyle factors and associated diseases.
+
+::h Non-communicable diseases
+
+WHO data: ~38 million deaths a year from non-communicable diseases (NCDs); in Sri Lanka about 60% of disease deaths. (The textbook sentence "most common contagious diseases are cancers..." means non-contagious.) Main risk factors: tobacco, alcohol, unhealthy diet and physical inactivity.
+
+::table CKD of uncertain cause in Sri Lanka
+Aspect | Details
+Acute vs chronic | Acute renal failure: temporary, often reversible. Chronic: gradual, irreversible loss of function
+General causes of renal failure | Diabetes, hypertension, recurrent urinary infections, calculi, poisoning (venoms, agrochemicals), allergies
+Symptoms | Nocturia, oliguria, back pain, oedema of feet and ankles, weakness, pallor, proteinuria, rashes on palms and soles
+Epidemiology | First reported from Padaviya (1994); mostly farmers, especially sprayers; now in people aged 25–30; often detected only after 40–60% loss of function; associated with hard drinking water. Unlike typical CKD, many patients have no diabetes or hypertension
+Suspected factors (multifactorial; under research) | Cyanobacterial toxins, agrochemicals, Cd, Pb, As, fluoride, dehydration, uncontrolled drug use, alcohol
+Prevention | Avoid agrochemical exposure; control diabetes and blood pressure; treat infections; drink 3.5–4.5 l of clean water daily; treat skin allergies; avoid NSAID misuse, alcohol and smoking
+
+::table Other NCDs
+Disease | Mechanism | Lifestyle link
+Diabetes | Insufficient insulin from β cells of the islets of Langerhans, so glucose is not converted to glycogen and blood glucose stays high | Refined, quickly digested carbohydrates; inactivity; stress. Complications: kidney failure, blindness
+Cancer | Uncontrolled division of abnormal cells | Radiation, chemicals, heavy metals, tobacco
+Heart disease | Narrowed or blocked vessels, faulty valves or rhythm: angina, heart attack, stroke, thrombosis | Inactivity, stress, diet, smoking
+Pulmonary disease and wheezing | Damage to or obstruction of airways and alveoli | Vehicle and factory emissions, dust, allergens
+Gastritis | Inflammation of the stomach lining from excess acid | Irregular meals, oily and acidic food, stress
+Cataract | Denaturation of lens proteins makes the lens opaque | UV exposure, increased by ozone depletion
+
+@topic 5 Sustainable development and environmental management
+::h Definitions
+
+::def Sustainable development
+Using natural resources wisely, maintaining environmental balance, so that future generations can also meet their needs.
+simple: Development that does not use up the future.
+
+::def Environmental management
+Maintaining natural resources by using them in an environmentally friendly manner to meet human needs.
+simple: Careful, planned use of nature.
+
+::h Sustainable agriculture
+
+::table Practices and their ecological basis
+Practice | Ecological principle | Benefit
+Multiple cropping | Diversity limits the spread of host-specific pests and diseases | Lower risk of total crop loss; fewer pesticide-resistant pests
+Biological control | Predators, parasitoids or pathogens regulate pest populations | No pesticide residues; e.g. coconut leaf miner (Promecotheca cumingii) controlled by the parasitoid Dimmockia javanica
+Organic fertiliser | Decomposition recycles nutrients | Better soil structure and porosity; supports soil organisms
+Reforestation | Restores habitat, carbon storage and water regulation | Re-establishes ecological balance
+
+::callout think_about_it
+q: Assignment 15.9: Why might multiple cropping reduce the need for pesticides?
+a: Pests specialised on one crop find fewer hosts and spread less easily; mixed crops also support more natural enemies of pests. Less spraying means less selection for pesticide resistance.
+
+::h Traditional knowledge and technology
+
+::img img_g11_c15_tank_parts_en | Major parts of an ancient tank.
+
+::table Engineering of ancient tanks
+Part | Engineering problem solved
+Tank bund (layered: clay, soil, gravel, kirimeti; compacted) | Strength and watertightness of a long earthen dam
+Sluice (stone conduit through/under the bund) | Controlled outflow; several sluices at different levels in high bunds
+Bisokotuwa (sluice chamber) | Water pressure increases with depth (p = hρg), so water is released into a chamber first and leaves the outlet at reduced pressure, protecting the bund
+Mud sluice | Removes silt deposited after the rains
+Ralapanawa (stone pitching on the inner slope) | Prevents wave erosion of the bund
+Isweti (brink) | Stops eroded sediment entering the tank
+Wew ismaththa (head wall area) | Protected catchment: clearing, farming and building prohibited
+Wew thawulla | Water-edge zone rich in habitats
+Cascade of small tanks upstream | Collects and slows water and traps silt before the main tank
+
+::bullets Other traditional knowledge
+- Traditional agriculture: local seeds and methods (rice self-sufficiency under Parakramabahu the Great). Traditional rice varieties (Kuruluthuda, Kahawanu, Rathhal, Madathawalu, Suwadal, Mavee, Kaluheenati) are traditionally credited with health benefits (textbook extra knowledge; most claims are not yet established by controlled studies).
+- Traditional food patterns and natural flavourings (cinnamon, cloves, pepper) versus oily, starchy, artificially flavoured diets linked to NCDs.
+- Indigenous medicine: Ayurveda, Siddha, Unani. Ayurveda aims to balance Va (air), Pith (bile) and Kapha (phlegm) using medicine, food and exercise. (The textbook says Ayurvedic treatment has no side effects; any active medicine, herbal or not, can have side effects and should be used with qualified advice.)
+
+::h Footprints and food miles
+
+::table Definitions
+Term | Definition | Note
+Carbon footprint | CO₂ released by the activities of an individual, organisation or community | Hard to calculate exactly (much data needed)
+Water footprint | Fresh water used to produce or supply the goods and services consumed | Includes water hidden in food production
+Food mile | Distance food travels from producer to consumer | Shorter → less fuel and CO₂
+
+::img img_g11_c15_water_footprint_en | Water footprints (textbook Figure 15.41).
+
+(Textbook values: chocolate 24 000 l, beef 15 500 l, eggs 4 400 l, sugar 1 500 l, coffee 140 l per kg. The coffee figure corresponds to one cup; per kg of roasted coffee it is of the order of 18 900 l.)
+
+::img img_g11_c15_food_miles_en | Food miles of three breakfasts.
+
+::table Food-mile calculation (Kurunegala breakfasts)
+Breakfast | Items (miles) | Total
+1 | Rice 1, potato curry (Welimada) 100, coconut 0, eggs 10 | 111
+2 | String hoppers (rice from Polonnaruwa) 85, dhal (Mysore, India) 925, coconut 0, coconut sambol 185 | 1195
+3 | Bread (wheat from America) 9340, fish curry (Negombo) 44, coconut 0, sambol item 800 | 10 184
+
+(The textbook's table for breakfast 3 is misaligned; the values above add up to its stated total of 10 184.)
+
+::h Waste management
+
+::img img_g11_c15_four_r_en | 4R waste management.
+
+::table 4R
+Strategy | Principle | Example
+Reduce | Avoid unnecessary consumption (best option) | Cloth bags; no unnecessary medicines
+Reuse | Use items repeatedly | Bottles, polythene bags
+Recycle | Process waste into new products | Biogas from dung; fuel from plastics
+Replace | Substitute eco-friendly alternatives | Organic instead of chemical fertiliser
+
+Open burning releases dioxins; landfill can leach heavy metals into soil and groundwater. Hazardous items (batteries, CFL bulbs, e-waste) need separate collection.
+
+::h Energy management
+
+::bullets Causes of the energy crisis
+- Population growth, industrial expansion and over-consumption
+- Waste of energy and under-development of renewables
+- War and political instability affecting supply
+
+::table Energy management tools
+Tool | Purpose
+Daily monitoring | Detect and reduce waste
+Energy auditing | Professional assessment and recommendations for institutions
+Energy efficiency | The same service with less energy (not a reduced service)
+Renewable sources | Solar, wind, biomass (limited at present by technical factors)
+
+::example Comparing appliance energy use (Assignment 15.12) | intermediate
+problem: A household uses a 1000 W iron for 0.5 h, a 150 W refrigerator for 24 h, and five 10 W LED bulbs for 5 h each day. Which uses the most energy per day?
+given: E = P × t
+find: Daily energy of each, in kWh
+step: Iron: 1.0 kW × 0.5 h = 0.5 kWh ||
+step: Refrigerator: 0.15 kW × 24 h = 3.6 kWh || Runs all day (actually cycles on and off, so this is an upper estimate)
+step: Bulbs: 5 × 0.010 kW × 5 h = 0.25 kWh ||
+answer: The refrigerator (≈3.6 kWh), even though its power is lowest of the large appliances, because it runs continuously.
+mistake: Judging energy use by power rating alone.
+
+::bullets Energy-conscious building design
+- Windows on north and south walls; avoid east and especially west walls (greatest afternoon heat gain).
+- Natural ventilation and daylight harvesting reduce air-conditioning and lighting loads.
+- Thick curtains reduce heat transfer into air-conditioned rooms.
+- Rainwater harvesting; recovering waste heat from boiler flue gases to pre-heat feed water and air.
+
+::h Environmental governance
+
+::table Conventions and institutions
+International | Sri Lankan institutions
+Montreal Protocol (ozone-depleting substances) | Ministry of Environment; Central Environmental Authority
+Kyoto Protocol (greenhouse gas emissions) | Marine Environment Protection Authority; Geological Survey and Mines Bureau; State Timber Corporation; National Gem and Jewellery Authority
+
+::h Exercise answers
+
+::table Question 1
+Part | Answer | Justification
+(i) | iv | Ecosystem is the first level that includes abiotic components
+(ii) | iv | A population is defined by species, location and time
+(iii) | ii | CO₂ gives normal rain its pH of ~5.6; acid rain is due to SO₂, SO₃ and NO₂
+(iv) | i | CO₂ is the main anthropogenic greenhouse gas
+(v) | i | Rhizobium fixes N₂ to NH₄⁺; the others nitrify or denitrify
+
+::table Question 2
+Part | Answer
+1 | Feeding (predator–prey) relationships; biotic–abiotic interactions; competition; symbiosis (e.g. Rhizobium–legume)
+2 | Producer/plant community (phytoplankton, aquatic plants); animal community (zooplankton, fish, frogs, insects)
+3 | Pollution; deforestation and habitat loss; population growth; overuse of agrochemicals; invasive species
+4 | Photosynthesis
+5 | Sinharaja's high biodiversity and complex food webs regulate pests naturally; continuous decomposition recycles nutrients into the soil; multi-layered vegetation uses light efficiently; no harvest removes nutrients and no agrochemicals disturb soil organisms. Agricultural land is often a monoculture with nutrient export at harvest, pest build-up and soil degradation
+
+::table Question 3
+Part | Answer
+1 | Multiple cropping; biological pest control; organic fertiliser; reforestation
+2 | Agriculture (seeds, methods); irrigation (tank systems); food patterns; indigenous medicine
+3 | The distance food travels from producer to consumer
+4 | Choose locally produced, seasonal food; grow food at home or locally; reduce imported food
+
+@summary
+sum: Environmental equilibrium is the balance between organisms and their abiotic environment; human activity is the main threat to it.
+sum: Organisation: individual → population → community → ecosystem → biosphere. ΔN = (B + I) − (D + E); natural populations grow sigmoidally to a carrying capacity; humans show J-shaped growth.
+sum: Energy flows one way (Sun → producers → consumers), ~10% passing each link; energy pyramids are always upright, number and biomass pyramids can be inverted.
+sum: Nutrients cycle: carbon via photosynthesis, respiration, decomposition, combustion and fossilisation; nitrogen via fixation, nitrification, assimilation, ammonification and denitrification.
+sum: Pollutants cause acid rain (SO₂, NOₓ), global warming (CO₂, CH₄, N₂O, CFCs), ozone depletion (CFCs, NO), photochemical smog, biomagnification (POPs, heavy metals) and eutrophication (nitrate, phosphate).
+sum: Lifestyle change drives NCDs; CKD in Sri Lanka's farming areas is multifactorial and linked to agrochemicals, heavy metals and water quality.
+sum: Sustainability: diverse and biological farming, traditional knowledge (tank engineering), reduced footprints and food miles, 4R waste management, energy efficiency and international and national regulation.
+formula: ΔN = (B + I) − (D + E)
+formula: Energy at level n ≈ E₁ × 0.1ⁿ⁻¹
+exam: When explaining an environmental effect, give the chain: source → pollutant → process → effect.
+exam: Distinguish the greenhouse effect (warming) from ozone depletion (more UV); they have different causes and effects.
+check: Can I explain why energy pyramids can never be inverted?
+check: Can I explain how the bisokotuwa deals with water pressure?

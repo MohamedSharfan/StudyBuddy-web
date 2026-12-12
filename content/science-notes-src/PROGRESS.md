@@ -38,3 +38,4 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 11 | 12 | Electrochemistry | done | done |
 | 11 | 13 | Electromagnetism and electromagnetic induction | done | done |
 | 11 | 14 | Hydrocarbons and their derivatives | done | done |
+| 11 | 15 | Biosphere | done | done |

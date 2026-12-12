@@ -93,7 +93,24 @@ def split_paragraphs(lines):
 def make_block(kind, arg, lines, where):
     arg = arg.strip()
     if kind == "text":
-        return [{"type": "text", "text": p} for p in split_paragraphs(lines)]
+        # Runs of "- " lines inside prose become bullet lists (the site draws text lines as plain paragraphs).
+        out = []
+        for p in split_paragraphs(lines):
+            prose, items = [], []
+            for ln in p.split("\n"):
+                if re.match(r"^\s*- ", ln):
+                    if prose:
+                        out.append({"type": "text", "text": "\n".join(prose)}); prose = []
+                    items.append(re.sub(r"^\s*- ", "", ln).rstrip())
+                else:
+                    if items:
+                        out.append({"type": "bullets", "items": items}); items = []
+                    prose.append(ln)
+            if prose:
+                out.append({"type": "text", "text": "\n".join(prose)})
+            if items:
+                out.append({"type": "bullets", "items": items})
+        return out
     if kind == "h":
         if not arg:
             err(where, "empty heading")
