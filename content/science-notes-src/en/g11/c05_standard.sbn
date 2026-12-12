@@ -1,0 +1,422 @@
+@intro
+learn: Classification of objects and materials by light; rays and beams
+learn: Laws of reflection and the geometry of plane-mirror images
+learn: Spherical mirrors: terminology, r = 2f, principal rays, ray diagrams for all object positions, and applications
+learn: Refraction, optical density, Snell's law and refractive index; apparent depth
+learn: Critical angle and total internal reflection with quantitative reasoning; optical fibres and prisms
+learn: Convex and concave lenses: principal rays, complete ray-diagram analysis, magnification, the hand lens and reversibility
+why: Ray optics is entirely geometric: once you know a few rules you can predict any image. Exam questions demand precise ray diagrams, image descriptions and explanations of TIR applications.
+after: You should be able to construct accurate scale ray diagrams, deduce magnification, apply Snell's law and critical-angle reasoning, and justify the choice of mirror or lens for a given device.
+
+@before
+::h Prerequisites
+
+::vocab
+Luminous / non-luminous | Emits light / seen only by reflected light | Lamp / book
+Transparent / translucent / opaque | Transmits clearly / transmits diffusely / transmits none | Glass / tissue paper / brick
+Normal | Perpendicular to a surface at the point of incidence | Dashed line in diagrams
+Real image | Formed by actual intersection of rays; can be projected | Cinema screen image
+Virtual image | Formed where rays only appear to diverge from; cannot be projected | Plane-mirror image
+Magnification (m) | image height ÷ object height | m = 2 means twice as tall
+
+::img img_g11_c05_light_beams_en | Parallel, convergent and divergent beams.
+
+::callout remember_this
+Every ray needs an arrow. Real rays are solid lines; their backward extensions (and virtual images) are dashed.
+
+@topic 1 Reflection of light
+::h Laws of reflection
+
+::img img_g11_c05_reflection_laws_en | Reflection at a plane mirror.
+
+- **First law:** the incident ray, reflected ray and normal at the point of incidence are coplanar.
+- **Second law:** angle of incidence = angle of reflection (i = r), both measured from the normal.
+
+A ray incident normally (i = 0) is reflected back along its own path.
+
+::example Angle between incident and reflected rays | foundation
+problem: A ray strikes a plane mirror making 25° with the mirror surface. Find (a) the angle of incidence (b) the angle between the incident and reflected rays.
+step: (a) i = 90° − 25° = 65° || Angles are measured from the normal.
+step: (b) angle = i + r = 65° + 65° = 130° || i = r.
+answer: (a) 65° (b) 130°
+
+::h Plane-mirror images
+
+::img img_g11_c05_plane_mirror_image_en | Image of a point object in a plane mirror.
+
+Reflected rays from point O diverge as though from I; geometry (i = r) shows that I lies on the normal through O, as far behind the mirror as O is in front.
+
+::table Plane-mirror image
+Property | Description
+Nature | Virtual (no rays pass through I; cannot be projected)
+Orientation | Upright
+Size | Same as object (m = 1)
+Position | Image distance = object distance, on the normal through the object
+Lateral inversion | Left and right interchanged (hence "ECNALUBMA" on ambulances)
+
+::callout think_about_it
+q: You walk towards a plane mirror at 1 m s⁻¹. How fast does your image approach you?
+a: The image moves towards the mirror at 1 m s⁻¹ while you also move towards it at 1 m s⁻¹, so the separation closes at 2 m s⁻¹.
+
+@topic 2 Curved (spherical) mirrors
+::h Terminology
+
+::img img_g11_c05_mirror_parts_en | C, P and the principal axis.
+
+::table Spherical-mirror terms
+Term | Definition
+Centre of curvature (C) | Centre of the sphere of which the mirror is a part
+Pole (P) | Centre of the mirror surface
+Principal axis | Line through P and C; normal to the mirror at P
+Focal point (F) | Point where rays parallel to the axis converge (concave) or appear to diverge from (convex) after reflection
+Focal length (f) | PF
+Radius of curvature (r) | PC; r = 2f, so F is the midpoint of PC
+
+Because any line from C to the mirror is a **radius**, it is **normal** to the mirror at that point. This one fact explains why rays through C reflect back on themselves.
+
+::img img_g11_c05_mirror_focus_en | Focus of concave and convex mirrors.
+
+::h 5.2.2 Principal rays (concave mirror)
+
+::table Principal rays
+Incident ray | Reflected ray | Reason
+Along the axis | Back along the axis | i = 0
+Parallel to the axis | Through F | Definition of F
+Through F | Parallel to the axis | Reversibility of light
+Through C | Back along itself | Ray is along the normal
+To P at angle θ to the axis | Leaves at θ on the other side of the axis | Axis is the normal at P (i = r)
+
+::exp Activity 5.1: Focal length by a distant object
+aim: To estimate the focal length of a concave mirror.
+need: Concave mirror, white screen, metre ruler, an open window
+step: Face the mirror towards the window and form a sharp image of distant objects on the screen.
+step: Measure mirror–screen distance.
+obs: A sharp, diminished, inverted image forms on the screen.
+concl: Rays from a distant object are effectively parallel, so the image forms at F; the measured distance ≈ f. The image is real (projected).
+
+::exp Activity 5.2: Image versus object position
+aim: To investigate how the image formed by a concave mirror depends on object distance.
+need: Concave mirror on a stand, candle, screen, metre ruler
+safety: Keep paper and hair away from the flame.
+step: Place the candle about 5f from the mirror; locate a sharp image on the screen.
+step: Move the candle closer in steps (through 2f and f), locating the image each time.
+obs: The image moves away from the mirror and grows as the candle approaches F; inside F no screen image can be obtained, but an enlarged upright image is seen in the mirror.
+concl: Image position, nature and size depend on object distance (see Table 5.1).
+
+::h Ray diagrams (concave mirror)
+
+Only rays from the top of the object are needed, since the base on the axis images on the axis.
+
+::img img_g11_c05_concave_inside_f_en | Object between P and F.
+
+::img img_g11_c05_concave_at_f_en | Object at F.
+
+::img img_g11_c05_concave_f_to_c_en | Object between F and C.
+
+::img img_g11_c05_concave_at_c_en | Object at C.
+
+::img img_g11_c05_concave_beyond_c_en | Object beyond C.
+
+::table Table 5.1: images in a concave mirror
+Object distance u | Image distance v | Nature | Orientation | Size | Application
+u < f | Behind mirror, v > u | Virtual | Upright | Magnified | Shaving/make-up/dentist's mirror
+u = f | Infinity | (Real) | Inverted | Very large | Reverse: lamp at F gives parallel beam (torch, headlamp)
+f < u < 2f | v > 2f | Real | Inverted | Magnified | (Projection)
+u = 2f | v = 2f | Real | Inverted | Same size |
+u > 2f | f < v < 2f | Real | Inverted | Diminished |
+u → ∞ | v = f | Real | Inverted | Point-like | Solar cooker, telescope mirror
+
+::callout exam_tip
+As the object moves from infinity towards F, the real image moves from F out to infinity and grows. Inside F, the image becomes virtual; as the object approaches P, the virtual image shrinks towards object size.
+
+::h 5.2.3 Convex mirrors
+
+::bullets Principal rays (convex mirror)
+- Parallel to the axis → reflected as if from F (behind the mirror)
+- Directed towards F → reflected parallel to the axis
+- Directed towards C → reflected back along itself
+- Along the axis → back along the axis
+
+::exp Activity 5.3: Convex mirror images
+aim: To test whether a convex mirror forms real images.
+need: Convex mirror, candle, screen
+step: Repeat Activity 5.2 with a convex mirror.
+obs: No screen image at any distance; the image seen in the mirror is always upright and smaller.
+concl: Convex mirrors form only virtual, upright, diminished images, located between P and F behind the mirror.
+
+::img img_g11_c05_convex_mirror_image_en | Image in a convex mirror.
+
+::img img_g11_c05_mirror_uses_en | Applications of curved mirrors.
+
+::table Applications
+Mirror | Application | Reason
+Concave | Dentist's, shaving and make-up mirrors | Object inside F gives magnified, upright, virtual image
+Concave | Torch, headlamp, searchlight reflectors | Source at F gives a parallel beam
+Concave | Solar cookers/concentrators | Parallel sunlight converges at F
+Convex | Vehicle side mirrors, shop security mirrors, road-bend mirrors | Wide field of view; image always upright
+
+::callout think_about_it
+q: Vehicle side mirrors often carry the warning "Objects in mirror are closer than they appear". Explain.
+a: A convex mirror forms a diminished image, so objects look smaller and therefore further away than they really are.
+
+@topic 3 Refraction of light
+::h Cause of refraction
+
+Light slows down in optically denser media (speeds in km s⁻¹: air 300 000, water 225 000, Perspex 201 000, glass 197 000, diamond 124 000). When a ray crosses a boundary obliquely, one side of the wavefront slows before the other, so the direction changes. Along the normal, the speed changes but the direction does not.
+
+::def Refraction
+The change in direction of light as it passes obliquely from one medium into another of different optical density.
+simple: Bending at a boundary due to a change in speed.
+
+::img img_g11_c05_rare_dense_en | Rare to dense bends towards the normal; dense to rare bends away.
+
+::exp Activity 5.4: Refraction through a rectangular block
+aim: To trace a ray through a glass block and compare the angles.
+need: Rectangular glass block, drawing board, paper, four pins, protractor
+step: Outline the block (PQRS). Place pin A away from PQ and pin B touching PQ.
+step: Viewing through SR, place pins C (touching SR) and D so that all four appear collinear.
+step: Remove the block; draw AB, BC, CD and the normals at B and C; measure i, r and e.
+obs: r < i at B (towards the normal); at C the ray bends away; e = i and CD ∥ AB, laterally displaced.
+concl: Rare → dense bends towards the normal; dense → rare bends away. Parallel faces give an emergent ray parallel to the incident ray.
+why: By reversibility, the refraction at the second face exactly undoes the first, so e = i.
+
+::img img_g11_c05_glass_block_en | Ray through a glass block.
+
+::table Rays and angles (Figure 5.26)
+Item | Name
+AB | Incident ray
+BC | Refracted ray
+CD | Emergent ray
+∠ABX | Angle of incidence i
+∠YBC | Angle of refraction r
+∠NCD | Angle of emergence e
+
+::h 5.3.1 Laws of refraction
+
+- **First law:** incident ray, refracted ray and normal are coplanar.
+- **Second law (Snell's law):** sin i / sin r is constant for a given pair of media; this constant is the refractive index of the second medium relative to the first.
+
+::formula Snell's law
+expr: ₁n₂ = sin i ÷ sin r
+sym: i in medium 1, r in medium 2; n is unitless
+sym: ₐn_w = 1.33 (air → water); ₐn_g = 1.5 (air → glass)
+rearr: sin r = sin i ÷ n
+
+Relative to a vacuum, n depends on one medium only (the "absolute" refractive index). Since light in air is only marginally slower than in a vacuum, values relative to air are used in practice. (Extension: n = speed in vacuum ÷ speed in medium; e.g. water: 300 000 ÷ 225 000 = 1.33.)
+
+::example Snell's law | intermediate
+problem: Light passes from air into water (n = 1.33) with i = 45°. Find r. (sin 45° = 0.707)
+step: sin r = sin i ÷ n = 0.707 ÷ 1.33 || Rearranged Snell's law.
+step: sin r = 0.532 || Calculate.
+step: r = 32° (from tables, sin 32° ≈ 0.530) || Inverse sine.
+answer: r ≈ 32°, smaller than i, so the ray bends towards the normal
+
+::example Refractive index from speeds | intermediate
+problem: Using the speeds of light in air and in glass from the table, estimate the refractive index of glass.
+step: n = speed in air ÷ speed in glass = 300 000 ÷ 197 000 || Extension relation.
+step: n ≈ 1.52 || Calculate.
+answer: ≈ 1.5, consistent with ₐn_g = 1.5
+
+::h Apparent depth
+
+::img img_g11_c05_apparent_depth_en | Real and apparent depth.
+
+Rays from a submerged coin bend away from the normal on leaving water; traced back, they diverge from a point above the coin. Hence pools look shallower and a pencil looks bent at the surface (Fig. 5.24). (Extension: for near-vertical viewing, real depth ÷ apparent depth = n.)
+
+::example Apparent depth (extension) | exam
+problem: A pool is 2.0 m deep. Viewed from directly above, how deep does it appear? (n of water = 1.33)
+step: apparent depth = real depth ÷ n || Near-normal viewing.
+step: = 2.0 ÷ 1.33 = 1.5 m || Calculate.
+answer: About 1.5 m (it looks 0.5 m shallower than it is)
+
+::h 5.3.2 Critical angle and total internal reflection
+
+::img img_g11_c05_critical_angle_en | i < c, i = c and i > c.
+
+For a ray going **dense → rare**, the refracted ray bends away from the normal. As i increases, r reaches 90° at i = **c**, the **critical angle**. For i > c no refracted ray exists: **total internal reflection (TIR)** occurs, obeying the laws of reflection.
+
+::bullets Conditions for TIR
+- Light travels from an optically denser to a rarer medium.
+- The angle of incidence exceeds the critical angle.
+
+::formula Critical angle (extension)
+expr: sin c = 1 ÷ n
+sym: n = refractive index of the denser medium relative to the rarer (air)
+
+::example Critical angles from n | exam
+problem: Use sin c = 1/n to find the critical angles of water (n = 1.33) and glass (n = 1.5), and compare with the textbook table.
+step: Water: sin c = 1 ÷ 1.33 = 0.752 → c ≈ 49° || Inverse sine.
+step: Glass: sin c = 1 ÷ 1.5 = 0.667 → c ≈ 42° || Inverse sine.
+answer: 49° and 42°, matching the table (water 49°, glass 42°, diamond 24°). The textbook's later figure of 43° for glass is a rounding difference.
+
+::img img_g11_c05_tir_uses_en | Optical fibre and 45° prism.
+
+::table Applications of TIR
+Application | How TIR is used
+Optical fibres (telephone, internet) | Light repeatedly strikes the fibre wall at i > c and is guided along with little loss over kilometres
+Endoscope | Fibre bundles carry light in and the image out from inside the body
+Decorative fibre lamps | Light emerges only at fibre tips
+45°–45°–90° prism (cameras, periscopes, binoculars) | Ray enters a short face normally, meets the hypotenuse at 45° > 42°, is totally reflected and turned through 90°; better than a mirror (no silvering to tarnish, ~100% reflection, no double images)
+Diamond sparkle | Small c (24°) traps light for multiple internal reflections
+
+::callout think_about_it
+q: Exercise 5.2 (7b): How can fish B see fish A by two paths?
+a: (1) Directly along a straight line through the water. (2) By total internal reflection at the underside of the water surface: a ray from A meets the surface at more than 49° and reflects down to B, so B sees a second image of A as if in a mirror on the surface.
+
+::callout think_about_it
+q: Exercise 5.1: Explain why a fish appears raised, with a diagram description.
+a: Rays from the fish refract away from the normal at the water surface; the fisherman's eye extrapolates the rays backwards in straight lines, which converge above the fish. Draw two rays from the fish diverging to the surface, bending away from the normals into the eye; dashed back-extensions meet at the apparent fish, above the real one.
+
+@topic 4 Lenses
+::h Types and terms
+
+::img img_g11_c05_lens_types_en | Bi-convex, plano-convex, bi-concave, plano-concave.
+
+Lenses (glass, plastic, even water) form images by refraction at two curved surfaces. Uses: the eye, spectacles, cameras, telescopes, binoculars, microscopes, magnifiers.
+
+::table Lens terms
+Term | Meaning
+Principal axis | Line joining the centres of curvature C₁ and C₂ of the two surfaces
+Optical centre | Midpoint of the lens; a ray through it is undeviated (thin lens)
+Focal point F | Convex: where rays parallel to the axis converge. Concave: where they appear to diverge from
+Focal length f | Distance from optical centre to F (two focal points, one each side, equidistant)
+
+::exp Activity 5.5: Focusing sunlight
+aim: To show that a convex lens converges parallel rays to a point.
+need: Convex lens, white paper, sunlight
+safety: Never view the Sun through a lens; the focused spot can burn skin and ignite paper.
+step: Adjust the paper until the spot of light is smallest.
+obs: A tiny, very bright spot appears.
+concl: Parallel rays from the Sun converge to the principal focus.
+
+::img img_g11_c05_lens_focus_en | Convergence and divergence by lenses.
+
+At each surface a ray parallel to the axis refracts (towards the normal on entry, away on exit); the geometry of a convex lens makes both deviations bend the ray **towards** the axis; a concave lens bends it **away**.
+
+::exp Activity 5.6: Focal length of a convex lens
+aim: To determine f using a distant object.
+need: Convex lens, screen, metre ruler
+step: Form a sharp image of a distant window on the screen and measure lens–screen distance.
+obs: A small, inverted, real image.
+concl: Distance ≈ f.
+
+::h Principal rays (convex lens)
+
+::table Principal rays
+Incident ray | Emergent ray
+Through the optical centre | Undeviated
+Parallel to the axis | Through F on the far side
+Through F on the near side | Parallel to the axis
+
+::h Ray diagrams (convex lens)
+
+::img img_g11_c05_lens_inside_f_en | Object inside F.
+
+::img img_g11_c05_lens_at_f_en | Object at F.
+
+::img img_g11_c05_lens_f_to_2f_en | Object between F and 2F.
+
+::img img_g11_c05_lens_at_2f_en | Object at 2F.
+
+::img img_g11_c05_lens_beyond_2f_en | Object beyond 2F.
+
+::table Table 5.2: images by a convex lens
+Object distance u | Image distance v | Nature | Orientation | Size | Device
+u < f | Same side, v > u | Virtual | Upright | Magnified | Magnifying glass
+u = f | ∞ | | | | (Spotlight in reverse)
+f < u < 2f | v > 2f, far side | Real | Inverted | Magnified | Projector
+u = 2f | v = 2f | Real | Inverted | Same size | Photocopier (1:1)
+u > 2f | f < v < 2f | Real | Inverted | Diminished | Camera, eye
+u → ∞ | v = f | Real | Inverted | Point-like | Burning glass
+
+::formula Magnification
+expr: m = image height ÷ object height
+sym: For a lens, m = image distance ÷ object distance (from similar triangles through the optical centre)
+
+::formula Lens equation (extension, real-is-positive)
+expr: 1/u + 1/v = 1/f
+sym: u, v positive for real object/image; v negative for a virtual image
+rearr: v = u f ÷ (u − f)
+
+::example Exercise 11: scale diagram on squared paper | intermediate
+problem: In the textbook grid, f = 3 large squares and the object stands 5 large squares from the lens. Find v and the ratio of image to object size.
+step: Ray from B parallel to axis → through F (3 squares right); ray from B through optical centre → straight. || Principal rays.
+step: The rays meet 7.5 squares right of the lens, below the axis. || Real, inverted image.
+step: Check with the extension formula: v = 5 × 3 ÷ (5 − 3) = 7.5 squares || Consistent.
+step: m = v ÷ u = 7.5 ÷ 5 = 1.5 || Similar triangles.
+answer: Image real, inverted, 7.5 squares from the lens; image : object = 1.5 : 1
+
+::example Exercise 13: object inside F | exam
+problem: f = 30 mm; a 15 mm object is 20 mm from a convex lens. Find the image position, nature and height ratio.
+step: Scale drawing (1 cm = 10 mm): extended rays meet 60 mm from the lens on the object side. || Diverging rays traced back.
+step: Check: v = 20 × 30 ÷ (20 − 30) = −60 mm || Negative → virtual, same side.
+step: m = 60 ÷ 20 = 3; image height = 3 × 15 = 45 mm || Ratio 3 : 1.
+answer: Virtual, upright, magnified image 60 mm from the lens on the same side as the object; 45 mm tall (ratio 3)
+
+::example Exercise 12: object moved towards F | intermediate
+problem: A convex lens forms a real image of an object between F and 2F. State two changes when the object is moved towards F.
+step: As u decreases towards f, v increases || v = uf/(u − f) grows as u → f.
+step: m = v/u increases || Larger v, smaller u.
+answer: The image moves further from the lens and becomes larger (it stays real and inverted).
+
+::h 5.4.2 Concave lenses
+
+::exp Activity 5.7: Concave-lens images
+aim: To test for real images with a concave lens.
+need: Concave lens, candle, screen
+step: Try to form an image of the flame on a screen; then look through the lens.
+obs: No screen image; through the lens the flame looks smaller and upright.
+concl: Concave lenses always form virtual, upright, diminished images between F and the lens on the object side.
+
+::img img_g11_c05_concave_lens_image_en | Image formed by a concave lens.
+
+::table Convex vs concave lens
+Feature | Convex (converging) | Concave (diverging)
+Shape | Thicker at centre | Thinner at centre
+Parallel rays | Converge to real F | Diverge from virtual F
+Images | Real or virtual | Always virtual, upright, diminished
+Uses | Magnifier, camera, projector, eye, long-sight spectacles | Short-sight spectacles, door peephole
+
+::h 5.4.3 Simple microscope
+
+A convex lens with the object inside F gives a magnified, upright, virtual image: the **hand lens** or **magnifying glass**. A shorter focal length gives a greater magnification.
+
+::bullets Principle of reversibility
+- A reversed ray retraces its path exactly, through any number of reflections and refractions.
+- It explains why rays through F emerge parallel (reverse of parallel → F) and why e = i for a glass block.
+
+::callout did_you_know
+Cameras move the lens relative to the sensor to focus objects at different distances; the eye changes the lens's focal length instead. Compound microscopes combine an objective and an eyepiece for high magnification.
+
+::h Exercise 5.2: model answers
+
+::table Answers
+Q | Answer
+1 (i) | Plane and convex mirrors
+1 (ii) | Upright; larger; virtual; becomes smaller as the object approaches P
+1 (iii) | Object at F: image at infinity, very large, inverted (largest real image as u → f from outside)
+1 (iv) | As printed (convex lens) no property is common to all positions; the intended answer (concave lens, as in the textbook summary) is: virtual and upright (also diminished)
+3 (ii), (iii) | Reflection of all the light back into a denser medium when i > c; optical fibres, prisms
+4 | Real, smaller, inverted; test: a screen placed at the image position shows it
+5 (i) (b) | Speed falls on entering glass, is constant within it, rises on leaving
+5 (ii) | Largest real image: object just outside F (image far away, inverted, magnified). Smallest: object very far (image at F)
+6 | Form an image of a distant object with each lens; lens–screen distances ≈ 10, 20, 25 cm identify them
+7 (a) | Refraction; due to change in speed of light between air and water
+8 (b) | Beyond the critical angle the ray is totally internally reflected
+9 (a) | At B the light slows down and bends towards the normal
+9 (b) | At P the angle of incidence exceeds the critical angle, so TIR occurs
+10 (a) | Eye: real, inverted, diminished, on the retina. Projector: real, inverted, magnified, beyond 2F. Magnifying glass: virtual, upright, magnified, further from the lens than the object
+
+@summary
+sum: Reflection: coplanar rays and normal; i = r. Plane mirrors: virtual, upright, same size, laterally inverted, image distance = object distance.
+sum: Spherical mirrors: r = 2f. Principal rays: parallel ↔ through F; through C reflects back. Concave mirrors give real inverted images for u > f and a virtual magnified image for u < f; convex mirrors always give virtual, upright, diminished images (wide field of view).
+sum: Refraction results from a change in speed; rare → dense bends towards the normal. Snell's law: sin i / sin r = n (constant). e = i for parallel-sided blocks.
+sum: TIR requires dense → rare and i > c (water 49°, glass 42°, diamond 24°); used in fibres, endoscopes, prisms.
+sum: Convex lens principal rays: through optical centre undeviated; parallel → F; F → parallel. Images mirror Table 5.2; m = v/u.
+sum: Concave lens always gives virtual, upright, diminished images. Hand lens: object inside F.
+formula: i = r ; r = 2f ; n = sin i ÷ sin r ; m = h_i ÷ h_o = v ÷ u
+formula: extensions: sin c = 1/n ; 1/u + 1/v = 1/f
+exam: Draw ray diagrams with a ruler, label F, 2F (or C), show arrows and dashed virtual lines, then state position, nature, orientation and size.
+exam: For TIR answers, state both conditions explicitly.
+check: Can I construct a scale diagram and read the magnification?
+check: Can I explain why a 45° prism totally reflects light but a 30° incidence would not?

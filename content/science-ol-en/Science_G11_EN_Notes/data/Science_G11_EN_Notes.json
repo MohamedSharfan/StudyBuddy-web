@@ -9903,31 +9903,112 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "the laws of reflection and the image in a plane mirror",
-              "concave and convex mirrors, their focal points, images and uses",
-              "refraction, refractive index, critical angle and total internal reflection",
-              "convex and concave lenses, ray diagrams and uses"
+              "Luminous and non-luminous objects, transparent, translucent and opaque materials, and light rays and beams",
+              "The laws of reflection and the image in a plane mirror",
+              "Concave and convex mirrors: their parts, focus, special rays, ray diagrams and uses",
+              "Refraction, rare and dense media, the laws of refraction and refractive index",
+              "Critical angle and total internal reflection, with optical fibres and prisms",
+              "Convex and concave lenses: focus, special rays, ray diagrams for every object position, and the hand lens"
             ],
-            "why_it_matters": "Mirrors, spectacles, cameras, optical fibres and your own eyes all work by reflection and refraction.",
-            "after_this_chapter": "You can draw ray diagrams and describe the images formed by mirrors and lenses."
+            "why_it_matters": "Mirrors and lenses are in your eyes, spectacles, phone cameras, vehicles, microscopes and the internet cables that carry your messages. Ray diagrams let you predict exactly where an image will form and what it will look like.",
+            "after_this_chapter": "After this chapter you will be able to draw accurate ray diagrams for mirrors and lenses, describe every image (position, real or virtual, upright or inverted, size), explain refraction and total internal reflection, and match each mirror or lens to its uses."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g11_c05_f_t00_b001",
-              "type": "text",
-              "text": "We see a **luminous** object (the Sun, a bulb) because it gives out light. We see a **non-luminous** object because it reflects light into our eyes. Light passes through **transparent** materials (glass), partly through **translucent** ones (tissue paper) and not through **opaque** ones (brick)."
+              "type": "heading",
+              "text": "Ideas you need first"
             },
             {
               "block_id": "sci_g11_c05_f_t00_b002",
-              "type": "image",
-              "image_ref": "img_g11_c05_light_beams_en",
-              "caption": "Beams of light."
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Luminous object",
+                  "simple_meaning": "Gives out its own light",
+                  "example": "Sun, candle flame, bulb"
+                },
+                {
+                  "term": "Non-luminous object",
+                  "simple_meaning": "Does not give out light; seen by reflected light",
+                  "example": "Book, Moon, your face"
+                },
+                {
+                  "term": "Transparent",
+                  "simple_meaning": "Lets light pass straight through; objects seen clearly",
+                  "example": "Glass, polythene"
+                },
+                {
+                  "term": "Translucent",
+                  "simple_meaning": "Lets light through but scatters it; objects not seen clearly",
+                  "example": "Tissue paper, oil paper"
+                },
+                {
+                  "term": "Opaque",
+                  "simple_meaning": "Does not let light through",
+                  "example": "Stone, brick"
+                },
+                {
+                  "term": "Normal",
+                  "simple_meaning": "A line drawn at 90° to a surface at the point where a ray meets it",
+                  "example": "Dashed line in ray diagrams"
+                },
+                {
+                  "term": "Real image",
+                  "simple_meaning": "Formed where rays actually meet; can be caught on a screen",
+                  "example": "Image on a cinema screen"
+                },
+                {
+                  "term": "Virtual image",
+                  "simple_meaning": "Rays only appear to come from it; cannot be caught on a screen",
+                  "example": "Image in a plane mirror"
+                }
+              ]
             },
             {
               "block_id": "sci_g11_c05_f_t00_b003",
               "type": "callout",
               "callout_type": "remember_this",
-              "text": "A ray is drawn as a straight line with an arrow showing its direction."
+              "text": "We see a luminous object because its light enters our eyes. We see a non-luminous object because light from a source is **reflected** from it into our eyes."
+            },
+            {
+              "block_id": "sci_g11_c05_f_t00_b004",
+              "type": "heading",
+              "text": "Rays and beams"
+            },
+            {
+              "block_id": "sci_g11_c05_f_t00_b005",
+              "type": "text",
+              "text": "A **ray** is drawn as a straight line with an **arrow** showing the direction light travels. The arrow is essential."
+            },
+            {
+              "block_id": "sci_g11_c05_f_t00_b006",
+              "type": "image",
+              "image_ref": "img_g11_c05_light_beams_en",
+              "caption": "Parallel, convergent and divergent beams."
+            },
+            {
+              "block_id": "sci_g11_c05_f_t00_b007",
+              "type": "table",
+              "headers": [
+                "Beam",
+                "Description"
+              ],
+              "rows": [
+                [
+                  "Parallel beam",
+                  "Rays travel side by side and never meet"
+                ],
+                [
+                  "Convergent beam",
+                  "Rays come together towards a point"
+                ],
+                [
+                  "Divergent beam",
+                  "Rays spread out from a point"
+                ]
+              ],
+              "caption": "Light beams"
             }
           ],
           "topics": [
@@ -9937,57 +10018,123 @@
               "title": "Reflection of light",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c05_f_t01_b004",
+                  "block_id": "sci_g11_c05_f_t01_b001",
+                  "type": "heading",
+                  "text": "Reflection at a plane mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t01_b002",
+                  "type": "text",
+                  "text": "**Reflection** is the change in the direction of light when it falls on a surface such as a mirror. A ray that hits a plane mirror at 90° is reflected straight back along its own path."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t01_b003",
                   "type": "image",
                   "image_ref": "img_g11_c05_reflection_laws_en",
-                  "caption": "Laws of reflection."
+                  "caption": "Incident ray, reflected ray, normal and angles."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t01_b004",
+                  "type": "table",
+                  "headers": [
+                    "Term",
+                    "Meaning"
+                  ],
+                  "rows": [
+                    [
+                      "Incident ray",
+                      "The ray coming towards the mirror (AB)"
+                    ],
+                    [
+                      "Reflected ray",
+                      "The ray leaving the mirror (BC)"
+                    ],
+                    [
+                      "Point of incidence",
+                      "Where the ray hits the mirror (B)"
+                    ],
+                    [
+                      "Normal",
+                      "A line at 90° to the mirror at the point of incidence (BX)"
+                    ],
+                    [
+                      "Angle of incidence (i)",
+                      "Angle between the incident ray and the normal"
+                    ],
+                    [
+                      "Angle of reflection (r)",
+                      "Angle between the reflected ray and the normal"
+                    ]
+                  ],
+                  "caption": "Words used in reflection"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t01_b005",
-                  "type": "definition",
-                  "term": "Normal",
-                  "definition": "A line drawn perpendicular to the surface at the point of incidence."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t01_b006",
                   "type": "bullets",
                   "items": [
-                    "the incident ray, the reflected ray and the normal lie in the same plane",
-                    "the angle of incidence equals the angle of reflection (i = r)"
+                    "**First law:** the incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane.",
+                    "**Second law:** the angle of incidence equals the angle of reflection: **i = r**."
                   ],
                   "title": "Laws of reflection"
                 },
                 {
+                  "block_id": "sci_g11_c05_f_t01_b006",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "Angles are always measured from the **normal**, not from the mirror surface. If a ray makes 30° with the mirror, the angle of incidence is 90° − 30° = **60°**."
+                },
+                {
                   "block_id": "sci_g11_c05_f_t01_b007",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_plane_mirror_image_en",
-                  "caption": "Image in a plane mirror."
+                  "type": "heading",
+                  "text": "Image in a plane mirror"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t01_b008",
-                  "type": "bullets",
-                  "items": [
-                    "virtual (cannot be caught on a screen)",
-                    "upright and the same size as the object",
-                    "as far behind the mirror as the object is in front",
-                    "laterally inverted (left and right are swapped)"
-                  ],
-                  "title": "Image in a plane mirror"
+                  "type": "image",
+                  "image_ref": "img_g11_c05_plane_mirror_image_en",
+                  "caption": "How a plane mirror forms an image of a point object."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t01_b009",
-                  "type": "callout",
-                  "callout_type": "science_around_you",
-                  "text": "AMBULANCE is written back-to-front on the front of an ambulance so drivers ahead read it correctly in their mirrors."
+                  "type": "text",
+                  "text": "Rays from a point object O reflect from the mirror and enter the eye. The eye traces them back in straight lines, and they seem to come from a point I behind the mirror. No light actually reaches I."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t01_b010",
+                  "type": "table",
+                  "headers": [
+                    "Property",
+                    "Description"
+                  ],
+                  "rows": [
+                    [
+                      "Real or virtual?",
+                      "Virtual (cannot be caught on a screen)"
+                    ],
+                    [
+                      "Upright or inverted?",
+                      "Upright"
+                    ],
+                    [
+                      "Size",
+                      "Same size as the object"
+                    ],
+                    [
+                      "Position",
+                      "As far behind the mirror as the object is in front (image distance = object distance)"
+                    ],
+                    [
+                      "Left and right",
+                      "Laterally inverted (left and right are swapped)"
+                    ]
+                  ],
+                  "caption": "Image in a plane mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t01_b011",
                   "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "A ray strikes a plane mirror at 35° to the normal. What is the angle of reflection?",
-                  "answer": "35°",
-                  "explanation": "i = r.",
-                  "reveal": true
+                  "callout_type": "science_around_you",
+                  "text": "\"AMBULANCE\" is written backwards on the front of an ambulance. The driver in front sees it in the rear-view mirror, where lateral inversion turns it the right way round."
                 }
               ]
             },
@@ -9997,110 +10144,422 @@
               "title": "Curved (spherical) mirrors",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c05_f_t02_b011",
+                  "block_id": "sci_g11_c05_f_t02_b001",
+                  "type": "heading",
+                  "text": "Two kinds of curved mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b002",
+                  "type": "text",
+                  "text": "A **spherical mirror** is part of the surface of a sphere."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b003",
                   "type": "image",
                   "image_ref": "img_g11_c05_mirror_parts_en",
-                  "caption": "Concave and convex mirrors."
+                  "caption": "Concave and convex mirrors, with C, P and the principal axis."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b004",
+                  "type": "table",
+                  "headers": [
+                    "Concave mirror",
+                    "Convex mirror"
+                  ],
+                  "rows": [
+                    [
+                      "Reflecting surface curves inwards (like a cave)",
+                      "Reflecting surface bulges outwards"
+                    ],
+                    [
+                      "Converges (brings together) parallel rays",
+                      "Diverges (spreads out) parallel rays"
+                    ],
+                    [
+                      "Can form real or virtual images",
+                      "Always forms virtual images"
+                    ]
+                  ],
+                  "caption": "Concave and convex mirrors"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b005",
+                  "type": "table",
+                  "headers": [
+                    "Term",
+                    "Symbol",
+                    "Meaning"
+                  ],
+                  "rows": [
+                    [
+                      "Centre of curvature",
+                      "C",
+                      "Centre of the sphere the mirror is part of"
+                    ],
+                    [
+                      "Pole",
+                      "P",
+                      "Centre point of the mirror surface"
+                    ],
+                    [
+                      "Principal axis",
+                      "",
+                      "Line through P and C (it is perpendicular to the mirror at P)"
+                    ],
+                    [
+                      "Focal point (focus)",
+                      "F",
+                      "Point where rays parallel to the axis meet (concave) or appear to come from (convex)"
+                    ],
+                    [
+                      "Focal length",
+                      "f",
+                      "Distance PF"
+                    ],
+                    [
+                      "Radius of curvature",
+                      "r",
+                      "Distance PC"
+                    ]
+                  ],
+                  "caption": "Parts of a spherical mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b006",
+                  "type": "formula",
+                  "name": "Focal length and radius of curvature",
+                  "expression": "r = 2f",
+                  "symbols": [
+                    {
+                      "symbol": "F lies exactly half-way between P and C.",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "f = r ÷ 2"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b007",
+                  "type": "heading",
+                  "text": "5.2.1 The focal point"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b008",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_mirror_focus_en",
+                  "caption": "Parallel rays meet at F for a concave mirror and appear to come from F for a convex mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b009",
+                  "type": "text",
+                  "text": "- A ray along the principal axis hits the mirror at 90° (i = 0) and goes straight back.\n- **Concave:** rays parallel to the axis reflect and pass **through** F. A screen at F shows a small bright spot.\n- **Convex:** rays parallel to the axis reflect and spread out as if coming **from** F behind the mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b010",
+                  "type": "heading",
+                  "text": "5.2.2 Special rays for a concave mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b011",
+                  "type": "bullets",
+                  "items": [
+                    "A ray along the principal axis returns along the axis.",
+                    "A ray **parallel to the axis** reflects **through F**.",
+                    "A ray **through F** reflects **parallel to the axis**.",
+                    "A ray **through C** reflects back **along the same path** (a line from C meets the mirror at 90°).",
+                    "A ray hitting the pole P at an angle reflects with an equal angle on the other side of the axis (i = r)."
+                  ],
+                  "title": "The rays you use in ray diagrams"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b012",
-                  "type": "definition",
-                  "term": "Centre of curvature (C)",
-                  "definition": "The centre of the sphere of which the mirror is part."
+                  "type": "callout",
+                  "callout_type": "exam_tip",
+                  "text": "In ray diagrams, draw the mirror as a straight vertical line (or a thin curve) through P, and reflect rays at that line. Use any two special rays from the top of the object; where they meet is the top of the image."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b013",
-                  "type": "definition",
-                  "term": "Pole (P)",
-                  "definition": "The centre point of the mirror surface."
+                  "type": "heading",
+                  "text": "Finding the focal length of a concave mirror"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b014",
-                  "type": "definition",
-                  "term": "Focal point (F)",
-                  "definition": "The point where rays parallel to the principal axis meet (concave) or appear to come from (convex) after reflection.",
-                  "simple_explanation": "F is half-way between P and C."
+                  "type": "experiment",
+                  "title": "Activity 5.1: Focal length of a concave mirror",
+                  "aim": "To find the approximate focal length of a concave mirror.",
+                  "materials": [
+                    "A concave mirror, a white screen (or paper), a metre ruler"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Stand in a room facing an open window, with the window behind the screen.",
+                    "Turn the mirror towards the window and hold the screen in front of the mirror.",
+                    "Move the screen until a sharp image of the outside scene appears on it.",
+                    "Measure the distance from the mirror to the screen."
+                  ],
+                  "observations": "A small, sharp, upside-down image of the scene forms on the screen.",
+                  "conclusion": "Rays from a far-away object are almost parallel, so they meet at F. The measured distance is (approximately) the focal length.",
+                  "explanation": "The image is formed on a screen, so it is a real image.",
+                  "exam_tip": ""
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b015",
-                  "type": "definition",
-                  "term": "Focal length (f)",
-                  "definition": "The distance from P to F.",
-                  "simple_explanation": "radius of curvature = 2f"
+                  "type": "experiment",
+                  "title": "Activity 5.2: Images formed by a concave mirror",
+                  "aim": "To see how the image changes as an object moves towards a concave mirror.",
+                  "materials": [
+                    "A concave mirror on a stand, a white screen, a candle, a ruler"
+                  ],
+                  "safety": [
+                    "Take care with the candle flame."
+                  ],
+                  "steps": [
+                    "Find the approximate focal length as in Activity 5.1.",
+                    "Place a lit candle about five times the focal length away, near the principal axis.",
+                    "Move the screen to get a sharp image of the flame.",
+                    "Move the candle closer step by step, finding the image each time."
+                  ],
+                  "observations": "When the candle is far away, a small inverted image forms near F. As the candle moves closer the image moves further away and gets larger. When the candle is very close (inside F), no image can be formed on the screen, but an enlarged upright image is seen in the mirror.",
+                  "conclusion": "The position, size and nature of the image depend on where the object is placed.",
+                  "explanation": "",
+                  "exam_tip": ""
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b016",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_mirror_focus_en",
-                  "caption": "Focal points."
+                  "type": "heading",
+                  "text": "Ray diagrams for a concave mirror"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b017",
-                  "type": "bullets",
-                  "items": [
-                    "a ray parallel to the axis reflects through F (or as if from F for a convex mirror)",
-                    "a ray through F reflects parallel to the axis",
-                    "a ray through C reflects back along its own path",
-                    "a ray along the axis returns along the axis"
-                  ],
-                  "title": "Rules for ray diagrams (mirrors)"
+                  "type": "text",
+                  "text": "To draw the image of an upright object standing on the principal axis, you only need the top of the object, because the image of its base is also on the axis."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b018",
                   "type": "image",
-                  "image_ref": "img_g11_c05_concave_beyond_c_en",
-                  "caption": "Object beyond C."
+                  "image_ref": "img_g11_c05_concave_inside_f_en",
+                  "caption": "1. Object between P and F."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b019",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_at_c_en",
-                  "caption": "Object at C."
+                  "type": "text",
+                  "text": "**1. Object between P and F:** the reflected rays spread out. Extend them back behind the mirror (dotted lines); they meet at the image. Image: behind the mirror, **virtual, upright, magnified**. (This is what you see when you use a shaving or make-up mirror.)"
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b020",
                   "type": "image",
-                  "image_ref": "img_g11_c05_concave_f_to_c_en",
-                  "caption": "Object between C and F."
+                  "image_ref": "img_g11_c05_concave_at_f_en",
+                  "caption": "2. Object at F."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b021",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_at_f_en",
-                  "caption": "Object at F."
+                  "type": "text",
+                  "text": "**2. Object at F:** the reflected rays are parallel, so they meet \"at infinity\". Image: at infinity, very large, inverted (real)."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b022",
                   "type": "image",
-                  "image_ref": "img_g11_c05_concave_inside_f_en",
-                  "caption": "Object between F and P."
+                  "image_ref": "img_g11_c05_concave_f_to_c_en",
+                  "caption": "3. Object between F and C."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b023",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_convex_mirror_image_en",
-                  "caption": "Convex mirror image."
+                  "type": "text",
+                  "text": "**3. Object between F and C:** image beyond C, **real, inverted, magnified**."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b024",
                   "type": "image",
-                  "image_ref": "img_g11_c05_mirror_uses_en",
-                  "caption": "Uses."
+                  "image_ref": "img_g11_c05_concave_at_c_en",
+                  "caption": "4. Object at C."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b025",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "A convex mirror ALWAYS gives a virtual, upright, diminished image. Only a concave mirror can give a real image."
+                  "type": "text",
+                  "text": "**4. Object at C:** image at C, **real, inverted, same size**."
                 },
                 {
                   "block_id": "sci_g11_c05_f_t02_b026",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_beyond_c_en",
+                  "caption": "5. Object beyond C."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b027",
+                  "type": "text",
+                  "text": "**5. Object beyond C:** image between C and F, **real, inverted, diminished**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b028",
+                  "type": "text",
+                  "text": "**6. Object very far away:** image at F, **real, inverted, much smaller**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b029",
+                  "type": "table",
+                  "headers": [
+                    "Object position",
+                    "Image position",
+                    "Real/virtual",
+                    "Upright/inverted",
+                    "Size"
+                  ],
+                  "rows": [
+                    [
+                      "Between P and F (u < f)",
+                      "Behind the mirror",
+                      "Virtual",
+                      "Upright",
+                      "Larger"
+                    ],
+                    [
+                      "At F",
+                      "At infinity",
+                      "Real",
+                      "Inverted",
+                      "Very large"
+                    ],
+                    [
+                      "Between F and C (f < u < 2f)",
+                      "Beyond C",
+                      "Real",
+                      "Inverted",
+                      "Larger"
+                    ],
+                    [
+                      "At C (u = 2f)",
+                      "At C",
+                      "Real",
+                      "Inverted",
+                      "Same size"
+                    ],
+                    [
+                      "Beyond C (u > 2f)",
+                      "Between F and C",
+                      "Real",
+                      "Inverted",
+                      "Smaller"
+                    ],
+                    [
+                      "Very far away",
+                      "At F",
+                      "Real",
+                      "Inverted",
+                      "Much smaller"
+                    ]
+                  ],
+                  "caption": "Images formed by a concave mirror (Table 5.1)"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b030",
                   "type": "callout",
-                  "callout_type": "try_it_yourself",
-                  "question": "Look at your face in the back and the front of a shiny spoon.",
-                  "answer": "The inside (concave) gives an upside-down image at arm's length; the back (convex) gives a small upright image.",
-                  "explanation": "Curved mirrors.",
+                  "callout_type": "quick_check",
+                  "question": "Where must you hold your face in front of a concave make-up mirror to see a large upright image?",
+                  "answer": "Closer to the mirror than its focal point (between P and F).",
                   "reveal": true
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b031",
+                  "type": "heading",
+                  "text": "5.2.3 Convex mirrors"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b032",
+                  "type": "bullets",
+                  "items": [
+                    "A ray along the axis returns along the axis.",
+                    "A ray **parallel to the axis** reflects as if it came **from F** behind the mirror.",
+                    "A ray heading **towards F** reflects **parallel** to the axis.",
+                    "A ray heading **towards C** reflects straight back along its path."
+                  ],
+                  "title": "Special rays for a convex mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b033",
+                  "type": "experiment",
+                  "title": "Activity 5.3: Images in a convex mirror",
+                  "aim": "To find whether a convex mirror forms real images.",
+                  "materials": [
+                    "A convex mirror, a screen, a candle"
+                  ],
+                  "safety": [
+                    "Take care with the flame."
+                  ],
+                  "steps": [
+                    "Repeat Activity 5.2 with a convex mirror.",
+                    "Try to catch the image on the screen at different object positions; then look into the mirror."
+                  ],
+                  "observations": "No image forms on the screen at any position. Looking into the mirror, you always see a small, upright image.",
+                  "conclusion": "A convex mirror always forms a virtual, upright, diminished image, wherever the object is.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b034",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_convex_mirror_image_en",
+                  "caption": "Image in a convex mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b035",
+                  "type": "text",
+                  "text": "Image in a convex mirror: behind the mirror between P and F, **virtual, upright, diminished**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b036",
+                  "type": "heading",
+                  "text": "Uses of curved mirrors"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b037",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_mirror_uses_en",
+                  "caption": "Uses of concave and convex mirrors."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b038",
+                  "type": "table",
+                  "headers": [
+                    "Mirror",
+                    "Use",
+                    "Property used"
+                  ],
+                  "rows": [
+                    [
+                      "Concave",
+                      "Dentist's mirror",
+                      "Magnified upright image when close"
+                    ],
+                    [
+                      "Concave",
+                      "Shaving and make-up mirrors",
+                      "Magnified upright image when close"
+                    ],
+                    [
+                      "Concave",
+                      "Torch and headlamp reflectors",
+                      "A bulb at F gives a parallel beam"
+                    ],
+                    [
+                      "Convex",
+                      "Vehicle side and rear-view mirrors",
+                      "Wide field of view (small image of a large area)"
+                    ],
+                    [
+                      "Convex",
+                      "Security mirrors in shops and at sharp bends in roads",
+                      "Wide field of view"
+                    ]
+                  ],
+                  "caption": "Uses of mirrors"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t02_b039",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "Do not confuse convex mirrors with convex lenses. A **convex mirror** always gives a virtual, upright, diminished image. A **convex lens** gives real or virtual images depending on the object position."
                 }
               ]
             },
@@ -10110,24 +10569,29 @@
               "title": "Refraction of light",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c05_f_t03_b027",
+                  "block_id": "sci_g11_c05_f_t03_b001",
+                  "type": "heading",
+                  "text": "What is refraction?"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b002",
                   "type": "text",
-                  "text": "A pencil in a glass of water looks bent and a coin in water looks raised. Light changes direction when it passes from one medium to another because its speed changes. This is **refraction**."
+                  "text": "A pencil in a glass of water looks **bent** at the surface. A coin at the bottom of a bowl of water looks **raised**. Print under a glass block looks raised too."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b028",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_apparent_depth_en",
-                  "caption": "Apparent depth."
+                  "block_id": "sci_g11_c05_f_t03_b003",
+                  "type": "definition",
+                  "term": "Refraction",
+                  "definition": "The bending of light when it passes from one medium into another.",
+                  "simple_explanation": "Light changes direction when it goes from air into water or glass, or back."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b029",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_rare_dense_en",
-                  "caption": "Bending towards and away from the normal."
+                  "block_id": "sci_g11_c05_f_t03_b004",
+                  "type": "text",
+                  "text": "Refraction happens because light travels at **different speeds** in different media. It happens only when the ray meets the boundary at an angle; a ray that hits it at 90° (along the normal) passes straight through."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b030",
+                  "block_id": "sci_g11_c05_f_t03_b005",
                   "type": "table",
                   "headers": [
                     "Medium",
@@ -10135,568 +10599,300 @@
                   ],
                   "rows": [
                     [
-                      "air",
+                      "Air",
                       "300 000"
                     ],
                     [
-                      "water",
+                      "Water",
                       "225 000"
                     ],
                     [
-                      "glass",
+                      "Perspex",
+                      "201 000"
+                    ],
+                    [
+                      "Glass",
                       "197 000"
                     ],
                     [
-                      "diamond",
+                      "Diamond",
                       "124 000"
                     ]
                   ],
-                  "caption": "Speed of light in some media"
+                  "caption": "Speed of light in some media (extra knowledge)"
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b031",
-                  "type": "text",
-                  "text": "The medium in which light travels more slowly is the **denser** medium. Light bends **towards** the normal going into a denser medium and **away** from the normal going into a rarer one. A ray along the normal (at 90° to the surface) does not bend."
+                  "block_id": "sci_g11_c05_f_t03_b006",
+                  "type": "definition",
+                  "term": "Dense and rare media",
+                  "definition": "An optically **denser** medium is one in which light travels **more slowly**; an optically **rarer** medium is one in which light travels **faster**.",
+                  "simple_explanation": "Glass and water are denser than air."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b032",
+                  "block_id": "sci_g11_c05_f_t03_b007",
+                  "type": "heading",
+                  "text": "Refraction through a glass block"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b008",
                   "type": "image",
                   "image_ref": "img_g11_c05_glass_block_en",
-                  "caption": "Through a glass block."
+                  "caption": "Path of a ray through a rectangular glass block."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b033",
+                  "block_id": "sci_g11_c05_f_t03_b009",
+                  "type": "experiment",
+                  "title": "Activity 5.4: Tracing a ray through a glass block",
+                  "aim": "To trace the path of a ray of light through a rectangular glass block.",
+                  "materials": [
+                    "A glass block, white paper, a drawing board, four pins, a pencil, a ruler, a protractor"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Put the block on the paper and draw round it (PQRS).",
+                    "Stick pin A some distance from face PQ and pin B touching PQ.",
+                    "Looking through face SR, stick pin C touching SR so that it lines up with the images of A and B. Then stick pin D further away so that all four appear in a straight line.",
+                    "Remove the block and pins. Join AB, BC and CD. Draw normals at B and C.",
+                    "Measure the angles of incidence, refraction and emergence."
+                  ],
+                  "observations": "AB bends towards the normal at B (r is smaller than i). CD bends away from the normal at C. CD is parallel to AB (angle of emergence e = angle of incidence i), but shifted sideways.",
+                  "conclusion": "Light bends towards the normal on entering a denser medium and away from the normal on entering a rarer medium.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b010",
+                  "type": "table",
+                  "headers": [
+                    "Name",
+                    "In Figure 5.26"
+                  ],
+                  "rows": [
+                    [
+                      "Incident ray",
+                      "AB"
+                    ],
+                    [
+                      "Refracted ray",
+                      "BC"
+                    ],
+                    [
+                      "Emergent ray",
+                      "CD"
+                    ],
+                    [
+                      "Angle of incidence (i)",
+                      "ABX"
+                    ],
+                    [
+                      "Angle of refraction (r)",
+                      "YBC"
+                    ],
+                    [
+                      "Angle of emergence (e)",
+                      "NCD"
+                    ]
+                  ],
+                  "caption": "Names of rays and angles"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b011",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_rare_dense_en",
+                  "caption": "Rare to dense: towards the normal. Dense to rare: away from the normal."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b012",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "**Rare → dense:** bends **towards** the normal. **Dense → rare:** bends **away from** the normal. If you see a ray bend towards the normal, the second medium is denser."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b013",
+                  "type": "heading",
+                  "text": "Why things look raised"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b014",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_apparent_depth_en",
+                  "caption": "Real depth and apparent depth."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b015",
+                  "type": "text",
+                  "text": "Rays from the coin bend **away from the normal** as they leave the water. Your eye traces them back in straight lines, so they seem to come from a point **higher** than the coin. The **apparent depth** is less than the **real depth**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b016",
+                  "type": "heading",
+                  "text": "5.3.1 Laws of refraction"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b017",
+                  "type": "bullets",
+                  "items": [
+                    "**First law:** the incident ray, the refracted ray and the normal at the point of incidence lie in the same plane.",
+                    "**Second law (Snell's law):** for two given media, sin i ÷ sin r is a constant. This constant is the **refractive index** of the second medium relative to the first."
+                  ],
+                  "title": "Laws of refraction"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b018",
                   "type": "formula",
                   "name": "Refractive index",
                   "expression": "n = sin i ÷ sin r",
                   "symbols": [
                     {
-                      "symbol": "i",
-                      "meaning": "angle of incidence",
-                      "unit": "°"
+                      "symbol": "i = angle of incidence, r = angle of refraction",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "r",
-                      "meaning": "angle of refraction",
-                      "unit": "°"
+                      "symbol": "n has no unit",
+                      "meaning": "",
+                      "unit": ""
+                    },
+                    {
+                      "symbol": "air to water: n = 1.33; air to glass: n = 1.5 (written ₐn_w and ₐn_g in the textbook)",
+                      "meaning": "",
+                      "unit": ""
                     }
-                  ],
-                  "rearrangements": [
-                    "no unit"
                   ]
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b034",
+                  "block_id": "sci_g11_c05_f_t03_b019",
                   "type": "text",
-                  "text": "Refractive index of water ≈ 1.33; of glass ≈ 1.5 (relative to air)."
+                  "text": "The refractive index of a medium \"relative to a vacuum\" is simply called its refractive index. Light in air travels almost as fast as in a vacuum, so we normally use the value relative to air."
                 },
                 {
-                  "block_id": "sci_g11_c05_f_t03_b035",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_critical_angle_en",
-                  "caption": "Critical angle and total internal reflection."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t03_b036",
-                  "type": "definition",
-                  "term": "Critical angle (c)",
-                  "definition": "The angle of incidence in the denser medium for which the angle of refraction is 90°.",
-                  "simple_explanation": "water 49°, glass 42°, diamond 24°"
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t03_b037",
-                  "type": "definition",
-                  "term": "Total internal reflection",
-                  "definition": "When light in a denser medium meets the boundary at more than the critical angle, it is all reflected back into the denser medium."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t03_b038",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_tir_uses_en",
-                  "caption": "Optical fibres and prisms."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t03_b039",
-                  "type": "callout",
-                  "callout_type": "common_mistake",
-                  "text": "Total internal reflection happens only when light goes from a DENSER to a RARER medium."
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c05_t04",
-              "display_order": 4,
-              "title": "Lenses",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c05_f_t04_b040",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_types_en",
-                  "caption": "Lens types."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b041",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_focus_en",
-                  "caption": "Converging and diverging lenses."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b042",
-                  "type": "bullets",
-                  "items": [
-                    "a ray through the optical centre goes straight on",
-                    "a ray parallel to the axis passes through F′ (convex) or appears to come from F (concave)",
-                    "a ray through F leaves parallel to the axis (convex)"
-                  ],
-                  "title": "Rules for ray diagrams (lenses)"
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b043",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_beyond_2f_en",
-                  "caption": "Object beyond 2F (camera, eye)."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b044",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_at_2f_en",
-                  "caption": "Object at 2F."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b045",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_f_to_2f_en",
-                  "caption": "Object between F and 2F (projector)."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b046",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_at_f_en",
-                  "caption": "Object at F."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b047",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_inside_f_en",
-                  "caption": "Object inside F (magnifying glass)."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b048",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_lens_image_en",
-                  "caption": "Concave lens."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b049",
-                  "type": "table",
-                  "headers": [
-                    "Object position",
-                    "Image position",
-                    "Nature",
-                    "Size"
-                  ],
-                  "rows": [
-                    [
-                      "beyond 2F",
-                      "between F′ and 2F′",
-                      "real, inverted",
-                      "smaller"
-                    ],
-                    [
-                      "at 2F",
-                      "at 2F′",
-                      "real, inverted",
-                      "same size"
-                    ],
-                    [
-                      "between F and 2F",
-                      "beyond 2F′",
-                      "real, inverted",
-                      "larger"
-                    ],
-                    [
-                      "at F",
-                      "at infinity",
-                      "—",
-                      "very large"
-                    ],
-                    [
-                      "between F and lens",
-                      "same side as object",
-                      "virtual, upright",
-                      "larger"
-                    ]
-                  ],
-                  "caption": "Images formed by a convex lens"
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b050",
-                  "type": "callout",
-                  "callout_type": "observe_it",
-                  "text": "Use a magnifying glass to look at the parts of a flower. Hold it close: the lens is acting as a simple microscope."
-                },
-                {
-                  "block_id": "sci_g11_c05_f_t04_b051",
-                  "type": "callout",
-                  "callout_type": "did_you_know",
-                  "text": "The principle of reversibility: if a ray is reversed, it retraces exactly the same path."
-                }
-              ]
-            }
-          ],
-          "chapter_summary": {
-            "summary": [
-              "Reflection: i = r; plane mirror images are virtual, upright, same size, laterally inverted.",
-              "Concave mirrors can give real or virtual images; convex mirrors give only virtual, upright, diminished images.",
-              "Refraction: towards the normal into a denser medium; n = sin i ÷ sin r.",
-              "Beyond the critical angle: total internal reflection (optical fibres, prisms).",
-              "Convex lenses converge light and can form real images; concave lenses diverge light and form only virtual, diminished images."
-            ],
-            "essential_exam_points": [
-              "In ray diagrams use a ruler, arrows on rays and dashed lines for virtual rays."
-            ],
-            "learning_checklist": [
-              "I can draw the convex-lens ray diagram for any object position."
-            ]
-          }
-        },
-        "standard": {
-          "introduction": {
-            "what_you_will_learn": [
-              "laws of reflection; plane mirror images",
-              "spherical mirrors: terms, ray rules, image formation and uses",
-              "refraction, laws of refraction, refractive index, critical angle, total internal reflection and its applications",
-              "convex and concave lenses, image formation and applications"
-            ],
-            "why_it_matters": "Ray diagrams and image properties appear in almost every Paper II physics section.",
-            "after_this_chapter": "You can construct accurate ray diagrams and state image properties for every case."
-          },
-          "before_you_begin": [
-            {
-              "block_id": "sci_g11_c05_s_t00_b001",
-              "type": "text",
-              "text": "Luminous objects emit light; non-luminous objects are seen by reflected light. Beams may be parallel, convergent or divergent."
-            },
-            {
-              "block_id": "sci_g11_c05_s_t00_b002",
-              "type": "image",
-              "image_ref": "img_g11_c05_light_beams_en",
-              "caption": "Beams."
-            }
-          ],
-          "topics": [
-            {
-              "topic_id": "sci_g11_c05_t01",
-              "display_order": 1,
-              "title": "Reflection of light",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c05_s_t01_b003",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_reflection_laws_en",
-                  "caption": "Laws of reflection."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t01_b004",
-                  "type": "text",
-                  "text": "Law 1: the incident ray, the reflected ray and the normal at the point of incidence lie in the same plane. Law 2: i = r."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t01_b005",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_plane_mirror_image_en",
-                  "caption": "Plane mirror."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t01_b006",
-                  "type": "text",
-                  "text": "Rays from a point object O reflect and appear to come from I behind the mirror. No rays pass through I, so the image is **virtual** and cannot be formed on a screen. Object distance = image distance; the image is the same size, upright and laterally inverted."
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c05_t02",
-              "display_order": 2,
-              "title": "Curved (spherical) mirrors",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c05_s_t02_b007",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_mirror_parts_en",
-                  "caption": "Terms."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b008",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_mirror_focus_en",
-                  "caption": "Focus."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b009",
-                  "type": "text",
-                  "text": "F is the mid-point of PC, so r = 2f. Ray rules: parallel → through F; through F → parallel; through C → back along itself; at P → reflected at an equal angle to the axis."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b010",
-                  "type": "experiment",
-                  "title": "Focal length of a concave mirror (Activity 5.1)",
-                  "aim": "To find the approximate focal length of a concave mirror.",
-                  "materials": [
-                    "concave mirror",
-                    "white screen",
-                    "metre rule"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Point the mirror at a distant scene through an open window.",
-                    "Move a screen in front of the mirror until a sharp, inverted image is formed.",
-                    "Measure the distance from the mirror to the screen."
-                  ],
-                  "observations": "A small, inverted, real image of the distant scene forms on the screen.",
-                  "conclusion": "Rays from a distant object are nearly parallel, so the distance measured ≈ focal length."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b011",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_beyond_c_en",
-                  "caption": "Beyond C."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b012",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_at_c_en",
-                  "caption": "At C."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b013",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_f_to_c_en",
-                  "caption": "Between C and F."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b014",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_at_f_en",
-                  "caption": "At F."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b015",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_concave_inside_f_en",
-                  "caption": "Between F and P."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b016",
-                  "type": "table",
-                  "headers": [
-                    "Object distance",
-                    "Image position",
-                    "Nature",
-                    "Size"
-                  ],
-                  "rows": [
-                    [
-                      "very far",
-                      "at F",
-                      "real, inverted",
-                      "much smaller"
-                    ],
-                    [
-                      "beyond 2f",
-                      "between f and 2f",
-                      "real, inverted",
-                      "smaller"
-                    ],
-                    [
-                      "2f (at C)",
-                      "2f (at C)",
-                      "real, inverted",
-                      "same"
-                    ],
-                    [
-                      "between f and 2f",
-                      "beyond 2f",
-                      "real, inverted",
-                      "larger"
-                    ],
-                    [
-                      "f",
-                      "infinity",
-                      "—",
-                      "very large"
-                    ],
-                    [
-                      "less than f",
-                      "behind mirror",
-                      "virtual, upright",
-                      "larger"
-                    ]
-                  ],
-                  "caption": "Images formed by a concave mirror"
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b017",
-                  "type": "experiment",
-                  "title": "Images in a concave mirror (Activity 5.2)",
-                  "aim": "To study how the image depends on the object distance.",
-                  "materials": [
-                    "concave mirror on a stand",
-                    "candle",
-                    "white screen"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Place a lit candle at about five times the focal length and find its sharp image on the screen.",
-                    "Move the candle closer step by step and find the image each time."
-                  ],
-                  "observations": "The image grows and moves away as the candle approaches F; inside F no image forms on the screen.",
-                  "conclusion": "The position, size and nature of the image depend on the object distance."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b018",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_convex_mirror_image_en",
-                  "caption": "Convex mirror."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b019",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_mirror_uses_en",
-                  "caption": "Uses."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t02_b020",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "The largest real image from a concave mirror is obtained with the object just outside F."
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c05_t03",
-              "display_order": 3,
-              "title": "Refraction of light",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c05_s_t03_b021",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_rare_dense_en",
-                  "caption": "Refraction."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t03_b022",
-                  "type": "text",
-                  "text": "Light refracts because its speed differs between media. Optically denser media (slower light) bend rays towards the normal."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t03_b023",
-                  "type": "experiment",
-                  "title": "Refraction through a glass block (Activity 5.4)",
-                  "aim": "To trace a ray through a rectangular glass block.",
-                  "materials": [
-                    "glass block",
-                    "white paper",
-                    "drawing board",
-                    "four pins",
-                    "protractor"
-                  ],
-                  "safety": [],
-                  "steps": [
-                    "Draw round the block (PQRS). Put pin A away from PQ and pin B touching PQ.",
-                    "Looking through SR, place pins C (touching SR) and D so all four appear in line.",
-                    "Remove the block; join AB, BC and CD and draw normals at B and C."
-                  ],
-                  "observations": "BC bends towards the normal at B; CD bends away from the normal at C and is parallel to AB.",
-                  "conclusion": "Light bends towards the normal entering glass and away from it leaving glass."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t03_b024",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_glass_block_en",
-                  "caption": "Glass block."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t03_b025",
-                  "type": "formula",
-                  "name": "Snell's law",
-                  "expression": "n = sin i ÷ sin r",
-                  "symbols": [
-                    {
-                      "symbol": "i",
-                      "meaning": "angle of incidence",
-                      "unit": "°"
-                    },
-                    {
-                      "symbol": "r",
-                      "meaning": "angle of refraction",
-                      "unit": "°"
-                    }
-                  ],
-                  "rearrangements": [
-                    "sin r = sin i ÷ n"
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t03_b026",
+                  "block_id": "sci_g11_c05_f_t03_b020",
                   "type": "worked_example",
-                  "title": "Using Snell's law",
-                  "level": "standard",
-                  "problem": "A ray in air strikes glass (n = 1.5) at an angle of incidence of 30°. Find the angle of refraction.",
-                  "given": [
-                    "i = 30°",
-                    "n = 1.5"
-                  ],
-                  "required": "r",
+                  "title": "Finding the refractive index",
+                  "level": "foundation",
+                  "problem": "A ray in air meets a glass surface at an angle of incidence of 30°. The angle of refraction is 19.5°. Find the refractive index of the glass. (sin 30° = 0.50, sin 19.5° = 0.334)",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "sin r = sin i ÷ n = 0.5 ÷ 1.5",
-                      "explanation": "Rearrange n = sin i / sin r."
+                      "working": "n = sin i ÷ sin r",
+                      "explanation": "Snell's law."
                     },
                     {
                       "step": 2,
-                      "working": "sin r = 0.333, so r ≈ 19.5°",
-                      "explanation": "Use sin⁻¹."
+                      "working": "n = 0.50 ÷ 0.334",
+                      "explanation": "Substitute."
+                    },
+                    {
+                      "step": 3,
+                      "working": "n = 1.5",
+                      "explanation": "Calculate."
                     }
                   ],
-                  "final_answer": "about 19.5° (practice example)",
-                  "common_mistake": "Dividing the angles instead of their sines."
+                  "final_answer": "1.5 (no unit)"
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b027",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_apparent_depth_en",
-                  "caption": "Apparent depth."
+                  "block_id": "sci_g11_c05_f_t03_b021",
+                  "type": "heading",
+                  "text": "5.3.2 Critical angle and total internal reflection"
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b028",
+                  "block_id": "sci_g11_c05_f_t03_b022",
                   "type": "image",
                   "image_ref": "img_g11_c05_critical_angle_en",
-                  "caption": "Critical angle."
+                  "caption": "Increasing the angle of incidence inside water."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b029",
+                  "block_id": "sci_g11_c05_f_t03_b023",
                   "type": "text",
-                  "text": "As the angle in the denser medium increases, the refracted ray bends further away from the normal. At the **critical angle** the refracted ray grazes the boundary (r = 90°). Above it, **total internal reflection** occurs."
+                  "text": "Think of a ray going from **water (dense) into air (rare)**:\n1. Small angle of incidence: the ray refracts out, bending away from the normal. (A weak reflected ray also forms.)\n2. As i increases, the refracted ray bends further away.\n3. At one particular angle, the refracted ray travels **along the surface** (angle of refraction = 90°). This angle of incidence is the **critical angle (c)**.\n4. If i is **greater than c**, no light leaves. All the light reflects back into the water: **total internal reflection**."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b030",
+                  "block_id": "sci_g11_c05_f_t03_b024",
+                  "type": "definition",
+                  "term": "Critical angle",
+                  "definition": "The angle of incidence in the denser medium for which the angle of refraction in the rarer medium is 90°.",
+                  "simple_explanation": "The angle at which light just skims along the surface instead of escaping."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b025",
+                  "type": "definition",
+                  "term": "Total internal reflection",
+                  "definition": "When light travelling in a denser medium meets a boundary with a rarer medium at an angle greater than the critical angle, all of it is reflected back into the denser medium.",
+                  "simple_explanation": "Light trapped inside by reflection."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b026",
+                  "type": "bullets",
+                  "items": [
+                    "Light must travel from a **denser** to a **rarer** medium.",
+                    "The angle of incidence must be **greater than the critical angle**."
+                  ],
+                  "title": "Two conditions for total internal reflection"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b027",
+                  "type": "table",
+                  "headers": [
+                    "Material",
+                    "Critical angle"
+                  ],
+                  "rows": [
+                    [
+                      "Water",
+                      "49°"
+                    ],
+                    [
+                      "Glass",
+                      "42°"
+                    ],
+                    [
+                      "Diamond",
+                      "24°"
+                    ]
+                  ],
+                  "caption": "Critical angles (extra knowledge)"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b028",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Diamond's critical angle is very small (24°), so light entering a cut diamond is totally internally reflected many times before escaping. That is why diamonds sparkle."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b029",
+                  "type": "heading",
+                  "text": "Uses of total internal reflection"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b030",
                   "type": "image",
                   "image_ref": "img_g11_c05_tir_uses_en",
-                  "caption": "Applications."
+                  "caption": "Optical fibres and a 45° prism."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b031",
+                  "block_id": "sci_g11_c05_f_t03_b031",
                   "type": "text",
-                  "text": "Optical fibres carry light by repeated total internal reflection with little loss (endoscopes, telephone and Internet links). A 45°–45°–90° prism turns light through 90° because 45° is greater than the critical angle of glass (about 42°); used in cameras, binoculars and periscopes."
+                  "text": "**Optical fibres** are thin, flexible fibres of glass or plastic. Light entering one end hits the wall at more than the critical angle and is totally internally reflected again and again until it comes out of the other end, with very little loss even over many kilometres.\n- **Endoscope:** doctors look inside the body.\n- **Telephone and internet cables**.\n- **Decorative lamps**."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t03_b032",
+                  "block_id": "sci_g11_c05_f_t03_b032",
+                  "type": "text",
+                  "text": "**Prisms:** a glass prism with angles 90°, 45°, 45° turns a ray through 90°. A ray enters one face at 90° (no bending), hits the long face at 45°, which is more than the critical angle of glass (about 42°), so it is totally reflected, and leaves the third face at 90°. Used in **cameras, periscopes, telescopes and binoculars**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b033",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "The textbook gives the critical angle of glass as 42° in one place and 43° in another. Both mean \"a little over 40°\"; what matters is that 45° is **greater** than it, so the prism gives total internal reflection."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t03_b034",
                   "type": "callout",
                   "callout_type": "think_about_it",
-                  "question": "Why does a diamond sparkle more than glass?",
-                  "answer": "Its critical angle (24°) is very small.",
-                  "explanation": "Light inside is totally internally reflected many times before leaving.",
+                  "question": "Exercise 5.1: Why does a fish look higher to a fisherman than it really is? Describe the ray diagram.",
+                  "answer": "Light from the fish bends away from the normal as it leaves the water. The fisherman's eye traces the rays back in straight lines, so they appear to come from a point above the real fish. Diagram: a ray from the fish to the surface, bending away from the normal into the eye, with a dashed straight-line extension back into the water ending above the fish.",
                   "reveal": true
                 }
               ]
@@ -10707,135 +10903,1875 @@
               "title": "Lenses",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c05_s_t04_b033",
+                  "block_id": "sci_g11_c05_f_t04_b001",
+                  "type": "heading",
+                  "text": "What is a lens?"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b002",
+                  "type": "text",
+                  "text": "A **lens** is a piece of transparent material (glass, plastic, even water) with curved surfaces that changes the path of light by **refraction**. Lenses are used in the eye, spectacles, cameras, telescopes, binoculars, microscopes and magnifying glasses."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b003",
                   "type": "image",
                   "image_ref": "img_g11_c05_lens_types_en",
-                  "caption": "Lens types."
+                  "caption": "Types of lens."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b034",
+                  "block_id": "sci_g11_c05_f_t04_b004",
+                  "type": "table",
+                  "headers": [
+                    "Lens",
+                    "Surfaces"
+                  ],
+                  "rows": [
+                    [
+                      "Bi-convex",
+                      "Both surfaces convex (bulge out)"
+                    ],
+                    [
+                      "Plano-convex",
+                      "One convex, one flat"
+                    ],
+                    [
+                      "Bi-concave",
+                      "Both surfaces concave (curve in)"
+                    ],
+                    [
+                      "Plano-concave",
+                      "One concave, one flat"
+                    ]
+                  ],
+                  "caption": "Types of lens"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b005",
+                  "type": "heading",
+                  "text": "5.4.1 Convex lenses"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b006",
+                  "type": "text",
+                  "text": "- **Principal axis:** the line joining the centres of curvature of the two surfaces. A ray along it passes straight through.\n- **Optical centre (C):** the centre point of the lens. A ray through it passes straight through without bending."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b007",
+                  "type": "experiment",
+                  "title": "Activity 5.5: Burning point of a lens",
+                  "aim": "To see a convex lens bring sunlight to a point.",
+                  "materials": [
+                    "A convex lens, a sheet of white paper, bright sunlight"
+                  ],
+                  "safety": [
+                    "Never look at the Sun through a lens. Do not leave the spot on the paper for long; it can start a fire."
+                  ],
+                  "steps": [
+                    "Hold the lens in sunlight with the paper behind it.",
+                    "Move the paper until the patch of light is as small and bright as possible."
+                  ],
+                  "observations": "A very small, very bright spot forms on the paper.",
+                  "conclusion": "Sunlight rays are parallel; the convex lens converges them to a single point, the focal point.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b008",
                   "type": "image",
                   "image_ref": "img_g11_c05_lens_focus_en",
-                  "caption": "Focus."
+                  "caption": "Convex lens converges rays at F; concave lens diverges rays as if from F."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b035",
+                  "block_id": "sci_g11_c05_f_t04_b009",
                   "type": "text",
-                  "text": "A ray through the optical centre is undeviated. A convex lens has two focal points at equal distances on either side."
+                  "text": "Why does the ray bend towards the axis? Entering the lens it goes from rare to dense and bends towards the normal; leaving it goes from dense to rare and bends away from the normal. In both cases it bends **towards the principal axis**."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b036",
+                  "block_id": "sci_g11_c05_f_t04_b010",
+                  "type": "text",
+                  "text": "- **Focal point (F):** where rays parallel to the axis meet after passing through a convex lens.\n- **Focal length (f):** distance from the optical centre to F.\n- A lens has **two focal points**, one on each side, at equal distances."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b011",
                   "type": "experiment",
-                  "title": "Focal length of a convex lens (Activity 5.6)",
+                  "title": "Activity 5.6: Focal length of a convex lens",
                   "aim": "To find the focal length of a convex lens.",
                   "materials": [
-                    "convex lens",
-                    "white screen",
-                    "metre rule"
+                    "A convex lens, a white screen, a metre ruler, a window"
                   ],
                   "safety": [],
                   "steps": [
-                    "Hold the lens towards a distant window and move a screen behind it until a sharp image forms.",
-                    "Measure lens-to-screen distance."
+                    "Hold the lens facing a window across the room.",
+                    "Hold the screen behind the lens and move it until a clear image of the window appears.",
+                    "Measure the distance from the lens to the screen."
                   ],
-                  "observations": "A small, inverted, real image of the window forms.",
-                  "conclusion": "The lens-to-screen distance is approximately the focal length."
+                  "observations": "A small, clear, upside-down image of the window forms on the screen.",
+                  "conclusion": "Rays from a distant object are almost parallel, so the lens–screen distance is the focal length. The image is real because it forms on the screen.",
+                  "explanation": "",
+                  "exam_tip": ""
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b037",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_beyond_2f_en",
-                  "caption": "Beyond 2F."
+                  "block_id": "sci_g11_c05_f_t04_b012",
+                  "type": "heading",
+                  "text": "Special rays for a convex lens"
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b038",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_at_2f_en",
-                  "caption": "At 2F."
+                  "block_id": "sci_g11_c05_f_t04_b013",
+                  "type": "bullets",
+                  "items": [
+                    "A ray through the **optical centre** goes straight on.",
+                    "A ray **parallel to the axis** passes through **F** on the other side.",
+                    "A ray through **F** on the object side comes out **parallel** to the axis."
+                  ],
+                  "title": "Use any two of these"
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b039",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_f_to_2f_en",
-                  "caption": "Between F and 2F."
+                  "block_id": "sci_g11_c05_f_t04_b014",
+                  "type": "heading",
+                  "text": "Ray diagrams for a convex lens"
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b040",
-                  "type": "image",
-                  "image_ref": "img_g11_c05_lens_at_f_en",
-                  "caption": "At F."
-                },
-                {
-                  "block_id": "sci_g11_c05_s_t04_b041",
+                  "block_id": "sci_g11_c05_f_t04_b015",
                   "type": "image",
                   "image_ref": "img_g11_c05_lens_inside_f_en",
-                  "caption": "Inside F."
+                  "caption": "1. Object between the lens and F."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b042",
+                  "block_id": "sci_g11_c05_f_t04_b016",
+                  "type": "text",
+                  "text": "**1. Object between lens and F:** the rays spread out after the lens. Extend them back: they meet on the same side as the object. Image: **virtual, upright, magnified**, further from the lens than the object."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b017",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_at_f_en",
+                  "caption": "2. Object at F."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b018",
+                  "type": "text",
+                  "text": "**2. Object at F:** rays leave parallel; image at infinity, magnified."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b019",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_f_to_2f_en",
+                  "caption": "3. Object between F and 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b020",
+                  "type": "text",
+                  "text": "**3. Object between F and 2F:** image beyond 2F on the other side; **real, inverted, magnified**. (Projector.)"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b021",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_at_2f_en",
+                  "caption": "4. Object at 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b022",
+                  "type": "text",
+                  "text": "**4. Object at 2F:** image at 2F on the other side; **real, inverted, same size**."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b023",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_beyond_2f_en",
+                  "caption": "5. Object beyond 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b024",
+                  "type": "text",
+                  "text": "**5. Object beyond 2F:** image between F and 2F on the other side; **real, inverted, diminished**. (Camera, eye.) The further the object, the smaller the image."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b025",
+                  "type": "table",
+                  "headers": [
+                    "Object distance",
+                    "Image position",
+                    "Real/virtual",
+                    "Upright/inverted",
+                    "Size"
+                  ],
+                  "rows": [
+                    [
+                      "Less than f",
+                      "Same side, further from lens than object",
+                      "Virtual",
+                      "Upright",
+                      "Larger"
+                    ],
+                    [
+                      "At f",
+                      "At infinity",
+                      "",
+                      "",
+                      "Very large"
+                    ],
+                    [
+                      "Between f and 2f",
+                      "Beyond 2f, opposite side",
+                      "Real",
+                      "Inverted",
+                      "Larger"
+                    ],
+                    [
+                      "At 2f",
+                      "At 2f, opposite side",
+                      "Real",
+                      "Inverted",
+                      "Same size"
+                    ],
+                    [
+                      "Beyond 2f",
+                      "Between f and 2f, opposite side",
+                      "Real",
+                      "Inverted",
+                      "Smaller"
+                    ],
+                    [
+                      "Very far (infinity)",
+                      "At F, opposite side",
+                      "Real",
+                      "Inverted",
+                      "Much smaller"
+                    ]
+                  ],
+                  "caption": "Images formed by a convex lens (Table 5.2)"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b026",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "A convex lens and a concave mirror behave alike: real, inverted images for objects beyond F; a virtual, upright, magnified image for objects inside F."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b027",
+                  "type": "heading",
+                  "text": "5.4.2 Concave lenses"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b028",
+                  "type": "text",
+                  "text": "Rays parallel to the axis spread out (diverge) after passing through a concave lens, as if they came from a point F on the same side as the light came from. That point is the focal point."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b029",
+                  "type": "experiment",
+                  "title": "Activity 5.7: Images in a concave lens",
+                  "aim": "To find whether a concave lens forms real images.",
+                  "materials": [
+                    "A concave lens, a lit candle, a screen"
+                  ],
+                  "safety": [
+                    "Take care with the flame."
+                  ],
+                  "steps": [
+                    "Place the candle in front of the lens and try to catch an image on a screen on the other side.",
+                    "Then look at the candle through the lens."
+                  ],
+                  "observations": "No image forms on the screen. Through the lens you see a small, upright image.",
+                  "conclusion": "A concave lens always forms a virtual, upright, diminished image, wherever the object is.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b030",
                   "type": "image",
                   "image_ref": "img_g11_c05_concave_lens_image_en",
-                  "caption": "Concave lens."
+                  "caption": "Image formed by a concave lens."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b043",
-                  "type": "worked_example",
-                  "title": "Scale drawing for a magnifier",
-                  "level": "exam",
-                  "problem": "An object 15 mm high is 20 mm from a convex lens of focal length 30 mm. Find the image position, its properties and the ratio of heights.",
-                  "given": [
-                    "u = 20 mm",
-                    "f = 30 mm",
-                    "h = 15 mm"
+                  "block_id": "sci_g11_c05_f_t04_b031",
+                  "type": "heading",
+                  "text": "5.4.3 The hand lens (simple microscope)"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b032",
+                  "type": "text",
+                  "text": "When an object is placed **closer than the focal length** to a convex lens, you see a **magnified, upright, virtual** image. A convex lens with a handle used this way is a **hand lens**, **magnifying glass** or **simple microscope**. It is used to look at small insects, parts of flowers and small print."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b033",
+                  "type": "heading",
+                  "text": "Principle of reversibility of light"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b034",
+                  "type": "text",
+                  "text": "If a ray of light is reversed, it travels back along exactly the same path, even after many reflections and refractions."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b035",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "A **camera** uses a convex lens to form a real, inverted, diminished image on the film or sensor; moving the lens focuses near or far objects. A **compound microscope** uses two lenses (objective and eyepiece) to give very large magnification."
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b036",
+                  "type": "heading",
+                  "text": "Answers to Exercise 5.2"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b037",
+                  "type": "table",
+                  "headers": [
+                    "Question",
+                    "Answer"
                   ],
-                  "required": "image position, nature, ratio",
+                  "rows": [
+                    [
+                      "1(i)",
+                      "Plane mirror and convex mirror"
+                    ],
+                    [
+                      "1(ii)",
+                      "(a) upright (b) larger (c) virtual (d) smaller (it gets smaller as the object moves towards the pole)"
+                    ],
+                    [
+                      "1(iii)",
+                      "Object at the focal point: image at infinity, very large, inverted"
+                    ],
+                    [
+                      "1(iv)",
+                      "As printed (convex lens) the images differ with position. The question, like the textbook summary, appears to mean a concave lens: its images are always virtual and upright (and diminished)"
+                    ],
+                    [
+                      "2(i)",
+                      "Bending of light as it passes from one medium to another"
+                    ],
+                    [
+                      "2(iii)",
+                      "AB incident ray; BC refracted ray; CD emergent ray; ABX angle of incidence; YBC angle of refraction; NCD angle of emergence"
+                    ],
+                    [
+                      "3(ii)",
+                      "Light in a denser medium hitting the boundary at more than the critical angle is all reflected back"
+                    ],
+                    [
+                      "3(iii)",
+                      "Optical fibres (also prisms in binoculars, sparkle of diamonds)"
+                    ],
+                    [
+                      "4",
+                      "(a) Real (b) Hold a screen where the image forms; if it appears on the screen, it is real (c) Smaller"
+                    ],
+                    [
+                      "5(i)(b)",
+                      "Speed decreases on entering the fibre, stays the same inside it, and increases again on leaving"
+                    ],
+                    [
+                      "5(ii)",
+                      "(a) Object just beyond F (b) Inverted, real, magnified, far from the lens (c) Object very far away (image at F)"
+                    ],
+                    [
+                      "6",
+                      "Focus a distant window on a screen with each lens and measure the lens–screen distance: about 10 cm, 20 cm and 25 cm"
+                    ],
+                    [
+                      "7(a)",
+                      "(i) Refraction (ii) Light travels at a different (slower) speed in water"
+                    ],
+                    [
+                      "7(b)(iii)",
+                      "Directly through the water, and by total internal reflection at the underside of the water surface"
+                    ],
+                    [
+                      "8(b)",
+                      "Above the critical angle the light is totally internally reflected back into the glass"
+                    ],
+                    [
+                      "9(a)",
+                      "It slows down and bends towards the normal"
+                    ],
+                    [
+                      "9(b)",
+                      "It meets the glass wall at P at more than the critical angle, so it is totally internally reflected"
+                    ],
+                    [
+                      "12",
+                      "The image moves further from the lens and becomes larger"
+                    ]
+                  ],
+                  "caption": "Short answers"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b038",
+                  "type": "table",
+                  "headers": [
+                    "Device",
+                    "Nature of image",
+                    "Size",
+                    "Position"
+                  ],
+                  "rows": [
+                    [
+                      "Eye",
+                      "Real, inverted",
+                      "Diminished",
+                      "On the retina, behind the lens"
+                    ],
+                    [
+                      "Projector",
+                      "Real, inverted",
+                      "Magnified",
+                      "On a far screen, beyond 2F"
+                    ],
+                    [
+                      "Magnifying glass",
+                      "Virtual, upright",
+                      "Magnified",
+                      "Same side as the object, further from the lens than the object"
+                    ]
+                  ],
+                  "caption": "Exercise 10(a): optical devices"
+                },
+                {
+                  "block_id": "sci_g11_c05_f_t04_b039",
+                  "type": "worked_example",
+                  "title": "Exercise 11: image on squared paper",
+                  "level": "intermediate",
+                  "problem": "In the textbook grid the lens has f = 3 large squares and the object OB stands 5 large squares from the lens. Find the image position and the ratio image size : object size.",
+                  "given": [],
+                  "required": "",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "Draw to scale; draw the ray from the top parallel to the axis through F′, and the ray straight through the centre.",
-                      "explanation": "Two rays are enough."
+                      "working": "Draw a ray from B parallel to the axis; after the lens it passes through F (3 squares on the right).",
+                      "explanation": "Special ray 1."
                     },
                     {
                       "step": 2,
-                      "working": "The rays diverge; extend them backwards to meet on the object's side.",
-                      "explanation": "Object inside F."
+                      "working": "Draw a ray from B through the optical centre; it goes straight on.",
+                      "explanation": "Special ray 2."
                     },
                     {
                       "step": 3,
-                      "working": "They meet about 60 mm from the lens on the object side; the image is about 45 mm high.",
-                      "explanation": "Measure."
+                      "working": "The rays cross 7.5 squares to the right of the lens, below the axis.",
+                      "explanation": "Mark the image I there."
+                    },
+                    {
+                      "step": 4,
+                      "working": "Ratio = image distance ÷ object distance = 7.5 ÷ 5 = 1.5",
+                      "explanation": "Similar triangles through the optical centre."
                     }
                   ],
-                  "final_answer": "Virtual, upright, magnified image about 60 mm from the lens; ratio of heights ≈ 3 (independently worked; textbook Exercise 13; values checked with the lens formula)"
+                  "final_answer": "The image is real and inverted, 7.5 squares beyond the lens, and 1.5 times as tall as the object (ratio 1.5 : 1)."
                 },
                 {
-                  "block_id": "sci_g11_c05_s_t04_b044",
-                  "type": "text",
-                  "text": "Uses: camera and eye (object beyond 2F, small real image); projector (object between F and 2F, large real image); magnifying glass or simple microscope (object inside F, large virtual image). A compound microscope uses two lenses (objective and eyepiece)."
+                  "block_id": "sci_g11_c05_f_t04_b040",
+                  "type": "worked_example",
+                  "title": "Exercise 13: magnifying glass",
+                  "level": "intermediate",
+                  "problem": "A convex lens has focal length 30 mm. An object 15 mm high stands 20 mm from the lens. Find the image by scale drawing.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Use a scale such as 1 cm : 10 mm. Mark F at 3 cm on each side and the object at 2 cm, 1.5 cm high.",
+                      "explanation": "Object is inside F."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Draw the parallel ray to the lens and on through F; draw the ray through the optical centre.",
+                      "explanation": "Two special rays."
+                    },
+                    {
+                      "step": 3,
+                      "working": "The rays diverge. Extend both back: they meet 6 cm (60 mm) from the lens on the object's side, 4.5 cm (45 mm) high.",
+                      "explanation": "Dotted extensions."
+                    },
+                    {
+                      "step": 4,
+                      "working": "Ratio = 45 ÷ 15 = 3",
+                      "explanation": "Image height ÷ object height."
+                    }
+                  ],
+                  "final_answer": "Image 60 mm from the lens on the same side as the object; virtual, upright, magnified; height ratio 3 : 1."
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "Reflection laws; plane mirror image virtual, upright, same size, laterally inverted.",
-              "Concave mirror: six object positions; convex mirror: virtual, upright, diminished.",
-              "Refraction laws; n = sin i / sin r; n(water) = 1.33, n(glass) = 1.5.",
-              "Critical angle and TIR: optical fibres, prisms.",
-              "Convex lens: real images beyond F, virtual inside F; concave lens: virtual, diminished."
+              "Laws of reflection: incident ray, reflected ray and normal are in one plane; i = r. A plane mirror forms a virtual, upright, same-size, laterally inverted image as far behind the mirror as the object is in front.",
+              "Spherical mirrors: C, P, principal axis, F half-way between P and C (r = 2f). Concave mirrors converge light; convex mirrors diverge it.",
+              "Concave mirror: virtual, upright, magnified image for objects inside F; real, inverted images otherwise (size depends on position). Convex mirror: always virtual, upright, diminished.",
+              "Refraction is caused by the change in speed of light. Rare → dense bends towards the normal; dense → rare bends away. n = sin i / sin r.",
+              "Total internal reflection: dense → rare with i greater than the critical angle (water 49°, glass 42°, diamond 24°). Used in optical fibres, endoscopes, prisms.",
+              "Convex lens converges light to F; special rays: through the optical centre (straight), parallel → through F, through F → parallel. Images like a concave mirror.",
+              "Concave lens always gives a virtual, upright, diminished image. A convex lens with the object inside F is a magnifying glass."
             ],
             "key_formulae": [
-              "r = 2f ;; i = r ;; TIR needs dense → rare and i > c"
+              "i = r ; r = 2f ; n = sin i ÷ sin r"
             ],
             "essential_exam_points": [
-              "State three properties for every image: real/virtual, upright/inverted, size."
+              "Always put arrows on rays and use dashed lines for virtual rays and virtual images.",
+              "Describe an image with three words: real/virtual, upright/inverted, magnified/same size/diminished, and give its position."
             ],
             "learning_checklist": [
-              "I can find an image by scale drawing."
+              "Can I draw all five concave mirror and convex lens ray diagrams from memory?",
+              "Can I state both conditions for total internal reflection?"
+            ]
+          }
+        },
+        "standard": {
+          "introduction": {
+            "what_you_will_learn": [
+              "Classification of objects and materials by light; rays and beams",
+              "Laws of reflection and the geometry of plane-mirror images",
+              "Spherical mirrors: terminology, r = 2f, principal rays, ray diagrams for all object positions, and applications",
+              "Refraction, optical density, Snell's law and refractive index; apparent depth",
+              "Critical angle and total internal reflection with quantitative reasoning; optical fibres and prisms",
+              "Convex and concave lenses: principal rays, complete ray-diagram analysis, magnification, the hand lens and reversibility"
+            ],
+            "why_it_matters": "Ray optics is entirely geometric: once you know a few rules you can predict any image. Exam questions demand precise ray diagrams, image descriptions and explanations of TIR applications.",
+            "after_this_chapter": "You should be able to construct accurate scale ray diagrams, deduce magnification, apply Snell's law and critical-angle reasoning, and justify the choice of mirror or lens for a given device."
+          },
+          "before_you_begin": [
+            {
+              "block_id": "sci_g11_c05_s_t00_b001",
+              "type": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "block_id": "sci_g11_c05_s_t00_b002",
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Luminous / non-luminous",
+                  "simple_meaning": "Emits light / seen only by reflected light",
+                  "example": "Lamp / book"
+                },
+                {
+                  "term": "Transparent / translucent / opaque",
+                  "simple_meaning": "Transmits clearly / transmits diffusely / transmits none",
+                  "example": "Glass / tissue paper / brick"
+                },
+                {
+                  "term": "Normal",
+                  "simple_meaning": "Perpendicular to a surface at the point of incidence",
+                  "example": "Dashed line in diagrams"
+                },
+                {
+                  "term": "Real image",
+                  "simple_meaning": "Formed by actual intersection of rays; can be projected",
+                  "example": "Cinema screen image"
+                },
+                {
+                  "term": "Virtual image",
+                  "simple_meaning": "Formed where rays only appear to diverge from; cannot be projected",
+                  "example": "Plane-mirror image"
+                },
+                {
+                  "term": "Magnification (m)",
+                  "simple_meaning": "image height ÷ object height",
+                  "example": "m = 2 means twice as tall"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g11_c05_s_t00_b003",
+              "type": "image",
+              "image_ref": "img_g11_c05_light_beams_en",
+              "caption": "Parallel, convergent and divergent beams."
+            },
+            {
+              "block_id": "sci_g11_c05_s_t00_b004",
+              "type": "callout",
+              "callout_type": "remember_this",
+              "text": "Every ray needs an arrow. Real rays are solid lines; their backward extensions (and virtual images) are dashed."
+            }
+          ],
+          "topics": [
+            {
+              "topic_id": "sci_g11_c05_t01",
+              "display_order": 1,
+              "title": "Reflection of light",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c05_s_t01_b001",
+                  "type": "heading",
+                  "text": "Laws of reflection"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_reflection_laws_en",
+                  "caption": "Reflection at a plane mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b003",
+                  "type": "text",
+                  "text": "- **First law:** the incident ray, reflected ray and normal at the point of incidence are coplanar.\n- **Second law:** angle of incidence = angle of reflection (i = r), both measured from the normal."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b004",
+                  "type": "text",
+                  "text": "A ray incident normally (i = 0) is reflected back along its own path."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b005",
+                  "type": "worked_example",
+                  "title": "Angle between incident and reflected rays",
+                  "level": "foundation",
+                  "problem": "A ray strikes a plane mirror making 25° with the mirror surface. Find (a) the angle of incidence (b) the angle between the incident and reflected rays.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(a) i = 90° − 25° = 65°",
+                      "explanation": "Angles are measured from the normal."
+                    },
+                    {
+                      "step": 2,
+                      "working": "(b) angle = i + r = 65° + 65° = 130°",
+                      "explanation": "i = r."
+                    }
+                  ],
+                  "final_answer": "(a) 65° (b) 130°"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b006",
+                  "type": "heading",
+                  "text": "Plane-mirror images"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b007",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_plane_mirror_image_en",
+                  "caption": "Image of a point object in a plane mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b008",
+                  "type": "text",
+                  "text": "Reflected rays from point O diverge as though from I; geometry (i = r) shows that I lies on the normal through O, as far behind the mirror as O is in front."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b009",
+                  "type": "table",
+                  "headers": [
+                    "Property",
+                    "Description"
+                  ],
+                  "rows": [
+                    [
+                      "Nature",
+                      "Virtual (no rays pass through I; cannot be projected)"
+                    ],
+                    [
+                      "Orientation",
+                      "Upright"
+                    ],
+                    [
+                      "Size",
+                      "Same as object (m = 1)"
+                    ],
+                    [
+                      "Position",
+                      "Image distance = object distance, on the normal through the object"
+                    ],
+                    [
+                      "Lateral inversion",
+                      "Left and right interchanged (hence \"ECNALUBMA\" on ambulances)"
+                    ]
+                  ],
+                  "caption": "Plane-mirror image"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t01_b010",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "You walk towards a plane mirror at 1 m s⁻¹. How fast does your image approach you?",
+                  "answer": "The image moves towards the mirror at 1 m s⁻¹ while you also move towards it at 1 m s⁻¹, so the separation closes at 2 m s⁻¹.",
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c05_t02",
+              "display_order": 2,
+              "title": "Curved (spherical) mirrors",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c05_s_t02_b001",
+                  "type": "heading",
+                  "text": "Terminology"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_mirror_parts_en",
+                  "caption": "C, P and the principal axis."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b003",
+                  "type": "table",
+                  "headers": [
+                    "Term",
+                    "Definition"
+                  ],
+                  "rows": [
+                    [
+                      "Centre of curvature (C)",
+                      "Centre of the sphere of which the mirror is a part"
+                    ],
+                    [
+                      "Pole (P)",
+                      "Centre of the mirror surface"
+                    ],
+                    [
+                      "Principal axis",
+                      "Line through P and C; normal to the mirror at P"
+                    ],
+                    [
+                      "Focal point (F)",
+                      "Point where rays parallel to the axis converge (concave) or appear to diverge from (convex) after reflection"
+                    ],
+                    [
+                      "Focal length (f)",
+                      "PF"
+                    ],
+                    [
+                      "Radius of curvature (r)",
+                      "PC; r = 2f, so F is the midpoint of PC"
+                    ]
+                  ],
+                  "caption": "Spherical-mirror terms"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b004",
+                  "type": "text",
+                  "text": "Because any line from C to the mirror is a **radius**, it is **normal** to the mirror at that point. This one fact explains why rays through C reflect back on themselves."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b005",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_mirror_focus_en",
+                  "caption": "Focus of concave and convex mirrors."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b006",
+                  "type": "heading",
+                  "text": "5.2.2 Principal rays (concave mirror)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b007",
+                  "type": "table",
+                  "headers": [
+                    "Incident ray",
+                    "Reflected ray",
+                    "Reason"
+                  ],
+                  "rows": [
+                    [
+                      "Along the axis",
+                      "Back along the axis",
+                      "i = 0"
+                    ],
+                    [
+                      "Parallel to the axis",
+                      "Through F",
+                      "Definition of F"
+                    ],
+                    [
+                      "Through F",
+                      "Parallel to the axis",
+                      "Reversibility of light"
+                    ],
+                    [
+                      "Through C",
+                      "Back along itself",
+                      "Ray is along the normal"
+                    ],
+                    [
+                      "To P at angle θ to the axis",
+                      "Leaves at θ on the other side of the axis",
+                      "Axis is the normal at P (i = r)"
+                    ]
+                  ],
+                  "caption": "Principal rays"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b008",
+                  "type": "experiment",
+                  "title": "Activity 5.1: Focal length by a distant object",
+                  "aim": "To estimate the focal length of a concave mirror.",
+                  "materials": [
+                    "Concave mirror, white screen, metre ruler, an open window"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Face the mirror towards the window and form a sharp image of distant objects on the screen.",
+                    "Measure mirror–screen distance."
+                  ],
+                  "observations": "A sharp, diminished, inverted image forms on the screen.",
+                  "conclusion": "Rays from a distant object are effectively parallel, so the image forms at F; the measured distance ≈ f. The image is real (projected).",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b009",
+                  "type": "experiment",
+                  "title": "Activity 5.2: Image versus object position",
+                  "aim": "To investigate how the image formed by a concave mirror depends on object distance.",
+                  "materials": [
+                    "Concave mirror on a stand, candle, screen, metre ruler"
+                  ],
+                  "safety": [
+                    "Keep paper and hair away from the flame."
+                  ],
+                  "steps": [
+                    "Place the candle about 5f from the mirror; locate a sharp image on the screen.",
+                    "Move the candle closer in steps (through 2f and f), locating the image each time."
+                  ],
+                  "observations": "The image moves away from the mirror and grows as the candle approaches F; inside F no screen image can be obtained, but an enlarged upright image is seen in the mirror.",
+                  "conclusion": "Image position, nature and size depend on object distance (see Table 5.1).",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b010",
+                  "type": "heading",
+                  "text": "Ray diagrams (concave mirror)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b011",
+                  "type": "text",
+                  "text": "Only rays from the top of the object are needed, since the base on the axis images on the axis."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b012",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_inside_f_en",
+                  "caption": "Object between P and F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b013",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_at_f_en",
+                  "caption": "Object at F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b014",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_f_to_c_en",
+                  "caption": "Object between F and C."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b015",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_at_c_en",
+                  "caption": "Object at C."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b016",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_beyond_c_en",
+                  "caption": "Object beyond C."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b017",
+                  "type": "table",
+                  "headers": [
+                    "Object distance u",
+                    "Image distance v",
+                    "Nature",
+                    "Orientation",
+                    "Size",
+                    "Application"
+                  ],
+                  "rows": [
+                    [
+                      "u < f",
+                      "Behind mirror, v > u",
+                      "Virtual",
+                      "Upright",
+                      "Magnified",
+                      "Shaving/make-up/dentist's mirror"
+                    ],
+                    [
+                      "u = f",
+                      "Infinity",
+                      "(Real)",
+                      "Inverted",
+                      "Very large",
+                      "Reverse: lamp at F gives parallel beam (torch, headlamp)"
+                    ],
+                    [
+                      "f < u < 2f",
+                      "v > 2f",
+                      "Real",
+                      "Inverted",
+                      "Magnified",
+                      "(Projection)"
+                    ],
+                    [
+                      "u = 2f",
+                      "v = 2f",
+                      "Real",
+                      "Inverted",
+                      "Same size",
+                      ""
+                    ],
+                    [
+                      "u > 2f",
+                      "f < v < 2f",
+                      "Real",
+                      "Inverted",
+                      "Diminished",
+                      ""
+                    ],
+                    [
+                      "u → ∞",
+                      "v = f",
+                      "Real",
+                      "Inverted",
+                      "Point-like",
+                      "Solar cooker, telescope mirror"
+                    ]
+                  ],
+                  "caption": "Table 5.1: images in a concave mirror"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b018",
+                  "type": "callout",
+                  "callout_type": "exam_tip",
+                  "text": "As the object moves from infinity towards F, the real image moves from F out to infinity and grows. Inside F, the image becomes virtual; as the object approaches P, the virtual image shrinks towards object size."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b019",
+                  "type": "heading",
+                  "text": "5.2.3 Convex mirrors"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b020",
+                  "type": "bullets",
+                  "items": [
+                    "Parallel to the axis → reflected as if from F (behind the mirror)",
+                    "Directed towards F → reflected parallel to the axis",
+                    "Directed towards C → reflected back along itself",
+                    "Along the axis → back along the axis"
+                  ],
+                  "title": "Principal rays (convex mirror)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b021",
+                  "type": "experiment",
+                  "title": "Activity 5.3: Convex mirror images",
+                  "aim": "To test whether a convex mirror forms real images.",
+                  "materials": [
+                    "Convex mirror, candle, screen"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Repeat Activity 5.2 with a convex mirror."
+                  ],
+                  "observations": "No screen image at any distance; the image seen in the mirror is always upright and smaller.",
+                  "conclusion": "Convex mirrors form only virtual, upright, diminished images, located between P and F behind the mirror.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b022",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_convex_mirror_image_en",
+                  "caption": "Image in a convex mirror."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b023",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_mirror_uses_en",
+                  "caption": "Applications of curved mirrors."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b024",
+                  "type": "table",
+                  "headers": [
+                    "Mirror",
+                    "Application",
+                    "Reason"
+                  ],
+                  "rows": [
+                    [
+                      "Concave",
+                      "Dentist's, shaving and make-up mirrors",
+                      "Object inside F gives magnified, upright, virtual image"
+                    ],
+                    [
+                      "Concave",
+                      "Torch, headlamp, searchlight reflectors",
+                      "Source at F gives a parallel beam"
+                    ],
+                    [
+                      "Concave",
+                      "Solar cookers/concentrators",
+                      "Parallel sunlight converges at F"
+                    ],
+                    [
+                      "Convex",
+                      "Vehicle side mirrors, shop security mirrors, road-bend mirrors",
+                      "Wide field of view; image always upright"
+                    ]
+                  ],
+                  "caption": "Applications"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t02_b025",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Vehicle side mirrors often carry the warning \"Objects in mirror are closer than they appear\". Explain.",
+                  "answer": "A convex mirror forms a diminished image, so objects look smaller and therefore further away than they really are.",
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c05_t03",
+              "display_order": 3,
+              "title": "Refraction of light",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c05_s_t03_b001",
+                  "type": "heading",
+                  "text": "Cause of refraction"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b002",
+                  "type": "text",
+                  "text": "Light slows down in optically denser media (speeds in km s⁻¹: air 300 000, water 225 000, Perspex 201 000, glass 197 000, diamond 124 000). When a ray crosses a boundary obliquely, one side of the wavefront slows before the other, so the direction changes. Along the normal, the speed changes but the direction does not."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b003",
+                  "type": "definition",
+                  "term": "Refraction",
+                  "definition": "The change in direction of light as it passes obliquely from one medium into another of different optical density.",
+                  "simple_explanation": "Bending at a boundary due to a change in speed."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b004",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_rare_dense_en",
+                  "caption": "Rare to dense bends towards the normal; dense to rare bends away."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b005",
+                  "type": "experiment",
+                  "title": "Activity 5.4: Refraction through a rectangular block",
+                  "aim": "To trace a ray through a glass block and compare the angles.",
+                  "materials": [
+                    "Rectangular glass block, drawing board, paper, four pins, protractor"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Outline the block (PQRS). Place pin A away from PQ and pin B touching PQ.",
+                    "Viewing through SR, place pins C (touching SR) and D so that all four appear collinear.",
+                    "Remove the block; draw AB, BC, CD and the normals at B and C; measure i, r and e."
+                  ],
+                  "observations": "r < i at B (towards the normal); at C the ray bends away; e = i and CD ∥ AB, laterally displaced.",
+                  "conclusion": "Rare → dense bends towards the normal; dense → rare bends away. Parallel faces give an emergent ray parallel to the incident ray.",
+                  "explanation": "By reversibility, the refraction at the second face exactly undoes the first, so e = i.",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b006",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_glass_block_en",
+                  "caption": "Ray through a glass block."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b007",
+                  "type": "table",
+                  "headers": [
+                    "Item",
+                    "Name"
+                  ],
+                  "rows": [
+                    [
+                      "AB",
+                      "Incident ray"
+                    ],
+                    [
+                      "BC",
+                      "Refracted ray"
+                    ],
+                    [
+                      "CD",
+                      "Emergent ray"
+                    ],
+                    [
+                      "∠ABX",
+                      "Angle of incidence i"
+                    ],
+                    [
+                      "∠YBC",
+                      "Angle of refraction r"
+                    ],
+                    [
+                      "∠NCD",
+                      "Angle of emergence e"
+                    ]
+                  ],
+                  "caption": "Rays and angles (Figure 5.26)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b008",
+                  "type": "heading",
+                  "text": "5.3.1 Laws of refraction"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b009",
+                  "type": "text",
+                  "text": "- **First law:** incident ray, refracted ray and normal are coplanar.\n- **Second law (Snell's law):** sin i / sin r is constant for a given pair of media; this constant is the refractive index of the second medium relative to the first."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b010",
+                  "type": "formula",
+                  "name": "Snell's law",
+                  "expression": "₁n₂ = sin i ÷ sin r",
+                  "symbols": [
+                    {
+                      "symbol": "i in medium 1, r in medium 2; n is unitless",
+                      "meaning": "",
+                      "unit": ""
+                    },
+                    {
+                      "symbol": "ₐn_w = 1.33 (air → water); ₐn_g = 1.5 (air → glass)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "sin r = sin i ÷ n"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b011",
+                  "type": "text",
+                  "text": "Relative to a vacuum, n depends on one medium only (the \"absolute\" refractive index). Since light in air is only marginally slower than in a vacuum, values relative to air are used in practice. (Extension: n = speed in vacuum ÷ speed in medium; e.g. water: 300 000 ÷ 225 000 = 1.33.)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b012",
+                  "type": "worked_example",
+                  "title": "Snell's law",
+                  "level": "intermediate",
+                  "problem": "Light passes from air into water (n = 1.33) with i = 45°. Find r. (sin 45° = 0.707)",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "sin r = sin i ÷ n = 0.707 ÷ 1.33",
+                      "explanation": "Rearranged Snell's law."
+                    },
+                    {
+                      "step": 2,
+                      "working": "sin r = 0.532",
+                      "explanation": "Calculate."
+                    },
+                    {
+                      "step": 3,
+                      "working": "r = 32° (from tables, sin 32° ≈ 0.530)",
+                      "explanation": "Inverse sine."
+                    }
+                  ],
+                  "final_answer": "r ≈ 32°, smaller than i, so the ray bends towards the normal"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b013",
+                  "type": "worked_example",
+                  "title": "Refractive index from speeds",
+                  "level": "intermediate",
+                  "problem": "Using the speeds of light in air and in glass from the table, estimate the refractive index of glass.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "n = speed in air ÷ speed in glass = 300 000 ÷ 197 000",
+                      "explanation": "Extension relation."
+                    },
+                    {
+                      "step": 2,
+                      "working": "n ≈ 1.52",
+                      "explanation": "Calculate."
+                    }
+                  ],
+                  "final_answer": "≈ 1.5, consistent with ₐn_g = 1.5"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b014",
+                  "type": "heading",
+                  "text": "Apparent depth"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b015",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_apparent_depth_en",
+                  "caption": "Real and apparent depth."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b016",
+                  "type": "text",
+                  "text": "Rays from a submerged coin bend away from the normal on leaving water; traced back, they diverge from a point above the coin. Hence pools look shallower and a pencil looks bent at the surface (Fig. 5.24). (Extension: for near-vertical viewing, real depth ÷ apparent depth = n.)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b017",
+                  "type": "worked_example",
+                  "title": "Apparent depth (extension)",
+                  "level": "exam",
+                  "problem": "A pool is 2.0 m deep. Viewed from directly above, how deep does it appear? (n of water = 1.33)",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "apparent depth = real depth ÷ n",
+                      "explanation": "Near-normal viewing."
+                    },
+                    {
+                      "step": 2,
+                      "working": "= 2.0 ÷ 1.33 = 1.5 m",
+                      "explanation": "Calculate."
+                    }
+                  ],
+                  "final_answer": "About 1.5 m (it looks 0.5 m shallower than it is)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b018",
+                  "type": "heading",
+                  "text": "5.3.2 Critical angle and total internal reflection"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b019",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_critical_angle_en",
+                  "caption": "i < c, i = c and i > c."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b020",
+                  "type": "text",
+                  "text": "For a ray going **dense → rare**, the refracted ray bends away from the normal. As i increases, r reaches 90° at i = **c**, the **critical angle**. For i > c no refracted ray exists: **total internal reflection (TIR)** occurs, obeying the laws of reflection."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b021",
+                  "type": "bullets",
+                  "items": [
+                    "Light travels from an optically denser to a rarer medium.",
+                    "The angle of incidence exceeds the critical angle."
+                  ],
+                  "title": "Conditions for TIR"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b022",
+                  "type": "formula",
+                  "name": "Critical angle (extension)",
+                  "expression": "sin c = 1 ÷ n",
+                  "symbols": [
+                    {
+                      "symbol": "n = refractive index of the denser medium relative to the rarer (air)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b023",
+                  "type": "worked_example",
+                  "title": "Critical angles from n",
+                  "level": "exam",
+                  "problem": "Use sin c = 1/n to find the critical angles of water (n = 1.33) and glass (n = 1.5), and compare with the textbook table.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Water: sin c = 1 ÷ 1.33 = 0.752 → c ≈ 49°",
+                      "explanation": "Inverse sine."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Glass: sin c = 1 ÷ 1.5 = 0.667 → c ≈ 42°",
+                      "explanation": "Inverse sine."
+                    }
+                  ],
+                  "final_answer": "49° and 42°, matching the table (water 49°, glass 42°, diamond 24°). The textbook's later figure of 43° for glass is a rounding difference."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b024",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_tir_uses_en",
+                  "caption": "Optical fibre and 45° prism."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b025",
+                  "type": "table",
+                  "headers": [
+                    "Application",
+                    "How TIR is used"
+                  ],
+                  "rows": [
+                    [
+                      "Optical fibres (telephone, internet)",
+                      "Light repeatedly strikes the fibre wall at i > c and is guided along with little loss over kilometres"
+                    ],
+                    [
+                      "Endoscope",
+                      "Fibre bundles carry light in and the image out from inside the body"
+                    ],
+                    [
+                      "Decorative fibre lamps",
+                      "Light emerges only at fibre tips"
+                    ],
+                    [
+                      "45°–45°–90° prism (cameras, periscopes, binoculars)",
+                      "Ray enters a short face normally, meets the hypotenuse at 45° > 42°, is totally reflected and turned through 90°; better than a mirror (no silvering to tarnish, ~100% reflection, no double images)"
+                    ],
+                    [
+                      "Diamond sparkle",
+                      "Small c (24°) traps light for multiple internal reflections"
+                    ]
+                  ],
+                  "caption": "Applications of TIR"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b026",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Exercise 5.2 (7b): How can fish B see fish A by two paths?",
+                  "answer": "(1) Directly along a straight line through the water. (2) By total internal reflection at the underside of the water surface: a ray from A meets the surface at more than 49° and reflects down to B, so B sees a second image of A as if in a mirror on the surface.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t03_b027",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "Exercise 5.1: Explain why a fish appears raised, with a diagram description.",
+                  "answer": "Rays from the fish refract away from the normal at the water surface; the fisherman's eye extrapolates the rays backwards in straight lines, which converge above the fish. Draw two rays from the fish diverging to the surface, bending away from the normals into the eye; dashed back-extensions meet at the apparent fish, above the real one.",
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c05_t04",
+              "display_order": 4,
+              "title": "Lenses",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c05_s_t04_b001",
+                  "type": "heading",
+                  "text": "Types and terms"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_types_en",
+                  "caption": "Bi-convex, plano-convex, bi-concave, plano-concave."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b003",
+                  "type": "text",
+                  "text": "Lenses (glass, plastic, even water) form images by refraction at two curved surfaces. Uses: the eye, spectacles, cameras, telescopes, binoculars, microscopes, magnifiers."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b004",
+                  "type": "table",
+                  "headers": [
+                    "Term",
+                    "Meaning"
+                  ],
+                  "rows": [
+                    [
+                      "Principal axis",
+                      "Line joining the centres of curvature C₁ and C₂ of the two surfaces"
+                    ],
+                    [
+                      "Optical centre",
+                      "Midpoint of the lens; a ray through it is undeviated (thin lens)"
+                    ],
+                    [
+                      "Focal point F",
+                      "Convex: where rays parallel to the axis converge. Concave: where they appear to diverge from"
+                    ],
+                    [
+                      "Focal length f",
+                      "Distance from optical centre to F (two focal points, one each side, equidistant)"
+                    ]
+                  ],
+                  "caption": "Lens terms"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b005",
+                  "type": "experiment",
+                  "title": "Activity 5.5: Focusing sunlight",
+                  "aim": "To show that a convex lens converges parallel rays to a point.",
+                  "materials": [
+                    "Convex lens, white paper, sunlight"
+                  ],
+                  "safety": [
+                    "Never view the Sun through a lens; the focused spot can burn skin and ignite paper."
+                  ],
+                  "steps": [
+                    "Adjust the paper until the spot of light is smallest."
+                  ],
+                  "observations": "A tiny, very bright spot appears.",
+                  "conclusion": "Parallel rays from the Sun converge to the principal focus.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b006",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_focus_en",
+                  "caption": "Convergence and divergence by lenses."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b007",
+                  "type": "text",
+                  "text": "At each surface a ray parallel to the axis refracts (towards the normal on entry, away on exit); the geometry of a convex lens makes both deviations bend the ray **towards** the axis; a concave lens bends it **away**."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b008",
+                  "type": "experiment",
+                  "title": "Activity 5.6: Focal length of a convex lens",
+                  "aim": "To determine f using a distant object.",
+                  "materials": [
+                    "Convex lens, screen, metre ruler"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Form a sharp image of a distant window on the screen and measure lens–screen distance."
+                  ],
+                  "observations": "A small, inverted, real image.",
+                  "conclusion": "Distance ≈ f.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b009",
+                  "type": "heading",
+                  "text": "Principal rays (convex lens)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b010",
+                  "type": "table",
+                  "headers": [
+                    "Incident ray",
+                    "Emergent ray"
+                  ],
+                  "rows": [
+                    [
+                      "Through the optical centre",
+                      "Undeviated"
+                    ],
+                    [
+                      "Parallel to the axis",
+                      "Through F on the far side"
+                    ],
+                    [
+                      "Through F on the near side",
+                      "Parallel to the axis"
+                    ]
+                  ],
+                  "caption": "Principal rays"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b011",
+                  "type": "heading",
+                  "text": "Ray diagrams (convex lens)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b012",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_inside_f_en",
+                  "caption": "Object inside F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b013",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_at_f_en",
+                  "caption": "Object at F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b014",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_f_to_2f_en",
+                  "caption": "Object between F and 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b015",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_at_2f_en",
+                  "caption": "Object at 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b016",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_lens_beyond_2f_en",
+                  "caption": "Object beyond 2F."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b017",
+                  "type": "table",
+                  "headers": [
+                    "Object distance u",
+                    "Image distance v",
+                    "Nature",
+                    "Orientation",
+                    "Size",
+                    "Device"
+                  ],
+                  "rows": [
+                    [
+                      "u < f",
+                      "Same side, v > u",
+                      "Virtual",
+                      "Upright",
+                      "Magnified",
+                      "Magnifying glass"
+                    ],
+                    [
+                      "u = f",
+                      "∞",
+                      "",
+                      "",
+                      "",
+                      "(Spotlight in reverse)"
+                    ],
+                    [
+                      "f < u < 2f",
+                      "v > 2f, far side",
+                      "Real",
+                      "Inverted",
+                      "Magnified",
+                      "Projector"
+                    ],
+                    [
+                      "u = 2f",
+                      "v = 2f",
+                      "Real",
+                      "Inverted",
+                      "Same size",
+                      "Photocopier (1:1)"
+                    ],
+                    [
+                      "u > 2f",
+                      "f < v < 2f",
+                      "Real",
+                      "Inverted",
+                      "Diminished",
+                      "Camera, eye"
+                    ],
+                    [
+                      "u → ∞",
+                      "v = f",
+                      "Real",
+                      "Inverted",
+                      "Point-like",
+                      "Burning glass"
+                    ]
+                  ],
+                  "caption": "Table 5.2: images by a convex lens"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b018",
+                  "type": "formula",
+                  "name": "Magnification",
+                  "expression": "m = image height ÷ object height",
+                  "symbols": [
+                    {
+                      "symbol": "For a lens, m = image distance ÷ object distance (from similar triangles through the optical centre)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b019",
+                  "type": "formula",
+                  "name": "Lens equation (extension, real-is-positive)",
+                  "expression": "1/u + 1/v = 1/f",
+                  "symbols": [
+                    {
+                      "symbol": "u, v positive for real object/image; v negative for a virtual image",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "v = u f ÷ (u − f)"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b020",
+                  "type": "worked_example",
+                  "title": "Exercise 11: scale diagram on squared paper",
+                  "level": "intermediate",
+                  "problem": "In the textbook grid, f = 3 large squares and the object stands 5 large squares from the lens. Find v and the ratio of image to object size.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Ray from B parallel to axis → through F (3 squares right); ray from B through optical centre → straight.",
+                      "explanation": "Principal rays."
+                    },
+                    {
+                      "step": 2,
+                      "working": "The rays meet 7.5 squares right of the lens, below the axis.",
+                      "explanation": "Real, inverted image."
+                    },
+                    {
+                      "step": 3,
+                      "working": "Check with the extension formula: v = 5 × 3 ÷ (5 − 3) = 7.5 squares",
+                      "explanation": "Consistent."
+                    },
+                    {
+                      "step": 4,
+                      "working": "m = v ÷ u = 7.5 ÷ 5 = 1.5",
+                      "explanation": "Similar triangles."
+                    }
+                  ],
+                  "final_answer": "Image real, inverted, 7.5 squares from the lens; image : object = 1.5 : 1"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b021",
+                  "type": "worked_example",
+                  "title": "Exercise 13: object inside F",
+                  "level": "exam",
+                  "problem": "f = 30 mm; a 15 mm object is 20 mm from a convex lens. Find the image position, nature and height ratio.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Scale drawing (1 cm = 10 mm): extended rays meet 60 mm from the lens on the object side.",
+                      "explanation": "Diverging rays traced back."
+                    },
+                    {
+                      "step": 2,
+                      "working": "Check: v = 20 × 30 ÷ (20 − 30) = −60 mm",
+                      "explanation": "Negative → virtual, same side."
+                    },
+                    {
+                      "step": 3,
+                      "working": "m = 60 ÷ 20 = 3; image height = 3 × 15 = 45 mm",
+                      "explanation": "Ratio 3 : 1."
+                    }
+                  ],
+                  "final_answer": "Virtual, upright, magnified image 60 mm from the lens on the same side as the object; 45 mm tall (ratio 3)"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b022",
+                  "type": "worked_example",
+                  "title": "Exercise 12: object moved towards F",
+                  "level": "intermediate",
+                  "problem": "A convex lens forms a real image of an object between F and 2F. State two changes when the object is moved towards F.",
+                  "given": [],
+                  "required": "",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "As u decreases towards f, v increases",
+                      "explanation": "v = uf/(u − f) grows as u → f."
+                    },
+                    {
+                      "step": 2,
+                      "working": "m = v/u increases",
+                      "explanation": "Larger v, smaller u."
+                    }
+                  ],
+                  "final_answer": "The image moves further from the lens and becomes larger (it stays real and inverted)."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b023",
+                  "type": "heading",
+                  "text": "5.4.2 Concave lenses"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b024",
+                  "type": "experiment",
+                  "title": "Activity 5.7: Concave-lens images",
+                  "aim": "To test for real images with a concave lens.",
+                  "materials": [
+                    "Concave lens, candle, screen"
+                  ],
+                  "safety": [],
+                  "steps": [
+                    "Try to form an image of the flame on a screen; then look through the lens."
+                  ],
+                  "observations": "No screen image; through the lens the flame looks smaller and upright.",
+                  "conclusion": "Concave lenses always form virtual, upright, diminished images between F and the lens on the object side.",
+                  "explanation": "",
+                  "exam_tip": ""
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b025",
+                  "type": "image",
+                  "image_ref": "img_g11_c05_concave_lens_image_en",
+                  "caption": "Image formed by a concave lens."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b026",
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Convex (converging)",
+                    "Concave (diverging)"
+                  ],
+                  "rows": [
+                    [
+                      "Shape",
+                      "Thicker at centre",
+                      "Thinner at centre"
+                    ],
+                    [
+                      "Parallel rays",
+                      "Converge to real F",
+                      "Diverge from virtual F"
+                    ],
+                    [
+                      "Images",
+                      "Real or virtual",
+                      "Always virtual, upright, diminished"
+                    ],
+                    [
+                      "Uses",
+                      "Magnifier, camera, projector, eye, long-sight spectacles",
+                      "Short-sight spectacles, door peephole"
+                    ]
+                  ],
+                  "caption": "Convex vs concave lens"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b027",
+                  "type": "heading",
+                  "text": "5.4.3 Simple microscope"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b028",
+                  "type": "text",
+                  "text": "A convex lens with the object inside F gives a magnified, upright, virtual image: the **hand lens** or **magnifying glass**. A shorter focal length gives a greater magnification."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b029",
+                  "type": "bullets",
+                  "items": [
+                    "A reversed ray retraces its path exactly, through any number of reflections and refractions.",
+                    "It explains why rays through F emerge parallel (reverse of parallel → F) and why e = i for a glass block."
+                  ],
+                  "title": "Principle of reversibility"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b030",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Cameras move the lens relative to the sensor to focus objects at different distances; the eye changes the lens's focal length instead. Compound microscopes combine an objective and an eyepiece for high magnification."
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b031",
+                  "type": "heading",
+                  "text": "Exercise 5.2: model answers"
+                },
+                {
+                  "block_id": "sci_g11_c05_s_t04_b032",
+                  "type": "table",
+                  "headers": [
+                    "Q",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "1 (i)",
+                      "Plane and convex mirrors"
+                    ],
+                    [
+                      "1 (ii)",
+                      "Upright; larger; virtual; becomes smaller as the object approaches P"
+                    ],
+                    [
+                      "1 (iii)",
+                      "Object at F: image at infinity, very large, inverted (largest real image as u → f from outside)"
+                    ],
+                    [
+                      "1 (iv)",
+                      "As printed (convex lens) no property is common to all positions; the intended answer (concave lens, as in the textbook summary) is: virtual and upright (also diminished)"
+                    ],
+                    [
+                      "3 (ii), (iii)",
+                      "Reflection of all the light back into a denser medium when i > c; optical fibres, prisms"
+                    ],
+                    [
+                      "4",
+                      "Real, smaller, inverted; test: a screen placed at the image position shows it"
+                    ],
+                    [
+                      "5 (i) (b)",
+                      "Speed falls on entering glass, is constant within it, rises on leaving"
+                    ],
+                    [
+                      "5 (ii)",
+                      "Largest real image: object just outside F (image far away, inverted, magnified). Smallest: object very far (image at F)"
+                    ],
+                    [
+                      "6",
+                      "Form an image of a distant object with each lens; lens–screen distances ≈ 10, 20, 25 cm identify them"
+                    ],
+                    [
+                      "7 (a)",
+                      "Refraction; due to change in speed of light between air and water"
+                    ],
+                    [
+                      "8 (b)",
+                      "Beyond the critical angle the ray is totally internally reflected"
+                    ],
+                    [
+                      "9 (a)",
+                      "At B the light slows down and bends towards the normal"
+                    ],
+                    [
+                      "9 (b)",
+                      "At P the angle of incidence exceeds the critical angle, so TIR occurs"
+                    ],
+                    [
+                      "10 (a)",
+                      "Eye: real, inverted, diminished, on the retina. Projector: real, inverted, magnified, beyond 2F. Magnifying glass: virtual, upright, magnified, further from the lens than the object"
+                    ]
+                  ],
+                  "caption": "Answers"
+                }
+              ]
+            }
+          ],
+          "chapter_summary": {
+            "summary": [
+              "Reflection: coplanar rays and normal; i = r. Plane mirrors: virtual, upright, same size, laterally inverted, image distance = object distance.",
+              "Spherical mirrors: r = 2f. Principal rays: parallel ↔ through F; through C reflects back. Concave mirrors give real inverted images for u > f and a virtual magnified image for u < f; convex mirrors always give virtual, upright, diminished images (wide field of view).",
+              "Refraction results from a change in speed; rare → dense bends towards the normal. Snell's law: sin i / sin r = n (constant). e = i for parallel-sided blocks.",
+              "TIR requires dense → rare and i > c (water 49°, glass 42°, diamond 24°); used in fibres, endoscopes, prisms.",
+              "Convex lens principal rays: through optical centre undeviated; parallel → F; F → parallel. Images mirror Table 5.2; m = v/u.",
+              "Concave lens always gives virtual, upright, diminished images. Hand lens: object inside F."
+            ],
+            "key_formulae": [
+              "i = r ; r = 2f ; n = sin i ÷ sin r ; m = h_i ÷ h_o = v ÷ u",
+              "extensions: sin c = 1/n ; 1/u + 1/v = 1/f"
+            ],
+            "essential_exam_points": [
+              "Draw ray diagrams with a ruler, label F, 2F (or C), show arrows and dashed virtual lines, then state position, nature, orientation and size.",
+              "For TIR answers, state both conditions explicitly."
+            ],
+            "learning_checklist": [
+              "Can I construct a scale diagram and read the magnification?",
+              "Can I explain why a 45° prism totally reflects light but a 30° incidence would not?"
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g11_c06",
