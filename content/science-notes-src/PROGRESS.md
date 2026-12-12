@@ -34,3 +34,4 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 11 | 8 | Heat changes associated with chemical reactions | done | done |
 | 11 | 9 | Heat | done | done |
 | 11 | 10 | Power and energy of electric appliances | done | done |
+| 11 | 11 | Electronics | done | done |

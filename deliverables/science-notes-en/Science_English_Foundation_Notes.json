@@ -26722,7 +26722,7 @@
     },
     {
       "grade": 11,
-      "chapter_count": 10,
+      "chapter_count": 11,
       "chapters": [
         {
           "chapter_id": "sci_g11_c01",
@@ -40448,6 +40448,1045 @@
               "learning_checklist": [
                 "Can I calculate a monthly electricity bill from a list of appliances?",
                 "Can I explain why the metal case of an iron must be earthed?"
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g11_c11",
+          "chapter_number": 11,
+          "display_order": 11,
+          "chapter_name": "Electronics",
+          "topics": [
+            {
+              "topic_id": "sci_g11_c11_t01",
+              "topic_number": "11.1",
+              "display_order": 1,
+              "title": "Introduction"
+            },
+            {
+              "topic_id": "sci_g11_c11_t02",
+              "topic_number": "11.2",
+              "display_order": 2,
+              "title": "p-n junction"
+            },
+            {
+              "topic_id": "sci_g11_c11_t03",
+              "topic_number": "11.3",
+              "display_order": 3,
+              "title": "p-n junction diode"
+            },
+            {
+              "topic_id": "sci_g11_c11_t04",
+              "topic_number": "11.4",
+              "display_order": 4,
+              "title": "Rectification of alternating currents"
+            },
+            {
+              "topic_id": "sci_g11_c11_t05",
+              "topic_number": "11.5",
+              "display_order": 5,
+              "title": "Transistors"
+            }
+          ],
+          "grade": 11,
+          "pathway": "foundation",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The difference between conductors, insulators and semiconductors, and how electrons and holes carry current",
+                "Intrinsic and extrinsic (n-type and p-type) semiconductors",
+                "How a p-n junction forms a depletion layer and potential barrier, and what forward and reverse bias do",
+                "The junction diode: symbol, terminals and use",
+                "How diodes rectify AC to DC (half-wave and bridge full-wave), smoothing with a capacitor, and protecting devices from wrong battery connection",
+                "Light emitting diodes (LEDs) and solar cells",
+                "The npn and pnp transistor, and using a transistor as a current amplifier, a signal amplifier and an automatic switch"
+              ],
+              "why_it_matters": "Mobile phones, computers, LED lights, phone chargers and solar panels all depend on semiconductors. This chapter explains the simple parts (diodes and transistors) inside them.",
+              "after_this_chapter": "You will be able to explain how a diode and a transistor work in simple terms, draw rectifier circuits and their output graphs, identify diode and transistor terminals, and design a simple light-operated switch."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g11_c11_f_t00_b001",
+                "type": "heading",
+                "text": "Ideas you need first"
+              },
+              {
+                "block_id": "sci_g11_c11_f_t00_b002",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Electron",
+                    "simple_meaning": "A tiny negative particle that moves around the nucleus of an atom",
+                    "example": "Free electrons carry current in metals"
+                  },
+                  {
+                    "term": "Covalent bond",
+                    "simple_meaning": "A bond formed by sharing a pair of electrons",
+                    "example": "Silicon atoms share electrons"
+                  },
+                  {
+                    "term": "Current (conventional)",
+                    "simple_meaning": "Flow from + to − in a circuit",
+                    "example": "Shown by arrows in circuit diagrams"
+                  },
+                  {
+                    "term": "Alternating current (AC)",
+                    "simple_meaning": "Current that keeps changing direction",
+                    "example": "Mains supply, 50 Hz"
+                  },
+                  {
+                    "term": "Direct current (DC)",
+                    "simple_meaning": "Current that flows in one direction only",
+                    "example": "From a battery"
+                  },
+                  {
+                    "term": "Resistor",
+                    "simple_meaning": "Component that limits current, measured in ohms (Ω)",
+                    "example": "10 kΩ = 10 000 Ω"
+                  }
+                ]
+              },
+              {
+                "block_id": "sci_g11_c11_f_t00_b003",
+                "type": "callout",
+                "callout_type": "remember_this",
+                "text": "Group IV elements (silicon, germanium) have **4** outer electrons. Group V (phosphorus, arsenic, antimony) have **5**. Group III (boron, aluminium, gallium, indium) have **3**."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g11_c11_t01",
+                "display_order": 1,
+                "title": "Introduction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b001",
+                    "type": "heading",
+                    "text": "Conductors, insulators and semiconductors"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_material_types_en",
+                    "caption": "Conductors, semiconductors and insulators."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b003",
+                    "type": "table",
+                    "headers": [
+                      "Kind",
+                      "Free electrons",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Conductors",
+                        "Many: outer electrons are loosely held and move freely",
+                        "Copper, aluminium, iron, lead; alloys such as brass, nichrome, manganin"
+                      ],
+                      [
+                        "Insulators",
+                        "Almost none: electrons held tightly in strong bonds",
+                        "Ebonite, polythene, plastic, dry wood, asbestos, glass"
+                      ],
+                      [
+                        "Semiconductors",
+                        "A few; more when warmer",
+                        "Crystalline silicon (Si) and germanium (Ge)"
+                      ]
+                    ],
+                    "caption": "Three kinds of material"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b004",
+                    "type": "heading",
+                    "text": "Inside silicon"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b005",
+                    "type": "text",
+                    "text": "Silicon has 4 outer electrons. Each Si atom shares them with **4 neighbours**, making 4 covalent bonds and a stable outer shell of 8 electrons."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_si_lattice_en",
+                    "caption": "Silicon lattice at 0 K and above 0 K."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b007",
+                    "type": "text",
+                    "text": "- At **0 K** all bonds are complete: there are no free electrons, so no conduction.\n- **Above 0 K**, heat energy breaks some bonds. Each broken bond gives a **free electron** and leaves a gap called a **hole**.\n- A hole acts like a **positive charge** (an atom has lost one electron).\n- A neighbouring electron can jump into a hole, so the hole moves. Holes therefore also carry current."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b008",
+                    "type": "definition",
+                    "term": "Hole",
+                    "definition": "A position in a semiconductor where an electron is missing from a bond; it behaves like a positive charge carrier.",
+                    "simple_explanation": "A \"missing electron\" that acts as a positive charge."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b009",
+                    "type": "table",
+                    "headers": [
+                      "Material",
+                      "Carriers"
+                    ],
+                    "rows": [
+                      [
+                        "Metal",
+                        "Negative electrons only"
+                      ],
+                      [
+                        "Semiconductor",
+                        "Negative electrons AND positive holes"
+                      ]
+                    ],
+                    "caption": "Charge carriers"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b010",
+                    "type": "text",
+                    "text": "When a voltage is applied to a semiconductor, **holes move towards the negative side**, **electrons towards the positive side**, and conventional current flows from + to −. Because each broken bond makes one electron and one hole, a pure semiconductor has **equal numbers** of electrons and holes and stays electrically neutral."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b011",
+                    "type": "heading",
+                    "text": "Intrinsic semiconductors"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b012",
+                    "type": "text",
+                    "text": "**Pure** silicon or germanium crystals are **intrinsic semiconductors**."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b013",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_temperature_conduction_en",
+                    "caption": "Temperature affects conductors and semiconductors oppositely."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b014",
+                    "type": "table",
+                    "headers": [
+                      "Material",
+                      "When temperature rises",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "Metal conductor",
+                        "Particles vibrate more and get in the way of the moving electrons",
+                        "Conductivity decreases (resistance increases)"
+                      ],
+                      [
+                        "Semiconductor",
+                        "More bonds break, making more electrons and holes",
+                        "Conductivity increases (resistance decreases)"
+                      ]
+                    ],
+                    "caption": "Effect of temperature"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b015",
+                    "type": "heading",
+                    "text": "Extrinsic semiconductors (doping)"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b016",
+                    "type": "text",
+                    "text": "**Doping** means adding a tiny amount of another element to a pure semiconductor to increase its conductivity. The result is an **extrinsic semiconductor**."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b017",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_doping_en",
+                    "caption": "n-type and p-type doping."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b018",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "n-type",
+                      "p-type"
+                    ],
+                    "rows": [
+                      [
+                        "Added element",
+                        "Group V: phosphorus (P), arsenic (As), antimony (Sb)",
+                        "Group III: boron (B), aluminium (Al), gallium (Ga), indium (In)"
+                      ],
+                      [
+                        "What happens",
+                        "4 of the 5 outer electrons bond; 1 electron is left free",
+                        "Only 3 electrons to bond; one bond is missing an electron, so a hole forms"
+                      ],
+                      [
+                        "Extra carriers",
+                        "Electrons (negative)",
+                        "Holes (positive)"
+                      ],
+                      [
+                        "Name of the added atom",
+                        "Donor (gives electrons)",
+                        "Acceptor (accepts electrons)"
+                      ],
+                      [
+                        "Majority carriers",
+                        "Electrons",
+                        "Holes"
+                      ]
+                    ],
+                    "caption": "n-type and p-type"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t01_b019",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "An n-type semiconductor is **not negatively charged** overall, and a p-type is not positively charged. The names describe the main **carriers**. Each piece is still electrically neutral, because every extra electron or hole comes with a matching charge on the dopant atom."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c11_t02",
+                "display_order": 2,
+                "title": "p-n junction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b001",
+                    "type": "heading",
+                    "text": "Forming a p-n junction"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b002",
+                    "type": "text",
+                    "text": "If one side of a silicon crystal is made p-type and the other side n-type, a **p-n junction** forms where they meet."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_pn_junction_en",
+                    "caption": "The depletion region at a p-n junction."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b004",
+                    "type": "text",
+                    "text": "1. Free electrons from the n-side **diffuse** across to the p-side; holes diffuse from the p-side to the n-side.\n2. Near the junction they **recombine** (an electron fills a hole), so there are no free carriers there. This is the **depletion layer** (depletion region).\n3. The p-side of the depletion layer becomes **negative**, and the n-side **positive**.\n4. This creates a voltage across the junction, the **potential barrier**, which stops further diffusion."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b005",
+                    "type": "table",
+                    "headers": [
+                      "Semiconductor",
+                      "Potential barrier"
+                    ],
+                    "rows": [
+                      [
+                        "Silicon (Si)",
+                        "About 0.7 V"
+                      ],
+                      [
+                        "Germanium (Ge)",
+                        "About 0.3 V"
+                      ]
+                    ],
+                    "caption": "Potential barrier"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b006",
+                    "type": "heading",
+                    "text": "Biasing a p-n junction"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b007",
+                    "type": "text",
+                    "text": "**Biasing** means connecting an external voltage across the junction."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b008",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_bias_circuits_en",
+                    "caption": "Forward and reverse bias (Activity 11.1)."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b009",
+                    "type": "experiment",
+                    "title": "Activity 11.1: Forward and reverse bias",
+                    "aim": "To find out in which direction a diode lets current pass.",
+                    "materials": [
+                      "1N4001 diode, 2.5 V torch bulb, two 1.5 V dry cells (3 V), a switch, a circuit board (breadboard), connecting wires"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect the diode, bulb, switch and 3 V battery in series, with the battery + terminal towards the anode (p side) of the diode.",
+                      "Close the switch and observe the bulb.",
+                      "Reverse only the battery connections and close the switch again."
+                    ],
+                    "observations": "In the first connection the bulb lights. With the battery reversed it does not light.",
+                    "conclusion": "A diode lets current pass in one direction only: when the p side is connected to + (forward bias).",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_bias_depletion_en",
+                    "caption": "What happens to the depletion layer."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t02_b011",
+                    "type": "table",
+                    "headers": [
+                      "",
+                      "Forward bias",
+                      "Reverse bias"
+                    ],
+                    "rows": [
+                      [
+                        "Connection",
+                        "p side to +, n side to −",
+                        "p side to −, n side to +"
+                      ],
+                      [
+                        "Depletion layer",
+                        "Becomes narrower and disappears (above 0.7 V for Si)",
+                        "Becomes wider"
+                      ],
+                      [
+                        "Current",
+                        "Flows (if the voltage is more than the barrier: 0.7 V Si, 0.3 V Ge)",
+                        "Does not flow"
+                      ],
+                      [
+                        "Bulb in Activity 11.1",
+                        "Lights",
+                        "Off"
+                      ]
+                    ],
+                    "caption": "Forward and reverse bias"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c11_t03",
+                "display_order": 3,
+                "title": "p-n junction diode",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b001",
+                    "type": "heading",
+                    "text": "The junction diode"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b002",
+                    "type": "text",
+                    "text": "A component made of one p-n junction is a **junction diode**. It lets current flow only from the p side to the n side."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_diode_symbol_en",
+                    "caption": "Diode structure, symbol and appearance."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b004",
+                    "type": "table",
+                    "headers": [
+                      "Terminal",
+                      "Side",
+                      "How to identify"
+                    ],
+                    "rows": [
+                      [
+                        "Anode (A)",
+                        "p side",
+                        "The end without the ring"
+                      ],
+                      [
+                        "Cathode (K)",
+                        "n side",
+                        "Marked with a white or silver ring"
+                      ]
+                    ],
+                    "caption": "Diode terminals"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b005",
+                    "type": "text",
+                    "text": "- In the symbol, the **arrow (triangle) points in the direction of current** (from anode to cathode); the bar is the cathode.\n- Current flows only when the anode is connected to the positive terminal.\n- Diodes are usually small black cylinders with a code number printed on them, but their appearance varies."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t03_b006",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "A diode's ring end is connected to the + terminal of a battery. Will current flow?",
+                    "answer": "No. The ring marks the cathode; connecting the cathode to + reverse-biases the diode.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c11_t04",
+                "display_order": 4,
+                "title": "Rectification of alternating currents",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b001",
+                    "type": "heading",
+                    "text": "AC and DC"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b002",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_ac_dc_en",
+                    "caption": "Alternating and direct current."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b003",
+                    "type": "definition",
+                    "term": "Rectification",
+                    "definition": "Converting an alternating current into a direct current (current in one direction only).",
+                    "simple_explanation": "Turning AC into DC."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b004",
+                    "type": "text",
+                    "text": "Dynamos and the mains produce AC, but many electronic devices need DC. A diode can rectify because it lets current through in one direction only."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b005",
+                    "type": "heading",
+                    "text": "Half-wave rectification"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b006",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_half_wave_en",
+                    "caption": "Half-wave rectifier and its output."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b007",
+                    "type": "text",
+                    "text": "- A **step-down transformer** lowers the 230 V AC mains to a small voltage (e.g. 3 V).\n- One diode in series with the load resistor R lets current through only in **positive half cycles**.\n- In negative half cycles the diode is reverse-biased: no current.\n- Only half of each wave is used, so it is **half-wave rectification**."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b008",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Exercise 11.1 (in text): Sketch the current through R if the diode in Figure 11.13 is turned round.",
+                    "answer": "Current now flows only during the other (negative) half cycles, in the opposite direction through R. The graph shows half-wave \"humps\" below the time axis, with zero current where the humps were before.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b009",
+                    "type": "heading",
+                    "text": "Full-wave (bridge) rectification"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b010",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_bridge_rectifier_en",
+                    "caption": "A bridge rectifier."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b011",
+                    "type": "experiment",
+                    "title": "Activity 11.2: Bridge rectifier with a dynamo",
+                    "aim": "To change AC from a dynamo into DC using four diodes.",
+                    "materials": [
+                      "Bicycle dynamo (or AC generator), four 1N4001 diodes, centre-zero galvanometer, 100 Ω rheostat, solder and soldering iron, wires"
+                    ],
+                    "safety": [
+                      "The soldering iron is very hot; rest it in its stand."
+                    ],
+                    "steps": [
+                      "Solder the four diodes into a bridge, taking care with anodes and cathodes.",
+                      "Connect the galvanometer and rheostat across the bridge output, and the dynamo to the input X and Y.",
+                      "Turn the dynamo slowly; reduce the deflection with the rheostat if it is too large."
+                    ],
+                    "observations": "The galvanometer needle deflects in one direction only.",
+                    "conclusion": "The bridge has turned the alternating current into a direct current.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b012",
+                    "type": "text",
+                    "text": "**How the bridge works (Figure 11.15):**\n- When X is **positive**, diodes **D1 and D3** conduct (D2 and D4 are reverse-biased).\n- When Y is **positive**, diodes **D2 and D4** conduct.\n- Either way, current passes through the load **in the same direction**.\n- Both halves of the AC wave are used: **full-wave rectification**."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b013",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Each half cycle passes through **two** diodes, each taking about 0.7 V. So 1.4 V is lost. That is why the textbook uses a 4.5 V battery to light a 2.5 V bulb through a bridge: 4.5 − 1.4 = 3.1 V is left for the bulb. With 3 V, only 1.6 V would be left, which is not enough."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b014",
+                    "type": "heading",
+                    "text": "Smoothing"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b015",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_smoothing_en",
+                    "caption": "Smoothing with a capacitor."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b016",
+                    "type": "text",
+                    "text": "Rectified current flows one way but rises and falls between zero and a maximum. Most devices need a steady voltage like a battery's."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b017",
+                    "type": "text",
+                    "text": "- A large **capacitor** (e.g. 1000 µF or 2000 µF) is connected **in parallel** with the output.\n- When the voltage rises, the capacitor **charges**.\n- When the voltage falls, the capacitor **discharges** through the load, so the output never falls to zero.\n- The discharge cannot flow back through the diode (it conducts only one way).\n- **Larger capacitance gives smoother output**, and full-wave output smooths better than half-wave."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b018",
+                    "type": "heading",
+                    "text": "Protecting a DC device"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b019",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_reverse_protection_en",
+                    "caption": "A diode protects against a reversed battery."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b020",
+                    "type": "text",
+                    "text": "A diode in series with a DC device lets current flow only when the battery is connected the right way. If the battery is reversed, the diode is reverse-biased, no current flows, and the device is not damaged."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b021",
+                    "type": "heading",
+                    "text": "Light emitting diodes (LEDs)"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b022",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_led_en",
+                    "caption": "LED symbol and terminals."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b023",
+                    "type": "text",
+                    "text": "- An LED is a p-n junction (made of materials such as **gallium arsenide, GaAs**) that **gives out light when forward-biased**.\n- **Longer leg = anode (+)**; **shorter leg / flat edge on the rim = cathode (−)**.\n- LEDs come in red, yellow, green, blue, white, and infrared and ultraviolet types.\n- Uses: indicator lights, large TV screens, home and street lighting, torches.\n- Advantages: **very low power** and **very long life** (about 50 000 hours)."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b024",
+                    "type": "table",
+                    "headers": [
+                      "Colour",
+                      "Material",
+                      "Minimum voltage"
+                    ],
+                    "rows": [
+                      [
+                        "Red",
+                        "GaAs",
+                        "1.8 V"
+                      ],
+                      [
+                        "Orange",
+                        "GaAsP",
+                        "2 V"
+                      ],
+                      [
+                        "Yellow",
+                        "AlInGaP",
+                        "1.8 V"
+                      ],
+                      [
+                        "Green",
+                        "GaP",
+                        "2.2 V"
+                      ],
+                      [
+                        "Blue",
+                        "GaN",
+                        "5 V (as printed; typical blue LEDs need about 3 V)"
+                      ]
+                    ],
+                    "caption": "Minimum forward voltage of coloured LEDs (extra knowledge)"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b025",
+                    "type": "text",
+                    "text": "An LED normally takes 10–20 mA. More current makes it brighter but shortens its life. Each LED gives one colour; the plastic cover is tinted so you can tell the colour when it is off."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b026",
+                    "type": "heading",
+                    "text": "Solar cells"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b027",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_solar_cells_en",
+                    "caption": "Solar panels on a house."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t04_b028",
+                    "type": "text",
+                    "text": "- A solar cell is a silicon **p-n junction** made so that light can reach the junction.\n- When **sunlight** falls on it, a small **voltage (e.m.f.)** is produced.\n- Many cells connected in **series and parallel** form a **solar panel** (e.g. 12 V or 15 V, large currents).\n- First used in satellites; now cheap enough for homes, clocks, calculators and solar vehicles.\n- Advantages: free energy from the Sun, no harmful emissions, long life."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g11_c11_t05",
+                "display_order": 5,
+                "title": "Transistors",
+                "blocks": [
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b001",
+                    "type": "heading",
+                    "text": "What is a transistor?"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b002",
+                    "type": "text",
+                    "text": "A transistor has **three** semiconductor regions forming **two p-n junctions**. There are two types: **npn** and **pnp**."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b003",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_transistor_types_en",
+                    "caption": "npn and pnp transistors and their symbols."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b004",
+                    "type": "table",
+                    "headers": [
+                      "Terminal",
+                      "Letter",
+                      "Job"
+                    ],
+                    "rows": [
+                      [
+                        "Emitter",
+                        "E",
+                        "Sends out (emits) carriers"
+                      ],
+                      [
+                        "Base",
+                        "B",
+                        "The thin middle layer that controls the flow"
+                      ],
+                      [
+                        "Collector",
+                        "C",
+                        "Collects the carriers"
+                      ]
+                    ],
+                    "caption": "Transistor terminals"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b005",
+                    "type": "table",
+                    "headers": [
+                      "",
+                      "npn",
+                      "pnp"
+                    ],
+                    "rows": [
+                      [
+                        "Layers",
+                        "n – p – n",
+                        "p – n – p"
+                      ],
+                      [
+                        "Carriers",
+                        "Electrons",
+                        "Holes"
+                      ],
+                      [
+                        "Arrow on the emitter",
+                        "Points **out**",
+                        "Points **in**"
+                      ],
+                      [
+                        "Current flows",
+                        "Collector → emitter",
+                        "Emitter → collector"
+                      ],
+                      [
+                        "Connect C to",
+                        "+",
+                        "−"
+                      ]
+                    ],
+                    "caption": "npn and pnp"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b006",
+                    "type": "text",
+                    "text": "Carriers always move from emitter to collector. For a transistor to work (biasing), the **base–emitter junction is forward-biased** and the **base–collector junction is reverse-biased**. In O/L circuits only **npn** transistors are used (e.g. 2SC828, 2SD400, 2SD313, 2SC1061). Terminal positions differ between types, so check a data book."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b007",
+                    "type": "heading",
+                    "text": "The transistor as a current amplifier"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b008",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_current_amplifier_en",
+                    "caption": "Current amplifier circuit (Activity 11.3)."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b009",
+                    "type": "experiment",
+                    "title": "Activity 11.3: Current amplification",
+                    "aim": "To show that a small base current controls a large collector current.",
+                    "materials": [
+                      "2SD400 transistor, two 2.5 V bulbs (L1 in the base circuit, L2 in the collector circuit), batteries, two switches S1 and S2, a 10 kΩ variable resistor (VR), circuit board"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Build the circuit with both switches open.",
+                      "Close S1 and adjust VR until L1 just begins to glow; open S1.",
+                      "Try each combination of S1 and S2 and record the brightness of L1 and L2."
+                    ],
+                    "observations": "S1 off, S2 off: both off. S1 on, S2 off: L1 dim, L2 off. S1 off, S2 on: both off. S1 on, S2 on: L1 dim, L2 bright.",
+                    "conclusion": "Collector current flows only when base current flows, and a small base current (I_B) gives a large collector current (I_C). This is current amplification.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b010",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "**Small base current in → large collector current out.** No base current means no collector current, even if the collector circuit has a battery."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b011",
+                    "type": "heading",
+                    "text": "The transistor as a signal amplifier"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b012",
+                    "type": "experiment",
+                    "title": "Activity 11.4: Amplifying a sound signal",
+                    "aim": "To amplify an audio signal with a transistor.",
+                    "materials": [
+                      "2SD400 transistor, 22 kΩ resistor, 8 Ω speaker, 0.1 µF capacitor, 3 V battery, audio frequency (AF) signal generator, circuit board"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect the AF generator directly to the speaker and set it so the sound is just audible.",
+                      "Build the amplifier circuit (speaker in the collector circuit, 22 kΩ resistor from + to the base, 0.1 µF capacitor at the input).",
+                      "Connect the same small signal to the input A and B."
+                    ],
+                    "observations": "The sound from the speaker is much louder.",
+                    "conclusion": "The transistor amplifies the signal.",
+                    "explanation": "The 22 kΩ resistor gives the base the 0.7 V forward bias it needs; the 0.1 µF capacitor lets only the alternating signal reach the base.",
+                    "exam_tip": "A UM66 musical integrated circuit can be used as the signal source (extra knowledge)."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b013",
+                    "type": "heading",
+                    "text": "The transistor as a switch"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b014",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_transistor_switch_en",
+                    "caption": "Collector current switches on near 0.7 V."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b015",
+                    "type": "experiment",
+                    "title": "Activity 11.5: Switching action",
+                    "aim": "To find the base–emitter voltage at which a transistor switches on.",
+                    "materials": [
+                      "2SD313 transistor, multimeter (2.5 V DC range), 2.5 V bulb, 3 V battery, 10 kΩ variable resistor, 10 kΩ resistor, switch, circuit board"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect the voltmeter between base (+) and emitter.",
+                      "Slowly increase the resistance of VR while watching the voltmeter and bulb."
+                    ],
+                    "observations": "The bulb starts to light at about 0.7 V and is fully bright at about 0.8 V.",
+                    "conclusion": "Below 0.7 V the transistor is OFF (an open switch). Above about 0.7 V it is ON (a closed switch).",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b016",
+                    "type": "heading",
+                    "text": "Automatic dark switch"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b017",
+                    "type": "text",
+                    "text": "A **light dependent resistor (LDR)** has a very low resistance in light (about 1 Ω, as given in the textbook) and a very high resistance in the dark (about 100 kΩ)."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b018",
+                    "type": "image",
+                    "image_ref": "img_g11_c11_dark_switch_en",
+                    "caption": "A light-operated switch with an LDR."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b019",
+                    "type": "experiment",
+                    "title": "Activity 11.6: Lamp that switches on in the dark",
+                    "aim": "To build a circuit that lights a bulb automatically in the dark.",
+                    "materials": [
+                      "D400 (or D313) transistor, LDR, 10 kΩ variable resistor (VR), 2.5 V bulb, 3 V battery, circuit board"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Connect VR between + and the base, the LDR between the base and the emitter (0 V), and the bulb in the collector circuit.",
+                      "Cover the LDR with a finger and adjust VR until the bulb lights.",
+                      "Uncover the LDR."
+                    ],
+                    "observations": "In the dark (covered) the bulb lights; in the light it goes out.",
+                    "conclusion": "The transistor acts as a switch controlled by light.",
+                    "explanation": "VR and LDR share the 3 V (a potential divider). In the dark the LDR's resistance is high, so the base voltage rises above 0.7 V: ON. In light the LDR's resistance is low, so the base voltage falls below 0.7 V: OFF.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b020",
+                    "type": "worked_example",
+                    "title": "Base voltage of the dark switch (extra knowledge)",
+                    "level": "intermediate",
+                    "problem": "In the potential divider, R1 = 10 kΩ (top) and R2 is the LDR (bottom), across 3 V. What value of R2 makes the base voltage 0.7 V?",
+                    "given": [
+                      "Supply 3 V; R1 = 10 000 Ω; V_B = 0.7 V"
+                    ],
+                    "required": "R2",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "V_B = 3 × R2 ÷ (R1 + R2)",
+                        "explanation": "Potential divider formula"
+                      },
+                      {
+                        "step": 2,
+                        "working": "0.7 = 3 × R2 ÷ (10 000 + R2)",
+                        "explanation": "Substitute"
+                      },
+                      {
+                        "step": 3,
+                        "working": "0.7 × (10 000 + R2) = 3R2, so 7000 + 0.7R2 = 3R2",
+                        "explanation": "Multiply both sides by (10 000 + R2)"
+                      },
+                      {
+                        "step": 4,
+                        "working": "7000 = 2.3R2, so R2 = 3043 Ω",
+                        "explanation": "Rearrange"
+                      }
+                    ],
+                    "final_answer": "About 3 kΩ. When it gets dark enough for the LDR's resistance to rise above about 3 kΩ, the transistor switches ON and the bulb lights.",
+                    "common_mistake": "The textbook's last line says \"(switch opens)\"; at this point the transistor turns ON, i.e. it acts as a CLOSED switch."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b021",
+                    "type": "heading",
+                    "text": "Answers to Exercise 11.1 (end of chapter)"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b022",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "Metals: free electrons carry the current. Semiconductors: both free electrons (negative) and holes (positive) carry current"
+                      ],
+                      [
+                        "(ii)",
+                        "In metals, conductivity decreases as temperature rises. In semiconductors, conductivity increases (more bonds break, more carriers)"
+                      ]
+                    ],
+                    "caption": "Question 1"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b023",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "An LED needs a minimum forward voltage (about 1.8–2 V or more) to light. One dry cell gives only 1.5 V; two cells give 3 V, which is enough"
+                      ],
+                      [
+                        "(ii)",
+                        "Indicator lights on TVs and chargers; torches; traffic lights; street and home lighting; display screens"
+                      ],
+                      [
+                        "(iii)",
+                        "They use much less power (less electricity cost), last far longer (about 50 000 h) and produce little heat"
+                      ]
+                    ],
+                    "caption": "Question 2"
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b024",
+                    "type": "text",
+                    "text": "**Question 3 (garage door model):** Use the dark-switch circuit but **swap the LDR and the variable resistor**: put the **LDR between +3 V and the base**, and the **variable resistor between the base and the emitter (0 V)**. Put the **3 V motor in the collector circuit** (between + and the collector, where the bulb was). When headlights fall on the LDR, its resistance drops, the base voltage rises above 0.7 V, the transistor switches on, and the motor turns to open the door. Components: npn transistor (D400/D313), LDR, 10 kΩ variable resistor, 3 V motor, 3 V battery, connecting wires."
+                  },
+                  {
+                    "block_id": "sci_g11_c11_f_t05_b025",
+                    "type": "table",
+                    "headers": [
+                      "Part",
+                      "Answer"
+                    ],
+                    "rows": [
+                      [
+                        "(i)",
+                        "With X negative and Y positive (as drawn): current flows Y → D5 → D2 → D6 → X, so **D5, D2 and D6** light"
+                      ],
+                      [
+                        "(ii)",
+                        "Current arrows point through D5 from the bottom junction to the right junction, down through D2 to the left junction, and through D6 up to the top junction (X)"
+                      ],
+                      [
+                        "(iii)",
+                        "Reversed (X positive): current flows X → D1 → D2 → D4 → Y, so **D1, D2 and D4** light. D2 lights both times (the current through the output part is always in the same direction); D3 never lights"
+                      ],
+                      [
+                        "(iv)",
+                        "Nothing lights: three LEDs in series need 3 × 1.8 = 5.4 V, but a 3 V battery gives only 3 V"
+                      ]
+                    ],
+                    "caption": "Question 4: bridge of LEDs (each needs 1.8 V)"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Conductors have many free electrons; insulators almost none; semiconductors (Si, Ge) a few, carried by both electrons and holes. Heating lowers the conductivity of metals but raises that of semiconductors.",
+                "Intrinsic = pure. Doping with group V gives n-type (donor, extra electrons); with group III gives p-type (acceptor, holes).",
+                "A p-n junction has a depletion layer and a potential barrier (0.7 V Si, 0.3 V Ge). Forward bias (p to +) conducts; reverse bias does not.",
+                "Diode: anode (p) and cathode (n, ring). The arrow shows the current direction.",
+                "Rectification: one diode gives half-wave DC; a bridge of four diodes gives full-wave DC; a large capacitor smooths it. A series diode protects against a reversed battery.",
+                "LEDs give light when forward-biased (long leg = anode); solar cells are p-n junctions that produce a voltage in light.",
+                "Transistors (npn, pnp) have emitter, base, collector. A small base current controls a large collector current (amplifier); the transistor switches on when V_BE is above about 0.7 V (switch). An LDR potential divider makes an automatic dark switch."
+              ],
+              "key_formulae": [
+                "V_B = V × R2 ÷ (R1 + R2)"
+              ],
+              "essential_exam_points": [
+                "Learn the diode and transistor symbols and which way the arrows point.",
+                "For bridge circuits, trace the current from + through each forward-biased diode."
+              ],
+              "learning_checklist": [
+                "Can I explain why a semiconductor conducts better when warm?",
+                "Can I draw a bridge rectifier and show the current path in both half cycles?"
               ]
             }
           }
