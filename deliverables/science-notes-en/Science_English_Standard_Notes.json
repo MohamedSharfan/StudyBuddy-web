@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 15,
+      "chapter_count": 16,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -12515,6 +12515,1469 @@
                 "I can analyse hydraulic machines, including distances moved.",
                 "I can explain barometers and the applications of atmospheric pressure.",
                 "I can solve upthrust, density and floating problems."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c16",
+          "chapter_number": 16,
+          "display_order": 16,
+          "chapter_name": "Changes in matter",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c16_t01",
+              "topic_number": "16.1",
+              "display_order": 1,
+              "title": "Chemical changes"
+            },
+            {
+              "topic_id": "sci_g10_c16_t02",
+              "topic_number": "16.2",
+              "display_order": 2,
+              "title": "Chemical equations"
+            },
+            {
+              "topic_id": "sci_g10_c16_t03",
+              "topic_number": "16.3",
+              "display_order": 3,
+              "title": "Reactivity of metals"
+            },
+            {
+              "topic_id": "sci_g10_c16_t04",
+              "topic_number": "16.4",
+              "display_order": 4,
+              "title": "Activity series"
+            },
+            {
+              "topic_id": "sci_g10_c16_t05",
+              "topic_number": "16.5",
+              "display_order": 5,
+              "title": "Gases - their preparation, properties and uses"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Distinguish physical and chemical changes using evidence",
+                "Classify reactions as combination, decomposition, single displacement or double displacement, and recognise reactions that fit none of these",
+                "Balance equations by inspection and use them for mole and mass calculations",
+                "Build the activity series from reactions with air, water, acids and salt solutions, and apply it to storage, corrosion, cells and extraction",
+                "Explain the chemistry of the blast furnace and the separation of gold",
+                "Prepare, collect and identify H₂, O₂ and CO₂, justifying each method from the properties of the gas"
+              ],
+              "why_it_matters": "Reaction types and the activity series let you predict what will happen before you mix anything. Balanced equations turn chemistry into numbers: how much ore, fuel and limestone a steel plant needs, or how much CO₂ it releases.",
+              "after_this_chapter": "You should be able to predict products, write balanced equations, carry out mass calculations, and justify practical set-ups and tests."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c16_s_t00_b001",
+                "type": "heading",
+                "text": "Checklist"
+              },
+              {
+                "block_id": "sci_g10_c16_s_t00_b002",
+                "type": "table",
+                "headers": [
+                  "Skill",
+                  "Quick check"
+                ],
+                "rows": [
+                  [
+                    "Valencies and formulae",
+                    "Al³⁺ and Cl⁻ give AlCl₃; Pb²⁺ and NO₃⁻ give Pb(NO₃)₂"
+                  ],
+                  [
+                    "Relative molecular mass",
+                    "CaCO₃ = 40 + 12 + 3 × 16 = 100"
+                  ],
+                  [
+                    "Mole relationship",
+                    "mass (g) = moles × molar mass (g mol⁻¹)"
+                  ],
+                  [
+                    "Conservation of mass",
+                    "Total mass of reactants = total mass of products"
+                  ]
+                ],
+                "caption": "What you must already know"
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c16_t01",
+                "display_order": 1,
+                "title": "Chemical changes",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b001",
+                    "type": "heading",
+                    "text": "Physical versus chemical"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b002",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Physical change",
+                      "Chemical change"
+                    ],
+                    "rows": [
+                      [
+                        "New substance?",
+                        "No; only the arrangement or state of the particles changes",
+                        "Yes; atoms are rearranged into new substances"
+                      ],
+                      [
+                        "Composition",
+                        "Unchanged",
+                        "Changed"
+                      ],
+                      [
+                        "Typical evidence",
+                        "Change of state or shape",
+                        "Light or flame, heat change, effervescence, colour change, precipitate"
+                      ],
+                      [
+                        "Examples (Table 16.1)",
+                        "Crushing stone, melting wax, vaporising water, condensation",
+                        "Burning firewood, heating limestone, heating KMnO₄, rusting"
+                      ]
+                    ],
+                    "caption": "Comparing the two kinds of change"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b003",
+                    "type": "experiment",
+                    "title": "Activity 16.1: Physical or chemical?",
+                    "aim": "To classify four changes from observations.",
+                    "materials": [
+                      "Mg ribbon, dilute H₂SO₄, NaOH pellets, moth ball, two spoons, beakers, Bunsen burner, thermometer"
+                    ],
+                    "safety": [
+                      "NaOH is corrosive; avoid staring at burning Mg; wear eye protection."
+                    ],
+                    "steps": [
+                      "(i) Moth ball on a hot spoon, covered by a second spoon. (ii) Burn Mg ribbon. (iii) Add NaOH pellets to dilute H₂SO₄ and record the temperature change. (iv) Put Mg ribbon in dilute H₂SO₄."
+                    ],
+                    "observations": "(i) Melts and vaporises; white solid deposits on the cold spoon. (ii) Bright white flame; white ash. (iii) Pellets dissolve; temperature rises. (iv) Effervescence; the ribbon dissolves; the beaker warms.",
+                    "conclusion": "(i) is physical: naphthalene sublimes and deposits again unchanged. (ii)–(iv) are chemical: MgO; sodium sulphate and water (neutralisation); MgSO₄ and H₂.",
+                    "explanation": "In (iii) a heat change on its own is weak evidence, since dissolving can also release heat. Here, however, the acid is neutralised (2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O), so new substances form.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b004",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Is dissolving NaOH pellets in pure water a chemical change, given that the water gets hot?",
+                    "answer": "At this level it is treated as a physical change (dissolving): no new substance is formed, and evaporating the water gives NaOH back. Heat alone does not prove a reaction; you need evidence of a new substance.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b005",
+                    "type": "heading",
+                    "text": "Reaction types"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_signs_chemical_change_en",
+                    "caption": "Evidence that a reaction has occurred."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b007",
+                    "type": "experiment",
+                    "title": "Activity 16.2: Four reactions",
+                    "aim": "To compare reactants and products in four reactions.",
+                    "materials": [
+                      "Mg ribbon, KMnO₄ crystals, CuSO₄ solution, zinc granules, BaCl₂ and Na₂SO₄ solutions, test tubes, boiling tubes, burner, splint"
+                    ],
+                    "safety": [
+                      "Barium salts are toxic. Point heated tubes away from people."
+                    ],
+                    "steps": [
+                      "(i) Burn Mg in air. (ii) Heat KMnO₄ and test with a glowing splint. (iii) Add Zn to CuSO₄(aq). (iv) Mix BaCl₂(aq) and Na₂SO₄(aq)."
+                    ],
+                    "observations": "(i) Silvery metal → bright white flame → white powder. (ii) Purple-black crystals crackle; the splint relights; a dark residue remains. (iii) Blue fades; brown copper deposits on the grey zinc. (iv) Two colourless solutions → dense white precipitate.",
+                    "conclusion": "Combination, decomposition, single displacement and double displacement respectively.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_reaction_types_en",
+                    "caption": "General patterns of the four reaction types."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b009",
+                    "type": "table",
+                    "headers": [
+                      "Type",
+                      "General form",
+                      "Textbook example",
+                      "Further examples"
+                    ],
+                    "rows": [
+                      [
+                        "Combination",
+                        "A + B → C",
+                        "2Mg + O₂ → 2MgO",
+                        "C + O₂ → CO₂; CO₂ + C → 2CO; CaO + H₂O → Ca(OH)₂; H₂ + Cl₂ → 2HCl"
+                      ],
+                      [
+                        "Decomposition",
+                        "A → B + C",
+                        "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂",
+                        "CaCO₃ → CaO + CO₂; 2H₂O₂ → 2H₂O + O₂; 2Ag₂O → 4Ag + O₂"
+                      ],
+                      [
+                        "Single displacement",
+                        "A + BC → AC + B",
+                        "Zn + CuSO₄ → ZnSO₄ + Cu",
+                        "Mg + CuSO₄ → MgSO₄ + Cu; Mg + 2HCl → MgCl₂ + H₂; 2KBr + Cl₂ → 2KCl + Br₂"
+                      ],
+                      [
+                        "Double displacement",
+                        "AB + CD → AD + CB",
+                        "BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl",
+                        "FeSO₄ + 2NaOH → Fe(OH)₂ + Na₂SO₄; CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl"
+                      ]
+                    ],
+                    "caption": "Four reaction types"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b010",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Single displacement always has an **uncombined element** on each side. Double displacement has **two compounds on each side** and usually a precipitate, a gas or water as the \"driving\" product. Note that 2KBr + Cl₂ → 2KCl + Br₂ is a non-metal displacing a non-metal: chlorine is more reactive than bromine."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t01_b011",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Not every reaction fits one of the four boxes. Fe₂O₃ + 3CO → 2Fe + 3CO₂ (oxygen transferred from Fe to C) and combustion of methane (CH₄ + 2O₂ → CO₂ + 2H₂O) are better described as redox and combustion reactions."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c16_t02",
+                "display_order": 2,
+                "title": "Chemical equations",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b001",
+                    "type": "heading",
+                    "text": "Balancing by inspection"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b002",
+                    "type": "text",
+                    "text": "An equation is a statement of conservation of atoms. Balance by changing **coefficients only**: subscripts define the substance."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b003",
+                    "type": "bullets",
+                    "items": [
+                      "Balance the element that appears in the fewest formulae first.",
+                      "Treat an unchanged radical (SO₄, NO₃, CO₃, OH) as a single unit.",
+                      "Balance lone elements (H₂, O₂, Cl₂) last.",
+                      "If an odd number must be doubled (e.g. O in Al₂O₃), use the lowest common multiple."
+                    ],
+                    "title": "Strategy for harder equations"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b004",
+                    "type": "worked_example",
+                    "title": "Textbook examples",
+                    "level": "foundation",
+                    "problem": "Balance (a) Mg + O₂ → MgO (b) Al + HCl → AlCl₃ + H₂.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 2MgO for oxygen, then 2Mg: 2Mg + O₂ → 2MgO",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) LCM(2, 3) = 6 → 6HCl; then 2AlCl₃ and 3H₂; then 2Al",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "(a) 2Mg + O₂ → 2MgO (b) 2Al + 6HCl → 2AlCl₃ + 3H₂"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b005",
+                    "type": "worked_example",
+                    "title": "Textbook practice set",
+                    "level": "intermediate",
+                    "problem": "Balance Na + O₂ → Na₂O; Al + O₂ → Al₂O₃; N₂ + H₂ → NH₃; H₂ + O₂ → H₂O; KClO₃ → KCl + O₂.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "4Na + O₂ → 2Na₂O",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "4Al + 3O₂ → 2Al₂O₃",
+                        "explanation": "LCM of 2 and 3 for oxygen is 6."
+                      },
+                      {
+                        "step": 3,
+                        "working": "N₂ + 3H₂ → 2NH₃",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "2H₂ + O₂ → 2H₂O",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "2KClO₃ → 2KCl + 3O₂",
+                        "explanation": "LCM of 3 and 2 is 6."
+                      }
+                    ],
+                    "final_answer": "As shown"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b006",
+                    "type": "table",
+                    "headers": [
+                      "Word equation",
+                      "Balanced equation",
+                      "Type"
+                    ],
+                    "rows": [
+                      [
+                        "1a Mg + oxygen",
+                        "2Mg + O₂ → 2MgO",
+                        "Combination"
+                      ],
+                      [
+                        "1b Zn + copper sulphate",
+                        "Zn + CuSO₄ → ZnSO₄ + Cu",
+                        "Single displacement"
+                      ],
+                      [
+                        "2a Mg + hydrochloric acid",
+                        "Mg + 2HCl → MgCl₂ + H₂",
+                        "Single displacement"
+                      ],
+                      [
+                        "2b Ferrous sulphate + sodium hydroxide",
+                        "FeSO₄ + 2NaOH → Fe(OH)₂ + Na₂SO₄",
+                        "Double displacement"
+                      ],
+                      [
+                        "3a Heating calcium carbonate",
+                        "CaCO₃ → CaO + CO₂",
+                        "Decomposition"
+                      ],
+                      [
+                        "3b Iron + sulphur",
+                        "Fe + S → FeS",
+                        "Combination"
+                      ],
+                      [
+                        "4a Calcium chloride + sodium carbonate",
+                        "CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl",
+                        "Double displacement"
+                      ],
+                      [
+                        "4b Iron oxide + carbon monoxide",
+                        "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+                        "Reduction of iron oxide (redox); does not fit the four types neatly"
+                      ],
+                      [
+                        "5a Sodium + oxygen",
+                        "4Na + O₂ → 2Na₂O",
+                        "Combination"
+                      ],
+                      [
+                        "5b Sodium + water",
+                        "2Na + 2H₂O → 2NaOH + H₂",
+                        "Single displacement"
+                      ]
+                    ],
+                    "caption": "Assignment 16.1"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b007",
+                    "type": "heading",
+                    "text": "Quantitative information"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_equation_information_en",
+                    "caption": "Moles and masses from Fe₂O₃ + 3CO → 2Fe + 3CO₂."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b009",
+                    "type": "text",
+                    "text": "A balanced equation fixes the **mole ratio**. Multiplying by molar masses gives the **mass ratio**, which tells a manufacturer the proportions to mix for maximum product with no waste."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b010",
+                    "type": "table",
+                    "headers": [
+                      "Quantity",
+                      "Fe₂O₃",
+                      "3CO",
+                      "2Fe",
+                      "3CO₂"
+                    ],
+                    "rows": [
+                      [
+                        "Moles",
+                        "1",
+                        "3",
+                        "2",
+                        "3"
+                      ],
+                      [
+                        "Molar mass / g mol⁻¹",
+                        "160",
+                        "28",
+                        "56",
+                        "44"
+                      ],
+                      [
+                        "Mass / g",
+                        "160",
+                        "84",
+                        "112",
+                        "132"
+                      ]
+                    ],
+                    "caption": "Fe₂O₃ + 3CO → 2Fe + 3CO₂ (Fe = 56, C = 12, O = 16)"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b011",
+                    "type": "worked_example",
+                    "title": "Exercise 7(iv): 100 kg of haematite",
+                    "level": "exam",
+                    "problem": "Using Fe₂O₃ + 3CO → 2Fe + 3CO₂, find the masses of iron formed, CO used and CO₂ released when 100 kg of haematite is reduced.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Moles of Fe₂O₃ = 100 000 g ÷ 160 g mol⁻¹ = 625 mol",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Fe: 2 × 625 = 1250 mol × 56 = 70 000 g = 70 kg",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "CO: 3 × 625 = 1875 mol × 28 = 52 500 g = 52.5 kg",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "CO₂: 1875 mol × 44 = 82 500 g = 82.5 kg",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "Check: 100 + 52.5 = 70 + 82.5 = 152.5 kg ✓",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "70 kg Fe; 52.5 kg CO; 82.5 kg CO₂"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b012",
+                    "type": "worked_example",
+                    "title": "More practice with masses",
+                    "level": "exam",
+                    "problem": "(a) What mass of CO₂ is given off when 25 g of CaCO₃ is heated completely? (b) What mass of copper is displaced when 6.5 g of zinc reacts completely with excess CuSO₄ solution? (c) What mass of oxygen can be obtained from 31.6 g of KMnO₄? (Ca = 40, C = 12, O = 16, Zn = 65, Cu = 63.5, K = 39, Mn = 55)",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) CaCO₃ → CaO + CO₂: 100 g gives 44 g, so 25 g gives 25 × 44 ÷ 100 = 11 g",
+                        "explanation": "1 : 1 mole ratio."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Zn + CuSO₄ → ZnSO₄ + Cu: 6.5 ÷ 65 = 0.1 mol Zn → 0.1 mol Cu = 6.35 g",
+                        "explanation": "1 : 1 mole ratio."
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂: M(KMnO₄) = 158; 31.6 ÷ 158 = 0.2 mol → 0.1 mol O₂ = 3.2 g",
+                        "explanation": "2 : 1 mole ratio."
+                      }
+                    ],
+                    "final_answer": "(a) 11 g (b) 6.35 g (c) 3.2 g",
+                    "common_mistake": "Using a 1 : 1 ratio in (c). Always read the coefficients."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t02_b013",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "State symbols, (s), (l), (g) and (aq), give extra information: 2Mg(s) + O₂(g) → 2MgO(s)."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c16_t03",
+                "display_order": 3,
+                "title": "Reactivity of metals",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b001",
+                    "type": "heading",
+                    "text": "Four tests of reactivity"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b002",
+                    "type": "text",
+                    "text": "Metals react by losing electrons to form positive ions. The more easily a metal does this, the more reactive it is. We compare metals by their reactions with oxygen, water, dilute acids and other metals' salt solutions."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b003",
+                    "type": "experiment",
+                    "title": "Activity 16.3: Exposure to air",
+                    "aim": "To compare the reactivity of sodium and magnesium with air.",
+                    "materials": [
+                      "Freshly cut sodium (handled by the teacher), cleaned 2 cm Mg ribbon"
+                    ],
+                    "safety": [
+                      "Sodium only with tongs; never touch."
+                    ],
+                    "steps": [
+                      "Expose both metals to air and observe their surfaces."
+                    ],
+                    "observations": "Sodium's lustre disappears within moments; magnesium shows no noticeable change.",
+                    "conclusion": "Sodium reacts much faster with air (O₂ and moisture) than magnesium does.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b004",
+                    "type": "table",
+                    "headers": [
+                      "Metals",
+                      "Behaviour",
+                      "Equation"
+                    ],
+                    "rows": [
+                      [
+                        "Na, K",
+                        "Tarnish at once in air; burn vigorously",
+                        "4Na + O₂ → 2Na₂O"
+                      ],
+                      [
+                        "Mg",
+                        "Slow at room temperature; burns brilliantly when ignited",
+                        "2Mg + O₂ → 2MgO"
+                      ],
+                      [
+                        "Zn, Fe, Cu",
+                        "Surface dulls on heating; long heating forms the oxide",
+                        "2Zn + O₂ → 2ZnO"
+                      ],
+                      [
+                        "Ag, Pt, Au",
+                        "No oxide forms however strongly heated",
+                        "–"
+                      ]
+                    ],
+                    "caption": "Reaction with oxygen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b005",
+                    "type": "experiment",
+                    "title": "Activity 16.4: Sodium and cold water",
+                    "aim": "To observe the reaction of sodium with cold water.",
+                    "materials": [
+                      "Trough of water, a green-gram-sized piece of sodium, red litmus"
+                    ],
+                    "safety": [
+                      "Teacher demonstration behind a screen; a tiny piece only."
+                    ],
+                    "steps": [
+                      "Add the sodium to water containing red litmus paper."
+                    ],
+                    "observations": "The sodium melts into a ball and darts about with a hissing sound; it may ignite if it stops moving; red litmus turns blue.",
+                    "conclusion": "2Na + 2H₂O → 2NaOH + H₂. The reaction is violent and gives an alkaline solution.",
+                    "explanation": "The reaction is exothermic enough to melt sodium (low melting point). If the hydrogen is heated enough it ignites. Sodium floats because it is less dense than water.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b006",
+                    "type": "experiment",
+                    "title": "Activity 16.5: Magnesium with cold and hot water",
+                    "aim": "To compare magnesium with cold and hot water.",
+                    "materials": [
+                      "Beaker, water, cleaned Mg ribbon, burner"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Put the ribbon in cold water, then heat the water."
+                    ],
+                    "observations": "No visible change in cold water; bubbles form in hot water.",
+                    "conclusion": "Mg + 2H₂O → Mg(OH)₂ + H₂ in hot water. With steam the reaction is rapid: Mg + H₂O → MgO + H₂.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_metal_water_en",
+                    "caption": "Reactivity with water decreases down the series."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b008",
+                    "type": "table",
+                    "headers": [
+                      "Metal",
+                      "Cold",
+                      "Hot",
+                      "Steam",
+                      "Product with steam"
+                    ],
+                    "rows": [
+                      [
+                        "Na",
+                        "Violent",
+                        "–",
+                        "–",
+                        "–"
+                      ],
+                      [
+                        "Mg",
+                        "Negligible",
+                        "Slow",
+                        "Rapid",
+                        "MgO + H₂"
+                      ],
+                      [
+                        "Al, Zn",
+                        "No",
+                        "No",
+                        "On heating",
+                        "Al₂O₃ or ZnO + H₂"
+                      ],
+                      [
+                        "Fe",
+                        "No",
+                        "No",
+                        "On heating, reversible",
+                        "3Fe + 4H₂O ⇌ Fe₃O₄ + 4H₂"
+                      ],
+                      [
+                        "Ag, Pt, Au",
+                        "No",
+                        "No",
+                        "No",
+                        "–"
+                      ]
+                    ],
+                    "caption": "Reaction with water"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b009",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Aluminium is above zinc in the series, yet aluminium pans do not react with boiling water. Why?",
+                    "answer": "Aluminium is covered by a thin, tough, unreactive layer of aluminium oxide that stops water reaching the metal. This layer also explains why aluminium does not need special protection from tarnishing (Exercise 5 iii).",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b010",
+                    "type": "experiment",
+                    "title": "Activity 16.6: Metals with dilute hydrochloric acid",
+                    "aim": "To rank metals by their rate of reaction with dilute HCl.",
+                    "materials": [
+                      "Dilute HCl, identical test tubes, cleaned Mg, Al, Zn, Fe and Cu of similar size"
+                    ],
+                    "safety": [
+                      "Never use K, Na or Ca with acids: the reaction is explosive."
+                    ],
+                    "steps": [
+                      "Add equal volumes of acid to each tube, then one metal to each, and compare the effervescence."
+                    ],
+                    "observations": "Mg, Al and Zn effervesce rapidly; Fe slowly; Cu not at all.",
+                    "conclusion": "Rate of reaction with acid: Mg > Al, Zn > Fe ≫ Cu (none). Metal + dilute acid → salt + hydrogen.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Use the same acid concentration and volume, similar metal surface area and clean surfaces, so that the comparison is fair."
+                    ],
+                    "image_ref": "img_g10_c16_metal_acid_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b011",
+                    "type": "table",
+                    "headers": [
+                      "Metal",
+                      "With HCl",
+                      "With H₂SO₄"
+                    ],
+                    "rows": [
+                      [
+                        "Mg",
+                        "Mg + 2HCl → MgCl₂ + H₂",
+                        "Mg + H₂SO₄ → MgSO₄ + H₂"
+                      ],
+                      [
+                        "Al",
+                        "2Al + 6HCl → 2AlCl₃ + 3H₂",
+                        "2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂"
+                      ],
+                      [
+                        "Zn",
+                        "Zn + 2HCl → ZnCl₂ + H₂",
+                        "Zn + H₂SO₄ → ZnSO₄ + H₂"
+                      ],
+                      [
+                        "Fe",
+                        "Fe + 2HCl → FeCl₂ + H₂",
+                        "Fe + H₂SO₄ → FeSO₄ + H₂"
+                      ],
+                      [
+                        "Cu",
+                        "No reaction",
+                        "No reaction (dilute)"
+                      ]
+                    ],
+                    "caption": "Equations (metal + dilute acid → salt + hydrogen)"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b012",
+                    "type": "text",
+                    "text": "Concentrated H₂SO₄ and HNO₃ behave differently and may release other gases (such as SO₂ or oxides of nitrogen) instead of hydrogen."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b013",
+                    "type": "experiment",
+                    "title": "Activity 16.7: Metal–salt displacement",
+                    "aim": "To compare the reactivity of zinc and copper by displacement.",
+                    "materials": [
+                      "CuSO₄ solution, zinc granule, ZnSO₄ solution, copper strip, beakers"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Add zinc to CuSO₄(aq); add copper to ZnSO₄(aq)."
+                    ],
+                    "observations": "In CuSO₄ the blue colour fades and a brown deposit forms. In ZnSO₄ there is no change.",
+                    "conclusion": "Zn + CuSO₄ → ZnSO₄ + Cu, but Cu + ZnSO₄ → no reaction. Zinc is more reactive than copper.",
+                    "explanation": "Blue colour is due to copper ions in solution. As zinc atoms give electrons to copper ions, the copper ions become copper atoms (the brown deposit), so the blue fades; the zinc ions formed are colourless.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c16_displacement_cuso4_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t03_b014",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Predict whether a reaction occurs: (a) Mg + ZnSO₄ (b) Cu + AgNO₃ (c) Fe + MgCl₂ (d) Pb + CuSO₄.",
+                    "answer": "(a) Yes: Mg + ZnSO₄ → MgSO₄ + Zn. (b) Yes: Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag. (c) No: iron is below magnesium. (d) Yes: Pb + CuSO₄ → PbSO₄ + Cu, but the reaction soon stops because PbSO₄ is insoluble and coats the lead.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c16_t04",
+                "display_order": 4,
+                "title": "Activity series",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b001",
+                    "type": "heading",
+                    "text": "The series and its logic"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b002",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_activity_series_en",
+                    "caption": "K > Na > Ca > Mg > Al > Zn > Fe > Sn > Pb > (H) > Cu > Hg > Ag > Pt > Au"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b003",
+                    "type": "text",
+                    "text": "The activity series lists metals in **decreasing order of reactivity**. It combines all four tests above with further data. Hydrogen marks the boundary: metals above it displace hydrogen from dilute acids; those below cannot."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b004",
+                    "type": "table",
+                    "headers": [
+                      "Use",
+                      "Reasoning"
+                    ],
+                    "rows": [
+                      [
+                        "Storage",
+                        "K, Na and Ca react with O₂ and H₂O in air, so they are kept under kerosene or liquid paraffin, which contain neither."
+                      ],
+                      [
+                        "Corrosion prevention",
+                        "Zinc or magnesium in contact with iron corrodes in preference (sacrificial protection), e.g. galvanised iron, Mg blocks on ship hulls."
+                      ],
+                      [
+                        "Electrochemical cells",
+                        "The further apart two metals are in the series, the larger the voltage of the cell made from them."
+                      ],
+                      [
+                        "Extraction",
+                        "The position decides how strongly the metal holds on to its compounds, and therefore the method needed."
+                      ]
+                    ],
+                    "caption": "Uses of the activity series"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b005",
+                    "type": "table",
+                    "headers": [
+                      "Group",
+                      "Occurrence",
+                      "Method",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "K, Na (top)",
+                        "Stable ionic compounds only; never native",
+                        "Electrolysis of the molten chloride",
+                        "No common reducing agent is strong enough"
+                      ],
+                      [
+                        "Fe, Sn, Zn, Pb (middle)",
+                        "Oxides, sulphides, carbonates",
+                        "Reduction with carbon or carbon monoxide",
+                        "Carbon/CO can remove oxygen from these oxides"
+                      ],
+                      [
+                        "Ag, Au, Pt (bottom)",
+                        "Native, mixed with impurities",
+                        "Physical separation",
+                        "Already uncombined"
+                      ]
+                    ],
+                    "caption": "Reactivity, occurrence and extraction"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b006",
+                    "type": "heading",
+                    "text": "The blast furnace"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_blast_furnace_en",
+                    "caption": "Charge in at the top, hot air at the base, slag and iron tapped at the bottom."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b008",
+                    "type": "text",
+                    "text": "A furnace about 60 m tall lined with fire brick; internal temperatures are 1000–1900 °C. The charge of powdered haematite (Fe₂O₃), coke (C) and limestone (CaCO₃), mixed in the correct proportions, enters at the top; a blast of hot air enters at the bottom."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b009",
+                    "type": "table",
+                    "headers": [
+                      "Reaction",
+                      "Type",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "C + O₂ → CO₂",
+                        "Combination; strongly exothermic",
+                        "Raises the temperature (explains how ~1700 °C is reached although the air blast is only ~650 °C)"
+                      ],
+                      [
+                        "CO₂ + C → 2CO",
+                        "Combination",
+                        "Produces the reducing agent"
+                      ],
+                      [
+                        "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+                        "Reduction",
+                        "Produces molten iron"
+                      ],
+                      [
+                        "CaCO₃ → CaO + CO₂",
+                        "Thermal decomposition",
+                        "Produces the base CaO (and extra CO₂, which forms more CO)"
+                      ],
+                      [
+                        "SiO₂ + CaO → CaSiO₃",
+                        "Combination",
+                        "Removes silica as slag"
+                      ],
+                      [
+                        "Al₂O₃ + CaO → CaAl₂O₄",
+                        "Combination",
+                        "Removes alumina as slag"
+                      ]
+                    ],
+                    "caption": "Reactions and their purpose"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b010",
+                    "type": "worked_example",
+                    "title": "Exercise 7 (i)–(iii)",
+                    "level": "intermediate",
+                    "problem": "(i) List the raw materials, the main product and the by-products. (ii) What are the two ways in which carbon dioxide (which forms CO) is produced? (iii) How does the temperature reach about 1700 °C if the air blast is only about 650 °C?",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) Raw materials: haematite, coke, limestone, hot air. Main product: molten (pig) iron. By-products: slag; waste gases (CO₂, N₂, some CO)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) Burning coke: C + O₂ → CO₂; decomposition of limestone: CaCO₃ → CaO + CO₂. In both cases CO₂ + C → 2CO",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iii) The combustion of coke is highly exothermic; the heat it releases raises the temperature far above that of the incoming air",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "As in the steps"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b011",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "Evidence from the Samanala Wewa area shows that ancient Sri Lankans smelted iron in wind-powered furnaces facing the monsoon winds, and reconstructions have produced iron. Steel from \"Serendib\" was prized abroad."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b012",
+                    "type": "table",
+                    "headers": [
+                      "Alloy",
+                      "Composition",
+                      "Imparted property",
+                      "Uses"
+                    ],
+                    "rows": [
+                      [
+                        "Mild steel",
+                        "Fe + ~0.1–0.3% C",
+                        "Strong, malleable, ductile",
+                        "Construction, car bodies, wire, nails"
+                      ],
+                      [
+                        "High-carbon steel",
+                        "Fe + ~0.6–1.5% C",
+                        "Hard, holds an edge, brittle",
+                        "Tools, blades, springs"
+                      ],
+                      [
+                        "Stainless steel",
+                        "Fe + Cr + Ni",
+                        "Corrosion-resistant",
+                        "Cutlery, sinks, surgical tools, chemical plant"
+                      ],
+                      [
+                        "Manganese steel",
+                        "Fe + Mn",
+                        "Very tough; resists abrasion",
+                        "Rail points, crusher jaws"
+                      ]
+                    ],
+                    "caption": "Assignment 16.2: alloys of iron"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b013",
+                    "type": "text",
+                    "text": "Slag is useful: it removes impurities, its floating layer shields the iron from re-oxidation, and it is used for road-making and cement."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b014",
+                    "type": "heading",
+                    "text": "Gold"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t04_b015",
+                    "type": "text",
+                    "text": "Gold is unreactive and so occurs native. After sifting, the finely powdered ore is washed in a stream of water; the very dense gold settles first. Modern methods dissolve gold selectively, then recover it by displacement with a more reactive metal (zinc is commonly used)."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c16_t05",
+                "display_order": 5,
+                "title": "Gases - their preparation, properties and uses",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b001",
+                    "type": "heading",
+                    "text": "Choosing a collection method"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b002",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_gas_collection_en",
+                    "caption": "Over water; downward displacement of air; upward displacement of air."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b003",
+                    "type": "table",
+                    "headers": [
+                      "Property of gas",
+                      "Suitable method",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "Insoluble or slightly soluble",
+                        "Over water (downward displacement of water)",
+                        "Little gas is lost; you can see when the jar is full"
+                      ],
+                      [
+                        "Less dense than air",
+                        "Downward displacement of air (jar inverted)",
+                        "The gas rises and pushes air out of the bottom"
+                      ],
+                      [
+                        "More dense than air",
+                        "Upward displacement of air (jar upright)",
+                        "The gas sinks and pushes air out of the top"
+                      ],
+                      [
+                        "Very soluble",
+                        "Not over water",
+                        "It would dissolve"
+                      ]
+                    ],
+                    "caption": "Collection method follows from properties"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b004",
+                    "type": "table",
+                    "headers": [
+                      "Property",
+                      "H₂",
+                      "O₂",
+                      "CO₂"
+                    ],
+                    "rows": [
+                      [
+                        "Relative molecular mass",
+                        "2",
+                        "32",
+                        "44"
+                      ],
+                      [
+                        "Density compared with air (Mr ≈ 29)",
+                        "Much less",
+                        "Slightly more",
+                        "Much more"
+                      ],
+                      [
+                        "Solubility in water",
+                        "Slight",
+                        "Slight",
+                        "Slight (forms carbonic acid)"
+                      ],
+                      [
+                        "Combustion",
+                        "Burns",
+                        "Supports burning",
+                        "Neither burns nor supports burning"
+                      ],
+                      [
+                        "Abundance in air",
+                        "Trace",
+                        "~20%",
+                        "~0.03%"
+                      ],
+                      [
+                        "Laboratory preparation",
+                        "Zn + 2HCl → ZnCl₂ + H₂",
+                        "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂",
+                        "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂"
+                      ],
+                      [
+                        "Collection",
+                        "Over water or downward displacement of air",
+                        "Over water",
+                        "Over water or upward displacement of air"
+                      ],
+                      [
+                        "Test",
+                        "Lighted splint: squeaky pop",
+                        "Glowing splint: relights",
+                        "Lime water: milky"
+                      ]
+                    ],
+                    "caption": "Comparing the three gases"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b005",
+                    "type": "heading",
+                    "text": "Hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_hydrogen_prep_en",
+                    "caption": "Zn + dilute HCl; hydrogen collected over water."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b007",
+                    "type": "experiment",
+                    "title": "Activity 16.8: Hydrogen",
+                    "aim": "To prepare hydrogen and identify it.",
+                    "materials": [
+                      "Zinc granules, dilute HCl, conical flask, thistle funnel, delivery tubes, rubber tube, trough of water, test tubes, splint"
+                    ],
+                    "safety": [
+                      "Hydrogen–air mixtures explode when ignited: no flames near the generator; test only small samples."
+                    ],
+                    "steps": [
+                      "Set up as in the figure. The thistle funnel must dip below the acid.",
+                      "Discard the first few tubes of gas (air mixed with hydrogen), then collect several test tubes of hydrogen over water.",
+                      "Apply a lighted splint to the mouth of a stoppered tube."
+                    ],
+                    "observations": "Squeaky pop.",
+                    "conclusion": "The gas is hydrogen.",
+                    "explanation": "The small volume of hydrogen mixed with air burns very rapidly (2H₂ + O₂ → 2H₂O), producing the pop.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b008",
+                    "type": "bullets",
+                    "items": [
+                      "Rocket fuel (liquid hydrogen with liquid oxygen)",
+                      "Hydrogenation of vegetable oils to margarine",
+                      "Haber process: N₂ + 3H₂ → 2NH₃, the basis of fertilisers such as urea",
+                      "Reducing organic compounds"
+                    ],
+                    "title": "Uses of hydrogen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b009",
+                    "type": "callout",
+                    "callout_type": "try_it_yourself",
+                    "question": "Assignment 16.3: Plan how to inflate a small balloon with hydrogen in the laboratory and state the reaction.",
+                    "answer": "Generate hydrogen from zinc and dilute HCl (or H₂SO₄) in a flask with a delivery tube, and fit the balloon to the outlet after the air has been flushed out. Zn + 2HCl → ZnCl₂ + H₂. Do this only under supervision and away from flames, since hydrogen is flammable. The balloon rises because hydrogen (Mr 2) is much less dense than air (Mr about 29).",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b010",
+                    "type": "heading",
+                    "text": "Oxygen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b011",
+                    "type": "table",
+                    "headers": [
+                      "Reactant",
+                      "Equation",
+                      "Condition"
+                    ],
+                    "rows": [
+                      [
+                        "KMnO₄",
+                        "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂",
+                        "Heat"
+                      ],
+                      [
+                        "KNO₃",
+                        "2KNO₃ → 2KNO₂ + O₂",
+                        "Heat"
+                      ],
+                      [
+                        "H₂O₂",
+                        "2H₂O₂ → 2H₂O + O₂",
+                        "Room temperature; faster with MnO₂ (Chapter 17)"
+                      ],
+                      [
+                        "KClO₃",
+                        "2KClO₃ → 2KCl + 3O₂",
+                        "Heat"
+                      ]
+                    ],
+                    "caption": "Laboratory sources of oxygen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b012",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_oxygen_prep_en",
+                    "caption": "Heating KMnO₄; oxygen collected over water."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b013",
+                    "type": "experiment",
+                    "title": "Activity 16.9: Oxygen",
+                    "aim": "To prepare oxygen from KMnO₄ and identify it.",
+                    "materials": [
+                      "Boiling tube, stand, stopper and delivery tube, trough, test tubes, burner, KMnO₄, splint"
+                    ],
+                    "safety": [
+                      "Remove the delivery tube from the water before you stop heating, to prevent suck-back."
+                    ],
+                    "steps": [
+                      "Heat the KMnO₄ and collect gas over water in test tubes.",
+                      "Insert a glowing splint."
+                    ],
+                    "observations": "The splint relights.",
+                    "conclusion": "The gas is oxygen.",
+                    "explanation": "Oxygen supports combustion, so the higher concentration of O₂ makes the glowing carbon burst back into flame.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b014",
+                    "type": "bullets",
+                    "items": [
+                      "Respiration; medical oxygen for patients",
+                      "Combustion of fuels",
+                      "Breathing apparatus for divers and astronauts",
+                      "Oxy-acetylene welding flame",
+                      "Manufacture of sulphuric and nitric acids"
+                    ],
+                    "title": "Uses of oxygen"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b015",
+                    "type": "heading",
+                    "text": "Carbon dioxide"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b016",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_co2_prep_en",
+                    "caption": "CaCO₃ + dilute HCl; CO₂ collected over water."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b017",
+                    "type": "experiment",
+                    "title": "Activity 16.10: Carbon dioxide",
+                    "aim": "To prepare carbon dioxide and identify it.",
+                    "materials": [
+                      "Conical flask, thistle funnel, delivery tube, trough, test tubes, dilute HCl, CaCO₃ (marble or egg shells), splint, lime water"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Generate CO₂ and fill several test tubes.",
+                      "Insert a burning splint and then a glowing one into the gas.",
+                      "Shake 5 ml of lime water with a tube of CO₂, and another 5 ml with a tube of air, as a control."
+                    ],
+                    "observations": "Both the flame and the glow are put out. Lime water turns milky with CO₂, but only very slightly with air.",
+                    "conclusion": "The gas is carbon dioxide. Lime water is the confirmatory test, because other gases (such as N₂) also put out flames.",
+                    "explanation": "Ca(OH)₂ + CO₂ → CaCO₃ (white precipitate) + H₂O. With excess CO₂: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂ (soluble), so the milkiness clears.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b018",
+                    "type": "image",
+                    "image_ref": "img_g10_c16_gas_tests_en",
+                    "caption": "Identification tests."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b019",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "\"The splint went out, so the gas is CO₂\" is not a valid identification. Many gases extinguish a flame. Only the lime-water test is specific."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b020",
+                    "type": "heading",
+                    "text": "Dry ice and uses of CO₂"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b021",
+                    "type": "text",
+                    "text": "Under high pressure and strong cooling, CO₂ solidifies. Solid CO₂ (dry ice, about −77 °C) sublimes directly to gas, leaving no liquid. It is used as a refrigerant, in food preservation and in cloud seeding for artificial rain."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b022",
+                    "type": "bullets",
+                    "items": [
+                      "Fire extinguishers: it is denser than air and does not support combustion, so it blankets the fire and excludes oxygen",
+                      "Carbonated drinks: CO₂ + H₂O ⇌ H₂CO₃ gives the sharp taste",
+                      "Source of CO in the blast furnace: CO₂ + C → 2CO",
+                      "Dry ice refrigeration"
+                    ],
+                    "title": "Uses of carbon dioxide"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b023",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Atmospheric CO₂ keeps the Earth warm enough for life, but its increase from burning fossil fuels and deforestation intensifies the greenhouse effect and global warming."
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b024",
+                    "type": "heading",
+                    "text": "Exercise questions requiring explanation"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b025",
+                    "type": "table",
+                    "headers": [
+                      "Statement",
+                      "Explanation"
+                    ],
+                    "rows": [
+                      [
+                        "(i) Na and K are stored in kerosene or liquid paraffin",
+                        "They react rapidly with oxygen and water vapour in air; these liquids contain neither and exclude air"
+                      ],
+                      [
+                        "(ii) Copper has been used since ancient times",
+                        "It is low in the series, so it occurs native or is easily extracted by heating its ore with charcoal, and it does not corrode quickly"
+                      ],
+                      [
+                        "(iii) Aluminium objects need no special protection from tarnishing",
+                        "A thin, adherent oxide layer forms at once and prevents further reaction"
+                      ],
+                      [
+                        "(iv) Na and K have the shortest history of use",
+                        "They are so reactive that they occur only in stable compounds; they could be extracted only after electrolysis was developed (early 1800s)"
+                      ],
+                      [
+                        "(v) Zn precipitates Cu from CuSO₄, but Cu does not precipitate Zn from ZnSO₄",
+                        "Zinc is above copper in the activity series; only a more reactive metal displaces a less reactive one"
+                      ]
+                    ],
+                    "caption": "Exercise 5: scientific explanations"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b026",
+                    "type": "table",
+                    "headers": [
+                      "Term",
+                      "Meaning"
+                    ],
+                    "rows": [
+                      [
+                        "Electrolysis",
+                        "Decomposing a molten or dissolved ionic compound by passing an electric current; used to extract very reactive metals"
+                      ],
+                      [
+                        "Reduction",
+                        "Removal of oxygen from a substance (or gain of hydrogen/electrons), e.g. Fe₂O₃ reduced to Fe by CO"
+                      ],
+                      [
+                        "Corrosion of metals",
+                        "Gradual destruction of a metal by chemical reaction with substances in its surroundings (air, water, acids), e.g. rusting"
+                      ],
+                      [
+                        "Tarnishing of metals",
+                        "Loss of lustre when a thin layer of oxide (or other compound) forms on a metal surface"
+                      ],
+                      [
+                        "Extraction of metals",
+                        "Obtaining a metal from its ore by suitable physical or chemical methods"
+                      ]
+                    ],
+                    "caption": "Exercise 6: meanings"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b027",
+                    "type": "worked_example",
+                    "title": "Exercise 9: the faulty gas generator",
+                    "level": "exam",
+                    "problem": "A flask contains X and Y with a thistle funnel and a delivery tube (textbook figure). Answer parts (i)–(vii).",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) The figure is small in the printed book. The usual fault shown is that the bottom of the thistle funnel does not dip below the liquid, so the gas escapes through the funnel",
+                        "explanation": "Check this against your own copy of the figure."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(ii) Push the thistle funnel down until its end is below the liquid; or add more acid so that the liquid covers the end of the funnel (a tap funnel could also be used)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(iii) Since hydrogen is less dense than air, it could be collected by downward displacement of air, with an inverted test tube or gas jar over the delivery tube",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(iv) Add a rubber tube to the delivery tube, leading to a gas jar filled with water and inverted on a beehive shelf in a trough of water",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "(v) X = zinc granules (or magnesium); Y = dilute hydrochloric acid (or dilute sulphuric acid)",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 6,
+                        "working": "(vi) Egg shells (CaCO₃) and vinegar (ethanoic acid) give carbon dioxide",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 7,
+                        "working": "(vii) Add lime water, stopper and shake: it turns milky",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "As in the steps"
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b028",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercises 1, 2, 4 and 8, quick answers.",
+                    "answer": "Ex 1: ✗ ✓ ✓ ✗ ✗. Ex 2: combination; decomposition; single displacement; double displacement; single displacement. Ex 4: (i) Ca (ii) Cu (iii) Ca (iv) Ca (v) Cu (vi) Mg and Ca. Ex 8: CO₂, O₂, CO₂, H₂, H₂, O₂, O₂.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c16_s_t05_b029",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 3: write balanced equations for (i) Na + HCl (ii) Pb(NO₃)₂ + H₂SO₄ (iii) Ca + H₂O (iv) Al + HCl (v) Na₂CO₃ + HCl.",
+                    "answer": "(i) 2Na + 2HCl → 2NaCl + H₂ (ii) Pb(NO₃)₂ + H₂SO₄ → PbSO₄ + 2HNO₃ (iii) Ca + 2H₂O → Ca(OH)₂ + H₂ (iv) 2Al + 6HCl → 2AlCl₃ + 3H₂ (v) Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Chemical changes produce new substances; physical changes alter only state or arrangement.",
+                "Combination, decomposition, single displacement and double displacement; some reactions (such as reduction by CO) fit none neatly.",
+                "Balance by coefficients only; use mole ratios × molar masses for mass calculations.",
+                "Activity series K Na Ca Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au from reactions with O₂, H₂O, acids and salt solutions.",
+                "Extraction method: electrolysis (top), reduction by C/CO (middle), physical separation (bottom).",
+                "Blast furnace: coke burns for heat, CO reduces Fe₂O₃, CaO forms slag with SiO₂ and Al₂O₃.",
+                "Gas collection is chosen by solubility and density; tests: H₂ pop, O₂ relights, CO₂ lime water."
+              ],
+              "key_formulae": [
+                "Moles = mass ÷ molar mass",
+                "Fe₂O₃ + 3CO → 2Fe + 3CO₂ (160 g : 84 g → 112 g : 132 g)",
+                "Ca(OH)₂ + CO₂ → CaCO₃ + H₂O"
+              ],
+              "essential_exam_points": [
+                "Give observations, not conclusions, when asked for observations (\"effervescence\", not \"hydrogen is produced\").",
+                "Justify predictions with relative positions in the activity series.",
+                "In calculations, show the mole ratio from the equation explicitly."
+              ],
+              "learning_checklist": [
+                "I can classify reactions and justify the classification.",
+                "I can balance equations and perform mass calculations.",
+                "I can apply the activity series to displacement, storage, corrosion, cells and extraction.",
+                "I can explain blast-furnace chemistry and justify gas preparation, collection and tests."
               ]
             }
           }

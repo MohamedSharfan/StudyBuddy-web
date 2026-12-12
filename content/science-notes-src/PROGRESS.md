@@ -19,3 +19,4 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 13 | The world of life (Classification and nomenclature) | done | done |
 | 10 | 14 | Continuity of life (Reproduction) | done | done |
 | 10 | 15 | Hydrostatic pressure and its applications | done | done |
+| 10 | 16 | Changes in matter (Chemical changes) | done | done |
