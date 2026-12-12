@@ -23722,20 +23722,111 @@
         "foundation": {
           "introduction": {
             "what_you_will_learn": [
-              "how electric appliances change energy from one form to another",
-              "how to use P = VI and E = Pt",
-              "how to save electricity by choosing efficient appliances",
-              "the main parts and safety devices of a home electric circuit",
-              "how to calculate units (kW h) on an electricity bill"
+              "The energy changes that happen in common electric appliances",
+              "What electric power is and how to calculate it with P = VI",
+              "How to calculate the electric energy used with E = Pt and E = VIt",
+              "What efficiency means and how to save electricity by choosing efficient appliances",
+              "How electricity reaches a house and what each part of a domestic circuit does (overload breaker, meter, isolator, RCCB, MCBs, switches, sockets, wires)",
+              "How to stay safe with electricity",
+              "How to measure electrical energy in kilowatt hours (units) and calculate an electricity bill"
             ],
-            "why_it_matters": "Every month your family pays for electricity. Knowing how it is measured helps you save money and stay safe.",
-            "after_this_chapter": "You can work out the power, energy and cost of using appliances, and explain how a home circuit protects you."
+            "why_it_matters": "Every month your family pays an electricity bill. Knowing how to calculate units, choose efficient bulbs and use the trip switch safely saves money and can save lives.",
+            "after_this_chapter": "You will be able to calculate power, energy and the cost of electricity, explain each safety device in a house, and give sensible advice on saving electricity."
           },
           "before_you_begin": [
             {
               "block_id": "sci_g11_c10_f_t00_b001",
-              "type": "text",
-              "text": "In Grade 10 you learnt that current is measured in amperes (A) and voltage in volts (V). In Grade 10 you also learnt that power is work done per second."
+              "type": "heading",
+              "text": "Ideas you need first"
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b002",
+              "type": "vocabulary",
+              "items": [
+                {
+                  "term": "Current (I)",
+                  "simple_meaning": "The flow of electric charge, measured in amperes (A)",
+                  "example": "A kettle draws about 8 A"
+                },
+                {
+                  "term": "Voltage / potential difference (V)",
+                  "simple_meaning": "The electrical \"push\", measured in volts (V)",
+                  "example": "Mains supply in Sri Lanka is 230 V"
+                },
+                {
+                  "term": "Energy (E)",
+                  "simple_meaning": "The ability to do work, measured in joules (J)",
+                  "example": "1 kJ = 1000 J"
+                },
+                {
+                  "term": "Power (P)",
+                  "simple_meaning": "Energy used per second, measured in watts (W)",
+                  "example": "1 W = 1 J per second"
+                },
+                {
+                  "term": "Parallel circuit",
+                  "simple_meaning": "Components on separate branches, each with the full voltage",
+                  "example": "Lamps in a house"
+                }
+              ]
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b003",
+              "type": "bullets",
+              "items": [
+                "1 kW = 1000 W",
+                "1 minute = 60 s; 1 hour = 60 × 60 = 3600 s",
+                "To change minutes to seconds, multiply by 60"
+              ],
+              "title": "Unit conversions"
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b004",
+              "type": "heading",
+              "text": "Energy changes in appliances"
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b005",
+              "type": "image",
+              "image_ref": "img_g11_c10_energy_conversions_en",
+              "caption": "Electric energy is changed into other forms."
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b006",
+              "type": "table",
+              "headers": [
+                "Appliance",
+                "Electric energy changed into"
+              ],
+              "rows": [
+                [
+                  "Fluorescent light",
+                  "Light"
+                ],
+                [
+                  "Television",
+                  "Light and sound"
+                ],
+                [
+                  "Radio",
+                  "Sound"
+                ],
+                [
+                  "Electric oven, heater, microwave oven, induction cooker",
+                  "Heat"
+                ],
+                [
+                  "Electric motor (fan, pump)",
+                  "Kinetic energy"
+                ]
+              ],
+              "caption": "Main energy change in some appliances (Figure 10.1)"
+            },
+            {
+              "block_id": "sci_g11_c10_f_t00_b007",
+              "type": "callout",
+              "callout_type": "did_you_know",
+              "text": "Some appliances change energy twice. A filament bulb first turns electricity into **heat**, which makes the filament so hot it gives out **light**. A fluorescent tube first makes **ultraviolet** radiation, which the coating turns into **visible light**."
             }
           ],
           "topics": [
@@ -23745,49 +23836,48 @@
               "title": "Power output of an electric appliance",
               "blocks": [
                 {
+                  "block_id": "sci_g11_c10_f_t01_b001",
+                  "type": "heading",
+                  "text": "What is electric power?"
+                },
+                {
                   "block_id": "sci_g11_c10_f_t01_b002",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_energy_conversions_en",
-                  "caption": "Energy changes."
+                  "type": "definition",
+                  "term": "Power",
+                  "definition": "The work done per unit time, or the energy used per unit time.",
+                  "simple_explanation": "How fast an appliance uses energy."
                 },
                 {
                   "block_id": "sci_g11_c10_f_t01_b003",
-                  "type": "text",
-                  "text": "An **electric appliance** changes electrical energy into another useful form: a heater gives heat, a fan gives kinetic energy, a bulb gives light and a radio gives sound."
+                  "type": "image",
+                  "image_ref": "img_g11_c10_power_vi_en",
+                  "caption": "An appliance connected to a supply."
                 },
                 {
                   "block_id": "sci_g11_c10_f_t01_b004",
-                  "type": "definition",
-                  "term": "Power",
-                  "definition": "The energy used (work done) per second by an appliance.",
-                  "simple_explanation": "unit: watt (W)"
+                  "type": "text",
+                  "text": "An appliance working at voltage **V** and drawing current **I** has power:"
                 },
                 {
                   "block_id": "sci_g11_c10_f_t01_b005",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_power_vi_en",
-                  "caption": "P = VI."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t01_b006",
                   "type": "formula",
-                  "name": "Electrical power",
+                  "name": "Electric power",
                   "expression": "P = V I",
                   "symbols": [
                     {
-                      "symbol": "P",
-                      "meaning": "power",
-                      "unit": "W"
+                      "symbol": "P = power in watts (W)",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "V",
-                      "meaning": "voltage",
-                      "unit": "V"
+                      "symbol": "V = voltage in volts (V)",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "I",
-                      "meaning": "current",
-                      "unit": "A"
+                      "symbol": "I = current in amperes (A)",
+                      "meaning": "",
+                      "unit": ""
                     }
                   ],
                   "rearrangements": [
@@ -23796,495 +23886,64 @@
                   ]
                 },
                 {
-                  "block_id": "sci_g11_c10_f_t01_b007",
+                  "block_id": "sci_g11_c10_f_t01_b006",
                   "type": "worked_example",
-                  "title": "Power of a bulb",
-                  "level": "basic",
-                  "problem": "A bulb on a 12 V supply takes a current of 2 A. Find its power.",
+                  "title": "Power of a bulb (Example 1)",
+                  "level": "foundation",
+                  "problem": "A filament bulb connected to 12 V draws a current of 2 A. What is its power?",
                   "given": [
-                    "V = 12 V",
-                    "I = 2 A"
+                    "V = 12 V; I = 2 A"
                   ],
                   "required": "P",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "P = V I",
-                      "explanation": "Write the formula."
+                      "working": "P = V × I",
+                      "explanation": "Power formula"
                     },
                     {
                       "step": 2,
                       "working": "P = 12 × 2 = 24 W",
-                      "explanation": "Substitute and multiply."
+                      "explanation": "Substitute"
                     }
                   ],
-                  "final_answer": "24 W (textbook Example 1)",
-                  "common_mistake": "Adding the voltage and current instead of multiplying."
+                  "final_answer": "24 W",
+                  "common_mistake": "Adding V and I instead of multiplying."
                 },
                 {
-                  "block_id": "sci_g11_c10_f_t01_b008",
-                  "type": "callout",
-                  "callout_type": "science_around_you",
-                  "text": "Look at the label on a kettle or iron at home: it shows the power (for example 1500 W) and the voltage (230 V)."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t01_b009",
-                  "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "An oven works at 230 V with a power of 2000 W. About how much current does it draw?",
-                  "answer": "About 8.7 A",
-                  "explanation": "I = 2000 ÷ 230.",
-                  "reveal": true
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c10_t02",
-              "display_order": 2,
-              "title": "Electric energy consumed by electric appliances",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c10_f_t02_b010",
-                  "type": "text",
-                  "text": "The longer an appliance is switched on, the more energy it uses."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t02_b011",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_energy_formula_en",
-                  "caption": "E = Pt."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t02_b012",
-                  "type": "formula",
-                  "name": "Electrical energy",
-                  "expression": "E = P t",
-                  "symbols": [
-                    {
-                      "symbol": "E",
-                      "meaning": "energy",
-                      "unit": "J"
-                    },
-                    {
-                      "symbol": "P",
-                      "meaning": "power",
-                      "unit": "W"
-                    },
-                    {
-                      "symbol": "t",
-                      "meaning": "time",
-                      "unit": "s"
-                    }
-                  ],
-                  "rearrangements": [
-                    "t = E ÷ P"
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t02_b013",
-                  "type": "formula",
-                  "name": "Electrical energy (from V and I)",
-                  "expression": "E = V I t",
-                  "symbols": [
-                    {
-                      "symbol": "E",
-                      "meaning": "energy",
-                      "unit": "J"
-                    },
-                    {
-                      "symbol": "V",
-                      "meaning": "voltage",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "I",
-                      "meaning": "current",
-                      "unit": "A"
-                    },
-                    {
-                      "symbol": "t",
-                      "meaning": "time",
-                      "unit": "s"
-                    }
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t02_b014",
+                  "block_id": "sci_g11_c10_f_t01_b007",
                   "type": "worked_example",
-                  "title": "Energy used by a headlamp",
-                  "level": "basic",
-                  "problem": "A 50 W headlamp is on for 1.5 hours. How much energy does it use?",
+                  "title": "Current drawn by an oven (Example 2)",
+                  "level": "foundation",
+                  "problem": "A 2000 W electric oven works on a 230 V supply. What current does it draw?",
                   "given": [
-                    "P = 50 W",
-                    "t = 1.5 h = 1.5 × 60 × 60 s = 5400 s"
-                  ],
-                  "required": "E",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "E = P t",
-                      "explanation": "Write the formula."
-                    },
-                    {
-                      "step": 2,
-                      "working": "E = 50 × 5400 = 270 000 J",
-                      "explanation": "Time must be in seconds."
-                    }
-                  ],
-                  "final_answer": "270 000 J (textbook Example 1)",
-                  "common_mistake": "Using 1.5 for the time instead of 5400 s."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t02_b015",
-                  "type": "callout",
-                  "callout_type": "common_mistake",
-                  "text": "Joules need seconds. 5 minutes = 300 s, not 5."
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c10_t03",
-              "display_order": 3,
-              "title": "Efficiency of electric appliances and conserving power",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c10_f_t03_b016",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_bulb_comparison_en",
-                  "caption": "Bulbs compared."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b017",
-                  "type": "text",
-                  "text": "Different appliances can do the same job with different amounts of energy. An LED bulb gives the same light as a 60 W filament bulb using only 6–8 W, and lasts much longer."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b018",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_efficiency_en",
-                  "caption": "Efficiency."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b019",
-                  "type": "definition",
-                  "term": "Efficiency",
-                  "definition": "The fraction (or percentage) of the energy supplied that is changed into the useful form.",
-                  "simple_explanation": "efficiency = useful energy ÷ energy supplied × 100%"
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b020",
-                  "type": "text",
-                  "text": "An immersion heater is very efficient for heating water, because all its heat goes straight into the water. Microwave ovens and induction cookers are also efficient because the heat is produced in the food or in the pot itself."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b021",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_saving_energy_en",
-                  "caption": "Saving electricity."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b022",
-                  "type": "callout",
-                  "callout_type": "did_you_know",
-                  "text": "Ironing all the week's clothes at once saves the energy needed to heat the iron up each day."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t03_b023",
-                  "type": "callout",
-                  "callout_type": "quick_check",
-                  "question": "40% of the energy supplied to an appliance is lost as heat. What is its efficiency?",
-                  "answer": "60%",
-                  "explanation": "100% − 40%.",
-                  "reveal": true
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c10_t04",
-              "display_order": 4,
-              "title": "Home electric circuits",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c10_f_t04_b024",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_grid_supply_en",
-                  "caption": "From power station to home."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b025",
-                  "type": "text",
-                  "text": "Homes receive alternating current at **230 V** and **50 Hz** through two wires: the **live** wire and the **neutral** wire."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b026",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_supply_parts_en",
-                  "caption": "Parts of the home supply."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b027",
-                  "type": "bullets",
-                  "items": [
-                    "**Electricity meter**: measures the energy used in kW h.",
-                    "**Isolator** (main switch): switches off both live and neutral for repairs.",
-                    "**RCCB** (trip switch): switches off if current leaks to earth, so it protects people from electric shock.",
-                    "**MCBs** (or fuses): one for each circuit, 6 A for lights and 13 A for plugs; they protect wires from overheating."
-                  ],
-                  "title": "**Overload circuit breaker** (or service fuse): cuts the live wire if too much current (about 40 A) flows."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b028",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_lighting_circuit_en",
-                  "caption": "Lighting circuit."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b029",
-                  "type": "text",
-                  "text": "Lamps and sockets are connected in **parallel**, and every switch is in the **live** wire, so a lamp holder is safe when its switch is off."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b030",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_plug_wiring_en",
-                  "caption": "Plug and wire colours."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b031",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_safety_rules_en",
-                  "caption": "Safety at home."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b032",
-                  "type": "callout",
-                  "callout_type": "remember_this",
-                  "text": "Live is brown, neutral is blue and earth is green."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t04_b033",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "Say clearly which device protects people (RCCB) and which protects the wiring (fuse or MCB)."
-                }
-              ]
-            },
-            {
-              "topic_id": "sci_g11_c10_t05",
-              "display_order": 5,
-              "title": "Measuring electric energy in kilowatt hours",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c10_f_t05_b034",
-                  "type": "text",
-                  "text": "The electricity meter measures energy in **kilowatt hours** (kW h). One kW h is called one **unit**."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t05_b035",
-                  "type": "definition",
-                  "term": "Kilowatt hour (kW h)",
-                  "definition": "The energy used in one hour by an appliance with a power of 1 kW.",
-                  "simple_explanation": "1 kW h = 3.6 × 10⁶ J"
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t05_b036",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_kwh_en",
-                  "caption": "The unit."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t05_b037",
-                  "type": "formula",
-                  "name": "Units used",
-                  "expression": "kW h = watts × hours ÷ 1000",
-                  "symbols": [
-                    {
-                      "symbol": "kW h",
-                      "meaning": "energy",
-                      "unit": "kW h"
-                    }
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t05_b038",
-                  "type": "worked_example",
-                  "title": "Monthly units for bulbs",
-                  "level": "standard",
-                  "problem": "Four 100 W bulbs are used for 3 hours and five 60 W bulbs for 4 hours every day. Find the units used in a 30-day month.",
-                  "given": [
-                    "4 × 100 W × 3 h",
-                    "5 × 60 W × 4 h",
-                    "30 days"
-                  ],
-                  "required": "kW h per month",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "100 × 4 × 3 = 1200 W h",
-                      "explanation": "First group of bulbs per day."
-                    },
-                    {
-                      "step": 2,
-                      "working": "60 × 5 × 4 = 1200 W h",
-                      "explanation": "Second group per day."
-                    },
-                    {
-                      "step": 3,
-                      "working": "(1200 + 1200) × 30 = 72 000 W h",
-                      "explanation": "For the month."
-                    },
-                    {
-                      "step": 4,
-                      "working": "72 000 ÷ 1000 = 72 kW h",
-                      "explanation": "Change W h to kW h."
-                    }
-                  ],
-                  "final_answer": "72 kW h (72 units) (textbook Example 1)",
-                  "common_mistake": "Forgetting to divide by 1000."
-                },
-                {
-                  "block_id": "sci_g11_c10_f_t05_b039",
-                  "type": "callout",
-                  "callout_type": "try_it_yourself",
-                  "question": "Read your home electricity meter on two days one week apart. How many units did your family use?",
-                  "answer": "Subtract the first reading from the second.",
-                  "explanation": "Each unit is 1 kW h.",
-                  "reveal": true
-                }
-              ]
-            }
-          ],
-          "chapter_summary": {
-            "summary": [
-              "P = V I (watts).",
-              "E = P t = V I t (joules, with t in seconds).",
-              "Efficient appliances waste less energy as heat.",
-              "RCCB protects people; MCBs and fuses protect wiring; all are linked to the live wire.",
-              "1 kW h = 3.6 × 10⁶ J; units = W × h ÷ 1000."
-            ],
-            "essential_exam_points": [
-              "Show the unit change (hours to seconds, or W h to kW h) in every calculation."
-            ],
-            "learning_checklist": [
-              "I can work out a monthly bill from appliance powers and hours."
-            ]
-          }
-        },
-        "standard": {
-          "introduction": {
-            "what_you_will_learn": [
-              "P = VI, E = Pt and E = VIt with unit conversions",
-              "efficiency and choosing efficient appliances",
-              "the domestic circuit from the grid to the plug, with its protective devices",
-              "kW h calculations and electricity bills with tariff blocks"
-            ],
-            "why_it_matters": "Bill calculations and circuit-protection questions are common in Paper II.",
-            "after_this_chapter": "You can solve multi-appliance energy and cost problems and explain each protective device."
-          },
-          "before_you_begin": [
-            {
-              "block_id": "sci_g11_c10_s_t00_b001",
-              "type": "text",
-              "text": "Current I (A), potential difference V (V), resistance; power as rate of doing work."
-            }
-          ],
-          "topics": [
-            {
-              "topic_id": "sci_g11_c10_t01",
-              "display_order": 1,
-              "title": "Power output of an electric appliance",
-              "blocks": [
-                {
-                  "block_id": "sci_g11_c10_s_t01_b002",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_energy_conversions_en",
-                  "caption": "Energy conversions."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t01_b003",
-                  "type": "text",
-                  "text": "Some appliances convert energy twice: a filament bulb first turns electrical energy into heat, and the hot filament gives out light; a fluorescent tube first produces ultraviolet radiation, which the coating changes into visible light."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t01_b004",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_power_vi_en",
-                  "caption": "P = VI."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t01_b005",
-                  "type": "formula",
-                  "name": "Electrical power",
-                  "expression": "P = V I",
-                  "symbols": [
-                    {
-                      "symbol": "P",
-                      "meaning": "power",
-                      "unit": "W"
-                    },
-                    {
-                      "symbol": "V",
-                      "meaning": "potential difference",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "I",
-                      "meaning": "current",
-                      "unit": "A"
-                    }
-                  ],
-                  "rearrangements": [
-                    "I = P ÷ V"
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t01_b006",
-                  "type": "worked_example",
-                  "title": "Current drawn by an oven",
-                  "level": "standard",
-                  "problem": "An oven of power 2000 W runs on 230 V. Find the current.",
-                  "given": [
-                    "P = 2000 W",
-                    "V = 230 V"
+                    "P = 2000 W; V = 230 V"
                   ],
                   "required": "I",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "I = P ÷ V",
-                      "explanation": "Rearrange P = VI."
+                      "working": "2000 = 230 × I",
+                      "explanation": "Write P = VI"
                     },
                     {
                       "step": 2,
-                      "working": "I = 2000 ÷ 230 = 8.7 A",
-                      "explanation": "Divide (the textbook gives 8.69 A)."
+                      "working": "I = 2000 ÷ 230",
+                      "explanation": "Divide both sides by 230"
+                    },
+                    {
+                      "step": 3,
+                      "working": "I = 8.7 A",
+                      "explanation": "The textbook writes 8.69 A; 8.70 A is the correctly rounded value"
                     }
                   ],
-                  "final_answer": "8.7 A (textbook Example 2)"
+                  "final_answer": "About 8.7 A",
+                  "common_mistake": "Dividing 230 by 2000."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t01_b007",
-                  "type": "worked_example",
-                  "title": "Exercise 10.1 Q1 and Q2",
-                  "level": "standard",
-                  "problem": "(1) A 750 W pump runs on 230 V: find the current and one form of energy produced besides kinetic energy. (2) A torch bulb is rated 2.5 V, 0.3 A: find its power; if 42% becomes light, what happens to the rest?",
-                  "given": [
-                    "P = VI"
-                  ],
-                  "required": "I, power, energy forms",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "(1) I = 750 ÷ 230 = 3.26 A; the motor also produces heat (and sound).",
-                      "explanation": "I = P ÷ V."
-                    },
-                    {
-                      "step": 2,
-                      "working": "(2) P = 2.5 × 0.3 = 0.75 W; the other 58% is changed into heat.",
-                      "explanation": "P = VI."
-                    }
-                  ],
-                  "final_answer": "(1) 3.26 A; heat (2) 0.75 W; heat (independently worked; textbook Exercise 10.1)"
+                  "block_id": "sci_g11_c10_f_t01_b008",
+                  "type": "text",
+                  "text": "In a heating coil all the energy becomes heat. In other appliances part of the energy becomes heat because of the wires' resistance, and the rest becomes the useful form."
                 }
               ]
             },
@@ -24294,98 +23953,102 @@
               "title": "Electric energy consumed by electric appliances",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c10_s_t02_b008",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_energy_formula_en",
-                  "caption": "E = Pt = VIt."
+                  "block_id": "sci_g11_c10_f_t02_b001",
+                  "type": "heading",
+                  "text": "Energy depends on time"
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t02_b009",
+                  "block_id": "sci_g11_c10_f_t02_b002",
+                  "type": "text",
+                  "text": "If an appliance uses energy P every second, in t seconds it uses P × t."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t02_b003",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_energy_formula_en",
+                  "caption": "E = Pt and E = VIt."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t02_b004",
                   "type": "formula",
-                  "name": "Electrical energy",
-                  "expression": "E = P t = V I t",
+                  "name": "Electric energy",
+                  "expression": "E = P t",
                   "symbols": [
                     {
-                      "symbol": "E",
-                      "meaning": "energy",
-                      "unit": "J"
+                      "symbol": "E = energy in joules (J)",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "P",
-                      "meaning": "power",
-                      "unit": "W"
+                      "symbol": "P = power in watts (W)",
+                      "meaning": "",
+                      "unit": ""
                     },
                     {
-                      "symbol": "V",
-                      "meaning": "p.d.",
-                      "unit": "V"
-                    },
-                    {
-                      "symbol": "I",
-                      "meaning": "current",
-                      "unit": "A"
-                    },
-                    {
-                      "symbol": "t",
-                      "meaning": "time",
-                      "unit": "s"
+                      "symbol": "t = time in seconds (s)",
+                      "meaning": "",
+                      "unit": ""
                     }
                   ],
                   "rearrangements": [
-                    "t = E ÷ (V I)"
+                    "E = V I t",
+                    "t = E ÷ P"
                   ]
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t02_b010",
+                  "block_id": "sci_g11_c10_f_t02_b005",
                   "type": "worked_example",
-                  "title": "Bicycle lamp",
-                  "level": "standard",
-                  "problem": "A 6 V bicycle lamp draws 0.6 A for 5 minutes. Find the energy used.",
+                  "title": "Headlamp (Example 1)",
+                  "level": "foundation",
+                  "problem": "A car headlamp has a power of 50 W. How much energy does it use in 1½ hours?",
                   "given": [
-                    "V = 6 V",
-                    "I = 0.6 A",
-                    "t = 5 × 60 = 300 s"
+                    "P = 50 W; t = 1.5 h = 1.5 × 60 × 60 = 5400 s"
                   ],
                   "required": "E",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "E = V I t = 6 × 0.6 × 300",
-                      "explanation": "Time in seconds."
+                      "working": "t = 1.5 × 3600 = 5400 s",
+                      "explanation": "Change hours to seconds"
                     },
                     {
                       "step": 2,
-                      "working": "E = 1080 J",
-                      "explanation": "Multiply."
+                      "working": "E = P × t = 50 × 5400",
+                      "explanation": "Substitute"
+                    },
+                    {
+                      "step": 3,
+                      "working": "E = 270 000 J",
+                      "explanation": ""
                     }
                   ],
-                  "final_answer": "1080 J (textbook Example 2)"
+                  "final_answer": "270 000 J (270 kJ)",
+                  "common_mistake": "Using t = 1.5 directly, which gives 75 (wrong units)."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t02_b011",
+                  "block_id": "sci_g11_c10_f_t02_b006",
                   "type": "worked_example",
-                  "title": "Exercise 10.1 Q3 and Q4",
-                  "level": "exam",
-                  "problem": "(3) Two 50 W headlamps and two 10 W rear lamps are on for 1/2 h. (4) A 12 V motorcycle bulb draws 2 A for 15 minutes. Find the energy in each case.",
+                  "title": "Bicycle bulb (Example 2)",
+                  "level": "foundation",
+                  "problem": "A 6 V bicycle bulb draws 0.6 A. How much energy does it use in 5 minutes?",
                   "given": [
-                    "(3) P = 2 × 50 + 2 × 10 = 120 W, t = 1800 s",
-                    "(4) V = 12 V, I = 2 A, t = 900 s"
+                    "V = 6 V; I = 0.6 A; t = 5 × 60 = 300 s"
                   ],
                   "required": "E",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "(3) E = 120 × 1800 = 216 000 J",
-                      "explanation": "Add the powers first."
+                      "working": "E = V × I × t",
+                      "explanation": "Use E = VIt"
                     },
                     {
                       "step": 2,
-                      "working": "(4) E = 12 × 2 × 900 = 21 600 J",
-                      "explanation": "E = VIt."
+                      "working": "E = 6 × 0.6 × 300 = 1080 J",
+                      "explanation": "6 × 0.6 = 3.6; 3.6 × 300 = 1080"
                     }
                   ],
-                  "final_answer": "(3) 216 000 J (4) 21 600 J (independently worked; textbook Exercise 10.1)",
-                  "common_mistake": "Using minutes instead of seconds."
+                  "final_answer": "1080 J. (The textbook asks for \"power\", but the quantity calculated is energy.)",
+                  "common_mistake": "Forgetting to change 5 minutes to 300 seconds."
                 }
               ]
             },
@@ -24395,27 +24058,80 @@
               "title": "Efficiency of electric appliances and conserving power",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c10_s_t03_b012",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_bulb_comparison_en",
-                  "caption": "Table 10.1."
+                  "block_id": "sci_g11_c10_f_t03_b001",
+                  "type": "heading",
+                  "text": "Efficiency"
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t03_b013",
+                  "block_id": "sci_g11_c10_f_t03_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_efficiency_en",
+                  "caption": "Useful energy and wasted energy."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b003",
+                  "type": "text",
+                  "text": "If an appliance wastes 40% of its energy as heat, only 60% is used for the job: its **efficiency** is **60%**."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b004",
+                  "type": "formula",
+                  "name": "Efficiency",
+                  "expression": "Efficiency = (useful energy output ÷ total energy input) × 100%",
+                  "symbols": []
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b005",
+                  "type": "worked_example",
+                  "title": "Efficiency of a lamp",
+                  "level": "foundation",
+                  "problem": "A lamp is supplied with 100 J of electric energy and gives out 60 J as light. What is its efficiency, and what happens to the rest?",
+                  "given": [
+                    "Input = 100 J; useful output = 60 J"
+                  ],
+                  "required": "Efficiency",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Efficiency = 60 ÷ 100 × 100%",
+                      "explanation": "Useful ÷ total"
+                    },
+                    {
+                      "step": 2,
+                      "working": "= 60%",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "60%. The other 40 J is wasted as heat.",
+                  "common_mistake": "Dividing input by output (giving more than 100%)."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b006",
+                  "type": "heading",
+                  "text": "Choosing efficient lights"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b007",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_bulb_comparison_en",
+                  "caption": "Power and lifetime of bulbs giving the same light."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b008",
                   "type": "table",
                   "headers": [
-                    "light source",
-                    "power",
-                    "life time"
+                    "Light source",
+                    "Power",
+                    "Life time"
                   ],
                   "rows": [
                     [
-                      "filament bulb",
+                      "Filament bulb",
                       "60 W",
                       "1200 h"
                     ],
                     [
-                      "fluorescent tube",
+                      "Fluorescent tube",
                       "22 W",
                       "3000 h"
                     ],
@@ -24425,81 +24141,106 @@
                       "8000 h"
                     ],
                     [
-                      "LED light",
+                      "LED bulb",
                       "6–8 W",
                       "50 000 h"
                     ]
                   ],
-                  "caption": "Bulbs that give the same illumination (Table 10.1)"
+                  "caption": "Bulbs giving the same light (Table 10.1)"
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t03_b014",
+                  "block_id": "sci_g11_c10_f_t03_b009",
                   "type": "text",
-                  "text": "LED bulbs are the best choice for power and life time, although their initial cost is higher."
+                  "text": "LED bulbs use the least power and last the longest. Their high price limited their use, though they are becoming cheaper."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t03_b015",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_efficiency_en",
-                  "caption": "Efficiency."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t03_b016",
-                  "type": "formula",
-                  "name": "Efficiency",
-                  "expression": "efficiency = useful energy output ÷ energy input × 100%",
-                  "symbols": [
-                    {
-                      "symbol": "|",
-                      "meaning": "",
-                      "unit": ""
-                    }
-                  ]
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t03_b017",
-                  "type": "text",
-                  "text": "Cookers: old coil cookers are least efficient; hot-plate devices such as rice cookers lose less heat; immersion heaters pass all their heat to the water; microwave ovens heat inside the food; induction cookers use a changing magnetic field to heat only the base of the pot."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t03_b018",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_saving_energy_en",
-                  "caption": "Saving energy."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t03_b019",
+                  "block_id": "sci_g11_c10_f_t03_b010",
                   "type": "worked_example",
-                  "title": "Comparing running costs",
-                  "level": "standard",
-                  "problem": "A 60 W filament bulb and a 7 W LED bulb are each used 5 hours a day for 30 days. How many units does each use?",
+                  "title": "Saving with an LED",
+                  "level": "intermediate",
+                  "problem": "A 60 W filament bulb is replaced by a 7 W LED that gives the same light. Both are used 5 hours a day. How many units (kW h) are saved in a 30-day month?",
                   "given": [
-                    "filament 60 W",
-                    "LED 7 W",
-                    "150 hours"
+                    "Saving in power = 60 − 7 = 53 W; time = 5 × 30 = 150 h"
                   ],
-                  "required": "kW h for each",
+                  "required": "Units saved",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "filament: 60 × 150 ÷ 1000 = 9 kW h",
-                      "explanation": "units = W × h ÷ 1000."
+                      "working": "Power saved = 53 W = 0.053 kW",
+                      "explanation": "Change W to kW"
                     },
                     {
                       "step": 2,
-                      "working": "LED: 7 × 150 ÷ 1000 = 1.05 kW h",
-                      "explanation": "Same formula."
+                      "working": "Units saved = 0.053 × 150 = 7.95 kW h",
+                      "explanation": "kW × hours"
                     }
                   ],
-                  "final_answer": "9 units and 1.05 units (practice example)"
+                  "final_answer": "About 8 units a month, from one bulb.",
+                  "common_mistake": "Forgetting to change watts to kilowatts."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t03_b020",
+                  "block_id": "sci_g11_c10_f_t03_b011",
+                  "type": "table",
+                  "headers": [
+                    "Appliance",
+                    "Efficiency",
+                    "Reason"
+                  ],
+                  "rows": [
+                    [
+                      "Old cooker with open heating coil",
+                      "Lowest",
+                      "Much heat escapes into the air"
+                    ],
+                    [
+                      "Hot plate appliance (rice cooker)",
+                      "Higher",
+                      "Less heat lost"
+                    ],
+                    [
+                      "Immersion heater",
+                      "Very high for water",
+                      "All the heat goes straight into the water"
+                    ],
+                    [
+                      "Microwave oven",
+                      "Very efficient",
+                      "Heat is produced inside the food"
+                    ],
+                    [
+                      "Induction cooker",
+                      "High",
+                      "Heat is produced only in the bottom of the pot"
+                    ]
+                  ],
+                  "caption": "Efficient cooking and heating"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b012",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_saving_energy_en",
+                  "caption": "Ways to save electricity."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b013",
+                  "type": "bullets",
+                  "items": [
+                    "Use LED or CFL bulbs instead of filament bulbs.",
+                    "Switch off lights and appliances that are not needed.",
+                    "Iron a week's clothes at once, so energy is not wasted heating the iron many times.",
+                    "Choose efficient cookers and an immersion heater for water.",
+                    "LCD and LED televisions use less power than old cathode-ray (CRT) sets.",
+                    "The textbook says table fans are more efficient than ceiling fans for cooling a house.",
+                    "Unplug appliances that are not in use."
+                  ],
+                  "title": "Saving electricity at home"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t03_b014",
                   "type": "callout",
-                  "callout_type": "think_about_it",
-                  "question": "Exercise 10.1 Q8: which is more efficient for heating water, a hot plate or an immersion heater?",
-                  "answer": "The immersion heater.",
-                  "explanation": "All the heat it produces is transferred directly to the water; a hot plate also heats the surroundings (independently answered).",
+                  "callout_type": "try_it_yourself",
+                  "question": "Assignment 10.1: Make a list of electrical appliances at home with their power ratings (from the labels).",
+                  "answer": "Example list: LED bulb 9 W; ceiling fan 75 W; television 100 W; refrigerator 150 W; rice cooker 700 W; electric iron 1000 W; kettle 1500–2000 W; water heater 1500–3000 W. Heating appliances have the highest power.",
                   "reveal": true
                 }
               ]
@@ -24510,108 +24251,245 @@
               "title": "Home electric circuits",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c10_s_t04_b021",
+                  "block_id": "sci_g11_c10_f_t04_b001",
+                  "type": "heading",
+                  "text": "From the power station to the house"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b002",
                   "type": "image",
                   "image_ref": "img_g11_c10_grid_supply_en",
-                  "caption": "Grid supply."
+                  "caption": "The national grid."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t04_b022",
+                  "block_id": "sci_g11_c10_f_t04_b003",
                   "type": "text",
-                  "text": "One of the two supply cables is earthed at the step-down transformer, so it stays at zero potential (the **neutral**). The other is 230 V above earth (the **live**). Touching the live wire while standing on the ground makes current pass through the body: about 50 mA is a serious shock and about 100 mA can kill."
+                  "text": "- Power stations generate electricity.\n- **Step-up transformers** raise the voltage to **132 kV or 220 kV** for the national grid.\n- Sub-centres lower it to **33 kV or 11 kV**.\n- Final transformers lower it to **230 V** for houses.\n- Houses receive **alternating current (AC)** at **230 V, 50 Hz**."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t04_b023",
+                  "block_id": "sci_g11_c10_f_t04_b004",
+                  "type": "text",
+                  "text": "The service cable has two wires: **live (L)** and **neutral (N)**."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b005",
+                  "type": "heading",
+                  "text": "Parts of a domestic circuit"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b006",
                   "type": "image",
                   "image_ref": "img_g11_c10_supply_parts_en",
-                  "caption": "Parts of the supply."
+                  "caption": "The order of the parts in a domestic supply."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t04_b024",
+                  "block_id": "sci_g11_c10_f_t04_b007",
+                  "type": "text",
+                  "text": "The order is: supply cable → **overload circuit breaker** → **electricity meter** → **isolator** → **RCCB** → **distribution box (MCBs)** → lighting and plug circuits."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b008",
                   "type": "table",
                   "headers": [
-                    "device",
-                    "where",
-                    "what it does"
+                    "Part",
+                    "What it does",
+                    "Owned by"
                   ],
                   "rows": [
                     [
-                      "overload circuit breaker / service fuse",
-                      "live wire, before the meter",
-                      "cuts the supply above about 40 A; belongs to the supplier"
+                      "Overload circuit breaker (service fuse)",
+                      "Cuts off the **live** wire if the current exceeds about **40 A**. Reset by lifting the lever. Older houses use a lead–tin fuse wire that melts",
+                      "Electricity supplier"
                     ],
                     [
-                      "electricity meter",
-                      "after the breaker",
-                      "records energy in kW h; belongs to the supplier"
+                      "Electricity meter",
+                      "Measures the energy used in **kW h** (units) for billing",
+                      "Electricity supplier"
                     ],
                     [
-                      "isolator (main switch, 30 A)",
-                      "after the meter",
-                      "dual-pole: disconnects live and neutral for repairs"
+                      "Isolator (main switch with main fuse)",
+                      "Switches off **both live and neutral** (dual-pole) for repairs; also a 30 A breaker",
+                      "Consumer"
                     ],
                     [
-                      "RCCB (trip switch)",
-                      "after the isolator",
-                      "disconnects if about 35 mA leaks to earth or about 30 A flows; protects people"
+                      "RCCB (residual current circuit breaker, trip switch)",
+                      "Switches off the whole house if current **leaks to earth** (about 35 mA, e.g. through a person). Protects **people** from electric shock. Has a test button",
+                      "Consumer"
                     ],
                     [
-                      "MCB / fuse",
-                      "each circuit, live wire",
-                      "6 A lighting, 13 A plug circuits; protects wiring from overheating"
+                      "Distribution box with MCBs (miniature circuit breakers) or fuses",
+                      "Sends electricity to separate circuits; each MCB switches off **its own circuit** if the current is too large (6 A lighting, 13 A plug circuits). Protects **wires** from overheating and fire",
+                      "Consumer"
                     ]
                   ],
-                  "caption": "Protective and control devices"
+                  "caption": "Parts of a domestic circuit"
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t04_b025",
+                  "block_id": "sci_g11_c10_f_t04_b009",
                   "type": "text",
-                  "text": "An RCCB is switched ON by raising its lever, and it has a test button that should be pressed regularly. RCCBs do **not** guarantee protection from lightning."
+                  "text": "In modern houses the isolator, RCCB and distribution box are in one **consumer unit**."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t04_b026",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_lighting_circuit_en",
-                  "caption": "Lighting circuit."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b027",
-                  "type": "text",
-                  "text": "Lamps and sockets are connected in parallel. Lighting circuits use 1 mm² copper cable (5–6 A); plug circuits use 7-strand cable of 1.5 mm² (13–15 A). Plug circuits may be wired as a **ring circuit**, where each socket is fed from two directions, so thinner cable can be used."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b028",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_plug_wiring_en",
-                  "caption": "Plugs and wire colours."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b029",
-                  "type": "text",
-                  "text": "The large pin of a three-pin plug connects the metal case to earth. If the live wire touches the case, current flows to earth and the RCCB trips. Appliances with plastic cases can use two-pin plugs."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b030",
-                  "type": "text",
-                  "text": "**Restoring power after a trip:** switch the overload circuit breaker OFF, raise the RCCB or MCB lever to ON, then switch the overload breaker ON again. If it trips again, call an electrician."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b031",
-                  "type": "image",
-                  "image_ref": "img_g11_c10_safety_rules_en",
-                  "caption": "Safety rules."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b032",
-                  "type": "callout",
-                  "callout_type": "exam_tip",
-                  "text": "Exercise 10.1 Q5: two protective devices are the RCCB (protects people from shock and leakage) and the MCB or fuse (protects wiring from overload); during lightning, unplug radios and TVs (independently answered)."
-                },
-                {
-                  "block_id": "sci_g11_c10_s_t04_b033",
+                  "block_id": "sci_g11_c10_f_t04_b010",
                   "type": "callout",
                   "callout_type": "common_mistake",
-                  "text": "Thinking a fuse or MCB protects you from shock. It does not; only the RCCB does."
+                  "text": "**MCBs and fuses do not protect people from electric shock.** A shock current (about 50 mA) is far too small to trip a 6 A MCB. Only the **RCCB** protects people. MCBs and fuses protect the **wiring** from too much current."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b011",
+                  "type": "callout",
+                  "callout_type": "remember_this",
+                  "text": "The RCCB switch is **on when the lever is up**. Fuses, MCBs and switches are always connected in the **live wire**."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b012",
+                  "type": "heading",
+                  "text": "Lighting and plug circuits"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b013",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_lighting_circuit_en",
+                  "caption": "Lamps connected in parallel, each with its own switch."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b014",
+                  "type": "table",
+                  "headers": [
+                    "Circuit",
+                    "Maximum current",
+                    "MCB (old fuse)",
+                    "What is connected"
+                  ],
+                  "rows": [
+                    [
+                      "Lighting circuit",
+                      "6 A",
+                      "6 A MCB (5 A fuse)",
+                      "Bulbs and up to two 6 A sockets"
+                    ],
+                    [
+                      "Plug (power) circuit",
+                      "13 A",
+                      "13 A MCB (15 A fuse)",
+                      "Only sockets, e.g. in the kitchen"
+                    ]
+                  ],
+                  "caption": "Two kinds of circuit"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b015",
+                  "type": "text",
+                  "text": "- Every bulb and socket is connected in **parallel**, so each gets the full 230 V and can be switched on and off by itself.\n- **Switches are in the live wire**, so when a switch is off the lamp holder is not live and is safe to touch.\n- Plug circuits are sometimes wired as a **ring circuit**: each socket gets current through two paths, so thinner cables can be used."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b016",
+                  "type": "heading",
+                  "text": "Plugs, sockets and wires"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b017",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_plug_wiring_en",
+                  "caption": "Socket pins and wire colours."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b018",
+                  "type": "text",
+                  "text": "- A **three-pin socket** has live, neutral and a larger **earth** pin.\n- The earth pin connects the **metal case** of an appliance to earth. If the live wire touches the case, current flows to earth, the **RCCB trips**, and nobody gets a shock.\n- **Two-pin plugs** are used only for appliances with plastic (insulated) cases."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b019",
+                  "type": "table",
+                  "headers": [
+                    "Wire",
+                    "New colour",
+                    "Old colour"
+                  ],
+                  "rows": [
+                    [
+                      "Live",
+                      "Brown",
+                      "Red"
+                    ],
+                    [
+                      "Neutral",
+                      "Blue",
+                      "Black"
+                    ],
+                    [
+                      "Earth",
+                      "Green (green/yellow)",
+                      "Green"
+                    ]
+                  ],
+                  "caption": "Wire colours"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b020",
+                  "type": "table",
+                  "headers": [
+                    "Circuit",
+                    "Cable"
+                  ],
+                  "rows": [
+                    [
+                      "Lighting (5–6 A)",
+                      "Single copper wire, 1 mm² cross-section (1.13 mm diameter)"
+                    ],
+                    [
+                      "Plug circuit (13–15 A)",
+                      "Seven-strand cable, 1.5 mm² cross-section"
+                    ]
+                  ],
+                  "caption": "Cable sizes"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b021",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "Near the transformer, one supply wire is connected to the earth. This becomes the **neutral** (0 V). The other wire is 230 V above earth: the **live** wire. A person standing on the ground who touches the live wire has 230 V across the body. A current of about 50 mA through the body is a serious shock; 100 mA can kill."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b022",
+                  "type": "heading",
+                  "text": "Safety rules"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b023",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_safety_rules_en",
+                  "caption": "Electrical safety rules."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b024",
+                  "type": "bullets",
+                  "items": [
+                    "Use only correct fuses (6 A and 13 A).",
+                    "Do not overload a socket with a multi-plug.",
+                    "Put only proper plugs in sockets, never bare wires.",
+                    "Stand on rubber slippers or a rubber mat when ironing; use a mat in front of the refrigerator.",
+                    "Turn off the main supply before changing a bulb in a bathroom.",
+                    "Unplug appliances that are not in use.",
+                    "During lightning, unplug radios and TVs and avoid unnecessary appliances (the RCCB does not protect against lightning).",
+                    "Never touch switches or appliances with wet hands or a wet body.",
+                    "Do not switch appliances on during a power cut.",
+                    "In a fire, switch off the supply at the overload circuit breaker.",
+                    "Have all repairs and extensions done by a trained electrician.",
+                    "Press the RCCB **test button** every few days to check that it works."
+                  ],
+                  "title": "Safety in the home"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t04_b025",
+                  "type": "bullets",
+                  "items": [
+                    "First turn **off** the overload circuit breaker.",
+                    "Turn the RCCB or MCB lever back **up** (on).",
+                    "Turn the overload circuit breaker back on.",
+                    "If it trips again, call an electrician."
+                  ],
+                  "title": "If the power trips"
                 }
               ]
             },
@@ -24621,115 +24499,1273 @@
               "title": "Measuring electric energy in kilowatt hours",
               "blocks": [
                 {
-                  "block_id": "sci_g11_c10_s_t05_b034",
-                  "type": "definition",
-                  "term": "Kilowatt hour",
-                  "definition": "Energy used by a 1 kW appliance in 1 hour; 1 kW h = 3.6 × 10⁶ J.",
-                  "simple_explanation": "the \"unit\" on electricity bills"
+                  "block_id": "sci_g11_c10_f_t05_b001",
+                  "type": "heading",
+                  "text": "The kilowatt hour (unit)"
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t05_b035",
+                  "block_id": "sci_g11_c10_f_t05_b002",
                   "type": "image",
                   "image_ref": "img_g11_c10_kwh_en",
-                  "caption": "kW h."
+                  "caption": "The kilowatt hour."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t05_b036",
+                  "block_id": "sci_g11_c10_f_t05_b003",
+                  "type": "text",
+                  "text": "Joules are too small for household energy, so the meter measures in **kilowatt hours (kW h)**, also called **units**."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b004",
+                  "type": "definition",
+                  "term": "Kilowatt hour",
+                  "definition": "The electric energy used in one hour by an appliance of power 1 kW.",
+                  "simple_explanation": "1 kW for 1 hour = 1 unit."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b005",
                   "type": "formula",
-                  "name": "Units used",
-                  "expression": "kW h = power in W × time in h ÷ 1000",
-                  "symbols": [
-                    {
-                      "symbol": "| kW h = P(kW) × t(h)",
-                      "meaning": "",
-                      "unit": ""
-                    }
-                  ]
+                  "name": "Kilowatt hour in joules",
+                  "expression": "1 kW h = 1000 W × 3600 s = 3 600 000 J = 3.6 × 10⁶ J",
+                  "symbols": []
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t05_b037",
-                  "type": "worked_example",
-                  "title": "Bill with two rates (Exercise 10.1 Q6)",
-                  "level": "exam",
-                  "problem": "The first 60 units cost Rs. 7.50 each and the next 30 units cost Rs. 10.00 each. Find the bill for 75 units.",
-                  "given": [
-                    "75 units = 60 + 15"
+                  "block_id": "sci_g11_c10_f_t05_b006",
+                  "type": "formula",
+                  "name": "Number of units",
+                  "expression": "Number of kW h = (number of watts ÷ 1000) × number of hours",
+                  "symbols": []
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b007",
+                  "type": "experiment",
+                  "title": "Reading your home electricity meter (practical task)",
+                  "aim": "To measure the electrical energy your home uses in one day.",
+                  "materials": [
+                    "Access to the house electricity meter (with an adult), notebook"
                   ],
-                  "required": "bill",
+                  "safety": [
+                    "Only look at the meter; never open the meter or touch any wires."
+                  ],
+                  "steps": [
+                    "Record the meter reading (in kW h) at the same time on two consecutive days.",
+                    "Subtract the first reading from the second.",
+                    "Compare with the units printed on your family's last electricity bill (divide the monthly units by the number of days)."
+                  ],
+                  "observations": "The difference is the number of units (kW h) used in one day.",
+                  "conclusion": "The meter counts energy, not power: a 1 kW appliance running for 1 hour adds 1 unit.",
+                  "explanation": "",
+                  "exam_tip": "This is an extra practical task to link the kW h to real life; it is not a numbered textbook activity."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b008",
+                  "type": "worked_example",
+                  "title": "Monthly use of bulbs (Example 1)",
+                  "level": "intermediate",
+                  "problem": "Four 100 W bulbs are used for 3 hours and five 60 W bulbs for 4 hours every day. Find the energy used in a 30-day month.",
+                  "given": [
+                    "4 × 100 W for 3 h; 5 × 60 W for 4 h; 30 days"
+                  ],
+                  "required": "kW h per month",
                   "steps": [
                     {
                       "step": 1,
-                      "working": "60 × 7.50 = Rs. 450.00",
-                      "explanation": "First block."
+                      "working": "100 × 4 × 3 = 1200 W h per day",
+                      "explanation": "Energy of the 100 W bulbs"
                     },
                     {
                       "step": 2,
-                      "working": "15 × 10.00 = Rs. 150.00",
-                      "explanation": "Remaining units at the higher rate."
+                      "working": "60 × 5 × 4 = 1200 W h per day",
+                      "explanation": "Energy of the 60 W bulbs"
                     },
                     {
                       "step": 3,
-                      "working": "450 + 150 = Rs. 600.00",
-                      "explanation": "Add."
+                      "working": "Total per day = 2400 W h = 2.4 kW h",
+                      "explanation": "Divide by 1000"
+                    },
+                    {
+                      "step": 4,
+                      "working": "Per month = 2.4 × 30 = 72 kW h",
+                      "explanation": "Multiply by 30 days"
                     }
                   ],
-                  "final_answer": "Rs. 600.00; also 1 unit = 3.6 × 10⁶ J (independently worked; textbook Exercise 10.1 Q6)",
-                  "common_mistake": "Charging all 75 units at the higher rate."
+                  "final_answer": "72 kW h (72 units)",
+                  "common_mistake": "Forgetting to multiply by the number of bulbs."
                 },
                 {
-                  "block_id": "sci_g11_c10_s_t05_b038",
-                  "type": "worked_example",
-                  "title": "Daily units and monthly bill (Exercise 10.1 Q7)",
-                  "level": "exam",
-                  "problem": "A 1500 W heater is used 0.5 h daily, three 40 W bulbs 3 h daily and two 60 W bulbs 2 h daily. Find the daily units and the bill for a 30-day month at the rates above.",
-                  "given": [
-                    "heater 1500 × 0.5",
-                    "bulbs 3 × 40 × 3",
-                    "bulbs 2 × 60 × 2"
+                  "block_id": "sci_g11_c10_f_t05_b009",
+                  "type": "heading",
+                  "text": "Answers to Exercise 10.1"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b010",
+                  "type": "table",
+                  "headers": [
+                    "Q",
+                    "Working",
+                    "Answer"
                   ],
-                  "required": "units per day; monthly bill",
-                  "steps": [
-                    {
-                      "step": 1,
-                      "working": "750 + 360 + 240 = 1350 W h = 1.35 kW h per day",
-                      "explanation": "Add, then divide by 1000."
-                    },
-                    {
-                      "step": 2,
-                      "working": "1.35 × 30 = 40.5 units per month",
-                      "explanation": "Assume 30 days."
-                    },
-                    {
-                      "step": 3,
-                      "working": "40.5 × 7.50 = Rs. 303.75",
-                      "explanation": "All within the first 60-unit block."
-                    }
+                  "rows": [
+                    [
+                      "1 (a)",
+                      "I = P ÷ V = 750 ÷ 230",
+                      "3.26 A"
+                    ],
+                    [
+                      "1 (b)",
+                      "",
+                      "Heat (also sound)"
+                    ],
+                    [
+                      "2 (a)",
+                      "P = 2.5 × 0.3",
+                      "0.75 W"
+                    ],
+                    [
+                      "2 (b)",
+                      "",
+                      "The remaining 58% is changed into heat (wasted)"
+                    ],
+                    [
+                      "3",
+                      "Total power = 2 × 50 + 2 × 10 = 120 W; t = 0.5 h = 1800 s; E = 120 × 1800",
+                      "216 000 J (0.06 kW h)"
+                    ],
+                    [
+                      "4",
+                      "E = VIt = 12 × 2 × (15 × 60)",
+                      "21 600 J"
+                    ]
                   ],
-                  "final_answer": "1.35 units a day; Rs. 303.75 a month (independently worked; 30-day month assumed)"
+                  "caption": "Questions 1–4"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b011",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "RCCB (trip switch) and MCBs (or fuses)"
+                    ],
+                    [
+                      "(b)",
+                      "RCCB: protects people from electric shocks caused by current leaking to earth. MCB/fuse: protects the wiring from too large a current (overheating and fire)"
+                    ],
+                    [
+                      "(c)",
+                      "Unplug radios, TVs and other unnecessary appliances; avoid using electrical devices (the RCCB does not protect against lightning)"
+                    ]
+                  ],
+                  "caption": "Question 5"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b012",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "Kilowatt hour (kW h), the \"unit\""
+                    ],
+                    [
+                      "(b)",
+                      "1 kW h = 1000 × 3600 = 3.6 × 10⁶ J"
+                    ],
+                    [
+                      "(c)",
+                      "First 60 units: 60 × 7.50 = Rs 450.00; next 15 units: 15 × 10.00 = Rs 150.00; total Rs 600.00"
+                    ]
+                  ],
+                  "caption": "Question 6"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b013",
+                  "type": "table",
+                  "headers": [
+                    "Item",
+                    "Working",
+                    "Energy per day"
+                  ],
+                  "rows": [
+                    [
+                      "Water heater",
+                      "1500 W × 0.5 h",
+                      "750 W h"
+                    ],
+                    [
+                      "Three 40 W bulbs",
+                      "3 × 40 × 3",
+                      "360 W h"
+                    ],
+                    [
+                      "Two 60 W bulbs",
+                      "2 × 60 × 2",
+                      "240 W h"
+                    ],
+                    [
+                      "Total",
+                      "1350 W h ÷ 1000",
+                      "1.35 units per day"
+                    ]
+                  ],
+                  "caption": "Question 7"
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b014",
+                  "type": "text",
+                  "text": "**7 (b):** In a 30-day month: 1.35 × 30 = 40.5 units. All are within the first 60 units, so the bill = 40.5 × 7.50 = **Rs 303.75**."
+                },
+                {
+                  "block_id": "sci_g11_c10_f_t05_b015",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "Immersion heater"
+                    ],
+                    [
+                      "(b)",
+                      "It is inside the water, so almost all its heat goes into the water; a hot plate loses heat to the air"
+                    ],
+                    [
+                      "(c)",
+                      "The immersion heater has a metal case. The earth pin connects it to earth; if current leaks to the case, it flows to earth, the RCCB trips and the user is protected from shock"
+                    ],
+                    [
+                      "(d)",
+                      "The appliance draws more current than the MCB allows (overload), or there is a short circuit; or current leaks to earth, tripping the RCCB"
+                    ]
+                  ],
+                  "caption": "Question 8"
                 }
               ]
             }
           ],
           "chapter_summary": {
             "summary": [
-              "P = VI; E = Pt = VIt (J, t in s).",
-              "Efficiency = useful output ÷ input × 100%.",
-              "Supply order: overload breaker → meter → isolator → RCCB → distribution box (MCBs).",
-              "RCCB protects people; MCBs/fuses protect cables; fuses, MCBs and switches go in the live wire.",
-              "1 kW h = 3.6 × 10⁶ J; units = W × h ÷ 1000."
+              "Electric appliances change electric energy into heat, light, sound or kinetic energy; some energy is always wasted as heat.",
+              "Power P = VI (watts). Energy E = Pt = VIt (joules, with t in seconds).",
+              "Efficiency = useful output ÷ input × 100%. LED and CFL bulbs, immersion heaters, microwave and induction cookers are efficient.",
+              "Houses get 230 V AC at 50 Hz. Order: overload breaker (40 A) → meter → isolator (dual-pole) → RCCB → distribution box with MCBs (6 A lighting, 13 A plugs).",
+              "The RCCB protects people from shocks; MCBs and fuses protect wires. Switches and fuses go in the live wire; lamps and sockets are in parallel; earth pins connect metal cases to earth.",
+              "Wire colours: live brown (red), neutral blue (black), earth green.",
+              "1 kW h = 3.6 × 10⁶ J. Units = watts ÷ 1000 × hours."
             ],
             "key_formulae": [
-              "live brown ;; neutral blue ;; earth green ;; 230 V, 50 Hz"
+              "P = V I",
+              "E = P t = V I t",
+              "1 kW h = 3.6 × 10⁶ J",
+              "kW h = (W ÷ 1000) × h"
             ],
             "essential_exam_points": [
-              "In tariff questions apply each block rate to the correct number of units."
+              "Use seconds for joules; use hours and kilowatts for kW h.",
+              "Learn which device protects people (RCCB) and which protects wiring (MCB/fuse)."
             ],
             "learning_checklist": [
-              "I can explain why the earth pin is needed for an immersion heater."
+              "Can I calculate a monthly electricity bill from a list of appliances?",
+              "Can I explain why the metal case of an iron must be earthed?"
+            ]
+          }
+        },
+        "standard": {
+          "introduction": {
+            "what_you_will_learn": [
+              "Energy conversions in appliances, including two-stage conversions and unavoidable heat losses",
+              "Electric power P = VI and its link to resistance (P = I²R, P = V²/R as extensions)",
+              "Energy consumption E = Pt = VIt in joules and in kilowatt hours",
+              "Efficiency calculations and the reasoning behind energy-saving choices",
+              "The structure of the domestic supply from grid to socket, and how each protective device works",
+              "Cost of electricity, including block tariffs"
+            ],
+            "why_it_matters": "Electricity questions at O/L combine calculation (power, energy, cost, current ratings) with safety reasoning. Understanding why an RCCB trips and an MCB does not during a shock is a favourite exam point.",
+            "after_this_chapter": "You will be able to solve multi-appliance energy and cost problems, choose correct fuse/MCB ratings, explain the operation and purpose of every protective device, and justify energy-saving measures quantitatively."
+          },
+          "before_you_begin": [
+            {
+              "block_id": "sci_g11_c10_s_t00_b001",
+              "type": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "block_id": "sci_g11_c10_s_t00_b002",
+              "type": "text",
+              "text": "- V = IR (Ohm's law, G10), with V in volts, I in amperes, R in ohms.\n- Work and power in mechanics: P = W/t; 1 W = 1 J s⁻¹.\n- Series and parallel circuits: parallel branches share the same voltage; currents add."
+            },
+            {
+              "block_id": "sci_g11_c10_s_t00_b003",
+              "type": "image",
+              "image_ref": "img_g11_c10_energy_conversions_en",
+              "caption": "Energy conversions in appliances."
+            },
+            {
+              "block_id": "sci_g11_c10_s_t00_b004",
+              "type": "table",
+              "headers": [
+                "Appliance",
+                "Useful output",
+                "Unavoidable losses"
+              ],
+              "rows": [
+                [
+                  "Filament bulb",
+                  "Light (via a hot filament)",
+                  "Mostly heat (≈ 90%+)"
+                ],
+                [
+                  "Fluorescent tube / CFL",
+                  "Light (electric → UV → visible)",
+                  "Some heat"
+                ],
+                [
+                  "Television",
+                  "Light and sound",
+                  "Heat"
+                ],
+                [
+                  "Electric motor",
+                  "Kinetic energy",
+                  "Heat (coil resistance, friction), sound"
+                ],
+                [
+                  "Oven, heater, kettle",
+                  "Heat",
+                  "Heat escaping to surroundings"
+                ]
+              ],
+              "caption": "Energy conversions (Figure 10.1)"
+            }
+          ],
+          "topics": [
+            {
+              "topic_id": "sci_g11_c10_t01",
+              "display_order": 1,
+              "title": "Power output of an electric appliance",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c10_s_t01_b001",
+                  "type": "heading",
+                  "text": "Power"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b002",
+                  "type": "definition",
+                  "term": "Electric power",
+                  "definition": "The rate at which an appliance consumes electric energy (energy per unit time).",
+                  "simple_explanation": "Energy used each second."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b003",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_power_vi_en",
+                  "caption": "Power from voltage and current."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b004",
+                  "type": "formula",
+                  "name": "Electric power",
+                  "expression": "P = V I",
+                  "symbols": [
+                    {
+                      "symbol": "P power (W); V potential difference (V); I current (A)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "I = P ÷ V",
+                    "V = P ÷ I"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b005",
+                  "type": "formula",
+                  "name": "Power with resistance (extension)",
+                  "expression": "P = I² R",
+                  "symbols": [
+                    {
+                      "symbol": "R resistance (Ω), using V = IR",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "P = V² ÷ R"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b006",
+                  "type": "worked_example",
+                  "title": "Oven current (textbook Example 2)",
+                  "level": "foundation",
+                  "problem": "A 2000 W oven operates on 230 V. Find the current.",
+                  "given": [
+                    "P = 2000 W; V = 230 V"
+                  ],
+                  "required": "I",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "I = P ÷ V = 2000 ÷ 230 = 8.70 A",
+                      "explanation": "The textbook prints 8.69 A (truncated)"
+                    }
+                  ],
+                  "final_answer": "8.70 A",
+                  "common_mistake": "Rounding down; 8.6956… rounds to 8.70."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b007",
+                  "type": "worked_example",
+                  "title": "Choosing a fuse",
+                  "level": "exam",
+                  "problem": "A 2.5 kW kettle runs on 230 V. Should it be protected by a 6 A or a 13 A circuit/fuse?",
+                  "given": [
+                    "P = 2500 W; V = 230 V"
+                  ],
+                  "required": "Current and correct rating",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "I = 2500 ÷ 230 = 10.9 A",
+                      "explanation": "Normal operating current"
+                    },
+                    {
+                      "step": 2,
+                      "working": "A 6 A device would cut out every time the kettle is used",
+                      "explanation": "10.9 A > 6 A"
+                    },
+                    {
+                      "step": 3,
+                      "working": "13 A is just above the operating current",
+                      "explanation": "Rating should be slightly above the normal current"
+                    }
+                  ],
+                  "final_answer": "13 A (plug circuit). Heating appliances must be used on plug circuits, not lighting circuits.",
+                  "common_mistake": "Choosing a much larger rating \"to be safe\"; too large a rating would not protect the cable."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t01_b008",
+                  "type": "worked_example",
+                  "title": "Resistance of a heating element (extension)",
+                  "level": "intermediate",
+                  "problem": "A 1000 W iron works on 230 V. Find its current and the resistance of its element.",
+                  "given": [
+                    "P = 1000 W; V = 230 V"
+                  ],
+                  "required": "I, R",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "I = P ÷ V = 1000 ÷ 230 = 4.35 A",
+                      "explanation": "P = VI"
+                    },
+                    {
+                      "step": 2,
+                      "working": "R = V ÷ I = 230 ÷ 4.35 = 52.9 Ω",
+                      "explanation": "Ohm's law"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Check: R = V² ÷ P = 52 900 ÷ 1000 = 52.9 Ω",
+                      "explanation": "Same answer"
+                    }
+                  ],
+                  "final_answer": "4.35 A; about 53 Ω",
+                  "common_mistake": "Thinking higher-power heaters have higher resistance; at fixed V, P = V²/R, so higher power means LOWER resistance."
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c10_t02",
+              "display_order": 2,
+              "title": "Electric energy consumed by electric appliances",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c10_s_t02_b001",
+                  "type": "heading",
+                  "text": "Energy and time"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t02_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_energy_formula_en",
+                  "caption": "E = Pt = VIt."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t02_b003",
+                  "type": "formula",
+                  "name": "Electric energy",
+                  "expression": "E = P t",
+                  "symbols": [
+                    {
+                      "symbol": "E energy (J); P power (W); t time (s)",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "E = V I t",
+                    "E = I² R t (extension)"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t02_b004",
+                  "type": "table",
+                  "headers": [
+                    "Example",
+                    "Working",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "50 W headlamp, 1.5 h",
+                      "50 × 1.5 × 3600",
+                      "270 000 J"
+                    ],
+                    [
+                      "6 V, 0.6 A bicycle bulb, 5 min",
+                      "6 × 0.6 × 300",
+                      "1080 J (the textbook calls this \"power consumed\"; it is energy)"
+                    ]
+                  ],
+                  "caption": "Textbook examples"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t02_b005",
+                  "type": "worked_example",
+                  "title": "Energy and charge",
+                  "level": "intermediate",
+                  "problem": "A 12 V motorcycle bulb draws 2 A for 15 minutes. Find the energy used and the charge that flowed.",
+                  "given": [
+                    "V = 12 V; I = 2 A; t = 900 s"
+                  ],
+                  "required": "E and Q",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "E = VIt = 12 × 2 × 900 = 21 600 J",
+                      "explanation": "Exercise 10.1 Q4"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Charge Q = It = 2 × 900 = 1800 C",
+                      "explanation": "Current is charge per second"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Check: E = QV = 1800 × 12 = 21 600 J",
+                      "explanation": "Each coulomb gains 12 J"
+                    }
+                  ],
+                  "final_answer": "21 600 J; 1800 C",
+                  "common_mistake": "Leaving time in minutes."
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c10_t03",
+              "display_order": 3,
+              "title": "Efficiency of electric appliances and conserving power",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c10_s_t03_b001",
+                  "type": "heading",
+                  "text": "Efficiency"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_efficiency_en",
+                  "caption": "Energy flow in an appliance."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b003",
+                  "type": "formula",
+                  "name": "Efficiency",
+                  "expression": "η = (useful output energy ÷ input energy) × 100%",
+                  "symbols": [
+                    {
+                      "symbol": "η efficiency (%); the same ratio applies to power",
+                      "meaning": "",
+                      "unit": ""
+                    }
+                  ],
+                  "rearrangements": [
+                    "useful output = η × input ÷ 100"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b004",
+                  "type": "worked_example",
+                  "title": "Efficiency of a pump",
+                  "level": "intermediate",
+                  "problem": "A 750 W water pump lifts water, giving it 450 J of potential energy each second. Find its efficiency and the energy wasted per minute.",
+                  "given": [
+                    "Input power 750 W; useful output 450 W"
+                  ],
+                  "required": "η; wasted energy in 60 s",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "η = 450 ÷ 750 × 100% = 60%",
+                      "explanation": "Power ratio"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Wasted power = 750 − 450 = 300 W",
+                      "explanation": "Heat and sound"
+                    },
+                    {
+                      "step": 3,
+                      "working": "Wasted in 60 s = 300 × 60 = 18 000 J",
+                      "explanation": "E = Pt"
+                    }
+                  ],
+                  "final_answer": "60%; 18 kJ wasted every minute",
+                  "common_mistake": "Assuming a motor turns all electric energy into kinetic energy."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b005",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_bulb_comparison_en",
+                  "caption": "Bulb power and lifetime."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b006",
+                  "type": "table",
+                  "headers": [
+                    "Type",
+                    "Power (W)",
+                    "Life (h)",
+                    "Energy over 50 000 h (kW h)",
+                    "Bulbs needed for 50 000 h"
+                  ],
+                  "rows": [
+                    [
+                      "Filament",
+                      "60",
+                      "1200",
+                      "3000",
+                      "≈ 42"
+                    ],
+                    [
+                      "Fluorescent",
+                      "22",
+                      "3000",
+                      "1100",
+                      "≈ 17"
+                    ],
+                    [
+                      "CFL",
+                      "11–13",
+                      "8000",
+                      "≈ 600",
+                      "≈ 7"
+                    ],
+                    [
+                      "LED",
+                      "6–8",
+                      "50 000",
+                      "≈ 350",
+                      "1"
+                    ]
+                  ],
+                  "caption": "Bulbs of equal brightness (Table 10.1)"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b007",
+                  "type": "text",
+                  "text": "The last two columns are calculated (using 12 W for CFL and 7 W for LED). They show why the higher purchase price of LEDs is recovered through lower energy use and fewer replacements."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b008",
+                  "type": "worked_example",
+                  "title": "Payback of an LED",
+                  "level": "exam",
+                  "problem": "A 60 W filament bulb is replaced by a 7 W LED; both give the same light and are used 6 h a day. Electricity costs Rs 10 per unit. If the LED costs Rs 400 more than the filament bulb, how many days until the saving pays for it?",
+                  "given": [
+                    "Power saved = 53 W; 6 h a day; Rs 10 per kW h; extra cost Rs 400"
+                  ],
+                  "required": "Days to recover Rs 400",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "Daily saving = 0.053 kW × 6 h = 0.318 kW h",
+                      "explanation": "Units saved per day"
+                    },
+                    {
+                      "step": 2,
+                      "working": "Money saved = 0.318 × 10 = Rs 3.18 per day",
+                      "explanation": ""
+                    },
+                    {
+                      "step": 3,
+                      "working": "Days = 400 ÷ 3.18 ≈ 126 days",
+                      "explanation": ""
+                    }
+                  ],
+                  "final_answer": "About 4 months; after that the LED saves money (and it lasts far longer).",
+                  "common_mistake": "Using 60 W instead of the power difference."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b009",
+                  "type": "table",
+                  "headers": [
+                    "Device",
+                    "Why efficient or not"
+                  ],
+                  "rows": [
+                    [
+                      "Open-coil cooker",
+                      "Large heat loss to air, lowest efficiency"
+                    ],
+                    [
+                      "Hot-plate appliances (rice cooker)",
+                      "Closer contact, less heat loss"
+                    ],
+                    [
+                      "Immersion heater",
+                      "Surrounded by water: nearly all heat goes into the water"
+                    ],
+                    [
+                      "Microwave oven",
+                      "Heat generated inside the food"
+                    ],
+                    [
+                      "Induction cooker",
+                      "Changing magnetic field induces currents that heat only the base of the pot"
+                    ]
+                  ],
+                  "caption": "Cooking and heating efficiency"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b010",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_saving_energy_en",
+                  "caption": "Energy-saving practices."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b011",
+                  "type": "bullets",
+                  "items": [
+                    "Use the most efficient device for the job (LED/CFL lighting, LCD/LED TVs instead of CRT).",
+                    "Switch off unused lights and appliances.",
+                    "Iron clothes in one session: the energy for warming the iron is spent once.",
+                    "The textbook recommends table fans as more efficient than ceiling fans for cooling.",
+                    "These choices reduce demand on power stations, delaying a future energy crisis."
+                  ],
+                  "title": "Conserving electricity"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t03_b012",
+                  "type": "callout",
+                  "callout_type": "try_it_yourself",
+                  "question": "Assignment 10.1: Tabulate household appliances and their power ratings. Which group uses most power?",
+                  "answer": "Heating appliances (kettle, iron, water heater, oven: 1000–3000 W) have the highest power, then motors (pumps, refrigerators, washing machines), while LED lighting and electronics use the least. But total energy also depends on hours of use: a refrigerator runs all day.",
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c10_t04",
+              "display_order": 4,
+              "title": "Home electric circuits",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c10_s_t04_b001",
+                  "type": "heading",
+                  "text": "The supply"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_grid_supply_en",
+                  "caption": "Power station to home."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b003",
+                  "type": "text",
+                  "text": "Voltage is stepped up to 132 kV or 220 kV for transmission (a higher voltage carries the same power with a smaller current, reducing heat loss in the lines), then down to 33 kV or 11 kV at sub-centres, and to **230 V AC, 50 Hz** for homes."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b004",
+                  "type": "callout",
+                  "callout_type": "did_you_know",
+                  "text": "One wire of the supply is earthed at the local transformer and becomes the **neutral** (≈ 0 V). The other is the **live** wire at 230 V relative to earth. Touching the live wire while standing on the ground puts 230 V across the body: about 50 mA is a serious shock and 100 mA can be fatal."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b005",
+                  "type": "heading",
+                  "text": "Components in order"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b006",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_supply_parts_en",
+                  "caption": "Components of the domestic supply."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b007",
+                  "type": "table",
+                  "headers": [
+                    "Component",
+                    "Rating / type",
+                    "Function",
+                    "Breaks"
+                  ],
+                  "rows": [
+                    [
+                      "Overload circuit breaker (service fuse)",
+                      "≈ 40 A",
+                      "Limits total current into the house; property of supplier",
+                      "Live only"
+                    ],
+                    [
+                      "Electricity meter",
+                      "kW h",
+                      "Records energy for billing; property of supplier",
+                      ""
+                    ],
+                    [
+                      "Isolator (main switch + main fuse)",
+                      "30 A, dual-pole",
+                      "Disconnects the whole installation for repairs; acts as a 30 A breaker",
+                      "Live and neutral"
+                    ],
+                    [
+                      "RCCB (trip switch)",
+                      "Trips at ≈ 30–35 mA leakage",
+                      "Protects people against shock and fire from earth leakage",
+                      "Live and neutral"
+                    ],
+                    [
+                      "Distribution box with MCBs (or fuses)",
+                      "6 A lighting, 13 A plug (old fuses 5 A, 15 A)",
+                      "Protects each circuit's cables from overcurrent",
+                      "Live only"
+                    ]
+                  ],
+                  "caption": "Domestic circuit components"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b008",
+                  "type": "heading",
+                  "text": "How the RCCB works (extension)"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b009",
+                  "type": "text",
+                  "text": "- Live and neutral currents pass through the RCCB in opposite directions around a common core.\n- Normally the currents are equal, their magnetic effects cancel, and nothing happens.\n- If current leaks to earth (through a faulty case or a person), the neutral current is less than the live current. The imbalance produces a magnetic field that, by **electromagnetic induction**, drives a current in a sensing coil, which trips the switch within a fraction of a second.\n- It responds to a few tens of milliamperes, far below the current needed to blow a fuse.\n- The textbook also says the RCCB disconnects at about 30 A (short circuit). Strictly, a basic RCCB detects only imbalance; overcurrent protection comes from MCBs, the isolator and the overload breaker (combined RCBO units do both).\n- It does **not** guarantee protection from lightning.\n- The test button creates a deliberate small imbalance to check that it trips."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b010",
+                  "type": "callout",
+                  "callout_type": "common_mistake",
+                  "text": "An MCB protects **cables** from overheating. A shock current of 50 mA is about 0.1% of a 6 A MCB's rating, so the MCB does nothing. Only the RCCB protects people. That is why sockets must have an earth connection to metal cases, and why the RCCB must be tested regularly."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b011",
+                  "type": "heading",
+                  "text": "Final circuits"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b012",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_lighting_circuit_en",
+                  "caption": "Lighting circuit with parallel lamps."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b013",
+                  "type": "table",
+                  "headers": [
+                    "Feature",
+                    "Lighting circuit",
+                    "Plug circuit"
+                  ],
+                  "rows": [
+                    [
+                      "Maximum current",
+                      "6 A",
+                      "13 A"
+                    ],
+                    [
+                      "Protection",
+                      "6 A MCB (5 A fuse)",
+                      "13 A MCB (15 A fuse)"
+                    ],
+                    [
+                      "Cable",
+                      "1 mm² single-strand copper (1.13 mm diameter)",
+                      "1.5 mm² seven-strand copper"
+                    ],
+                    [
+                      "Connected",
+                      "Bulbs and up to two 6 A sockets",
+                      "Sockets only (kitchen etc.)"
+                    ]
+                  ],
+                  "caption": "Lighting and plug circuits"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b014",
+                  "type": "bullets",
+                  "items": [
+                    "**Parallel connection:** each appliance receives 230 V and works independently; one failure does not switch off the others.",
+                    "**Switches and fuses in the live wire:** when off, the appliance is disconnected from the live supply, so it is safe to touch.",
+                    "**Ring circuit:** sockets are connected in a loop returning to the distribution box, so current reaches each socket by two paths; each cable carries about half the current, so thinner cable is adequate.",
+                    "**Two-way switches** allow a lamp (e.g. on a staircase) to be controlled from two places."
+                  ],
+                  "title": "Design rules and reasons"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b015",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_plug_wiring_en",
+                  "caption": "Socket outlet layout and wire colours."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b016",
+                  "type": "table",
+                  "headers": [
+                    "Conductor",
+                    "Current colour",
+                    "Older colour",
+                    "Role"
+                  ],
+                  "rows": [
+                    [
+                      "Live",
+                      "Brown",
+                      "Red",
+                      "At 230 V relative to earth"
+                    ],
+                    [
+                      "Neutral",
+                      "Blue",
+                      "Black",
+                      "Return path, ≈ 0 V"
+                    ],
+                    [
+                      "Earth",
+                      "Green (green/yellow)",
+                      "Green",
+                      "Safety path for fault current"
+                    ]
+                  ],
+                  "caption": "Wiring colours"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b017",
+                  "type": "callout",
+                  "callout_type": "think_about_it",
+                  "question": "The live wire inside an electric iron touches its metal plate. Explain what happens (a) if the iron is earthed through a three-pin plug (b) if it is not earthed.",
+                  "answer": "(a) Fault current flows through the earth wire instead of through the user; the live and neutral currents become unequal, so the RCCB trips at once (a large fault current may also trip the MCB). (b) The plate stays at 230 V; a person touching it becomes the path to earth and receives a shock. The RCCB should still trip at about 30 mA, but only after current flows through the body, so earthing is essential.",
+                  "reveal": true
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b018",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_safety_rules_en",
+                  "caption": "Safety rules."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b019",
+                  "type": "bullets",
+                  "items": [
+                    "Use only the correct fuse/MCB ratings (6 A, 13 A); never bypass with thicker wire.",
+                    "Do not overload sockets with multi-plugs drawing more than the socket rating.",
+                    "Insert only proper plugs; never push bare wires into sockets.",
+                    "Use rubber slippers or a rubber mat when ironing and in front of refrigerators.",
+                    "Switch off at the overload breaker or main switch before changing bathroom bulbs.",
+                    "Unplug appliances not in use; unplug TV and radio during lightning.",
+                    "Never operate switches or appliances with wet hands or body.",
+                    "Do not switch appliances on during a power failure.",
+                    "In a fire, disconnect using the overload breaker.",
+                    "Leave installation and repairs to trained electricians; test the RCCB regularly."
+                  ],
+                  "title": "Safety precautions (textbook list)"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t04_b020",
+                  "type": "bullets",
+                  "items": [
+                    "Switch the overload circuit breaker off.",
+                    "Raise the RCCB or MCB lever to on.",
+                    "Switch the overload breaker on; if it trips again, call an electrician (there is a persistent fault)."
+                  ],
+                  "title": "Restoring power after a trip"
+                }
+              ]
+            },
+            {
+              "topic_id": "sci_g11_c10_t05",
+              "display_order": 5,
+              "title": "Measuring electric energy in kilowatt hours",
+              "blocks": [
+                {
+                  "block_id": "sci_g11_c10_s_t05_b001",
+                  "type": "heading",
+                  "text": "The commercial unit"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b002",
+                  "type": "image",
+                  "image_ref": "img_g11_c10_kwh_en",
+                  "caption": "Kilowatt hour."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b003",
+                  "type": "definition",
+                  "term": "Kilowatt hour (unit)",
+                  "definition": "The energy consumed in one hour by an appliance of power 1 kW.",
+                  "simple_explanation": "1 kW running for 1 h = 1 unit."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b004",
+                  "type": "formula",
+                  "name": "kW h and joules",
+                  "expression": "1 kW h = 1000 W × 3600 s = 3.6 × 10⁶ J",
+                  "symbols": [],
+                  "rearrangements": [
+                    "Units = P(kW) × t(h) = (watts ÷ 1000) × hours"
+                  ]
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b005",
+                  "type": "experiment",
+                  "title": "Reading your home electricity meter (practical task)",
+                  "aim": "To measure the electrical energy your home uses in one day.",
+                  "materials": [
+                    "Access to the house electricity meter (with an adult), notebook"
+                  ],
+                  "safety": [
+                    "Only look at the meter; never open the meter or touch any wires."
+                  ],
+                  "steps": [
+                    "Record the meter reading (in kW h) at the same time on two consecutive days.",
+                    "Subtract the first reading from the second.",
+                    "Compare with the units printed on your family's last electricity bill (divide the monthly units by the number of days)."
+                  ],
+                  "observations": "The difference is the number of units (kW h) used in one day.",
+                  "conclusion": "The meter counts energy, not power: a 1 kW appliance running for 1 hour adds 1 unit.",
+                  "explanation": "",
+                  "exam_tip": "This is an extra practical task to link the kW h to real life; it is not a numbered textbook activity."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b006",
+                  "type": "worked_example",
+                  "title": "Monthly lighting energy (textbook Example 1)",
+                  "level": "intermediate",
+                  "problem": "Four 100 W bulbs used 3 h daily and five 60 W bulbs used 4 h daily. Find the monthly (30-day) consumption.",
+                  "given": [
+                    "Bulb data"
+                  ],
+                  "required": "kW h per month",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(4 × 100 × 3) + (5 × 60 × 4) = 1200 + 1200 = 2400 W h per day",
+                      "explanation": "W × h"
+                    },
+                    {
+                      "step": 2,
+                      "working": "2400 × 30 ÷ 1000 = 72 kW h",
+                      "explanation": "Month, converted to kW h"
+                    }
+                  ],
+                  "final_answer": "72 units",
+                  "common_mistake": "Dividing by 3600 (that converts seconds, not watts)."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b007",
+                  "type": "worked_example",
+                  "title": "Block tariff",
+                  "level": "exam",
+                  "problem": "Using a tariff of Rs 7.50 per unit for the first 60 units and Rs 10.00 per unit for the next 30 units, find the bill for (a) 75 units (b) 90 units.",
+                  "given": [
+                    "Two-block tariff"
+                  ],
+                  "required": "Bills",
+                  "steps": [
+                    {
+                      "step": 1,
+                      "working": "(a) 60 × 7.50 = Rs 450; 15 × 10.00 = Rs 150",
+                      "explanation": "The first block is used up"
+                    },
+                    {
+                      "step": 2,
+                      "working": "(a) Total = Rs 600.00",
+                      "explanation": "Exercise 10.1 Q6(c)"
+                    },
+                    {
+                      "step": 3,
+                      "working": "(b) 60 × 7.50 + 30 × 10.00 = 450 + 300 = Rs 750.00",
+                      "explanation": "Both blocks full"
+                    }
+                  ],
+                  "final_answer": "(a) Rs 600.00 (b) Rs 750.00",
+                  "common_mistake": "Charging all units at the higher rate."
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b008",
+                  "type": "heading",
+                  "text": "Exercise 10.1 answers"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b009",
+                  "type": "table",
+                  "headers": [
+                    "Q",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "1 (a)",
+                      "I = 750 ÷ 230 = 3.26 A"
+                    ],
+                    [
+                      "1 (b)",
+                      "Heat (also sound)"
+                    ],
+                    [
+                      "2 (a)",
+                      "P = 2.5 × 0.3 = 0.75 W"
+                    ],
+                    [
+                      "2 (b)",
+                      "Converted to heat (internal energy of the filament and surroundings)"
+                    ],
+                    [
+                      "3",
+                      "P = 2 × 50 + 2 × 10 = 120 W; E = 120 × 1800 = 2.16 × 10⁵ J (0.06 kW h)"
+                    ],
+                    [
+                      "4",
+                      "E = 12 × 2 × 900 = 21 600 J"
+                    ]
+                  ],
+                  "caption": "Questions 1–4"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b010",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "RCCB (trip switch); MCBs (or fuses)"
+                    ],
+                    [
+                      "(b)",
+                      "RCCB: disconnects the supply when current leaks to earth, protecting people from shock. MCB/fuse: disconnects a circuit when the current exceeds its rating, protecting cables from overheating and fire"
+                    ],
+                    [
+                      "(c)",
+                      "Unplug TVs, radios and other appliances and avoid using electrical devices during lightning; the RCCB gives no assured protection"
+                    ]
+                  ],
+                  "caption": "Question 5"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b011",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "6 (a)",
+                      "Kilowatt hour (kW h), the unit"
+                    ],
+                    [
+                      "6 (b)",
+                      "3.6 × 10⁶ J"
+                    ],
+                    [
+                      "6 (c)",
+                      "Rs 600.00 (see worked example)"
+                    ],
+                    [
+                      "7 (a)",
+                      "1500 × 0.5 + 3 × 40 × 3 + 2 × 60 × 2 = 750 + 360 + 240 = 1350 W h = 1.35 units per day"
+                    ],
+                    [
+                      "7 (b)",
+                      "1.35 × 30 = 40.5 units per month (within the first block): 40.5 × 7.50 = Rs 303.75"
+                    ]
+                  ],
+                  "caption": "Questions 6–7"
+                },
+                {
+                  "block_id": "sci_g11_c10_s_t05_b012",
+                  "type": "table",
+                  "headers": [
+                    "Part",
+                    "Answer"
+                  ],
+                  "rows": [
+                    [
+                      "(a)",
+                      "Immersion heater"
+                    ],
+                    [
+                      "(b)",
+                      "The element is surrounded by water, so nearly all its heat passes into the water; a hot plate loses much heat to the air and the plate itself"
+                    ],
+                    [
+                      "(c)",
+                      "It has a metal casing in contact with water; the earth pin connects the casing to earth so that any leakage current flows to earth and trips the RCCB instead of passing through the user"
+                    ],
+                    [
+                      "(d)",
+                      "Overload (the appliance's current pushes the circuit beyond the MCB rating), a short circuit in the appliance or cord, or earth leakage that trips the RCCB"
+                    ]
+                  ],
+                  "caption": "Question 8"
+                }
+              ]
+            }
+          ],
+          "chapter_summary": {
+            "summary": [
+              "P = VI (W); with Ohm's law, P = I²R = V²/R. At fixed voltage, higher power means lower resistance and higher current.",
+              "E = Pt = VIt (J, t in s). 1 kW h = 3.6 × 10⁶ J; units = kW × h.",
+              "Efficiency = useful output ÷ input × 100%. Efficient lighting (LED, CFL) and heating (immersion, microwave, induction) save energy and money over their lifetime.",
+              "Supply: 230 V, 50 Hz AC. Overload breaker (40 A, live) → meter (kW h) → isolator (30 A, dual-pole) → RCCB (≈ 30 mA leakage, dual-pole) → MCBs (6 A lighting, 13 A plug, live).",
+              "RCCB protects people (detects live–neutral imbalance); MCBs/fuses protect cables. Earth pins connect metal cases to earth. Switches and fuses always in live; appliances in parallel; ring circuits share current.",
+              "Colours: live brown (red), neutral blue (black), earth green."
+            ],
+            "key_formulae": [
+              "P = V I",
+              "E = P t = V I t",
+              "η = useful output ÷ input × 100%",
+              "1 kW h = 3.6 × 10⁶ J"
+            ],
+            "essential_exam_points": [
+              "Choose the fuse/MCB rating just above the normal current: calculate I = P ÷ V first.",
+              "When explaining protection, say WHAT is protected (people or wiring) and HOW (imbalance detection or overcurrent)."
+            ],
+            "learning_checklist": [
+              "Can I explain why an RCCB trips at milliamperes while an MCB needs amperes?",
+              "Can I calculate a block-tariff bill from a list of appliances and hours of use?"
             ]
           }
         }
-      }
+      },
+      "notes_generation": "v2_full_teaching_notes"
     },
     {
       "chapter_id": "sci_g11_c11",

@@ -1,0 +1,367 @@
+@intro
+learn: The energy changes that happen in common electric appliances
+learn: What electric power is and how to calculate it with P = VI
+learn: How to calculate the electric energy used with E = Pt and E = VIt
+learn: What efficiency means and how to save electricity by choosing efficient appliances
+learn: How electricity reaches a house and what each part of a domestic circuit does (overload breaker, meter, isolator, RCCB, MCBs, switches, sockets, wires)
+learn: How to stay safe with electricity
+learn: How to measure electrical energy in kilowatt hours (units) and calculate an electricity bill
+why: Every month your family pays an electricity bill. Knowing how to calculate units, choose efficient bulbs and use the trip switch safely saves money and can save lives.
+after: You will be able to calculate power, energy and the cost of electricity, explain each safety device in a house, and give sensible advice on saving electricity.
+
+@before
+::h Ideas you need first
+
+::vocab
+Current (I) | The flow of electric charge, measured in amperes (A) | A kettle draws about 8 A
+Voltage / potential difference (V) | The electrical "push", measured in volts (V) | Mains supply in Sri Lanka is 230 V
+Energy (E) | The ability to do work, measured in joules (J) | 1 kJ = 1000 J
+Power (P) | Energy used per second, measured in watts (W) | 1 W = 1 J per second
+Parallel circuit | Components on separate branches, each with the full voltage | Lamps in a house
+
+::bullets Unit conversions
+- 1 kW = 1000 W
+- 1 minute = 60 s; 1 hour = 60 × 60 = 3600 s
+- To change minutes to seconds, multiply by 60
+
+::h Energy changes in appliances
+
+::img img_g11_c10_energy_conversions_en | Electric energy is changed into other forms.
+
+::table Main energy change in some appliances (Figure 10.1)
+Appliance | Electric energy changed into
+Fluorescent light | Light
+Television | Light and sound
+Radio | Sound
+Electric oven, heater, microwave oven, induction cooker | Heat
+Electric motor (fan, pump) | Kinetic energy
+
+::callout did_you_know
+Some appliances change energy twice. A filament bulb first turns electricity into **heat**, which makes the filament so hot it gives out **light**. A fluorescent tube first makes **ultraviolet** radiation, which the coating turns into **visible light**.
+
+@topic 1 Power output of an electric appliance
+::h What is electric power?
+
+::def Power
+The work done per unit time, or the energy used per unit time.
+simple: How fast an appliance uses energy.
+
+::img img_g11_c10_power_vi_en | An appliance connected to a supply.
+
+An appliance working at voltage **V** and drawing current **I** has power:
+
+::formula Electric power
+expr: P = V I
+sym: P = power in watts (W)
+sym: V = voltage in volts (V)
+sym: I = current in amperes (A)
+rearr: I = P ÷ V
+rearr: V = P ÷ I
+
+::example Power of a bulb (Example 1) | foundation
+problem: A filament bulb connected to 12 V draws a current of 2 A. What is its power?
+given: V = 12 V; I = 2 A
+find: P
+step: P = V × I || Power formula
+step: P = 12 × 2 = 24 W || Substitute
+answer: 24 W
+mistake: Adding V and I instead of multiplying.
+
+::example Current drawn by an oven (Example 2) | foundation
+problem: A 2000 W electric oven works on a 230 V supply. What current does it draw?
+given: P = 2000 W; V = 230 V
+find: I
+step: 2000 = 230 × I || Write P = VI
+step: I = 2000 ÷ 230 || Divide both sides by 230
+step: I = 8.7 A || The textbook writes 8.69 A; 8.70 A is the correctly rounded value
+answer: About 8.7 A
+mistake: Dividing 230 by 2000.
+
+In a heating coil all the energy becomes heat. In other appliances part of the energy becomes heat because of the wires' resistance, and the rest becomes the useful form.
+
+@topic 2 Electric energy consumed by electric appliances
+::h Energy depends on time
+
+If an appliance uses energy P every second, in t seconds it uses P × t.
+
+::img img_g11_c10_energy_formula_en | E = Pt and E = VIt.
+
+::formula Electric energy
+expr: E = P t
+sym: E = energy in joules (J)
+sym: P = power in watts (W)
+sym: t = time in seconds (s)
+rearr: E = V I t
+rearr: t = E ÷ P
+
+::example Headlamp (Example 1) | foundation
+problem: A car headlamp has a power of 50 W. How much energy does it use in 1½ hours?
+given: P = 50 W; t = 1.5 h = 1.5 × 60 × 60 = 5400 s
+find: E
+step: t = 1.5 × 3600 = 5400 s || Change hours to seconds
+step: E = P × t = 50 × 5400 || Substitute
+step: E = 270 000 J ||
+answer: 270 000 J (270 kJ)
+mistake: Using t = 1.5 directly, which gives 75 (wrong units).
+
+::example Bicycle bulb (Example 2) | foundation
+problem: A 6 V bicycle bulb draws 0.6 A. How much energy does it use in 5 minutes?
+given: V = 6 V; I = 0.6 A; t = 5 × 60 = 300 s
+find: E
+step: E = V × I × t || Use E = VIt
+step: E = 6 × 0.6 × 300 = 1080 J || 6 × 0.6 = 3.6; 3.6 × 300 = 1080
+answer: 1080 J. (The textbook asks for "power", but the quantity calculated is energy.)
+mistake: Forgetting to change 5 minutes to 300 seconds.
+
+@topic 3 Efficiency of electric appliances and conserving power
+::h Efficiency
+
+::img img_g11_c10_efficiency_en | Useful energy and wasted energy.
+
+If an appliance wastes 40% of its energy as heat, only 60% is used for the job: its **efficiency** is **60%**.
+
+::formula Efficiency
+expr: Efficiency = (useful energy output ÷ total energy input) × 100%
+
+::example Efficiency of a lamp | foundation
+problem: A lamp is supplied with 100 J of electric energy and gives out 60 J as light. What is its efficiency, and what happens to the rest?
+given: Input = 100 J; useful output = 60 J
+find: Efficiency
+step: Efficiency = 60 ÷ 100 × 100% || Useful ÷ total
+step: = 60% ||
+answer: 60%. The other 40 J is wasted as heat.
+mistake: Dividing input by output (giving more than 100%).
+
+::h Choosing efficient lights
+
+::img img_g11_c10_bulb_comparison_en | Power and lifetime of bulbs giving the same light.
+
+::table Bulbs giving the same light (Table 10.1)
+Light source | Power | Life time
+Filament bulb | 60 W | 1200 h
+Fluorescent tube | 22 W | 3000 h
+CFL bulb | 11–13 W | 8000 h
+LED bulb | 6–8 W | 50 000 h
+
+LED bulbs use the least power and last the longest. Their high price limited their use, though they are becoming cheaper.
+
+::example Saving with an LED | intermediate
+problem: A 60 W filament bulb is replaced by a 7 W LED that gives the same light. Both are used 5 hours a day. How many units (kW h) are saved in a 30-day month?
+given: Saving in power = 60 − 7 = 53 W; time = 5 × 30 = 150 h
+find: Units saved
+step: Power saved = 53 W = 0.053 kW || Change W to kW
+step: Units saved = 0.053 × 150 = 7.95 kW h || kW × hours
+answer: About 8 units a month, from one bulb.
+mistake: Forgetting to change watts to kilowatts.
+
+::table Efficient cooking and heating
+Appliance | Efficiency | Reason
+Old cooker with open heating coil | Lowest | Much heat escapes into the air
+Hot plate appliance (rice cooker) | Higher | Less heat lost
+Immersion heater | Very high for water | All the heat goes straight into the water
+Microwave oven | Very efficient | Heat is produced inside the food
+Induction cooker | High | Heat is produced only in the bottom of the pot
+
+::img img_g11_c10_saving_energy_en | Ways to save electricity.
+
+::bullets Saving electricity at home
+- Use LED or CFL bulbs instead of filament bulbs.
+- Switch off lights and appliances that are not needed.
+- Iron a week's clothes at once, so energy is not wasted heating the iron many times.
+- Choose efficient cookers and an immersion heater for water.
+- LCD and LED televisions use less power than old cathode-ray (CRT) sets.
+- The textbook says table fans are more efficient than ceiling fans for cooling a house.
+- Unplug appliances that are not in use.
+
+::callout try_it_yourself
+q: Assignment 10.1: Make a list of electrical appliances at home with their power ratings (from the labels).
+a: Example list: LED bulb 9 W; ceiling fan 75 W; television 100 W; refrigerator 150 W; rice cooker 700 W; electric iron 1000 W; kettle 1500–2000 W; water heater 1500–3000 W. Heating appliances have the highest power.
+
+@topic 4 Home electric circuits
+::h From the power station to the house
+
+::img img_g11_c10_grid_supply_en | The national grid.
+
+- Power stations generate electricity.
+- **Step-up transformers** raise the voltage to **132 kV or 220 kV** for the national grid.
+- Sub-centres lower it to **33 kV or 11 kV**.
+- Final transformers lower it to **230 V** for houses.
+- Houses receive **alternating current (AC)** at **230 V, 50 Hz**.
+
+The service cable has two wires: **live (L)** and **neutral (N)**.
+
+::h Parts of a domestic circuit
+
+::img img_g11_c10_supply_parts_en | The order of the parts in a domestic supply.
+
+The order is: supply cable → **overload circuit breaker** → **electricity meter** → **isolator** → **RCCB** → **distribution box (MCBs)** → lighting and plug circuits.
+
+::table Parts of a domestic circuit
+Part | What it does | Owned by
+Overload circuit breaker (service fuse) | Cuts off the **live** wire if the current exceeds about **40 A**. Reset by lifting the lever. Older houses use a lead–tin fuse wire that melts | Electricity supplier
+Electricity meter | Measures the energy used in **kW h** (units) for billing | Electricity supplier
+Isolator (main switch with main fuse) | Switches off **both live and neutral** (dual-pole) for repairs; also a 30 A breaker | Consumer
+RCCB (residual current circuit breaker, trip switch) | Switches off the whole house if current **leaks to earth** (about 35 mA, e.g. through a person). Protects **people** from electric shock. Has a test button | Consumer
+Distribution box with MCBs (miniature circuit breakers) or fuses | Sends electricity to separate circuits; each MCB switches off **its own circuit** if the current is too large (6 A lighting, 13 A plug circuits). Protects **wires** from overheating and fire | Consumer
+
+In modern houses the isolator, RCCB and distribution box are in one **consumer unit**.
+
+::callout common_mistake
+**MCBs and fuses do not protect people from electric shock.** A shock current (about 50 mA) is far too small to trip a 6 A MCB. Only the **RCCB** protects people. MCBs and fuses protect the **wiring** from too much current.
+
+::callout remember_this
+The RCCB switch is **on when the lever is up**. Fuses, MCBs and switches are always connected in the **live wire**.
+
+::h Lighting and plug circuits
+
+::img img_g11_c10_lighting_circuit_en | Lamps connected in parallel, each with its own switch.
+
+::table Two kinds of circuit
+Circuit | Maximum current | MCB (old fuse) | What is connected
+Lighting circuit | 6 A | 6 A MCB (5 A fuse) | Bulbs and up to two 6 A sockets
+Plug (power) circuit | 13 A | 13 A MCB (15 A fuse) | Only sockets, e.g. in the kitchen
+
+- Every bulb and socket is connected in **parallel**, so each gets the full 230 V and can be switched on and off by itself.
+- **Switches are in the live wire**, so when a switch is off the lamp holder is not live and is safe to touch.
+- Plug circuits are sometimes wired as a **ring circuit**: each socket gets current through two paths, so thinner cables can be used.
+
+::h Plugs, sockets and wires
+
+::img img_g11_c10_plug_wiring_en | Socket pins and wire colours.
+
+- A **three-pin socket** has live, neutral and a larger **earth** pin.
+- The earth pin connects the **metal case** of an appliance to earth. If the live wire touches the case, current flows to earth, the **RCCB trips**, and nobody gets a shock.
+- **Two-pin plugs** are used only for appliances with plastic (insulated) cases.
+
+::table Wire colours
+Wire | New colour | Old colour
+Live | Brown | Red
+Neutral | Blue | Black
+Earth | Green (green/yellow) | Green
+
+::table Cable sizes
+Circuit | Cable
+Lighting (5–6 A) | Single copper wire, 1 mm² cross-section (1.13 mm diameter)
+Plug circuit (13–15 A) | Seven-strand cable, 1.5 mm² cross-section
+
+::callout did_you_know
+Near the transformer, one supply wire is connected to the earth. This becomes the **neutral** (0 V). The other wire is 230 V above earth: the **live** wire. A person standing on the ground who touches the live wire has 230 V across the body. A current of about 50 mA through the body is a serious shock; 100 mA can kill.
+
+::h Safety rules
+
+::img img_g11_c10_safety_rules_en | Electrical safety rules.
+
+::bullets Safety in the home
+- Use only correct fuses (6 A and 13 A).
+- Do not overload a socket with a multi-plug.
+- Put only proper plugs in sockets, never bare wires.
+- Stand on rubber slippers or a rubber mat when ironing; use a mat in front of the refrigerator.
+- Turn off the main supply before changing a bulb in a bathroom.
+- Unplug appliances that are not in use.
+- During lightning, unplug radios and TVs and avoid unnecessary appliances (the RCCB does not protect against lightning).
+- Never touch switches or appliances with wet hands or a wet body.
+- Do not switch appliances on during a power cut.
+- In a fire, switch off the supply at the overload circuit breaker.
+- Have all repairs and extensions done by a trained electrician.
+- Press the RCCB **test button** every few days to check that it works.
+
+::bullets If the power trips
+- First turn **off** the overload circuit breaker.
+- Turn the RCCB or MCB lever back **up** (on).
+- Turn the overload circuit breaker back on.
+- If it trips again, call an electrician.
+
+@topic 5 Measuring electric energy in kilowatt hours
+::h The kilowatt hour (unit)
+
+::img img_g11_c10_kwh_en | The kilowatt hour.
+
+Joules are too small for household energy, so the meter measures in **kilowatt hours (kW h)**, also called **units**.
+
+::def Kilowatt hour
+The electric energy used in one hour by an appliance of power 1 kW.
+simple: 1 kW for 1 hour = 1 unit.
+
+::formula Kilowatt hour in joules
+expr: 1 kW h = 1000 W × 3600 s = 3 600 000 J = 3.6 × 10⁶ J
+
+::formula Number of units
+expr: Number of kW h = (number of watts ÷ 1000) × number of hours
+
+::exp Reading your home electricity meter (practical task)
+aim: To measure the electrical energy your home uses in one day.
+need: Access to the house electricity meter (with an adult), notebook
+safety: Only look at the meter; never open the meter or touch any wires.
+step: Record the meter reading (in kW h) at the same time on two consecutive days.
+step: Subtract the first reading from the second.
+step: Compare with the units printed on your family's last electricity bill (divide the monthly units by the number of days).
+obs: The difference is the number of units (kW h) used in one day.
+concl: The meter counts energy, not power: a 1 kW appliance running for 1 hour adds 1 unit.
+tip: This is an extra practical task to link the kW h to real life; it is not a numbered textbook activity.
+
+::example Monthly use of bulbs (Example 1) | intermediate
+problem: Four 100 W bulbs are used for 3 hours and five 60 W bulbs for 4 hours every day. Find the energy used in a 30-day month.
+given: 4 × 100 W for 3 h; 5 × 60 W for 4 h; 30 days
+find: kW h per month
+step: 100 × 4 × 3 = 1200 W h per day || Energy of the 100 W bulbs
+step: 60 × 5 × 4 = 1200 W h per day || Energy of the 60 W bulbs
+step: Total per day = 2400 W h = 2.4 kW h || Divide by 1000
+step: Per month = 2.4 × 30 = 72 kW h || Multiply by 30 days
+answer: 72 kW h (72 units)
+mistake: Forgetting to multiply by the number of bulbs.
+
+::h Answers to Exercise 10.1
+
+::table Questions 1–4
+Q | Working | Answer
+1 (a) | I = P ÷ V = 750 ÷ 230 | 3.26 A
+1 (b) | | Heat (also sound)
+2 (a) | P = 2.5 × 0.3 | 0.75 W
+2 (b) | | The remaining 58% is changed into heat (wasted)
+3 | Total power = 2 × 50 + 2 × 10 = 120 W; t = 0.5 h = 1800 s; E = 120 × 1800 | 216 000 J (0.06 kW h)
+4 | E = VIt = 12 × 2 × (15 × 60) | 21 600 J
+
+::table Question 5
+Part | Answer
+(a) | RCCB (trip switch) and MCBs (or fuses)
+(b) | RCCB: protects people from electric shocks caused by current leaking to earth. MCB/fuse: protects the wiring from too large a current (overheating and fire)
+(c) | Unplug radios, TVs and other unnecessary appliances; avoid using electrical devices (the RCCB does not protect against lightning)
+
+::table Question 6
+Part | Answer
+(a) | Kilowatt hour (kW h), the "unit"
+(b) | 1 kW h = 1000 × 3600 = 3.6 × 10⁶ J
+(c) | First 60 units: 60 × 7.50 = Rs 450.00; next 15 units: 15 × 10.00 = Rs 150.00; total Rs 600.00
+
+::table Question 7
+Item | Working | Energy per day
+Water heater | 1500 W × 0.5 h | 750 W h
+Three 40 W bulbs | 3 × 40 × 3 | 360 W h
+Two 60 W bulbs | 2 × 60 × 2 | 240 W h
+Total | 1350 W h ÷ 1000 | 1.35 units per day
+
+**7 (b):** In a 30-day month: 1.35 × 30 = 40.5 units. All are within the first 60 units, so the bill = 40.5 × 7.50 = **Rs 303.75**.
+
+::table Question 8
+Part | Answer
+(a) | Immersion heater
+(b) | It is inside the water, so almost all its heat goes into the water; a hot plate loses heat to the air
+(c) | The immersion heater has a metal case. The earth pin connects it to earth; if current leaks to the case, it flows to earth, the RCCB trips and the user is protected from shock
+(d) | The appliance draws more current than the MCB allows (overload), or there is a short circuit; or current leaks to earth, tripping the RCCB
+
+@summary
+sum: Electric appliances change electric energy into heat, light, sound or kinetic energy; some energy is always wasted as heat.
+sum: Power P = VI (watts). Energy E = Pt = VIt (joules, with t in seconds).
+sum: Efficiency = useful output ÷ input × 100%. LED and CFL bulbs, immersion heaters, microwave and induction cookers are efficient.
+sum: Houses get 230 V AC at 50 Hz. Order: overload breaker (40 A) → meter → isolator (dual-pole) → RCCB → distribution box with MCBs (6 A lighting, 13 A plugs).
+sum: The RCCB protects people from shocks; MCBs and fuses protect wires. Switches and fuses go in the live wire; lamps and sockets are in parallel; earth pins connect metal cases to earth.
+sum: Wire colours: live brown (red), neutral blue (black), earth green.
+sum: 1 kW h = 3.6 × 10⁶ J. Units = watts ÷ 1000 × hours.
+formula: P = V I
+formula: E = P t = V I t
+formula: 1 kW h = 3.6 × 10⁶ J
+formula: kW h = (W ÷ 1000) × h
+exam: Use seconds for joules; use hours and kilowatts for kW h.
+exam: Learn which device protects people (RCCB) and which protects wiring (MCB/fuse).
+check: Can I calculate a monthly electricity bill from a list of appliances?
+check: Can I explain why the metal case of an iron must be earthed?

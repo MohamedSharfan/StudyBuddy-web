@@ -1,0 +1,336 @@
+@intro
+learn: Energy conversions in appliances, including two-stage conversions and unavoidable heat losses
+learn: Electric power P = VI and its link to resistance (P = I²R, P = V²/R as extensions)
+learn: Energy consumption E = Pt = VIt in joules and in kilowatt hours
+learn: Efficiency calculations and the reasoning behind energy-saving choices
+learn: The structure of the domestic supply from grid to socket, and how each protective device works
+learn: Cost of electricity, including block tariffs
+why: Electricity questions at O/L combine calculation (power, energy, cost, current ratings) with safety reasoning. Understanding why an RCCB trips and an MCB does not during a shock is a favourite exam point.
+after: You will be able to solve multi-appliance energy and cost problems, choose correct fuse/MCB ratings, explain the operation and purpose of every protective device, and justify energy-saving measures quantitatively.
+
+@before
+::h Prerequisites
+
+- V = IR (Ohm's law, G10), with V in volts, I in amperes, R in ohms.
+- Work and power in mechanics: P = W/t; 1 W = 1 J s⁻¹.
+- Series and parallel circuits: parallel branches share the same voltage; currents add.
+
+::img img_g11_c10_energy_conversions_en | Energy conversions in appliances.
+
+::table Energy conversions (Figure 10.1)
+Appliance | Useful output | Unavoidable losses
+Filament bulb | Light (via a hot filament) | Mostly heat (≈ 90%+)
+Fluorescent tube / CFL | Light (electric → UV → visible) | Some heat
+Television | Light and sound | Heat
+Electric motor | Kinetic energy | Heat (coil resistance, friction), sound
+Oven, heater, kettle | Heat | Heat escaping to surroundings
+
+@topic 1 Power output of an electric appliance
+::h Power
+
+::def Electric power
+The rate at which an appliance consumes electric energy (energy per unit time).
+simple: Energy used each second.
+
+::img img_g11_c10_power_vi_en | Power from voltage and current.
+
+::formula Electric power
+expr: P = V I
+sym: P power (W); V potential difference (V); I current (A)
+rearr: I = P ÷ V
+rearr: V = P ÷ I
+
+::formula Power with resistance (extension)
+expr: P = I² R
+sym: R resistance (Ω), using V = IR
+rearr: P = V² ÷ R
+
+::example Oven current (textbook Example 2) | foundation
+problem: A 2000 W oven operates on 230 V. Find the current.
+given: P = 2000 W; V = 230 V
+find: I
+step: I = P ÷ V = 2000 ÷ 230 = 8.70 A || The textbook prints 8.69 A (truncated)
+answer: 8.70 A
+mistake: Rounding down; 8.6956… rounds to 8.70.
+
+::example Choosing a fuse | exam
+problem: A 2.5 kW kettle runs on 230 V. Should it be protected by a 6 A or a 13 A circuit/fuse?
+given: P = 2500 W; V = 230 V
+find: Current and correct rating
+step: I = 2500 ÷ 230 = 10.9 A || Normal operating current
+step: A 6 A device would cut out every time the kettle is used || 10.9 A > 6 A
+step: 13 A is just above the operating current || Rating should be slightly above the normal current
+answer: 13 A (plug circuit). Heating appliances must be used on plug circuits, not lighting circuits.
+mistake: Choosing a much larger rating "to be safe"; too large a rating would not protect the cable.
+
+::example Resistance of a heating element (extension) | intermediate
+problem: A 1000 W iron works on 230 V. Find its current and the resistance of its element.
+given: P = 1000 W; V = 230 V
+find: I, R
+step: I = P ÷ V = 1000 ÷ 230 = 4.35 A || P = VI
+step: R = V ÷ I = 230 ÷ 4.35 = 52.9 Ω || Ohm's law
+step: Check: R = V² ÷ P = 52 900 ÷ 1000 = 52.9 Ω || Same answer
+answer: 4.35 A; about 53 Ω
+mistake: Thinking higher-power heaters have higher resistance; at fixed V, P = V²/R, so higher power means LOWER resistance.
+
+@topic 2 Electric energy consumed by electric appliances
+::h Energy and time
+
+::img img_g11_c10_energy_formula_en | E = Pt = VIt.
+
+::formula Electric energy
+expr: E = P t
+sym: E energy (J); P power (W); t time (s)
+rearr: E = V I t
+rearr: E = I² R t (extension)
+
+::table Textbook examples
+Example | Working | Answer
+50 W headlamp, 1.5 h | 50 × 1.5 × 3600 | 270 000 J
+6 V, 0.6 A bicycle bulb, 5 min | 6 × 0.6 × 300 | 1080 J (the textbook calls this "power consumed"; it is energy)
+
+::example Energy and charge | intermediate
+problem: A 12 V motorcycle bulb draws 2 A for 15 minutes. Find the energy used and the charge that flowed.
+given: V = 12 V; I = 2 A; t = 900 s
+find: E and Q
+step: E = VIt = 12 × 2 × 900 = 21 600 J || Exercise 10.1 Q4
+step: Charge Q = It = 2 × 900 = 1800 C || Current is charge per second
+step: Check: E = QV = 1800 × 12 = 21 600 J || Each coulomb gains 12 J
+answer: 21 600 J; 1800 C
+mistake: Leaving time in minutes.
+
+@topic 3 Efficiency of electric appliances and conserving power
+::h Efficiency
+
+::img img_g11_c10_efficiency_en | Energy flow in an appliance.
+
+::formula Efficiency
+expr: η = (useful output energy ÷ input energy) × 100%
+sym: η efficiency (%); the same ratio applies to power
+rearr: useful output = η × input ÷ 100
+
+::example Efficiency of a pump | intermediate
+problem: A 750 W water pump lifts water, giving it 450 J of potential energy each second. Find its efficiency and the energy wasted per minute.
+given: Input power 750 W; useful output 450 W
+find: η; wasted energy in 60 s
+step: η = 450 ÷ 750 × 100% = 60% || Power ratio
+step: Wasted power = 750 − 450 = 300 W || Heat and sound
+step: Wasted in 60 s = 300 × 60 = 18 000 J || E = Pt
+answer: 60%; 18 kJ wasted every minute
+mistake: Assuming a motor turns all electric energy into kinetic energy.
+
+::img img_g11_c10_bulb_comparison_en | Bulb power and lifetime.
+
+::table Bulbs of equal brightness (Table 10.1)
+Type | Power (W) | Life (h) | Energy over 50 000 h (kW h) | Bulbs needed for 50 000 h
+Filament | 60 | 1200 | 3000 | ≈ 42
+Fluorescent | 22 | 3000 | 1100 | ≈ 17
+CFL | 11–13 | 8000 | ≈ 600 | ≈ 7
+LED | 6–8 | 50 000 | ≈ 350 | 1
+
+The last two columns are calculated (using 12 W for CFL and 7 W for LED). They show why the higher purchase price of LEDs is recovered through lower energy use and fewer replacements.
+
+::example Payback of an LED | exam
+problem: A 60 W filament bulb is replaced by a 7 W LED; both give the same light and are used 6 h a day. Electricity costs Rs 10 per unit. If the LED costs Rs 400 more than the filament bulb, how many days until the saving pays for it?
+given: Power saved = 53 W; 6 h a day; Rs 10 per kW h; extra cost Rs 400
+find: Days to recover Rs 400
+step: Daily saving = 0.053 kW × 6 h = 0.318 kW h || Units saved per day
+step: Money saved = 0.318 × 10 = Rs 3.18 per day ||
+step: Days = 400 ÷ 3.18 ≈ 126 days ||
+answer: About 4 months; after that the LED saves money (and it lasts far longer).
+mistake: Using 60 W instead of the power difference.
+
+::table Cooking and heating efficiency
+Device | Why efficient or not
+Open-coil cooker | Large heat loss to air, lowest efficiency
+Hot-plate appliances (rice cooker) | Closer contact, less heat loss
+Immersion heater | Surrounded by water: nearly all heat goes into the water
+Microwave oven | Heat generated inside the food
+Induction cooker | Changing magnetic field induces currents that heat only the base of the pot
+
+::img img_g11_c10_saving_energy_en | Energy-saving practices.
+
+::bullets Conserving electricity
+- Use the most efficient device for the job (LED/CFL lighting, LCD/LED TVs instead of CRT).
+- Switch off unused lights and appliances.
+- Iron clothes in one session: the energy for warming the iron is spent once.
+- The textbook recommends table fans as more efficient than ceiling fans for cooling.
+- These choices reduce demand on power stations, delaying a future energy crisis.
+
+::callout try_it_yourself
+q: Assignment 10.1: Tabulate household appliances and their power ratings. Which group uses most power?
+a: Heating appliances (kettle, iron, water heater, oven: 1000–3000 W) have the highest power, then motors (pumps, refrigerators, washing machines), while LED lighting and electronics use the least. But total energy also depends on hours of use: a refrigerator runs all day.
+
+@topic 4 Home electric circuits
+::h The supply
+
+::img img_g11_c10_grid_supply_en | Power station to home.
+
+Voltage is stepped up to 132 kV or 220 kV for transmission (a higher voltage carries the same power with a smaller current, reducing heat loss in the lines), then down to 33 kV or 11 kV at sub-centres, and to **230 V AC, 50 Hz** for homes.
+
+::callout did_you_know
+One wire of the supply is earthed at the local transformer and becomes the **neutral** (≈ 0 V). The other is the **live** wire at 230 V relative to earth. Touching the live wire while standing on the ground puts 230 V across the body: about 50 mA is a serious shock and 100 mA can be fatal.
+
+::h Components in order
+
+::img img_g11_c10_supply_parts_en | Components of the domestic supply.
+
+::table Domestic circuit components
+Component | Rating / type | Function | Breaks
+Overload circuit breaker (service fuse) | ≈ 40 A | Limits total current into the house; property of supplier | Live only
+Electricity meter | kW h | Records energy for billing; property of supplier |
+Isolator (main switch + main fuse) | 30 A, dual-pole | Disconnects the whole installation for repairs; acts as a 30 A breaker | Live and neutral
+RCCB (trip switch) | Trips at ≈ 30–35 mA leakage | Protects people against shock and fire from earth leakage | Live and neutral
+Distribution box with MCBs (or fuses) | 6 A lighting, 13 A plug (old fuses 5 A, 15 A) | Protects each circuit's cables from overcurrent | Live only
+
+::h How the RCCB works (extension)
+
+- Live and neutral currents pass through the RCCB in opposite directions around a common core.
+- Normally the currents are equal, their magnetic effects cancel, and nothing happens.
+- If current leaks to earth (through a faulty case or a person), the neutral current is less than the live current. The imbalance produces a magnetic field that, by **electromagnetic induction**, drives a current in a sensing coil, which trips the switch within a fraction of a second.
+- It responds to a few tens of milliamperes, far below the current needed to blow a fuse.
+- The textbook also says the RCCB disconnects at about 30 A (short circuit). Strictly, a basic RCCB detects only imbalance; overcurrent protection comes from MCBs, the isolator and the overload breaker (combined RCBO units do both).
+- It does **not** guarantee protection from lightning.
+- The test button creates a deliberate small imbalance to check that it trips.
+
+::callout common_mistake
+An MCB protects **cables** from overheating. A shock current of 50 mA is about 0.1% of a 6 A MCB's rating, so the MCB does nothing. Only the RCCB protects people. That is why sockets must have an earth connection to metal cases, and why the RCCB must be tested regularly.
+
+::h Final circuits
+
+::img img_g11_c10_lighting_circuit_en | Lighting circuit with parallel lamps.
+
+::table Lighting and plug circuits
+Feature | Lighting circuit | Plug circuit
+Maximum current | 6 A | 13 A
+Protection | 6 A MCB (5 A fuse) | 13 A MCB (15 A fuse)
+Cable | 1 mm² single-strand copper (1.13 mm diameter) | 1.5 mm² seven-strand copper
+Connected | Bulbs and up to two 6 A sockets | Sockets only (kitchen etc.)
+
+::bullets Design rules and reasons
+- **Parallel connection:** each appliance receives 230 V and works independently; one failure does not switch off the others.
+- **Switches and fuses in the live wire:** when off, the appliance is disconnected from the live supply, so it is safe to touch.
+- **Ring circuit:** sockets are connected in a loop returning to the distribution box, so current reaches each socket by two paths; each cable carries about half the current, so thinner cable is adequate.
+- **Two-way switches** allow a lamp (e.g. on a staircase) to be controlled from two places.
+
+::img img_g11_c10_plug_wiring_en | Socket outlet layout and wire colours.
+
+::table Wiring colours
+Conductor | Current colour | Older colour | Role
+Live | Brown | Red | At 230 V relative to earth
+Neutral | Blue | Black | Return path, ≈ 0 V
+Earth | Green (green/yellow) | Green | Safety path for fault current
+
+::callout think_about_it
+q: The live wire inside an electric iron touches its metal plate. Explain what happens (a) if the iron is earthed through a three-pin plug (b) if it is not earthed.
+a: (a) Fault current flows through the earth wire instead of through the user; the live and neutral currents become unequal, so the RCCB trips at once (a large fault current may also trip the MCB). (b) The plate stays at 230 V; a person touching it becomes the path to earth and receives a shock. The RCCB should still trip at about 30 mA, but only after current flows through the body, so earthing is essential.
+
+::img img_g11_c10_safety_rules_en | Safety rules.
+
+::bullets Safety precautions (textbook list)
+- Use only the correct fuse/MCB ratings (6 A, 13 A); never bypass with thicker wire.
+- Do not overload sockets with multi-plugs drawing more than the socket rating.
+- Insert only proper plugs; never push bare wires into sockets.
+- Use rubber slippers or a rubber mat when ironing and in front of refrigerators.
+- Switch off at the overload breaker or main switch before changing bathroom bulbs.
+- Unplug appliances not in use; unplug TV and radio during lightning.
+- Never operate switches or appliances with wet hands or body.
+- Do not switch appliances on during a power failure.
+- In a fire, disconnect using the overload breaker.
+- Leave installation and repairs to trained electricians; test the RCCB regularly.
+
+::bullets Restoring power after a trip
+- Switch the overload circuit breaker off.
+- Raise the RCCB or MCB lever to on.
+- Switch the overload breaker on; if it trips again, call an electrician (there is a persistent fault).
+
+@topic 5 Measuring electric energy in kilowatt hours
+::h The commercial unit
+
+::img img_g11_c10_kwh_en | Kilowatt hour.
+
+::def Kilowatt hour (unit)
+The energy consumed in one hour by an appliance of power 1 kW.
+simple: 1 kW running for 1 h = 1 unit.
+
+::formula kW h and joules
+expr: 1 kW h = 1000 W × 3600 s = 3.6 × 10⁶ J
+rearr: Units = P(kW) × t(h) = (watts ÷ 1000) × hours
+
+::exp Reading your home electricity meter (practical task)
+aim: To measure the electrical energy your home uses in one day.
+need: Access to the house electricity meter (with an adult), notebook
+safety: Only look at the meter; never open the meter or touch any wires.
+step: Record the meter reading (in kW h) at the same time on two consecutive days.
+step: Subtract the first reading from the second.
+step: Compare with the units printed on your family's last electricity bill (divide the monthly units by the number of days).
+obs: The difference is the number of units (kW h) used in one day.
+concl: The meter counts energy, not power: a 1 kW appliance running for 1 hour adds 1 unit.
+tip: This is an extra practical task to link the kW h to real life; it is not a numbered textbook activity.
+
+::example Monthly lighting energy (textbook Example 1) | intermediate
+problem: Four 100 W bulbs used 3 h daily and five 60 W bulbs used 4 h daily. Find the monthly (30-day) consumption.
+given: Bulb data
+find: kW h per month
+step: (4 × 100 × 3) + (5 × 60 × 4) = 1200 + 1200 = 2400 W h per day || W × h
+step: 2400 × 30 ÷ 1000 = 72 kW h || Month, converted to kW h
+answer: 72 units
+mistake: Dividing by 3600 (that converts seconds, not watts).
+
+::example Block tariff | exam
+problem: Using a tariff of Rs 7.50 per unit for the first 60 units and Rs 10.00 per unit for the next 30 units, find the bill for (a) 75 units (b) 90 units.
+given: Two-block tariff
+find: Bills
+step: (a) 60 × 7.50 = Rs 450; 15 × 10.00 = Rs 150 || The first block is used up
+step: (a) Total = Rs 600.00 || Exercise 10.1 Q6(c)
+step: (b) 60 × 7.50 + 30 × 10.00 = 450 + 300 = Rs 750.00 || Both blocks full
+answer: (a) Rs 600.00 (b) Rs 750.00
+mistake: Charging all units at the higher rate.
+
+::h Exercise 10.1 answers
+
+::table Questions 1–4
+Q | Answer
+1 (a) | I = 750 ÷ 230 = 3.26 A
+1 (b) | Heat (also sound)
+2 (a) | P = 2.5 × 0.3 = 0.75 W
+2 (b) | Converted to heat (internal energy of the filament and surroundings)
+3 | P = 2 × 50 + 2 × 10 = 120 W; E = 120 × 1800 = 2.16 × 10⁵ J (0.06 kW h)
+4 | E = 12 × 2 × 900 = 21 600 J
+
+::table Question 5
+Part | Answer
+(a) | RCCB (trip switch); MCBs (or fuses)
+(b) | RCCB: disconnects the supply when current leaks to earth, protecting people from shock. MCB/fuse: disconnects a circuit when the current exceeds its rating, protecting cables from overheating and fire
+(c) | Unplug TVs, radios and other appliances and avoid using electrical devices during lightning; the RCCB gives no assured protection
+
+::table Questions 6–7
+Part | Answer
+6 (a) | Kilowatt hour (kW h), the unit
+6 (b) | 3.6 × 10⁶ J
+6 (c) | Rs 600.00 (see worked example)
+7 (a) | 1500 × 0.5 + 3 × 40 × 3 + 2 × 60 × 2 = 750 + 360 + 240 = 1350 W h = 1.35 units per day
+7 (b) | 1.35 × 30 = 40.5 units per month (within the first block): 40.5 × 7.50 = Rs 303.75
+
+::table Question 8
+Part | Answer
+(a) | Immersion heater
+(b) | The element is surrounded by water, so nearly all its heat passes into the water; a hot plate loses much heat to the air and the plate itself
+(c) | It has a metal casing in contact with water; the earth pin connects the casing to earth so that any leakage current flows to earth and trips the RCCB instead of passing through the user
+(d) | Overload (the appliance's current pushes the circuit beyond the MCB rating), a short circuit in the appliance or cord, or earth leakage that trips the RCCB
+
+@summary
+sum: P = VI (W); with Ohm's law, P = I²R = V²/R. At fixed voltage, higher power means lower resistance and higher current.
+sum: E = Pt = VIt (J, t in s). 1 kW h = 3.6 × 10⁶ J; units = kW × h.
+sum: Efficiency = useful output ÷ input × 100%. Efficient lighting (LED, CFL) and heating (immersion, microwave, induction) save energy and money over their lifetime.
+sum: Supply: 230 V, 50 Hz AC. Overload breaker (40 A, live) → meter (kW h) → isolator (30 A, dual-pole) → RCCB (≈ 30 mA leakage, dual-pole) → MCBs (6 A lighting, 13 A plug, live).
+sum: RCCB protects people (detects live–neutral imbalance); MCBs/fuses protect cables. Earth pins connect metal cases to earth. Switches and fuses always in live; appliances in parallel; ring circuits share current.
+sum: Colours: live brown (red), neutral blue (black), earth green.
+formula: P = V I
+formula: E = P t = V I t
+formula: η = useful output ÷ input × 100%
+formula: 1 kW h = 3.6 × 10⁶ J
+exam: Choose the fuse/MCB rating just above the normal current: calculate I = P ÷ V first.
+exam: When explaining protection, say WHAT is protected (people or wiring) and HOW (imbalance detection or overcurrent).
+check: Can I explain why an RCCB trips at milliamperes while an MCB needs amperes?
+check: Can I calculate a block-tariff bill from a list of appliances and hours of use?
