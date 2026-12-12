@@ -2,6 +2,7 @@ import Link from "@/components/ui/Link";
 import { Crown, LogOut, Pencil, ShieldCheck, Store } from "lucide-react";
 import { ConnectButton } from "@/components/ConnectButton";
 import { BadgeGrid, ProfileHeader, ProfileStats } from "@/components/ProfileView";
+import { OfferButton } from "@/components/premium/PremiumProvider";
 import { Avatar } from "@/components/ui/Avatar";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { REWARDS_ENABLED } from "@/lib/config";
@@ -71,9 +72,9 @@ export default async function ProfilePage() {
         </div>
         <div className="flex flex-wrap gap-2">
           {!viewer.isAdmin && pState !== "active" && (
-            <Link href="/premium" className="btn btn-gold btn-sm">
+            <OfferButton href="/premium" className="btn btn-gold btn-sm">
               {premiumButtonLabel(purchase)}
-            </Link>
+            </OfferButton>
           )}
         </div>
       </div>

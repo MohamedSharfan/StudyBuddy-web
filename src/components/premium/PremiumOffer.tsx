@@ -1,10 +1,11 @@
-import { CalendarCheck, Check, MessageCircle, Sparkles } from "lucide-react";
+import { CalendarCheck, CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
 
 /** Everything the offer needs, worked out on the server (see lib/premium-offer.ts). */
 export type OfferData = {
   name: string;
   priceLabel: string;
   description: string;
+  subjects: string[];
   /** "31 March 2027", when the admin has set it. */
   until: string | null;
   included: string[];
@@ -23,37 +24,36 @@ export type OfferData = {
 export function PremiumOffer({ offer, onFree, freeHref, popup = false }: { offer: OfferData; onFree?: () => void; freeHref?: string; popup?: boolean }) {
   return (
     <div className={popup ? "px-5 pt-5 sm:px-8 sm:pt-8" : "p-5 sm:p-8"}>
-      <p className="flex items-center gap-2 text-lilac font-bold text-sm">
-        <Sparkles size={16} /> StudyBuddy Premium
+      <p className="flex items-center justify-between gap-2 text-gold font-bold text-xs sm:text-sm tracking-[0.14em]">
+        <span>2026 O/L FINAL REVISION</span>
+        <Sparkles size={20} className="flex-none" aria-hidden />
       </p>
-      <h2 id="premium-title" className="display text-[1.4rem] sm:text-[1.7rem] font-bold leading-tight mt-1.5 sm:mt-2 pr-8">
-        Unlock {offer.name}
+      <h2 id="premium-title" className="display text-[1.8rem] sm:text-3xl font-bold leading-tight mt-3 sm:mt-4 pr-8">
+        The Final Push.
       </h2>
-      <p className="text-muted text-[0.95rem] sm:text-base mt-1 sm:mt-1.5">{offer.description}</p>
+      <p className="text-lilac text-base sm:text-lg mt-2">Every remaining day matters.</p>
 
-      <div className="mt-4 sm:mt-5 rounded-2xl border border-lilac/50 bg-card px-4 py-3.5 sm:p-5 text-center">
-        <p className="text-xs font-bold tracking-[0.14em] text-gold">SPECIAL EXAM OFFER</p>
-        <p className="display text-[2.4rem] sm:text-5xl font-bold leading-none mt-1.5 sm:mt-2 text-white">{offer.priceLabel}</p>
-        <p className="text-[0.82rem] sm:text-sm text-muted mt-2">One-time payment. Full access until your exams end.</p>
-        {offer.until && (
-          <p className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 rounded-full bg-card-2 border border-line px-3 py-1 text-[0.82rem] sm:text-sm font-semibold">
-            <CalendarCheck size={15} className="text-gold" /> Access until {offer.until}
-          </p>
-        )}
+      <div className="mt-4 sm:mt-5 rounded-2xl border border-lilac/40 bg-card-2 px-4 py-4 sm:p-5">
+        <p className="flex items-center gap-2 text-gold font-semibold text-base sm:text-lg">
+          <Sparkles size={18} className="flex-none" aria-hidden /> Newly Updated Mathematics
+        </p>
+        <p className="text-white leading-relaxed mt-1.5">Expanded content. Better organisation. Smarter revision.</p>
       </div>
 
-      <p className="font-bold mt-4 sm:mt-5 mb-1.5 sm:mb-2">What&apos;s included:</p>
-      <ul className="grid gap-1 sm:gap-1.5 text-[0.9rem] sm:text-[0.95rem]">
-        {offer.included.map((x) => (
-          <li key={x} className="flex gap-2.5">
-            <Check size={17} strokeWidth={2.5} className="text-gold flex-none mt-0.5" /> {x}
+      <p className="text-lilac mt-3 sm:mt-4">Unlock all {offer.subjects.length} premium subjects</p>
+      <p className="flex items-baseline gap-2 mt-1">
+        <span className="display text-[2.2rem] sm:text-4xl font-bold leading-none text-gold">{offer.priceLabel}</span>
+        <span className="font-semibold text-white">in total</span>
+      </p>
+      <ul className="grid grid-cols-2 gap-2 mt-3 sm:mt-4 text-sm sm:text-base">
+        {offer.subjects.map((subject) => (
+          <li key={subject} className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-card-2 px-3 py-2.5">
+            <CheckCircle2 size={18} strokeWidth={2} className="text-gold flex-none" aria-hidden />
+            <span>{subject === "Tamil" ? "Tamil Language" : subject}</span>
           </li>
         ))}
       </ul>
-
-      <p className="text-center text-sm mt-3">
-        <span className="font-bold text-gold">Islam</span> is completely <b>FREE</b> for everyone.
-      </p>
+      {offer.until && <p className="flex items-center gap-1.5 text-sm text-muted mt-3"><CalendarCheck size={16} className="text-gold flex-none" /> Full access until {offer.until}</p>}
 
       <div
         className={
@@ -70,7 +70,7 @@ export function PremiumOffer({ offer, onFree, freeHref, popup = false }: { offer
                   <MessageCircle size={18} /> Continue on WhatsApp
                 </>
               ) : (
-                <>Unlock Premium — {offer.priceLabel}</>
+                <>Unlock Premium</>
               )}
             </a>
             <p className="text-center text-[0.82rem] sm:text-sm text-muted mt-1.5">Easy payment and activation via WhatsApp.</p>

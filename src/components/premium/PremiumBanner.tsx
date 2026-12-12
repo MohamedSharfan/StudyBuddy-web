@@ -1,11 +1,11 @@
-import Link from "@/components/ui/Link";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { OfferButton } from "./PremiumProvider";
 
 /** "Exams Are Almost Here!" banner for the start screen and subject pages while Premium is on. */
 export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact = false, className = "" }: { priceLabel: string; subjects: string; href?: string; compact?: boolean; className?: string }) {
   if (compact)
     return (
-      <Link
+      <OfferButton
         href={href}
         className={`flex items-center gap-3 rounded-xl border border-gold bg-card-2 px-3.5 py-2.5 text-sm hover:border-gold/80 ${className}`}
       >
@@ -18,7 +18,7 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
         </span>
         <span className="font-semibold text-gold flex-none hidden sm:inline">Explore Premium</span>
         <ArrowRight size={16} className="text-gold flex-none" />
-      </Link>
+      </OfferButton>
     );
   return (
     <section className={`rounded-2xl border border-gold/70 bg-gradient-to-br from-electric/30 via-card to-card p-5 sm:p-6 ${className}`}>
@@ -33,9 +33,9 @@ export function PremiumBanner({ priceLabel, subjects, href = "/premium", compact
       <p className="mt-3 text-sm font-semibold text-lilac">Notes • Flashcards • Quizzes • Past Papers</p>
       <p className="text-sm text-muted mt-0.5">Full access until your exams end.</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4">
-        <Link href={href} className="btn btn-gold">
+        <OfferButton href={href} className="btn btn-gold">
           Explore Premium <ArrowRight size={17} />
-        </Link>
+        </OfferButton>
         <span className="text-sm font-semibold text-gold">Islam remains completely FREE!</span>
       </div>
     </section>

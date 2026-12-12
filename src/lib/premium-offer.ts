@@ -11,10 +11,12 @@ const joinAnd = (xs: string[]) => (xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(
 export function packageLines(pkg: PremiumPackage) {
   const subjects = pkg.subjects.map((id) => getSubject(id)).filter((s) => s !== null && s !== undefined);
   const names = [...new Set(subjects.map((s) => s.name))];
+  const subjectNames = ["Mathematics", "Science", "History", "Tamil"].filter((name) => names.includes(name));
   const mediums = [...new Set(subjects.map((s) => s.medium))].sort((a, b) => (a === "English" ? -1 : b === "English" ? 1 : a.localeCompare(b)));
   const grades = [...pkg.grades].sort((a, b) => a - b).map(String);
   return {
     subjects: joinAnd(names),
+    subjectNames,
     mediums: joinAnd(mediums),
     grades: joinAnd(grades),
     formulas: subjects.some((s) => s.formulas),
@@ -46,10 +48,12 @@ export function buildOffer(settings: SiteSettings, viewer: Viewer | null): Offer
   const own = viewer?.purchases.find((p) => p.package_code === pkg.code);
   const state = premiumState(own);
   if (state === "active") return null;
+  const lines = packageLines(pkg);
   return {
     name: pkg.name,
     priceLabel: rupees(pkg.price),
     description: pkg.description,
+    subjects: lines.subjectNames.map((name) => name === "Tamil" ? "Tamil Language" : name),
     until: longDate(pkg.expires_on),
     included: includedList(pkg),
     ctaHref: !viewer ? `/login?next=${encodeURIComponent(PREMIUM_START)}` : state === "none" || state === "waiting" ? PREMIUM_START : "/premium",

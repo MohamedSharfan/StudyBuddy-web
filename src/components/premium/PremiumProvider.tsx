@@ -86,11 +86,11 @@ export function LockedLink({ href, className, children, ...rest }: React.Compone
 }
 
 /** A button that opens the Premium offer. */
-export function OfferButton({ className, children }: { className?: string; children: React.ReactNode }) {
+export function OfferButton({ className, children, href }: { className?: string; children: React.ReactNode; href?: string }) {
   const { offer, openOffer } = usePremium();
-  if (!offer) return null;
+  if (!offer) return href ? <Link href={href} className={className}>{children}</Link> : null;
   return (
-    <button type="button" className={className} onClick={openOffer}>
+    <button type="button" className={className} onClick={openOffer} aria-haspopup="dialog">
       {children}
     </button>
   );

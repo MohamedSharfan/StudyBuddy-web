@@ -8,6 +8,7 @@ import type { SiteSettings } from "@/lib/settings";
 import { RANKS_ENABLED, REWARDS_ENABLED, TEACHER_PHONE, teacherWhatsAppLink } from "@/lib/config";
 import { lastDay, premiumButtonLabel, premiumState } from "@/lib/premium";
 import { PremiumNotices } from "@/components/premium/PremiumNotices";
+import { OfferButton } from "@/components/premium/PremiumProvider";
 import { packageLines } from "@/lib/premium-offer";
 import { FocusTimer } from "./FocusTimer";
 import { StudyBottomNav, StudySideNav } from "./StudyNav";
@@ -29,9 +30,9 @@ function PremiumChip({ viewer, settings }: { viewer: Viewer; settings: SiteSetti
       </Link>
     );
   return (
-    <Link href="/premium" className="chip !hidden sm:!inline-flex hover:!text-white" title="StudyBuddy Premium">
+    <OfferButton href="/premium" className="chip !hidden sm:!inline-flex hover:!text-white">
       <Crown size={15} className="text-gold" /> {state === "waiting" ? "Activate" : "Premium"}
-    </Link>
+    </OfferButton>
   );
 }
 
@@ -79,9 +80,9 @@ function SidebarPremium({ viewer, settings }: { viewer: Viewer; settings: SiteSe
       </p>
     );
   return (
-    <Link href="/premium" className="btn btn-sm w-full mt-3">
+    <OfferButton href="/premium" className="btn btn-sm w-full mt-3">
       <Crown size={15} /> {premiumButtonLabel(purchase)}
-    </Link>
+    </OfferButton>
   );
 }
 

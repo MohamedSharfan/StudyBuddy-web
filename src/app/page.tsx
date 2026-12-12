@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ArrowRight, Check, ChevronLeft, LogIn, MapPinned, MessageCircle } from "lucide-react";
 import { FreeBanner } from "@/components/FreeOffer";
 import { PremiumBanner } from "@/components/premium/PremiumBanner";
+import { PremiumProvider } from "@/components/premium/PremiumProvider";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
@@ -11,7 +12,7 @@ import { FREE_OFFER, MEDIUMS, teacherWhatsAppLink } from "@/lib/config";
 import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
 import { offerOpen, rupees } from "@/lib/premium";
-import { packageLines } from "@/lib/premium-offer";
+import { buildOffer, packageLines } from "@/lib/premium-offer";
 import { getPublicReviews } from "@/lib/reviews";
 import { getSettings } from "@/lib/settings";
 import { canonicalUrl } from "@/lib/seo";
@@ -45,7 +46,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
 
   const pickMedium = step === "medium";
 
-  return (
+  const page = (
     <div className="min-h-dvh flex flex-col">
       <header className="flex items-center justify-between gap-3 px-4 h-16 max-w-[640px] w-full mx-auto">
         <Logo href="/?change=1" size={36} />
@@ -168,4 +169,9 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
       </main>
     </div>
   );
+  return premium ? (
+    <PremiumProvider launch={{ accounts: true, signedIn: false }} offer={buildOffer(settings, null)}>
+      {page}
+    </PremiumProvider>
+  ) : page;
 }
