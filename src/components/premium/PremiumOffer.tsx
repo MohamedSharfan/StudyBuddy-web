@@ -23,17 +23,16 @@ export type OfferData = {
  */
 export function PremiumOffer({ offer, onFree, freeHref, popup = false }: { offer: OfferData; onFree?: () => void; freeHref?: string; popup?: boolean }) {
   return (
-    <div className={popup ? "px-5 pt-5 sm:px-8 sm:pt-8" : "p-5 sm:p-8"}>
-      <p className="flex items-center justify-between gap-2 text-gold font-bold text-xs sm:text-sm tracking-[0.14em]">
+    <div className={popup ? "px-4 pt-4 sm:px-8 sm:pt-8" : "p-4 sm:p-8"}>
+      <p className="text-gold font-bold text-xs sm:text-sm tracking-[0.14em]">
         <span>2026 O/L FINAL REVISION</span>
-        <Sparkles size={20} className="flex-none" aria-hidden />
       </p>
       <h2 id="premium-title" className="display text-[1.8rem] sm:text-3xl font-bold leading-tight mt-3 sm:mt-4 pr-8">
         The Final Push.
       </h2>
       <p className="text-lilac text-base sm:text-lg mt-2">Every remaining day matters.</p>
 
-      <div className="mt-4 sm:mt-5 rounded-2xl border border-lilac/40 bg-card-2 px-4 py-4 sm:p-5">
+      <div className="mt-4 sm:mt-5 rounded-2xl border border-lilac/40 bg-card-2 px-3 py-3 sm:p-5">
         <p className="flex items-center gap-2 text-gold font-semibold text-base sm:text-lg">
           <Sparkles size={18} className="flex-none" aria-hidden /> Newly Updated Mathematics
         </p>
@@ -45,9 +44,9 @@ export function PremiumOffer({ offer, onFree, freeHref, popup = false }: { offer
         <span className="display text-[2.2rem] sm:text-4xl font-bold leading-none text-gold">{offer.priceLabel}</span>
         <span className="font-semibold text-white">in total</span>
       </p>
-      <ul className="grid grid-cols-2 gap-2 mt-3 sm:mt-4 text-sm sm:text-base">
+      <ul className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 mt-3 sm:mt-4 text-sm sm:text-base">
         {offer.subjects.map((subject) => (
-          <li key={subject} className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-card-2 px-3 py-2.5">
+          <li key={subject} className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-card-2 px-2.5 py-2.5 sm:px-3">
             <CheckCircle2 size={18} strokeWidth={2} className="text-gold flex-none" aria-hidden />
             <span>{subject === "Tamil" ? "Tamil Language" : subject}</span>
           </li>
@@ -58,7 +57,7 @@ export function PremiumOffer({ offer, onFree, freeHref, popup = false }: { offer
       <div
         className={
           popup
-            ? "sticky bottom-0 -mx-5 sm:-mx-8 mt-4 border-t border-line bg-bg-2/95 px-5 sm:px-8 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 backdrop-blur"
+            ? "sticky bottom-0 -mx-4 sm:-mx-8 mt-4 border-t border-line bg-bg-2/95 px-4 sm:px-8 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 backdrop-blur"
             : "mt-5 sm:mt-6"
         }
       >
