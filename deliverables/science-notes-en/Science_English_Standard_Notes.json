@@ -1,0 +1,1514 @@
+{
+  "schema_version": "2.0.0",
+  "subject_id": "science",
+  "subject_name": "Science",
+  "medium": "en",
+  "file_type": "notes",
+  "pathway": "standard",
+  "pathway_label": "Standard",
+  "file_name": "Science_English_Standard_Notes",
+  "navigation": {
+    "path": [
+      "Science",
+      "Pathway",
+      "Notes",
+      "Grade",
+      "Chapter"
+    ],
+    "pathway": "standard"
+  },
+  "grades": [
+    {
+      "grade": 10,
+      "chapter_count": 1,
+      "chapters": [
+        {
+          "chapter_id": "sci_g10_c01",
+          "chapter_number": 1,
+          "display_order": 1,
+          "chapter_name": "Chemical basis of life",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c01_t01",
+              "topic_number": "1.1",
+              "display_order": 1,
+              "title": "Carbohydrates"
+            },
+            {
+              "topic_id": "sci_g10_c01_t02",
+              "topic_number": "1.2",
+              "display_order": 2,
+              "title": "Proteins"
+            },
+            {
+              "topic_id": "sci_g10_c01_t03",
+              "topic_number": "1.3",
+              "display_order": 3,
+              "title": "Lipids"
+            },
+            {
+              "topic_id": "sci_g10_c01_t04",
+              "topic_number": "1.4",
+              "display_order": 4,
+              "title": "Nucleic acids"
+            },
+            {
+              "topic_id": "sci_g10_c01_t05",
+              "topic_number": "1.5",
+              "display_order": 5,
+              "title": "Water"
+            },
+            {
+              "topic_id": "sci_g10_c01_t06",
+              "topic_number": "1.6",
+              "display_order": 6,
+              "title": "Minerals"
+            },
+            {
+              "topic_id": "sci_g10_c01_t07",
+              "topic_number": "1.7",
+              "display_order": 7,
+              "title": "Vitamins"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The elemental composition of living matter and the distinction between organic and inorganic compounds",
+                "The structure, classification, properties and functions of carbohydrates, proteins, lipids and nucleic acids",
+                "Condensation and hydrolysis reactions that build and break biomolecules",
+                "The chemistry behind the iodine, Benedict's, Biuret and Sudan III tests, including the test for a non-reducing sugar",
+                "How enzymes act as biological catalysts, demonstrated by amylase acting on starch",
+                "How the physical properties of water support life, and the roles and deficiency symptoms of minerals and vitamins in humans and plants"
+              ],
+              "why_it_matters": "Biochemistry links every other area of biology: digestion breaks biomolecules down, respiration releases their energy, photosynthesis builds them, and inheritance depends on nucleic acids. Exam questions frequently combine food tests, structure–function reasoning and deficiency diagnosis.",
+              "after_this_chapter": "You should be able to explain the structure and function of each biomolecule, interpret food-test results, design simple controlled investigations, and diagnose mineral or vitamin deficiencies from symptoms."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c01_s_t00_b001",
+                "type": "heading",
+                "text": "Elements of living matter"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b002",
+                "type": "text",
+                "text": "Of the 92 naturally occurring elements, only about **25** occur in living bodies. **C, H, O and N** make up about 96% of human body mass (O 65%, C 18%, H 10%, N 3%). S, P, Na, K, Ca, Mg, Fe and Cl are present in smaller quantities but are essential."
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b003",
+                "type": "image",
+                "image_ref": "img_g10_c01_body_elements_pie_en",
+                "caption": "Percentage composition of the human body by mass."
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b004",
+                "type": "table",
+                "headers": [
+                  "Element",
+                  "Mass %",
+                  "Location"
+                ],
+                "rows": [
+                  [
+                    "O",
+                    "65",
+                    "All fluids, tissues, bones, proteins"
+                  ],
+                  [
+                    "C",
+                    "18",
+                    "Everywhere"
+                  ],
+                  [
+                    "H",
+                    "10",
+                    "All fluids, tissues, bones, proteins"
+                  ],
+                  [
+                    "N",
+                    "3",
+                    "Fluids, tissues, proteins"
+                  ],
+                  [
+                    "Ca",
+                    "1.5",
+                    "Bones, muscles, organs"
+                  ],
+                  [
+                    "P",
+                    "1.0",
+                    "Bones, urine"
+                  ],
+                  [
+                    "K",
+                    "0.35",
+                    "Enzymes"
+                  ],
+                  [
+                    "S",
+                    "0.25",
+                    "Proteins"
+                  ],
+                  [
+                    "Cl",
+                    "0.2",
+                    "Skin cells"
+                  ],
+                  [
+                    "Na",
+                    "0.15",
+                    "All fluids and tissues"
+                  ],
+                  [
+                    "Mg",
+                    "0.05",
+                    "Brain, lungs, kidneys, liver, heart, muscles"
+                  ],
+                  [
+                    "Fe",
+                    "0.007",
+                    "Haemoglobin"
+                  ],
+                  [
+                    "I",
+                    "0.0002",
+                    "Thyroid hormones"
+                  ]
+                ],
+                "caption": "Selected elements in the human body (extra knowledge)"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b005",
+                "type": "text",
+                "text": "Oxygen dominates by mass because water forms about two-thirds of body mass and oxygen provides 16/18 (about 89%) of the mass of each water molecule."
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b006",
+                "type": "heading",
+                "text": "Organic versus inorganic"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b007",
+                "type": "text",
+                "text": "**Organic compounds** contain carbon; **inorganic compounds** do not. Exceptions: CO₂, CO, carbonates (CO₃²⁻) and bicarbonates (HCO₃⁻) contain carbon but are classed as inorganic."
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b008",
+                "type": "text",
+                "text": "The organic compounds that build living matter are **biomolecules**: carbohydrates, proteins, lipids and nucleic acids. Vitamins are also organic. Water, minerals and dissolved gases are the essential inorganic components."
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b009",
+                "type": "heading",
+                "text": "Condensation and hydrolysis: one idea for all biomolecules"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b010",
+                "type": "text",
+                "text": "Large biomolecules (polymers) are built from small units (monomers). The same chemical logic applies throughout the chapter:"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b011",
+                "type": "table",
+                "headers": [
+                  "Biomolecule",
+                  "Monomer (unit)",
+                  "Joining reaction releases",
+                  "Polymer / product"
+                ],
+                "rows": [
+                  [
+                    "Carbohydrate",
+                    "Monosaccharide",
+                    "Water",
+                    "Disaccharide, polysaccharide"
+                  ],
+                  [
+                    "Protein",
+                    "Amino acid",
+                    "Water",
+                    "Polypeptide (protein)"
+                  ],
+                  [
+                    "Lipid",
+                    "Glycerol + fatty acids",
+                    "Water",
+                    "Triglyceride (not a true polymer)"
+                  ],
+                  [
+                    "Nucleic acid",
+                    "Nucleotide",
+                    "Water",
+                    "DNA, RNA"
+                  ]
+                ],
+                "caption": "Monomers and polymers of biomolecules"
+              },
+              {
+                "block_id": "sci_g10_c01_s_t00_b012",
+                "type": "text",
+                "text": "Joining with loss of water is a **condensation** reaction. Splitting by addition of water is **hydrolysis**, which is what happens during digestion."
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c01_t01",
+                "display_order": 1,
+                "title": "Carbohydrates",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b001",
+                    "type": "heading",
+                    "text": "Composition and general formula"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b002",
+                    "type": "text",
+                    "text": "Carbohydrates are the most abundant organic compounds on Earth, produced by photosynthesis. They contain **C, H and O only**, with **H : O = 2 : 1** (as in water), giving the general formula **Cₓ(H₂O)ᵧ**."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b003",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "The formula Cₓ(H₂O)ᵧ expresses a ratio; carbohydrates do not contain water molecules. Also, the ratio alone does not prove a compound is a carbohydrate (for example, ethanoic acid C₂H₄O₂ fits C₂(H₂O)₂ but is not a carbohydrate)."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b004",
+                    "type": "heading",
+                    "text": "Classification"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_carbohydrate_types_en",
+                    "caption": "Classification of carbohydrates by the number of monosaccharide units."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b006",
+                    "type": "table",
+                    "headers": [
+                      "Group",
+                      "Formula",
+                      "Units",
+                      "Solubility",
+                      "Taste",
+                      "Crystalline?",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Monosaccharides",
+                        "C₆H₁₂O₆",
+                        "1",
+                        "Soluble",
+                        "Sweet (except galactose)",
+                        "Yes",
+                        "Glucose, fructose, galactose"
+                      ],
+                      [
+                        "Disaccharides",
+                        "C₁₂H₂₂O₁₁",
+                        "2",
+                        "Soluble",
+                        "Sweet",
+                        "Yes",
+                        "Maltose, sucrose, lactose"
+                      ],
+                      [
+                        "Polysaccharides",
+                        "(C₆H₁₀O₅)ₙ",
+                        "n (many)",
+                        "Insoluble in water",
+                        "Not sweet",
+                        "No",
+                        "Starch, cellulose, glycogen"
+                      ]
+                    ],
+                    "caption": "Classification of carbohydrates"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b007",
+                    "type": "heading",
+                    "text": "Monosaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b008",
+                    "type": "text",
+                    "text": "Monosaccharides are the structural units of carbohydrates (simple sugars). Glucose, fructose and galactose are **isomers**: same formula C₆H₁₂O₆, different arrangement of atoms, hence different properties."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b009",
+                    "type": "table",
+                    "headers": [
+                      "Sugar",
+                      "Source",
+                      "Key facts"
+                    ],
+                    "rows": [
+                      [
+                        "Glucose",
+                        "Ripe fruit, bee honey",
+                        "End product of digestion of starch, absorbed into blood; made in photosynthesis; oxidised in cellular respiration to release energy"
+                      ],
+                      [
+                        "Fructose",
+                        "Ripe fruit, bee honey, pumpkin, carrot",
+                        "\"Fruit sugar\"; forms as fruits ripen; the sweetest sugar"
+                      ],
+                      [
+                        "Galactose",
+                        "Dairy products",
+                        "Product of lactose hydrolysis; not sweet"
+                      ]
+                    ],
+                    "caption": "Monosaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b010",
+                    "type": "heading",
+                    "text": "Disaccharides: condensation of two monosaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b011",
+                    "type": "chemical_equation",
+                    "title": "Condensation forming a disaccharide",
+                    "word_equation": "monosaccharide + monosaccharide → disaccharide + water",
+                    "equation": "2C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O",
+                    "explanation": "Atom balance: 12C, 24H, 12O on each side. The disaccharide formula C₁₂H₂₂O₁₁ is two C₆H₁₂O₆ minus H₂O."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b012",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_disaccharide_formation_en",
+                    "caption": "Condensation of two glucose units to form maltose."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b013",
+                    "type": "table",
+                    "headers": [
+                      "Disaccharide",
+                      "Monomers",
+                      "Source",
+                      "Notes"
+                    ],
+                    "rows": [
+                      [
+                        "Maltose",
+                        "glucose + glucose",
+                        "Germinating seeds",
+                        "Intermediate product of starch hydrolysis"
+                      ],
+                      [
+                        "Sucrose",
+                        "glucose + fructose",
+                        "Cane and beet sugar, some fruits, phloem sap",
+                        "Transport sugar of plants; non-reducing"
+                      ],
+                      [
+                        "Lactose",
+                        "glucose + galactose",
+                        "Milk, dairy products",
+                        "Only sugar absent from plants; less sweet than sucrose; 4–6% of cow's milk, 6–7% of human milk"
+                      ]
+                    ],
+                    "caption": "Disaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b014",
+                    "type": "heading",
+                    "text": "Polysaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b015",
+                    "type": "text",
+                    "text": "A polysaccharide is formed by polymerisation of many monosaccharides; hydrolysis yields the monomers. Starch, cellulose and glycogen all have **glucose** as the monomer; their properties differ because of the **number of glucose units and the type of bonding (and branching)** between them."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b016",
+                    "type": "table",
+                    "headers": [
+                      "Polysaccharide",
+                      "Location",
+                      "Role",
+                      "Digestible by humans?"
+                    ],
+                    "rows": [
+                      [
+                        "Starch",
+                        "Grains, yams, jak, bread, fruits",
+                        "Storage carbohydrate of plants",
+                        "Yes (amylase)"
+                      ],
+                      [
+                        "Glycogen",
+                        "Liver and muscles",
+                        "Storage carbohydrate of animals",
+                        "Yes"
+                      ],
+                      [
+                        "Cellulose",
+                        "Plant cell walls, fibres",
+                        "Structural",
+                        "No; acts as dietary fibre and prevents constipation"
+                      ]
+                    ],
+                    "caption": "Polysaccharides"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b017",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why are starch and glycogen suitable as storage compounds, whereas glucose is not?",
+                    "answer": "They are insoluble, so they do not change the water potential (osmotic balance) of cells, and they are compact. They can be hydrolysed to glucose when energy is required.",
+                    "reveal": true,
+                    "explanation": "Storing the same amount of glucose in solution would draw water into cells by osmosis and could burst animal cells."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b018",
+                    "type": "heading",
+                    "text": "Significance of carbohydrates"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b019",
+                    "type": "bullets",
+                    "items": [
+                      "**Main energy source:** hydrolysed to glucose, which is oxidised in cellular respiration.",
+                      "**Storage:** starch (plants), glycogen (animals).",
+                      "**Structural:** cellulose cell walls.",
+                      "**Constituent of nucleic acids:** pentose sugar (ribose / deoxyribose) in nucleotides."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b020",
+                    "type": "heading",
+                    "text": "Tests for carbohydrates"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b021",
+                    "type": "experiment",
+                    "title": "Iodine test for starch",
+                    "aim": "To detect starch in a food sample.",
+                    "materials": [
+                      "Food sample ground with water, iodine solution, white tile or test tube"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Grind the food with water.",
+                      "Add a drop of iodine solution."
+                    ],
+                    "observations": "Purplish-blue (blue-black) colour.",
+                    "conclusion": "Starch is present.",
+                    "explanation": "Iodine molecules are held inside the helical coil of amylose (a component of starch), forming a blue-black complex. Sugars lack this helix, so they do not respond.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b022",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_food_tests_en",
+                    "caption": "Results of the four food tests."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b023",
+                    "type": "experiment",
+                    "title": "Benedict's test for glucose (reducing sugar)",
+                    "aim": "To detect glucose and other reducing sugars.",
+                    "materials": [
+                      "Sugar solution, Benedict's solution, water bath, test tube holder"
+                    ],
+                    "safety": [
+                      "Heat in a water bath under supervision; never point a heated tube at anyone."
+                    ],
+                    "steps": [
+                      "Add a few drops of Benedict's solution to the glucose solution (blue).",
+                      "Heat the tube in a water bath."
+                    ],
+                    "observations": "Blue → green → green-yellow → orange → brick-red precipitate.",
+                    "conclusion": "A reducing sugar (glucose) is present.",
+                    "explanation": "Benedict's reagent contains Cu²⁺ ions (blue). Reducing sugars reduce Cu²⁺ to Cu⁺, which forms insoluble red copper(I) oxide, Cu₂O. The final colour indicates the amount of reducing sugar: green (trace) → brick red (large amount). The test is therefore semi-quantitative.",
+                    "exam_tip": "Glucose, fructose, galactose, maltose and lactose are reducing sugars; sucrose is not."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b024",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_benedict_colours_en",
+                    "caption": "Benedict's colour series, increasing concentration of reducing sugar from left to right."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b025",
+                    "type": "experiment",
+                    "title": "Test for sucrose (a non-reducing sugar)",
+                    "aim": "To identify sucrose.",
+                    "materials": [
+                      "Fresh sucrose solution, Benedict's solution, dilute H₂SO₄, water bath"
+                    ],
+                    "safety": [
+                      "Dilute acid is corrosive; wear eye protection."
+                    ],
+                    "steps": [
+                      "Heat sucrose solution with Benedict's solution in a water bath: no colour change.",
+                      "To fresh sucrose solution, add a few drops of dilute sulphuric acid and heat (acid hydrolysis).",
+                      "Add Benedict's solution and heat again in the water bath."
+                    ],
+                    "observations": "Step 1: remains blue. Step 3: brick-red precipitate.",
+                    "conclusion": "The original sugar was a non-reducing sugar (sucrose), which was hydrolysed into reducing sugars.",
+                    "explanation": "Sucrose + H₂O → glucose + fructose (catalysed by H⁺ from the acid and heat). In sucrose, the reducing groups of both monomers are used in the bond between them, so it cannot reduce Cu²⁺ until it is split. Strictly, the acid should be neutralised (for example with sodium hydrogencarbonate) before Benedict's is added, because Benedict's solution works in alkaline conditions.",
+                    "exam_tip": "A complete answer has two parts: negative direct Benedict's test, then positive test after acid hydrolysis."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t01_b026",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Sample X: iodine negative, Benedict's negative, Benedict's after acid hydrolysis positive. Sample Y: iodine positive, Benedict's positive. Identify the carbohydrates.",
+                    "answer": "X contains sucrose (a non-reducing sugar). Y contains starch and a reducing sugar (for example glucose or maltose).",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t02",
+                "display_order": 2,
+                "title": "Proteins",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b001",
+                    "type": "heading",
+                    "text": "Composition"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b002",
+                    "type": "text",
+                    "text": "Proteins are essential constituents of all living cells and make up about 17% of the mature human body. They always contain **C, H, O and N**, sometimes **S**. Sources: meat, fish, egg white, dhal, cereals."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b003",
+                    "type": "heading",
+                    "text": "Amino acids"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b004",
+                    "type": "text",
+                    "text": "Proteins are polymers of **amino acids**. The general structure:"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_amino_acid_en",
+                    "caption": "General structure of an amino acid: amino group (NH₂), carboxyl group (COOH), hydrogen atom and variable R group on a central carbon."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b006",
+                    "type": "bullets",
+                    "items": [
+                      "**Amino group (–NH₂):** basic group containing nitrogen.",
+                      "**Carboxyl group (–COOH):** acidic group.",
+                      "**R group:** contains C and H; varies between amino acids. Variation in R gives **20 different amino acids**.",
+                      "**Glycine** is the simplest amino acid: R = H."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b007",
+                    "type": "text",
+                    "text": "All proteins in all organisms, from bacteria to humans, are built from the same 20 amino acids combined in **different sequences**. The sequence determines how the chain folds, and the shape determines the function. Amino acids join by condensation (water released) to form polypeptide chains."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b008",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "For a chain of just 100 amino acids, the number of possible sequences is 20¹⁰⁰, a number far larger than the number of atoms in the observable universe. This is why proteins can be so diverse.\n\n**Essential amino acids** cannot be synthesised by the body and must be obtained from food."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b009",
+                    "type": "heading",
+                    "text": "Significance of proteins"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b010",
+                    "type": "table",
+                    "headers": [
+                      "Function",
+                      "Explanation / example"
+                    ],
+                    "rows": [
+                      [
+                        "Energy source",
+                        "Used for energy when carbohydrate and lipid supplies are insufficient"
+                      ],
+                      [
+                        "Structural components",
+                        "Cell membranes; keratin in hair, nails and feathers"
+                      ],
+                      [
+                        "Enzymes",
+                        "All biochemical reactions are catalysed by enzymes, which are proteins"
+                      ],
+                      [
+                        "Hormones",
+                        "Some hormones involved in coordination and homeostasis are proteins (for example insulin)"
+                      ],
+                      [
+                        "Antibodies",
+                        "Proteins produced to defend the body against invading microorganisms"
+                      ]
+                    ],
+                    "caption": "Functions of proteins"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b011",
+                    "type": "experiment",
+                    "title": "Biuret test for proteins",
+                    "aim": "To detect protein in a food.",
+                    "materials": [
+                      "Ground dhal solution or egg white solution, NaOH solution, CuSO₄ solution"
+                    ],
+                    "safety": [
+                      "NaOH is corrosive; wear eye protection."
+                    ],
+                    "steps": [
+                      "Place the food solution in a test tube.",
+                      "Add excess sodium hydroxide solution.",
+                      "Add a few drops of copper sulphate solution and mix."
+                    ],
+                    "observations": "Purple (violet) colour.",
+                    "conclusion": "Protein is present.",
+                    "explanation": "In alkaline conditions, Cu²⁺ ions form a violet complex with the nitrogen atoms of peptide bonds. At least two peptide bonds are needed, so the test detects proteins and peptides rather than free amino acids.",
+                    "exam_tip": "No heating is required. Do not confuse with Benedict's test, which also uses copper ions but needs heating and detects reducing sugars."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b012",
+                    "type": "heading",
+                    "text": "Enzymes: biological catalysts"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b013",
+                    "type": "definition",
+                    "term": "Enzymes",
+                    "definition": "Proteins produced within organisms that act as organic catalysts, increasing the rate of biochemical reactions without being consumed.\n\nExample: hydrolysis of sucrose in the laboratory requires heating with dilute acid; in the gut, the enzyme sucrase achieves it rapidly at about 37 °C. Enzymes lower the energy needed for a reaction to start, so reactions occur quickly at body temperature."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b014",
+                    "type": "bullets",
+                    "items": [
+                      "**Specific:** each enzyme acts on a particular substrate (amylase → starch).",
+                      "**Not used up:** the same enzyme molecule is reused.",
+                      "**Sensitive to temperature:** activity rises up to an optimum; high temperatures denature (permanently change the shape of) the protein.",
+                      "**Sensitive to pH:** each enzyme has an optimum pH."
+                    ],
+                    "title": "Key properties of enzymes"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b015",
+                    "type": "experiment",
+                    "title": "Activity 01: Action of amylase on starch",
+                    "aim": "To investigate the hydrolysis of starch by amylase.",
+                    "materials": [
+                      "2 ml starch solution (from flour), 2 ml amylase (filtrate of ground, germinating green gram seedlings)",
+                      "White porcelain tile, iodine solution, dropper, stop watch"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Mix 2 ml starch solution with 2 ml amylase solution in a test tube; start timing.",
+                      "Every 2 minutes, transfer one drop of the mixture to a fresh spot on the tile and add one drop of iodine.",
+                      "Continue for about 20 minutes."
+                    ],
+                    "observations": "The blue-black colour becomes progressively fainter; by about 20 minutes the drop remains yellow-brown (iodine colour). The control remains blue-black throughout.",
+                    "conclusion": "Amylase hydrolyses starch; when the iodine test is negative, all the starch has been converted.",
+                    "explanation": "Starch (blue-black with iodine) is hydrolysed by amylase to maltose, which does not form the iodine complex. The time taken to reach the end point is a measure of enzyme activity: a faster enzyme gives a shorter time.",
+                    "exam_tip": "Expect follow-up questions: the effect of boiling the amylase (no hydrolysis; the enzyme is denatured), or of temperature (the time is shortest near the optimum).",
+                    "precautions": [
+                      "Set up a control tube with 2 ml starch + 2 ml water (or boiled amylase) and test it in the same way.",
+                      "Use a clean dropper each time so starch is not carried over."
+                    ],
+                    "image_ref": "img_g10_c01_amylase_tile_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t02_b016",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why are germinating seeds used as a source of amylase?",
+                    "answer": "During germination, the seed must hydrolyse its stored starch into sugars (maltose, then glucose) to provide energy and materials for the growing seedling, so germinating seeds produce large amounts of amylase.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t03",
+                "display_order": 3,
+                "title": "Lipids",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b001",
+                    "type": "heading",
+                    "text": "Fats and oils"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b002",
+                    "type": "text",
+                    "text": "Lipids that are **solid at room temperature are fats**; those that are **liquid are oils**. Sources: groundnut, coconut, gingelly, butter, margarine."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b003",
+                    "type": "text",
+                    "text": "Lipids contain C, H and O, but with **much less oxygen than carbohydrates** of similar size. This is why lipids release more energy on oxidation: they are less oxidised to begin with, so more oxidation (and energy release) is possible."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b004",
+                    "type": "bullets",
+                    "items": [
+                      "Insoluble in water and other polar solvents.",
+                      "Soluble in organic (non-polar) solvents such as ether and alcohol."
+                    ],
+                    "title": "Solubility"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b005",
+                    "type": "heading",
+                    "text": "Formation"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b006",
+                    "type": "chemical_equation",
+                    "title": "Formation of a lipid (triglyceride)",
+                    "word_equation": "fatty acids + glycerol → lipid + water",
+                    "explanation": "One glycerol combines with three fatty acids by condensation, releasing three water molecules. Hydrolysis by lipase enzymes reverses the reaction during digestion."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_lipid_formation_en",
+                    "caption": "Glycerol + three fatty acids → triglyceride + water."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b008",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Saturated",
+                      "Unsaturated"
+                    ],
+                    "rows": [
+                      [
+                        "C–C bonds",
+                        "Single bonds only",
+                        "One or more C=C double bonds"
+                      ],
+                      [
+                        "State at room temperature",
+                        "Solid or semi-solid",
+                        "Liquid"
+                      ],
+                      [
+                        "Typical source",
+                        "Animal fats, butter",
+                        "Most plant oils"
+                      ]
+                    ],
+                    "caption": "Saturated and unsaturated fatty acids (extra knowledge)"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b009",
+                    "type": "text",
+                    "text": "Double bonds put kinks in the chains, so the molecules cannot pack closely; the attractions between them are weaker and the lipid stays liquid."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b010",
+                    "type": "heading",
+                    "text": "Significance of lipids"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b011",
+                    "type": "table",
+                    "headers": [
+                      "Function",
+                      "Explanation"
+                    ],
+                    "rows": [
+                      [
+                        "Energy source",
+                        "Releases more energy per gram than carbohydrate or protein"
+                      ],
+                      [
+                        "Structural",
+                        "Phospholipids and cholesterol are major components of cell membranes"
+                      ],
+                      [
+                        "Water conservation",
+                        "Cutin (wax) on plant surfaces and waxy body coverings of animals are impermeable to water and prevent desiccation"
+                      ],
+                      [
+                        "Thermal insulation",
+                        "Hypodermal (subcutaneous) fat in birds and mammals reduces heat loss"
+                      ],
+                      [
+                        "Protection",
+                        "Fat around organs absorbs mechanical shocks"
+                      ],
+                      [
+                        "Hormone synthesis",
+                        "Some vertebrate hormones (oestrogen, testosterone, cortisone) are lipids (steroids)"
+                      ]
+                    ],
+                    "caption": "Functions of lipids"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t03_b012",
+                    "type": "experiment",
+                    "title": "Sudan III test for lipids",
+                    "aim": "To detect lipids.",
+                    "materials": [
+                      "Oil (gingelly or coconut) or food sample, water, Sudan III reagent, test tube"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Place a little oil and water in a test tube.",
+                      "Add a few drops of Sudan III and shake; allow to settle."
+                    ],
+                    "observations": "Red-stained fat globules appear (oil layer stained red).",
+                    "conclusion": "Lipid is present.",
+                    "explanation": "Sudan III is a lipid-soluble red dye; it partitions into the non-polar lipid and not into water.",
+                    "exam_tip": ""
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t04",
+                "display_order": 4,
+                "title": "Nucleic acids",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b001",
+                    "type": "heading",
+                    "text": "Structure"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b002",
+                    "type": "text",
+                    "text": "Nucleic acids are the most important biomolecules genetically. A nucleic acid is a **linear polymer of nucleotides** containing **C, H, O, N and P**."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_nucleotide_en",
+                    "caption": "Structure of a nucleotide (phosphate, pentose sugar, nitrogenous base) and a chain of nucleotides."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b004",
+                    "type": "table",
+                    "headers": [
+                      "Component",
+                      "Notes"
+                    ],
+                    "rows": [
+                      [
+                        "Phosphate group",
+                        "Contains phosphorus; links nucleotides in the chain"
+                      ],
+                      [
+                        "Pentose sugar",
+                        "5-carbon sugar: deoxyribose (DNA) or ribose (RNA)"
+                      ],
+                      [
+                        "Nitrogenous base",
+                        "Nitrogen-containing base; the sequence of bases carries the genetic code"
+                      ]
+                    ],
+                    "caption": "Components of a nucleotide"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b005",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "DNA",
+                      "RNA"
+                    ],
+                    "rows": [
+                      [
+                        "Name",
+                        "Deoxyribonucleic acid",
+                        "Ribonucleic acid"
+                      ],
+                      [
+                        "Monomer",
+                        "Deoxyribonucleotide",
+                        "Ribonucleotide"
+                      ],
+                      [
+                        "Structure",
+                        "Double helix (two strands)",
+                        "Usually single strand"
+                      ],
+                      [
+                        "Function",
+                        "Stores genetic information; transmits characteristics across generations",
+                        "Protein synthesis; genetic material of some viruses"
+                      ]
+                    ],
+                    "caption": "DNA and RNA"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c20_dna_helix_en",
+                    "caption": "DNA double helix."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b007",
+                    "type": "heading",
+                    "text": "Significance of nucleic acids"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b008",
+                    "type": "bullets",
+                    "items": [
+                      "Storage of genetic information.",
+                      "Transmission of genetic information from generation to generation.",
+                      "Protein synthesis (the base sequence of DNA codes for the amino acid sequence of proteins; RNA carries out the process).",
+                      "Control of all cellular activities: the controlling information is in DNA.",
+                      "In some viruses, RNA is the genetic material.",
+                      "Mutations (changes in DNA) produce variation, the raw material of evolution."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b009",
+                    "type": "heading",
+                    "text": "Confirming the elements C, H, O and N in foods"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b010",
+                    "type": "experiment",
+                    "title": "Activity 02: Water as a constituent of food",
+                    "aim": "To show that foods contain water.",
+                    "materials": [
+                      "Dried meat, egg shell and leaves (ground); crucibles; tripod; heat source; glass sheet",
+                      "Anhydrous cobalt chloride or anhydrous copper sulphate"
+                    ],
+                    "safety": [
+                      "Use tongs; hot apparatus causes burns."
+                    ],
+                    "steps": [
+                      "Heat each ground sample in a crucible.",
+                      "Hold a cool glass sheet above the crucible.",
+                      "Test the condensed liquid with anhydrous cobalt chloride or copper sulphate."
+                    ],
+                    "observations": "Droplets form; cobalt chloride turns blue → pink; copper sulphate turns white → blue.",
+                    "conclusion": "The foods contain water.",
+                    "explanation": "Water vapour driven off condenses on the cool glass. The colour changes are specific tests for water (hydration of the anhydrous salts).",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c01_water_crucible_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b011",
+                    "type": "experiment",
+                    "title": "Activity 03: Carbon in biomolecules",
+                    "aim": "To show that foods contain carbon.",
+                    "materials": [
+                      "Spinach stems, fish, chick peas; crucibles; heat source; white paper"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Crush each sample; heat strongly in a crucible.",
+                      "Rub the residue on white paper."
+                    ],
+                    "observations": "Black charcoal-like lines on the paper.",
+                    "conclusion": "The foods contain carbon.",
+                    "explanation": "Strong heating in limited air decomposes (chars) organic compounds, leaving elemental carbon.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b012",
+                    "type": "experiment",
+                    "title": "Activity 04: Nitrogen in biomolecules",
+                    "aim": "To show that foods contain nitrogen.",
+                    "materials": [
+                      "Filtered fish extract, egg white, NaOH solution, CuSO₄ solution, two test tubes"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Place 2 ml of each sample in separate tubes.",
+                      "Add an equal volume of NaOH, then a few drops of CuSO₄."
+                    ],
+                    "observations": "Purple colour in both tubes.",
+                    "conclusion": "Protein is present; since proteins always contain nitrogen, the foods contain nitrogen.",
+                    "explanation": "The Biuret test detects peptide bonds. Nitrogen is inferred, not detected directly.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t04_b013",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Note the logic of Activity 04: the test identifies protein, and the presence of nitrogen is a deduction. State both steps in an answer."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t05",
+                "display_order": 5,
+                "title": "Water",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b001",
+                    "type": "heading",
+                    "text": "Water in living organisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b002",
+                    "type": "text",
+                    "text": "Water is the most abundant compound in living organisms, forming about **two-thirds of body mass** in most organisms. Life originated in water, and water is the medium of all cellular processes."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b003",
+                    "type": "table",
+                    "headers": [
+                      "Property",
+                      "Significance"
+                    ],
+                    "rows": [
+                      [
+                        "Excellent solvent (polar molecule)",
+                        "Medium for biochemical reactions; main component of extracellular fluids; removes excretory products and faeces; dissolves O₂ for respiration of aquatic organisms"
+                      ],
+                      [
+                        "High specific heat capacity (coolant)",
+                        "Large heat input causes only a small temperature rise, so body temperature does not fluctuate rapidly with the environment"
+                      ],
+                      [
+                        "High cohesion and adhesion",
+                        "As the main component of blood, transports nutrients, vitamins and hormones; cohesion (water–water) and adhesion (water–vessel wall) support the movement of water to the tops of plants"
+                      ],
+                      [
+                        "Anomalous expansion on freezing (ice less dense than water)",
+                        "Ice floats and insulates the water below, so aquatic organisms survive beneath the ice"
+                      ]
+                    ],
+                    "caption": "Properties of water and their significance for life"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b004",
+                    "type": "definition",
+                    "term": "Specific heat capacity",
+                    "definition": "The quantity of heat required to raise the temperature of 1 kg of a substance by 1 °C (1 K). For water it is about 4200 J kg⁻¹ °C⁻¹, one of the highest of any common substance."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b005",
+                    "type": "worked_example",
+                    "title": "Why water is a good coolant",
+                    "level": "intermediate",
+                    "problem": "Calculate the heat needed to raise the temperature of 2 kg of water by 5 °C (specific heat capacity of water = 4200 J kg⁻¹ °C⁻¹). Compare this with the heat needed for 2 kg of a substance with specific heat capacity 900 J kg⁻¹ °C⁻¹.",
+                    "given": [
+                      "m = 2 kg; Δθ = 5 °C; c(water) = 4200 J kg⁻¹ °C⁻¹; c(other) = 900 J kg⁻¹ °C⁻¹"
+                    ],
+                    "required": "Heat needed in each case",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Q = m c Δθ",
+                        "explanation": "Heat needed = mass × specific heat capacity × temperature change (you will study this fully in Grade 11, Heat)."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Water: Q = 2 × 4200 × 5 = 42 000 J",
+                        "explanation": "Substitute and multiply."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Other substance: Q = 2 × 900 × 5 = 9000 J",
+                        "explanation": "Same mass and temperature rise."
+                      },
+                      {
+                        "step": 4,
+                        "working": "42 000 ÷ 9000 ≈ 4.7",
+                        "explanation": "Ratio of the two heats."
+                      }
+                    ],
+                    "final_answer": "Water needs 42 000 J, about 4.7 times more heat than the other substance, so a body made mostly of water warms (and cools) slowly."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_ice_floats_en",
+                    "caption": "Ice floats because water expands on freezing; liquid water remains beneath."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t05_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why does a lake freeze from the top down, and why is this important for aquatic life?",
+                    "answer": "Water is densest at about 4 °C. As surface water cools below 4 °C it becomes less dense and stays at the top, where it freezes. Ice, being less dense than water, floats, forming an insulating layer. The water below stays liquid, so organisms survive.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t06",
+                "display_order": 6,
+                "title": "Minerals",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b001",
+                    "type": "heading",
+                    "text": "Macro and trace elements"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b002",
+                    "type": "text",
+                    "text": "Minerals are inorganic nutrients absorbed as elements (usually ions). **Macro elements** are required in larger quantities; **trace elements** in small quantities. Minerals form about **7% of body weight**, of which **¾ is calcium and phosphorus**; others include K, Fe, Mg, Cu and I. Incorrect amounts cause **deficiency symptoms**."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b003",
+                    "type": "worked_example",
+                    "title": "Mineral content of the body",
+                    "level": "intermediate",
+                    "problem": "For a 60 kg person, estimate the mass of calcium and phosphorus combined, and the mass of all other minerals.",
+                    "given": [
+                      "Minerals = 7% of 60 kg; Ca + P = ¾ of minerals"
+                    ],
+                    "required": "Mass of Ca + P; mass of other minerals",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Minerals = 0.07 × 60 = 4.2 kg",
+                        "explanation": "Convert the percentage to a decimal."
+                      },
+                      {
+                        "step": 2,
+                        "working": "Ca + P = 0.75 × 4.2 = 3.15 kg",
+                        "explanation": "¾ = 0.75."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Other minerals = 4.2 − 3.15 = 1.05 kg",
+                        "explanation": "The remaining quarter."
+                      }
+                    ],
+                    "final_answer": "Ca + P ≈ 3.15 kg; other minerals ≈ 1.05 kg."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b004",
+                    "type": "table",
+                    "headers": [
+                      "Element",
+                      "Functions",
+                      "Deficiency symptoms"
+                    ],
+                    "rows": [
+                      [
+                        "Potassium",
+                        "Ionic balance of cell fluid; heart and muscle activity; nerve impulse transmission; enzyme activation",
+                        "Muscle weakness; psychological disorders"
+                      ],
+                      [
+                        "Sodium",
+                        "Constituent of digestive juice; constant osmotic pressure in cells; nerve impulse transmission",
+                        "Respiratory disorders; cramps; nausea; diarrhoea"
+                      ],
+                      [
+                        "Magnesium",
+                        "Constituent of bones and teeth; control of nerve activity in skeletal muscle; metabolic activities",
+                        "Rapid heartbeat; nerve irritability"
+                      ],
+                      [
+                        "Calcium",
+                        "Growth of bones and teeth; blood clotting; nerve function; milk production; vitamin B absorption",
+                        "Weak bones and teeth; growth disorders; osteoporosis"
+                      ],
+                      [
+                        "Phosphorus",
+                        "Bones and teeth; nucleic acids; carbohydrate and fat metabolism; instant energy release in muscles and nerves",
+                        "Weak, fragile bones"
+                      ],
+                      [
+                        "Iron",
+                        "Haemoglobin synthesis; oxygen storage in muscles; enzyme constituent",
+                        "Anaemia; sleepiness; hypoactivity; weak psychological development"
+                      ],
+                      [
+                        "Iodine",
+                        "Synthesis of thyroxine",
+                        "Impaired intellectual development; lethargy towards studies; limited body height"
+                      ]
+                    ],
+                    "caption": "Minerals in humans: functions and deficiency symptoms"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b005",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Explain symptoms through function. Example: \"Iron is needed to make haemoglobin, which transports oxygen. In iron deficiency less oxygen reaches tissues, so less energy is released in respiration, causing tiredness and sleepiness (anaemia).\""
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b006",
+                    "type": "table",
+                    "headers": [
+                      "Element",
+                      "Functions",
+                      "Deficiency symptoms"
+                    ],
+                    "rows": [
+                      [
+                        "Nitrogen",
+                        "Amino acids, proteins, nucleic acids, chlorophyll",
+                        "Retarded growth; chlorosis of mature leaves"
+                      ],
+                      [
+                        "Phosphorus",
+                        "Nucleic acids; ATP",
+                        "Retarded root growth; red and purple patches on leaves"
+                      ],
+                      [
+                        "Potassium",
+                        "Protein synthesis; opening and closing of stomata",
+                        "Chlorosis; yellow or brown patches on leaves"
+                      ],
+                      [
+                        "Iron",
+                        "Chlorophyll synthesis; respiratory enzymes",
+                        "Chlorosis of young (tender) leaves"
+                      ],
+                      [
+                        "Calcium",
+                        "Cell wall component; structure and function of the plasma membrane; enzyme activity",
+                        "Death of tissues at leaf tips"
+                      ],
+                      [
+                        "Zinc",
+                        "Activity of most enzymes; chlorophyll synthesis",
+                        "Dead cells and tissues throughout the plant; abnormally thick leaves"
+                      ],
+                      [
+                        "Sulphur",
+                        "Amino acids and proteins",
+                        "Chlorosis in and between veins"
+                      ]
+                    ],
+                    "caption": "Minerals in plants: functions and deficiency symptoms"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c01_plant_deficiency_textbook_en",
+                    "caption": "Mineral deficiency symptoms in leaves."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b008",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Explain why nitrogen deficiency causes yellowing first in mature leaves while iron deficiency affects young leaves first.",
+                    "answer": "Nitrogen is mobile in the plant: it is withdrawn from older leaves and moved to actively growing young leaves, so the older leaves become chlorotic first. Iron is immobile: once incorporated, it cannot be redistributed, so new leaves, which depend on fresh supply, become chlorotic first.",
+                    "reveal": true,
+                    "explanation": "Both N and Fe are needed for chlorophyll, which is why both cause chlorosis."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t06_b009",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "A plant shows stunted roots and purple patches on its leaves. Which fertiliser element is deficient, and why does it affect root growth?",
+                    "answer": "Phosphorus. It is a component of nucleic acids and ATP, both needed for cell division and energy transfer in rapidly growing tissues such as root tips.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c01_t07",
+                "display_order": 7,
+                "title": "Vitamins",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b001",
+                    "type": "heading",
+                    "text": "Nature and classification"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b002",
+                    "type": "text",
+                    "text": "Vitamins are organic compounds needed in small amounts for biochemical reactions (many act alongside enzymes). They are classified by solubility:"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b003",
+                    "type": "table",
+                    "headers": [
+                      "Group",
+                      "Vitamins",
+                      "Consequence"
+                    ],
+                    "rows": [
+                      [
+                        "Water-soluble",
+                        "B complex, C",
+                        "Not stored to any great extent; excess excreted in urine; regular intake needed"
+                      ],
+                      [
+                        "Fat-soluble",
+                        "A, D, E, K",
+                        "Absorbed with dietary fat; stored in liver and fat tissue"
+                      ]
+                    ],
+                    "caption": "Classification of vitamins"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b004",
+                    "type": "table",
+                    "headers": [
+                      "Vitamin",
+                      "Uses",
+                      "Deficiency symptoms"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "Formation of visual pigments; healthy skin",
+                        "Night blindness; Bitot's spots; dry skin; blisters on knees and elbows; respiratory tract diseases"
+                      ],
+                      [
+                        "B (complex)",
+                        "Nerve maintenance; healthy skin; bone marrow formation; maturation of red blood cells; antibody production",
+                        "Beriberi; anaemia; dry skin; change in complexion; reduced antibody production"
+                      ],
+                      [
+                        "C",
+                        "Healthy skin; tooth enamel formation; collagen fibre synthesis",
+                        "Weak, bleeding gums; internal bleeding; delayed recovery from disease; scurvy"
+                      ],
+                      [
+                        "D",
+                        "Controls absorption of calcium and phosphorus",
+                        "Rickets (deformed bones)"
+                      ],
+                      [
+                        "E",
+                        "Growth of tissues and cells",
+                        "Premature births; increased breakdown of red blood cells; weak cell division; reproductive weakness"
+                      ],
+                      [
+                        "K",
+                        "Production of blood-clotting factors",
+                        "Delayed blood clotting"
+                      ]
+                    ],
+                    "caption": "Uses of vitamins and deficiency symptoms"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b005",
+                    "type": "callout",
+                    "callout_type": "did_you_know",
+                    "text": "The vitamin B complex includes B₁, B₂, B₆ and B₁₂. Some are synthesised by bacteria in the human intestine, so long courses of antibiotics can reduce their supply."
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b006",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Explain why a person with a disease that prevents fat absorption may develop night blindness and slow blood clotting, even if the diet contains enough vitamins.",
+                    "answer": "Vitamins A and K are fat-soluble and are absorbed together with dietary fat. If fat is not absorbed, these vitamins are not absorbed either, causing vitamin A deficiency (night blindness) and vitamin K deficiency (delayed clotting).",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b007",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Match the symptom to the vitamin: (a) rickets, (b) Bitot's spots, (c) scurvy, (d) beriberi, (e) delayed clotting.",
+                    "answer": "(a) D, (b) A, (c) C, (d) B, (e) K.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b008",
+                    "type": "heading",
+                    "text": "Integrating the chapter"
+                  },
+                  {
+                    "block_id": "sci_g10_c01_s_t07_b009",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "Elements",
+                      "Monomer",
+                      "Test (positive result)",
+                      "Principal roles"
+                    ],
+                    "rows": [
+                      [
+                        "Carbohydrate",
+                        "C, H, O",
+                        "Monosaccharide",
+                        "Iodine (purplish blue) / Benedict's (brick-red ppt)",
+                        "Energy, storage, structure"
+                      ],
+                      [
+                        "Protein",
+                        "C, H, O, N (S)",
+                        "Amino acid",
+                        "Biuret (purple)",
+                        "Enzymes, hormones, antibodies, structure"
+                      ],
+                      [
+                        "Lipid",
+                        "C, H, O",
+                        "Glycerol + fatty acids",
+                        "Sudan III (red globules)",
+                        "Energy store, membranes, insulation, waterproofing"
+                      ],
+                      [
+                        "Nucleic acid",
+                        "C, H, O, N, P",
+                        "Nucleotide",
+                        "—",
+                        "Heredity, protein synthesis, cell control"
+                      ],
+                      [
+                        "Water",
+                        "H, O",
+                        "—",
+                        "Anhydrous CoCl₂ (blue → pink)",
+                        "Solvent, coolant, transport"
+                      ]
+                    ],
+                    "caption": "Biomolecules and other substances: overview"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "About 25 elements occur in living matter; C, H, O and N form about 96% of body mass.",
+                "Organic compounds contain carbon (except CO₂, CO, carbonates, bicarbonates); biomolecules are carbohydrates, proteins, lipids and nucleic acids.",
+                "Polymers form from monomers by condensation (water released) and are broken by hydrolysis (water added).",
+                "Carbohydrates, Cₓ(H₂O)ᵧ: monosaccharides (C₆H₁₂O₆), disaccharides (C₁₂H₂₂O₁₁), polysaccharides (C₆H₁₀O₅)ₙ; starch stores energy in plants, glycogen in animals, cellulose is structural.",
+                "Proteins are sequences of 20 amino acids (NH₂, COOH, H, R on a central carbon); essential amino acids must come from the diet.",
+                "Enzymes are protein catalysts; amylase hydrolyses starch to maltose.",
+                "Lipids form from glycerol and fatty acids; they store energy, insulate, protect, waterproof and form membranes.",
+                "Nucleic acids (DNA, RNA) are polymers of nucleotides and contain P; they store and transmit genetic information and direct protein synthesis.",
+                "Water's solvent properties, high specific heat capacity, cohesion/adhesion and expansion on freezing sustain life.",
+                "Minerals (macro and trace) and vitamins (water-soluble B, C; fat-soluble A, D, E, K) are needed in small amounts; shortages cause specific deficiency symptoms."
+              ],
+              "key_formulae": [
+                "2C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O (condensation)",
+                "C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆ (hydrolysis)",
+                "fatty acids + glycerol → lipid + water"
+              ],
+              "essential_exam_points": [
+                "Benedict's test needs heating; Biuret test does not. Sucrose must be acid-hydrolysed before it gives a brick-red precipitate.",
+                "In the amylase activity, the end point is when iodine no longer gives a blue-black colour; always mention a control.",
+                "Link each deficiency symptom to the function of the nutrient."
+              ],
+              "learning_checklist": [
+                "I can explain condensation and hydrolysis with a balanced equation.",
+                "I can compare mono-, di- and polysaccharides in structure, properties, examples and sources.",
+                "I can explain the chemistry of each food test and interpret combined results.",
+                "I can describe the amylase investigation, including the control and the end point.",
+                "I can relate the properties of water to their biological importance.",
+                "I can diagnose mineral and vitamin deficiencies from symptoms in humans and plants."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "chapter_count": 0,
+      "chapters": []
+    }
+  ]
+}

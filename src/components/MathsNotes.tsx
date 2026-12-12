@@ -140,6 +140,12 @@ export function MathsFigure({ d }: { d: MathsDiagram }) {
 
 function Block({ b }: { b: MathsBlock }) {
   if (b.type === "diagram" && "src" in b) return <MathsFigure d={b} />;
+  if (b.type === "heading" && "text" in b && b.text)
+    return (
+      <h3 className="m-subheading">
+        <MathText text={b.text} />
+      </h3>
+    );
 
   if (b.type === "experiment" && "aim" in b)
     return (

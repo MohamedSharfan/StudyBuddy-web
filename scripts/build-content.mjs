@@ -1507,6 +1507,8 @@ function sciBlocks(b, img) {
     return { type: "diagram", ...i, alt: caption || i.alt };
   };
   switch (b.type) {
+    case "heading":
+      return [{ type: "heading", label: "", text: b.text }];
     case "text":
       return [{ type: "explanation", label: "", text: b.text }];
     case "bullets":
