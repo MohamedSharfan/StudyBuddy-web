@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 13,
+      "chapter_count": 14,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -10363,6 +10363,1274 @@
                 "I can place an organism in its domain, kingdom and phylum or class with reasons.",
                 "I can compare invertebrate phyla and vertebrate classes.",
                 "I can apply the rules of binomial nomenclature."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c14",
+          "chapter_number": 14,
+          "display_order": 14,
+          "chapter_name": "Continuity of life",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c14_t01",
+              "topic_number": "14.1",
+              "display_order": 1,
+              "title": "Reproduction"
+            },
+            {
+              "topic_id": "sci_g10_c14_t02",
+              "topic_number": "14.2",
+              "display_order": 2,
+              "title": "Reproduction of plants"
+            },
+            {
+              "topic_id": "sci_g10_c14_t03",
+              "topic_number": "14.3",
+              "display_order": 3,
+              "title": "Reproduction of man"
+            },
+            {
+              "topic_id": "sci_g10_c14_t04",
+              "topic_number": "14.4",
+              "display_order": 4,
+              "title": "Sexually transmitted diseases"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "Sexual and asexual reproduction and their biological significance",
+                "Natural and artificial vegetative propagation, including the principles behind layering, grafting and tissue culture",
+                "Flower structure, pollination mechanisms and adaptations, fertilisation, fruit and seed formation, dispersal, germination and dormancy",
+                "Human puberty, reproductive anatomy and physiology, the hormonal control of the menstrual cycle, fertilisation, implantation and foetal development",
+                "Sexually transmitted diseases: pathogens, effects and prevention"
+              ],
+              "why_it_matters": "Reproduction links the individual to the species. Agriculture depends on controlling plant reproduction: clonal propagation fixes desirable traits, while cross-pollination creates new ones. In humans, knowledge of reproductive physiology underpins family health, antenatal care and the control of sexually transmitted infections.",
+              "after_this_chapter": "After this chapter you will be able to explain and compare reproductive strategies, justify the choice of propagation method, analyse pollination and dispersal adaptations, interpret the hormonal events of the menstrual cycle, and explain how sexually transmitted diseases spread and how to prevent them."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c14_s_t00_b001",
+                "type": "vocabulary",
+                "items": [
+                  {
+                    "term": "Gamete",
+                    "simple_meaning": "Haploid sex cell",
+                    "example": "Sperm, ovum"
+                  },
+                  {
+                    "term": "Meiosis",
+                    "simple_meaning": "Reduction division producing gametes",
+                    "example": "Occurs in anthers, ovules, testes, ovaries"
+                  },
+                  {
+                    "term": "Clone",
+                    "simple_meaning": "Genetically identical offspring of one parent",
+                    "example": "Tissue-cultured bananas"
+                  },
+                  {
+                    "term": "Cambium",
+                    "simple_meaning": "Dividing tissue between xylem and phloem in dicots",
+                    "example": "Joins stock and scion in grafting"
+                  },
+                  {
+                    "term": "Endocrine gland",
+                    "simple_meaning": "Ductless gland that secretes hormones into the blood",
+                    "example": "Pituitary, ovary, testis"
+                  }
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c14_t01",
+                "display_order": 1,
+                "title": "Reproduction",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c14_s_t01_b001",
+                    "type": "heading",
+                    "text": "Two strategies"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t01_b002",
+                    "type": "definition",
+                    "term": "Reproduction",
+                    "definition": "The life process that produces a new generation from an existing one, maintaining the continuity of life.",
+                    "simple_explanation": "Producing offspring."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t01_b003",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Asexual",
+                      "Sexual"
+                    ],
+                    "rows": [
+                      [
+                        "Parents",
+                        "One",
+                        "Two (maternal and paternal)"
+                      ],
+                      [
+                        "Gametes and meiosis",
+                        "None",
+                        "Both occur"
+                      ],
+                      [
+                        "Offspring",
+                        "Genetically similar to the parent",
+                        "Mix of parental characteristics (variation)"
+                      ],
+                      [
+                        "New varieties",
+                        "Not produced",
+                        "Produced; may be better adapted"
+                      ],
+                      [
+                        "Rate",
+                        "Many offspring quickly",
+                        "Slower increase"
+                      ],
+                      [
+                        "Occurrence",
+                        "Primitive plants and animals; vegetative propagation",
+                        "Plants and advanced animals"
+                      ]
+                    ],
+                    "caption": "Asexual vs sexual reproduction (Table 14.1)"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t01_b004",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Under what conditions is asexual reproduction an advantage, and when is it a disadvantage?",
+                    "answer": "In a stable environment that suits the parent, rapid production of identical, well-adapted offspring is an advantage. When conditions change, or a new disease appears, lack of variation is a disadvantage: all individuals may be equally vulnerable.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c14_t02",
+                "display_order": 2,
+                "title": "Reproduction of plants",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b001",
+                    "type": "heading",
+                    "text": "Vegetative propagation"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b002",
+                    "type": "text",
+                    "text": "Vegetative reproduction produces new plants from underground or aerial vegetative parts. The offspring are identical to the mother plant."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b003",
+                    "type": "table",
+                    "headers": [
+                      "Organ",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Roots",
+                        "Curry leaves, breadfruit, guava, slime wood"
+                      ],
+                      [
+                        "Leaves",
+                        "Begonia, Akkapana, Kadupul"
+                      ],
+                      [
+                        "Suckers (horizontal shoots from the stem base underground)",
+                        "Paddy, banana, pineapple, chrysanthemum"
+                      ],
+                      [
+                        "Runners (surface stems rooting at nodes)",
+                        "Gotukola, sweet potato"
+                      ],
+                      [
+                        "Bulbils (modified vegetative or flower buds)",
+                        "Pineapple, jute, Hondala"
+                      ],
+                      [
+                        "Rhizome",
+                        "Ginger, turmeric, canna"
+                      ],
+                      [
+                        "Corm",
+                        "Habarala, Gahala, elephant foot yam"
+                      ],
+                      [
+                        "Bulb",
+                        "Onion, leeks"
+                      ],
+                      [
+                        "Stem tuber",
+                        "Potato, Innala"
+                      ]
+                    ],
+                    "caption": "Natural vegetative propagation (Exercise 2)"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_underground_stems_en",
+                    "caption": "Rhizome, corm, bulb and stem tuber: all are stems (nodes and buds), not roots."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b005",
+                    "type": "experiment",
+                    "title": "Activity 14.1: Survey of vegetative propagation",
+                    "aim": "To identify plants that reproduce vegetatively and their methods.",
+                    "materials": [
+                      "Home or school garden, notebook"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Identify plants growing from vegetative parts and tabulate the plant and its method."
+                    ],
+                    "observations": "Banana and pineapple (suckers), gotukola (runners), ginger (rhizome), onion (bulb), Begonia (leaves).",
+                    "conclusion": "Vegetative propagation is widespread among crop and garden plants.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b006",
+                    "type": "table",
+                    "headers": [
+                      "Method",
+                      "Principle",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Stem cuttings",
+                        "Adventitious roots form at the nodes of a cut twig (helped by rooting hormones)",
+                        "Rose, shoe flower, Ixora, Bougainvillea, croton"
+                      ],
+                      [
+                        "Ground layering",
+                        "A cut on the underside of a buried twig still on the parent causes rooting",
+                        "Jasmine, lemon"
+                      ],
+                      [
+                        "Aerial layering",
+                        "A ring of bark is removed and wrapped in moist compost and coir dust; roots form above the ring",
+                        "Pomegranate, lemon"
+                      ],
+                      [
+                        "Grafting",
+                        "The scion is united with the stock through the cambium",
+                        "Mango, rambutan, citrus (dicots)"
+                      ],
+                      [
+                        "Tissue culture",
+                        "Explants grow on a sterile nutrient medium into a callus, then plantlets",
+                        "Banana, orchids, anthurium"
+                      ]
+                    ],
+                    "caption": "Artificial propagation methods"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_layering_grafting_en",
+                    "caption": "Ground layering, aerial layering and grafting."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b008",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Why does removing a ring of bark induce rooting? Phloem lies in the bark, so food and auxin moving down from the leaves accumulate above the ring. This, together with moisture from the compost, stimulates adventitious roots there."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b009",
+                    "type": "experiment",
+                    "title": "Activity 14.2: Ground layering",
+                    "aim": "To induce rooting in an attached twig.",
+                    "materials": [
+                      "Low flexible branch, knife, peg, soil"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Cut the underside of a low branch, bury the cut region, peg it down and keep it moist. Examine it after about two weeks."
+                    ],
+                    "observations": "Roots develop at the cut.",
+                    "conclusion": "Rooting can be induced while the twig is nourished by the parent; it is then detached and planted.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b010",
+                    "type": "heading",
+                    "text": "Grafting"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b011",
+                    "type": "table",
+                    "headers": [
+                      "Stock (rooted part)",
+                      "Scion (bud or twig)"
+                    ],
+                    "rows": [
+                      [
+                        "Strong root system",
+                        "Variety with desirable characteristics (yield, quality)"
+                      ],
+                      [
+                        "Uniform growth",
+                        "Free from pests and diseases"
+                      ],
+                      [
+                        "Tolerant of environmental stress and diseases",
+                        ""
+                      ]
+                    ],
+                    "caption": "Stock and scion"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b012",
+                    "type": "experiment",
+                    "title": "Bud grafting",
+                    "aim": "To unite a bud of a selected variety with a stock.",
+                    "materials": [
+                      "Grafting knife, polythene strips, stock and scion plants"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Remove a live bud (above a leaf scar). Make a T, H or V cut in the stock bark and insert the bud.",
+                      "Wrap with polythene from the bottom upwards. When the bud is about to burst, re-wrap leaving it exposed.",
+                      "After about three weeks, cut the stock about 15 cm above the bud."
+                    ],
+                    "observations": "The bud grows into a shoot of the scion variety.",
+                    "conclusion": "Cambial contact allows the tissues to unite and grow as one plant.",
+                    "explanation": "Wrapping from the bottom upwards sheds rainwater away from the cut. Cutting the stock above the bud removes competing shoots, so food is directed to the scion.",
+                    "exam_tip": "",
+                    "image_ref": "img_g10_c14_bud_grafting_en"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b013",
+                    "type": "experiment",
+                    "title": "Activity 14.3: Twig or bud grafting",
+                    "aim": "To practise grafting.",
+                    "materials": [
+                      "Sharp knife, polythene strips, compatible stock and scion"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Select a mature twig without tender leaves, flowers or fruit. Cut cleanly, align the cambium with the stock, wrap from below, and remove the wrap once it grows."
+                    ],
+                    "observations": "Successful grafts produce new leaves; failed grafts dry and blacken.",
+                    "conclusion": "Success depends on cambial alignment, clean cuts and protection from water and infection.",
+                    "explanation": "",
+                    "exam_tip": "",
+                    "precautions": [
+                      "Supervised use of sharp knives."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b014",
+                    "type": "table",
+                    "headers": [
+                      "Advantages",
+                      "Disadvantages"
+                    ],
+                    "rows": [
+                      [
+                        "Scion characteristics are retained",
+                        "Shorter life span"
+                      ],
+                      [
+                        "Disease-resistant, strongly rooted plants",
+                        "Only for dicots (cambium) of compatible species"
+                      ],
+                      [
+                        "Seedless varieties can be propagated",
+                        "Lower timber value"
+                      ],
+                      [
+                        "Early fruiting",
+                        ""
+                      ]
+                    ],
+                    "caption": "Grafting: evaluation"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b015",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 3: Practical problems in grafting.",
+                    "answer": "Blunt or dirty knives (rough cuts, infection); poor cambium alignment; water entering the wrap and causing rot; drying of the scion; incompatible stock and scion; the need for skill and careful timing.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b016",
+                    "type": "heading",
+                    "text": "Tissue culture"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b017",
+                    "type": "bullets",
+                    "items": [
+                      "Explant from an apical bud, lateral bud or root tip.",
+                      "Medium: sucrose, mineral salts, vitamins, growth substances, solidified with agar; sterile; controlled light and temperature.",
+                      "Explant → callus (undifferentiated cells) → roots and shoots → plantlets transferred to flasks → hardening → field."
+                    ],
+                    "title": "Requirements and steps"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b018",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_tissue_culture_en",
+                    "caption": "Tissue culture produces a clone."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b019",
+                    "type": "bullets",
+                    "items": [
+                      "Identical offspring.",
+                      "Very large numbers, quickly, in little space.",
+                      "Disease-free stock.",
+                      "Mass propagation of hybrids carrying a desirable gene."
+                    ],
+                    "title": "Advantages"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b020",
+                    "type": "callout",
+                    "callout_type": "science_around_you",
+                    "text": "Assignment 14.2: Sri Lankan tissue-culture laboratories mainly produce banana, orchids, anthurium, foliage plants and pineapple, for local farms and export."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b021",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "Exercise 4: Vegetative propagation gives a better yield because a proven high-yielding plant is copied exactly (no segregation of traits), fruiting begins earlier, and disease-resistant rootstocks can be used. The only major drawback is the lack of new variation."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b022",
+                    "type": "heading",
+                    "text": "The flower"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b023",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_flower_ls_en",
+                    "caption": "L.S. of a typical flower."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b024",
+                    "type": "table",
+                    "headers": [
+                      "Whorl",
+                      "Parts",
+                      "Function"
+                    ],
+                    "rows": [
+                      [
+                        "Calyx",
+                        "Sepals",
+                        "Protects the bud"
+                      ],
+                      [
+                        "Corolla",
+                        "Petals",
+                        "Protects inner parts; attracts pollinators"
+                      ],
+                      [
+                        "Androecium",
+                        "Stamens: filament, anther with pollen sacs",
+                        "Produces pollen grains, which carry the male gametes"
+                      ],
+                      [
+                        "Gynoecium",
+                        "Pistil: stigma, style, ovary with ovules",
+                        "Receives pollen; ovules contain the egg cell; the ovary becomes the fruit"
+                      ]
+                    ],
+                    "caption": "Flower parts and functions (Exercise 5)"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b025",
+                    "type": "experiment",
+                    "title": "Activity 14.4: Dissecting a flower",
+                    "aim": "To identify the parts of a flower.",
+                    "materials": [
+                      "Shoe flower and other flowers, hand lens, blade"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Identify the whorls with a hand lens. Cut a shoe flower longitudinally and draw a labelled L.S."
+                    ],
+                    "observations": "Four whorls on the receptacle; staminal column around the style; ovary with ovules.",
+                    "conclusion": "A typical bisexual flower has calyx, corolla, androecium and gynoecium.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b026",
+                    "type": "worked_example",
+                    "title": "Exercise 11: Flower diagram",
+                    "level": "intermediate",
+                    "problem": "Name the parts A–J on the textbook's line diagram of a flower.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Pistil parts from top to bottom: A stigma, B style, C ovary, D ovule",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "Outer whorls: E sepal, F petal",
+                        "explanation": "The smaller outermost leaf is the sepal."
+                      },
+                      {
+                        "step": 3,
+                        "working": "Stamen parts: G filament, H anther; brackets: I gynoecium, J androecium",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "A stigma, B style, C ovary, D ovule, E sepal, F petal, G filament, H anther, I gynoecium (pistil), J androecium (stamens)"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b027",
+                    "type": "table",
+                    "headers": [
+                      "Term",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Bisexual flower",
+                        "Shoe flower, chilli, passion fruit, Kathurumurunga"
+                      ],
+                      [
+                        "Staminate / pistillate flowers",
+                        "Pumpkin, corn"
+                      ],
+                      [
+                        "Monoecious (both on one plant)",
+                        "Pumpkin, corn, coconut, bitter gourd"
+                      ],
+                      [
+                        "Dioecious (on separate plants)",
+                        "Papaw, Vallisneria"
+                      ]
+                    ],
+                    "caption": "Sexuality of flowers and plants"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b028",
+                    "type": "heading",
+                    "text": "Pollination"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b029",
+                    "type": "table",
+                    "headers": [
+                      "Self-pollination",
+                      "Cross-pollination"
+                    ],
+                    "rows": [
+                      [
+                        "Same flower",
+                        "Another flower of the same species"
+                      ],
+                      [
+                        "Little variation",
+                        "Genetic recombination, so variation"
+                      ],
+                      [
+                        "Reliable when pollinators are scarce",
+                        "Vigorous, adaptable offspring"
+                      ]
+                    ],
+                    "caption": "Self vs cross-pollination"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b030",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_pollination_types_en",
+                    "caption": "Self- and cross-pollination."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b031",
+                    "type": "table",
+                    "headers": [
+                      "Mechanism",
+                      "Description",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Unisexual flowers",
+                        "Male and female flowers separate",
+                        "Coconut, corn"
+                      ],
+                      [
+                        "Self-sterility",
+                        "Own pollen fails to set fruit",
+                        "Passion fruit"
+                      ],
+                      [
+                        "Hercogamy",
+                        "Spatial separation of anthers and stigma",
+                        "Orchid, Catharanthus"
+                      ],
+                      [
+                        "Anthers and stigma bent apart",
+                        "One straight, the other bent aside",
+                        "Jasmine, Lebbek"
+                      ],
+                      [
+                        "Dichogamy",
+                        "Protandry (stamens mature first) or protogyny (pistil first)",
+                        "Corn, Tridax"
+                      ]
+                    ],
+                    "caption": "Outbreeding mechanisms"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b032",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Zoophilous (animal)",
+                      "Anemophilous (wind)",
+                      "Hydrophilous (water)"
+                    ],
+                    "rows": [
+                      [
+                        "Flowers",
+                        "Large, coloured, scented, with nectar",
+                        "Small, inconspicuous, at the shoot apex, in inflorescences",
+                        "Male flowers detach and float"
+                      ],
+                      [
+                        "Pollen",
+                        "Sticky, fewer grains",
+                        "Light, small, very numerous",
+                        "Carried on the water surface"
+                      ],
+                      [
+                        "Stigma",
+                        "Sticky, placed to contact the visitor",
+                        "Large, branched or feathery",
+                        "Contacts the floating male flower"
+                      ],
+                      [
+                        "Examples",
+                        "Passion fruit, winged bean, Thunbergia",
+                        "Paddy, corn, grass, coconut",
+                        "Vallisneria"
+                      ]
+                    ],
+                    "caption": "Pollination agents"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b033",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why do wind-pollinated flowers produce far more pollen than insect-pollinated ones?",
+                    "answer": "Wind dispersal is random: almost all the pollen misses a stigma. Producing huge numbers of light grains raises the chance that a few land on a receptive stigma. Insects carry pollen directly from flower to flower, so less is wasted.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b034",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 6: Advantages of cross-pollination over self-pollination.",
+                    "answer": "Recombination of the characteristics of two parents gives variation, more vigorous and disease-resistant offspring, adaptability to changing environments, and the possibility of new varieties.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b035",
+                    "type": "heading",
+                    "text": "Fertilisation and fruit formation"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b036",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_plant_fertilisation_en",
+                    "caption": "Pollen tube growth and fertilisation."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b037",
+                    "type": "bullets",
+                    "items": [
+                      "A pollen grain germinates on the stigma, stimulated by the sugary secretion.",
+                      "The pollen tube grows through the style to an ovule.",
+                      "The male gamete fuses with the ovum: zygote → embryo."
+                    ],
+                    "title": "Sequence"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b038",
+                    "type": "table",
+                    "headers": [
+                      "Structure",
+                      "Becomes"
+                    ],
+                    "rows": [
+                      [
+                        "Ovule",
+                        "Seed (its wall becomes the testa)"
+                      ],
+                      [
+                        "Ovary",
+                        "Fruit (its wall becomes the pericarp)"
+                      ],
+                      [
+                        "Sepals",
+                        "Usually fall; persistent and fleshy in guava, brinjal, mangosteen, rose apple"
+                      ],
+                      [
+                        "Petals, stamens, stigma, style",
+                        "Wither"
+                      ]
+                    ],
+                    "caption": "Post-fertilisation changes"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b039",
+                    "type": "definition",
+                    "term": "Parthenocarpy",
+                    "definition": "Development of fruit without fertilisation, often induced by growth substances, giving seedless fruit.",
+                    "simple_explanation": "Seedless fruit without fertilisation (grapes, orange, apple varieties)."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b040",
+                    "type": "heading",
+                    "text": "Dispersal"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b041",
+                    "type": "table",
+                    "headers": [
+                      "Agent",
+                      "Adaptations",
+                      "Examples"
+                    ],
+                    "rows": [
+                      [
+                        "Animals",
+                        "Succulent edible parts; bright colours; hooks and hairs; deceptive seeds",
+                        "Mango, papaw, cashew, banana; Nagadarana, Epala, love grass; castor, Madatiya, Olinda"
+                      ],
+                      [
+                        "Wind",
+                        "Hairs or plumes; wings; borne high up; tiny seeds; vast numbers",
+                        "Wara, cotton, Imbul; Hora, Gammalu, drumstick; mahogany; orchid"
+                      ],
+                      [
+                        "Water",
+                        "Fibrous or spongy pericarp; buoyant fruit; air-filled seed coats",
+                        "Coconut, Ceylon almond, sea mango; lotus; water lily"
+                      ],
+                      [
+                        "Explosion",
+                        "Pericarp dehisces suddenly when touched, wet or dry",
+                        "Rubber, ladies' fingers, Koodalu, Madatiya"
+                      ]
+                    ],
+                    "caption": "Dispersal adaptations"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b042",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_seed_dispersal_en",
+                    "caption": "Dispersal agents."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b043",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 7: Problems if dispersal did not occur.",
+                    "answer": "Intense competition for light, water and minerals between the parent and offspring; overcrowding and high seedling death; build-up of pests and pathogens; no colonisation of new habitats; reduced survival if the local habitat is disturbed.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b044",
+                    "type": "heading",
+                    "text": "Germination and dormancy"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b045",
+                    "type": "text",
+                    "text": "Germination needs a viable seed, water, oxygen and an optimum temperature. Water activates enzymes that hydrolyse stored starch, proteins and lipids into soluble nutrients for the radicle and plumule. Oxygen is needed for respiration to release energy for growth."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b046",
+                    "type": "experiment",
+                    "title": "Activity 14.5: Conditions for germination",
+                    "aim": "To show that water, oxygen and a suitable temperature are needed for germination.",
+                    "materials": [
+                      "Seeds, four tubes A–D, cotton wool, cooled boiled water, oil, refrigerator"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "A: moist, airy, room temperature (control). B: dry. C: submerged in cooled boiled water under an oil layer (no oxygen). D: moist, in a refrigerator.",
+                      "Observe for 3–5 days, keeping all other conditions the same."
+                    ],
+                    "observations": "Only A germinates.",
+                    "conclusion": "Water, oxygen and a suitable temperature are each necessary.",
+                    "explanation": "Each tube differs from the control in one variable only. Boiling expels dissolved oxygen, and the oil prevents it from dissolving back in.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b047",
+                    "type": "table",
+                    "headers": [
+                      "Cause",
+                      "Breaking method (example)"
+                    ],
+                    "rows": [
+                      [
+                        "Immature embryo",
+                        "Storage (after-ripening)"
+                      ],
+                      [
+                        "Seed coat impermeable to water or oxygen",
+                        "Burning villi (teak); removing the testa (orange); hot water (Ipil ipil); cracking the testa (Nelli)"
+                      ]
+                    ],
+                    "caption": "Dormancy"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b048",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_germination_types_en",
+                    "caption": "Hypogeal (cotyledons below ground) and epigeal (cotyledons raised, photosynthetic)."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t02_b049",
+                    "type": "table",
+                    "headers": [
+                      "Hypogeal",
+                      "Epigeal"
+                    ],
+                    "rows": [
+                      [
+                        "Cotyledons remain underground",
+                        "Cotyledons raised above ground"
+                      ],
+                      [
+                        "Food store only",
+                        "Food store and temporary photosynthesis"
+                      ],
+                      [
+                        "Most monocots (coconut, corn)",
+                        "Most dicots (bean, tamarind)"
+                      ]
+                    ],
+                    "caption": "Hypogeal vs epigeal"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c14_t03",
+                "display_order": 3,
+                "title": "Reproduction of man",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b001",
+                    "type": "heading",
+                    "text": "Puberty and hormones"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b002",
+                    "type": "table",
+                    "headers": [
+                      "Male (13–16 years; testosterone)",
+                      "Female (10–14 years; oestrogen and progesterone)"
+                    ],
+                    "rows": [
+                      [
+                        "Facial, chest, axillary and pubic hair",
+                        "Axillary and pubic hair"
+                      ],
+                      [
+                        "Broad shoulders",
+                        "Broad pelvis"
+                      ],
+                      [
+                        "Enlarged larynx, deeper voice",
+                        "Mammary glands develop"
+                      ],
+                      [
+                        "Rapid growth of bones and muscles",
+                        "Subcutaneous fat; rapid growth"
+                      ],
+                      [
+                        "Sperm production begins; genitals enlarge",
+                        "Ovulation and the menstrual cycle begin"
+                      ]
+                    ],
+                    "caption": "Secondary sexual characteristics (Exercise 8)"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b003",
+                    "type": "heading",
+                    "text": "Male reproductive system"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_male_reproductive_en",
+                    "caption": "Male reproductive system."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b005",
+                    "type": "table",
+                    "headers": [
+                      "Organ",
+                      "Role"
+                    ],
+                    "rows": [
+                      [
+                        "Testes in the scrotum",
+                        "About 250 lobules with about 1000 seminiferous tubules: spermatogenesis; testosterone secretion"
+                      ],
+                      [
+                        "Epididymis",
+                        "Storage and maturation of sperms"
+                      ],
+                      [
+                        "Vas deferens",
+                        "Conducts sperms to the urethra"
+                      ],
+                      [
+                        "Seminal vesicles, prostate, Cowper's glands",
+                        "Secretions that nourish and transport sperms (semen)"
+                      ],
+                      [
+                        "Urethra and penis",
+                        "Deliver semen into the vagina"
+                      ]
+                    ],
+                    "caption": "Male organs"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_sperm_tubule_en",
+                    "caption": "Sperm structure and a seminiferous tubule."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why do sperms have a tail, a middle piece and an acrosome?",
+                    "answer": "The tail gives motility to swim to the ovum. The middle piece supplies energy for this movement. The acrosome helps the sperm penetrate the ovum. The head carries the nucleus with the father's genetic material.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b008",
+                    "type": "heading",
+                    "text": "Female reproductive system"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b009",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_female_reproductive_en",
+                    "caption": "Female reproductive system."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b010",
+                    "type": "table",
+                    "headers": [
+                      "Organ",
+                      "Role"
+                    ],
+                    "rows": [
+                      [
+                        "Ovaries (cortex and medulla)",
+                        "Oogenesis in follicles; oestrogen and progesterone"
+                      ],
+                      [
+                        "Fallopian tubes with fimbriae",
+                        "Capture the ovum; site of fertilisation"
+                      ],
+                      [
+                        "Uterus (fundus, body, cervix)",
+                        "Implantation and foetal development"
+                      ],
+                      [
+                        "Vagina",
+                        "Receives semen; birth canal"
+                      ]
+                    ],
+                    "caption": "Female organs"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b011",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_ovary_stages_en",
+                    "caption": "Primary follicle → Graafian follicle → ovulation → corpus luteum → corpus albicans."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b012",
+                    "type": "worked_example",
+                    "title": "Exercise 9",
+                    "level": "foundation",
+                    "problem": "Name the parts A–D of the textbook diagram of the female system.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "A: fringed funnel of the oviduct; B: oval organ; C: lower canal; D: central hollow organ",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "A fimbriae, B ovary, C vagina, D uterus"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b013",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Exercise 10: On the side-view diagram of the male system, which structures must be named?",
+                    "answer": "Testis, scrotum, epididymis, vas deferens, seminal vesicle, prostate gland, Cowper's gland, urethra, penis (glans, foreskin) and urinary bladder. Trace the route of the sperm to place them.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b014",
+                    "type": "heading",
+                    "text": "Hormonal control of the menstrual cycle"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b015",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_menstrual_cycle_en",
+                    "caption": "Ovarian and uterine phases."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b016",
+                    "type": "table",
+                    "headers": [
+                      "Days",
+                      "Pituitary",
+                      "Ovary",
+                      "Uterus"
+                    ],
+                    "rows": [
+                      [
+                        "1–4",
+                        "FSH begins to rise",
+                        "New follicle starts developing",
+                        "Menstruation: lining shed because progesterone has fallen"
+                      ],
+                      [
+                        "5–13",
+                        "FSH",
+                        "Follicular phase: Graafian follicle forms, secreting oestrogen",
+                        "Proliferation: lining rebuilt under oestrogen"
+                      ],
+                      [
+                        "About 14",
+                        "LH surge",
+                        "Ovulation",
+                        "Lining thick"
+                      ],
+                      [
+                        "15–28",
+                        "—",
+                        "Luteal phase: corpus luteum secretes progesterone",
+                        "Secretory phase: glands active, blood supply rises; temperature up slightly"
+                      ],
+                      [
+                        "28 (no fertilisation)",
+                        "—",
+                        "Corpus luteum → corpus albicans; progesterone falls",
+                        "Lining breaks down: next menstruation"
+                      ]
+                    ],
+                    "caption": "Integrated view of a 28-day cycle"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b017",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "The trigger for menstruation is the **fall in progesterone** when the corpus luteum degenerates. If fertilisation occurs, progesterone stays high and the lining is kept for implantation."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b018",
+                    "type": "heading",
+                    "text": "Fertilisation, implantation and development"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b019",
+                    "type": "text",
+                    "text": "Sperms deposited in the vagina swim through the uterus to the upper oviduct, where one fuses with the ovum (fusion of nuclei: fertilisation). The zygote divides by mitosis while moving down the tube (2 cells, 4 cells, 16 cells), forming a morula and then a hollow ball (around day 7). It then implants in the uterine wall."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b020",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_zygote_to_implantation_en",
+                    "caption": "Cleavage and implantation."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b021",
+                    "type": "image",
+                    "image_ref": "img_g10_c14_foetus_uterus_en",
+                    "caption": "Placenta, umbilical cord and embryonic membranes."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b022",
+                    "type": "callout",
+                    "callout_type": "remember_this",
+                    "text": "The placenta exchanges materials between maternal and foetal blood **without mixing them**. Oxygen, nutrients, antibodies, and also some viruses, alcohol and drugs cross to the foetus. CO₂ and urea cross to the mother (Assignment 14.4)."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b023",
+                    "type": "table",
+                    "headers": [
+                      "Month",
+                      "Milestones"
+                    ],
+                    "rows": [
+                      [
+                        "3",
+                        "Human form; large head; nails begin; sex organs formed"
+                      ],
+                      [
+                        "4",
+                        "Skeleton and hair begin"
+                      ],
+                      [
+                        "5",
+                        "Movements felt; heartbeat 120–140 per minute"
+                      ],
+                      [
+                        "6",
+                        "Eyebrows and lashes"
+                      ],
+                      [
+                        "7",
+                        "Eyelids open; wrinkled skin"
+                      ],
+                      [
+                        "8",
+                        "Subcutaneous fat; about 2 kg"
+                      ],
+                      [
+                        "9",
+                        "Fully formed; testes in the scrotum; about 2.5–3.5 kg"
+                      ]
+                    ],
+                    "caption": "Foetal milestones"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t03_b024",
+                    "type": "text",
+                    "text": "Birth (parturition) occurs after about 280 days, by contraction of the uterine muscles. The placenta is expelled afterwards, and the cord is tied and cut. FSH, LH, testosterone, oestrogen and progesterone co-ordinate the whole reproductive process."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c14_t04",
+                "display_order": 4,
+                "title": "Sexually transmitted diseases",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c14_s_t04_b001",
+                    "type": "heading",
+                    "text": "Transmission and control"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t04_b002",
+                    "type": "text",
+                    "text": "Sexually transmitted diseases spread mainly through sexual contact and secretions, and some also through blood. About 20 are known."
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t04_b003",
+                    "type": "table",
+                    "headers": [
+                      "Disease",
+                      "Pathogen",
+                      "Features",
+                      "Outcome"
+                    ],
+                    "rows": [
+                      [
+                        "Gonorrhoea",
+                        "Neisseria gonorrhoeae (bacterium)",
+                        "Genital discharge, pain; may block the fallopian tubes (infertility)",
+                        "Curable with antibiotics; untreated it can cause blindness and lameness"
+                      ],
+                      [
+                        "Syphilis",
+                        "Treponema pallidum (bacterium)",
+                        "Painless sore after about 3 months (heals by itself); fever and sore throat about 6 months later; spreads in the blood",
+                        "Curable if treated early"
+                      ],
+                      [
+                        "Herpes",
+                        "Herpes simplex (virus)",
+                        "Painful genital blisters; the virus persists in nerves",
+                        "No permanent cure; not fatal"
+                      ],
+                      [
+                        "AIDS",
+                        "HIV (virus)",
+                        "Destroys immunity; symptoms after 2–15 years",
+                        "No cure; potentially fatal"
+                      ]
+                    ],
+                    "caption": "Major STDs"
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t04_b004",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why are bacterial STDs curable while herpes and AIDS are not?",
+                    "answer": "Bacteria are killed by antibiotics. Viruses live and multiply inside the body's own cells, so antibiotics do not affect them, and HIV and herpes viruses persist in host cells.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c14_s_t04_b005",
+                    "type": "bullets",
+                    "items": [
+                      "Responsible sexual behaviour; avoiding high-risk activities.",
+                      "Never sharing needles or razors; using only screened blood.",
+                      "Early testing and complete treatment; informing partners."
+                    ],
+                    "title": "Prevention"
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Asexual reproduction gives rapid, uniform offspring; sexual reproduction gives variation through gamete fusion.",
+                "Vegetative propagation is natural (roots, leaves, suckers, runners, bulbils, underground stems) or artificial (cuttings, layering, grafting, tissue culture).",
+                "Flowers are adapted to their pollinating agent; outbreeding mechanisms promote cross-pollination.",
+                "After fertilisation: ovule → seed, ovary → fruit. Dispersal reduces competition and colonises new habitats.",
+                "Germination needs water, oxygen, a suitable temperature and a viable seed; dormancy delays it.",
+                "Puberty is driven by sex hormones; the menstrual cycle is controlled by FSH, LH, oestrogen and progesterone.",
+                "The zygote implants in the uterus; the placenta exchanges materials without mixing the bloods.",
+                "Gonorrhoea and syphilis (bacterial) are curable; herpes and AIDS (viral) are not."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Explain the reasons behind propagation steps (ringing, wrapping, cutting the stock).",
+                "Relate each flower adaptation to its pollinating agent.",
+                "Link the hormone, the organ and the event in the menstrual cycle."
+              ],
+              "learning_checklist": [
+                "I can evaluate propagation methods.",
+                "I can explain pollination, fertilisation and dispersal adaptations.",
+                "I can describe the hormonal control of the menstrual cycle.",
+                "I can explain the transmission and prevention of STDs."
               ]
             }
           }
