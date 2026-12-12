@@ -9,3 +9,5 @@ Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -
 | 10 | 3 | Structure of matter | done | done |
 | 10 | 4 | Newton's laws of motion | done | done |
 | 10 | 5 | Friction | done | done |
+| 10 | 6 | Structure and functions of the plant and animal cell | done | done |
+| 10 | 7 | Quantification of elements and compounds | done | done |

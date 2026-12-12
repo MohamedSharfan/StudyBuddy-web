@@ -1,0 +1,402 @@
+@intro
+learn: Why the real masses of atoms are too small to use, and what the atomic mass unit is
+learn: How to calculate the relative atomic mass (Ar) of an element
+learn: How to calculate the relative molecular mass (Mr) of molecules and the relative formula mass of ionic compounds
+learn: What the Avogadro constant is (6.022 × 10²³)
+learn: What a mole is, what molar mass is, and how to use n = m ÷ M
+learn: How to convert between mass, number of moles and number of particles
+why: Chemists cannot count atoms one by one, but they need to know how many atoms or molecules react. The mole lets us "count by weighing", just as a shopkeeper counts coins by weighing them. These ideas are used in every later chemistry chapter (chemical equations, reactions, rates and electrochemistry) and calculation questions on them appear in almost every O/L paper.
+after: After this chapter you will be able to calculate relative atomic, molecular and formula masses, and convert confidently between grams, moles and the number of particles.
+
+@before
+::h Ideas you need first
+
+::vocab
+Atom | The smallest particle of an element | A carbon atom, C
+Molecule | Two or more atoms joined together | O₂, H₂O, CO₂
+Ion | A charged particle formed when an atom gains or loses electrons | Na⁺, Cl⁻
+Isotopes | Atoms of the same element with different numbers of neutrons (Chapter 3) | ¹²C and ¹⁴C
+Formula | Symbols showing which atoms, and how many, are in a substance | H₂SO₄: 2 H, 1 S, 4 O
+
+::h Reading a chemical formula
+
+The small number written after a symbol (subscript) tells you how many atoms of **that** element are present. A number outside brackets multiplies everything inside the brackets.
+
+::table Counting atoms in formulae
+Formula | Atoms present | Total atoms
+H₂O | 2 H, 1 O | 3
+CO₂ | 1 C, 2 O | 3
+H₂SO₄ | 2 H, 1 S, 4 O | 7
+Ca(OH)₂ | 1 Ca, 2 O, 2 H | 5
+(NH₄)₂CO₃ | 2 N, 8 H, 1 C, 3 O | 14
+
+::h Powers of ten (standard form)
+
+Very large and very small numbers are written in standard form, A × 10ⁿ, where A is between 1 and 10.
+::bullets
+- 10²³ = 1 followed by 23 zeros (a huge number).
+- 10⁻²³ = 1 divided by 10²³ (a tiny number).
+- 6.022 × 10²³ = 602 200 000 000 000 000 000 000.
+- 1.66 × 10⁻²⁴ g = 0.000 000 000 000 000 000 000 001 66 g.
+
+::table Rules for multiplying and dividing powers of ten
+Rule | Example
+10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ | 10³ × 10⁴ = 10⁷
+10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ | 10⁻²³ ÷ 10⁻²⁴ = 10¹
+Keep A between 1 and 10 | 30.11 × 10²³ = 3.011 × 10²⁴
+
+@topic 1 Relative atomic mass (Ar)
+::h Choosing a suitable unit
+
+We use different units for different masses: a motor car in kilograms, a loaf of bread in grams, a medicine tablet in milligrams. But atoms are so tiny that even the smallest common unit, the **attogram** (1 ag = 10⁻¹⁸ g), is far too big.
+
+::table Real masses of some atoms
+Atom | Real mass of one atom
+Hydrogen (H) | 1.674 × 10⁻²⁴ g
+Carbon (C) | 1.993 × 10⁻²³ g
+Sodium (Na) | 3.819 × 10⁻²³ g
+Chlorine (Cl) | 5.903 × 10⁻²³ g
+Potassium (K) | 6.476 × 10⁻²³ g
+
+Calculating with such small numbers is difficult. So scientists chose one atom as a standard, and compared the masses of all other atoms with it. A mass found this way is called a **relative** mass. It is **not** the real mass of the atom.
+
+::callout did_you_know
+In the past, the mass of a hydrogen atom (the lightest atom) was used as the standard. Today the carbon-12 isotope is used.
+
+::h The atomic mass unit
+
+::def Atomic mass unit
+One-twelfth (1/12) of the mass of an atom of the carbon-12 isotope (¹²C). It is the unit against which the masses of other atoms are compared.
+simple: Imagine cutting one ¹²C atom into 12 equal pieces. The mass of one piece is 1 atomic mass unit.
+
+::img img_g10_c07_atomic_mass_unit_en | The atomic mass unit is one-twelfth of the mass of a carbon-12 atom, about 1.66 × 10⁻²⁴ g.
+
+Since one ¹²C atom has a mass of 1.99 × 10⁻²³ g:
+
+::formula Value of the atomic mass unit
+expr: atomic mass unit = mass of one ¹²C atom ÷ 12 = 1.99 × 10⁻²³ g ÷ 12 ≈ 1.66 × 10⁻²⁴ g
+
+::h Relative atomic mass
+
+::def Relative atomic mass (Ar)
+The number of times the mass of one atom of an element is greater than one-twelfth of the mass of a carbon-12 atom.
+simple: Ar tells you how many "atomic mass units" one atom weighs.
+
+::formula Relative atomic mass
+expr: Ar = mass of one atom of the element ÷ (1/12 × mass of one ¹²C atom)
+rearr: Ar = mass of one atom ÷ atomic mass unit
+
+::callout remember_this
+Relative atomic mass has **no unit**, because it is one mass divided by another mass (the grams cancel).
+
+::example Relative atomic mass of oxygen | foundation
+problem: The mass of an oxygen atom is 2.66 × 10⁻²³ g and the mass of a ¹²C atom is 1.99 × 10⁻²³ g. Find the relative atomic mass of oxygen.
+step: 1/12 × mass of ¹²C atom = 1.99 × 10⁻²³ ÷ 12 = 1.658 × 10⁻²⁴ g || This is the atomic mass unit.
+step: Ar(O) = 2.66 × 10⁻²³ ÷ 1.658 × 10⁻²⁴ || Divide the mass of one O atom by the atomic mass unit.
+step: Ar(O) = 16.04 ≈ 16 || Rounded to the nearest whole number.
+answer: Ar(O) = 16 (no unit)
+
+::example Relative atomic mass of potassium | foundation
+problem: The mass of a potassium atom is 6.476 × 10⁻²³ g. The mass of a ¹²C atom is 1.99 × 10⁻²³ g. Find Ar of potassium.
+step: Ar(K) = 6.476 × 10⁻²³ ÷ (1.99 × 10⁻²³ ÷ 12) || Use the definition.
+step: = 6.476 × 10⁻²³ × 12 ÷ 1.99 × 10⁻²³ || Dividing by (x ÷ 12) is the same as multiplying by 12 ÷ x.
+step: = 77.71 ÷ 1.99 = 39.05 ≈ 39 || The 10⁻²³ cancel out.
+answer: Ar(K) = 39
+
+::example An atom 8 times heavier than ¹²C | intermediate
+problem: An atom of element A has 8 times the mass of a ¹²C atom. Find the relative atomic mass of A.
+step: Mass of A atom = 8 × mass of ¹²C atom || Given.
+step: Ar(A) = (8 × mass of ¹²C atom) ÷ (1/12 × mass of ¹²C atom) || The "mass of ¹²C atom" cancels.
+step: Ar(A) = 8 × 12 = 96 ||
+answer: Ar(A) = 96
+
+::example Using the value of the atomic mass unit | intermediate
+problem: The mass of a sodium atom is 3.819 × 10⁻²³ g. The atomic mass unit is 1.67 × 10⁻²⁴ g. Find Ar of sodium.
+step: Ar(Na) = mass of Na atom ÷ atomic mass unit ||
+step: = 3.819 × 10⁻²³ ÷ 1.67 × 10⁻²⁴ ||
+step: = (3.819 ÷ 1.67) × 10⁻²³⁻⁽⁻²⁴⁾ = 2.287 × 10¹ = 22.87 ≈ 23 || Divide the numbers and subtract the powers.
+answer: Ar(Na) = 23
+
+::h Relative atomic masses of the first 20 elements
+
+You do not have to calculate Ar every time; values are given in tables. Learn these common ones:
+
+::table Relative atomic masses of some elements
+Atomic number | Element | Symbol | Ar
+1 | Hydrogen | H | 1
+2 | Helium | He | 4
+3 | Lithium | Li | 7
+4 | Beryllium | Be | 9
+5 | Boron | B | 11
+6 | Carbon | C | 12
+7 | Nitrogen | N | 14
+8 | Oxygen | O | 16
+9 | Fluorine | F | 19
+10 | Neon | Ne | 20
+11 | Sodium | Na | 23
+12 | Magnesium | Mg | 24
+13 | Aluminium | Al | 27
+14 | Silicon | Si | 28
+15 | Phosphorus | P | 31
+16 | Sulphur | S | 32
+17 | Chlorine | Cl | 35.5
+18 | Argon | Ar | 40
+19 | Potassium | K | 39
+20 | Calcium | Ca | 40
+
+::callout common_mistake
+Do not confuse **atomic number** (number of protons) with **relative atomic mass**. For sodium, the atomic number is 11 but Ar is 23.
+
+::callout did_you_know
+Chlorine's Ar is 35.5 and not a whole number because natural chlorine is a mixture of two isotopes, ³⁵Cl and ³⁷Cl, and Ar is their average.
+
+@topic 2 Relative molecular mass (Mr)
+::h Molecules
+
+Many elements are reactive, so their atoms do not exist alone; they join to form molecules (for example H₂, O₂, N₂, Cl₂). Compounds such as water and carbon dioxide are made of molecules containing atoms of different elements.
+
+::def Relative molecular mass (Mr)
+The number of times the mass of one molecule of an element or compound is greater than one-twelfth of the mass of a carbon-12 atom.
+simple: Mr tells you how many atomic mass units one molecule weighs. Like Ar, it has no unit.
+
+::formula Relative molecular mass (from real masses)
+expr: Mr = mass of one molecule ÷ (1/12 × mass of one ¹²C atom)
+
+::example Mr of carbon dioxide from real masses | foundation
+problem: One CO₂ molecule has a mass of 7.31 × 10⁻²³ g. The mass of a ¹²C atom is 1.99 × 10⁻²³ g. Find Mr of CO₂.
+step: Mr = 7.31 × 10⁻²³ × 12 ÷ 1.99 × 10⁻²³ ||
+step: = 87.72 ÷ 1.99 = 44.08 ≈ 44 ||
+answer: Mr(CO₂) = 44
+
+::example Mr of water from real masses | foundation
+problem: One water molecule has a mass of 2.99 × 10⁻²³ g. The atomic mass unit is 1.66 × 10⁻²⁴ g. Find Mr of water.
+step: Mr = 2.99 × 10⁻²³ ÷ 1.66 × 10⁻²⁴ ||
+step: = 1.801 × 10¹ = 18.0 ≈ 18 ||
+answer: Mr(H₂O) = 18
+
+::h The easy way: add up the relative atomic masses
+
+If you know the formula, the relative molecular mass is simply the **sum of the relative atomic masses of all the atoms in the molecule**.
+
+For water, H₂O: 2 hydrogen atoms + 1 oxygen atom, so Mr = (2 × 1) + 16 = 18. This matches the answer above.
+
+::table Table 7.1 Relative molecular masses of some substances
+Substance | Formula | Calculation | Mr
+Hydrogen | H₂ | 2 × 1 | 2
+Nitrogen | N₂ | 2 × 14 | 28
+Oxygen | O₂ | 2 × 16 | 32
+Carbon dioxide | CO₂ | 12 + (2 × 16) | 44
+Glucose | C₆H₁₂O₆ | (6 × 12) + (12 × 1) + (6 × 16) | 180
+
+::example Exercise 01 | foundation
+problem: Calculate the relative molecular mass of (1) ammonia NH₃, (2) sulphuric acid H₂SO₄, (3) sucrose C₁₂H₂₂O₁₁. (H = 1, C = 12, N = 14, O = 16, S = 32)
+step: (1) NH₃ = 14 + (3 × 1) = 14 + 3 = 17 || 1 N and 3 H.
+step: (2) H₂SO₄ = (2 × 1) + 32 + (4 × 16) = 2 + 32 + 64 = 98 || 2 H, 1 S, 4 O.
+step: (3) C₁₂H₂₂O₁₁ = (12 × 12) + (22 × 1) + (11 × 16) = 144 + 22 + 176 = 342 || 12 C, 22 H, 11 O.
+answer: (1) 17 (2) 98 (3) 342
+
+::callout exam_tip
+Set out your working element by element, as (number of atoms × Ar) + ... This earns method marks even if you make a small arithmetic slip.
+
+::h Relative formula mass (for ionic compounds)
+
+Ionic compounds such as sodium chloride (NaCl) do not exist as separate molecules. They form a giant **lattice** of ions. The formula NaCl only shows the **simplest ratio** of ions (one Na⁺ for every Cl⁻). For such compounds, we calculate the **relative formula mass** (formula mass) instead of the relative molecular mass. The method is exactly the same.
+
+::def Relative formula mass
+The sum of the relative atomic masses of the atoms shown in the formula of an ionic compound.
+
+::example Relative formula mass of sodium chloride | foundation
+problem: Find the relative formula mass of NaCl. (Na = 23, Cl = 35.5)
+step: NaCl = 23 + 35.5 ||
+step: = 58.5 ||
+answer: 58.5
+
+::example Exercise 02 | foundation
+problem: Calculate the relative formula mass of (1) magnesium oxide MgO, (2) calcium carbonate CaCO₃, (3) potassium sulphate K₂SO₄. (O = 16, Mg = 24, C = 12, Ca = 40, S = 32, K = 39)
+step: (1) MgO = 24 + 16 = 40 ||
+step: (2) CaCO₃ = 40 + 12 + (3 × 16) = 40 + 12 + 48 = 100 ||
+step: (3) K₂SO₄ = (2 × 39) + 32 + (4 × 16) = 78 + 32 + 64 = 174 ||
+answer: (1) 40 (2) 100 (3) 174
+
+::example Formulae with brackets | intermediate
+problem: Find Mr of (a) urea CO(NH₂)₂ and (b) ammonium carbonate (NH₄)₂CO₃. (H = 1, C = 12, N = 14, O = 16)
+step: (a) CO(NH₂)₂ contains 1 C, 1 O, 2 N and 4 H || The 2 outside the bracket multiplies N and H₂.
+step: Mr = 12 + 16 + (2 × 14) + (4 × 1) = 12 + 16 + 28 + 4 = 60 ||
+step: (b) (NH₄)₂CO₃ contains 2 N, 8 H, 1 C and 3 O ||
+step: Mr = (2 × 14) + (8 × 1) + 12 + (3 × 16) = 28 + 8 + 12 + 48 = 96 ||
+answer: (a) 60 (b) 96
+mistake: Forgetting to multiply every atom inside the bracket by the number outside it.
+
+@topic 3 Avogadro constant
+::h The same number of particles
+
+Scientists discovered something remarkable. If you take a mass of **any** element equal to its relative atomic mass **in grams**, it always contains the **same number of atoms**.
+
+::table Same number of atoms (6.022 × 10²³)
+Element | Ar | Mass taken | Number of atoms
+Hydrogen | 1 | 1 g | 6.022 × 10²³
+Carbon | 12 | 12 g | 6.022 × 10²³
+Magnesium | 24 | 24 g | 6.022 × 10²³
+Chlorine | 35.5 | 35.5 g | 6.022 × 10²³
+Silver | 108 | 108 g | 6.022 × 10²³
+
+The same is true for molecules: the relative molecular mass of any substance, taken in grams, contains the same number of molecules (2 g of H₂, 71 g of Cl₂, 17 g of NH₃, 44 g of CO₂, 64 g of SO₂, 98 g of H₂SO₄, 180 g of glucose).
+
+::def Avogadro constant (L)
+The number of atoms in the relative atomic mass of an element taken in grams (or the number of molecules in the relative molecular mass taken in grams). Its value is 6.022 × 10²³. It is named after the scientist Amedeo Avogadro.
+simple: 6.022 × 10²³ is the "magic number" of particles in Ar or Mr grams of any substance.
+
+::callout think_about_it
+q: Why does 24 g of magnesium contain the same number of atoms as 12 g of carbon?
+a: One Mg atom is twice as heavy as one C atom (24 compared with 12). So to have the same number of atoms, you need twice the mass of magnesium.
+
+@topic 4 Mole
+::h Counting by weighing
+
+In daily life we use special words for certain amounts: a **dozen** means 12 (a dozen eggs), a **ream** means 500 sheets of paper. Chemists use the **mole** to count particles.
+
+::def Mole (mol)
+The SI unit of the amount of substance. One mole is the amount of a substance that contains as many basic units (atoms, molecules or ions) as there are atoms in exactly 12.00 g of carbon-12.
+simple: 1 mole = 6.022 × 10²³ particles, just as 1 dozen = 12 items.
+
+::bullets
+- 1 mole of any substance contains **6.022 × 10²³** basic units (the Avogadro constant).
+- Ar of an element taken in grams = 1 mol of atoms.
+- Mr of a substance taken in grams = 1 mol of molecules.
+- For an element that exists as molecules (such as O₂), "1 mol of oxygen" normally means 1 mol of O₂ molecules.
+
+::callout did_you_know
+How big is a mole? Suppose there are 1000 million (10⁹) children in the world, and a mole of sweets (lozenges) is shared equally among them. Each child would get 6.022 × 10²³ ÷ 10⁹ = 6.022 × 10¹⁴ sweets, that is about 600 million million sweets each! That is why the mole is used only for tiny particles such as atoms, molecules and ions.
+
+::h Molar mass
+
+::def Molar mass (M)
+The mass of one mole of a substance. Its unit is grams per mole (g mol⁻¹) or kilograms per mole (kg mol⁻¹).
+simple: The molar mass has the same number as Ar or Mr, but with the unit g mol⁻¹.
+
+::table Relative mass and molar mass
+Substance | Relative mass (no unit) | Molar mass
+Sodium, Na | Ar = 23 | 23 g mol⁻¹
+Carbon dioxide, CO₂ | Mr = 44 | 44 g mol⁻¹
+Sodium chloride, NaCl | formula mass = 58.5 | 58.5 g mol⁻¹
+Calcium carbonate, CaCO₃ | formula mass = 100 | 100 g mol⁻¹
+Glucose, C₆H₁₂O₆ | Mr = 180 | 180 g mol⁻¹
+
+::img img_g10_c07_one_mole_examples_en | One mole of different substances: different masses, but the same number of particles (6.022 × 10²³).
+
+::h The key formula
+
+::formula Amount of substance (number of moles)
+expr: n = m ÷ M
+sym: n | amount of substance | mol
+sym: m | mass of the substance | g
+sym: M | molar mass | g mol⁻¹
+rearr: m = n × M
+rearr: M = m ÷ n
+
+::formula Number of particles
+expr: N = n × L
+sym: N | number of particles (atoms, molecules or ions) | no unit
+sym: n | amount of substance | mol
+sym: L | Avogadro constant | 6.022 × 10²³ mol⁻¹
+rearr: n = N ÷ L
+
+::img img_g10_c07_mole_map_en | The mole map: divide mass by M to get moles; multiply moles by L to get the number of particles (and the reverse).
+
+::h Worked examples: moles and particles
+
+::example Atoms in 4 mol of carbon | foundation
+problem: Find the number of atoms in 4 mol of carbon.
+step: 1 mol of carbon contains 6.022 × 10²³ atoms ||
+step: 4 mol contains 4 × 6.022 × 10²³ = 24.088 × 10²³ ||
+step: = 2.409 × 10²⁴ atoms || Write in standard form.
+answer: 2.409 × 10²⁴ atoms
+
+::example Molecules and atoms in 5 mol of CO₂ | intermediate
+problem: Find (i) the number of molecules, (ii) the total number of atoms, (iii) the number of oxygen atoms in 5 mol of carbon dioxide.
+step: (i) molecules = 5 × 6.022 × 10²³ = 30.11 × 10²³ = 3.011 × 10²⁴ ||
+step: (ii) each CO₂ molecule has 3 atoms, so atoms = 3 × 3.011 × 10²⁴ = 9.033 × 10²⁴ || 1 C + 2 O.
+step: (iii) each CO₂ molecule has 2 O atoms, so O atoms = 2 × 3.011 × 10²⁴ = 6.022 × 10²⁴ ||
+answer: (i) 3.011 × 10²⁴ (ii) 9.033 × 10²⁴ (iii) 6.022 × 10²⁴
+
+::example Molecules in 0.1 mol of CO₂ | foundation
+problem: Find the number of molecules in 0.1 mol of carbon dioxide.
+step: N = n × L = 0.1 × 6.022 × 10²³ ||
+step: = 6.022 × 10²² molecules || Multiplying by 0.1 lowers the power of ten by 1.
+answer: 6.022 × 10²² molecules
+
+::h Worked examples: mass and moles
+
+::example Moles in 10 g of carbon | foundation
+problem: The molar mass of carbon is 12 g mol⁻¹. Find the amount of carbon in 10 g of carbon.
+step: Method 1 (proportion): 12 g of carbon = 1 mol, so 10 g = (1 mol ÷ 12 g) × 10 g ||
+step: = 0.83 mol ||
+step: Method 2 (formula): n = m ÷ M = 10 g ÷ 12 g mol⁻¹ = 0.83 mol || Both methods give the same answer.
+answer: 0.83 mol
+
+::example Moles in 20 g of water | foundation
+problem: The molar mass of water is 18 g mol⁻¹. Find the amount of water in 20 g of water.
+step: n = m ÷ M = 20 ÷ 18 ||
+step: = 1.11 mol ||
+answer: 1.11 mol
+
+::example Moles in 22 g of CO₂ and 24 g of carbon | foundation
+problem: (a) Find the amount of CO₂ in 22 g (M = 44 g mol⁻¹). (b) Find the amount of carbon in 24 g (M = 12 g mol⁻¹).
+step: (a) n = 22 g ÷ 44 g mol⁻¹ = 0.5 mol ||
+step: (b) n = 24 g ÷ 12 g mol⁻¹ = 2 mol ||
+answer: (a) 0.5 mol (b) 2 mol
+
+::example Molecules in 10 g of oxygen | intermediate
+problem: Mr of oxygen (O₂) is 32. Find the number of O₂ molecules in 10 g of oxygen.
+step: First find moles: n = 10 ÷ 32 = 0.3125 mol || Step 1: mass → moles.
+step: Then molecules: N = 0.3125 × 6.022 × 10²³ || Step 2: moles → particles.
+step: = 1.88 × 10²³ molecules ||
+answer: 1.88 × 10²³ O₂ molecules
+
+::example Finding mass from moles | intermediate
+problem: What is the mass of 2 mol of urea, CO(NH₂)₂? (Mr = 60)
+step: M = 60 g mol⁻¹ ||
+step: m = n × M = 2 × 60 = 120 g || Rearranged formula.
+answer: 120 g
+
+::example End-of-chapter Exercise 03 | exam
+problem: (i) Moles in 12 g of Mg (Ar 24). (ii) Moles in 10 g of CaCO₃ (M 100 g mol⁻¹). (iii) Molecules in 5 mol of CO₂. (iv) Water molecules in 4 mol of H₂O. (v) Mass of 2 mol of urea.
+step: (i) n = 12 ÷ 24 = 0.5 mol ||
+step: (ii) n = 10 ÷ 100 = 0.1 mol ||
+step: (iii) 5 × 6.022 × 10²³ = 3.011 × 10²⁴ molecules ||
+step: (iv) 4 × 6.022 × 10²³ = 2.409 × 10²⁴ molecules ||
+step: (v) 2 × 60 = 120 g ||
+answer: (i) 0.5 mol (ii) 0.1 mol (iii) 3.011 × 10²⁴ (iv) 2.409 × 10²⁴ (v) 120 g
+
+::example Moles of oxygen atoms in one mole of a compound | intermediate
+problem: How many moles of oxygen atoms are in 1 mol of each: (i) Al₂O₃ (ii) CO₂ (iii) Cl₂O₇ (iv) CH₃COOH (v) Ba₃(PO₄)₂?
+step: Count O atoms in one formula unit; that number of moles of O is in 1 mol of compound ||
+step: (i) 3 (ii) 2 (iii) 7 (iv) 2 (one in C=O and one in –OH) (v) 2 × 4 = 8 ||
+answer: (i) 3 mol (ii) 2 mol (iii) 7 mol (iv) 2 mol (v) 8 mol
+
+::callout common_mistake
+Writing "Mr of water = 18 g mol⁻¹". Mr has **no unit**: Mr = 18. The **molar mass** is 18 g mol⁻¹.
+
+::callout quick_check
+q: Which contains more atoms: 4 g of helium (Ar 4) or 12 g of magnesium (Ar 24)?
+a: Helium: 4 ÷ 4 = 1 mol of atoms. Magnesium: 12 ÷ 24 = 0.5 mol of atoms. So 4 g of helium contains twice as many atoms.
+
+@summary
+sum: Atoms are extremely small, so their masses are expressed relative to a standard instead of in grams.
+sum: The atomic mass unit is 1/12 of the mass of a carbon-12 atom (≈ 1.66 × 10⁻²⁴ g).
+sum: Relative atomic mass (Ar) = mass of one atom ÷ (1/12 mass of a ¹²C atom); it has no unit.
+sum: Relative molecular mass (Mr) is the sum of the Ar values of all atoms in a molecule; for ionic compounds the same sum is called the relative formula mass.
+sum: The Avogadro constant, L = 6.022 × 10²³, is the number of particles in Ar or Mr grams of a substance.
+sum: The mole is the SI unit of amount of substance: the amount containing as many particles as there are atoms in exactly 12 g of carbon-12.
+sum: Molar mass is the mass of one mole (unit g mol⁻¹); n = m ÷ M and N = n × L.
+formula: Ar = mass of one atom ÷ (1/12 × mass of one ¹²C atom)
+formula: n = m ÷ M
+formula: N = n × L (L = 6.022 × 10²³)
+exam: Ar, Mr and formula mass have no unit; molar mass has the unit g mol⁻¹.
+exam: Show the working for Mr as (number of atoms × Ar) for each element.
+exam: For particle questions, first convert mass to moles, then moles to particles.
+exam: Count atoms carefully in formulae with brackets.
+check: I can define the atomic mass unit, Ar and Mr.
+check: I can calculate Mr and relative formula mass from a formula.
+check: I can state the value and meaning of the Avogadro constant.
+check: I can convert between mass, moles and number of particles.

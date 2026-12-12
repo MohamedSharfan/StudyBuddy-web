@@ -20,7 +20,7 @@
   "grades": [
     {
       "grade": 10,
-      "chapter_count": 5,
+      "chapter_count": 7,
       "chapters": [
         {
           "chapter_id": "sci_g10_c01",
@@ -5244,6 +5244,1281 @@
                 "I can interpret the friction–applied force graph.",
                 "I can describe the fair tests for roughness, area and normal reaction and state their conclusions.",
                 "I can explain methods of reducing friction and uses of friction."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c06",
+          "chapter_number": 6,
+          "display_order": 6,
+          "chapter_name": "Structure and functions of the plant and animal cell",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c06_t01",
+              "topic_number": "6.1",
+              "display_order": 1,
+              "title": "Basic unit of life"
+            },
+            {
+              "topic_id": "sci_g10_c06_t02",
+              "topic_number": "6.2",
+              "display_order": 2,
+              "title": "Concept of the cell"
+            },
+            {
+              "topic_id": "sci_g10_c06_t03",
+              "topic_number": "6.3",
+              "display_order": 3,
+              "title": "Structure of cells"
+            },
+            {
+              "topic_id": "sci_g10_c06_t04",
+              "topic_number": "6.4",
+              "display_order": 4,
+              "title": "Cell organelles and structures present in a cell"
+            },
+            {
+              "topic_id": "sci_g10_c06_t05",
+              "topic_number": "6.5",
+              "display_order": 5,
+              "title": "Cell growth and cell division"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The history of cell discovery and the three postulates of the cell theory",
+                "The cell as the structural and functional unit of life, with examples of specialised cells",
+                "Preparation of temporary mounts of cheek cells and onion epidermis, and interpretation of what is seen",
+                "Ultrastructure of typical plant and animal cells, with the structure and function of each organelle",
+                "Cell growth, chromosomes, homologous pairs, diploid and haploid numbers",
+                "Mitosis and meiosis: process outline, significance and comparison"
+              ],
+              "why_it_matters": "Cell biology underlies every later biology topic: tissues, photosynthesis, respiration, excretion, reproduction and inheritance. Examination questions ask you to label diagrams, relate organelle structure to function, explain observations made under the microscope, and reason about chromosome numbers.",
+              "after_this_chapter": "You should be able to identify any organelle from its description or diagram, explain why particular cells contain more of certain organelles, and calculate chromosome numbers after mitosis, meiosis and fertilisation."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c06_s_t00_b001",
+                "type": "heading",
+                "text": "Recall"
+              },
+              {
+                "block_id": "sci_g10_c06_s_t00_b002",
+                "type": "bullets",
+                "items": [
+                  "Light microscope: low power first, then high power with the fine adjustment knob.",
+                  "Living organisms show nutrition, respiration, growth, reproduction, excretion, irritability and movement (Chapter 8 develops these).",
+                  "Biomolecules (Chapter 1): proteins, lipids, carbohydrates and nucleic acids (DNA carries genetic information)."
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c06_t01",
+                "display_order": 1,
+                "title": "Basic unit of life",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b001",
+                    "type": "heading",
+                    "text": "Discovery"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b002",
+                    "type": "text",
+                    "text": "In 1665 Robert Hooke examined a thin section of cork with a microscope he built and saw honeycomb-like compartments, which he called cells. These were the walls of dead cells. Later improvements in microscopes allowed living cells and their contents to be studied."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_hooke_cork_en",
+                    "caption": "Hooke's microscope and the cork cells he described."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b004",
+                    "type": "heading",
+                    "text": "Cell theory"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b005",
+                    "type": "text",
+                    "text": "Based on microscopic study of many living tissues, Schleiden (plants), Schwann (animals) and Rudolf Virchow proposed the cell theory:"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b006",
+                    "type": "bullets",
+                    "items": [
+                      "The cell is the structural and functional unit of life.",
+                      "All organisms are composed of one or more cells.",
+                      "New cells arise only from pre-existing cells."
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t01_b007",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Why was Virchow's contribution (\"new cells from pre-existing cells\") important in rejecting the old idea that living things could arise from non-living matter?",
+                    "answer": "It established that cells, and therefore life, are continuous: every cell is produced by division of an earlier cell. Life does not arise spontaneously from non-living material.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c06_t02",
+                "display_order": 2,
+                "title": "Concept of the cell",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c06_s_t02_b001",
+                    "type": "heading",
+                    "text": "Structural and functional unit"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t02_b002",
+                    "type": "text",
+                    "text": "The cell is the smallest unit of organisation of a living body: unicellular organisms (Amoeba, Paramecium, yeast) carry out all life processes in one cell, while multicellular organisms consist of many cells, each specialised for a function."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t02_b003",
+                    "type": "table",
+                    "headers": [
+                      "Cell",
+                      "Function",
+                      "Adaptation"
+                    ],
+                    "rows": [
+                      [
+                        "Red blood cell",
+                        "Transports oxygen",
+                        "Contains haemoglobin; no nucleus in mammals, leaving more space for haemoglobin"
+                      ],
+                      [
+                        "Neuron",
+                        "Transmits impulses",
+                        "Long extensions (axon, dendrites)"
+                      ],
+                      [
+                        "Muscle cell",
+                        "Contraction",
+                        "Many mitochondria to supply energy"
+                      ],
+                      [
+                        "Root hair cell",
+                        "Absorbs water and minerals",
+                        "Long extension increases surface area"
+                      ]
+                    ],
+                    "caption": "Specialised cells"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t02_b004",
+                    "type": "text",
+                    "text": "Cells vary in shape, size and function; most are microscopic and must be studied with a microscope."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c06_t03",
+                "display_order": 3,
+                "title": "Structure of cells",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b001",
+                    "type": "heading",
+                    "text": "Temporary mounts"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b002",
+                    "type": "experiment",
+                    "title": "Activity 01: Cheek cells",
+                    "aim": "To observe animal cells.",
+                    "materials": [
+                      "Clean yoghurt spoon, slide, cover slip, water, microscope (methylene blue optional)"
+                    ],
+                    "safety": [
+                      "Use only your own spoon; dispose of biological material properly."
+                    ],
+                    "steps": [
+                      "Rinse the mouth; scrape the inside of the cheek gently.",
+                      "Spread the scraping in a drop of water on a slide (stain if available).",
+                      "Lower a cover slip at an angle to avoid air bubbles; observe under low then high power."
+                    ],
+                    "observations": "Flat, irregular cells with a thin boundary and a central stained nucleus.",
+                    "conclusion": "Animal cells have a plasma membrane, cytoplasm and nucleus but no cell wall.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b003",
+                    "type": "experiment",
+                    "title": "Activity 02: Onion peel cells",
+                    "aim": "To observe plant cells.",
+                    "materials": [
+                      "Onion, watch glass of water, slide, cover slip, paint brush, microscope (iodine optional)"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Peel the thin epidermis from a fleshy scale leaf and keep it in water in a watch glass.",
+                      "Transfer a flat piece to a drop of water on a slide using a paint brush; add a cover slip without bubbles."
+                    ],
+                    "observations": "Regular, rectangular cells fitting closely together with a distinct wall; nucleus usually at the side.",
+                    "conclusion": "Plant cells have a cell wall and a large vacuole that pushes the cytoplasm and nucleus to the periphery.",
+                    "explanation": "Onion epidermis is only one cell thick and transparent, so light passes through it. It lacks chloroplasts because it is not exposed to light.",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b004",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_cheek_onion_cells_en",
+                    "caption": "Cheek cells and onion peel cells under the light microscope."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b005",
+                    "type": "heading",
+                    "text": "Light microscope versus electron microscope"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b006",
+                    "type": "text",
+                    "text": "Under the light microscope only larger structures (cell wall, membrane outline, nucleus, vacuole, chloroplasts) are visible. The fine structure of organelles was revealed by the electron microscope. A **typical cell** is a model combining all organelles; no real cell has all of them. **Organelles** are subcellular structures with specific functions; their types and numbers depend on the cell's function."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b007",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_plant_cell_en",
+                    "caption": "Typical plant cell (electron microscope based)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b008",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_animal_cell_en",
+                    "caption": "Typical animal cell (electron microscope based)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b009",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Animal cell",
+                      "Plant cell"
+                    ],
+                    "rows": [
+                      [
+                        "Cell wall",
+                        "Absent",
+                        "Present (cellulose)"
+                      ],
+                      [
+                        "Cytoplasm",
+                        "Occupies most of the cell",
+                        "Pushed to the periphery"
+                      ],
+                      [
+                        "Vacuole",
+                        "No large vacuole (sometimes small ones)",
+                        "Large central vacuole (or a few vacuoles)"
+                      ],
+                      [
+                        "Chloroplasts",
+                        "Absent",
+                        "Present in photosynthetic cells"
+                      ],
+                      [
+                        "Centrioles",
+                        "Present",
+                        "Absent in flowering plants"
+                      ],
+                      [
+                        "Shape",
+                        "Variable",
+                        "Fixed, regular"
+                      ]
+                    ],
+                    "caption": "Table 6.1 Animal and plant cells"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t03_b010",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Writing \"plant cells have no cell membrane\". The plasma membrane is present in all cells; in plants it lies just inside the cell wall."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c06_t04",
+                "display_order": 4,
+                "title": "Cell organelles and structures present in a cell",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b001",
+                    "type": "heading",
+                    "text": "Division of labour"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b002",
+                    "type": "text",
+                    "text": "Each organelle performs a specific function, so the cell shows division of labour."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b003",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_organelles_en",
+                    "caption": "Structure and function of the main organelles."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b004",
+                    "type": "table",
+                    "headers": [
+                      "Organelle",
+                      "Structure",
+                      "Function"
+                    ],
+                    "rows": [
+                      [
+                        "Cell wall",
+                        "Non-living; mainly cellulose; outermost in plant cells",
+                        "Maintains shape, support, protection"
+                      ],
+                      [
+                        "Plasma membrane",
+                        "Phospholipids and proteins; living, semi-permeable/selectively permeable",
+                        "Encloses the cell; controls entry and exit of water, ions and molecules"
+                      ],
+                      [
+                        "Cytoplasm",
+                        "Gelatinous fluid with organic and inorganic substances",
+                        "Gives shape, bears organelles, site of metabolic reactions"
+                      ],
+                      [
+                        "Nucleus",
+                        "Nuclear envelope, 1–2 nucleoli, chromatin (→ chromosomes during division)",
+                        "Controls life activities; stores and transmits genetic information"
+                      ],
+                      [
+                        "Mitochondrion",
+                        "Oval/rod shaped, membrane-bound",
+                        "Aerobic respiration releases energy (\"power house\")"
+                      ],
+                      [
+                        "Golgi complex",
+                        "Stacked membrane sacs with secretory vesicles",
+                        "Production, packaging and secretion of substances"
+                      ],
+                      [
+                        "Ribosome",
+                        "No membrane; large and small subunits; free or on ER",
+                        "Site of protein synthesis"
+                      ],
+                      [
+                        "Rough ER",
+                        "Membrane network with ribosomes",
+                        "Transport of proteins within the cell"
+                      ],
+                      [
+                        "Smooth ER",
+                        "Tubular network without ribosomes",
+                        "Synthesis and transport of lipids and steroids"
+                      ],
+                      [
+                        "Vacuole",
+                        "Tonoplast enclosing cell sap (water, sugars, ions, pigments)",
+                        "Water balance, support (turgor), colour"
+                      ],
+                      [
+                        "Chloroplast",
+                        "Contains chlorophyll",
+                        "Photosynthesis"
+                      ]
+                    ],
+                    "caption": "Structure–function summary"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b005",
+                    "type": "heading",
+                    "text": "Membrane-bound and non-membrane organelles"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b006",
+                    "type": "text",
+                    "text": "Organelles such as the nucleus, mitochondrion, ER and Golgi complex are enclosed by membranes; ribosomes are not. Contractile vacuoles in unicellular freshwater organisms pump out excess water."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b007",
+                    "type": "heading",
+                    "text": "Chromosome numbers are species-specific"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b008",
+                    "type": "table",
+                    "headers": [
+                      "Organism",
+                      "Chromosome number (2n)"
+                    ],
+                    "rows": [
+                      [
+                        "Human",
+                        "46"
+                      ],
+                      [
+                        "Frog",
+                        "26"
+                      ],
+                      [
+                        "Paddy",
+                        "24"
+                      ]
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b009",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Pancreatic cells secrete large amounts of digestive enzymes (proteins). Which organelles would you expect to be abundant in them, and why?",
+                    "answer": "Ribosomes and rough ER (to make and transport the proteins) and a well-developed Golgi complex (to package and secrete them), plus many mitochondria to supply energy.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b010",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Liver cells that make and process lipids and steroids, and sperm tails that move constantly: which organelle is especially abundant in each?",
+                    "answer": "Liver (lipid/steroid synthesis): smooth ER. Sperm (movement): mitochondria, to provide energy.",
+                    "reveal": true
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b011",
+                    "type": "experiment",
+                    "title": "Activity 03: Permanent slides and electron micrographs",
+                    "aim": "To identify cells and organelles.",
+                    "materials": [
+                      "Permanent slides, electron micrographs of organelles, microscope"
+                    ],
+                    "safety": [],
+                    "steps": [
+                      "Observe permanent slides with the teacher's help and identify cell structures.",
+                      "Study electron micrographs to identify organelles and their features."
+                    ],
+                    "observations": "Light microscope: cell wall, nucleus, vacuole; electron micrographs: mitochondria, ER, Golgi complex, ribosomes.",
+                    "conclusion": "Resolution of the electron microscope is needed to see most organelles.",
+                    "explanation": "",
+                    "exam_tip": ""
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t04_b012",
+                    "type": "callout",
+                    "callout_type": "exam_tip",
+                    "text": "In \"relate structure to function\" questions, connect a feature to its role: e.g. \"rough ER has ribosomes attached, so proteins made there are transported through the ER network\"."
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c06_t05",
+                "display_order": 5,
+                "title": "Cell growth and cell division",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b001",
+                    "type": "heading",
+                    "text": "Growth and division"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b002",
+                    "type": "text",
+                    "text": "Cell growth is the irreversible increase in size or dry mass of a cell. Beyond a maximum size a cell stops growing and divides. Cell division forms new cells by division of cellular material: in eukaryotic cells the nucleus divides first (karyokinesis), followed by the cytoplasm (cytokinesis)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b003",
+                    "type": "heading",
+                    "text": "Chromosomes"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b004",
+                    "type": "text",
+                    "text": "In a non-dividing nucleus, genetic material exists as thin chromatin threads. Before division it condenses into visible chromosomes, each made of two sister chromatids joined at a centromere."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_chromosomes_en",
+                    "caption": "Chromatin, a chromosome with sister chromatids, and homologous pairs."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b006",
+                    "type": "text",
+                    "text": "Somatic (body) cells of a species have a constant chromosome number. Human somatic cells have 46 chromosomes in 23 homologous pairs; one chromosome of each pair is inherited from the father and the other from the mother."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b007",
+                    "type": "definition",
+                    "term": "Homologous chromosomes",
+                    "definition": "A pair of chromosomes carrying the same kind of hereditary information, one of maternal and one of paternal origin."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b008",
+                    "type": "definition",
+                    "term": "Diploid (2n) and haploid (n)",
+                    "definition": "Diploid cells contain both members of each homologous pair (2n); haploid cells contain one chromosome from each pair (n)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b009",
+                    "type": "heading",
+                    "text": "Mitosis"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b010",
+                    "type": "text",
+                    "text": "Mitosis produces two daughter cells with the same chromosome number as, and genetically identical to, the mother cell (2n → 2n, or n → n in haploid cells)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b011",
+                    "type": "bullets",
+                    "items": [
+                      "Growth of multicellular organisms.",
+                      "Asexual reproduction (vegetative propagation, binary fission).",
+                      "Wound healing and replacement of worn-out cells."
+                    ],
+                    "title": "Significance of mitosis"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b012",
+                    "type": "heading",
+                    "text": "Meiosis"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b013",
+                    "type": "text",
+                    "text": "Meiosis halves the chromosome number (2n → n). In higher organisms it occurs during gamete formation. It involves two divisions: the first is the reduction division; the second resembles mitosis, giving four haploid cells. Fertilisation (n + n) restores 2n in the zygote. Structural changes in chromosomes during meiosis produce new combinations of characters (variation), which is important in evolution."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b014",
+                    "type": "image",
+                    "image_ref": "img_g10_c06_mitosis_meiosis_en",
+                    "caption": "Mitosis (2n → 2n, two identical cells) and meiosis (2n → n, four different cells)."
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b015",
+                    "type": "bullets",
+                    "items": [
+                      "Maintains a constant chromosome number from generation to generation.",
+                      "Produces variation, aiding evolution."
+                    ],
+                    "title": "Significance of meiosis"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b016",
+                    "type": "table",
+                    "headers": [
+                      "Feature",
+                      "Meiosis",
+                      "Mitosis"
+                    ],
+                    "rows": [
+                      [
+                        "Number of divisions",
+                        "Two",
+                        "One"
+                      ],
+                      [
+                        "Cells in which it occurs",
+                        "Only diploid cells",
+                        "Diploid and haploid cells"
+                      ],
+                      [
+                        "Variation",
+                        "Occurs (chromosomes change)",
+                        "No variation (changes rare)"
+                      ],
+                      [
+                        "Daughter cells",
+                        "Four",
+                        "Two"
+                      ],
+                      [
+                        "Chromosome number of daughter cells",
+                        "Half that of the mother cell",
+                        "Same as the mother cell"
+                      ],
+                      [
+                        "Similarity to mother cell",
+                        "Different",
+                        "Similar (identical)"
+                      ],
+                      [
+                        "Role",
+                        "Gamete formation",
+                        "Growth, repair, asexual reproduction"
+                      ]
+                    ],
+                    "caption": "Table 6.2 Meiosis and mitosis compared"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b017",
+                    "type": "worked_example",
+                    "title": "Chromosome arithmetic",
+                    "level": "exam",
+                    "problem": "A plant has 2n = 24. Find the chromosome number in (a) a leaf cell, (b) a root-tip cell after mitosis, (c) a pollen grain's male gamete, (d) the egg cell, (e) the zygote, (f) the number of chromatids in one leaf cell just before division.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) Leaf cell is somatic: 24",
+                        "explanation": "Somatic cells are diploid."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) Mitosis keeps the number: 24",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) and (d) Gametes are formed by meiosis: 24 ÷ 2 = 12 each",
+                        "explanation": "Haploid."
+                      },
+                      {
+                        "step": 4,
+                        "working": "(e) Zygote = 12 + 12 = 24",
+                        "explanation": "Fertilisation restores 2n."
+                      },
+                      {
+                        "step": 5,
+                        "working": "(f) Each of 24 chromosomes has 2 sister chromatids: 48 chromatids",
+                        "explanation": "The DNA has been copied but the chromosome number is still 24."
+                      }
+                    ],
+                    "final_answer": "(a) 24 (b) 24 (c) 12 (d) 12 (e) 24 (f) 48 chromatids"
+                  },
+                  {
+                    "block_id": "sci_g10_c06_s_t05_b018",
+                    "type": "callout",
+                    "callout_type": "quick_check",
+                    "question": "Why is mitosis, and not meiosis, used for healing a cut on the skin?",
+                    "answer": "Repair needs new cells identical to the existing skin cells with the full (2n) chromosome number. Mitosis produces genetically identical diploid cells; meiosis would produce haploid, varied cells.",
+                    "reveal": true
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "Hooke discovered cells in cork (1665). The cell theory (Schleiden, Schwann, Virchow): cell = structural and functional unit; all organisms are made of cells; cells arise from pre-existing cells.",
+                "Unicellular and multicellular organisms exist; specialised cells (RBCs, neurons) perform particular functions.",
+                "Temporary mounts of cheek cells and onion epidermis show animal cells without walls and plant cells with walls and large vacuoles.",
+                "Plant cells have a cellulose wall, chloroplasts and a large central vacuole; animal cells have centrioles and no wall.",
+                "Organelles show division of labour: nucleus (control), mitochondrion (energy), Golgi complex (packaging/secretion), ribosomes (protein synthesis), rough ER (protein transport), smooth ER (lipid/steroid synthesis), vacuole (water balance, support, colour).",
+                "Cell growth is an irreversible increase in size or dry mass; cells divide after reaching a maximum size.",
+                "Human somatic cells: 46 chromosomes (23 homologous pairs). Mitosis: 2n → 2n, two identical cells. Meiosis: 2n → n, four varied cells for gamete formation."
+              ],
+              "key_formulae": [],
+              "essential_exam_points": [
+                "Practise labelling both typical cell diagrams and the light microscope views.",
+                "Link organelle abundance to cell function in application questions.",
+                "Use 2n/n notation and check chromosome numbers through meiosis and fertilisation."
+              ],
+              "learning_checklist": [
+                "I can explain the cell theory and its significance.",
+                "I can relate each organelle's structure to its function.",
+                "I can compare plant and animal cells and mitosis and meiosis in table form.",
+                "I can solve chromosome number problems."
+              ]
+            }
+          }
+        },
+        {
+          "chapter_id": "sci_g10_c07",
+          "chapter_number": 7,
+          "display_order": 7,
+          "chapter_name": "Quantification of elements and compounds",
+          "topics": [
+            {
+              "topic_id": "sci_g10_c07_t01",
+              "topic_number": "7.1",
+              "display_order": 1,
+              "title": "Relative atomic mass (Ar)"
+            },
+            {
+              "topic_id": "sci_g10_c07_t02",
+              "topic_number": "7.2",
+              "display_order": 2,
+              "title": "Relative molecular mass (Mr)"
+            },
+            {
+              "topic_id": "sci_g10_c07_t03",
+              "topic_number": "7.3",
+              "display_order": 3,
+              "title": "Avogadro constant"
+            },
+            {
+              "topic_id": "sci_g10_c07_t04",
+              "topic_number": "7.4",
+              "display_order": 4,
+              "title": "Mole"
+            }
+          ],
+          "grade": 10,
+          "pathway": "standard",
+          "medium": "en",
+          "content": {
+            "introduction": {
+              "what_you_will_learn": [
+                "The atomic mass unit based on carbon-12 and the definition of relative atomic mass",
+                "Relative molecular mass and relative formula mass, calculated from real masses and from formulae",
+                "The Avogadro constant and its experimental meaning",
+                "The mole, molar mass and the relationships n = m/M and N = nL"
+              ],
+              "why_it_matters": "Quantitative chemistry depends on the mole: balanced equations give mole ratios, and the mole converts those ratios into measurable masses. Examination questions include definitions, Mr calculations with brackets, and multi-step conversions between mass, amount and particle numbers.",
+              "after_this_chapter": "You should be able to move fluently between mass, amount (mol) and number of particles for atoms, molecules and ions, and to explain why relative masses are unitless while molar masses are not."
+            },
+            "before_you_begin": [
+              {
+                "block_id": "sci_g10_c07_s_t00_b001",
+                "type": "heading",
+                "text": "Recall"
+              },
+              {
+                "block_id": "sci_g10_c07_s_t00_b002",
+                "type": "bullets",
+                "items": [
+                  "Isotopes differ in neutron number; ¹²C has 6 protons and 6 neutrons.",
+                  "Standard form: 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ and 10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ.",
+                  "Covalent substances exist as molecules; ionic substances form lattices (Chapter 10 develops this)."
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "topic_id": "sci_g10_c07_t01",
+                "display_order": 1,
+                "title": "Relative atomic mass (Ar)",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b001",
+                    "type": "heading",
+                    "text": "Why relative masses?"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b002",
+                    "type": "text",
+                    "text": "Real atomic masses are minute (H: 1.674 × 10⁻²⁴ g; C: 1.993 × 10⁻²³ g; Na: 3.819 × 10⁻²³ g; Cl: 5.903 × 10⁻²³ g; K: 6.476 × 10⁻²³ g), smaller even than an attogram (10⁻¹⁸ g). Masses are therefore expressed relative to a chosen standard. Historically hydrogen was used; today the standard is carbon-12."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b003",
+                    "type": "definition",
+                    "term": "Atomic mass unit",
+                    "definition": "One-twelfth of the mass of a ¹²C atom: 1.99 × 10⁻²³ g ÷ 12 ≈ 1.66 × 10⁻²⁴ g."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b004",
+                    "type": "definition",
+                    "term": "Relative atomic mass (Ar)",
+                    "definition": "The number of times the mass of an atom of an element is greater than 1/12 of the mass of a ¹²C atom."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b005",
+                    "type": "formula",
+                    "name": "Relative atomic mass",
+                    "expression": "Ar = mass of one atom ÷ (1/12 × mass of one ¹²C atom)",
+                    "symbols": []
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c07_atomic_mass_unit_en",
+                    "caption": "The atomic mass unit and the definition of Ar."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b007",
+                    "type": "worked_example",
+                    "title": "Textbook worked examples",
+                    "level": "intermediate",
+                    "problem": "(a) O atom 2.66 × 10⁻²³ g; (b) K atom 6.476 × 10⁻²³ g (¹²C = 1.99 × 10⁻²³ g); (c) atom A is 8 times as heavy as ¹²C; (d) Na atom 3.819 × 10⁻²³ g with amu = 1.67 × 10⁻²⁴ g. Find Ar in each case.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(a) 2.66 × 12 ÷ 1.99 = 16.0 → 16",
+                        "explanation": "Powers of ten cancel."
+                      },
+                      {
+                        "step": 2,
+                        "working": "(b) 6.476 × 12 ÷ 1.99 = 39.05 → 39",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(c) 8 × 12 = 96",
+                        "explanation": "The ¹²C mass cancels."
+                      },
+                      {
+                        "step": 4,
+                        "working": "(d) 3.819 × 10⁻²³ ÷ 1.67 × 10⁻²⁴ = 22.9 → 23",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "O 16; K 39; A 96; Na 23 (all unitless)"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b008",
+                    "type": "table",
+                    "headers": [
+                      "Element",
+                      "Ar",
+                      "Element",
+                      "Ar"
+                    ],
+                    "rows": [
+                      [
+                        "H",
+                        "1",
+                        "Na",
+                        "23"
+                      ],
+                      [
+                        "He",
+                        "4",
+                        "Mg",
+                        "24"
+                      ],
+                      [
+                        "Li",
+                        "7",
+                        "Al",
+                        "27"
+                      ],
+                      [
+                        "Be",
+                        "9",
+                        "Si",
+                        "28"
+                      ],
+                      [
+                        "B",
+                        "11",
+                        "P",
+                        "31"
+                      ],
+                      [
+                        "C",
+                        "12",
+                        "S",
+                        "32"
+                      ],
+                      [
+                        "N",
+                        "14",
+                        "Cl",
+                        "35.5"
+                      ],
+                      [
+                        "O",
+                        "16",
+                        "Ar",
+                        "40"
+                      ],
+                      [
+                        "F",
+                        "19",
+                        "K",
+                        "39"
+                      ],
+                      [
+                        "Ne",
+                        "20",
+                        "Ca",
+                        "40"
+                      ]
+                    ],
+                    "caption": "Ar of elements 1–20"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t01_b009",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Argon (atomic number 18) has Ar = 40 while potassium (atomic number 19) has Ar = 39. How can an element with more protons have a smaller relative atomic mass?",
+                    "answer": "Ar depends on protons plus neutrons (averaged over isotopes). Most argon atoms have 22 neutrons, while most potassium atoms have 20, so argon atoms are heavier on average despite having one proton fewer.",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c07_t02",
+                "display_order": 2,
+                "title": "Relative molecular mass (Mr)",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b001",
+                    "type": "heading",
+                    "text": "Definition and calculation"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b002",
+                    "type": "definition",
+                    "term": "Relative molecular mass (Mr)",
+                    "definition": "The number of times the mass of one molecule of an element or compound is greater than 1/12 of the mass of a ¹²C atom. It equals the sum of the Ar values of the atoms in the molecule.\n\nExamples from real masses: CO₂ (7.31 × 10⁻²³ g) gives 7.31 × 12 ÷ 1.99 = 44; H₂O (2.99 × 10⁻²³ g) ÷ 1.66 × 10⁻²⁴ g = 18. From formulae: H₂O = 2(1) + 16 = 18."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b003",
+                    "type": "table",
+                    "headers": [
+                      "Substance",
+                      "Formula",
+                      "Mr"
+                    ],
+                    "rows": [
+                      [
+                        "Hydrogen",
+                        "H₂",
+                        "2"
+                      ],
+                      [
+                        "Nitrogen",
+                        "N₂",
+                        "28"
+                      ],
+                      [
+                        "Oxygen",
+                        "O₂",
+                        "32"
+                      ],
+                      [
+                        "Carbon dioxide",
+                        "CO₂",
+                        "44"
+                      ],
+                      [
+                        "Glucose",
+                        "C₆H₁₂O₆",
+                        "180"
+                      ],
+                      [
+                        "Ammonia",
+                        "NH₃",
+                        "17"
+                      ],
+                      [
+                        "Sulphuric acid",
+                        "H₂SO₄",
+                        "98"
+                      ],
+                      [
+                        "Sucrose",
+                        "C₁₂H₂₂O₁₁",
+                        "342"
+                      ]
+                    ],
+                    "caption": "Table 7.1 and more"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b004",
+                    "type": "heading",
+                    "text": "Relative formula mass"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b005",
+                    "type": "text",
+                    "text": "Ionic compounds exist as lattices, not molecules; their formulae show the simplest ion ratio (empirical formula). The sum of Ar values for that formula is the **relative formula mass**: NaCl = 23 + 35.5 = 58.5; MgO = 40; CaCO₃ = 100; K₂SO₄ = 2(39) + 32 + 4(16) = 174."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b006",
+                    "type": "worked_example",
+                    "title": "End-of-chapter Exercise 01 (Mr)",
+                    "level": "exam",
+                    "problem": "Find Mr of CH₃OH, CS₂, C₈H₁₈, CH₃COOH, C₁₂H₂₂O₁₁, CO(NH₂)₂, C₉H₈O₄, HNO₃, CCl₄, C₈H₉NO₂. (H 1, C 12, N 14, O 16, S 32, Cl 35.5)",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "CH₃OH = 12 + 4 + 16 = 32; CS₂ = 12 + 64 = 76",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "C₈H₁₈ = 96 + 18 = 114; CH₃COOH = 24 + 4 + 32 = 60",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "C₁₂H₂₂O₁₁ = 144 + 22 + 176 = 342; CO(NH₂)₂ = 12 + 16 + 28 + 4 = 60",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "C₉H₈O₄ = 108 + 8 + 64 = 180; HNO₃ = 1 + 14 + 48 = 63",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "CCl₄ = 12 + 142 = 154; C₈H₉NO₂ = 96 + 9 + 14 + 32 = 151",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "32, 76, 114, 60, 342, 60, 180, 63, 154, 151"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t02_b007",
+                    "type": "worked_example",
+                    "title": "End-of-chapter Exercise 02 (molar mass)",
+                    "level": "exam",
+                    "problem": "Find the molar masses of CO₂, NaCl, CaCO₃, NH₄Cl, Mg₃N₂, H₂S, AlCl₃, (NH₄)₂CO₃, CuSO₄, Na₂C₂O₄. (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, Ca 40, Cu 63.5)",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "CO₂ 44; NaCl 58.5; CaCO₃ 100",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "NH₄Cl = 14 + 4 + 35.5 = 53.5; Mg₃N₂ = 72 + 28 = 100; H₂S = 2 + 32 = 34",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "AlCl₃ = 27 + 106.5 = 133.5; (NH₄)₂CO₃ = 28 + 8 + 12 + 48 = 96",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "CuSO₄ = 63.5 + 32 + 64 = 159.5; Na₂C₂O₄ = 46 + 24 + 64 = 134",
+                        "explanation": "Add the unit g mol⁻¹ to each."
+                      }
+                    ],
+                    "final_answer": "44, 58.5, 100, 53.5, 100, 34, 133.5, 96, 159.5, 134 (all g mol⁻¹)"
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c07_t03",
+                "display_order": 3,
+                "title": "Avogadro constant",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c07_s_t03_b001",
+                    "type": "heading",
+                    "text": "One constant number"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t03_b002",
+                    "type": "text",
+                    "text": "Any element's Ar taken in grams (1 g H, 12 g C, 24 g Mg, 35.5 g Cl, 108 g Ag) contains the same number of atoms; any substance's Mr in grams (2 g H₂, 71 g Cl₂, 17 g NH₃, 44 g CO₂, 64 g SO₂, 98 g H₂SO₄, 180 g C₆H₁₂O₆) contains the same number of molecules. This number is the **Avogadro constant**, L = 6.022 × 10²³ (named after Amedeo Avogadro)."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t03_b003",
+                    "type": "callout",
+                    "callout_type": "think_about_it",
+                    "question": "Explain, using the definition of Ar, why Ar grams of every element contain the same number of atoms.",
+                    "answer": "If the mass of one atom of element X is Ar(X) atomic mass units, then N atoms have mass N × Ar(X) amu. Choosing N so that N amu = 1 g makes N atoms weigh Ar(X) grams for every element. That N is the Avogadro constant (1 g ÷ 1.66 × 10⁻²⁴ g ≈ 6.02 × 10²³).",
+                    "reveal": true
+                  }
+                ]
+              },
+              {
+                "topic_id": "sci_g10_c07_t04",
+                "display_order": 4,
+                "title": "Mole",
+                "blocks": [
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b001",
+                    "type": "heading",
+                    "text": "The mole"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b002",
+                    "type": "definition",
+                    "term": "Mole",
+                    "definition": "The SI unit of amount of substance: the amount containing as many basic units (atoms, molecules, ions) as there are atoms in exactly 12.00 g of carbon-12, that is 6.022 × 10²³ units.\n\nLike a dozen (12) or a ream (500 sheets), the mole is a counting unit, but so large (sharing 1 mol of lozenges among 10⁹ children gives each 6.022 × 10¹⁴) that it is used only for particles. One mole of an element that exists as molecules means one mole of molecules (1 mol of O₂ = 32 g)."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b003",
+                    "type": "definition",
+                    "term": "Molar mass (M)",
+                    "definition": "The mass of one mole of a substance, numerically equal to Ar, Mr or formula mass; unit g mol⁻¹ (or kg mol⁻¹)."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b004",
+                    "type": "formula",
+                    "name": "Mole relationships",
+                    "expression": "n = m ÷ M and N = n × L",
+                    "symbols": [
+                      {
+                        "symbol": "n",
+                        "meaning": "amount of substance",
+                        "unit": "mol"
+                      },
+                      {
+                        "symbol": "m",
+                        "meaning": "mass",
+                        "unit": "g"
+                      },
+                      {
+                        "symbol": "M",
+                        "meaning": "molar mass",
+                        "unit": "g mol⁻¹"
+                      },
+                      {
+                        "symbol": "N",
+                        "meaning": "number of particles",
+                        "unit": "–"
+                      },
+                      {
+                        "symbol": "L",
+                        "meaning": "Avogadro constant",
+                        "unit": "6.022 × 10²³ mol⁻¹"
+                      }
+                    ]
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b005",
+                    "type": "image",
+                    "image_ref": "img_g10_c07_mole_map_en",
+                    "caption": "Converting between mass, amount and number of particles."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b006",
+                    "type": "image",
+                    "image_ref": "img_g10_c07_one_mole_examples_en",
+                    "caption": "One mole of various substances."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b007",
+                    "type": "worked_example",
+                    "title": "Textbook worked examples 1–8",
+                    "level": "intermediate",
+                    "problem": "(1) atoms in 4 mol C; (2) molecules, total atoms and O atoms in 5 mol CO₂; (3) mol in 10 g C; (4) molecules in 0.1 mol CO₂; (5) O₂ molecules in 10 g O₂; (6) mol in 20 g H₂O; (7) mol in 22 g CO₂; (8) mol in 24 g C.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(1) 4 × 6.022 × 10²³ = 2.409 × 10²⁴",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(2) 3.011 × 10²⁴ molecules; × 3 = 9.033 × 10²⁴ atoms; × 2 = 6.022 × 10²⁴ O atoms",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(3) 10/12 = 0.83 mol; (4) 6.022 × 10²²",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "(5) (10/32) × 6.022 × 10²³ = 1.88 × 10²³",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 5,
+                        "working": "(6) 20/18 = 1.11 mol; (7) 22/44 = 0.5 mol; (8) 24/12 = 2 mol",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "As shown in each step."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b008",
+                    "type": "worked_example",
+                    "title": "Exercises 03 and 04",
+                    "level": "exam",
+                    "problem": "Exercise 03: (i) mol in 12 g Mg; (ii) mol in 10 g CaCO₃; (iii) molecules in 5 mol CO₂; (iv) molecules in 4 mol H₂O; (v) mass of 2 mol CO(NH₂)₂. Exercise 04: mol of O atoms in 1 mol of Al₂O₃, CO₂, Cl₂O₇, CH₃COOH, Ba₃(PO₄)₂.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "(i) 12/24 = 0.5 mol; (ii) 10/100 = 0.1 mol",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "(iii) 3.011 × 10²⁴; (iv) 2.409 × 10²⁴",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "(v) 2 × 60 = 120 g",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "Exercise 04: 3, 2, 7, 2, 8 mol of O atoms",
+                        "explanation": "Ba₃(PO₄)₂ has 2 × 4 = 8 O."
+                      }
+                    ],
+                    "final_answer": "0.5 mol; 0.1 mol; 3.011 × 10²⁴; 2.409 × 10²⁴; 120 g; 3, 2, 7, 2, 8 mol"
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b009",
+                    "type": "worked_example",
+                    "title": "Comparing samples",
+                    "level": "exam",
+                    "problem": "Which contains the greatest number of atoms: 9 g of water, 11 g of CO₂ or 8 g of oxygen gas? Show your working.",
+                    "given": [],
+                    "required": "",
+                    "steps": [
+                      {
+                        "step": 1,
+                        "working": "Water: n = 9/18 = 0.5 mol molecules; each has 3 atoms → 1.5 mol atoms",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 2,
+                        "working": "CO₂: n = 11/44 = 0.25 mol molecules; × 3 atoms → 0.75 mol atoms",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 3,
+                        "working": "O₂: n = 8/32 = 0.25 mol molecules; × 2 atoms → 0.5 mol atoms",
+                        "explanation": ""
+                      },
+                      {
+                        "step": 4,
+                        "working": "Water has the most: 1.5 × 6.022 × 10²³ = 9.03 × 10²³ atoms",
+                        "explanation": ""
+                      }
+                    ],
+                    "final_answer": "9 g of water (9.03 × 10²³ atoms)",
+                    "common_mistake": "Comparing masses directly, or comparing numbers of molecules instead of atoms."
+                  },
+                  {
+                    "block_id": "sci_g10_c07_s_t04_b010",
+                    "type": "callout",
+                    "callout_type": "common_mistake",
+                    "text": "Giving Mr a unit, or giving molar mass no unit. Mr(CO₂) = 44; M(CO₂) = 44 g mol⁻¹."
+                  }
+                ]
+              }
+            ],
+            "chapter_summary": {
+              "summary": [
+                "The atomic mass unit is 1/12 of the mass of a ¹²C atom (≈ 1.66 × 10⁻²⁴ g); Ar compares an atom's mass with this unit and has no unit.",
+                "Mr is the sum of Ar values in a molecule; relative formula mass is used for ionic lattices.",
+                "The Avogadro constant (6.022 × 10²³) is the number of particles in Ar or Mr grams of a substance.",
+                "The mole is the SI unit of amount of substance; molar mass (g mol⁻¹) is the mass of one mole.",
+                "n = m/M and N = nL link mass, amount and particle number."
+              ],
+              "key_formulae": [
+                "Ar = mass of atom ÷ (1/12 mass of ¹²C atom)",
+                "n = m ÷ M",
+                "N = n × L"
+              ],
+              "essential_exam_points": [
+                "State definitions precisely, including \"1/12 of the mass of a carbon-12 atom\".",
+                "In atom-counting problems multiply the number of molecules by the atoms per molecule."
+              ],
+              "learning_checklist": [
+                "I can calculate Ar from real masses and Mr from formulae.",
+                "I can explain the Avogadro constant and the mole.",
+                "I can solve multi-step mass–mole–particle problems."
               ]
             }
           }
