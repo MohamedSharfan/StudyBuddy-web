@@ -1,6 +1,6 @@
 # Science Notes v2 — generation progress (English medium)
 
-Source files: `en/g<G>/cNN_<pathway>.sbn` (format: FORMAT.md). Build: `python3 -I content/science-notes-src/build_notes.py [--zip]`.
+Source files: `en/g<G>/cNN_<pathway>.sbn` (format: deliverables/science-notes-en/TECHNICAL_STRUCTURE.md). Build: `python3 -I content/science-notes-src/build_notes.py [--zip]`.
 
 | Grade | Ch | Title | Foundation | Standard |
 |---|---|---|---|---|

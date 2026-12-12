@@ -2,7 +2,7 @@
 """
 StudyBuddy Science Notes builder (English medium).
 
-Source: content/science-notes-src/<medium>/g<G>/cNN_<pathway>.sbn  (authoring format, see FORMAT.md)
+Source: content/science-notes-src/<medium>/g<G>/cNN_<pathway>.sbn  (authoring format, see deliverables/science-notes-en/TECHNICAL_STRUCTURE.md)
 Output:
   1. Site files (schema 1.1.0, unchanged layout):
        content/science-ol-en/Science_G<G>_EN_Notes/data/Science_G<G>_EN_Notes.json
