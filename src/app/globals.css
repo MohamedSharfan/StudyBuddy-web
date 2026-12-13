@@ -1749,3 +1749,68 @@ html.focus-mode .panda-launcher {
     animation: none;
   }
 }
+
+/* ── Statistics, sets and "mark it" widgets ── */
+.m-graph-ok {
+  color: var(--g3);
+  font-weight: 800;
+  list-style: none;
+  margin-left: -1.1rem;
+}
+.m-stat-table {
+  width: 100%;
+  font-size: 0.9rem;
+}
+.m-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+}
+.m-dice-last {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  justify-content: center;
+  font-weight: 700;
+}
+.m-dice-last b {
+  font-size: 2rem;
+  color: var(--g1);
+}
+.m-venn-counts-title {
+  margin: 0.9rem 0 0.3rem !important;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.m-mark-q {
+  margin: 0 0 0.3rem !important;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.m-mark-svg {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.m-mark-score {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+.m-mark-result {
+  min-height: 1.6em;
+  margin: 0.6rem 0 0 !important;
+  font-weight: 700;
+}
+.m-mark-result[data-result="right"] {
+  color: var(--g3);
+}
+.m-mark-result[data-result="wrong"] {
+  color: #f87171;
+}
+.m-steps-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

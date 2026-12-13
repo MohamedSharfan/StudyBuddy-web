@@ -12,7 +12,7 @@ import { useRef, useState } from "react";
  */
 
 type Lang = "en" | "ta";
-export type GeoLabProps = { kind: "triangle" | "circle" | "trig"; mode?: "centre" | "semicircle" | "cyclic"; lang?: Lang };
+export type GeoLabProps = { kind: "triangle" | "circle" | "trig" | "pythagoras" | "similar"; mode?: "centre" | "semicircle" | "cyclic"; lang?: Lang };
 
 const T = {
   en: {
@@ -38,6 +38,18 @@ const T = {
     angle: "Angle θ",
     ratio: (name: string, a: string, b: string, x: number, y: number, v: string) => `${name} θ = ${a} ÷ ${b} = ${x} ÷ ${y} = ${v}`,
     trigNote: "The ratios depend only on the angle, not on how big the triangle is.",
+    pythagoras: "Try it: change the two shorter sides",
+    similar: "Try it: enlarge or shrink the triangle",
+    sideA: "Side a",
+    sideB: "Side b",
+    pyth1: (a: number, b: number, a2: number, b2: number, sum: number) => `a² + b² = ${a}² + ${b}² = ${a2} + ${b2} = ${sum}`,
+    pyth2: (sum: number, c: string) => `c² = ${sum}, so c = √${sum} = ${c}`,
+    pythSquares: (sum: number, a2: number, b2: number) => `Area of the square on the longest side (${sum}) = the two other squares together (${a2} + ${b2})`,
+    triple: "A Pythagorean triple: all three sides are whole numbers!",
+    scale: "Scale factor k",
+    simRatio: (k: string) => `Every side of the big triangle ÷ the matching side of the small one = ${k}`,
+    simSides: (a: string, b: string, c: string) => `Sides of the big triangle: ${a}, ${b}, ${c}`,
+    simNote: "The angles stay the same and all three sides are in the same ratio: the triangles are similar.",
     sin: "sin",
     cos: "cos",
     tan: "tan",
@@ -65,6 +77,18 @@ const T = {
     angle: "கோணம் θ",
     ratio: (name: string, a: string, b: string, x: number, y: number, v: string) => `${name} θ = ${a} ÷ ${b} = ${x} ÷ ${y} = ${v}`,
     trigNote: "விகிதங்கள் கோணத்தில் மட்டுமே தங்கியுள்ளன; முக்கோணியின் பருமனில் அல்ல.",
+    pythagoras: "முயன்று பார்: சிறிய இரு பக்கங்களை மாற்று",
+    similar: "முயன்று பார்: முக்கோணியைப் பெருக்கு அல்லது சிறிதாக்கு",
+    sideA: "பக்கம் a",
+    sideB: "பக்கம் b",
+    pyth1: (a: number, b: number, a2: number, b2: number, sum: number) => `a² + b² = ${a}² + ${b}² = ${a2} + ${b2} = ${sum}`,
+    pyth2: (sum: number, c: string) => `c² = ${sum}; எனவே c = √${sum} = ${c}`,
+    pythSquares: (sum: number, a2: number, b2: number) => `நீளமான பக்கத்தின் மீதுள்ள சதுரத்தின் பரப்பளவு (${sum}) = மற்றைய இரு சதுரங்களின் கூட்டுத்தொகை (${a2} + ${b2})`,
+    triple: "பைதகரசு மும்மை: மூன்று பக்கங்களும் முழு எண்கள்!",
+    scale: "அளவுத்திட்டக் காரணி k",
+    simRatio: (k: string) => `பெரிய முக்கோணியின் ஒவ்வொரு பக்கம் ÷ சிறிய முக்கோணியின் ஒத்த பக்கம் = ${k}`,
+    simSides: (a: string, b: string, c: string) => `பெரிய முக்கோணியின் பக்கங்கள்: ${a}, ${b}, ${c}`,
+    simNote: "கோணங்கள் மாறாது; மூன்று பக்கங்களும் ஒரே விகிதத்தில் உள்ளன: முக்கோணிகள் வடிவொத்தவை.",
     sin: "sin",
     cos: "cos",
     tan: "tan",
@@ -342,6 +366,101 @@ function TrigLab({ t }: { t: (typeof T)[Lang] }) {
   );
 }
 
+/* ───────── Pythagoras' theorem ───────── */
+function PythagorasLab({ t }: { t: (typeof T)[Lang] }) {
+  const [a, setA] = useState(3);
+  const [b, setB] = useState(4);
+  const s = 14;
+  const cx = 120;
+  const cy = 230;
+  const A: P = [cx + a * s, cy]; // end of side a
+  const C: P = [cx, cy - b * s]; // end of side b
+  const n: P = [b * s, -a * s]; // outward from the hypotenuse
+  const sum = a * a + b * b;
+  const c = Math.sqrt(sum);
+  const whole = Number.isInteger(c);
+  const pt = (q: P) => `${f2(q[0])},${f2(q[1])}`;
+  const sq = (pts: P[], fill: string) => <polygon points={pts.map(pt).join(" ")} fill={fill} fillOpacity={0.4} stroke={fill} strokeWidth={2} />;
+  return (
+    <>
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="m-graph-svg" role="img" aria-label={t.pyth1(a, b, a * a, b * b, sum)}>
+        {sq([[cx, cy], [cx + a * s, cy], [cx + a * s, cy + a * s], [cx, cy + a * s]], "#34d399")}
+        {sq([[cx, cy], [cx - b * s, cy], [cx - b * s, cy - b * s], [cx, cy - b * s]], "#fbbf24")}
+        {sq([A, C, [C[0] + n[0], C[1] + n[1]], [A[0] + n[0], A[1] + n[1]]], "#a78bfa")}
+        <polygon points={`${pt([cx, cy])} ${pt(A)} ${pt(C)}`} fill="currentColor" fillOpacity={0.12} stroke="currentColor" strokeWidth={2.6} strokeLinejoin="round" />
+        <path d={`M${cx + 12} ${cy} v-12 h-12`} fill="none" stroke="currentColor" strokeWidth={1.6} />
+        <g fontSize={13} fontWeight={800} fill="currentColor" textAnchor="middle">
+          <text x={f2(cx + (a * s) / 2)} y={f2(cy + (a * s) / 2 + 5)}>{`a² = ${a * a}`}</text>
+          <text x={f2(cx - (b * s) / 2)} y={f2(cy - (b * s) / 2 + 5)}>{`b² = ${b * b}`}</text>
+          <text x={f2((A[0] + C[0] + n[0]) / 2)} y={f2((A[1] + C[1] + n[1]) / 2 + 5)}>{`c² = ${sum}`}</text>
+          <text x={f2(cx + (a * s) / 2)} y={cy - 7}>a</text>
+          <text x={cx + 9} y={f2(cy - (b * s) / 2)}>b</text>
+        </g>
+      </svg>
+      <div className="m-graph-sliders">
+        {([["a", a, setA, t.sideA], ["b", b, setB, t.sideB]] as const).map(([k, v, set, label]) => (
+          <label key={k} className="m-graph-slider">
+            <span className="m-graph-slider-top">
+              <span>{label}</span>
+              <b style={{ color: "var(--g1)" }}>{v}</b>
+            </span>
+            <input type="range" min={1} max={8} step={1} value={v} onChange={(e) => set(Number(e.target.value))} aria-label={label} />
+          </label>
+        ))}
+      </div>
+      <div className="m-geo-presets">
+        {[[3, 4], [6, 8]].map(([x, y]) => (
+          <button key={x} className="m-graph-reset" onClick={() => { setA(x); setB(y); }}>{`${x}, ${y}, ${Math.hypot(x, y)}`}</button>
+        ))}
+      </div>
+      <ul className="m-graph-notes">
+        <li>{t.pyth1(a, b, a * a, b * b, sum)}</li>
+        <li>{t.pyth2(sum, whole ? String(c) : String(r2(c)))}</li>
+        <li>{t.pythSquares(sum, a * a, b * b)}</li>
+        {whole && <li className="m-graph-ok">{t.triple}</li>}
+      </ul>
+    </>
+  );
+}
+
+/* ───────── similar triangles ───────── */
+function SimilarLab({ t }: { t: (typeof T)[Lang] }) {
+  const [k, setK] = useState(1.5);
+  const u = 40;
+  const cx = 24;
+  const cy = 320;
+  const tri = (m: number) => `${cx},${cy} ${f2(cx + 4 * u * m)},${cy} ${cx},${f2(cy - 3 * u * m)}`;
+  return (
+    <>
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="m-graph-svg" role="img" aria-label={t.simRatio(String(k))}>
+        <polygon points={tri(k)} fill="var(--g1)" fillOpacity={0.14} stroke="var(--g1)" strokeWidth={3} strokeLinejoin="round" strokeDasharray={k === 1 ? undefined : "8 5"} />
+        <polygon points={tri(1)} fill="var(--g2)" fillOpacity={0.3} stroke="var(--g2)" strokeWidth={3} strokeLinejoin="round" />
+        <path d={`M${cx + 12} ${cy} v-12 h-12`} fill="none" stroke="currentColor" strokeWidth={1.6} />
+        <g fontSize={12} fontWeight={800} textAnchor="middle">
+          <text x={f2(cx + 2 * u)} y={cy + 16} fill="var(--g2)">4</text>
+          <text x={cx + 14} y={f2(cy - 1.5 * u)} fill="var(--g2)">3</text>
+          <text x={f2(cx + 2 * u * k)} y={cy + 30} fill="var(--g1)">{r2(4 * k)}</text>
+          <text x={cx + 28} y={f2(cy - 1.5 * u * k)} fill="var(--g1)">{r2(3 * k)}</text>
+        </g>
+      </svg>
+      <div className="m-graph-sliders">
+        <label className="m-graph-slider">
+          <span className="m-graph-slider-top">
+            <span>{t.scale}</span>
+            <b style={{ color: "var(--g1)" }}>{k}</b>
+          </span>
+          <input type="range" min={0.5} max={2} step={0.25} value={k} onChange={(e) => setK(Number(e.target.value))} aria-label={t.scale} />
+        </label>
+      </div>
+      <ul className="m-graph-notes">
+        <li>{t.simSides(String(r2(3 * k)), String(r2(4 * k)), String(r2(5 * k)))}</li>
+        <li>{`${r2(3 * k)} ÷ 3 = ${r2(4 * k)} ÷ 4 = ${r2(5 * k)} ÷ 5 = ${k}`}</li>
+        <li>{t.simNote}</li>
+      </ul>
+    </>
+  );
+}
+
 export default function GeoLab({ kind, mode = "centre", lang = "en" }: GeoLabProps) {
   const t = T[lang];
   const title = kind === "circle" ? t[mode] : t[kind];
@@ -351,6 +470,8 @@ export default function GeoLab({ kind, mode = "centre", lang = "en" }: GeoLabPro
       {kind === "triangle" && <TriangleLab t={t} />}
       {kind === "circle" && <CircleLab t={t} mode={mode} key={mode} />}
       {kind === "trig" && <TrigLab t={t} />}
+      {kind === "pythagoras" && <PythagorasLab t={t} />}
+      {kind === "similar" && <SimilarLab t={t} />}
     </figure>
   );
 }

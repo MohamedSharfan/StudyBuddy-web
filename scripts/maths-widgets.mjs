@@ -10,6 +10,25 @@ export const MATHS_WIDGETS = [
   // Grade 11 · Cyclic Quadrilaterals, Trigonometry
   { grade: 11, chapter: 21, section: "21.1", widget: { kind: "circle", mode: "cyclic" } },
   { grade: 11, chapter: 18, section: "18.2", widget: { kind: "trig" } },
+  // Statistics and probability
+  { grade: 10, chapter: 11, section: "11.1", widget: { kind: "pie" } },
+  { grade: 10, chapter: 26, section: "26.2", widget: { kind: "mean" } },
+  { grade: 11, chapter: 15, section: "15.1", widget: { kind: "histogram" } },
+  { grade: 10, chapter: 30, section: "30.1", widget: { kind: "dice" } },
+  { grade: 11, chapter: 25, section: "25.1", widget: { kind: "coin" } },
+  // Inequalities and sets
+  { grade: 10, chapter: 25, section: "25.1", widget: { kind: "inequality" } },
+  { grade: 11, chapter: 20, section: "20.1", widget: { kind: "inequality" } },
+  { grade: 10, chapter: 18, section: "18.2", widget: { kind: "venn" } },
+  { grade: 11, chapter: 24, section: "24.1", widget: { kind: "venn" } },
+  // Pythagoras and similar triangles
+  { grade: 11, chapter: 17, section: "17.1", widget: { kind: "pythagoras" } },
+  { grade: 11, chapter: 14, section: "14.4", widget: { kind: "similar" } },
+  // Mark it: answer by touching the picture
+  { grade: 10, chapter: 21, section: "21.3", widget: { kind: "mark", mode: "point" } },
+  { grade: 11, chapter: 12, section: "12.1", widget: { kind: "mark", mode: "point" } },
+  { grade: 10, chapter: 8, section: "8.3", widget: { kind: "mark", mode: "angle" } },
+  { grade: 10, chapter: 31, section: "31.1", widget: { kind: "mark", mode: "angle" } },
   // Grade 10 · Graphs
   { grade: 10, chapter: 21, section: "21.1", widget: { kind: "line" } },
   { grade: 10, chapter: 21, section: "21.4", widget: { kind: "parabola", free: ["a"], init: { a: 1, b: 0, c: 0 } } },

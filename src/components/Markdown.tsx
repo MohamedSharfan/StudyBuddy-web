@@ -4,8 +4,7 @@ import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import GraphLab, { type GraphLabProps } from "./maths/GraphLab";
-import GeoLab, { type GeoLabProps } from "./maths/GeoLab";
+import { MathsWidget, type MathsWidgetProps } from "./maths/MathsWidget";
 import StepReveal from "./maths/StepReveal";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
@@ -212,9 +211,7 @@ const components: Components = {
     }
     if (Array.isArray(className) && className.includes("language-graph")) {
       try {
-        const widget = JSON.parse(textOf(code)) as GraphLabProps | GeoLabProps;
-        const isGeo = (w: GraphLabProps | GeoLabProps): w is GeoLabProps => w.kind === "triangle" || w.kind === "circle" || w.kind === "trig";
-        return isGeo(widget) ? <GeoLab {...widget} /> : <GraphLab {...widget} />;
+        return <MathsWidget {...(JSON.parse(textOf(code)) as MathsWidgetProps)} />;
       } catch {
         return null;
       }
