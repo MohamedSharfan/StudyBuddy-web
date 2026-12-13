@@ -63,7 +63,16 @@ export type MathsNotes = {
   /** Science: "Before you begin" blocks, shown before the first topic. */
   before?: MathsBlock[];
   /** number: the textbook's topic number ("2.1"), when the package gives it. */
-  concepts: { title: string; number?: string; blocks: MathsBlock[] }[];
+  concepts: {
+    title: string;
+    number?: string;
+    blocks: MathsBlock[];
+    /** Science: the exam-level blocks of the Standard notes for this topic (a collapsible "Go deeper" box). */
+    deeper?: MathsBlock[];
+    extra?: boolean;
+  }[];
+  /** Science: exam-level extras for "Before you begin". */
+  beforeDeeper?: MathsBlock[];
   /** Science: the chapter summary at the end of the notes. */
   summary?: { points: string[]; formulae: string[]; exam: string[]; checklist: string[] };
 };

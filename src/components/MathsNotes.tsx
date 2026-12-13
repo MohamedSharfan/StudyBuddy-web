@@ -294,8 +294,24 @@ function SummaryBox({ icon, label, items, tone }: { icon: typeof Lightbulb; labe
   );
 }
 
+/** The exam-level version of a topic (Science): collapsed, so the main lesson stays the one thing to read. */
+function Deeper({ blocks }: { blocks?: MathsBlock[] }) {
+  if (!blocks?.length) return null;
+  const ta = /[஀-௿]/.test(JSON.stringify(blocks.slice(0, 3)));
+  return (
+    <details className="m-more">
+      <summary>{ta ? "ஆழமாகக் கற்க: பரீட்சை மட்டக் குறிப்புகள்" : "Go deeper: exam-level notes"}</summary>
+      <div className="m-more-body">
+        {blocks.map((b, k) => (
+          <Block key={k} b={b} />
+        ))}
+      </div>
+    </details>
+  );
+}
+
 /**
- * A chapter's notes for one pathway, laid out like the other subjects: numbered headings (1.1, 1.2 …), text, boxes
+ * A chapter's notes, laid out like the other subjects: numbered headings (1.1, 1.2 …), text, boxes
  * and pictures. Science adds "Before you begin" and a chapter summary.
  */
 export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }) {
@@ -315,6 +331,7 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
           {notes.before.map((b, k) => (
             <Block key={k} b={b} />
           ))}
+          <Deeper blocks={notes.beforeDeeper} />
         </section>
       )}
       {notes.concepts.map((c, i) => (
@@ -327,6 +344,7 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
           {c.blocks.map((b, k) => (
             <Block key={k} b={b} />
           ))}
+          <Deeper blocks={c.deeper} />
         </section>
       ))}
       {notes.summary && (

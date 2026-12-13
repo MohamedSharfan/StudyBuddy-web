@@ -28,7 +28,7 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
       coins: REWARDS.pastpaper,
     },
   ].filter((d) => d.slug !== "past-papers" || hasPastPapers(c));
-  const formulas = subject.formulas ? n.formulas ?? 0 : 0;
+  const formulas = subject.formulas && !subject.revisionIncludesBank ? n.formulas ?? 0 : 0;
   const maps = subject.maps ? mapSetsForChapter(c.grade, c.number) : [];
   const en = subject.lang === "en";
   const pictureCount = subject.pictures ? c.counts.pictures ?? 0 : 0;

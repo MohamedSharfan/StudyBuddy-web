@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: ChapterParams }) {
 
 export default async function FormulasPage({ params }: { params: ChapterParams }) {
   const { subject, summary: c, viewer, open, content, pathway } = await resolveChapter(params, true);
+  if (subject.revisionIncludesBank) redirect(chapterHref(subject.id, c.grade, c.number, "revision"));
   if (!subject.formulas || !c.counts.formulas) redirect(chapterHref(subject.id, c.grade, c.number));
   if (!open || !content) return <LockedPanel chapter={c} viewer={viewer} />;
   if (!content.maths || !pathway) redirect(chapterHref(subject.id, c.grade, c.number));

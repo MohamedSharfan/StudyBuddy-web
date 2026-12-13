@@ -51,6 +51,8 @@ export type SubjectSummary = {
   pathways?: { id: string; name: string; description: string }[];
   /** Mathematics: each chapter has a one-page Revision tab. */
   quickRevision?: boolean;
+  /** Science: the revision bank is part of the Revision tab (so the chapter has no separate bank tab). */
+  revisionIncludesBank?: boolean;
   /** Mathematics: has a formula bank. */
   formulas?: boolean;
   /** Name of that page: "Formula bank" (Mathematics) or "Revision bank" (Science). */

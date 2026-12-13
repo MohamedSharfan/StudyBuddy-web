@@ -34,7 +34,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
   const map = Boolean(subject.maps) && mapSetsForChapter(c.grade, c.number).length > 0;
   const pictures = Boolean(subject.pictures) && (c.counts.pictures ?? 0) + (c.counts.paperPictures ?? 0) > 0;
   const n = countsFor(c, pathway?.id);
-  const formulas = Boolean(subject.formulas) && (n.formulas ?? 0) > 0;
+  const formulas = Boolean(subject.formulas) && !subject.revisionIncludesBank && (n.formulas ?? 0) > 0;
 
   return (
     <div lang={subject.lang} className={pathway ? "maths-subject" : undefined}>

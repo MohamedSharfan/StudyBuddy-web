@@ -18,6 +18,7 @@ import { addMathsWidgets, withoutWidgets } from "./maths-widgets.mjs";
 import { mergePathways } from "./maths-merge.mjs";
 import { reviseNotes } from "./maths-revise.mjs";
 import { stepWorkings } from "./maths-steps.mjs";
+import { mergeScienceNotes } from "./science-merge.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -1772,7 +1773,7 @@ function sciNotes(p, topicNumbers, img) {
   };
 }
 
-function sciNotesText(n) {
+function sciNotesText(n, withDeeper = false) {
   if (!n) return "";
   const parts = [n.intro];
   const add = (b) =>
@@ -1781,9 +1782,11 @@ function sciNotesText(n) {
       ...(b.steps || []).map((s) => (typeof s === "string" ? s : `${s.step} ${s.reason || ""}`)), b.answer, b.solution, b.aim, b.observations, b.conclusion,
     );
   (n.before || []).forEach(add);
+  if (withDeeper) (n.beforeDeeper || []).forEach(add);
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
     c.blocks.forEach(add);
+    if (withDeeper) (c.deeper || []).forEach(add);
   }
   parts.push(...(n.summary?.points || []));
   return parts.filter(Boolean).join("\n\n");
@@ -1878,7 +1881,7 @@ function sciPaper(q, img) {
     answer: q.answer.official_answer || "",
     ...(q.answer.answer_image_ref && img.get(q.answer.answer_image_ref) ? { answerImage: img.get(q.answer.answer_image_ref) } : {}),
     ...(SCI_ANSWER_SOURCE[q.answer.answer_source] ? { answerNote: SCI_ANSWER_SOURCE[q.answer.answer_source] } : {}),
-    steps: Object.fromEntries(PATHWAYS.map((p) => [p, working])),
+    steps: { all: working },
     marking: (q.answer.mark_breakdown || []).map((m) => `${m.criterion} (${m.marks} ${m.marks === 1 ? "mark" : "marks"})`),
     ...(q.answer.marking_note ? { markingNote: q.answer.marking_note } : {}),
     ...(q.explanation?.text ? { explanation: q.explanation.text } : {}),
@@ -1940,8 +1943,8 @@ function readScienceGrade(subject, grade, img) {
   const quizBy = byId(load("Quizzes"));
   const papersBy = byId(load("PastPapers"));
   const revisionBy = byId(load("RevisionBank"));
-  const orderOf = (list, key) =>
-    Object.fromEntries(PATHWAYS.map((p) => [p, list.map((x, i) => [x, i]).filter(([x]) => (x.pathways || PATHWAYS).includes(p)).sort((a, b) => a[0].display_order - b[0].display_order).map(([, i]) => i)]));
+  // one study path: every card and question, in the package's order
+  const orderOf = (list) => ({ all: list.map((x, i) => [x, i]).sort((a, b) => a[0].display_order - b[0].display_order).map(([, i]) => i) });
 
   return [...notes.chapters]
     .filter((ch) => ch.content_status !== "pending")
@@ -1949,7 +1952,7 @@ function readScienceGrade(subject, grade, img) {
     .map((ch) => {
       const id = ch.chapter_id;
       const topicNumbers = new Map((ch.topics || []).map((t) => [t.topic_id, t.topic_number]));
-      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, sciNotes(ch.pathways?.[p], topicNumbers, img)]));
+      const pathwayNotes = { all: mergeScienceNotes(sciNotes(ch.pathways?.foundation, topicNumbers, img), sciNotes(ch.pathways?.standard, topicNumbers, img)) };
       const cardList = cardsBy.get(id)?.flashcards ?? [];
       const quizList = quizBy.get(id)?.questions ?? [];
       const ppList = [...(papersBy.get(id)?.questions ?? [])].sort((a, b) => a.display_order - b.display_order);
@@ -1988,8 +1991,8 @@ function readScienceGrade(subject, grade, img) {
         quiz: quizOrder[p].length,
         formulas: revisionCount,
       });
-      const body = sciNotesText(pathwayNotes.standard || pathwayNotes.foundation);
-      const learn = ch.pathways?.standard?.introduction?.what_you_will_learn || ch.pathways?.foundation?.introduction?.what_you_will_learn;
+      const body = sciNotesText(pathwayNotes.all, true);
+      const learn = ch.pathways?.foundation?.introduction?.what_you_will_learn || ch.pathways?.standard?.introduction?.what_you_will_learn;
       return {
         number: ch.chapter_number,
         title: ch.chapter_name,
@@ -1997,8 +2000,8 @@ function readScienceGrade(subject, grade, img) {
           title: ch.chapter_name,
           body,
           objectives: learn?.length ? learn : (ch.topics || []).map((t) => t.title),
-          headings: (pathwayNotes.standard?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
-          minutes: minutesOf(body),
+          headings: (pathwayNotes.all?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
+          minutes: minutesOf(sciNotesText(pathwayNotes.all)),
         },
         flashcards: [],
         quiz: [],
@@ -2009,7 +2012,7 @@ function readScienceGrade(subject, grade, img) {
         mathsQuiz: quizList.length,
         paperItems: ppList.length,
         mcqItems: mcqList.length,
-        pathwayCounts: Object.fromEntries(PATHWAYS.map((p) => [p, count(p)])),
+        pathwayCounts: { all: count("all") },
       };
     });
 }
@@ -2334,19 +2337,6 @@ function readTamilGrade(pkg, grade) {
     .filter(Boolean);
 }
 
-const SCIENCE_PATHWAYS = [
-  {
-    id: "foundation",
-    name: "Foundation Pathway",
-    description: "Build your confidence in Science through simple explanations, everyday examples and step-by-step guidance.",
-  },
-  {
-    id: "standard",
-    name: "Standard Pathway",
-    description: "Go deeper with more experiments, worked examples and exam-level questions, and prepare confidently for your examinations.",
-  },
-];
-
 function build() {
   publishMathsNoteAssets();
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
@@ -2385,10 +2375,13 @@ function build() {
       subjectEntry.formulas = true;
     }
     if (science) {
-      subjectEntry.pathways = SCIENCE_PATHWAYS;
+      subjectEntry.pathways = MATHS_ONE_PATHWAY;
       subjectEntry.formulas = true;
       subjectEntry.formulaLabel = "Revision bank";
       subjectEntry.formulaTab = "Revision";
+      // one Revision tab per chapter: the key points, the revision bank and the past-paper questions together
+      subjectEntry.quickRevision = true;
+      subjectEntry.revisionIncludesBank = true;
     }
     const guides = {};
     const pictureBook = { textbook: {}, papers: [] };
