@@ -84,7 +84,7 @@ export default async function FormulaBank({ params, searchParams }: { params: Pa
             </Link>
           ))}
         </div>
-        {pathway && subject.pathways && <PathwaySwitch pathways={subject.pathways} current={pathway.id} />}
+        {pathway && subject.pathways && subject.pathways.length > 1 && <PathwaySwitch pathways={subject.pathways} current={pathway.id} />}
       </div>
 
       {/* Jump to a chapter: one swipeable row on phones and tablets, a tidy grid on computers. */}

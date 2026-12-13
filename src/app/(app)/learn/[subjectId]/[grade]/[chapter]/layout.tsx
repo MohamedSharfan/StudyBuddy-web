@@ -77,7 +77,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
           {pictures && ` · ${c.counts.pictures} pictures`}
           {map && " · map practice"}
         </p>
-        {pathway && subject.pathways && (
+        {pathway && subject.pathways && subject.pathways.length > 1 && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-muted">Pathway</span>
             <PathwaySwitch pathways={subject.pathways} current={pathway.id} />
@@ -86,7 +86,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
       </header>
 
       <div className="mt-3 mb-5 sm:mt-4 sm:mb-6 border-b border-line">
-        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} formulasLabel={formulaNames(subject).tab} />
+        <DoorTabs base={base} steps={steps} pastPapers={papers} map={map} pictures={pictures} formulas={formulas} formulasLabel={formulaNames(subject).tab} revision={Boolean(subject.quickRevision)} />
       </div>
       {children}
       <div className="mt-8">

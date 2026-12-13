@@ -8,6 +8,7 @@ import { Check } from "lucide-react";
 const TABS = [
   { slug: "", label: "Overview" },
   { slug: "notes", label: "Notes", step: 0 },
+  { slug: "revision", label: "Revision" },
   { slug: "flashcards", label: "Flashcards", step: 1 },
   { slug: "quiz", label: "Quiz", step: 2 },
   { slug: "past-papers", label: "Past papers", step: 3 },
@@ -24,7 +25,10 @@ export function DoorTabs({
   pictures = false,
   formulas = false,
   formulasLabel = "Formulas",
+  revision = false,
 }: {
+  /** Mathematics: the one-page revision tab. */
+  revision?: boolean;
   base: string;
   steps: boolean[];
   pastPapers?: boolean;
@@ -36,7 +40,7 @@ export function DoorTabs({
 }) {
   const path = usePathname();
   const tabs = TABS.filter((t) =>
-    t.slug === "past-papers" ? pastPapers : t.slug === "map" ? map : t.slug === "pictures" ? pictures : t.slug === "formulas" ? formulas : true,
+    t.slug === "revision" ? revision : t.slug === "past-papers" ? pastPapers : t.slug === "map" ? map : t.slug === "pictures" ? pictures : t.slug === "formulas" ? formulas : true,
   );
   return (
     <nav className="flex gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" aria-label="Chapter sections">

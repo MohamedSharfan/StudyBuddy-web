@@ -49,7 +49,7 @@ export default async function PastPapersPage({ params }: { params: ChapterParams
               {subject.pastPaperNote}{" "}
               {mcq.length
                 ? "Score 80% in the MCQ practice to complete this step. Try the structured questions on paper first, then check the answer."
-                : `Try each question on paper first, then check the answer and the working (${pathway.name.replace(/\s*Pathway$/, "")} pathway).`}
+                : `Try each question on paper first, then check the answer and the working.`}
             </p>
           </div>
           <ExamRadar years={c.years} compact />

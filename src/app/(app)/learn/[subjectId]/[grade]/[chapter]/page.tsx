@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { BookOpen, Brain, Check, ChevronRight, Images, Layers, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
+import { BookOpen, Brain, Check, ChevronRight, Images, Layers, ListChecks, Lock, MapPinned, ScrollText, Sigma } from "lucide-react";
 import { LockedPanel } from "@/components/LockedPanel";
 import { ExamRadar } from "@/components/ExamRadar";
 import { ExamWishes } from "@/components/ExamWishes";
@@ -82,6 +82,22 @@ export default async function ChapterHub({ params }: { params: ChapterParams }) 
             </li>
           );
         })}
+        {subject.quickRevision && (
+          <li>
+            <Link href={chapterHref(subject.id, c.grade, c.number, "revision")} className="glass glass-hover flex items-center gap-4 p-4">
+              <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-card-2 text-gold">
+                <ListChecks size={20} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-bold">{en ? "Quick revision" : "விரைவு மீட்டல்"}</span>
+                <span className="block text-sm text-muted">
+                  {en ? "Key points, rules, formulas, common mistakes and past-paper questions on one page" : "முக்கிய குறிப்புகள், விதிகள், சூத்திரங்கள், பொதுவான தவறுகள், கடந்தகால வினாக்கள் ஒரே பக்கத்தில்"}
+                </span>
+              </span>
+              <ChevronRight size={18} className="text-muted flex-none" />
+            </Link>
+          </li>
+        )}
         {formulas > 0 && (
           <li>
             <Link href={chapterHref(subject.id, c.grade, c.number, "formulas")} className="glass glass-hover flex items-center gap-4 p-4">

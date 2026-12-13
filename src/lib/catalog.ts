@@ -49,6 +49,8 @@ export type SubjectSummary = {
   pictures?: { papers: number; years: number[]; textbook: Record<string, number> };
   /** Mathematics: the study pathways (Foundation, Standard), in display order. */
   pathways?: { id: string; name: string; description: string }[];
+  /** Mathematics: each chapter has a one-page Revision tab. */
+  quickRevision?: boolean;
   /** Mathematics: has a formula bank. */
   formulas?: boolean;
   /** Name of that page: "Formula bank" (Mathematics) or "Revision bank" (Science). */

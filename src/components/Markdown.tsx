@@ -187,6 +187,17 @@ const components: Components = {
   pre({ node, children }) {
     const code = (node as HastNode | undefined)?.children?.[0];
     const className = code?.properties?.className;
+    // ``````more: a collapsible "Go deeper" box. First line = its title, the rest is markdown (see scripts/maths-merge.mjs).
+    if (Array.isArray(className) && className.includes("language-more")) {
+      const text = textOf(code);
+      const nl = text.indexOf("\n");
+      return (
+        <details className="m-more">
+          <summary>{text.slice(0, nl).trim()}</summary>
+          <div className="m-more-body">{markdownElements(text.slice(nl + 1), true)}</div>
+        </details>
+      );
+    }
     if (Array.isArray(className) && className.includes("language-graph")) {
       try {
         const widget = JSON.parse(textOf(code)) as GraphLabProps | GeoLabProps;

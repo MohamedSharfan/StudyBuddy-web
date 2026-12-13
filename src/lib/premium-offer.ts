@@ -20,7 +20,7 @@ export function packageLines(pkg: PremiumPackage) {
     mediums: joinAnd(mediums),
     grades: joinAnd(grades),
     formulas: subjects.some((s) => s.formulas),
-    pathways: subjects.some((s) => s.pathways?.length),
+    pathways: subjects.some((s) => (s.pathways?.length ?? 0) > 1),
   };
 }
 

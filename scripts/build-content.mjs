@@ -15,6 +15,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { addMathsWidgets, withoutWidgets } from "./maths-widgets.mjs";
+import { mergePathways } from "./maths-merge.mjs";
+import { reviseNotes } from "./maths-revise.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -1042,7 +1044,7 @@ function readMathsGrade(subject, grade) {
     .sort((a, b) => a.sequence - b.sequence)
     .map((ch) => {
       const id = ch.chapter_id;
-      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, updatedNote("en", grade, ch.sequence, p) || mathsNotes(ch.pathways?.[p])]));
+      const pathwayNotes = { all: combinedNote("en", grade, ch.sequence) || mathsNotes(ch.pathways?.standard) };
 
       // Flashcards and quiz: each item lists its pathways; the order per pathway is given by id.
       const cardList = cardsBy.get(id)?.cards ?? [];
@@ -1133,7 +1135,7 @@ function readMathsGrade(subject, grade) {
         quiz: quizOrder[p].length,
         formulas: formulaList.filter((e) => (e.pathways || PATHWAYS).includes(p)).length,
       });
-      const body = mathsNotesText(pathwayNotes.standard || pathwayNotes.foundation);
+      const body = mathsNotesText(pathwayNotes.all);
       return {
         number: ch.sequence,
         title: ch.display_name,
@@ -1141,7 +1143,7 @@ function readMathsGrade(subject, grade) {
           title: ch.display_name,
           body,
           objectives: ch.subtopics || [],
-          headings: (pathwayNotes.standard?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
+          headings: (pathwayNotes.all?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
           minutes: minutesOf(body),
         },
         flashcards: [],
@@ -1153,16 +1155,47 @@ function readMathsGrade(subject, grade) {
         mathsQuiz: quizList.length,
         pathwayCounts: Object.fromEntries(PATHWAYS.map((p) => [p, count(p)])),
       };
-    });
+    })
+    .map((ch) => foldPathways(ch, mathsNotesText));
 }
 
-/** Foundation / Standard pathway names and descriptions, from the package's navigation file. */
-function mathsPathways(subject) {
-  const nav = JSON.parse(read(path.join(CONTENT, subject.dir, "Supporting_Technical_Assets", "Navigation_Configuration.json")));
-  return [...nav.subject.pathways]
-    .sort((a, b) => a.display_order - b.display_order)
-    .map((p) => ({ id: p.pathway_id, name: p.display_name, description: p.display_description }));
+
+const DIFFICULTY_RANK = { easy: 0, intermediate: 1, advanced: 2 };
+
+/**
+ * Mathematics has one study path: everything is shown to everyone. The per-pathway data from the packages is folded
+ * into a single pathway "all": every flashcard, every quiz question (easy to advanced), every formula, and for each
+ * past-paper question the fuller (Foundation) working when there is one.
+ */
+function foldPathways(ch, textOf) {
+  const m = ch.maths;
+  if (m.notes.all?.revise) {
+    m.revise = m.notes.all.revise;
+    delete m.notes.all.revise;
+  }
+  const union = (order) => [...new Set(PATHWAYS.flatMap((p) => order[p] ?? []))].sort((a, b) => a - b);
+  m.cardOrder = { all: union(m.cardOrder) };
+  m.quizOrder = {
+    all: union(m.quizOrder).sort(
+      (a, b) => (DIFFICULTY_RANK[String(m.quiz[a]?.difficulty).toLowerCase()] ?? 1) - (DIFFICULTY_RANK[String(m.quiz[b]?.difficulty).toLowerCase()] ?? 1) || a - b,
+    ),
+  };
+  for (const q of m.papers) q.steps = { all: q.steps.foundation?.length ? q.steps.foundation : (q.steps.standard ?? []) };
+  for (const e of m.formulas) {
+    const notes = [...new Set(PATHWAYS.map((p) => e.notes?.[p]).filter(Boolean))];
+    e.pathways = ["all"];
+    if (notes.length) e.notes = { all: notes.join(" ") };
+    else delete e.notes;
+  }
+  ch.pathwayCounts = {
+    // reading time = the main lesson; the collapsed "Go deeper" boxes are optional
+    all: { minutes: minutesOf(textOf({ ...m.notes.all, markdown: m.notes.all.markdown?.replace(/``````more[\s\S]*?``````/g, "") })), flashcards: m.cardOrder.all.length, quiz: m.quizOrder.all.length, formulas: m.formulas.length },
+  };
+  return ch;
 }
+
+/** The single pathway of a Mathematics subject. */
+const MATHS_ONE_PATHWAY = [{ id: "all", name: "Everything", description: "All the notes, flashcards, quizzes and past papers in one place." }];
 
 // ── Mathematics, Tamil medium (JSON, a different schema from the English package) ──
 // content/maths-ol/StudyBuddy_Mathematics_Tamil/Grade_<g>_Tamil/Mathematics_Grade<g>_Tamil_<Section>.json
@@ -1407,8 +1440,8 @@ function taMarkdownMath(text) {
  * which the page draws with KaTeX. Only the picture paths are pointed at the folder the pictures are published to.
  */
 const MATHS_UPDATED = {
-  en: { dir: path.join(CONTENT, "maths-ol-en", "updated_notes"), file: "Mathematics_English_", assets: "/maths/notes/assets/", out: path.join(ROOT, "public", "maths", "notes") },
-  ta: { dir: MATHS_TA_UPDATED_NOTES, file: "Mathematics_Tamil_", assets: "/maths/ta/notes/assets/", out: MATHS_TA_UPDATED_PUBLIC },
+  en: { dir: path.join(CONTENT, "maths-ol-en", "updated_notes"), file: "Mathematics_English_", assets: "/maths/notes/assets/", out: path.join(ROOT, "public", "maths", "notes"), labels: { deeper: "Go deeper: exam-level notes", extra: "More" } },
+  ta: { dir: MATHS_TA_UPDATED_NOTES, file: "Mathematics_Tamil_", assets: "/maths/ta/notes/assets/", out: MATHS_TA_UPDATED_PUBLIC, labels: { deeper: "ஆழமாகக் கற்க: பரீட்சை மட்டக் குறிப்புகள்", extra: "மேலும்" } },
 };
 /**
  * The notes write many display equations as one line, $$ ... $$, directly between lines of text. A markdown parser
@@ -1451,7 +1484,7 @@ function displayMath(markdown) {
 }
 
 const updatedNotesCache = {};
-function updatedNote(medium, grade, number, pathway) {
+function updatedChapter(medium, grade, number, pathway) {
   const m = MATHS_UPDATED[medium];
   if (updatedNotesCache[medium] === undefined) {
     updatedNotesCache[medium] = {};
@@ -1468,9 +1501,23 @@ function updatedNote(medium, grade, number, pathway) {
   if (!updatedNotesCache[medium]) return null;
   const chapter = updatedNotesCache[medium][pathway].get(grade + ":" + number);
   if (!chapter) throw new Error("Missing updated " + medium + " Mathematics " + pathway + " notes for Grade " + grade + ", Chapter " + number);
-  const markdown = addMathsWidgets(displayMath(chapter.content_markdown), grade, number, medium).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
-  const concepts = [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: taMarkdownMath(match[1]), blocks: [] }));
-  return { intro: "", remember: "", markdown, concepts };
+  return chapter;
+}
+
+/**
+ * ONE note per chapter (students should not have to choose a pathway): the Foundation lesson, with the Standard
+ * version of each section in a collapsible "Go deeper" box (see scripts/maths-merge.mjs).
+ */
+function combinedNote(medium, grade, number) {
+  const m = MATHS_UPDATED[medium];
+  const f = updatedChapter(medium, grade, number, "foundation");
+  const s = updatedChapter(medium, grade, number, "standard");
+  if (!f || !s) return null;
+  const lesson = addMathsWidgets(displayMath(f.content_markdown), grade, number, medium);
+  const markdown = mergePathways(lesson, displayMath(s.content_markdown), m.labels).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
+  const concepts = [...lesson.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: taMarkdownMath(match[1]), blocks: [] }));
+  const revise = reviseNotes([lesson, displayMath(s.content_markdown)]);
+  return { intro: "", remember: "", markdown, concepts, revise };
 }
 
 function publishMathsNoteAssets() {
@@ -1496,9 +1543,7 @@ function readMathsGradeTa(subject, grade) {
     .sort((a, b) => a.chapter_sequence - b.chapter_sequence)
     .map((ch) => {
       const id = ch.chapter_id;
-      const pathwayNotes = Object.fromEntries(
-        PATHWAYS.map((p) => [p, updatedNote("ta", grade, ch.chapter_sequence, p) || taNotes(ch.pathways?.[p])]),
-      );
+      const pathwayNotes = { all: combinedNote("ta", grade, ch.chapter_sequence) || taNotes(ch.pathways?.standard) };
       const cardList = cardsBy.get(id)?.cards ?? [];
       const cardOrder = taOrder(cardsBy.get(id), cardList);
       const quizList = quizBy.get(id)?.questions ?? [];
@@ -1527,7 +1572,7 @@ function readMathsGradeTa(subject, grade) {
         quiz: quizOrder[p].length,
         formulas: formulaList.filter((e) => e.pathways.includes(p)).length,
       });
-      const body = taNotesText(pathwayNotes.standard || pathwayNotes.foundation);
+      const body = taNotesText(pathwayNotes.all);
       return {
         number: ch.chapter_sequence,
         title: ch.chapter_title,
@@ -1535,7 +1580,7 @@ function readMathsGradeTa(subject, grade) {
           title: ch.chapter_title,
           body,
           objectives: ch.subtopics || [],
-          headings: (pathwayNotes.standard?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
+          headings: (pathwayNotes.all?.concepts ?? []).map((c) => ({ depth: 2, text: c.title })),
           minutes: minutesOf(body),
         },
         flashcards: [],
@@ -1547,13 +1592,8 @@ function readMathsGradeTa(subject, grade) {
         mathsQuiz: quizList.length,
         pathwayCounts: Object.fromEntries(PATHWAYS.map((p) => [p, count(p)])),
       };
-    });
-}
-
-/** Pathway names and descriptions from the Tamil package's navigation file. */
-function mathsPathwaysTa(subject) {
-  const nav = JSON.parse(read(path.join(CONTENT, subject.dir, "Supporting_Technical_Assets", "Navigation_Configuration_Tamil.json")));
-  return nav.root.children.map((p) => ({ id: p.key, name: p.label, description: p.description }));
+    })
+    .map((ch) => foldPathways(ch, taNotesText));
 }
 
 // ── Science (JSON, schema 1.1.0) ──
@@ -2339,7 +2379,8 @@ function build() {
       .sort();
     const subjectEntry = { ...meta, grades: [] };
     if (mathsJson) {
-      subjectEntry.pathways = (tamilMaths ? mathsPathwaysTa : mathsPathways)({ ...subject, dir: dirName });
+      subjectEntry.pathways = MATHS_ONE_PATHWAY;
+      subjectEntry.quickRevision = true;
       subjectEntry.formulas = true;
     }
     if (science) {

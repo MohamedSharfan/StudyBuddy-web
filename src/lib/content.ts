@@ -145,7 +145,11 @@ export type MathsFormula = {
   note?: string;
   notes?: Record<string, string>;
 };
+/** The Revision page of a Mathematics chapter (markdown, drawn with maths): what to remember before the exam. */
+export type MathsRevise = { keyPoints: string; rules: string[]; mistakes: string[]; tips: string[] };
 export type MathsContent = {
+  /** Mathematics: the chapter's one-page revision (built from the notes). */
+  revise?: MathsRevise;
   subtopics: string[];
   notes: Record<string, MathsNotes | null>;
   cards: Flashcard[];

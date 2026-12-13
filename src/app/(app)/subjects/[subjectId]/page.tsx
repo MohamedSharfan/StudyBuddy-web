@@ -153,7 +153,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
 
         <FreeOffer className="mt-4" />
 
-        {pathway && subject.pathways && (
+        {pathway && subject.pathways && subject.pathways.length > 1 && (
           <section className="mt-5" aria-labelledby="pathway-heading">
             <h2 id="pathway-heading" className="font-bold mb-1">
               Choose your pathway
