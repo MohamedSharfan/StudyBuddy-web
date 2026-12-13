@@ -1594,3 +1594,23 @@ html.focus-mode .panda-launcher {
 .m-graph-challenge button {
   margin-top: 0;
 }
+.m-geo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.m-geo-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--g3);
+}
+.m-geo-presets {
+  display: flex;
+  gap: 0.5rem;
+}
+.m-geo-presets .m-graph-reset {
+  margin-top: 0;
+}

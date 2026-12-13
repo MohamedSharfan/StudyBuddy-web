@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import GraphLab, { type GraphLabProps } from "./maths/GraphLab";
+import GeoLab, { type GeoLabProps } from "./maths/GeoLab";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
@@ -188,7 +189,9 @@ const components: Components = {
     const className = code?.properties?.className;
     if (Array.isArray(className) && className.includes("language-graph")) {
       try {
-        return <GraphLab {...(JSON.parse(textOf(code)) as GraphLabProps)} />;
+        const widget = JSON.parse(textOf(code)) as GraphLabProps | GeoLabProps;
+        const isGeo = (w: GraphLabProps | GeoLabProps): w is GeoLabProps => w.kind === "triangle" || w.kind === "circle" || w.kind === "trig";
+        return isGeo(widget) ? <GeoLab {...widget} /> : <GraphLab {...widget} />;
       } catch {
         return null;
       }
