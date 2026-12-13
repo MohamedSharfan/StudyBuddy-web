@@ -54,6 +54,7 @@ export type MathsBlock =
       tip?: string;
       image?: MathsDiagram;
     }
+  | { type: "widget"; widget: Record<string, unknown> }
   | { type: string; label: string; text?: string; math?: string; items?: string[]; table?: string[][]; head?: string[]; caption?: string };
 export type MathsNotes = {
   intro: string;

@@ -26,6 +26,8 @@ import { isNumberColumn } from "@/lib/tables";
 import { MathText } from "@/components/MathText";
 import "katex/dist/katex.min.css";
 import { Markdown } from "@/components/Markdown";
+import ExperimentFlow from "@/components/maths/ExperimentFlow";
+import { MathsWidget, type MathsWidgetProps } from "@/components/maths/MathsWidget";
 import { slugify } from "@/components/Markdown";
 
 /** id of a concept heading (used by the reader's contents list). */
@@ -141,6 +143,7 @@ export function MathsFigure({ d }: { d: MathsDiagram }) {
 
 function Block({ b }: { b: MathsBlock }) {
   if (b.type === "diagram" && "src" in b) return <MathsFigure d={b} />;
+  if (b.type === "widget" && "widget" in b) return <MathsWidget {...(b.widget as MathsWidgetProps)} />;
 
   if (b.type === "experiment" && "aim" in b)
     return (
@@ -165,36 +168,23 @@ function Block({ b }: { b: MathsBlock }) {
             </p>
           </Part>
         )}
-        {b.steps.length > 0 && (
-          <Part title="What to do">
-            <List items={b.steps} ordered />
-          </Part>
-        )}
         {b.precautions && b.precautions.length > 0 && (
           <Part title="Take care to">
             <List items={b.precautions} />
           </Part>
         )}
-        {b.observations && (
-          <Part title="What you see">
-            <MathText text={b.observations} block />
-          </Part>
-        )}
-        {b.conclusion && (
-          <Part title="Conclusion">
-            <MathText text={b.conclusion} block />
-          </Part>
-        )}
-        {b.explanation && (
-          <Part title="Why">
-            <MathText text={b.explanation} block />
-          </Part>
-        )}
-        {b.tip && (
-          <Part title="Exam tip">
-            <MathText text={b.tip} block />
-          </Part>
-        )}
+        <ExperimentFlow
+          lang={/[\u0B80-\u0BFF]/.test(b.aim) ? "ta" : "en"}
+          steps={b.steps.map((st, i) => (
+            <MathText key={i} text={st} />
+          ))}
+          results={[
+            ...(b.observations ? [{ title: "What you see", node: <Part title="What you see"><MathText text={b.observations} block /></Part> }] : []),
+            ...(b.conclusion ? [{ title: "Conclusion", node: <Part title="Conclusion"><MathText text={b.conclusion} block /></Part> }] : []),
+            ...(b.explanation ? [{ title: "Why", node: <Part title="Why"><MathText text={b.explanation} block /></Part> }] : []),
+            ...(b.tip ? [{ title: "Exam tip", node: <Part title="Exam tip"><MathText text={b.tip} block /></Part> }] : []),
+          ]}
+        />
       </div>
     );
 

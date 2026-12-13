@@ -19,6 +19,7 @@ import { mergePathways } from "./maths-merge.mjs";
 import { reviseNotes } from "./maths-revise.mjs";
 import { stepWorkings } from "./maths-steps.mjs";
 import { mergeScienceNotes } from "./science-merge.mjs";
+import { addScienceWidgets } from "./science-widgets.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -1952,7 +1953,8 @@ function readScienceGrade(subject, grade, img) {
     .map((ch) => {
       const id = ch.chapter_id;
       const topicNumbers = new Map((ch.topics || []).map((t) => [t.topic_id, t.topic_number]));
-      const pathwayNotes = { all: mergeScienceNotes(sciNotes(ch.pathways?.foundation, topicNumbers, img), sciNotes(ch.pathways?.standard, topicNumbers, img)) };
+      const merged = mergeScienceNotes(sciNotes(ch.pathways?.foundation, topicNumbers, img), sciNotes(ch.pathways?.standard, topicNumbers, img));
+      const pathwayNotes = { all: addScienceWidgets(merged, grade, ch.chapter_number, subject.lang) };
       const cardList = cardsBy.get(id)?.flashcards ?? [];
       const quizList = quizBy.get(id)?.questions ?? [];
       const ppList = [...(papersBy.get(id)?.questions ?? [])].sort((a, b) => a.display_order - b.display_order);
