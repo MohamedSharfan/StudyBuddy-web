@@ -17,6 +17,7 @@ import path from "node:path";
 import { addMathsWidgets, withoutWidgets } from "./maths-widgets.mjs";
 import { mergePathways } from "./maths-merge.mjs";
 import { reviseNotes } from "./maths-revise.mjs";
+import { stepWorkings } from "./maths-steps.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -1514,7 +1515,7 @@ function combinedNote(medium, grade, number) {
   const s = updatedChapter(medium, grade, number, "standard");
   if (!f || !s) return null;
   const lesson = addMathsWidgets(displayMath(f.content_markdown), grade, number, medium);
-  const markdown = mergePathways(lesson, displayMath(s.content_markdown), m.labels).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
+  const markdown = mergePathways(stepWorkings(lesson, medium), displayMath(s.content_markdown), m.labels).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
   const concepts = [...lesson.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: taMarkdownMath(match[1]), blocks: [] }));
   const revise = reviseNotes([lesson, displayMath(s.content_markdown)]);
   return { intro: "", remember: "", markdown, concepts, revise };

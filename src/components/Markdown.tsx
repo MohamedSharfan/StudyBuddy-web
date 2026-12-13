@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import GraphLab, { type GraphLabProps } from "./maths/GraphLab";
 import GeoLab, { type GeoLabProps } from "./maths/GeoLab";
+import StepReveal from "./maths/StepReveal";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
@@ -197,6 +198,17 @@ const components: Components = {
           <div className="m-more-body">{markdownElements(text.slice(nl + 1), true)}</div>
         </details>
       );
+    }
+    // ````````steps: the working of a worked example, one step at a time (see scripts/maths-steps.mjs).
+    if (Array.isArray(className) && className.includes("language-steps")) {
+      const text = textOf(code);
+      const nl = text.indexOf("\n");
+      const items = text
+        .slice(nl + 1)
+        .split("\n=====\n")
+        .map((block, i) => <React.Fragment key={i}>{markdownElements(block, true)}</React.Fragment>);
+      const lang = text.slice(0, nl);
+      return <StepReveal items={items} lang={lang.trim() === "ta" ? "ta" : "en"} />;
     }
     if (Array.isArray(className) && className.includes("language-graph")) {
       try {
