@@ -1006,6 +1006,7 @@ function mathsNotes(p) {
 /** Plain text of a pathway's notes: reading time and the AI tutor's search. */
 function mathsNotesText(n) {
   if (!n) return "";
+  if (n.markdown) return taMarkdownMath(n.markdown);
   const parts = [n.intro, n.remember];
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
@@ -1040,7 +1041,7 @@ function readMathsGrade(subject, grade) {
     .sort((a, b) => a.sequence - b.sequence)
     .map((ch) => {
       const id = ch.chapter_id;
-      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, mathsNotes(ch.pathways?.[p])]));
+      const pathwayNotes = Object.fromEntries(PATHWAYS.map((p) => [p, updatedNote("en", grade, ch.sequence, p) || mathsNotes(ch.pathways?.[p])]));
 
       // Flashcards and quiz: each item lists its pathways; the order per pathway is given by id.
       const cardList = cardsBy.get(id)?.cards ?? [];
@@ -1250,7 +1251,7 @@ function taNotes(sections) {
 /** Plain text of a pathway's notes (Tamil): reading time and the AI tutor's search. */
 function taNotesText(n) {
   if (!n) return "";
-  if (n.markdown) return n.markdown;
+  if (n.markdown) return taMarkdownMath(n.markdown);
   const parts = [];
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
@@ -1357,7 +1358,7 @@ function taOrder(ch, list) {
   );
 }
 
-/** Match the English notes import: render the new LaTeX markdown as readable plain maths. */
+/** LaTeX → readable plain text. Only for what is not drawn as maths: reading time, the AI tutor's search, headings. */
 function taMarkdownMath(text) {
   let out = text.replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)");
   for (let i = 0; i < 8; i++) {
@@ -1400,33 +1401,83 @@ function taMarkdownMath(text) {
     .replace(/\\bar\s*([A-Za-z])/g, "$1̄");
 }
 
-let taUpdatedNotesCache;
-function taUpdatedNote(grade, number, pathway) {
-  if (taUpdatedNotesCache === undefined) {
-    taUpdatedNotesCache = {};
+/**
+ * The new notes (one JSON per pathway, all chapters) are kept as written: markdown with LaTeX maths between $ signs,
+ * which the page draws with KaTeX. Only the picture paths are pointed at the folder the pictures are published to.
+ */
+const MATHS_UPDATED = {
+  en: { dir: path.join(CONTENT, "maths-ol-en", "updated_notes"), file: "Mathematics_English_", assets: "/maths/notes/assets/", out: path.join(ROOT, "public", "maths", "notes") },
+  ta: { dir: MATHS_TA_UPDATED_NOTES, file: "Mathematics_Tamil_", assets: "/maths/ta/notes/assets/", out: MATHS_TA_UPDATED_PUBLIC },
+};
+/**
+ * The notes write many display equations as one line, $$ ... $$, directly between lines of text. A markdown parser
+ * reads that as maths inside the sentence (it cannot be centred, and a long one runs off the screen). Putting the
+ * $$ on their own lines makes it a display equation: centred, and scrolling sideways when wider than a phone.
+ */
+function displayMath(markdown) {
+  const lines = markdown.split("\n");
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const open = lines[i].match(/^(>[ \t]*)?\$\$(?!\$)(.*)$/);
+    if (!open) {
+      out.push(lines[i]);
+      continue;
+    }
+    const quote = open[1] ? "> " : "";
+    const body = [];
+    let end = -1;
+    let tail = "";
+    for (let j = i; j < lines.length && j < i + 80; j++) {
+      const text = j === i ? open[2] : quote ? lines[j].replace(/^>[ \t]?/, "") : lines[j];
+      const close = text.indexOf("$$");
+      if (close >= 0) {
+        if (text.slice(0, close).trim()) body.push(text.slice(0, close));
+        tail = text.slice(close + 2).trim();
+        end = j;
+        break;
+      }
+      if (text.trim()) body.push(text);
+    }
+    if (end < 0 || tail || !body.length) {
+      out.push(lines[i]);
+      continue;
+    }
+    const blank = quote ? ">" : "";
+    out.push(blank, `${quote}$$`, ...body.map((l) => quote + l), `${quote}$$`, blank);
+    i = end;
+  }
+  return out.join("\n");
+}
+
+const updatedNotesCache = {};
+function updatedNote(medium, grade, number, pathway) {
+  const m = MATHS_UPDATED[medium];
+  if (updatedNotesCache[medium] === undefined) {
+    updatedNotesCache[medium] = {};
     for (const p of PATHWAYS) {
-      const file = path.join(MATHS_TA_UPDATED_NOTES, `Mathematics_Tamil_${p[0].toUpperCase()}${p.slice(1)}_Notes.json`);
+      const file = path.join(m.dir, m.file + p[0].toUpperCase() + p.slice(1) + "_Notes.json");
       if (!exists(file)) {
-        taUpdatedNotesCache = null;
+        updatedNotesCache[medium] = null;
         break;
       }
       const data = JSON.parse(read(file));
-      taUpdatedNotesCache[p] = new Map(data.grades.flatMap((g) => g.chapters.map((ch) => [`${g.grade}:${ch.chapter_number}`, ch])));
+      updatedNotesCache[medium][p] = new Map(data.grades.flatMap((g) => g.chapters.map((ch) => [g.grade + ":" + ch.chapter_number, ch])));
     }
   }
-  if (!taUpdatedNotesCache) return null;
-  const chapter = taUpdatedNotesCache[pathway].get(`${grade}:${number}`);
-  if (!chapter) throw new Error(`Missing updated Tamil Mathematics ${pathway} notes for Grade ${grade}, Chapter ${number}`);
-  const markdown = taMarkdownMath(chapter.content_markdown).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](/maths/ta/notes/assets/$2)");
-  const concepts = [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: match[1], blocks: [] }));
+  if (!updatedNotesCache[medium]) return null;
+  const chapter = updatedNotesCache[medium][pathway].get(grade + ":" + number);
+  if (!chapter) throw new Error("Missing updated " + medium + " Mathematics " + pathway + " notes for Grade " + grade + ", Chapter " + number);
+  const markdown = displayMath(chapter.content_markdown).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
+  const concepts = [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: taMarkdownMath(match[1]), blocks: [] }));
   return { intro: "", remember: "", markdown, concepts };
 }
 
-function publishTamilNoteAssets() {
-  const assets = path.join(MATHS_TA_UPDATED_NOTES, "assets");
-  if (exists(assets)) {
-    fs.mkdirSync(MATHS_TA_UPDATED_PUBLIC, { recursive: true });
-    fs.cpSync(assets, path.join(MATHS_TA_UPDATED_PUBLIC, "assets"), { recursive: true });
+function publishMathsNoteAssets() {
+  for (const m of Object.values(MATHS_UPDATED)) {
+    const assets = path.join(m.dir, "assets");
+    if (!exists(assets)) continue;
+    fs.mkdirSync(m.out, { recursive: true });
+    fs.cpSync(assets, path.join(m.out, "assets"), { recursive: true });
   }
 }
 
@@ -1445,7 +1496,7 @@ function readMathsGradeTa(subject, grade) {
     .map((ch) => {
       const id = ch.chapter_id;
       const pathwayNotes = Object.fromEntries(
-        PATHWAYS.map((p) => [p, taUpdatedNote(grade, ch.chapter_sequence, p) || taNotes(ch.pathways?.[p])]),
+        PATHWAYS.map((p) => [p, updatedNote("ta", grade, ch.chapter_sequence, p) || taNotes(ch.pathways?.[p])]),
       );
       const cardList = cardsBy.get(id)?.cards ?? [];
       const cardOrder = taOrder(cardsBy.get(id), cardList);
@@ -2255,7 +2306,7 @@ const SCIENCE_PATHWAYS = [
 ];
 
 function build() {
-  publishTamilNoteAssets();
+  publishMathsNoteAssets();
   fs.mkdirSync(OUT_CHAPTERS, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_CATALOG), { recursive: true });
   for (const f of fs.readdirSync(OUT_CHAPTERS)) fs.unlinkSync(path.join(OUT_CHAPTERS, f));

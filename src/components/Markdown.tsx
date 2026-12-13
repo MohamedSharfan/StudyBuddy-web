@@ -2,6 +2,8 @@ import Link from "@/components/ui/Link";
 import React from "react";
 import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
@@ -190,23 +192,15 @@ const components: Components = {
   h3({ node, children }) {
     return <h3 id={slugify(textOf(node as HastNode))}>{children}</h3>;
   },
-  span({ node, children }) {
+  span({ node, children, ...rest }) {
     const props = node as HastNode | undefined;
     const icon = props?.properties?.dataContentIcon;
     if (typeof icon === "string") {
       const Icon = MARKERS[icon] ?? MARKERS[icon.replace(/\ufe0f/g, "")];
       if (Icon) return <Icon size={17} className="content-marker" aria-hidden="true" />;
     }
-    const className = props?.properties?.className;
-    return (
-      <span
-        className={Array.isArray(className) ? className.join(" ") : typeof className === "string" ? className : undefined}
-        lang={typeof props?.properties?.lang === "string" ? props.properties.lang : undefined}
-        aria-label={typeof props?.properties?.ariaLabel === "string" ? props.properties.ariaLabel : undefined}
-      >
-        {children}
-      </span>
-    );
+    // className, lang, aria-label and (for KaTeX maths) style come through as they are.
+    return <span {...rest}>{children}</span>;
   },
   table({ node, children }) {
     const props = (node as HastNode | undefined)?.properties;
@@ -258,6 +252,10 @@ const components: Components = {
 
 const remarkPlugins = [remarkGfm];
 const rehypePlugins = [rehypeTableLabels, rehypeArabicSpans, rehypeFractions, rehypeContentMarkers];
+/** Mathematics notes are written in LaTeX between $ signs (never in the other subjects, where $ is just a dollar sign). */
+const mathRemarkPlugins = [remarkGfm, remarkMath];
+// Last, so nothing above touches the maths. Tamil words inside \text{} have no KaTeX glyph and use the page font.
+const mathRehypePlugins = [...rehypePlugins, [rehypeKatex, { throwOnError: false, strict: "ignore", output: "htmlAndMathml" }]] as typeof rehypePlugins;
 
 /**
  * Turning markdown into page elements is the most expensive part of a notes page (about three quarters of its
@@ -269,17 +267,22 @@ const rendered = new Map<string, React.ReactElement>();
 let renderedChars = 0;
 const MAX_RENDERED_CHARS = 4_000_000;
 
-function markdownElements(source: string) {
-  const hit = rendered.get(source);
+function markdownElements(source: string, math: boolean) {
+  const cacheKey = math ? `\u0000m${source}` : source;
+  const hit = rendered.get(cacheKey);
   if (hit) {
     // Most recently used goes last, so the oldest is dropped first.
-    rendered.delete(source);
-    rendered.set(source, hit);
+    rendered.delete(cacheKey);
+    rendered.set(cacheKey, hit);
     return hit;
   }
-  const out = renderMarkdown({ children: source, remarkPlugins, rehypePlugins, components });
-  rendered.set(source, out);
-  renderedChars += source.length;
+  const out = renderMarkdown(
+    math
+      ? { children: source, remarkPlugins: mathRemarkPlugins, rehypePlugins: mathRehypePlugins, components }
+      : { children: source, remarkPlugins, rehypePlugins, components },
+  );
+  rendered.set(cacheKey, out);
+  renderedChars += cacheKey.length;
   for (const [key] of rendered) {
     if (renderedChars <= MAX_RENDERED_CHARS) break;
     rendered.delete(key);
@@ -288,10 +291,10 @@ function markdownElements(source: string) {
   return out;
 }
 
-export function Markdown({ children, className = "", size }: { children: string; className?: string; size?: number }) {
+export function Markdown({ children, className = "", size, math = false }: { children: string; className?: string; size?: number; math?: boolean }) {
   return (
     <div className={`prose-sb ${className}`} style={size ? ({ "--fs": `${size}rem` } as React.CSSProperties) : undefined}>
-      {markdownElements(children)}
+      {markdownElements(children, math)}
     </div>
   );
 }

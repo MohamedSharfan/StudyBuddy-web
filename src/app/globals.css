@@ -946,6 +946,57 @@ ol.m-steps {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
 }
+/* Worked layouts (long division, square roots, column working) are fenced blocks: one even-width box, columns
+   lined up, scrolling sideways on a narrow phone instead of wrapping. The inline-code look above must not repeat
+   on every line inside it. */
+.prose-sb pre {
+  margin: 1.1em 0;
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-sb pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: inherit;
+}
+/* Mathematics (KaTeX): a touch smaller than its default so formulas sit level with the reading text; long
+   display equations scroll sideways on a phone instead of pushing the page wide. */
+.prose-sb .katex {
+  font-size: 1.07em;
+  text-indent: 0;
+}
+.prose-sb .katex-display {
+  margin: 1em 0;
+  padding: 0.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-sb td .katex-display,
+.prose-sb th .katex-display {
+  margin: 0.2em 0;
+}
+.note-reader[data-theme="paper"] .prose-sb pre {
+  background: rgba(0, 0, 0, 0.045);
+}
+@media (max-width: 639px) {
+  .prose-sb pre {
+    font-size: 0.8rem;
+    padding: 0.75em 0.85em;
+  }
+}
 .prose-sb .ar {
   font-family: var(--font-arabic);
   font-size: 1.3em;
