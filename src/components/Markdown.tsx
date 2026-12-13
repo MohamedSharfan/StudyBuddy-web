@@ -235,8 +235,8 @@ const components: Components = {
   },
   // History pictures carry dimensions in the hash; Mathematics notes use packaged SVGs.
   img({ src, alt }) {
-    if (typeof src !== "string" || (!src.startsWith("/history/") && !src.startsWith("/maths/notes/"))) return null;
-    if (src.startsWith("/maths/notes/"))
+    if (typeof src !== "string" || (!src.startsWith("/history/") && !src.startsWith("/maths/notes/") && !src.startsWith("/maths/ta/notes/"))) return null;
+    if (src.startsWith("/maths/notes/") || src.startsWith("/maths/ta/notes/"))
       return (
         <span className="note-figure">
           {/* eslint-disable-next-line @next/next/no-img-element */}
