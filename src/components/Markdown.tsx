@@ -4,6 +4,7 @@ import renderMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import GraphLab, { type GraphLabProps } from "./maths/GraphLab";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
@@ -136,7 +137,8 @@ function rehypeArabicSpans() {
   return (tree: HastNode) => visit(tree);
 }
 
-const FRACTION_RUN = new RegExp(`([${Object.keys(FRACTIONS).join("")}])`, "u");
+const BLANK_RUN = /([□☐▢◻⬜])/u;
+const SYMBOL_RUN = new RegExp(`([${Object.keys(FRACTIONS).join("")}□☐▢◻⬜])`, "u");
 
 /** ½ ⅓ ⅔ … are drawn as a small fraction (as in Maths), so they never depend on the font having them. */
 function rehypeFractions() {
@@ -144,10 +146,19 @@ function rehypeFractions() {
     if (node.tagName === "code" || node.tagName === "pre" || !node.children) return;
     const out: HastNode[] = [];
     for (const child of node.children) {
-      if (child.type === "text" && child.value && FRACTION_RUN.test(child.value)) {
-        child.value.split(FRACTION_RUN).forEach((part, i) => {
+      if (child.type === "text" && child.value && SYMBOL_RUN.test(child.value)) {
+        child.value.split(SYMBOL_RUN).forEach((part, i) => {
           if (!part) return;
           if (i % 2 === 0) return out.push({ type: "text", value: part });
+          if (BLANK_RUN.test(part)) {
+            out.push({
+              type: "element",
+              tagName: "span",
+              properties: { className: ["m-blank"], role: "img", ariaLabel: "blank" },
+              children: [{ type: "text", value: "?" }],
+            });
+            return;
+          }
           const [n, d] = FRACTIONS[part];
           out.push({
             type: "element",
@@ -171,6 +182,19 @@ function rehypeFractions() {
 }
 
 const components: Components = {
+  // ```graph {json}``` in the Mathematics notes is an interactive graph (see scripts/maths-widgets.mjs).
+  pre({ node, children }) {
+    const code = (node as HastNode | undefined)?.children?.[0];
+    const className = code?.properties?.className;
+    if (Array.isArray(className) && className.includes("language-graph")) {
+      try {
+        return <GraphLab {...(JSON.parse(textOf(code)) as GraphLabProps)} />;
+      } catch {
+        return null;
+      }
+    }
+    return <pre>{children}</pre>;
+  },
   blockquote({ node, children }) {
     const marker = findAll(node as HastNode, "span").find((span) => span.properties?.dataContentIcon)?.properties?.dataContentIcon;
     const markerKey = typeof marker === "string" ? marker.replace(/\ufe0f/g, "") : "";
@@ -194,6 +218,17 @@ const components: Components = {
   },
   span({ node, children, ...rest }) {
     const props = node as HastNode | undefined;
+    const classNames = props?.properties?.className;
+    if (
+      Array.isArray(classNames) &&
+      classNames.includes("amsrm") &&
+      textOf(props) === "□"
+    )
+      return (
+        <span className="m-blank" role="img" aria-label="blank">
+          ?
+        </span>
+      );
     const icon = props?.properties?.dataContentIcon;
     if (typeof icon === "string") {
       const Icon = MARKERS[icon] ?? MARKERS[icon.replace(/\ufe0f/g, "")];

@@ -14,6 +14,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { addMathsWidgets, withoutWidgets } from "./maths-widgets.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -1006,7 +1007,7 @@ function mathsNotes(p) {
 /** Plain text of a pathway's notes: reading time and the AI tutor's search. */
 function mathsNotesText(n) {
   if (!n) return "";
-  if (n.markdown) return taMarkdownMath(n.markdown);
+  if (n.markdown) return taMarkdownMath(withoutWidgets(n.markdown));
   const parts = [n.intro, n.remember];
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
@@ -1251,7 +1252,7 @@ function taNotes(sections) {
 /** Plain text of a pathway's notes (Tamil): reading time and the AI tutor's search. */
 function taNotesText(n) {
   if (!n) return "";
-  if (n.markdown) return taMarkdownMath(n.markdown);
+  if (n.markdown) return taMarkdownMath(withoutWidgets(n.markdown));
   const parts = [];
   for (const c of n.concepts) {
     parts.push(`## ${c.title}`);
@@ -1467,7 +1468,7 @@ function updatedNote(medium, grade, number, pathway) {
   if (!updatedNotesCache[medium]) return null;
   const chapter = updatedNotesCache[medium][pathway].get(grade + ":" + number);
   if (!chapter) throw new Error("Missing updated " + medium + " Mathematics " + pathway + " notes for Grade " + grade + ", Chapter " + number);
-  const markdown = displayMath(chapter.content_markdown).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
+  const markdown = addMathsWidgets(displayMath(chapter.content_markdown), grade, number, medium).replace(/!\[([^\]]*)\]\(assets\/([^)]+)\)/g, "![$1](" + m.assets + "$2)");
   const concepts = [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => ({ title: taMarkdownMath(match[1]), blocks: [] }));
   return { intro: "", remember: "", markdown, concepts };
 }
