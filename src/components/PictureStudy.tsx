@@ -62,7 +62,7 @@ function Facts({ p, en, limit }: { p: StudyPicture; en: boolean; limit?: number 
       {notes.length > 0 && (
         <div className="mt-4">
           <p className="text-xs font-bold text-gold uppercase tracking-wide">{s.remember}</p>
-          <ul className="mt-2 space-y-1.5 text-[0.95rem] leading-relaxed">
+          <ul className={`mt-2 space-y-1.5 ${en ? "text-[0.95rem] leading-relaxed" : "text-[max(1rem,16px)] leading-[1.85] [overflow-wrap:anywhere]"}`}>
             {notes.map((n, i) => (
               <li key={i} className="flex gap-2.5">
                 <span className="text-neon flex-none">•</span>
@@ -97,10 +97,10 @@ function Viewer({ pictures, index, onMove, onClose, en }: { pictures: StudyPictu
 
   // portal: the page wrapper animates with a transform, which would trap a fixed overlay inside it
   return createPortal(
-    <div className="fixed inset-0 z-[70] bg-bg/95 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-label={p.title} onClick={onClose}>
+    <div lang={en ? "en" : "ta"} className="fixed inset-0 z-[70] bg-bg/95 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-label={p.title} onClick={onClose}>
       <div className="max-w-[860px] mx-auto px-4 py-4 sm:py-8" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-sm text-muted font-semibold">
+          <span className="chapter-title text-sm text-muted font-semibold">
             {index + 1} / {pictures.length}
             {p.chapterLabel && ` · ${p.chapterLabel}`}
           </span>
@@ -121,7 +121,7 @@ function Viewer({ pictures, index, onMove, onClose, en }: { pictures: StudyPictu
         </div>
         <div className="glass p-5 mt-3">
           {p.fig && <p className="eyebrow">{p.fig}</p>}
-          <h2 className="font-bold text-lg leading-snug mt-0.5">{p.title}</h2>
+          <h2 className="chapter-title font-bold text-lg leading-snug mt-0.5">{p.title}</h2>
           <Facts p={p} en={en} />
         </div>
       </div>
@@ -159,7 +159,7 @@ function Gallery({ pictures, en }: { pictures: StudyPicture[]; en: boolean }) {
                     </span>
                     <span className="p-2.5 flex-1">
                       {p.fig && <span className="block text-[11px] font-bold text-gold">{p.fig}</span>}
-                      <span className="block text-[13px] font-semibold leading-snug line-clamp-3">{p.title}</span>
+                      <span className={`block font-semibold ${en ? "text-[13px] leading-snug line-clamp-3" : "chapter-title text-[15px]"}`}>{p.title}</span>
                     </span>
                   </button>
                 </li>
@@ -272,7 +272,7 @@ function Test({ pictures, en }: { pictures: StudyPicture[]; en: boolean }) {
           {revealed ? (
             <div className="mt-4 px-1 pop">
               {p.fig && <p className="text-xs font-bold text-gold">{p.fig}</p>}
-              <p className="font-bold text-lg leading-snug">{p.title}</p>
+              <p className="chapter-title font-bold text-lg leading-snug">{p.title}</p>
               <Facts p={p} en={en} limit={4} />
             </div>
           ) : (

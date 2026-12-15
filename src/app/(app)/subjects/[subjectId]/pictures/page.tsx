@@ -159,7 +159,7 @@ export default async function PicturesHub({ params, searchParams }: { params: Pa
                           {en ? `Chapter ${c.number}` : `அலகு ${c.number}`} · {en ? `${c.pictures.length} pictures` : `${c.pictures.length} படங்கள்`}
                           {!open && " · 🔒"}
                         </span>
-                        <span className="block font-semibold text-sm leading-snug truncate">{summary?.title ?? c.title}</span>
+                        <span className="chapter-title block font-semibold text-sm leading-snug truncate">{summary?.title ?? c.title}</span>
                       </span>
                       <ChevronRight size={18} className="text-muted flex-none" />
                     </Link>

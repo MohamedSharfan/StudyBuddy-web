@@ -20,6 +20,7 @@ import { reviseNotes } from "./maths-revise.mjs";
 import { stepWorkings } from "./maths-steps.mjs";
 import { mergeScienceNotes } from "./science-merge.mjs";
 import { addScienceWidgets } from "./science-widgets.mjs";
+import { tamilReading } from "./tamil-reading.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -2088,7 +2089,7 @@ function taActivity(data) {
 
 function taReveal(enabled, label, markdown) {
   if (!enabled || !markdown) return markdown;
-  return taActivity({ kind: "reveal", label, markdown });
+  return taActivity({ kind: "reveal", label, markdown: tamilReading(markdown) });
 }
 
 function taTryYourself(items, interactive) {
@@ -2224,7 +2225,8 @@ function tamilNotes(rec, written, practice) {
   const objectives = (c.themes?.length ? c.themes : c.key_points?.length ? c.key_points : c.quick_revision?.length ? c.quick_revision : c.structure || c.remember || [])
     .slice(0, 6)
     .map((x) => plain(taText(x)));
-  return { title: rec.title, body, studyBody: tamilNotesBody(rec, written, practice, true), objectives, headings, minutes: minutesOf(body) };
+  const studyBody = tamilReading(tamilNotesBody(rec, written, practice, true));
+  return { title: rec.title, body, studyBody, objectives, headings, minutes: minutesOf(body) };
 }
 
 const taOption = (o) => ({ key: String(o.option), text: taText(o.text) });

@@ -5,6 +5,8 @@ import { isMostlyArabic, withArabic } from "./ArabicText";
 const Markdown = dynamic(() => import("./Markdown").then((m) => m.Markdown));
 
 function inline(line: string) {
+  // Shared instructions above a group of past-paper questions.
+  if (/^\*\([^*]+\)\*$/.test(line)) return <em>{withArabic(line.slice(1, -1))}</em>;
   return line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{withArabic(part.slice(2, -2))}</strong> : <span key={i}>{withArabic(part)}</span>,
   );

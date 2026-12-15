@@ -44,7 +44,7 @@ export function ChapterList({ items, showProgress = true, unit = "Chapter" }: { 
                   {locked && <span className="text-gold font-semibold">Premium</span>}
                   {showProgress && it.next && <span className="text-gold font-semibold">Up next</span>}
                 </span>
-                <span className={`block font-semibold leading-snug truncate ${locked ? "text-muted" : ""}`}>
+                <span className={`chapter-title block font-semibold leading-snug truncate ${locked ? "text-muted" : ""}`}>
                   {c.title}
                 </span>
               </span>

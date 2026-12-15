@@ -322,7 +322,7 @@ export function MathsQuizRunner({
                   >
                     {correct ? <Check size={18} strokeWidth={3} /> : wrong ? <X size={18} strokeWidth={3} /> : o.key}
                   </span>
-                  <span className="font-semibold leading-snug">
+                  <span className="quiz-choice font-semibold leading-snug">
                     <MathText text={o.text} />
                   </span>
                   <kbd className="ml-auto hidden sm:block text-[10px] text-faint">{i + 1}</kbd>

@@ -67,10 +67,10 @@ function BrowseMcq({ q }: { q: PastMcq }) {
         <span className="chip">{q.reference}</span>
       </div>
       <RichText text={q.prompt} className="font-bold !text-white" />
-      <ul className="mt-3 grid sm:grid-cols-2 gap-2 text-sm">
+      <ul className="paper-options mt-3 grid sm:grid-cols-2 gap-2 text-sm">
         {q.options.map((o) => (
           <li key={o.key} className={`rounded-xl px-3 py-2 border ${show && o.key === q.answer ? "border-gold bg-card-2" : "border-line"}`}>
-            <b className="text-lilac">{o.key}.</b> {withArabic(o.text)}
+            <b className="text-lilac">{o.key}.</b> <span>{withArabic(o.text)}</span>
           </li>
         ))}
       </ul>

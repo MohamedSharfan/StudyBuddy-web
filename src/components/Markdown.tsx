@@ -53,6 +53,9 @@ function rehypeContentMarkers() {
     const out: HastNode[] = [];
     for (const child of node.children) {
       if (child.type === "text" && child.value) {
+        // Markdown emits both <br> and a newline for a hard break. The reader
+        // preserves soft line breaks, so keeping both would add an empty line.
+        if (out.at(-1)?.tagName === "br") child.value = child.value.replace(/^\n/, "");
         let last = 0;
         for (const match of child.value.matchAll(iconPattern)) {
           const index = match.index ?? 0;
@@ -97,6 +100,17 @@ function rehypeTableLabels() {
     for (const table of findAll(tree, "table")) {
       const rows = findAll(table, "tr");
       if (!rows.length) continue;
+      // Past papers mark multiple statements in a cell with literal <br> tags.
+      // Recognise only the break itself, without enabling arbitrary HTML.
+      for (const row of rows) {
+        for (const cell of cellsOf(row)) {
+          cell.children = cell.children?.map((node) =>
+            node.type === "raw" && /^<br\s*\/?>$/i.test(node.value ?? "")
+              ? { type: "element", tagName: "br", properties: {}, children: [] }
+              : node,
+          );
+        }
+      }
       const labels = cellsOf(rows[0]).map((c) => textOf(c).trim());
       // A cell can't be narrower than its longest word. If the longest words of all columns add up to
       // more than about 24 characters they can't sit side by side on a phone, so stack those too.

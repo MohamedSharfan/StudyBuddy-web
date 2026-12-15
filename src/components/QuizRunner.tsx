@@ -165,7 +165,11 @@ export function QuizRunner({
                 const right = w.options.find((o) => o.key === w.answer);
                 return (
                   <li key={i} className="rounded-2xl border border-line p-4">
-                    <p className="font-bold whitespace-pre-wrap">{w.prompt}</p>
+                    {w.prompt.includes("|") ? (
+                      <RichText text={w.prompt} className="font-bold !text-white" />
+                    ) : (
+                      <p className="font-bold whitespace-pre-wrap">{withArabic(w.prompt)}</p>
+                    )}
                     {yours && (
                       <p className="text-sm mt-2 text-lilac">
                         <X size={15} className="inline" /> {yours.key}. {yours.text}
@@ -250,7 +254,7 @@ export function QuizRunner({
                 >
                   {correct ? <Check size={18} strokeWidth={3} /> : wrong ? <X size={18} strokeWidth={3} /> : o.key}
                 </span>
-                <span className="font-semibold leading-snug">{withArabic(o.text)}</span>
+                <span className="quiz-choice font-semibold leading-snug">{withArabic(o.text)}</span>
                 <kbd className="ml-auto hidden sm:block text-[10px] text-faint">{i + 1}</kbd>
               </button>
             );

@@ -1064,10 +1064,21 @@ ol.m-steps {
   .prose-sb td {
     padding: 0.5rem 0.6rem;
   }
+  .note-reader .nr-body {
+    font-size: calc(var(--nr-size, 1.06) * 0.95rem);
+  }
+  .prose-sb .table-wrap {
+    container: note-table / inline-size;
+  }
+}
 
-  /* Tables with 3+ columns become one card per row: the first value as the card's title, then each other
-     value under its column heading. Soft cards, no lines. */
+/* Sidebars and nested exercises can leave less space than the viewport suggests. */
+.prose-sb:lang(ta) .table-wrap {
+  container: note-table / inline-size;
+}
+@container note-table (max-width: 38rem) {
   .prose-sb table[data-stack] {
+    display: block;
     border: 0;
     border-radius: 0;
     overflow: visible;
@@ -1114,8 +1125,9 @@ ol.m-steps {
     font-weight: 700;
     color: var(--p-head, #fff);
   }
-  .prose-sb table[data-stack] td:first-child::before {
-    display: none !important;
+  .prose-sb:not(:lang(ta)) table[data-stack] td:first-child::before,
+  .prose-sb table[data-stack][data-num] td:first-child::before {
+    display: none;
   }
   /* A "No." column shows as a small number badge beside the card's title */
   .prose-sb table[data-stack][data-num] tr {
@@ -1152,13 +1164,106 @@ ol.m-steps {
     display: none;
   }
 
-  .note-reader .nr-body {
-    font-size: calc(var(--nr-size, 1.06) * 0.95rem);
+  /* A comparison needs its first heading too, especially opposite word forms. */
+  .prose-sb:lang(ta) table[data-stack] td[data-label]::before {
+    font-size: 0.9em;
+    letter-spacing: normal;
+    line-height: 1.75;
   }
-  /* Tamil letters sit taller: give them a little more room between lines */
-  [lang="ta"] .note-reader .prose-sb {
-    line-height: 1.85;
+  .prose-sb:lang(ta) table[data-stack] td + td {
+    margin-top: 0.55em;
   }
+  .prose-sb:lang(ta) table[data-stack] td {
+    text-align: start;
+  }
+}
+
+/* Tamil vowel signs extend above and below the line. Keep the reader's size
+   controls proportional even where the mobile shell uses a smaller root size. */
+.note-reader:lang(ta) .nr-body {
+  font-size: calc(var(--nr-size, 1.06) * max(1rem, 16px));
+}
+.prose-sb:lang(ta) {
+  line-height: 1.95;
+  text-align: start;
+  letter-spacing: normal;
+}
+.prose-sb:lang(ta) :is(h2, h3),
+.display:lang(ta) {
+  letter-spacing: normal;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.prose-sb:lang(ta) h2:not(:has(> .h-num)) {
+  display: block;
+}
+.prose-sb:lang(ta) .h-num {
+  align-self: flex-start;
+  margin-top: 0.48em;
+}
+.prose-sb:lang(ta) h2 > span:not(.h-num) {
+  min-width: 0;
+}
+/* Retain the writer's line breaks in verse, question parts and paired corrections. */
+.prose-sb:lang(ta) :is(p, li:not(:has(> p)), td) {
+  white-space: pre-line;
+}
+.prose-sb:lang(ta) :is(p, li, summary, .m-reveal, .m-exp-safety, .m-more) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prose-sb:lang(ta) :is(.m-label, .m-example-title) {
+  align-items: flex-start;
+}
+.prose-sb:lang(ta) :is(.m-label, .m-example-title) > svg {
+  margin-top: 0.42em;
+}
+.prose-sb:lang(ta) strong {
+  padding-inline: 0;
+}
+.prose-sb:lang(ta) :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.prose-sb:lang(ta) li {
+  margin-block: 0.5em;
+}
+.prose-sb:lang(ta) blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose-sb:lang(ta) .content-marker + strong {
+  letter-spacing: normal;
+}
+.prose-sb:lang(ta) table {
+  font-size: 0.96em;
+  line-height: 1.85;
+}
+.chapter-title:lang(ta) {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+nav[aria-label="Contents"]:lang(ta) a,
+.quiz-choice:lang(ta),
+.paper-options:lang(ta),
+.flip-face:lang(ta) p {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+nav[aria-label="Contents"]:lang(ta) a {
+  font-size: 0.9rem;
+}
+.quiz-choice:lang(ta),
+.flip-face:lang(ta) p > span {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-line;
+}
+.paper-options:lang(ta) > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5em;
+  font-size: max(0.95rem, 15px);
 }
 
 /* Answer / plain text blocks from past papers */

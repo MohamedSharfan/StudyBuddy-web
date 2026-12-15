@@ -156,7 +156,11 @@ export function FlashcardDeck({ cards, itemId, done, nextHref, math = false }: {
               <div className="flip-inner">
                 <div className="flip-face glass !bg-card-2 p-5 sm:p-10 flex flex-col">
                   <span className="eyebrow">{queue.length} left · Question</span>
-                  <p className="flex-1 min-h-0 overflow-y-auto grid place-items-center text-center display text-xl sm:text-3xl font-bold leading-snug">
+                  <p className={`flex-1 min-h-0 overflow-y-auto grid place-items-center font-bold leading-snug ${
+                    cards[current].front.length > LONG_ANSWER && /[஀-௿]/.test(cards[current].front)
+                      ? "read-font text-left text-lg sm:text-xl"
+                      : "text-center display text-xl sm:text-3xl"
+                  }`}>
                     <span>{show(cards[current].front)}</span>
                   </p>
                   <span className="text-center text-xs text-muted">
