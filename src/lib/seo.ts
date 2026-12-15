@@ -29,7 +29,9 @@ export function subjectSeo(subjectId: string, grade: number) {
   const description = `Study Sri Lankan O/L ${subject.name} ${where} in ${subject.medium}. Free chapter-wise notes, flashcards, quizzes${subject.grades.some((g) => g.chapters.some((c) => c.counts.mcq + c.counts.structured)) ? " and past-paper questions" : ""}${subject.maps ? ", plus map-marking practice" : ""}${subject.pictures ? " and picture questions" : ""}${subject.formulas ? `, plus a ${(subject.formulaLabel ?? "formula bank").toLowerCase()}` : ""}.`;
   return {
     title,
-    description,
+    description: subject.freeChapters === 0
+      ? `Study Sri Lankan O/L ${subject.name} ${where} with StudyBuddy Premium. Get chapter notes, flashcards, quizzes and past-paper practice.`
+      : description,
     path,
     languages: languageAlternates(subjectId, availableGrade, "/subjects/{subjectId}?grade={grade}"),
   };
@@ -79,7 +81,9 @@ export function chapterSeo(subjectId: string, grade: number, chapter: number, su
                 : `Free ${s} ${lang} medium study resources for ${at}: ${summary.title}.`;
   return {
     title,
-    description: `${section} StudyBuddy has free notes, flashcards, quizzes and past-paper practice for Grade 10 and 11 students.`,
+    description: subject.freeChapters === 0
+      ? `Study ${s} ${at} with StudyBuddy Premium. Explore ${summary.title} with notes, flashcards and practice questions.`
+      : `${section} StudyBuddy has free notes, flashcards, quizzes and past-paper practice for Grade 10 and 11 students.`,
     path,
     languages: languageAlternates(subjectId, grade, `/learn/{subjectId}/{grade}/${chapter}${suffix}`),
   };

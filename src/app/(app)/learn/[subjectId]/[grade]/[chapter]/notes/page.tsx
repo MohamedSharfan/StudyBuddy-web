@@ -5,6 +5,17 @@ import { NoteReader } from "@/components/NoteReader";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
+import { ArrowDown } from "lucide-react";
+
+const tamilShortcuts = new Map([
+  ["முக்கிய பகுதிகள்", "பாடப் பகுதிகள்"],
+  ["சரியானதும் தவறானதும்", "பிழை திருத்தம்"],
+  ["முக்கிய சொற்கள்", "சொற்பொருள்"],
+  ["நீங்களே முயலுங்கள்", "சுய பயிற்சி"],
+  ["அமைப்பு", "எழுத்துத் திட்டம்"],
+  ["எழுத்துப் பயிற்சிகள்", "எழுத்துப் பயிற்சி"],
+  ["எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", "மாதிரி விடைகள்"],
+]);
 
 export async function generateMetadata({ params }: { params: ChapterParams }) {
   const { subjectId, grade, chapter } = await params;
@@ -44,10 +55,20 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
   // The "what you'll learn" list is already on the overview page.
   const body = notes.body.replace(/^##\s*🎯[\s\S]*?(?=\n---|\n## )/m, "").replace(/^\s*---\s*/, "");
   const headings = notes.headings.filter((h) => !h.text.startsWith("🎯")).map((h) => ({ ...h, id: slugify(h.text) }));
+  const practice = notes.studyBody ? headings.filter((h) => h.depth === 2 && tamilShortcuts.has(h.text)) : [];
 
   return (
     <NoteReader itemId={c.id} headings={headings} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
-      <Markdown>{body}</Markdown>
+      {practice.length > 0 && (
+        <nav lang="ta" aria-label="பயிற்சிகளுக்குச் செல்ல" className="mx-auto mb-5 flex max-w-[42em] flex-wrap gap-2">
+          {practice.map(({ text, id }) => (
+            <a key={id} href={`#${id}`} className="inline-flex items-center gap-1 rounded-xl border border-line-strong bg-card-2 px-3 py-2.5 text-sm font-semibold text-lilac hover:border-current">
+              <ArrowDown size={14} aria-hidden />{tamilShortcuts.get(text)}
+            </a>
+          ))}
+        </nav>
+      )}
+      <Markdown key={c.id}>{notes.studyBody ?? body}</Markdown>
     </NoteReader>
   );
 }

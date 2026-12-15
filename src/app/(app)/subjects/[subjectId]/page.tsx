@@ -237,12 +237,12 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         {preview && (
           <div className="glass p-5 !border-gold/40">
             <p className="font-bold flex items-center gap-2">
-              <Lock size={16} className="text-gold" /> Free preview
+              <Lock size={16} className="text-gold" /> {access.free === 0 ? "Premium subject" : "Free preview"}
             </p>
             <p className="text-sm text-muted mt-2">
               {access.grades
                 ? `Grade ${access.grades.join(" & ")} is unlocked. `
-                : `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade${sections.length ? ` and of ${sections.map((x) => x.name).join(" and ")}` : ""} ${access.free === 1 ? "is" : "are"} free. `}
+                : access.free > 0 && `The first ${access.free === 1 ? "chapter" : `${access.free} chapters`} of each grade${sections.length ? ` and of ${sections.map((x) => x.name).join(" and ")}` : ""} ${access.free === 1 ? "is" : "are"} free. `}
               Unlock all {totals.chapters} chapters, {totals.quiz} quiz questions and every past paper with StudyBuddy Premium.
             </p>
             <OfferButton className="btn btn-gold btn-sm w-full mt-4">Unlock Premium</OfferButton>

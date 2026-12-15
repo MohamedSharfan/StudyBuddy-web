@@ -183,7 +183,7 @@ export type ChapterContent = {
   grade: number;
   number: number;
   title: string;
-  notes: { title: string; body: string; objectives: string[]; headings: { depth: number; text: string }[]; minutes: number } | null;
+  notes: { title: string; body: string; studyBody?: string; objectives: string[]; headings: { depth: number; text: string }[]; minutes: number } | null;
   flashcards: Flashcard[];
   quiz: QuizQuestion[];
   pastPapers: { mcq: PastMcq[]; structured: PastStructured[]; related: string; pattern: string; years: Record<string, number> };

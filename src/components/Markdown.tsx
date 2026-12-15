@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { MathsWidget, type MathsWidgetProps } from "./maths/MathsWidget";
 import StepReveal from "./maths/StepReveal";
+import { TamilActivity, type TamilBlock } from "./tamil/TamilActivity";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
 import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
@@ -18,7 +19,7 @@ function textOf(node: HastNode | undefined): string {
   return (node.children ?? []).map(textOf).join("");
 }
 
-/** Each kind of box in the notes gets its own soft tint (no border lines), chosen by its icon. */
+/** Use the leading icon to select the label colour on the shared reading surface. */
 function calloutClass(icon: string) {
   if (icon === "📌") return "tone-gold";
   if (icon === "📖") return "tone-lilac";
@@ -48,7 +49,7 @@ export function numberedHeading(children: React.ReactNode) {
 function rehypeContentMarkers() {
   const iconPattern = new RegExp(Object.keys(MARKERS).sort((a, b) => b.length - a.length).join("|"), "gu");
   const visit = (node: HastNode) => {
-    if (!node.children) return;
+    if (!node.children || node.tagName === "code" || node.tagName === "pre") return;
     const out: HastNode[] = [];
     for (const child of node.children) {
       if (child.type === "text" && child.value) {
@@ -187,6 +188,18 @@ const components: Components = {
   pre({ node, children }) {
     const code = (node as HastNode | undefined)?.children?.[0];
     const className = code?.properties?.className;
+    if (Array.isArray(className) && className.includes("language-sb-tamil")) {
+      const block = JSON.parse(textOf(code)) as TamilBlock;
+      if (block.kind === "reveal") {
+        return (
+          <details className="ta-reveal" lang="ta">
+            <summary>{block.label}</summary>
+            {markdownElements(block.markdown, false)}
+          </details>
+        );
+      }
+      return <TamilActivity {...block} />;
+    }
     // ``````more: a collapsible "Go deeper" box. First line = its title, the rest is markdown (see scripts/maths-merge.mjs).
     if (Array.isArray(className) && className.includes("language-more")) {
       const text = textOf(code);

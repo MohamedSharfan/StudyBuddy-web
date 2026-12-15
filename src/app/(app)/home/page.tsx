@@ -205,7 +205,7 @@ export default async function Home() {
                 <span className="chip !text-gold !border-gold">Unlocked</span>
               ) : (
                 <span className="chip !text-gold !border-gold/40">
-                  <Lock size={12} /> Free preview
+                  <Lock size={12} /> {a.free === 0 ? "Premium" : "Free preview"}
                 </span>
               )}
             </Link>

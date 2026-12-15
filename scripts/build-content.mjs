@@ -196,7 +196,7 @@ const SUBJECTS = [
     medium: "Tamil",
     tagline: "Grade 10 & 11 · in Tamil, for all mediums",
     color: "#8B5CF6",
-    freeChapters: 3,
+    freeChapters: 0,
     lang: "ta",
     oneMedium: true,
     pastPaperNote:
@@ -598,6 +598,9 @@ const dropDoubts = (t) =>
 // Images are extracted to /public by scripts/extract-history-pictures.py, which also writes their sizes here.
 const PICTURE_SIZES_FILE = path.join(CONTENT, "history-pictures.json");
 const PICTURE_SIZES = exists(PICTURE_SIZES_FILE) ? JSON.parse(read(PICTURE_SIZES_FILE)) : {};
+// Gallery cards are scoped to the picture, while the source catalogues keep the full chapter context.
+// The same figure number can refer to different images in the two editions.
+const GALLERY = JSON.parse(read(path.join(CONTENT, "history-gallery.json")));
 
 /** { src, w, h } for an image under /public, or null when it hasn't been extracted. */
 function publicImage(rel) {
@@ -636,7 +639,8 @@ function parsePictureNotes(md, lang, grade) {
     for (const entry of unit.body.split(/^(?=### \d+\.)/m)) {
       const head = entry.match(/^### \d+\.\s+(\S+)\s+\(([^)]+)\)/);
       if (!head || head[2] === "Map") continue;
-      const image = textbookImage(lang, grade, head[1]);
+      const card = GALLERY[`${lang}/${grade}/${head[1]}`];
+      const image = (card?.image && publicImage(`history/pictures/${card.image}.webp`)) || textbookImage(lang, grade, head[1]);
       if (!image) continue;
       const alt = (entry.match(/^!\[([^\]]*)\]/m)?.[1] ?? "").trim();
       const fig = alt.match(/^((?:Fig|உரு)\.?\s*[\d.]*)\s*[–-]\s*/);
@@ -657,9 +661,9 @@ function parsePictureNotes(md, lang, grade) {
         id: head[1],
         type: head[2],
         fig: fig ? fig[1].trim() : "",
-        title: plain(fields.shows || (fig ? alt.slice(fig[0].length) : alt)),
-        section: plain(fields.section || ""),
-        notes: fields.notes || [],
+        title: card?.title || plain(fields.shows || (fig ? alt.slice(fig[0].length) : alt)),
+        section: card ? "" : plain(fields.section || ""),
+        notes: card ? [card.fact] : fields.notes || [],
         ...image,
       });
     }
@@ -2076,43 +2080,57 @@ function taVocabulary(items) {
   return ["| சொல் | பொருள் |", "|---|---|", ...items.map((v) => `| ${taCell(v.term)} | ${taCell(v.meaning)} |`)].join("\n");
 }
 
-function taTryYourself(items) {
+// Keep the original Markdown for search, reading times and the tutor. Only the reader
+// gets these extra blocks, using the same records as the printable notes.
+function taActivity(data) {
+  return "~~~sb-tamil\n" + JSON.stringify(data) + "\n~~~";
+}
+
+function taReveal(enabled, label, markdown) {
+  if (!enabled || !markdown) return markdown;
+  return taActivity({ kind: "reveal", label, markdown });
+}
+
+function taTryYourself(items, interactive) {
   return (items || [])
-    .map((q, i) => `**${i + 1}. ${taText(q.question).replace(/\*/g, "")}**\n\nவிடை: ${taText(q.answer)}`)
+    .map((q, i) => `**${i + 1}. ${taText(q.question).replace(/\*/g, "")}**\n\n${taReveal(interactive, "விடையைக் காண்க", "விடை: " + taText(q.answer))}`)
     .join("\n\n");
 }
 
 /** Short-answer and descriptive quiz items: shown in the notes with their model answers. */
-function taWritten(items) {
+function taWritten(items, interactive) {
   return items
     .map((q, i) => {
       const parts = [`### ${i + 1}. ${taText(q.question).replace(/\n+/g, " ")}`];
       if (q.model_answer) parts.push(`**மாதிரி விடை** (${q.answer_label || "StudyBuddy Suggested Answer"})\n\n${taParts(q.model_answer).replace(/\n/g, "\n\n")}`);
       if (q.essential_points?.length) parts.push(`**விடையில் இருக்க வேண்டியவை**\n\n${taList(q.essential_points)}`);
       if (q.marking_guidance) parts.push(`**புள்ளி வழங்கல்** (${q.marking_label || "Suggested Marking Guidance"}): ${taText(q.marking_guidance)}`);
-      return parts.join("\n\n");
+      if (!interactive) return parts.join("\n\n");
+      return [parts[0], taActivity({ kind: "draft" }), taReveal(true, "விடையுடன் ஒப்பிடுக", parts.slice(1).join("\n\n"))].filter(Boolean).join("\n\n");
     })
     .join("\n\n");
 }
 
 /** Writing practice tasks (not past-paper questions) and summary exercises for one skill. */
-function taPractice(items) {
+function taPractice(items, interactive) {
   return items
     .map((p, i) => {
-      if (p.record_type === "summary_exercise")
-        return [
+      if (p.record_type === "summary_exercise") {
+        const parts = [
           `### ${i + 1}. ${taText(p.instruction)}`,
           taText(p.passage),
           `**மாதிரிச் சுருக்கம்**${p.model_summary_word_count ? ` (${p.model_summary_word_count} சொற்கள்)` : ""}\n\n${taText(p.model_summary)}`,
           p.key_points?.length ? `**முக்கிய கருத்துகள்**\n\n${taList(p.key_points)}` : "",
           p.marking_guidance ? `**புள்ளி வழங்கல்:** ${taText(p.marking_guidance)}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n\n");
+        ].filter(Boolean);
+        if (!interactive) return parts.join("\n\n");
+        return [...parts.slice(0, 2), taActivity({ kind: "draft" }), taReveal(true, "மாதிரிச் சுருக்கத்துடன் ஒப்பிடுக", parts.slice(2).join("\n\n"))].join("\n\n");
+      }
       return [
         `### ${i + 1}. ${taText(p.prompt).replace(/\n+/g, " ")}`,
         p.word_limit ? `**சொல் எல்லை:** ${taText(p.word_limit)}` : "",
         p.guidance_points?.length ? `**கவனிக்க வேண்டியவை**\n\n${taList(p.guidance_points)}` : "",
+        interactive ? taActivity({ kind: "draft" }) : "",
         p.marking_guidance ? `**புள்ளி வழங்கல்:** ${taText(p.marking_guidance)}` : "",
       ]
         .filter(Boolean)
@@ -2122,13 +2140,15 @@ function taPractice(items) {
 }
 
 /** The notes of one lesson, topic or skill as markdown, in the order a student revises it. */
-function tamilNotesBody(rec, written, practice) {
+function tamilNotesBody(rec, written, practice, interactive = false) {
   const c = rec.content || {};
   const listField = (value) => (Array.isArray(value) ? value : value ? [value] : []).map(taText).filter(Boolean);
   const teachingSections = (c.teaching_sections || [])
     .map((section) => {
       const body = taText(section.body).replace(/^•\s+/gm, "- ");
-      return [section.heading ? `## ${taText(section.heading)}` : "", body].filter(Boolean).join("\n\n");
+      const letterLesson = rec.topic_id === "G11-CH04" && section.heading?.includes("GR01");
+      return [section.heading ? `## ${taText(section.heading)}` : "", body,
+        interactive && letterLesson ? taActivity({ kind: "letters" }) : ""].filter(Boolean).join("\n\n");
     })
     .filter(Boolean);
   const correctVsIncorrect = (c.correct_vs_incorrect || [])
@@ -2146,21 +2166,24 @@ function tamilNotesBody(rec, written, practice) {
   return [
     facts.length ? facts.map(([k, v]) => `**${k}:** ${taText(v)}`).join("  \n") : "",
     taSection("விளக்கம்", c.explanation),
+    interactive && ["GR01", "G10-CH01"].includes(rec.topic_id) ? taActivity({ kind: "letters" }) : "",
     c.exam_principle ? taQuote("🎓", "தேர்வு நோக்கு", c.exam_principle) : "",
     taSection("பின்னணி", c.background),
     listField(c.prerequisites).length ? taSection("முன் அறிந்திருக்க வேண்டியது", taList(listField(c.prerequisites))) : "",
     listField(c.learning_path).length ? taSection("கற்றல் பாதை", taList(listField(c.learning_path))) : "",
     teachingSections.join("\n\n"),
-    correctVsIncorrect ? taSection("சரியானதும் தவறானதும்", correctVsIncorrect) : "",
+    correctVsIncorrect ? taSection("சரியானதும் தவறானதும்", interactive
+      ? taActivity({ kind: "correct", pairs: c.correct_vs_incorrect }) + "\n\n" + taReveal(true, "எல்லாத் திருத்தங்களையும் காண்க", correctVsIncorrect)
+      : correctVsIncorrect) : "",
     commonlyConfused ? taSection("குழப்பமடையக்கூடிய கருத்துகள்", commonlyConfused) : "",
     taSection("பாடச் சுருக்கம்", c.summary),
     taSection("முக்கிய கருத்துகள்", taList(c.key_points)),
     taSection("கருப்பொருள்கள்", taList(c.themes)),
     c.subtopics?.length ? `## உப தலைப்புகள்\n\n${c.subtopics.map((s) => `### ${taText(s.subtopic)}\n\n${taText(s.explanation)}`).join("\n\n")}` : "",
     taSection("படிமுறை விளக்கம்", taSteps(c.step_by_step_explanation)),
-    taSection("அமைப்பு", taSteps(c.structure)),
+    taSection("அமைப்பு", interactive && c.structure?.length ? taActivity({ kind: "plan", steps: c.structure }) : taSteps(c.structure)),
     c.key_passages?.length
-      ? `## முக்கிய பகுதிகள்\n\n${c.key_passages.map((k) => `${taQuote("📖", "பாடப் பகுதி", taPassage(k.quote))}\n\n${taText(k.explanation)}`).join("\n\n")}`
+      ? `## முக்கிய பகுதிகள்\n\n${c.key_passages.map((k) => `${taQuote("📖", "பாடப் பகுதி", taPassage(k.quote))}\n\n${taReveal(interactive, "விளக்கத்தைக் காண்க", taText(k.explanation))}`).join("\n\n")}`
       : "",
     taSection("கதைமாந்தர்", (c.characters || []).map((x) => taLi(`**${taText(x.name)}** — ${taText(x.description)}`)).join("\n")),
     taSection("இலக்கிய நயங்கள்", (c.literary_features || []).map((x) => taLi(`**${taText(x.feature)}** — ${taText(x.example)}`)).join("\n")),
@@ -2169,16 +2192,18 @@ function tamilNotesBody(rec, written, practice) {
           .map((e) => (e.label ? `### ${taText(e.label)}\n\n${taText(e.example)}` : taLi(`**${taText(e.example)}** — ${taText(e.explanation)}`)))
           .join(c.examples[0]?.label ? "\n\n" : "\n")}`
       : "",
-    taSection("முக்கிய சொற்கள்", taVocabulary(c.important_vocabulary)),
+    taSection("முக்கிய சொற்கள்", interactive && c.important_vocabulary?.length
+      ? taActivity({ kind: "words", words: c.important_vocabulary }) + "\n\n" + taReveal(true, "சொற்பொருள் அட்டவணை", taVocabulary(c.important_vocabulary))
+      : taVocabulary(c.important_vocabulary)),
     taQuoteList("⚠️", "பொதுவான தவறுகள்", c.common_mistakes),
     taQuoteList("📝", "தேர்வுக் குறிப்புகள்", c.exam_tips),
     c.exam_guidance ? taQuote("🎓", "தேர்வு வழிகாட்டல்", c.exam_guidance) : "",
     taQuoteList("📌", "நினைவில் கொள்க", c.remember),
     c.did_you_know ? taQuote("💡", "உங்களுக்குத் தெரியுமா?", c.did_you_know) : "",
     taSection("விரைவு மீட்டல்", taList(c.quick_revision)),
-    taSection("நீங்களே முயலுங்கள்", taTryYourself(c.try_yourself)),
-    written.length ? taSection("எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", taWritten(written)) : "",
-    practice.length ? taSection("எழுத்துப் பயிற்சிகள்", `${taText(practice[0].label || "StudyBuddy Practice Task (not a past-paper question)")}\n\n${taPractice(practice)}`) : "",
+    taSection("நீங்களே முயலுங்கள்", taTryYourself(c.try_yourself, interactive)),
+    written.length ? taSection("எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", taWritten(written, interactive)) : "",
+    practice.length ? taSection("எழுத்துப் பயிற்சிகள்", `${taText(practice[0].label || "StudyBuddy Practice Task (not a past-paper question)")}\n\n${taPractice(practice, interactive)}`) : "",
     c.textbook_reference ? `> 📖 **பாடநூல் குறிப்பு:** ${taText(c.textbook_reference)}` : "",
     c.text_status ? `> 📌 **உரை குறிப்பு:** ${taText(c.text_status)}` : "",
     textbook.length ? `> 📌 **பாடநூலில்:** ${textbook.join(" · ")}` : "",
@@ -2199,7 +2224,7 @@ function tamilNotes(rec, written, practice) {
   const objectives = (c.themes?.length ? c.themes : c.key_points?.length ? c.key_points : c.quick_revision?.length ? c.quick_revision : c.structure || c.remember || [])
     .slice(0, 6)
     .map((x) => plain(taText(x)));
-  return { title: rec.title, body, objectives, headings, minutes: minutesOf(body) };
+  return { title: rec.title, body, studyBody: tamilNotesBody(rec, written, practice, true), objectives, headings, minutes: minutesOf(body) };
 }
 
 const taOption = (o) => ({ key: String(o.option), text: taText(o.text) });

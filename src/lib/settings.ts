@@ -29,7 +29,7 @@ const DEFAULTS: SiteSettings = {
   contact: { whatsapp: "", message: "Hi! I would like to unlock a subject on StudyBuddy. My student code is" },
   announcement: { text: "", active: false },
   premium: DEFAULT_PACKAGE,
-  freeChapters: {},
+  freeChapters: { "tamil-ol": 0 },
   auth: { phone: false },
   panda: { audience: "admins", minSimilarity: 0.68, studentDailyLimit: 30, siteDailyLimit: 500 },
 };
@@ -68,7 +68,7 @@ const loadSettings = unstable_cache(
     for (const s of (subjects ?? []) as { id: string; free_chapters: number }[]) out.freeChapters[s.id] = s.free_chapters;
     return out;
   },
-  ["site-settings-v3"],
+  ["site-settings-v4"],
   { tags: [SETTINGS_TAG], revalidate: 600 },
 );
 

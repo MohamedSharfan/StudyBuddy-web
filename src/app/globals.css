@@ -343,10 +343,6 @@ select.input {
   --p-mark: rgba(168, 85, 247, 0.24);
   --p-box: var(--card-2);
   --tone-gold: rgba(251, 191, 36, 0.09);
-  --tone-violet: rgba(139, 92, 246, 0.14);
-  --tone-lilac: rgba(196, 181, 253, 0.08);
-  --tone-rose: rgba(251, 113, 133, 0.1);
-  --tone-green: rgba(52, 211, 153, 0.08);
   --ink-gold: var(--gold);
   --ink-violet: #c4b5fd;
   --ink-lilac: #ddd6fe;
@@ -458,13 +454,14 @@ select.input {
   font-size: 0.9em;
   color: var(--line-strong);
 }
-/* Boxes in the notes: soft tinted cards with no border or side line */
+/* Use the reader’s solid surface for notes, including stacked exam tips and reminders. */
 .prose-sb blockquote {
   margin: 1.3em 0;
   padding: 1.05rem 1.25rem;
   border: 0;
   border-radius: 18px;
   background: var(--p-box);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 .prose-sb blockquote p:first-child {
   margin-top: 0;
@@ -472,25 +469,20 @@ select.input {
 .prose-sb blockquote p:last-child {
   margin-bottom: 0;
 }
-/* Callout variants: each kind gets its own tint and icon colour; the content marker renders as an icon. */
+/* Only the heading and icon take the accent colour. */
 .prose-sb .tone-gold {
-  background: linear-gradient(var(--tone-gold), var(--tone-gold)), var(--p-box);
   --p-accent: var(--ink-gold);
 }
 .prose-sb .tone-violet {
-  background: linear-gradient(var(--tone-violet), var(--tone-violet)), var(--p-box);
   --p-accent: var(--ink-violet);
 }
 .prose-sb .tone-lilac {
-  background: linear-gradient(var(--tone-lilac), var(--tone-lilac)), var(--p-box);
   --p-accent: var(--ink-lilac);
 }
 .prose-sb .tone-rose {
-  background: linear-gradient(var(--tone-rose), var(--tone-rose)), var(--p-box);
   --p-accent: var(--ink-rose);
 }
 .prose-sb .tone-green {
-  background: linear-gradient(var(--tone-green), var(--tone-green)), var(--p-box);
   --p-accent: var(--ink-green);
 }
 /* The notes' reading font (Inter), for longer text elsewhere: quiz explanations, long flashcard answers */
@@ -537,8 +529,6 @@ select.input {
   --p-text: #e8dfcf;
   --p-head: #fbf3e4;
   --p-mark: rgba(251, 191, 36, 0.2);
-  --tone-violet: rgba(196, 160, 255, 0.09);
-  --tone-lilac: rgba(227, 207, 166, 0.08);
   --ink-violet: #d4bcff;
   --ink-lilac: #e3cfa6;
 }
@@ -560,10 +550,6 @@ select.input {
   --p-accent: #b45309;
   --p-mark: rgba(251, 191, 36, 0.42);
   --tone-gold: rgba(245, 175, 30, 0.15);
-  --tone-violet: rgba(124, 58, 237, 0.08);
-  --tone-lilac: rgba(79, 70, 229, 0.1);
-  --tone-rose: rgba(225, 29, 72, 0.08);
-  --tone-green: rgba(5, 150, 105, 0.09);
   --ink-gold: #b45309;
   --ink-violet: #6d28d9;
   --ink-lilac: #4338ca;
@@ -749,12 +735,13 @@ select.input {
   line-height: 1.45;
 }
 
-/* Maths and Science notes blocks: the same soft card as the other subjects' notes, with no border or side line */
+/* Match the solid panels used for other lesson notes. */
 .m-box {
   margin: 1.3em 0;
   padding: 1.05rem 1.25rem;
   border-radius: 18px;
   background: var(--p-box, var(--card-2));
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 .m-box > :first-child,
 .m-box .math-text > .m-line:first-child {
@@ -764,7 +751,7 @@ select.input {
 .m-box .math-text > .m-line:last-child {
   margin-bottom: 0;
 }
-/* The rule is the line to learn: a gold tint and bold text */
+/* The rule is the line to learn. */
 .m-box-rule .math-text {
   font-weight: 700;
   color: var(--p-head, #fff);

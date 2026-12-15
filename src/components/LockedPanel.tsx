@@ -67,10 +67,12 @@ export async function LockedContent({
 
 /** A locked chapter: what's inside, and the StudyBuddy Premium offer to unlock it. */
 export async function LockedPanel({ chapter, viewer }: { chapter: ChapterSummary; viewer: Viewer | null }) {
-  const subjectHref = `/subjects/${chapter.id.replace(/-\d{2}-\d{2}$/, "")}?grade=${chapter.grade}`;
+  const subjectId = chapter.id.replace(/-\d{2}-\d{2}$/, "");
+  const subjectHref = `/subjects/${subjectId}?grade=${chapter.grade}`;
+  const hasFreeChapters = (await getSettings()).freeChapters[subjectId] !== 0;
   const pastPapers = chapter.counts.mcq + chapter.counts.structured;
   return (
-    <LockedContent viewer={viewer} title="This chapter is part of StudyBuddy Premium" backHref={subjectHref} backLabel="Back to the free chapters">
+    <LockedContent viewer={viewer} title="This chapter is part of StudyBuddy Premium" backHref={subjectHref} backLabel={hasFreeChapters ? "Back to the free chapters" : "Back to chapters"}>
       <p className="text-muted mt-3">
         Chapter {chapter.number} has {chapter.counts.flashcards} flashcards, {chapter.counts.quiz} quiz questions
         {pastPapers > 0 && <> and {pastPapers} past-paper questions</>} waiting for you.

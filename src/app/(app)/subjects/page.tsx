@@ -104,7 +104,7 @@ export default async function Subjects() {
                     <span className="chip !text-gold !border-gold">Unlocked</span>
                   ) : (
                     <span className="chip !text-gold !border-gold/40">
-                      <Lock size={12} /> {access.free === 1 ? "Chapter 1" : `${access.free} chapters`} free
+                      <Lock size={12} /> {access.free === 0 ? "Premium" : access.free === 1 ? "Chapter 1 free" : `${access.free} chapters free`}
                     </span>
                   )}
                 </div>
