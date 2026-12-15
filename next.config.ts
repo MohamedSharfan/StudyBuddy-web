@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Chapter JSON is read from disk at request time (so locked content never ships to the browser).
   outputFileTracingIncludes: {
+    "/api/tamil-textbook/**": ["./content/tamil-ol/textbooks/**/*.webp"],
     "/**": ["./generated/chapters/**/*.json", "./generated/map-guides/*.json", "./generated/pictures/*.json", "./content/**/Questions_To_Verify.md"],
   },
   // Study pictures and icons in public/ change rarely. Phones keep them for a day (and may show the saved copy

@@ -3,6 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
+import { PaperMenu } from "@/components/tamil/PaperMenu";
+import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
@@ -13,7 +15,7 @@ import { MEDIUMS } from "@/lib/config";
 import { examPhase, isExamSubject } from "@/lib/exam-wishes";
 import { PAST_MAP_SETS, TEXTBOOK_MAP_SETS } from "@/lib/maps/sets";
 import { getPathway } from "@/lib/prefs";
-import { starItems, subjectProgress } from "@/lib/progress";
+import { isChapterOpen, starItems, subjectProgress } from "@/lib/progress";
 import { canonicalUrl, subjectSeo } from "@/lib/seo";
 import { ALL_FREE } from "@/lib/premium";
 import { canSeeSubject, completionSet, getViewer, subjectAccess } from "@/lib/session";
@@ -109,6 +111,9 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           )}
         </div>
 
+        {subject.id === TAMIL_SUBJECT && (
+          <PaperMenu locked={!subject.grades.some((g) => g.chapters.some((c) => isChapterOpen(c, access)))} />
+        )}
         <div className="grid grid-cols-2 gap-2 mt-5" role="tablist" aria-label="Grade">
           {schoolGrades(subject).map((g) => (
             <Link

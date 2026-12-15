@@ -177,13 +177,44 @@ export type MathsContent = {
 export type RevisionItem = { heading: string; math?: string; image?: MathsDiagram; lines: { label: string; text: string }[] };
 export type RevisionSection = { type: string; title: string; items: RevisionItem[] };
 
+export type TamilReview = {
+  principle: string;
+  points: string[];
+  recall: { question: string; answer: string } | null;
+};
+
+export type TamilVerse = {
+  unit: string;
+  source_work: string;
+  poet: string;
+  original_text: string;
+  text_note?: string;
+  word_split: string;
+  word_meanings: { term: string; meaning: string }[];
+  line_by_line: { line: string; meaning: string }[];
+  overall_meaning: string;
+  literary_devices: { device: string; example: string }[];
+  explanation: string;
+  appreciation: string;
+};
+
 export type ChapterContent = {
   id: string;
   subjectId: string;
   grade: number;
   number: number;
   title: string;
-  notes: { title: string; body: string; studyBody?: string; objectives: string[]; headings: { depth: number; text: string }[]; minutes: number } | null;
+  notes: {
+    title: string;
+    body: string;
+    studyBody?: string;
+    review?: TamilReview;
+    textbook?: string[];
+    verses?: TamilVerse[];
+    objectives: string[];
+    headings: { depth: number; text: string }[];
+    minutes: number;
+  } | null;
   flashcards: Flashcard[];
   quiz: QuizQuestion[];
   pastPapers: { mcq: PastMcq[]; structured: PastStructured[]; related: string; pattern: string; years: Record<string, number> };

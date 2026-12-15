@@ -2,6 +2,8 @@ import { LockedPanel } from "@/components/LockedPanel";
 import { Markdown, slugify } from "@/components/Markdown";
 import { MathsNotes, conceptId } from "@/components/MathsNotes";
 import { NoteReader } from "@/components/NoteReader";
+import { PaperLinks } from "@/components/tamil/PaperMenu";
+import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
 import { canonicalUrl, chapterSeo } from "@/lib/seo";
@@ -59,6 +61,7 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
 
   return (
     <NoteReader itemId={c.id} headings={headings} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
+      {subject.id === TAMIL_SUBJECT && <PaperLinks chapter={c} />}
       {practice.length > 0 && (
         <nav lang="ta" aria-label="பயிற்சிகளுக்குச் செல்ல" className="mx-auto mb-5 flex max-w-[42em] flex-wrap gap-2">
           {practice.map(({ text, id }) => (

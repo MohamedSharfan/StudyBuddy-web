@@ -2140,18 +2140,21 @@ function taPractice(items, interactive) {
     .join("\n\n");
 }
 
-/** The notes of one lesson, topic or skill as markdown, in the order a student revises it. */
-function tamilNotesBody(rec, written, practice, interactive = false) {
-  const c = rec.content || {};
-  const listField = (value) => (Array.isArray(value) ? value : value ? [value] : []).map(taText).filter(Boolean);
-  const teachingSections = (c.teaching_sections || [])
+function tamilTeachingSections(rec, interactive) {
+  return (rec.content?.teaching_sections || [])
     .map((section) => {
       const body = taText(section.body).replace(/^•\s+/gm, "- ");
       const letterLesson = rec.topic_id === "G11-CH04" && section.heading?.includes("GR01");
       return [section.heading ? `## ${taText(section.heading)}` : "", body,
         interactive && letterLesson ? taActivity({ kind: "letters" }) : ""].filter(Boolean).join("\n\n");
-    })
-    .filter(Boolean);
+    });
+}
+
+/** The notes of one lesson, topic or skill as markdown, in the order a student revises it. */
+function tamilNotesBody(rec, written, practice, interactive = false) {
+  const c = rec.content || {};
+  const listField = (value) => (Array.isArray(value) ? value : value ? [value] : []).map(taText).filter(Boolean);
+  const teachingSections = tamilTeachingSections(rec, interactive).filter(Boolean);
   const correctVsIncorrect = (c.correct_vs_incorrect || [])
     .map((item) => [`- **தவறு:** ${taText(item.incorrect)}`, `  **சரி:** ${taText(item.correct)}`].filter(Boolean).join("\n"))
     .join("\n");
@@ -2226,7 +2229,20 @@ function tamilNotes(rec, written, practice) {
     .slice(0, 6)
     .map((x) => plain(taText(x)));
   const studyBody = tamilReading(tamilNotesBody(rec, written, practice, true));
-  return { title: rec.title, body, studyBody, objectives, headings, minutes: minutesOf(body) };
+  // Reuse the syllabus notes for paper revision without parsing rendered Markdown.
+  // This stays in the protected chapter file, never the public catalogue.
+  const review = {
+    principle: taText(c.exam_principle).replace(" (GR15)", ""),
+    points: c.structure || c.remember || [],
+    recall: c.try_yourself?.[0] ?? null,
+  };
+  // Paper study selects the actual teaching sections of mixed language lessons.
+  // Anthology works are read in full from studyBody.
+  const textbook = /^G1[01]-CH/.test(rec.topic_id) ? tamilTeachingSections(rec, true).map(tamilReading) : undefined;
+  // The six plain-text quotations in language lessons already occur inside
+  // teaching_sections. Only the anthology has structured line-by-line commentary.
+  const verses = rec.topic_id.startsWith("LIT") && c.prescribed_texts?.length ? c.prescribed_texts : undefined;
+  return { title: rec.title, body, studyBody, objectives, headings, minutes: minutesOf(body), review, textbook, verses };
 }
 
 const taOption = (o) => ({ key: String(o.option), text: taText(o.text) });
