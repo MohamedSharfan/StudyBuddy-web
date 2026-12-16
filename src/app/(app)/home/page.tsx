@@ -1,6 +1,7 @@
 import Link from "@/components/ui/Link";
 import { ArrowRight, Flame, Lock, ScrollText } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
+import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { chapterHref, chapterLabel, subjectsFor } from "@/lib/catalog";
@@ -198,6 +199,7 @@ export default async function Home() {
                 <p className="text-sm text-muted mt-0.5">
                   {prog.percent}% · {prog.completedChapters}/{prog.chapterCount} chapters done
                 </p>
+                <TamilNotesStatus subjectId={s.id} compact />
               </div>
               {!a.premium || a.free >= ALL_FREE ? (
                 <span className="chip !text-gold !border-gold">Free</span>

@@ -4,6 +4,7 @@ import { ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { PaperMenu } from "@/components/tamil/PaperMenu";
+import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
@@ -81,6 +82,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             <h1 className="display text-3xl font-bold mt-1">
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
+            <TamilNotesStatus subjectId={subject.id} />
           </div>
           {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out.
               Tamil (the language) is taught only in Tamil, to every medium's students, so it has none. */}

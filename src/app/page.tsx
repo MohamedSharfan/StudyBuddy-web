@@ -5,6 +5,7 @@ import { FreeBanner } from "@/components/FreeOffer";
 import { PremiumBanner } from "@/components/premium/PremiumBanner";
 import { PremiumProvider } from "@/components/premium/PremiumProvider";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
+import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { catalog, subjectSections } from "@/lib/catalog";
@@ -118,6 +119,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
                 <Icon name={s.icon} size={18} className="text-gold" />
                 <p className="font-semibold text-sm mt-1.5">{s.name}</p>
                 <p className="text-xs text-gold">Available</p>
+                <TamilNotesStatus subjectId={s.versions[0].id} compact />
               </div>
             ))}
             {OL_UPCOMING.map((s) => (
