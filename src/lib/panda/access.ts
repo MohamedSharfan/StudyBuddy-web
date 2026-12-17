@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { catalog, getChapterSummary, parseChapterId, subjectsFor } from "@/lib/catalog";
 import { isChapterOpen } from "@/lib/progress";
 import { subjectAccess, type Access, type Viewer } from "@/lib/session";
-import { SETTINGS_TAG, type SiteSettings } from "@/lib/settings";
+import { SETTINGS_REVALIDATE_SECONDS, SETTINGS_TAG, type SiteSettings } from "@/lib/settings";
 import { pandaDb } from "./db";
 
 /** The site_settings key holding the beta students' codes. Only admins and the server can read it (migration 20). */
@@ -28,7 +28,7 @@ const loadBetaCodes = unstable_cache(
     return Array.isArray(codes) ? codes.filter((c): c is string => typeof c === "string") : [];
   },
   ["panda-beta-v1"],
-  { tags: [SETTINGS_TAG], revalidate: 600 },
+  { tags: [SETTINGS_TAG], revalidate: SETTINGS_REVALIDATE_SECONDS },
 );
 
 export async function getBetaCodes() {

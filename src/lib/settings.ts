@@ -25,6 +25,14 @@ export type PandaSettings = { audience: PandaAudience; minSimilarity: number; st
 
 export const SETTINGS_TAG = "site-settings";
 
+/**
+ * How often (in seconds) the cached settings are read from the database again on their own. Every admin save clears
+ * the cache straight away (Admin → Settings, Premium and AI Panda all call /api/admin/settings-cache), so this is
+ * only a safety net for edits made directly in the database. Each refresh is a database call that can time out, so
+ * once an hour is plenty (it was every 10 minutes).
+ */
+export const SETTINGS_REVALIDATE_SECONDS = 60 * 60;
+
 const DEFAULTS: SiteSettings = {
   contact: { whatsapp: "", message: "Hi! I would like to unlock a subject on StudyBuddy. My student code is" },
   announcement: { text: "", active: false },
@@ -69,7 +77,7 @@ const loadSettings = unstable_cache(
     return out;
   },
   ["site-settings-v4"],
-  { tags: [SETTINGS_TAG], revalidate: 600 },
+  { tags: [SETTINGS_TAG], revalidate: SETTINGS_REVALIDATE_SECONDS },
 );
 
 /** The last settings read on this server, used while the database can't be reached. */
