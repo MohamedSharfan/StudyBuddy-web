@@ -1,10 +1,10 @@
 import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from "lucide-react";
+import { BookOpen, ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { PaperMenu } from "@/components/tamil/PaperMenu";
-import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
+import { TamilGuide } from "@/components/tamil/TamilGuide";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
@@ -82,7 +82,6 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             <h1 className="display text-3xl font-bold mt-1">
               {subject.name} {subject.nameLocal && <span className="text-muted text-xl font-semibold">{subject.nameLocal}</span>}
             </h1>
-            <TamilNotesStatus subjectId={subject.id} />
           </div>
           {/* English / Tamil switch: always shown, full width on phones. A medium that isn't out yet is greyed out.
               Tamil (the language) is taught only in Tamil, to every medium's students, so it has none. */}
@@ -113,10 +112,8 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           )}
         </div>
 
-        {subject.id === TAMIL_SUBJECT && (
-          <PaperMenu locked={!subject.grades.some((g) => g.chapters.some((c) => isChapterOpen(c, access)))} />
-        )}
-        <div className="grid grid-cols-2 gap-2 mt-5" role="tablist" aria-label="Grade">
+        {subject.id === TAMIL_SUBJECT && <TamilGuide />}
+        <div className={`grid ${schoolGrades(subject).length ? "grid-cols-2" : "grid-cols-3"} gap-2 mt-5`} role="tablist" aria-label={schoolGrades(subject).length ? "Grade" : "Section"}>
           {schoolGrades(subject).map((g) => (
             <Link
               key={g}
@@ -129,16 +126,17 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </Link>
           ))}
           {sections.map((x) => {
-            const I = x.id === "writing" ? PenLine : Languages;
+            const I = x.id === "writing" ? PenLine : x.id === "literature" ? BookOpen : Languages;
             return (
               <Link
                 key={x.grade}
                 href={`/subjects/${subject.id}?grade=${x.grade}`}
                 role="tab"
                 aria-selected={x.grade === grade}
-                className={`flex items-center justify-center gap-2 text-center py-3 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "border-gold/40 text-gold hover:text-white"}`}
+                className={`flex flex-col items-center justify-center gap-0.5 text-center py-2.5 px-1 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "border-gold/40 text-gold hover:text-white"}`}
               >
-                <I size={17} /> {x.nameLocal} <span className="hidden sm:inline font-semibold opacity-80">· {x.name}</span>
+                <span className="inline-flex items-center gap-1.5 leading-7"><I size={17} aria-hidden /><span lang="ta">{x.nameLocal}</span></span>
+                <span className="text-xs font-semibold opacity-80">{x.name}</span>
               </Link>
             );
           })}
@@ -151,8 +149,10 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             </p>
             <p className="text-sm text-muted mt-1">
               {section.id === "writing"
-                ? `${section.count} writing skills for Grade 10 & 11: essays, summaries, letters, reports and more, with past-paper questions and model answers.`
-                : `${section.count} grammar topics for Grade 10 & 11, each with notes, flashcards, a quiz and the past-paper questions on it.`}
+                ? `${section.count} writing skills (Paper II): essays, speeches, summaries, letters, reports and more, each with a page layout, model answers and practice.`
+                : section.id === "literature"
+                ? `All ${section.count} lessons of the literature anthology (Paper III), Grade 10 and 11: poems with meanings, stories as scenes, characters, quotations and past-paper questions.`
+                : `${section.count} grammar topics (Paper I and Paper II Q1) from Grade 10 and 11, in ${new Set(items.map((i) => i.chapter.group?.name)).size} units: colour-coded examples, games, and the past-paper questions on each.`}
             </p>
           </div>
         )}
@@ -224,6 +224,9 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           {tracked ? `${gradeDone} of ${items.length} ${unit} done` : `${items.length} ${unit} · tap ${section ? `a ${section.unit.toLowerCase()}` : "a chapter"} to start`}
         </p>
         <ChapterList items={items} showProgress={tracked} unit={section?.unit} />
+        {subject.id === TAMIL_SUBJECT && (
+          <PaperMenu locked={!subject.grades.some((g) => g.chapters.some((c) => isChapterOpen(c, access)))} />
+        )}
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-24">

@@ -198,6 +198,122 @@ export type TamilVerse = {
   appreciation: string;
 };
 
+/** Tamil: a colour for a part of an example (a, b, c, d, e = gold, sky, rose, green, violet). */
+export type TaTone = "a" | "b" | "c" | "d" | "e";
+/** Words of an example: plain text, or [text, tone] for a coloured part. */
+export type TaTagged = (string | [string, TaTone])[];
+export type TaLook = {
+  /** Drawn as a person unless this says otherwise. */
+  kind?: "person" | "parrot";
+  sex?: "m" | "f";
+  age?: "child" | "adult" | "old";
+  skin?: string;
+  cloth?: string;
+  hair?: "short" | "long" | "bun" | "bald" | "cap";
+  extra?: "crown" | "turban" | "veil" | "beard" | "specs" | "feather" | "shawl";
+};
+/** What a character does in a scene (besides talking): drawn with anticipation, action and recovery. */
+export type TaAct = "wave" | "point" | "bow" | "cry" | "angry" | "jump" | "happy" | "rise" | "think" | "fly";
+export type TaScene = {
+  /** Backdrop: river, forest, palace, village, home, school, city, sea, night, garden, stage, hill, field, court, sky. */
+  bg: string;
+  title?: string;
+  cast?: {
+    id: string;
+    x: number;
+    mood?: "happy" | "sad" | "angry" | "calm" | "surprised";
+    say?: string;
+    flip?: boolean;
+    /** Walks in from this side at the start of the scene. */
+    from?: "left" | "right";
+    /** Walks off to this side at the end of the scene. */
+    exit?: "left" | "right";
+    act?: TaAct;
+  }[];
+  props?: { icon: string; x: number; y: number; size?: number }[];
+  /** Effects: rain, fire, smoke, sparkle, leaves, petals, splash, ripples, stars, lightning. */
+  fx?: string[];
+  /** Shake the camera at the big moment of the scene. */
+  shake?: boolean;
+  /** Everyone stands in a boat on the water. */
+  boat?: boolean;
+  /** "wide" keeps the whole scene in view; the default follows whoever is speaking. */
+  camera?: "wide" | "follow";
+  caption: string;
+};
+export type TaActivity =
+  | { type: "find"; title: string; items: { prompt: string; words: string[]; answer: number[]; why?: string }[] }
+  | { type: "sort"; title: string; bins: string[]; items: { text: string; bin: number; why?: string }[] }
+  | { type: "choose"; title: string; items: { prompt: string; options: string[]; answer: number; why?: string }[] }
+  /** Put sentences in order (they are listed here in the right order and shown mixed up). */
+  | { type: "order"; title: string; items: { prompt?: string; sentences: string[]; why?: string }[] };
+/** Hand-made visuals of a Tamil topic (content/tamil-ol/visual). */
+export type TamilVisual = {
+  /** One or two plain sentences: what this is, said simply. */
+  intro?: string;
+  legend?: Partial<Record<TaTone, string>>;
+  concepts?: { name: string; tone?: TaTone; ask?: string; text: string; example?: TaTagged; note?: string }[];
+  /** Identification as yes/no questions, in order. */
+  flow?: { q: string; yes: string; no?: string }[];
+  table?: { caption?: string; head: string[]; rows: (string | TaTagged)[][] };
+  splits?: { whole: string; parts: TaTagged; rule?: string }[];
+  tagged?: { words: TaTagged; note?: string }[];
+  activities?: TaActivity[];
+  /** Writing: where it comes in the exam, the page layout and useful phrases. */
+  exam?: string;
+  template?: {
+    kind: "letter" | "page" | "poster" | "card" | "chat" | "speech" | "news";
+    title?: string;
+    blocks: { label: string; text: string; tone?: TaTone; align?: "left" | "right" | "center" | "full"; size?: "sm" | "lg" }[];
+  };
+  phrases?: { title: string; items: string[] }[];
+  /** Literature: a story told scene by scene, a timeline, who is who, and how a poem is built. */
+  story?: { title?: string; cast: { id: string; name: string; look: TaLook }[]; scenes: TaScene[] };
+  timeline?: { title: string; text: string }[];
+  relations?: { from: string; to: string; label: string }[];
+  map?: { label: string; text: string; tone?: TaTone }[];
+};
+export type TamilLesson = {
+  kind: "grammar" | "literature" | "writing";
+  explanation: string;
+  rule: string;
+  remember: string[];
+  didYouKnow: string;
+  facts: { label: string; value: string }[];
+  steps: string[];
+  path: string[];
+  examples: { label: string; text: string; note: string }[];
+  pairs: { incorrect: string; correct: string }[];
+  confused: { concepts: string; difference: string }[];
+  mistakes: string[];
+  tips: string[];
+  guidance: string;
+  summary: string;
+  themes: string[];
+  keyPoints: string[];
+  characters: { name: string; description: string }[];
+  features: { feature: string; example: string }[];
+  passages: { quote: string; explanation: string }[];
+  vocab: { term: string; meaning: string }[];
+  quick: string[];
+  tryYourself: { question: string; answer: string }[];
+  models: { year: number; ref: string; question: string; answer: string; points: string[]; marks: number | null; label: string }[];
+  pattern: {
+    total: number;
+    asked: number;
+    marks: number;
+    /** Questions per year: [Paper I, Paper II, Paper III]. */
+    years: Record<string, [number, number, number]>;
+    papers: Record<string, number>;
+    top: { paper: string; question: number; count: number }[];
+  };
+  /** Markdown: the textbook explanation (shown folded). */
+  deep: string;
+  /** Markdown: written practice with model answers (has the reader's activities). */
+  practice: string;
+  visual: TamilVisual | null;
+};
+
 export type ChapterContent = {
   id: string;
   subjectId: string;
@@ -220,6 +336,8 @@ export type ChapterContent = {
   pastPapers: { mcq: PastMcq[]; structured: PastStructured[]; related: string; pattern: string; years: Record<string, number> };
   /** Mathematics and Science: content for both pathways. */
   maths?: MathsContent;
+  /** Tamil: the structured lesson the notes page draws. */
+  tamil?: TamilLesson;
 };
 
 const cache = new Map<string, ChapterContent>();

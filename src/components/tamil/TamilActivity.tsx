@@ -27,20 +27,20 @@ function LetterBuilder() {
   const [base, setBase] = useState("க");
   const [vowel, setVowel] = useState(1);
   return (
-    <section lang="ta" className="ta-lab" aria-label="உயிர்மெய் எழுத்துகள்">
-      <div className="ta-heading"><SpellCheck size={20} />உயிர்மெய் உருவாக்கலாம்</div>
-      <div className="ta-caption">ஒரு மெய்யையும் ஓர் உயிரையும் தேர்ந்தெடுக்கவும்.</div>
+    <section lang="ta" className="ta-lab" aria-label="Build a Tamil letter">
+      <div className="ta-heading"><SpellCheck size={20} />Build உயிர்மெய் letters</div>
+      <div className="ta-caption">Choose one மெய் and one உயிர்.</div>
       <div className="ta-equation" aria-live="polite" aria-atomic="true">
         <span>{base + "்"}</span> + <span>{vowels[vowel]}</span> = <b>{base + signs[vowel]}</b>
       </div>
       <div className="ta-caption">மெய்</div>
-      <div className="ta-keys" role="group" aria-label="மெய்யெழுத்துகள்">
+      <div className="ta-keys" role="group" aria-label="Consonants">
         {consonants.map((c) => (
           <button key={c} type="button" aria-pressed={base === c} onClick={() => setBase(c)}>{c + "்"}</button>
         ))}
       </div>
       <div className="ta-caption">உயிர்</div>
-      <div className="ta-keys" role="group" aria-label="உயிரெழுத்துகள்">
+      <div className="ta-keys" role="group" aria-label="Vowels">
         {vowels.map((v, i) => (
           <button key={v} type="button" aria-pressed={vowel === i} onClick={() => setVowel(i)}>{v}</button>
         ))}
@@ -74,7 +74,7 @@ function PracticeRound(data: Practice) {
   const answered = picked !== null;
   const last = position === queue.length - 1 && answered;
   const retry = picked === answer ? missed : [...missed, index];
-  const title = data.kind === "words" ? "சரியான பொருளைத் தேர்ந்தெடுக்கவும்" : "சரியானதைத் தேர்ந்தெடுக்கவும்";
+  const title = data.kind === "words" ? "Choose the right meaning" : "Choose the correct one";
 
   function advance() {
     if (last) {
@@ -105,7 +105,7 @@ function PracticeRound(data: Practice) {
             return (
               <button type="button" key={index + "-" + i} disabled={answered} onClick={() => setPicked(choice)}
                 className={correct ? "ta-right" : wrong ? "ta-wrong" : ""}>
-                <span>{correct ? <Check size={18} /> : wrong ? <X size={18} /> : "அஆஇ"[i]}</span>
+                <span>{correct ? <Check size={18} /> : wrong ? <X size={18} /> : "ABC"[i]}</span>
                 {choice}
               </button>
             );
@@ -115,12 +115,12 @@ function PracticeRound(data: Practice) {
       {answered && (
         <div className="ta-row ta-result">
           <div role="status">
-            {picked === answer ? "சரி!" : <>சரியான விடை <Check className="inline" size={17} aria-hidden /> குறியுடன் உள்ளது.<span className="sr-only">{answer}</span></>}
-            {last && <div>{retry.length ? "மீண்டும் பயில வேண்டியவை " + retry.length : "அனைத்தும் சரி!"}</div>}
+            {picked === answer ? "Correct!" : <>The right answer has the <Check className="inline" size={17} aria-hidden /> mark.<span className="sr-only">{answer}</span></>}
+            {last && <div>{retry.length ? "To practise again: " + retry.length : "All correct!"}</div>}
           </div>
           <button type="button" className="ta-next" onClick={advance}>
             {last ? <RotateCcw size={16} /> : <ArrowRight size={16} />}
-            {last ? (retry.length ? "தவறியவற்றை முயல்க" : "மீண்டும் தொடங்குக") : "அடுத்து"}
+            {last ? (retry.length ? "Retry the missed ones" : "Start again") : "Next"}
           </button>
         </div>
       )}
@@ -131,9 +131,9 @@ function PracticeRound(data: Practice) {
 function WritingPlan({ steps }: { steps: string[] }) {
   const [done, setDone] = useState<number[]>([]);
   return (
-    <section className="ta-lab" lang="ta" aria-label="எழுத்துப் பயிற்சித் திட்டம்">
+    <section className="ta-lab" lang="ta" aria-label="Writing plan">
       <div className="ta-row">
-        <div className="ta-heading"><ListChecks size={20} />முடித்த படிகளைக் குறிக்கவும்</div>
+        <div className="ta-heading"><ListChecks size={20} />Tick each step as you finish it</div>
         <span className="ta-count" role="status">{done.length} / {steps.length}</span>
       </div>
       <progress value={done.length} max={steps.length} />
@@ -144,7 +144,7 @@ function WritingPlan({ steps }: { steps: string[] }) {
           <span>{i + 1}. {step}</span>
         </label>
       ))}
-      {done.length === steps.length && <div className="ta-heading"><CheckCheck size={20} />எல்லாப் படிகளும் முடிந்தன!</div>}
+      {done.length === steps.length && <div className="ta-heading"><CheckCheck size={20} />All steps done!</div>}
     </section>
   );
 }
@@ -154,11 +154,11 @@ function Draft() {
   const count = text.trim().split(/\s+/u).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
   return (
     <details className="ta-reveal" lang="ta">
-      <summary><PencilLine size={16} className="inline-block" /> இங்கே எழுதிப் பழகுக</summary>
-      <textarea rows={5} aria-label="உங்கள் விடை" value={text} onChange={(e) => setText(e.target.value)} />
+      <summary><PencilLine size={16} className="inline-block" /> Practise writing here</summary>
+      <textarea rows={5} aria-label="Your answer" value={text} onChange={(e) => setText(e.target.value)} />
       <div className="ta-row ta-caption">
-        <span>விடை சேமிக்கப்படாது.</span>
-        <span className="ta-count">சொற்கள் {count}</span>
+        <span>Your answer is not saved.</span>
+        <span className="ta-count">{count} words</span>
       </div>
     </details>
   );

@@ -1,0 +1,305 @@
+/* Story cartoons: stage, rigged characters, camera, effects and controls. */
+.sp {
+  margin: 1em 0 1.4em;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--p-box, var(--card-2));
+}
+.sp-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  overflow: clip; /* can't be scrolled sideways by find-in-page or scrollIntoView */
+  cursor: pointer;
+  background: #1a1032;
+  user-select: none;
+}
+.sp-scene { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
+.sp-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+/* Paused: every animation in the scene (characters, camera, effects, speech) freezes on the same frame. */
+.sp-scene.paused, .sp-scene.paused * { animation-play-state: paused !important; }
+
+/* ── Camera: whole layers move together; origin at the top-left so translate + scale frame a point ── */
+.sp-cam { transform-box: view-box; transform-origin: 0 0; }
+.sp-ui { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none; }
+
+/* ── Rig: each part turns around its joint ── */
+.fg-body, .fg-leg, .fg-upper, .fg-arm, .fg-head, .fg-eyes, .fg-mouth, .fg-tear, .pw-wing, .pw-body, .sp-mark { transform-box: fill-box; }
+.fg-body { transform-origin: 50% 100%; }   /* feet */
+.fg-leg { transform-origin: 50% 0%; }      /* hip */
+.fg-upper { transform-origin: 50% 100%; }  /* waist */
+.fg-arm { transform-origin: 50% 4%; }      /* shoulder */
+.fg-head { transform-origin: 50% 100%; }   /* neck */
+.fg-eyes { transform-origin: 50% 50%; animation: fg-blink 4.3s infinite; }
+.fg-mouth { opacity: 0; }
+.fg-tear { opacity: 0; }
+
+/* Walk cycle (8 poses in one loop): legs and arms swing in opposition; the body is lowest at contact, highest at passing. */
+@keyframes fg-leg-a { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(24deg); } 75% { transform: rotate(-24deg); } }
+@keyframes fg-leg-b { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(-24deg); } 75% { transform: rotate(24deg); } }
+@keyframes fg-arm-a { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
+@keyframes fg-arm-b { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); } }
+@keyframes fg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes fg-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015); } }
+@keyframes fg-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+/* Talking: mouth opens and closes; a small nod. */
+@keyframes fg-talk { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes fg-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 70% { transform: rotate(3deg); } }
+
+/* Actions: anticipation → action (held) → recovery. */
+@keyframes fg-wave {
+  0% { transform: rotate(0); }
+  12% { transform: rotate(14deg); }       /* anticipation */
+  28% { transform: rotate(-150deg); }     /* up */
+  40% { transform: rotate(-128deg); }
+  52% { transform: rotate(-156deg); }
+  64% { transform: rotate(-128deg); }
+  76% { transform: rotate(-150deg); }
+  100% { transform: rotate(0); }          /* recovery */
+}
+@keyframes fg-point { 0% { transform: rotate(0); } 25% { transform: rotate(12deg); } 60% { transform: rotate(-98deg); } 100% { transform: rotate(-88deg); } }
+@keyframes fg-fist { 0% { transform: rotate(0); } 30% { transform: rotate(16deg); } 60% { transform: rotate(-165deg); } 100% { transform: rotate(-150deg); } }
+@keyframes fg-bow { 0% { transform: rotate(0); } 18% { transform: rotate(-5deg); } 55% { transform: rotate(30deg); } 100% { transform: rotate(27deg); } }
+@keyframes fg-droop { to { transform: rotate(10deg) translateY(2px); } }
+@keyframes fg-tilt { to { transform: rotate(-12deg); } }
+@keyframes fg-tear { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(34px); } }
+@keyframes fg-shake {
+  0%, 100% { transform: translateX(0); } 10% { transform: translateX(-4px); } 20% { transform: translateX(4px); } 30% { transform: translateX(-4px); }
+  40% { transform: translateX(3px); } 50% { transform: translateX(-3px); } 60% { transform: translateX(2px); } 80% { transform: translateX(-1px); }
+}
+/* Squash and stretch: crouch, stretch up, hang at the top, squash on landing, settle. */
+@keyframes fg-jump {
+  0% { transform: none; }
+  15% { transform: scale(1.07, 0.88); }
+  35% { transform: translateY(-30px) scale(0.94, 1.1); }
+  55% { transform: translateY(-36px) scale(1, 1); }
+  72% { transform: translateY(0) scale(1.09, 0.9); }
+  86% { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
+@keyframes fg-hop { 0%, 100% { transform: none; } 30% { transform: scale(1.04, 0.94); } 55% { transform: translateY(-14px) scale(0.97, 1.04); } 80% { transform: scale(1.03, 0.97); } }
+/* Rising from a slumped, sick pose with a burst of energy (நாவலர் எழுந்தார்). */
+@keyframes fg-rise {
+  0% { transform: rotate(-16deg) scale(1, 0.76); }
+  35% { transform: rotate(-18deg) scale(1.05, 0.7); }   /* anticipation */
+  52% { transform: rotate(3deg) scale(0.94, 1.12); }    /* impact: stretch */
+  66% { transform: rotate(0) scale(1.04, 0.96); }
+  100% { transform: none; }
+}
+
+/* Moving across the stage. */
+.sp-actor { transform-box: view-box; transform-origin: 0 0; }
+@keyframes sp-move { from { transform: translate(var(--x0), var(--gy)); } to { transform: translate(var(--x1), var(--gy)); } }
+@keyframes sp-leave { from { transform: translate(var(--x1), var(--gy)); } to { transform: translate(var(--x2), var(--gy)); } }
+
+/* Parrot */
+.pw-wing { transform-origin: 100% 50%; animation: pw-flap 900ms ease-in-out infinite; }
+.pw-wing.fast { animation-duration: 180ms; }
+@keyframes pw-flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-26deg); } }
+.pw-body { animation: fg-bob 1600ms ease-in-out infinite; }
+.pw-fly { animation: pw-fly 2600ms ease-in-out both; }
+@keyframes pw-fly { 0% { transform: none; } 30% { transform: translate(-60px, -70px) rotate(-12deg); } 60% { transform: translate(-180px, -40px) rotate(-6deg); } 100% { transform: translate(-260px, -10px); } }
+
+/* Speech, marks, name tags */
+.sp-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(20, 12, 40, 0.85);
+  stroke-width: 4px;
+}
+.sp-mark { opacity: 0; transform-origin: 50% 100%; animation: sp-mark 1600ms ease-out both; }
+@keyframes sp-mark { 0% { opacity: 0; transform: scale(0); } 18% { opacity: 1; transform: scale(1.35); } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+.sp-prop { animation: sp-pop 900ms ease-out both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes sp-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: scale(1); } }
+.sp-bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: min(44%, 16em);
+  background: #fff;
+  color: #1c1530;
+  font-size: clamp(0.6rem, 2vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.55;
+  padding: 0.4em 0.7em;
+  border-radius: 0.9em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+.sp-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.5em;
+  border: 0.55em solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+@keyframes sp-say {
+  0% { opacity: 0; transform: translate(-50%, calc(-100% + 8px)) scale(0.9); }
+  7% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+  93% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -100%) scale(0.96); }
+}
+
+/* Camera shake: a fast, decaying jolt (quadratic falloff). */
+@keyframes sp-shake {
+  0%, 100% { transform: none; } 8% { transform: translate(-8px, 4px); } 16% { transform: translate(7px, -5px); } 26% { transform: translate(-5px, 3px); }
+  38% { transform: translate(4px, -2px); } 52% { transform: translate(-2px, 1px); } 70% { transform: translate(1px, 0); }
+}
+/* Flash: a white frame on the big moment, then fade. */
+.sp-flash { opacity: 0; animation: sp-flash 420ms ease-out both; pointer-events: none; }
+@keyframes sp-flash { 0% { opacity: 0; } 8% { opacity: 0.85; } 100% { opacity: 0; } }
+.sp-bolt { opacity: 0; animation: sp-bolt 700ms steps(1) both; }
+@keyframes sp-bolt { 0% { opacity: 0; } 6% { opacity: 1; } 14% { opacity: 0.2; transform: translateX(6px); } 22% { opacity: 1; transform: none; } 40% { opacity: 0; } }
+
+/* ── 2D effects ── */
+.fx-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fx-sway 4s ease-in-out infinite; }
+@keyframes fx-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.fx-drift { animation: fx-drift 26s linear infinite; }
+@keyframes fx-drift { 0% { transform: translateX(-30px); } 50% { transform: translateX(30px); } 100% { transform: translateX(-30px); } }
+.fx-twinkle { animation: fx-twinkle 2.4s ease-in-out infinite; }
+@keyframes fx-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.fx-glow { animation: fx-twinkle 4s ease-in-out infinite; }
+.fx-flag { transform-box: fill-box; transform-origin: 0 50%; animation: fx-flag 1.2s ease-in-out infinite; }
+@keyframes fx-flag { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(0.85) skewY(6deg); } }
+.fx-ripple-line { animation: fx-ripple-line 3.2s ease-in-out infinite; }
+@keyframes fx-ripple-line { 0%, 100% { transform: translateX(0); opacity: 0.8; } 50% { transform: translateX(14px); opacity: 0.35; } }
+.fx-fall { animation: fx-fall 900ms linear infinite; }
+@keyframes fx-fall { to { stroke-dashoffset: -24; } }
+.fx-bob { animation: fx-bob 2.6s ease-in-out infinite; transform-box: view-box; }
+@keyframes fx-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(3px) rotate(0.6deg); } }
+/* Fire: a turbulent loop in steps, dark red → orange → yellow, smoke rising above. */
+.fx-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: fx-flame 480ms steps(4) infinite; }
+@keyframes fx-flame { 0% { transform: scale(1, 1); } 25% { transform: scale(0.92, 1.1) skewX(4deg); } 50% { transform: scale(1.06, 0.94) skewX(-3deg); } 75% { transform: scale(0.96, 1.06) skewX(2deg); } }
+/* Smoke puff: small and dark → expanded and lighter → drifts up → gone. */
+.fx-smoke { transform-box: fill-box; transform-origin: 50% 50%; animation: fx-smoke 2.4s ease-out infinite; opacity: 0; }
+@keyframes fx-smoke { 0% { opacity: 0.6; transform: scale(0.4); } 35% { opacity: 0.5; transform: translateY(-26px) scale(1.1); } 70% { opacity: 0.25; transform: translate(10px, -56px) scale(1.5); } 100% { opacity: 0; transform: translate(16px, -80px) scale(1.8); } }
+.fx-burst { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: fx-burst 900ms ease-out both; }
+@keyframes fx-burst { 0% { opacity: 0; transform: scale(0.2) rotate(0); } 25% { opacity: 1; transform: scale(1.15) rotate(10deg); } 100% { opacity: 0; transform: scale(1.6) rotate(25deg); } }
+.fx-rain { animation: fx-rain 800ms linear infinite; }
+@keyframes fx-rain { from { transform: translate(0, 0); } to { transform: translate(-40px, 420px); } }
+.fx-sparkle { transform-box: fill-box; transform-origin: 50% 50%; animation: fx-sparkle 2.1s ease-in-out infinite; opacity: 0; }
+@keyframes fx-sparkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 40% { opacity: 1; transform: scale(1.1) rotate(45deg); } 60% { opacity: 0.8; transform: scale(0.9) rotate(70deg); } }
+.fx-leaf { animation: fx-leaf 7s linear infinite; }
+@keyframes fx-leaf { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(24px, 100px) rotate(90deg); } 50% { transform: translate(-10px, 200px) rotate(180deg); } 75% { transform: translate(20px, 300px) rotate(270deg); } 100% { transform: translate(0, 400px) rotate(360deg); } }
+.fx-ripple { transform-box: fill-box; transform-origin: 50% 50%; animation: fx-ripple 2.4s ease-out infinite; opacity: 0; }
+@keyframes fx-ripple { 0% { opacity: 0.7; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.8); } }
+.fx-drop { animation: fx-drop 900ms ease-out both; opacity: 0; }
+@keyframes fx-drop { 0% { opacity: 1; transform: translate(0, 0); } 45% { transform: translate(var(--dx), -46px); } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.4), 6px); } }
+.fx-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: fx-ripple 1.4s ease-out both; opacity: 0; }
+
+/* Poster, big play button, scene number */
+.sp-poster-title {
+  position: absolute;
+  left: 0.8rem;
+  top: 0.7rem;
+  display: grid;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2.6vw, 1.15rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.sp-poster-title small { font-size: 0.72em; font-weight: 700; color: #fde68a; }
+.sp-big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: none;
+  color: #1c1530;
+  background: rgba(251, 191, 36, 0.95);
+  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.25);
+  cursor: pointer;
+}
+.sp-big.small { left: 0.6rem; top: auto; bottom: 0.6rem; transform: none; width: 2.8rem; height: 2.8rem; box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.25); }
+.sp-scene-no {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(20, 12, 40, 0.6);
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+}
+.sp-caption {
+  display: grid;
+  gap: 0.25em;
+  padding: 0.8em 1em;
+  line-height: 1.85;
+  font-size: 0.97em;
+  color: var(--p-text, var(--text));
+  min-height: 5.6em;
+  animation: sp-fade 0.6s ease-out both;
+}
+.sp-caption > b { color: var(--p-accent, var(--gold)); }
+.sp-said { color: var(--p-sub, var(--lilac)); font-size: 0.95em; }
+.sp-said b { color: var(--p-head, #fff); background: none; padding: 0; }
+@keyframes sp-fade { from { opacity: 0; } to { opacity: 1; } }
+.sp-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5em 0.7em;
+  border-top: 1px solid var(--line);
+}
+.sp-bar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--p-head, #fff);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+.sp-bar > button:disabled { opacity: 0.4; cursor: default; }
+.sp-bar > button[aria-pressed="true"] { border-color: var(--p-accent, var(--gold)); color: var(--p-accent, var(--gold)); }
+.sp-play { padding: 0 0.9em; background: var(--p-accent, var(--gold)) !important; color: var(--bg) !important; border: none !important; }
+.note-reader[data-theme="paper"] .sp-play { color: #fff !important; }
+.sp-dots { flex: 1; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; min-width: 0; }
+.sp-dots button {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: var(--line-strong);
+  cursor: pointer;
+}
+.sp-dots button.seen { background: color-mix(in srgb, var(--p-accent, var(--gold)) 50%, var(--line-strong)); }
+.sp-dots button[aria-selected="true"] { background: var(--p-accent, var(--gold)); width: 1.5rem; }
+.sp-note {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  margin: 0;
+  padding: 0 1em 0.7em;
+  font-size: 0.76em;
+  color: var(--muted);
+}
+
+/* Reduced motion: no movement; the final arrangement and all speech stay on screen. */
+@media (prefers-reduced-motion: reduce) {
+  .sp-scene *, .sp-scene { animation: none !important; }
+  .sp-bubble { opacity: 1; }
+  .sp-mark, .fg-mouth, .fg-tear, .sp-flash, .sp-bolt { opacity: 0 !important; }
+}

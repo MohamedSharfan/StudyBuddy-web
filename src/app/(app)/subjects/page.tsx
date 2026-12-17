@@ -1,7 +1,6 @@
 import Link from "@/components/ui/Link";
 import { Lock } from "lucide-react";
 import { FreeOffer } from "@/components/FreeOffer";
-import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
 import { Icon } from "@/components/ui/Icon";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
@@ -67,7 +66,6 @@ export default async function Subjects() {
                   </ProgressRing>
                   <div className="flex-1 min-w-0">
                     <h2 className="text-lg sm:text-xl font-bold">{name}</h2>
-                    <TamilNotesStatus subjectId={s.id} />
                     <p className="text-sm text-muted">
                       {s.level} · Grade {schoolGrades(s).join(" & ")}
                     </p>

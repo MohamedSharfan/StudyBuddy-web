@@ -27,15 +27,20 @@ export type Unit = {
 
 type Lesson = Pick<ChapterContent, "grade" | "number">;
 
+/** The sections (catalog "grades") of Tamil: Grammar, Writing and Literature. */
+export const GRAMMAR = 20;
+export const WRITING = 21;
+export const LITERATURE = 22;
+
 export function matchesUnit(paper: PaperId, unit: Unit, { grade, number }: Lesson) {
-  if (paper === "3") return (grade === 10 || grade === 11) && number >= 10;
+  if (paper === "3") return grade === LITERATURE;
   return Boolean(unit.lessons?.[grade]?.includes(number));
 }
 
-// Grade 10/11 language chapters cross-reference questions already owned by the
-// grammar and writing skills. Only use the original in each paper's practice set.
-export function ownsQuestions(paper: PaperId, { grade, number }: Lesson) {
-  return paper === "3" ? grade < 20 && number >= 10 : grade === 20 || grade === 21;
+// Paper III questions come from the literature lessons; Papers I and II from grammar and writing.
+// (A few Paper I questions are listed under a literature lesson too: only the grammar topic's copy is used.)
+export function ownsQuestions(paper: PaperId, { grade }: Lesson) {
+  return paper === "3" ? grade === LITERATURE : grade === GRAMMAR || grade === WRITING;
 }
 
 export type PaperQuestion = {

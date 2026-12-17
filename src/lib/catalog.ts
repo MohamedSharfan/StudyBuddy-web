@@ -14,6 +14,8 @@ export type ChapterSummary = {
   pathwayCounts?: Record<string, { minutes: number; flashcards: number; quiz: number; formulas: number }>;
   years: Record<string, number>;
   free: boolean;
+  /** Tamil: the unit the chapter is listed under in its section ("வாக்கியம்"), and where it is examined. */
+  group?: { name: string; note: string };
 };
 
 /** A part of a subject that covers both grades (Tamil: Grammar, Writing). It is listed like a grade, with a number from 20 up. */

@@ -5,10 +5,9 @@ import { FreeBanner } from "@/components/FreeOffer";
 import { PremiumBanner } from "@/components/premium/PremiumBanner";
 import { PremiumProvider } from "@/components/premium/PremiumProvider";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
-import { TamilNotesStatus } from "@/components/tamil/TamilNotesStatus";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { catalog, subjectSections } from "@/lib/catalog";
+import { catalog, schoolGrades, subjectSections } from "@/lib/catalog";
 import { FREE_OFFER, MEDIUMS, teacherWhatsAppLink } from "@/lib/config";
 import { OL_UPCOMING } from "@/lib/levels";
 import { getMedium, studyHref } from "@/lib/prefs";
@@ -119,7 +118,6 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
                 <Icon name={s.icon} size={18} className="text-gold" />
                 <p className="font-semibold text-sm mt-1.5">{s.name}</p>
                 <p className="text-xs text-gold">Available</p>
-                <TamilNotesStatus subjectId={s.versions[0].id} compact />
               </div>
             ))}
             {OL_UPCOMING.map((s) => (
@@ -136,10 +134,10 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
 
         {LIVE.map((subject) => (
           <section key={subject.name} className="mt-6 glass p-5 sm:p-6">
-            <h2 className="display text-xl font-bold">Browse O/L {subject.name} by grade and medium</h2>
+            <h2 className="display text-xl font-bold">Browse O/L {subject.name} by {subject.versions.some((v) => schoolGrades(v).length) ? "grade and medium" : "section"}</h2>
             <div className="grid grid-cols-2 gap-2 mt-4">
               {[10, 11].flatMap((grade) =>
-                subject.versions.map((v) => (
+                subject.versions.filter((v) => schoolGrades(v).includes(grade)).map((v) => (
                   <Link key={`${grade}-${v.id}`} href={`/subjects/${v.id}?grade=${grade}`} className="chip justify-center hover:!text-white">
                     Grade {grade} · {v.medium} medium
                   </Link>

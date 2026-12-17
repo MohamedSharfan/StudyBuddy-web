@@ -3,6 +3,7 @@ import { Markdown, slugify } from "@/components/Markdown";
 import { MathsNotes, conceptId } from "@/components/MathsNotes";
 import { NoteReader } from "@/components/NoteReader";
 import { PaperLinks } from "@/components/tamil/PaperMenu";
+import { TamilLesson, lessonHeadings } from "@/components/tamil/TamilLesson";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
@@ -53,6 +54,16 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
 
   const notes = content.notes;
   if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
+
+  // Tamil: a structured, visual lesson (Grammar, Literature, Writing).
+  if (content.tamil) {
+    return (
+      <NoteReader itemId={c.id} headings={lessonHeadings(content.tamil, notes.verses)} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
+        <PaperLinks chapter={c} />
+        <TamilLesson lesson={content.tamil} verses={notes.verses} />
+      </NoteReader>
+    );
+  }
 
   // The "what you'll learn" list is already on the overview page.
   const body = notes.body.replace(/^##\s*🎯[\s\S]*?(?=\n---|\n## )/m, "").replace(/^\s*---\s*/, "");
