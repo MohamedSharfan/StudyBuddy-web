@@ -7,6 +7,7 @@ import { reviewsOpen, submitReview } from "@/app/review-actions";
 import { visitorId } from "@/components/VisitTracker";
 import { examWishesPage } from "@/lib/exam-wishes";
 import { TRACK } from "@/lib/track-config";
+import { markReviewShown, REVIEW_END, reviewDay, scheduleReview, startReviewDay } from "./review-schedule";
 
 /**
  * Asks for a star rating and a short review, once per device:
@@ -84,7 +85,14 @@ export function reviewSent() {
 export function ReviewPrompt() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
+  const [special, setSpecial] = useState(() => reviewDay());
   const armed = useRef(false);
+
+  useEffect(() => {
+    if (!special) return;
+    const expiry = window.setTimeout(() => setSpecial(false), Math.max(0, REVIEW_END - Date.now()));
+    return () => window.clearTimeout(expiry);
+  }, [special]);
 
   // Once per page load: should this device be asked? Keep "last seen" fresh while the website is open.
   useEffect(() => {
@@ -98,6 +106,7 @@ export function ReviewPrompt() {
       : { first: now, existing: earlierVisit != null };
     if (signedIn()) info.existing = true;
     const existing = info.existing ?? saved?.existing ?? false;
+    if (!saved?.sent) startReviewDay(Boolean(saved) || existing);
     const returning = Boolean(saved?.last && now - saved.last > TRACK.sessionTimeoutMs);
     try {
       if (sessionStorage.getItem(ARMED)) armed.current = true;
@@ -111,6 +120,7 @@ export function ReviewPrompt() {
     save({ ...info, last: now });
     const keepFresh = window.setInterval(() => document.visibilityState === "visible" && save({ last: Date.now() }), 60_000);
     const onOpen = () => {
+      markReviewShown();
       save({ asked: true });
       setOpen(true);
     };
@@ -131,13 +141,23 @@ export function ReviewPrompt() {
       .catch(() => false)
       .then((ready) => {
         if (!ready) return;
+        markReviewShown();
         save({ asked: true });
         setOpen(true);
       });
   }, [pathname]);
 
-  // On a return visit, show it after a while on a calm page, when no other pop-up is open.
+  // The December 18 invitation replaces the normal return-visit timer for one day.
   useEffect(() => {
+    if (special) {
+      const quiet = quietPath(pathname);
+      return scheduleReview(
+        reviewSent,
+        () => !quiet && !document.querySelector('[aria-modal="true"]'),
+        reviewsOpen,
+        openReviewForm,
+      );
+    }
     if (!armed.current || quietPath(pathname)) return;
     let shown = 0;
     const tick = window.setInterval(() => {
@@ -161,7 +181,7 @@ export function ReviewPrompt() {
         });
     }, 1000);
     return () => window.clearInterval(tick);
-  }, [pathname]);
+  }, [pathname, special]);
 
   const close = useCallback(() => setOpen(false), []);
   if (!open) return null;
