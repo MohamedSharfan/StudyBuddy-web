@@ -4,7 +4,6 @@ import { BookOpen, ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Si
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { PaperMenu } from "@/components/tamil/PaperMenu";
-import { TamilGuide } from "@/components/tamil/TamilGuide";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
@@ -112,7 +111,6 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           )}
         </div>
 
-        {subject.id === TAMIL_SUBJECT && <TamilGuide />}
         <div className={`grid ${schoolGrades(subject).length ? "grid-cols-2" : "grid-cols-3"} gap-2 mt-5`} role="tablist" aria-label={schoolGrades(subject).length ? "Grade" : "Section"}>
           {schoolGrades(subject).map((g) => (
             <Link
