@@ -133,17 +133,19 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
                 href={`/subjects/${subject.id}?grade=${x.grade}`}
                 role="tab"
                 aria-selected={x.grade === grade}
-                className={`flex flex-col items-center justify-center gap-0.5 text-center py-2.5 px-1 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "border-gold/40 text-gold hover:text-white"}`}
+                className={`min-w-0 min-h-16 flex flex-col items-center justify-center gap-1 text-center py-2.5 px-1.5 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "bg-card border-line-strong text-gold hover:border-gold"}`}
               >
-                <span className="inline-flex items-center gap-1.5 leading-7"><I size={17} aria-hidden /><span lang="ta">{x.nameLocal}</span></span>
-                <span className="text-xs font-semibold opacity-80">{x.name}</span>
+                <span className="flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 leading-6 min-w-0">
+                  <I size={18} className="shrink-0" aria-hidden /><span lang="ta" className="text-sm sm:text-base [overflow-wrap:anywhere]">{x.nameLocal}</span>
+                </span>
+                <span className={`text-xs font-semibold ${x.grade === grade ? "text-bg" : "text-muted"}`}>{x.name}</span>
               </Link>
             );
           })}
         </div>
 
         {section && (
-          <div className="glass !border-gold/40 p-4 mt-4">
+          <div className="glass p-4 mt-4">
             <p className="font-bold">
               {section.nameLocal} · {section.name}
             </p>

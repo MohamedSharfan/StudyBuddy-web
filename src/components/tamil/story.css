@@ -218,11 +218,11 @@
   place-items: center;
   border: none;
   color: #1c1530;
-  background: rgba(251, 191, 36, 0.95);
-  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.25);
+  background: var(--gold);
+  box-shadow: 0 0 0 4px #1c1530, 0 0 0 6px var(--gold);
   cursor: pointer;
 }
-.sp-big.small { left: 0.6rem; top: auto; bottom: 0.6rem; transform: none; width: 2.8rem; height: 2.8rem; box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.25); }
+.sp-big.small { left: 0.6rem; top: auto; bottom: 0.6rem; transform: none; width: 2.8rem; height: 2.8rem; box-shadow: 0 0 0 3px #1c1530; }
 .sp-scene-no {
   position: absolute;
   right: 0.6rem;
@@ -230,7 +230,7 @@
   font-size: 0.72rem;
   font-weight: 800;
   color: #fff;
-  background: rgba(20, 12, 40, 0.6);
+  background: #1c1530;
   padding: 0.1em 0.6em;
   border-radius: 999px;
 }
@@ -285,7 +285,7 @@
   background: var(--line-strong);
   cursor: pointer;
 }
-.sp-dots button.seen { background: color-mix(in srgb, var(--p-accent, var(--gold)) 50%, var(--line-strong)); }
+.sp-dots button.seen { background: var(--lilac); }
 .sp-dots button[aria-selected="true"] { background: var(--p-accent, var(--gold)); width: 1.5rem; }
 .sp-note {
   display: flex;

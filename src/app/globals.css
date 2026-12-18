@@ -28,6 +28,7 @@
   --color-card: var(--card);
   --color-card-2: var(--card-2);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -599,6 +600,7 @@ select.input {
   text-align: center;
 }
 .content-marker { display: inline-block; vertical-align: -0.18em; margin-right: 0.3rem; color: var(--p-accent, var(--gold)); flex: none; }
+.flow-arrow { display: inline-block; vertical-align: -0.16em; margin: 0 0.2em; color: var(--p-accent, var(--gold)); flex: none; }
 
 /* ─────────── Mathematics (MathText) ─────────── */
 /* Latin letters and digits stay in the site font; maths symbols the site font lacks come from Noto Sans Math.

@@ -58,7 +58,14 @@ export const MARKERS: Record<string, React.ComponentType<{ size?: number; classN
   "👤": User,
   "📊": ChartColumn,
   "❗": CircleAlert,
+  // Tamil notes: an arrow between two words ("Budget ➜ பாதீடு"), drawn smaller and in line with the text.
+  "➜": ArrowRight,
 };
+
+/** Icon size and class for a content marker: arrows sit inside a line of text, the others lead a label. */
+export function markerStyle(marker: string) {
+  return marker === "➜" ? { size: 15, className: "flow-arrow" } : { size: 17, className: "content-marker" };
+}
 
 const MARKER_PATTERN = new RegExp(Object.keys(MARKERS).sort((a, b) => b.length - a.length).join("|"), "gu");
 
@@ -79,7 +86,7 @@ export function withMarker(text: string): React.ReactNode | null {
     const index = match.index ?? 0;
     if (index > last) parts.push(arabicText(text.slice(last, index)));
     const MarkerIcon = MARKERS[match[0]] ?? MARKERS[match[0].replace(/\ufe0f/g, "")];
-    if (MarkerIcon) parts.push(<MarkerIcon key={`marker-${i}`} size={17} className="content-marker" />);
+    if (MarkerIcon) parts.push(<MarkerIcon key={`marker-${i}`} {...markerStyle(match[0])} aria-hidden="true" />);
     else parts.push(match[0]);
     last = index + match[0].length;
   });

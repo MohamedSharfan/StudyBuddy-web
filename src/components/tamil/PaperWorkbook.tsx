@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw } from "lucide-react";
 import Link from "@/components/ui/Link";
 import { RichText } from "@/components/RichText";
 import type { TamilReview } from "@/lib/content";
@@ -101,16 +101,16 @@ export function PaperWorkbook({ lessons, initialLesson, questions, student }: Pr
           <LessonNotes key={lesson.id} lesson={lesson} />
           <div className="flex flex-wrap gap-2 mt-2 items-center">
             {counts.has(lesson.id) && (
-              <button className={button + " text-gold"} onClick={() => chooseFilter(lesson.id)}>
-                Questions on this lesson ({counts.get(lesson.id)}) ↓
+              <button className={button + " inline-flex items-center gap-2 text-gold"} onClick={() => chooseFilter(lesson.id)}>
+                Questions on this lesson ({counts.get(lesson.id)}) <ArrowDown size={15} aria-hidden />
               </button>
             )}
             {lessons.length > 1 && (
-              <button className={button} onClick={() => {
+              <button className={button + " inline-flex items-center gap-2"} onClick={() => {
                 setSelected(lessons[(lessons.indexOf(lesson) + 1) % lessons.length].id);
                 document.getElementById("ta-lesson")?.focus();
               }}>
-                {lesson === lessons.at(-1) ? "First summary" : "Next summary"} →
+                {lesson === lessons.at(-1) ? "First summary" : "Next summary"} <ArrowRight size={15} aria-hidden />
               </button>
             )}
           </div>
@@ -144,7 +144,7 @@ export function PaperWorkbook({ lessons, initialLesson, questions, student }: Pr
               <button className={button + " shrink-0"} disabled={!index} onClick={() => move(index - 1)} aria-label="Previous question"><ArrowLeft size={17} /></button>
               <select aria-label="Choose a question" className="input min-w-0 !font-bold" value={index} onChange={(e) => move(Number(e.target.value))}>
                 {queue.map((q, i) => (
-                  <option key={q.id} value={i}>{q.year} · {q.label} {results[q.id] === "known" ? "✓" : results[q.id] === "retry" ? "↻" : ""}</option>
+                  <option key={q.id} value={i}>{q.year} · {q.label}{results[q.id] === "known" ? " (understood)" : results[q.id] === "retry" ? " (try again)" : ""}</option>
                 ))}
               </select>
               <button className={button + " shrink-0"} disabled={index === queue.length - 1} onClick={() => move(index + 1)} aria-label="Next question"><ArrowRight size={17} /></button>
@@ -154,10 +154,10 @@ export function PaperWorkbook({ lessons, initialLesson, questions, student }: Pr
               draft={drafts[current.id] ?? ""} onDraft={(value) => setDrafts({ ...drafts, [current.id]: value })} />
             <div className="border-t border-line-strong mt-5 pt-4 flex flex-wrap items-center justify-between gap-3">
               <Link className="text-lilac hover:text-white text-sm font-bold leading-7" href={currentLesson.href}>
-                <BookOpen size={16} className="inline" /> {currentLesson.title} →
+                <BookOpen size={16} className="inline mr-1" aria-hidden />{currentLesson.title}<ArrowRight size={15} className="inline ml-1" aria-hidden />
               </Link>
-              <button className={button + " bg-electric text-white"} onClick={() => move((index + 1) % queue.length)}>
-                {index < queue.length - 1 ? "Next question →" : "Back to the start"}
+              <button className={button + " inline-flex items-center gap-2 bg-electric text-white"} onClick={() => move((index + 1) % queue.length)}>
+                {index < queue.length - 1 ? <>Next question <ArrowRight size={15} aria-hidden /></> : "Back to the start"}
               </button>
             </div>
             <p className="mt-4 text-sm text-muted leading-6">Your practice progress is saved on this device only. It is not an exam mark.</p>

@@ -33,7 +33,7 @@ export function ChapterList({ items, showProgress = true, unit = "Chapter" }: { 
               <h3 id={`group-${i}`} lang="ta" className="font-bold text-lg leading-8">
                 <span className="text-gold mr-2">{i + 1}.</span>{g.name}
               </h3>
-              <span className="text-xs text-muted leading-6">{g.note} · {g.items.length}</span>
+              <span className="text-xs text-muted leading-6">{g.note} · {g.items.length} {g.items.length === 1 ? unit.toLowerCase() : `${unit.toLowerCase()}s`}</span>
             </div>
             <List items={g.items} showProgress={showProgress} unit={unit} position />
           </section>
@@ -60,7 +60,7 @@ function List({ items, showProgress, unit, position = false }: { items: StarItem
             >
               <span
                 className={`grid place-items-center w-10 h-10 rounded-xl flex-none font-bold ${
-                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-gold/10 text-gold border border-gold/50" : "bg-card-2 text-white"
+                  it.state === "done" ? "bg-gold text-bg" : locked ? "bg-card-2 text-gold border border-gold" : "bg-card-2 text-white"
                 }`}
               >
                 {it.state === "done" ? <Check size={18} strokeWidth={3} /> : locked ? <Lock size={16} /> : position ? index + 1 : c.number}

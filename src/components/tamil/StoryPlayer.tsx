@@ -15,7 +15,22 @@ const CYCLE = 700;
 const WALK = 1600;
 const MOVE = 700; // camera move to a new speaker (damped)
 const ZOOM = 1.32; // dialogue close-up
-const MARKS: Partial<Record<TaAct, string>> = { angry: "💢", jump: "❗", think: "💭", cry: "💧", happy: "✨" };
+type MarkKind = "angry" | "alert" | "think" | "tear" | "joy";
+const MARKS: Partial<Record<TaAct, MarkKind>> = { angry: "angry", jump: "alert", think: "think", cry: "tear", happy: "joy" };
+
+/** A small comic mark over a character's head (drawn, not an emoji), centred on 0,0. */
+function Mark({ kind }: { kind: MarkKind }) {
+  const ink = { stroke: "#1c1530", strokeWidth: 2.2, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  if (kind === "angry")
+    return <g {...ink} fill="none" stroke="#dc2626" strokeWidth={3.4}><path d="M-11 -4 Q-4 -4 -4 -11 M4 -11 Q4 -4 11 -4 M11 4 Q4 4 4 11 M-4 11 Q-4 4 -11 4" /></g>;
+  if (kind === "alert")
+    return <g {...ink} fill="#fbbf24"><path d="M-4 -16 h8 l-2 18 h-4 z" /><circle cy="9" r="4" /></g>;
+  if (kind === "think")
+    return <g {...ink} fill="#fff"><circle cx="-12" cy="10" r="3" /><circle cx="-5" cy="2" r="4.5" /><ellipse cx="8" cy="-10" rx="13" ry="9" /></g>;
+  if (kind === "tear")
+    return <path {...ink} fill="#7dd3fc" d="M0 -14 C6 -5 9 0 9 5 A9 9 0 0 1 -9 5 C-9 0 -6 -5 0 -14 Z" />;
+  return <path {...ink} fill="#fde047" d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z" />;
+}
 
 type Bubble = { id: string; text: string; start: number; dur: number };
 type Actor = Member & { x0: number; x1: number; x2: number; enter: number | null; leave: number | null; actAt: number | null; talk: Bubble | null };
@@ -97,7 +112,7 @@ function camKeyframes(name: string, p: Plan, depth = 1, unit: "px" | "%" = "px")
 }
 
 /** Part animations for one character: walk cycle while moving, talking while speaking, then the action. */
-function rigFor(a: Actor, idx: number): { rig: Rig; mark: { icon: string; at: number } | null } {
+function rigFor(a: Actor, idx: number): { rig: Rig; mark: { icon: MarkKind; at: number } | null } {
   const parts: Record<keyof Omit<Rig, "blinkDelay">, string[]> = { body: [], legL: [], legR: [], upper: [], armL: [], armR: [], head: [], mouth: [], tears: [] };
   parts.upper.push(`fg-breathe 3200ms ease-in-out ${-idx * 700}ms infinite`);
   const walk = (start: number) => {
@@ -207,7 +222,7 @@ function SceneView({ scene, story, uid, live, paused }: { scene: TaScene; story:
                   ) : (
                     <g transform={`scale(${(a.flip ? -1 : 1) * (child ? 0.72 : 1)} ${child ? 0.72 : 1})`}><Figure look={who.look} mood={a.mood} rig={rig} /></g>
                   )}
-                  {mark && <text y={child ? -132 : -178} x="16" fontSize="26" textAnchor="middle" className="sp-mark" style={{ animationDelay: `${mark.at}ms` }}>{mark.icon}</text>}
+                  {mark && <g transform={`translate(16 ${child ? -140 : -186})`}><g className="sp-mark" style={{ animationDelay: `${mark.at}ms` }}><Mark kind={mark.icon} /></g></g>}
                   {a.act === "rise" && live && a.actAt !== null && <g transform="translate(0 -80)"><Fx kind="burst" at={a.actAt + 600} /></g>}
                   <text y="22" textAnchor="middle" className="sp-name">{who.name}</text>
                 </g>

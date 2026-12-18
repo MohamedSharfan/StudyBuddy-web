@@ -76,7 +76,8 @@
 }
 .ta-equation { font-size: 1.6em; }
 .ta-equation b {
-  background: var(--tone-gold);
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
   color: var(--p-accent);
   padding: .15em .55em;
   border-radius: .5em;
@@ -112,14 +113,15 @@
   flex: none;
   width: 1.8em;
   height: 1.8em;
-  background: var(--p-box);
-  color: var(--ink-lilac);
+  background: var(--electric);
+  color: #fff;
+  font-weight: 800;
   border-radius: .55rem;
 }
-.ta-options .ta-right { border-color: var(--p-accent); background: var(--tone-gold); }
+.ta-options .ta-right { border-color: var(--p-accent); background: var(--card-2); }
 .ta-options .ta-right > span { background: var(--gold); color: #21143d; }
-.ta-options .ta-wrong { border-color: var(--ink-rose); }
-.ta-options .ta-wrong > span { color: var(--ink-rose); }
+.ta-options .ta-wrong { border-color: var(--lilac); }
+.ta-options .ta-wrong > span { background: var(--royal); color: #fff; }
 .ta-result { font-size: .92em; margin-top: .9em; }
 .ta-step { padding-block: .55em; align-items: flex-start; cursor: pointer; }
 .ta-step + .ta-step { border-top: 1px solid var(--line); }

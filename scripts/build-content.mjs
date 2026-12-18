@@ -2057,13 +2057,62 @@ const TAMIL_GROUPS = {
   ],
 };
 const TAMIL_PREFIX = { 20: "GR", 22: "LIT", 21: "WS" };
+// ── Tamil: plain punctuation instead of "—" and "→" ──
+// The source text joins most ideas with a dash or an arrow. On screen these read as notes rather than sentences, so:
+// "term — meaning" becomes "term: meaning", a longer "clause — clause" becomes "clause, clause"; "a + b → c" becomes
+// "a + b = c"; an arrow after a question or an "if" clause becomes a comma; every other arrow ("Budget → பாதீடு",
+// "காதல் → அவலம் → அச்சம்") becomes "➜", which the site draws as its own arrow icon (see MARKERS).
+// Poems keep their own punctuation.
+const TA_VERBATIM = new Set(["original_text", "line", "word_split"]);
+const TA_BOUNDARY = /[\n•;:.?!(“‘"]/;
+function taDashes(line, joiner) {
+  const parts = line.split(/\s+[–—]\s+|\s*—\s*/);
+  if (parts.length === 1) return line;
+  let out = parts[0];
+  for (let i = 1; i < parts.length; i++) {
+    const right = parts[i];
+    if (!out.trim()) { out = right; continue; }
+    if (!right.trim()) continue;
+    let k = out.length;
+    while (k > 0 && !TA_BOUNDARY.test(out[k - 1])) k--;
+    const words = out.slice(k).trim().split(/\s+/).filter(Boolean).length;
+    out = out.replace(/[\s,]+$/, "") + (words <= 3 && !/[:]$/.test(out.trim()) ? ": " : joiner) + right.replace(/^[\s,:]+/, "");
+  }
+  return out;
+}
+function taArrows(line) {
+  if (!line.includes("→")) return line;
+  // Arrows inside one clause (between ; or a full stop) are judged together.
+  return line.split(/(;\s*|\.\s+)/).map((clause) => {
+    const bits = clause.split(/\s*→\s*/);
+    if (bits.length === 1) return clause;
+    return bits.reduce((acc, next, i) => {
+      if (i === 0) return next;
+      if (bits.length === 2 && /\+/.test(acc)) return `${acc} = ${next}`;
+      if (/\?$/.test(acc)) return `${acc} ${next}`;
+      if (/ால்$/.test(acc)) return `${acc}, ${next}`;
+      return `${acc} ➜ ${next}`;
+    });
+  }).join("");
+}
+// A mistake and its correction read as two sentences: "… என்று எழுதுதல். இங்கு …".
+const taPlainText = (s, key) => s.split("\n").map((l) => taArrows(taDashes(l, key === "common_mistakes" ? ". " : ", "))).join("\n");
+// Emoji in the text ("🌳 🌳" on a poster, "(♂/♀)") read as stickers; the site adds its own icons where they help.
+const taNoEmoji = (s) => s.replace(/[ \t]?(?!↔)\p{Extended_Pictographic}️?/gu, "").replace(/ ?\(\/?\)/g, "").replace(/^\n+/, "");
+function taPlain(value, key = "") {
+  if (typeof value === "string") return TA_VERBATIM.has(key) || key === "icon" ? value : taPlainText(taNoEmoji(value), key);
+  if (Array.isArray(value)) return value.map((v) => taPlain(v, key));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, taPlain(v, k)]));
+  return value;
+}
+
 /** Hand-made visuals for the notes (content/tamil-ol/visual/*.json, keyed by topic id). */
 function tamilVisuals(dir) {
   const vdir = path.join(dir, "..", "visual");
   const out = {};
   if (!exists(vdir)) return out;
   for (const f of fs.readdirSync(vdir).filter((f) => f.endsWith(".json")).sort()) Object.assign(out, JSON.parse(read(path.join(vdir, f))));
-  return out;
+  return taPlain(out);
 }
 const TAMIL_ANSWER_NOTE = {
   official_marking_scheme: "Official Marking Scheme",
@@ -2073,7 +2122,7 @@ const TAMIL_ANSWER_NOTE = {
 function tamilPackage(dir) {
   const files = fs.readdirSync(dir).filter((f) => /^\d\d_Tamil_.+\.json$/.test(f)).sort();
   const records = [];
-  for (const f of files) records.push(...JSON.parse(read(path.join(dir, f))).records);
+  for (const f of files) records.push(...taPlain(JSON.parse(read(path.join(dir, f))).records));
   const of = (type) => records.filter((r) => r.record_type === type);
   return {
     notes: new Map([...of("note"), ...of("writing_guidance")].map((r) => [r.topic_id, r])),
@@ -2339,11 +2388,11 @@ function tamilNotesBody(rec, written, practice, interactive = false) {
     c.key_passages?.length
       ? `## முக்கிய பகுதிகள்\n\n${c.key_passages.map((k) => `${taQuote("📖", "பாடப் பகுதி", taPassage(k.quote))}\n\n${taReveal(interactive, "விளக்கத்தைக் காண்க", taText(k.explanation))}`).join("\n\n")}`
       : "",
-    taSection("கதைமாந்தர்", (c.characters || []).map((x) => taLi(`**${taText(x.name)}** — ${taText(x.description)}`)).join("\n")),
-    taSection("இலக்கிய நயங்கள்", (c.literary_features || []).map((x) => taLi(`**${taText(x.feature)}** — ${taText(x.example)}`)).join("\n")),
+    taSection("கதைமாந்தர்", (c.characters || []).map((x) => taLi(`**${taText(x.name)}**: ${taText(x.description)}`)).join("\n")),
+    taSection("இலக்கிய நயங்கள்", (c.literary_features || []).map((x) => taLi(`**${taText(x.feature)}**: ${taText(x.example)}`)).join("\n")),
     c.examples?.length
       ? `## உதாரணங்கள்\n\n${c.examples
-          .map((e) => (e.label ? `### ${taText(e.label)}\n\n${taText(e.example)}` : taLi(`**${taText(e.example)}** — ${taText(e.explanation)}`)))
+          .map((e) => (e.label ? `### ${taText(e.label)}\n\n${taText(e.example)}` : taLi(`**${taText(e.example)}**: ${taText(e.explanation)}`)))
           .join(c.examples[0]?.label ? "\n\n" : "\n")}`
       : "",
     taSection("முக்கிய சொற்கள்", interactive && c.important_vocabulary?.length
@@ -2356,7 +2405,7 @@ function tamilNotesBody(rec, written, practice, interactive = false) {
     c.did_you_know ? taQuote("💡", "உங்களுக்குத் தெரியுமா?", c.did_you_know) : "",
     taSection("விரைவு மீட்டல்", taList(c.quick_revision)),
     taSection("நீங்களே முயலுங்கள்", taTryYourself(c.try_yourself, interactive)),
-    written.length ? taSection("எழுதிப் பழகுங்கள் — மாதிரி விடைகளுடன்", taWritten(written, interactive)) : "",
+    written.length ? taSection("எழுதிப் பழகுங்கள் (மாதிரி விடைகளுடன்)", taWritten(written, interactive)) : "",
     practice.length ? taSection("எழுத்துப் பயிற்சிகள்", `${taText(practice[0].label || "StudyBuddy Practice Task (not a past-paper question)")}\n\n${taPractice(practice, interactive)}`) : "",
     c.textbook_reference ? `> 📖 **பாடநூல் குறிப்பு:** ${taText(c.textbook_reference)}` : "",
     c.text_status ? `> 📌 **உரை குறிப்பு:** ${taText(c.text_status)}` : "",
@@ -2475,7 +2524,7 @@ function tamilPattern(list) {
   if (!list.length) return "";
   const years = [...new Set(list.map((q) => q.year))].sort();
   const papers = ["Paper I", "Paper II", "Paper III"].filter((p) => list.some((q) => q.paper === p));
-  const n = (y, p) => list.filter((q) => q.year === y && q.paper === p).length || "—";
+  const n = (y, p) => list.filter((q) => q.year === y && q.paper === p).length || "0";
   return [
     "## தேர்வில் இப்பகுதி",
     "",

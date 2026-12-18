@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, Gamepad2, RotateCcw, X } from "lucide-react";
 import type { TaActivity } from "@/lib/content";
+import { tx } from "./tx";
 
 /** One activity: tap the words, sort into groups, choose the answer or put sentences in order. */
 export function TaActivityCard({ activity }: { activity: TaActivity }) {
@@ -42,8 +43,8 @@ function OrderActivity({ activity }: { activity: Extract<TaActivity, { type: "or
           return (
             <button key={`${index}-${n}`} type="button" disabled={pos >= 0 || full} aria-pressed={pos >= 0}
               onClick={() => setChosen([...chosen, n])} className={cls}>
-              <span className="font-bold text-muted mr-2">{label(n)}</span>{item.sentences[n]}
-              {pos >= 0 && <b className="tl-count ml-2">→ {pos + 1}</b>}
+              <span className={`key ${pos >= 0 ? "pos" : ""}`} aria-hidden>{pos >= 0 ? pos + 1 : letters[shown.indexOf(n)]}</span>
+              <span className="min-w-0">{tx(item.sentences[n])}</span>
             </button>
           );
         })}
@@ -51,12 +52,12 @@ function OrderActivity({ activity }: { activity: Extract<TaActivity, { type: "or
       <div className="tl-act-foot" aria-live="polite">
         {full ? (
           <div className="why" role="status">
-            <b style={{ color: right ? "var(--t-ok)" : "var(--t-bad)" }}>{right ? "Correct!" : "Right order:"}</b>{" "}
-            {!right && item.sentences.map((_, i) => label(i)).join(" → ")}
-            {item.why && <div className="mt-1">{item.why}</div>}
+            <b className={right ? "tl-result-ok" : "tl-result-no"} lang="en">{right ? "Correct!" : "Right order:"}</b>{" "}
+            {!right && item.sentences.map((_, i) => label(i)).join(", ")}
+            {item.why && <div className="mt-1">{tx(item.why)}</div>}
           </div>
         ) : (
-          <span className="text-sm text-muted">{chosen.length ? `${chosen.length} chosen` : ""}</span>
+          <span className="text-sm text-muted" lang="en">{chosen.length ? `${chosen.length} chosen` : ""}</span>
         )}
         <div className="flex gap-2">
           {chosen.length > 0 && !full && <button type="button" className="tl-btn ghost" onClick={() => setChosen([])}><RotateCcw size={15} aria-hidden />Reset</button>}
@@ -72,7 +73,6 @@ function OrderActivity({ activity }: { activity: Extract<TaActivity, { type: "or
 }
 
 function PickActivity({ activity }: { activity: Exclude<TaActivity, { type: "order" }> }) {
-  const total = activity.items.length;
   const [queue, setQueue] = useState(() => activity.items.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [missed, setMissed] = useState<number[]>([]);
@@ -126,22 +126,22 @@ function PickActivity({ activity }: { activity: Exclude<TaActivity, { type: "ord
       <div aria-live="polite">
         {activity.type === "find" && (
           <>
-            <p className="prompt">{activity.items[index].prompt}</p>
+            <p className="prompt">{tx(activity.items[index].prompt)}</p>
             <div className="tl-words">
               {activity.items[index].words.map((w, i) => (
                 <button key={`${index}-${i}`} type="button" aria-pressed={picked.includes(i)} disabled={checked} onClick={() => pick(i)} className={cls(i)}>
-                  {w}
+                  {tx(w)}
                 </button>
               ))}
             </div>
             {!checked && answer.length > 1 && (
-              <p className="mt-2 text-sm text-muted">Tap {answer.length} words, then press Check.</p>
+              <p className="mt-2 text-sm text-muted" lang="en">Tap {answer.length} words, then press Check.</p>
             )}
           </>
         )}
         {activity.type === "sort" && (
           <>
-            <div className="tl-sortitem">{activity.items[index].text}</div>
+            <div className="tl-sortitem">{tx(activity.items[index].text)}</div>
             <div className="tl-bins">
               {activity.bins.map((b, i) => (
                 <button key={`${index}-${i}`} type="button" disabled={checked} onClick={() => pick(i)} className={cls(i)}>{b}</button>
@@ -151,11 +151,12 @@ function PickActivity({ activity }: { activity: Exclude<TaActivity, { type: "ord
         )}
         {activity.type === "choose" && (
           <>
-            <p className="prompt">{activity.items[index].prompt}</p>
+            <p className="prompt">{tx(activity.items[index].prompt)}</p>
             <div className="tl-opts">
               {activity.items[index].options.map((o, i) => (
                 <button key={`${index}-${i}`} type="button" disabled={checked} onClick={() => pick(i)} className={cls(i)}>
-                  <span className="font-bold text-muted mr-2">{"ABCD"[i]}</span>{o}
+                  <span className="key" aria-hidden>{checked && answer.includes(i) ? <Check size={14} strokeWidth={3} /> : checked && picked.includes(i) ? <X size={14} strokeWidth={3} /> : "ABCD"[i]}</span>
+                  <span className="min-w-0">{tx(o)}</span>
                 </button>
               ))}
             </div>
@@ -165,11 +166,11 @@ function PickActivity({ activity }: { activity: Exclude<TaActivity, { type: "ord
       <div className="tl-act-foot">
         {checked ? (
           <div className="why" role="status">
-            <b style={{ color: right ? "var(--t-ok)" : "var(--t-bad)" }} className="inline-flex items-center gap-1">
-              {right ? <Check size={17} aria-hidden /> : <X size={17} aria-hidden />}{right ? "Correct!" : "The right answer is in green."}
+            <b className={`inline-flex items-center gap-1 ${right ? "tl-result-ok" : "tl-result-no"}`} lang="en">
+              {right ? <Check size={17} aria-hidden /> : <X size={17} aria-hidden />}{right ? "Correct!" : "The right answer is marked in gold."}
             </b>{" "}
-            {why}
-            {done && <div className="mt-1 font-bold">{retryCount ? `To practise again: ${retryCount}` : "All correct! 🎉"}</div>}
+            {why && tx(why)}
+            {done && <div className="mt-1 font-bold" lang="en">{retryCount ? `To practise again: ${retryCount}` : "All correct. Well done!"}</div>}
           </div>
         ) : (
           <span />
@@ -187,7 +188,6 @@ function PickActivity({ activity }: { activity: Exclude<TaActivity, { type: "ord
           )
         )}
       </div>
-      {total === 0 && <p>—</p>}
     </section>
   );
 }

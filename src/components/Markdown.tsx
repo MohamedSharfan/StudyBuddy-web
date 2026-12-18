@@ -9,7 +9,7 @@ import StepReveal from "./maths/StepReveal";
 import { TamilActivity, type TamilBlock } from "./tamil/TamilActivity";
 import { isNumberColumn } from "@/lib/tables";
 import { FRACTIONS } from "./MathText";
-import { ARABIC_RUN, isMostlyArabic, MARKERS } from "./ArabicText";
+import { ARABIC_RUN, isMostlyArabic, MARKERS, markerStyle } from "./ArabicText";
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
 
@@ -282,7 +282,7 @@ const components: Components = {
     const icon = props?.properties?.dataContentIcon;
     if (typeof icon === "string") {
       const Icon = MARKERS[icon] ?? MARKERS[icon.replace(/\ufe0f/g, "")];
-      if (Icon) return <Icon size={17} className="content-marker" aria-hidden="true" />;
+      if (Icon) return <Icon {...markerStyle(icon)} aria-hidden="true" />;
     }
     // className, lang, aria-label and (for KaTeX maths) style come through as they are.
     return <span {...rest}>{children}</span>;
