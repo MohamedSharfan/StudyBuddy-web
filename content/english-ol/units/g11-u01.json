@@ -1,0 +1,617 @@
+{
+  "grade": 11,
+  "unit": 1,
+  "title": "Our Responsibilities",
+  "book": {
+    "pupil": "Grade 11 Pupil's Book, Unit 1 (pages 1–13)",
+    "workbook": "Grade 11 Workbook, Unit 1 (pages 1–8)"
+  },
+  "skills": [
+    "reading-comprehension",
+    "reading-mcq",
+    "notice",
+    "word-forms",
+    "tenses",
+    "informal-letter",
+    "dialogue"
+  ],
+  "intro": "This unit is about being a responsible citizen. You will revise **punctuation**, read an article on **vandalism**, write a **notice** for a community activity, form words with **prefixes and suffixes**, give advice with **modals** (must, should, ought to, need, can), read a **letter** about a good deed, and revise the **past tenses**.",
+  "objectives": [
+    "Use punctuation correctly: full stop, comma, question mark, apostrophe, inverted commas, exclamation mark",
+    "Read an article and answer questions on causes, effects and solutions",
+    "Write a notice for a community activity",
+    "Form words with prefixes and suffixes: vandal, vandalize, vandalism, vandalistic",
+    "Give advice with must, should, ought to, need and can",
+    "Write a friendly letter about a good deed",
+    "Choose the right tense: past simple, past continuous, past perfect, past perfect continuous"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "Start here: on the bus",
+      "summary": "Vikum and Chamindu are preparing for a debate on discipline.",
+      "blocks": [
+        {
+          "type": "dialogue",
+          "title": "On the way to school",
+          "lines": [
+            { "who": "Vikum", "text": "Good morning, Chamindu! The bus is crowded today. Give me your school bag, or would you rather sit here?" },
+            { "who": "Chamindu", "text": "Good morning! Thank you, Vikum. It's not too far. Just keep my bag." },
+            { "who": "Vikum", "text": "Sure. By the way, did you manage to find facts for the debate next week?" },
+            { "who": "Chamindu", "text": "Yes. I've planned to visit the local library too." },
+            { "who": "Vikum", "text": "We've got to propose the idea \"Discipline cannot be achieved only through laws\"." },
+            { "who": "Chamindu", "text": "Yes. I've read some articles about it. My sister also downloaded some articles from the internet. It's quite an interesting topic, isn't it?" },
+            { "who": "Vikum", "text": "Of course! My mother says it's a timely topic that all school children should be made aware of." },
+            { "who": "Chamindu", "text": "There is an article on **vandalism** too in my sister's collection of articles." },
+            { "who": "Vikum", "text": "What's that? I've never heard that word before. Can you please repeat the word?" },
+            { "who": "Chamindu", "text": "Van-da-lism. Let's read my sister's articles and discuss more at school." },
+            { "who": "Vikum", "text": "Oh! Here comes a pregnant mother. I'll offer my seat to her." }
+          ],
+          "note": "Pupil's Book, Grade 11 Unit 1 Activity 1"
+        },
+        {
+          "type": "table",
+          "caption": "Punctuation in the dialogue (Pupil's Book Activity 2)",
+          "head": ["Mark", "Use", "Example from the dialogue"],
+          "rows": [
+            ["Full stop .", "ends a statement", "It's not too far."],
+            ["Question mark ?", "ends a question", "Can you please repeat the word?"],
+            ["Apostrophe in a contraction '", "shows missing letters", "It's (it is), I've (I have)"],
+            ["Apostrophe for possession 's", "shows who owns something", "my sister's collection"],
+            ["Inverted commas \" \"", "around a title or exact words", "\"Discipline cannot be achieved only through laws\""],
+            ["Comma ,", "a pause; before a name you are talking to", "Good morning, Chamindu!"],
+            ["Exclamation mark !", "strong feeling or a greeting", "Oh! Here comes a pregnant mother."]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a01",
+            "type": "rewrite",
+            "title": "Add the punctuation (Workbook Activity 01)",
+            "instructions": "Rewrite each line with capital letters and punctuation marks.",
+            "items": [
+              { "prompt": "A - excuse me is there a supermarket near by", "answers": ["Excuse me, is there a supermarket nearby?", "Excuse me. Is there a supermarket nearby?", "Excuse me, is there a supermarket near by?"], "hint": "A capital letter, a comma after Excuse me, and a question mark.", "explain": "Excuse me, is there a supermarket nearby?" },
+              { "prompt": "B - yes theres one close by", "answers": ["Yes, there's one close by.", "Yes, there's one close by"], "hint": "theres needs an apostrophe: there's = there is.", "explain": "Yes, there's one close by." },
+              { "prompt": "A - how do i get there", "answers": ["How do I get there?"], "hint": "I is always a capital letter.", "explain": "How do I get there?" },
+              { "prompt": "B - at the traffic lights take the first left turn and go straight", "answers": ["At the traffic lights, take the first left turn and go straight.", "At the traffic lights take the first left turn and go straight."], "explain": "At the traffic lights, take the first left turn and go straight." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a02",
+            "type": "dialogue",
+            "title": "At a clothes shop (Workbook Activity 02)",
+            "instructions": "Complete the salesman's lines with the answers in the box.",
+            "bank": ["Sure. Here it is.", "It's Rs. 950.", "How about the one next to the black T-shirt? It's very similar.", "Rs. 750.", "Do you like this colour or would you like a different colour?", "Do you need anything else, sir?"],
+            "lines": [
+              { "who": "Salesman", "text": "Good afternoon, sir. May I help you?" },
+              { "who": "Mr. Perera", "text": "Good afternoon. Can I see that shirt on the top shelf, please?" },
+              { "who": "Salesman", "text": "___", "answers": ["Sure. Here it is."] },
+              { "who": "Mr. Perera", "text": "How much does it cost?" },
+              { "who": "Salesman", "text": "___", "answers": ["It's Rs. 950."] },
+              { "who": "Mr. Perera", "text": "Rs. 950? That's too much." },
+              { "who": "Salesman", "text": "___", "answers": ["How about the one next to the black T-shirt? It's very similar."] },
+              { "who": "Mr. Perera", "text": "That's nice. How much is it?" },
+              { "who": "Salesman", "text": "___", "answers": ["Rs. 750."] },
+              { "who": "Mr. Perera", "text": "That'll be fine." },
+              { "who": "Salesman", "text": "___", "answers": ["Do you like this colour or would you like a different colour?"] },
+              { "who": "Mr. Perera", "text": "That blue one's fine." },
+              { "who": "Salesman", "text": "___", "answers": ["Do you need anything else, sir?"] },
+              { "who": "Mr. Perera", "text": "No, that's all I want." }
+            ],
+            "explain": "Each reply must answer the line before it: a price after How much, a cheaper shirt after That's too much."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vandalism",
+      "kind": "reading",
+      "title": "Reading an article: vandalism",
+      "summary": "What it is, why it happens, its effects and how to prevent it.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a03",
+            "type": "reading",
+            "title": "Vandalism",
+            "instructions": "Read the article from the Pupil's Book and answer the questions (Pupil's Book Activity 4).",
+            "text": [
+              "Vandalism is an offence that is caused when a person deliberately destroys, alters or defaces someone else's property without permission. It is mostly aimed at public property such as public transport services, bus stops, parks, road signs and other public places. It can also occur at individual level too, such as scratching someone's car or distorting the information on a person's website.",
+              "Among many reasons, personal attitudes and basic social problems are at the root of vandalism. It may occur because of a lack of meaningful activities, disciplinary problems, and negative feelings such as revenge, boredom, anger, and frustration. It can be the result of peer group pressure, playfulness, curiosity and pleasure too. Most vandals do not have a clear motive for their acts, and may consider it as a simple act of fun or art. However, it is a punishable crime with imprisonment, monetary fines, or both, as laws exist in a country to prevent vandalism.",
+              "Certain effects of vandalism are considered insignificant while others are considered extremely severe. However, it is a problem that affects everyone in some way or other. It can affect one's family, friends, and the community. When facilities, such as public transport services, parks and public restrooms are vandalized, it makes using such places unpleasant and demoralizing. As a result of vandalism, fire and emergency services are affected by increased workloads. Citizens of a country pay their taxes in order to build a better community for the future generation. But when public property is vandalized, they are the ones who have to pay for the damage.",
+              "There are different approaches that can be taken to prevent vandalism. It can be done by educating individuals, especially the young people, about its consequences and nature. Another way to prevent vandalism is to use property designs such as ceramic tiles on walls which are easy to clean. In addition, rough textured surfaces where scrawling with graffiti is impossible reduce vandalistic behaviour in public places. An essential approach to reducing vandalism is to monitor the condition of a property regularly.",
+              "Studies reveal that vandalism carried out by individuals of all ages increases when people think they are left out from the society or community. Thus, involvement in community activities can encourage a sense of belonging and pride which will help them to respect and think positively about their community. Everyone should understand the duties and responsibilities of a citizen and decide what is right and what is wrong. Therefore, in preventing vandalism, self-discipline plays a bigger role than laws."
+            ],
+            "source": "Grade 11 Pupil's Book, Unit 1",
+            "questions": [
+              { "kind": "tf", "q": "Vandalism can occur both at personal and public levels.", "answer": true, "evidence": "It can also occur at individual level too" },
+              { "kind": "tf", "q": "Vandals always have a clear reason for their behaviour.", "answer": false, "evidence": "Most vandals do not have a clear motive for their acts" },
+              { "kind": "tf", "q": "Vandalism has negative effects on the whole community.", "answer": true, "evidence": "it is a problem that affects everyone in some way or other" },
+              { "kind": "tf", "q": "Educating people about the negative effects of vandalism is a good way to prevent it.", "answer": true, "evidence": "It can be done by educating individuals" },
+              { "kind": "tf", "q": "Laws play the most important role in preventing vandalism.", "answer": false, "explain": "Self-discipline plays a bigger role than laws.", "evidence": "self-discipline plays a bigger role than laws" },
+              { "kind": "short", "q": "What is vandalism?", "model": "Deliberately destroying, altering or defacing someone else's property without permission.", "keywords": [["destroy", "destroys", "damage", "deface", "defaces", "alters"], ["property"]], "evidence": "when a person deliberately destroys, alters or defaces someone else's property without permission" },
+              { "kind": "short", "q": "Give two reasons for vandalism.", "model": "A lack of meaningful activities and negative feelings such as revenge or boredom. (Also: disciplinary problems, peer pressure, curiosity, playfulness.)", "keywords": [["activities", "revenge", "boredom", "anger", "frustration", "peer", "curiosity", "disciplinary", "playfulness", "pleasure"]] },
+              { "kind": "short", "q": "How is vandalism punished?", "model": "With imprisonment, monetary fines, or both.", "keywords": [["imprisonment", "fines", "fine", "prison"]], "evidence": "punishable crime with imprisonment, monetary fines, or both" },
+              { "kind": "short", "q": "Give two ways to prevent vandalism.", "model": "Educating young people about it, and using walls that are easy to clean. (Also: rough surfaces, monitoring property, community activities.)", "keywords": [["educating", "education", "tiles", "rough", "monitor", "community"]] },
+              { "kind": "choose", "q": "In paragraph 1, what does \"It\" in \"It is mostly aimed at public property\" refer to?", "options": ["vandalism", "property", "permission"], "answer": 0 },
+              { "kind": "choose", "q": "In paragraph 3, who are \"they\" in \"they are the ones who have to pay for the damage\"?", "options": ["the citizens who pay taxes", "the vandals", "the fire services"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a04",
+            "type": "match",
+            "title": "Acts of vandalism (Pupil's Book Activity 4 i)",
+            "instructions": "Match each action with its meaning.",
+            "pairs": [
+              { "left": "destroy", "right": "damage beyond use or repair" },
+              { "left": "alter", "right": "change the form or structure" },
+              { "left": "deface", "right": "damage a surface in a visible way" },
+              { "left": "distort", "right": "give false or misleading information" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a05",
+            "type": "sort",
+            "title": "Causes, effects or solutions?",
+            "instructions": "Sort the points from the article.",
+            "bins": ["Cause", "Effect", "Solution"],
+            "items": [
+              { "text": "boredom and frustration", "bin": 0 },
+              { "text": "peer group pressure", "bin": 0 },
+              { "text": "feeling left out of the community", "bin": 0 },
+              { "text": "public places become unpleasant", "bin": 1 },
+              { "text": "more work for fire and emergency services", "bin": 1 },
+              { "text": "taxpayers pay for the damage", "bin": 1 },
+              { "text": "educating young people", "bin": 2 },
+              { "text": "easy-to-clean ceramic tiles", "bin": 2 },
+              { "text": "involving people in community activities", "bin": 2 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "kind": "writing",
+      "title": "A notice for a community activity",
+      "summary": "Pupil's Book Activity 5 and Workbook Activity 03.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a06",
+            "type": "write",
+            "title": "Youth Society notice (Pupil's Book Activity 5)",
+            "instructions": "You are the secretary of the Youth Society of your village. Write a notice telling the public about a community activity and asking for their help.",
+            "prompt": "Example activities: clearing mosquito breeding grounds; cleaning the children's ward of the local hospital.",
+            "words": [50, 80],
+            "model": "NOTICE\n\nDENGUE PREVENTION SHRAMADANA\n\nThe Youth Society of Pannipitiya will hold a Shramadana campaign to clear mosquito breeding grounds in our village on Sunday, 14th April, from 7.00 a.m. to 11.00 a.m. We will meet at the community hall.\n\nAll residents are kindly requested to join us and bring mammoties, gloves and garbage bags. Refreshments will be provided.\n\nLet's work together to keep our village free from dengue!\n\n05.04.2025\nSecretary,\nYouth Society, Pannipitiya.",
+            "checklist": ["The heading NOTICE.", "What, when, where.", "What people should bring.", "A request for help.", "The date and the secretary's title."]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a07",
+            "type": "write",
+            "title": "A talk on vandalism (Workbook Activity 03)",
+            "instructions": "You are the Secretary of the Environment Society. You have invited the Headquarters Inspector of the nearest police station to speak about vandalism at your next meeting. Write a notice to inform the students.",
+            "prompt": "Include who, what, when, where, and who should attend.",
+            "words": [40, 60],
+            "model": "NOTICE\n\nGUEST LECTURE ON VANDALISM\n\nThe Environment Society has invited the Headquarters Inspector of the Kottawa Police Station to speak on \"Vandalism and Our Responsibilities\" at the next general meeting.\n\nDate: Friday, 20th June\nTime: 1.30 p.m.\nVenue: School Main Hall\n\nAll members and Grade 10 and 11 students are invited to attend.\n\n12.06.2025\nSecretary, Environment Society",
+            "checklist": ["NOTICE.", "The speaker and the topic.", "Date, time and venue.", "Who is invited.", "Date and writer."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "affixes",
+      "kind": "grammar",
+      "title": "Prefixes and suffixes",
+      "summary": "vandal ➜ vandalize ➜ vandalism ➜ vandalistic.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "One word, four classes",
+          "head": ["vandal", "vandalize", "vandalism", "vandalistic"],
+          "rows": [["noun (a person)", "verb", "noun (the act)", "adjective"]]
+        },
+        {
+          "type": "text",
+          "text": "**Prefixes** (in-, mis-, un-, re-, im-, ir-, dis-) go before the base and usually keep the word class: significant ➜ **in**significant. **Suffixes** (-ize, -ful, -less, -ness, -ly, -tion, -ment, -ance, -ous, -some) go after the base and often change the word class: vandal ➜ vandal**ize**."
+        },
+        {
+          "type": "rule",
+          "text": "In a word-form question, look at the word before and after the blank: **a / the / very** + adjective + noun; **the** + noun; a verb + adverb."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "pleasant (adj) ➜ **un**pleasant (adj)", "ok": true, "note": "prefix, same class" },
+            { "text": "moral (adj) ➜ **de**moraliz**ing** (adj)", "ok": true, "note": "prefix and suffix" },
+            { "text": "The speech was very use.", "ok": false, "note": "After very: an adjective, useful." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u01-a08",
+          "type": "fill",
+          "title": "Correct form (Workbook Activity 04)",
+          "instructions": "Fill in the blank with the correct form of the word in brackets.",
+          "items": [
+            { "text": "We saw very ___ flowers in Peradeniya Botanical Garden. (beauty)", "answers": ["beautiful"], "explain": "an adjective before flowers" },
+            { "text": "The speech given by the police officer was very ___ to the students. (use)", "answers": ["useful"], "explain": "very + adjective" },
+            { "text": "The Mahaweli is the ___ river in Sri Lanka. (long)", "answers": ["longest"], "explain": "the + superlative" },
+            { "text": "Our trip to Kanneliya was full of ___. (enjoy)", "answers": ["enjoyment"], "explain": "full of + noun" },
+            { "text": "The winner of the marathon talked to the media very ___ about his victory. (happy)", "answers": ["happily"], "explain": "describes talked: adverb" }
+          ]
+        },
+        {
+          "id": "g11u01-a09",
+          "type": "sort",
+          "title": "Find them in the article (Pupil's Book Activity 6)",
+          "instructions": "Does each word have a prefix, a suffix, or both?",
+          "bins": ["Prefix only", "Suffix only", "Both"],
+          "items": [
+            { "text": "unpleasant", "bin": 0 },
+            { "text": "insignificant", "bin": 0 },
+            { "text": "vandalism", "bin": 1 },
+            { "text": "deliberately", "bin": 1 },
+            { "text": "punishable", "bin": 1 },
+            { "text": "involvement", "bin": 1 },
+            { "text": "demoralizing", "bin": 2 },
+            { "text": "disciplinary", "bin": 1 },
+            { "text": "imprisonment", "bin": 2 }
+          ]
+        }
+      ],
+      "remember": [
+        "Prefixes keep the word class: pleasant ➜ unpleasant.",
+        "Suffixes often change it: vandal ➜ vandalize ➜ vandalism ➜ vandalistic.",
+        "Use the words around the blank to decide the class."
+      ]
+    },
+    {
+      "id": "modals",
+      "kind": "grammar",
+      "title": "Advice and duties: must, should, ought to, need, can",
+      "summary": "How to advise someone to be a responsible citizen.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Modals",
+          "head": ["Modal", "Meaning", "Example"],
+          "rows": [
+            ["must / must not", "a strong duty or rule", "You **must not** damage public property."],
+            ["should / ought to", "advice; the right thing to do", "You **should** always help others. We **ought to** respect the law."],
+            ["need to / need not", "it is (not) necessary", "You **need to** carry your ID. You **need not** pay to enter."],
+            ["can", "ability or permission", "You **can** report vandalism to the police."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "After must, should, can and need not, use the **base verb** without to: must **obey**. Only **ought** and **need** (as a main verb) take **to**: ought **to** obey, need **to** carry."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "You **must not** disturb the other visitors.", "ok": true },
+            { "text": "Pedestrians **should** use the pedestrian crossing.", "ok": true },
+            { "text": "You must to wear a helmet.", "ok": false, "note": "must + base verb: must wear." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u01-a10",
+          "type": "choose",
+          "title": "Choose the modal",
+          "instructions": "Choose the best modal for each sentence.",
+          "items": [
+            { "q": "Motorcyclists ___ wear a helmet. It's the law.", "options": ["must", "can", "need not"], "answer": 0, "explain": "a rule: must" },
+            { "q": "You ___ visit the library before donating books, to see what they need.", "options": ["should", "must not", "cannot"], "answer": 0, "explain": "advice: should" },
+            { "q": "You ___ bring food; lunch will be provided.", "options": ["need not", "must", "ought to"], "answer": 0, "explain": "not necessary: need not" },
+            { "q": "Passengers ___ offer their seats to pregnant mothers and the elderly.", "options": ["ought to", "need not", "can't"], "answer": 0, "explain": "the right thing to do: ought to" }
+          ]
+        },
+        {
+          "id": "g11u01-a11",
+          "type": "build",
+          "title": "Instructions for a school tour (Workbook Activity 05)",
+          "instructions": "Write instructions for students going on an educational tour to a historical city.",
+          "steps": [
+            { "ask": "Something you must not do", "starter": "You must not ", "example": "You must not disturb the other visitors." },
+            { "ask": "Advice about behaviour", "starter": "You should ", "example": "You should dress modestly when you visit sacred places." },
+            { "ask": "What to carry", "starter": "You need to ", "example": "You need to carry a water bottle and a hat." },
+            { "ask": "Respecting the place", "starter": "We ought to ", "example": "We ought to respect the ancient monuments and not touch the paintings." },
+            { "ask": "Something allowed", "starter": "You can ", "example": "You can take photographs where it is allowed." }
+          ]
+        }
+      ],
+      "remember": [
+        "must = strong duty; should / ought to = advice; need to = necessary; need not = not necessary; can = ability or permission.",
+        "Base verb after modals; to only after ought and need (to)."
+      ]
+    },
+    {
+      "id": "letter",
+      "kind": "writing",
+      "title": "A letter about a good deed",
+      "summary": "Farah writes to Kalani about her birthday.",
+      "blocks": [
+        {
+          "type": "passage",
+          "title": "Farah's letter (Pupil's Book Activity 10)",
+          "text": "18, Lake Drive,\nPannipitiya.\n27th January 2016\n\nDear Kalani,\n\nHow are you? I hope you are doing fine. Thank you very much for your letter and the birthday card. **I was waiting** for a letter from you when the postman **delivered** it. It's a lovely card made out of natural flowers and leaves which we all admired.\n\nAs you mentioned in your letter, I'm a year older now. I totally agree that we have to think seriously and plan our future.\n\nKalani, I will tell you how I celebrated my birthday. On my birthday, I **donated** some books to the local library. My parents said that it was a very thoughtful deed. My father **had visited** the library a week before he organized this for me. We were given a list of books that they needed. In fact, the librarian **had been waiting** for a long time to get those books for the library. I went with my mother to purchase the books. On my birthday, we went to church in the morning and then delivered the books to the library. I felt happy as I did something useful on my birthday this year.\n\nSo Kalani, how are things going on for you? Hope you are having a fantastic time in Nuwara Eliya. Hope to hear from you soon. Give my regards to your parents.\n\nBest wishes,\nFarah.",
+          "source": "Grade 11 Pupil's Book, Unit 1"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a12",
+            "type": "fill",
+            "title": "Fill in the grid (Pupil's Book Activity 10)",
+            "instructions": "Complete the grid from Farah's letter.",
+            "items": [
+              { "text": "Activity done: donated some ___ to the local library", "answers": ["books"], "explain": "donated some books" },
+              { "text": "Who helped: her father and her ___", "answers": ["mother"], "explain": "Her father visited the library; she went with her mother to buy the books." },
+              { "text": "Why it was done: the library ___ those books", "answers": ["needed"], "explain": "a list of books that they needed" },
+              { "text": "How she felt afterwards: ___", "answers": ["happy"], "explain": "I felt happy as I did something useful" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a13",
+            "type": "write",
+            "title": "My good deed (Pupil's Book Activity 12)",
+            "instructions": "Write a letter to a friend describing a good deed you have done.",
+            "prompt": "Include: the good deed, when and where it was done, who helped you, how you felt.",
+            "words": [120, 160],
+            "model": "45, Station Road,\nKurunegala.\n10th March 2025\n\nDear Dilini,\n\nHow are you? I hope you and your family are well. I'm sorry I couldn't reply to your letter earlier, as I was busy with my studies.\n\nI want to tell you about something I did last Saturday. Our elderly neighbour, Mrs. Fernando, had been ill for two weeks and her garden was full of weeds. My brother and I decided to clean it for her. We spent the whole morning pulling out weeds and watering her plants. My mother prepared some soup, and we took it to her in the afternoon.\n\nMrs. Fernando was so happy that she had tears in her eyes. I felt proud and happy because we had done something useful for someone who needed help.\n\nWrite soon and tell me your news. Give my regards to your parents.\n\nWith love,\nAmaya",
+            "checklist": ["My address and the date.", "Dear + name, and a friendly opening.", "The good deed, when and where.", "Who helped.", "How I felt.", "A friendly ending and sign-off."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past-tenses",
+      "kind": "grammar",
+      "title": "The past tenses",
+      "summary": "Four ways to talk about the past.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "From Farah's letter",
+          "head": ["Tense", "Use", "Example"],
+          "rows": [
+            ["Past simple", "one finished action at a past time", "On my birthday, I **donated** some books."],
+            ["Past continuous", "an action in progress at a past moment", "I **was waiting** for a letter when the postman delivered it."],
+            ["Past perfect", "an action finished before another past action", "My father **had visited** the library a week before he organized this."],
+            ["Past perfect continuous", "an action that had gone on for some time in the past", "The librarian **had been waiting** for a long time."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Look for clues: **last week, yesterday** ➜ past simple; **when + past simple** (something interrupted) ➜ past continuous; **by the time, before** ➜ past perfect; **for + time, by the time** ➜ past perfect continuous. **now, every evening, since** point to present tenses."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Mr. Bandara **sold** his car last week.", "ok": true },
+            { "text": "By the time we reached Kandy, my father **had been driving** non-stop for two hours.", "ok": true },
+            { "text": "Mr. Bandara has sold his car last week.", "ok": false, "note": "last week ➜ past simple: sold." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u01-a14",
+          "type": "fill",
+          "title": "Which tense? (Pupil's Book Activity 13)",
+          "instructions": "Fill in the blank with the correct form of the verb.",
+          "items": [
+            { "text": "Ravindran is a clerk. He ___ in a bank. (work)", "answers": ["works"], "explain": "a fact now: present simple" },
+            { "text": "You can't meet the teacher now. She ___ a lesson. (conduct)", "answers": ["is conducting"], "explain": "now: present continuous" },
+            { "text": "Mr. Bandara ___ his car last week. (sell)", "answers": ["sold"], "explain": "last week: past simple" },
+            { "text": "Suwimali ___ the classroom by the time the teacher started the lesson. (sweep)", "answers": ["had swept"], "explain": "by the time: past perfect" },
+            { "text": "\"I ___ you the story book if you promise to return it before Friday.\" (lend)", "answers": ["will lend", "'ll lend"], "explain": "if + present: will lend" },
+            { "text": "By the time we reached Kandy, my father ___ non-stop for nearly two hours. (drive)", "answers": ["had been driving"], "explain": "for two hours up to a past moment" },
+            { "text": "Nisali ___ her homework. She can play with her brother now. (finish)", "answers": ["has finished"], "explain": "result now: present perfect" },
+            { "text": "Venura ___ badminton with his sister every evening. (play)", "answers": ["plays"], "explain": "every evening: present simple" },
+            { "text": "You can't talk to my brother now. He ___. (sleep)", "answers": ["is sleeping"], "explain": "now: present continuous" },
+            { "text": "It ___ since last night. I wonder when it will stop. (rain)", "answers": ["has been raining"], "explain": "since + still going on: present perfect continuous" }
+          ]
+        },
+        {
+          "id": "g11u01-a15",
+          "type": "fill",
+          "title": "A hard day (Workbook Activity 09)",
+          "instructions": "Fill in each blank with the correct form of the verb.",
+          "passage": "Yesterday, I had a very hard day. I got up early to go shopping, but as soon as I stepped out of the door ...",
+          "items": [
+            { "text": "... it ___ to rain, (begin)", "answers": ["began"], "explain": "past simple" },
+            { "text": "so I ___ to go back to the house and get my umbrella. (have)", "answers": ["had"], "explain": "had to" },
+            { "text": "When I got to the supermarket, I realized I ___ my shopping list, (forget)", "answers": ["had forgotten"], "explain": "before realizing: past perfect" },
+            { "text": "so I ___ remember everything I wanted to buy. (can't)", "answers": ["couldn't", "could not"], "explain": "past of can't" },
+            { "text": "The cashier ___ too busy to help me, (is)", "answers": ["was"], "explain": "past of is" },
+            { "text": "so I ___ up a few items and carried them to the counter. (gather)", "answers": ["gathered"], "explain": "gathered" },
+            { "text": "After the cashier ___ billing my purchase, (finish)", "answers": ["had finished"], "explain": "after + past perfect" },
+            { "text": "he ___ me the wrong change. (give)", "answers": ["gave"], "explain": "gave" }
+          ]
+        }
+      ],
+      "remember": [
+        "Past simple: finished at a past time (last week).",
+        "Past continuous: in progress when something else happened.",
+        "Past perfect: before another past action (by the time, before, after).",
+        "Past perfect continuous: had been + -ing for a period up to a past moment."
+      ]
+    },
+    {
+      "id": "folktale",
+      "kind": "reading",
+      "title": "The man who never lied",
+      "summary": "An African folk tale (Workbook Activity 06).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u01-a16",
+            "type": "reading",
+            "title": "The man who never lied",
+            "instructions": "Read the folk tale and answer the questions.",
+            "text": [
+              "Once upon a time there lived a wise man by the name of Mamad. He never lied. All the people in the land, even the ones who lived twenty days away, knew about him. The king heard about Mamad and ordered his soldiers to bring him to the palace. He looked at the wise man and asked, \"Mamad, is it true that you have never lied?\" \"It's true.\" \"And you will never lie in your life?\" \"I'm sure about that.\" \"Okay, tell the truth, but be careful! The lie is cunning and it gets on your tongue easily.\"",
+              "Several days passed and the king called Mamad once again. There was a big crowd: the king was about to go hunting. The king held his horse by the mane; his left foot was already on the stirrup. He ordered Mamad, \"Go to my summer palace and tell the queen I will be with her for lunch tomorrow. Tell her to prepare a big feast. You will have lunch with me then.\" Mamad bowed down and went to the queen. Then the king laughed and said, \"We won't go hunting, and now Mamad will lie to the queen. Tomorrow we will laugh at him.\"",
+              "But the wise Mamad went to the palace and said, \"Maybe you should prepare a big feast for lunch tomorrow, and maybe you shouldn't. Maybe the king will come by noon, and maybe he won't.\" \"Tell me. Will he come, or won't he?\" asked the queen. \"I don't know whether he put his right foot on the stirrup, or he put his left foot on the ground after I left.\"",
+              "Everybody waited for the king. He came the next day and said to the queen, \"The wise Mamad, who never lies, lied to you yesterday.\" But the queen told him about the words of Mamad. And the king realized that the wise man never lies, and says only what he has seen with his own eyes."
+            ],
+            "source": "Grade 11 Workbook, Unit 1",
+            "questions": [
+              { "kind": "tf", "q": "The name of the wise man is Mamad.", "answer": true },
+              { "kind": "tf", "q": "The king's right foot was already on the stirrup.", "answer": false, "evidence": "his left foot was already on the stirrup" },
+              { "kind": "tf", "q": "The king ordered Mamad to go hunting.", "answer": false, "explain": "He ordered him to go to the summer palace.", "evidence": "Go to my summer palace and tell the queen" },
+              { "kind": "tf", "q": "The king did not go hunting although he said so.", "answer": true, "evidence": "We won't go hunting" },
+              { "kind": "tf", "q": "Mamad lied to the queen about the king.", "answer": false, "explain": "He only told her what he had seen.", "evidence": "says only what he has seen with his own eyes" },
+              { "kind": "choose", "q": "Who brought Mamad to the palace?", "options": ["the king's soldiers", "the queen", "the people of the land"], "answer": 0, "evidence": "ordered his soldiers to bring him to the palace" },
+              { "kind": "choose", "q": "Which sentence shows Mamad obeyed the king's order?", "options": ["Mamad bowed down and went to the queen.", "Everybody waited for the king.", "He never lied."], "answer": 0 },
+              { "kind": "choose", "q": "Which word in the story means \"a large meal\"?", "options": ["feast", "lunch", "crowd"], "answer": 0 },
+              { "kind": "choose", "q": "Which word means \"understood\"?", "options": ["realized", "ordered", "bowed"], "answer": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "how do i get there", "right": "How do I get there?", "why": "Capital letters for the first word and for I; a question mark." },
+            { "wrong": "theres one close by", "right": "there's one close by", "why": "An apostrophe for the missing letter: there is ➜ there's." },
+            { "wrong": "You must to wear a helmet.", "right": "You must wear a helmet.", "why": "Base verb after must." },
+            { "wrong": "Mr. Bandara has sold his car last week.", "right": "Mr. Bandara sold his car last week.", "why": "last week ➜ past simple." },
+            { "wrong": "The speech was very use to us.", "right": "The speech was very useful to us.", "why": "very + adjective." },
+            { "wrong": "Laws are the most important way to stop vandalism.", "right": "Self-discipline plays a bigger role than laws.", "why": "Read the conclusion of the article carefully." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Punctuation: capital letters, full stops, question marks, commas, apostrophes ('s, it's), inverted commas, exclamation marks.",
+            "Vandalism: deliberately damaging property; caused by boredom, revenge, peer pressure; prevented by education, design and community involvement.",
+            "vandal, vandalize, vandalism, vandalistic.",
+            "must, should, ought to, need (not), can + base verb.",
+            "Past simple, past continuous, past perfect, past perfect continuous: use the time clues."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper II Test 15: reading comprehension", "An article: definition, causes, effects, solutions, reference words"],
+            ["Paper I Test 6: a notice", "A community activity or a guest lecture"],
+            ["Paper II Test 9: word forms", "beauty ➜ beautiful, use ➜ useful, enjoy ➜ enjoyment"],
+            ["Paper II Test 10: tenses", "Choosing the right past or present tense from the time clues"],
+            ["Paper I Test 7: a story", "A folk tale with true/false and short answers"],
+            ["Every writing task: Mechanics marks", "Correct punctuation and capital letters"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Mechanics is worth marks in every writing task. Before you finish, check: every sentence begins with a capital letter and ends with . ? or !, I is a capital, and contractions have apostrophes (it's, don't)."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "Apostrophe for possession: the collection of my sister", "back": "my sister's collection" },
+    { "front": "Apostrophe in a contraction: it is", "back": "it's" },
+    { "front": "Punctuate: excuse me is there a supermarket near by", "back": "Excuse me, is there a supermarket nearby?" },
+    { "front": "vandalism", "back": "deliberately destroying or damaging someone else's property" },
+    { "front": "deface", "back": "damage a surface in a visible way (e.g. graffiti)" },
+    { "front": "distort", "back": "give false or misleading information" },
+    { "front": "Two causes of vandalism", "back": "boredom or revenge; peer pressure; lack of meaningful activities" },
+    { "front": "How is vandalism punished?", "back": "imprisonment, fines, or both" },
+    { "front": "What prevents vandalism more than laws?", "back": "self-discipline" },
+    { "front": "vandal ➜ verb / noun / adjective", "back": "vandalize / vandalism / vandalistic" },
+    { "front": "significant ➜ opposite", "back": "insignificant" },
+    { "front": "must", "back": "a strong duty or rule" },
+    { "front": "should / ought to", "back": "advice: the right thing to do" },
+    { "front": "need not", "back": "it is not necessary" },
+    { "front": "Correct: You must to wear a helmet.", "back": "You must wear a helmet." },
+    { "front": "Past continuous: use", "back": "an action in progress when something else happened" },
+    { "front": "Past perfect: use", "back": "an action finished before another past action" },
+    { "front": "Past perfect continuous: use", "back": "an action that had continued for some time up to a past moment" },
+    { "front": "By the time the teacher came, Suwimali ___ the room. (sweep)", "back": "had swept" },
+    { "front": "It ___ since last night. (rain)", "back": "has been raining" },
+    { "front": "feast", "back": "a large meal" },
+    { "front": "Mamad's special quality", "back": "He never lied." },
+    { "front": "Parts of a friendly letter", "back": "address, date, Dear ..., opening, body, closing, sign-off" },
+    { "front": "Parts of a notice", "back": "NOTICE, what, when, where, who, request, date, writer" }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "Which sentence is punctuated correctly?", "options": ["How do I get there?", "how do i get there", "How do i get there."], "answer": 0, "explain": "Capital H, capital I, question mark" },
+    { "level": "easy", "type": "mcq", "q": "\"my sister's collection\": the apostrophe shows ...", "options": ["possession", "a missing letter", "a plural"], "answer": 0, "explain": "The collection belongs to my sister." },
+    { "level": "easy", "type": "mcq", "q": "Vandalism is ...", "options": ["deliberately damaging someone else's property", "cleaning public places", "borrowing books"], "answer": 0, "explain": "deliberate damage" },
+    { "level": "easy", "type": "fill", "q": "Type the adjective: The speech was very ___. (use)", "answers": ["useful"], "explain": "very + adjective" },
+    { "level": "easy", "type": "tf", "q": "According to the article, laws are more important than self-discipline in preventing vandalism.", "options": ["True", "False"], "answer": 1, "explain": "Self-discipline plays a bigger role." },
+    { "level": "easy", "type": "match", "q": "Match the modals.", "pairs": [{ "left": "must", "right": "a strong rule" }, { "left": "should", "right": "advice" }, { "left": "need not", "right": "not necessary" }], "explain": "Meanings of modals" },
+    { "level": "easy", "type": "mcq", "q": "Mr. Bandara ___ his car last week.", "options": ["sold", "has sold", "had been selling"], "answer": 0, "explain": "last week: past simple" },
+    { "level": "easy", "type": "mcq", "q": "Motorcyclists ___ wear a helmet. It's the law.", "options": ["must", "need not", "can't"], "answer": 0, "explain": "a rule: must" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: Our trip was full of ___. (enjoy)", "answers": ["enjoyment"], "explain": "full of + noun" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: Suwimali ___ the classroom by the time the teacher started the lesson. (sweep)", "answers": ["had swept"], "explain": "past perfect" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["You", "must", "to", "respect", "public", "property."], "answer": 2, "explain": "must + base verb" },
+    { "level": "intermediate", "type": "reading", "q": "\"Citizens pay their taxes in order to build a better community. But when public property is vandalized, they are the ones who have to pay for the damage.\" Who pays for the damage?", "options": ["the citizens", "the vandals", "the police"], "answer": 0, "explain": "they = the citizens" },
+    { "level": "intermediate", "type": "rewrite", "q": "Punctuate: yes theres one close by", "answers": ["Yes, there's one close by.", "Yes, there's one close by"], "explain": "Yes, there's one close by." },
+    { "level": "intermediate", "type": "mcq", "q": "vandal (noun) ➜ verb", "options": ["vandalize", "vandalism", "vandalistic"], "answer": 0, "explain": "-ize makes a verb" },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: How much does it cost? B: It's Rs. 950. A: That's too much. B: How ___ the one next to the black T-shirt?", "answers": ["about"], "explain": "How about ...? suggests another option." },
+    { "level": "intermediate", "type": "mcq", "q": "\"The king held his horse by the mane; his left foot was already on the stirrup.\" The king was ...", "options": ["about to get on his horse", "getting off his horse", "feeding his horse"], "answer": 0, "explain": "about to go hunting" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: By the time we reached Kandy, my father ___ non-stop for nearly two hours. (drive)", "answers": ["had been driving"], "explain": "past perfect continuous" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: When I got to the supermarket, I realized I ___ my shopping list. (forget)", "answers": ["had forgotten"], "explain": "before realizing: past perfect" },
+    { "level": "advanced", "type": "mcq", "q": "Why did Mamad not tell the queen the king would surely come?", "options": ["He only said what he had seen with his own eyes.", "He wanted to trick the queen.", "He forgot the message."], "answer": 0, "explain": "He never lied." },
+    { "level": "advanced", "type": "mcq", "q": "Which is NOT a way to prevent vandalism mentioned in the article?", "options": ["closing all public parks", "rough textured surfaces", "community activities"], "answer": 0, "explain": "Closing parks is not mentioned." },
+    { "level": "advanced", "type": "mcq", "q": "Which word has both a prefix and a suffix?", "options": ["demoralizing", "unpleasant", "vandalism"], "answer": 0, "explain": "de + moral + ize + ing" },
+    { "level": "advanced", "type": "rewrite", "q": "Correct the sentence: Nisali finish her homework. She can play now.", "answers": ["Nisali has finished her homework", "Nisali has finished her homework. She can play now", "Nisali has finished her homework. She can play now."], "explain": "result now: has finished" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["It", "has", "been", "rain", "since", "last", "night."], "answer": 3, "explain": "has been raining" },
+    { "level": "advanced", "type": "mcq", "q": "\"Studies reveal that vandalism increases when people think they are left out from the community.\" What is the best solution based on this?", "options": ["Involve people in community activities.", "Build higher walls.", "Increase fines only."], "answer": 0, "explain": "a sense of belonging" }
+  ]
+}

@@ -46,7 +46,7 @@ export function chapterSeo(subjectId: string, grade: number, chapter: number, su
   const s = `O/L ${subject.name}`;
   // "Grade 10, Chapter 3", or "Grammar, Topic 3" in a section (Tamil).
   const sec = subject.grades.find((g) => g.grade === grade)?.section;
-  const at = sec ? `${sec.name}, ${sec.unit} ${chapter}` : `Grade ${grade}, Chapter ${chapter}`;
+  const at = sec ? `${sec.name}, ${sec.unit} ${chapter}` : `Grade ${grade}, ${subject.unitName ?? "Chapter"} ${chapter}`;
   const title = suffix === "/past-papers"
     ? `${s} Past Papers ${at} · ${lang}`
     : suffix === "/notes"

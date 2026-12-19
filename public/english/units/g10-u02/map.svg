@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="system-ui, sans-serif">
+  <rect width="640" height="420" rx="16" fill="#fdfaf2"/>
+  <!-- Roads -->
+  <rect x="0" y="300" width="640" height="56" fill="#d9d2c3"/>
+  <rect x="330" y="0" width="56" height="300" fill="#d9d2c3"/>
+  <path d="M0 328h640M358 0v300" stroke="#fdfaf2" stroke-width="3" stroke-dasharray="14 12"/>
+  <text x="70" y="333" font-size="15" font-weight="700" fill="#2b2340">Main Street</text>
+  <text x="352" y="150" font-size="15" font-weight="700" fill="#2b2340" transform="rotate(-90 352 150)" text-anchor="middle">First Cross Street</text>
+  <!-- Buildings south of Main Street (on Arjun's right as he walks east) -->
+  <g stroke="#2b2340" stroke-width="2">
+    <rect x="96" y="366" width="120" height="44" rx="6" fill="#e9e1fb"/>
+    <rect x="236" y="366" width="120" height="44" rx="6" fill="#fde9c8"/>
+    <rect x="420" y="366" width="130" height="44" rx="6" fill="#dff3ea"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#2b2340" text-anchor="middle">
+    <text x="156" y="393">National Bank</text>
+    <text x="296" y="393">Theatre</text>
+    <text x="485" y="393">Post Office</text>
+  </g>
+  <!-- Buildings on the west side of First Cross Street (on Arjun's left after he turns) -->
+  <g stroke="#2b2340" stroke-width="2">
+    <rect x="196" y="214" width="124" height="70" rx="6" fill="#dff3ea"/>
+    <rect x="196" y="122" width="124" height="80" rx="6" fill="#fff3c4"/>
+    <rect x="196" y="30" width="124" height="80" rx="6" fill="#e9e1fb"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#2b2340" text-anchor="middle">
+    <text x="258" y="254">Pharmacy</text>
+    <text x="258" y="160">Leaf Cafe</text>
+    <text x="258" y="176" font-size="11" font-weight="500">(2nd building)</text>
+    <text x="258" y="66">Communication</text>
+    <text x="258" y="82">Centre</text>
+  </g>
+  <!-- East side of First Cross Street -->
+  <g stroke="#2b2340" stroke-width="2">
+    <rect x="398" y="122" width="150" height="80" rx="6" fill="#dff3ea"/>
+    <rect x="398" y="214" width="150" height="70" rx="6" fill="#fde9c8"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#2b2340" text-anchor="middle">
+    <text x="473" y="166">Park</text>
+    <text x="473" y="254">Bookshop</text>
+  </g>
+  <g fill="#3f7a4a"><circle cx="440" cy="140" r="9"/><circle cx="510" cy="186" r="9"/><circle cx="530" cy="140" r="7"/></g>
+  <!-- West end of Main Street, north side -->
+  <g stroke="#2b2340" stroke-width="2"><rect x="20" y="214" width="150" height="70" rx="6" fill="#fde9c8"/></g>
+  <text x="95" y="254" font-size="13" font-weight="700" fill="#2b2340" text-anchor="middle">Bus Stop</text>
+  <!-- Arjun's route -->
+  <path d="M40 316H338q20 0 20-20V160" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M350 172l8-14 8 14" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="316" r="9" fill="#6d28d9"/>
+  <text x="30" y="296" font-size="13" font-weight="800" fill="#6d28d9">Arjun</text>
+  <!-- Compass -->
+  <g transform="translate(600 40)" fill="#2b2340"><path d="M0 -18l6 16h-12z"/><text x="0" y="16" font-size="12" font-weight="700" text-anchor="middle">N</text></g>
+</svg>

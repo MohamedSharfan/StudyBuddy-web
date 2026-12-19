@@ -1,0 +1,108 @@
+{
+  "number": 8,
+  "id": "email",
+  "title": "Emails",
+  "where": "Paper I · Test 4 text, and email tasks in Paper I and II",
+  "formats": [],
+  "intro": "An **email** is a letter sent by computer or phone. It is shorter than a letter and has no addresses at the top: instead it has **To** and **Subject**. A friendly email can be informal; an email to a company or a principal must be formal.\n\nEmails appear in the exam as reading texts (2024 Paper I Test 4 was Kumar's email reply) and in the textbooks as writing tasks.",
+  "exam": {
+    "where": "Reading texts (2024 Test 4) and writing tasks in the textbooks",
+    "words": "About 50 to 100 words",
+    "marks": "Marked like a note (5) or a letter (10)",
+    "pattern": "The Grade 10 Pupil's Book (Unit 2) has Yoga's email from Moscow and a reply. In 2024 the conjunctions test was an email reply. Use the letter skills (opening, body, closing) with the email layout."
+  },
+  "structure": [
+    { "part": "To", "what": "The email address.", "example": "suresh@gmail.com" },
+    { "part": "Subject", "what": "A few words that say what the email is about.", "example": "Trip next week" },
+    { "part": "Greeting", "what": "Dear + name (formal: Dear Sir / Madam).", "example": "Dear Suresh," },
+    { "part": "Opening", "what": "Why you are writing.", "example": "Thank you for inviting me to join the trip." },
+    { "part": "Body", "what": "The details, in one or two short paragraphs.", "example": "Unfortunately, I will not be able to join you as my mother is not well." },
+    { "part": "Closing", "what": "A final friendly or polite line.", "example": "Have a nice time!" },
+    { "part": "Sign-off and name", "what": "Best wishes / Regards / Love + your name.", "example": "Best wishes, Kumar" }
+  ],
+  "vocabulary": [
+    { "word": "subject line", "meaning": "the short title of an email", "example": "Write a clear subject line." },
+    { "word": "attachment", "meaning": "a file sent with an email", "example": "Please find the form as an attachment." },
+    { "word": "reply", "meaning": "to answer an email or letter", "example": "Please reply by Friday." },
+    { "word": "regards", "meaning": "a polite way to end an email", "example": "Kind regards, Nimal" },
+    { "word": "unfortunately", "meaning": "used to give bad news politely", "example": "Unfortunately, I cannot come." }
+  ],
+  "patterns": [
+    { "pattern": "Thank you for your email about ___.", "use": "Replying to an email", "example": "Thank you for your email about the trip." },
+    { "pattern": "I hope you are keeping fine.", "use": "A friendly opening", "example": "I hope you are keeping fine." },
+    { "pattern": "Unfortunately, I will not be able to ___ as ___.", "use": "Saying no politely with a reason", "example": "Unfortunately, I will not be able to come as I have a test." },
+    { "pattern": "Please find attached ___.", "use": "Sending a file", "example": "Please find attached my application form." },
+    { "pattern": "I look forward to hearing from you.", "use": "A polite closing", "example": "I look forward to hearing from you soon." },
+    { "pattern": "Best wishes, / Kind regards, / Love,", "use": "Signing off", "example": "Best wishes, Kumar" }
+  ],
+  "guided": [
+    {
+      "id": "ws08-g1",
+      "type": "fill",
+      "title": "Kumar's reply (2024 Paper I Test 4)",
+      "instructions": "Complete the email with the conjunctions: after, and, but, if, or.",
+      "bank": ["after", "and", "but", "if", "or"],
+      "items": [
+        { "text": "I will not be able to join you as my mother is not well, ___ also I have to get ready for a test.", "answers": ["and"], "explain": "and adds a second reason." },
+        { "text": "Have fun ___ be careful.", "answers": ["but"], "explain": "but shows a contrast." },
+        { "text": "Be careful ___ you wish to swim.", "answers": ["if"], "explain": "if gives a condition." },
+        { "text": "... swim ___ bathe in streams and rivers on your way.", "answers": ["or"], "explain": "or gives a choice." },
+        { "text": "Let's meet ___ the trip.", "answers": ["after"], "explain": "after shows time." }
+      ]
+    },
+    {
+      "id": "ws08-g2",
+      "type": "choose",
+      "title": "Choose the subject line",
+      "instructions": "A good subject line is short and clear.",
+      "items": [
+        { "q": "An email to your teacher sending your project", "options": ["Hi", "Science project: Grade 10 B, N. Perera", "Please read this very important email now"], "answer": 1, "explain": "It says exactly what the email is about." },
+        { "q": "An email to a friend about a cricket match", "options": ["Cricket match on Saturday?", "Email", "Things"], "answer": 0, "explain": "Clear and short." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "email",
+    "task": "Your friend has invited you to his or her birthday party, but you can't go. Write an email reply. Thank your friend, say why you can't come, and suggest another day to meet. Use about 60 to 80 words.",
+    "fields": [
+      { "id": "to", "label": "To", "example": "kavindi2009@gmail.com" },
+      { "id": "subject", "label": "Subject", "example": "Your birthday party" },
+      { "id": "greeting", "label": "Greeting", "example": "Dear Kavindi," },
+      { "id": "opening", "label": "Opening", "multiline": true, "example": "Thank you very much for inviting me to your birthday party.", "starters": ["Thank you very much for inviting me to "] },
+      { "id": "body", "label": "Reason and suggestion", "multiline": true, "example": "Unfortunately, I will not be able to come as my family is going to my grandmother's house in Galle that weekend. Can we meet on Monday after school instead? I have a small gift for you.", "starters": ["Unfortunately, I will not be able to come as ", "Can we meet on "] },
+      { "id": "closing", "label": "Closing", "example": "Have a wonderful birthday!" },
+      { "id": "signoff", "label": "Sign-off", "example": "Best wishes," },
+      { "id": "name", "label": "Your name", "example": "Hiruni" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: a formal email",
+      "question": "Write an email to the manager of a bookshop asking whether a book you ordered has arrived.",
+      "answer": "To: orders@lakebooks.lk\nSubject: Order No. 4521: \"Madol Doova\"\n\nDear Sir / Madam,\n\nI am writing to ask about the book I ordered from your shop on 3rd March. My order number is 4521 and the book is \"Madol Doova\" by Martin Wickramasinghe.\n\nYou told me it would arrive within two weeks, but I have not heard from you yet. Could you please let me know when I can collect it?\n\nI look forward to hearing from you.\n\nKind regards,\nN. Perera"
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write an email to your cousin abroad telling him or her about your O/L preparation and asking for a few English story books. Use about 80 words.", "words": 80 },
+    { "id": "p2", "question": "Write an email to your class teacher. Say that you were sick yesterday and ask for the homework. Use about 60 words.", "words": 60 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 3, "look": "All the points in the question with enough detail." },
+    { "name": "Language", "marks": 3, "look": "Correct, well connected sentences; the right tone (friendly or formal)." },
+    { "name": "Organisation", "marks": 2, "look": "To, Subject, greeting, short paragraphs, sign-off." },
+    { "name": "Mechanics", "marks": 2, "look": "Spelling and punctuation." }
+  ],
+  "mistakes": [
+    { "wrong": "Putting your home address at the top of an email.", "right": "Use To and Subject instead.", "why": "Emails don't have postal addresses." },
+    { "wrong": "Subject: Hi", "right": "Subject: Your birthday party", "why": "The subject must say what the email is about." },
+    { "wrong": "Writing in text-message style: \"Thx, c u 2moro\"", "right": "Thanks, see you tomorrow.", "why": "Write full words in the exam." }
+  ],
+  "checklist": [
+    "To and a clear Subject.",
+    "Greeting with the right tone.",
+    "Opening that says why I am writing.",
+    "Short paragraphs with all the points.",
+    "Closing line, sign-off and my name."
+  ]
+}

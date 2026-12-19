@@ -1,0 +1,125 @@
+{
+  "number": 17,
+  "id": "speech",
+  "title": "Speeches",
+  "where": "Paper II · Test 16",
+  "formats": ["Speech"],
+  "intro": "A **speech** is written to be **spoken** to an audience: at the school assembly, a prize-giving or a conference. It must greet the audience, say what you will talk about, speak to the listeners directly, and end by thanking them.\n\nThe marking scheme gives Organisation marks only when a speech has an **appropriate beginning and ending**.",
+  "exam": {
+    "where": "Paper II · Test 16 (one of four)",
+    "words": "About 200 words",
+    "marks": "15 marks: Content 5, Language 5, Organisation 2, Mechanics 3",
+    "pattern": "A speech was a choice every year: the internet (2016), improving the school (2017), polythene (2018), why English matters (2019), health habits (2020), home gardening (2021), introducing Sri Lanka at a conference (2022), efficient public transport (2023), choosing food wisely (2024), benefits of reading (2025). Most are at the **school assembly**."
+  },
+  "structure": [
+    { "part": "Greeting the audience", "what": "The most important person first.", "example": "Good morning, respected Principal, teachers and my dear friends." },
+    { "part": "Introduction", "what": "Who you are (optional) and your topic.", "example": "Today, I would like to speak to you about how to choose your food wisely." },
+    { "part": "Body", "what": "One paragraph for each point in the question. Speak to the listeners: we, you, let us.", "example": "Every day we eat many types of food ..." },
+    { "part": "Conclusion", "what": "Sum up and give a message or call to action.", "example": "Let us choose our food wisely and live healthy lives." },
+    { "part": "Thanking the audience", "what": "Always end with thank you.", "example": "Thank you." }
+  ],
+  "vocabulary": [
+    { "word": "respected", "meaning": "admired and honoured (used for important people)", "example": "Respected Principal, ..." },
+    { "word": "audience", "meaning": "the people listening to a speech", "example": "The audience clapped." },
+    { "word": "assembly", "meaning": "a meeting of the whole school", "example": "I made a speech at the morning assembly." },
+    { "word": "occasion", "meaning": "a special event", "example": "On this happy occasion, ..." },
+    { "word": "urge", "meaning": "to strongly ask someone to do something", "example": "I urge all of you to plant a tree." }
+  ],
+  "patterns": [
+    { "pattern": "Good morning, respected Principal, teachers and my dear friends.", "use": "Greeting at a school assembly", "example": "Good morning, respected Principal, teachers and my dear friends." },
+    { "pattern": "Today, I would like to speak to you about ___.", "use": "Introducing the topic", "example": "Today, I would like to speak to you about the benefits of reading." },
+    { "pattern": "Friends, have you ever thought about ___?", "use": "Talking directly to the audience", "example": "Friends, have you ever thought about where our plastic goes?" },
+    { "pattern": "Let us ___.", "use": "A call to action", "example": "Let us start a home garden this week." },
+    { "pattern": "I urge all of you to ___.", "use": "A strong request", "example": "I urge all of you to read at least one book a month." },
+    { "pattern": "Thank you for listening.", "use": "Ending the speech", "example": "Thank you for listening." }
+  ],
+  "guided": [
+    {
+      "id": "ws17-g1",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Put the speech in order",
+      "instructions": "Tap the parts of a short speech in the right order.",
+      "items": [
+        { "parts": ["Good morning, respected Principal, teachers and my dear friends.", "Today, I would like to speak to you about the benefits of home gardening.", "A home garden gives us fresh vegetables without harmful chemicals, and it saves money.", "Gardening is also good exercise and a way to relax after studying.", "Let us all start a small garden at home this month.", "Thank you."], "explain": "Greeting, topic, body points, call to action, thanks." }
+      ]
+    },
+    {
+      "id": "ws17-g2",
+      "type": "choose",
+      "title": "Speech language",
+      "instructions": "Choose the sentence that suits a speech.",
+      "items": [
+        { "q": "Opening the speech", "options": ["Dear Sir,", "Good morning, respected Principal, teachers and my dear friends."], "answer": 1, "why": ["Dear Sir is for letters.", null], "explain": "A speech greets everyone who is listening." },
+        { "q": "Ending the speech", "options": ["Yours faithfully,", "Thank you."], "answer": 1, "explain": "Always thank the audience." },
+        { "q": "Speaking to the audience", "options": ["Friends, let us keep our school clean.", "The school should be kept clean by the students."], "answer": 0, "explain": "A speech speaks directly to the listeners: let us, you, we." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "steps",
+    "topic": "A speech at the school assembly on \"Why English matters today\" (2019 topic). Include: where English is used, how it helps students, how to improve it.",
+    "paragraphs": [
+      {
+        "heading": "Greeting and topic",
+        "steps": [
+          { "ask": "Greet the audience.", "starter": "Good morning, ", "example": "Good morning, respected Principal, teachers and my dear friends." },
+          { "ask": "Say your topic.", "starter": "Today, I would like to speak to you about ", "example": "Today, I would like to speak to you about why English matters today." }
+        ]
+      },
+      {
+        "heading": "Where English is used",
+        "steps": [
+          { "ask": "Where is English used?", "starter": "English is used ", "example": "English is used all over the world in business, science and on the internet." },
+          { "ask": "Give an example from Sri Lanka.", "starter": "In Sri Lanka, ", "example": "In Sri Lanka, it helps people of different communities to talk to each other." }
+        ]
+      },
+      {
+        "heading": "How it helps students",
+        "steps": [
+          { "ask": "How does English help students?", "starter": "Friends, English helps us ", "example": "Friends, English helps us to find information and to follow higher studies." },
+          { "ask": "Another way it helps.", "starter": "It also ", "example": "It also gives us better chances of getting good jobs." }
+        ]
+      },
+      {
+        "heading": "How to improve and thanks",
+        "steps": [
+          { "ask": "How can students improve their English?", "starter": "We can improve our English by ", "example": "We can improve our English by reading story books, watching English programmes and speaking it every day." },
+          { "ask": "A call to action.", "starter": "Let us ", "example": "Let us not be afraid of making mistakes, because that is how we learn." },
+          { "ask": "End the speech.", "starter": "", "example": "Thank you." }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: How to choose your food wisely (2024)",
+      "question": "Imagine that you have been selected to make a speech at the school assembly on the topic \"How to choose your food wisely\". Include: types of food you eat, how you select them, why you select them. Use about 200 words.",
+      "answer": "Good morning, respected Principal, teachers and my dear friends.\n\nToday, I would like to speak to you about how to choose your food wisely.\n\nEvery day we eat many types of food. We eat rice, bread and noodles, which give us energy. We eat fish, eggs, meat and lentils, which help our bodies to grow. We also eat vegetables and fruits, which protect us from diseases. Unfortunately, many of us also eat a lot of fast food, sweets and soft drinks.\n\nSo how should we select our food? First, choose fresh, home-cooked meals instead of fried food from the canteen. Secondly, fill half of your plate with vegetables and fruits. Thirdly, read the labels on packets and avoid food with too much sugar, salt or oil. Finally, drink water instead of fizzy drinks.\n\nWhy should we select our food like this? Healthy food keeps our minds sharp, so we can concentrate on our studies. It gives us the energy to play sports. Most importantly, it protects us from diseases like diabetes.\n\nFriends, our health is in our hands, or rather, on our plates. Let us choose our food wisely and live healthy lives.\n\nThank you.",
+      "notes": ["Greeting and thanks: the beginning and ending the scheme asks for.", "One paragraph for each of the three points.", "Speaks to the audience: Friends, let us, you."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "You have been asked to make a speech at the school assembly on \"The benefits of reading\". Include: what we can read, how reading helps us, how to make reading a habit. Use about 200 words.", "points": ["What we can read", "How reading helps us", "How to make reading a habit"], "words": 200 },
+    { "id": "p2", "question": "Write the speech you would make at a school assembly on \"Effects of polythene use\". Include: how we use polythene, its harmful effects, what we can do. Use about 200 words.", "points": ["How we use polythene", "Its harmful effects", "What we can do"], "words": 200 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 5, "look": "4–5: all the points, a suitable conclusion, adequate facts, required length; appropriate tone, style and audience awareness. 2–3: one or two points. 1: attempted. 0: copied or irrelevant." },
+    { "name": "Language", "marks": 5, "look": "4–5: almost no errors, good vocabulary, language suitable for a speech. 2–3: some errors. 1: a few correct sentences. 0: all incorrect." },
+    { "name": "Organisation", "marks": 2, "look": "2: an appropriate beginning and ending of a speech; well organised, connected paragraphs. 1: some ideas not well connected. 0: no organisation." },
+    { "name": "Mechanics", "marks": 3, "look": "Spelling, punctuation, clear handwriting." }
+  ],
+  "mistakes": [
+    { "wrong": "No greeting or no thank you.", "right": "Greet the audience at the start and thank them at the end.", "why": "The scheme gives Organisation marks for the beginning and ending." },
+    { "wrong": "Writing it like an essay with a title only.", "right": "Talk to the audience: Friends, let us ..., I urge you ...", "why": "Content marks include audience awareness." },
+    { "wrong": "Respected principle, ...", "right": "Respected Principal, ...", "why": "Principal (the head of a school) is different from principle (a rule)." }
+  ],
+  "checklist": [
+    "Greeting: respected Principal, teachers and friends.",
+    "I said my topic in the introduction.",
+    "One paragraph for each point in the question.",
+    "I spoke to the audience (Friends, let us, you).",
+    "A strong ending and Thank you.",
+    "About 200 words."
+  ]
+}

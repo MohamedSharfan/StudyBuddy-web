@@ -1,0 +1,152 @@
+{
+  "number": 15,
+  "id": "essay",
+  "title": "Essays",
+  "where": "Paper II · Test 16",
+  "formats": ["Essay"],
+  "intro": "An **essay** explains a topic in organised paragraphs: an **introduction**, **body paragraphs** (one for each point in the question) and a **conclusion**. It is the most common choice in Test 16, worth 15 marks, the biggest single question in the exam.\n\nDon't learn essays by heart. Learn the path: **Topic ➜ Ideas ➜ Sentences ➜ Paragraphs ➜ Essay**. Then you can write on any topic.",
+  "exam": {
+    "where": "Paper II · Test 16 (one of four)",
+    "words": "About 200 words",
+    "marks": "15 marks: Content 5, Language 5, Organisation 2, Mechanics 3",
+    "pattern": "An essay was one of the four choices every year: forest conservation (2016), community action against dengue (2017), sport in student life (2018), respect for older people (2019), sources of information (2020), studying during the pandemic (2021), studying abroad (2022), health and regular exercise (2023), spending time with animals (2024), village or city life (2025). The question lists **three points to include**: plan one paragraph for each."
+  },
+  "structure": [
+    { "part": "Title", "what": "The topic, as a heading.", "example": "The Importance of Trees" },
+    { "part": "Introduction", "what": "Two or three sentences: what the topic is and why it matters.", "example": "Trees are one of nature's greatest gifts. They give us life in many ways." },
+    { "part": "Body paragraph 1", "what": "The first point in the question, with explanation and an example.", "example": "First, trees are important for the environment ..." },
+    { "part": "Body paragraph 2", "what": "The second point.", "example": "Secondly, trees provide many useful things ..." },
+    { "part": "Body paragraph 3", "what": "The third point.", "example": "However, trees are being destroyed ... Therefore, we should ..." },
+    { "part": "Conclusion", "what": "Sum up and end with a strong final thought.", "example": "In conclusion, if we protect trees, trees will protect us." }
+  ],
+  "vocabulary": [
+    { "word": "essential", "meaning": "very important; necessary", "example": "Water is essential for life." },
+    { "word": "benefit", "meaning": "a good effect or advantage", "example": "Exercise has many benefits." },
+    { "word": "destruction", "meaning": "the act of destroying", "example": "the destruction of forests" },
+    { "word": "responsibility", "meaning": "a duty to take care of something", "example": "It is our responsibility to protect nature." },
+    { "word": "consequence", "meaning": "a result, often a bad one", "example": "Floods are a consequence of cutting trees." },
+    { "word": "furthermore", "meaning": "also; in addition", "example": "Furthermore, trees give us shade." },
+    { "word": "in conclusion", "meaning": "used to begin the last paragraph", "example": "In conclusion, we must act now." }
+  ],
+  "patterns": [
+    { "pattern": "___ is one of the most important ___ in our lives.", "use": "An introduction", "example": "Health is one of the most important things in our lives." },
+    { "pattern": "There are many reasons why ___.", "use": "Introducing reasons", "example": "There are many reasons why we should respect older people." },
+    { "pattern": "First / Firstly, ___.", "use": "The first body paragraph", "example": "Firstly, trees give us oxygen." },
+    { "pattern": "Secondly, ___. / Another benefit is ___.", "use": "The next point", "example": "Another benefit of trees is that they give us food." },
+    { "pattern": "For example, ___.", "use": "Supporting a point", "example": "For example, a single mango tree gives fruit to many families." },
+    { "pattern": "However, ___.", "use": "Turning to a problem", "example": "However, many forests are being cut down." },
+    { "pattern": "Therefore, we should ___.", "use": "A solution", "example": "Therefore, we should plant more trees." },
+    { "pattern": "In conclusion, ___.", "use": "The conclusion", "example": "In conclusion, trees are essential for all living things." }
+  ],
+  "guided": [
+    {
+      "id": "ws15-g1",
+      "type": "sort",
+      "title": "Introduction, body or conclusion?",
+      "instructions": "Where does each sentence belong in an essay on \"Health and regular exercise\"?",
+      "bins": ["Introduction", "Body", "Conclusion"],
+      "items": [
+        { "text": "Good health is one of the greatest gifts we can have.", "bin": 0 },
+        { "text": "Firstly, regular exercise makes our heart and lungs strong.", "bin": 1 },
+        { "text": "For example, a 30-minute walk every day reduces the risk of diabetes.", "bin": 1 },
+        { "text": "In conclusion, a little exercise every day leads to a long and healthy life.", "bin": 2 },
+        { "text": "Exercise also reduces stress and helps students to concentrate.", "bin": 1 }
+      ]
+    },
+    {
+      "id": "ws15-g2",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Build a body paragraph",
+      "instructions": "Put the sentences in order: point, explanation, example, link.",
+      "items": [
+        { "parts": ["Firstly, trees are important for the environment.", "They take in carbon dioxide and give out the oxygen we breathe.", "Their roots also hold the soil and prevent landslides.", "For example, in hilly areas like Badulla, trees protect villages during heavy rain.", "Without trees, our environment would be in great danger."], "explain": "Point ➜ explanation ➜ more explanation ➜ example ➜ closing link." }
+      ]
+    },
+    {
+      "id": "ws15-g3",
+      "type": "fill",
+      "title": "Linking words",
+      "instructions": "Choose the linking word for each gap.",
+      "bank": ["Firstly", "Furthermore", "However", "Therefore", "In conclusion"],
+      "items": [
+        { "text": "___, animals make good friends.", "answers": ["Firstly"], "explain": "Starting the first point." },
+        { "text": "___, caring for pets teaches children responsibility.", "answers": ["Furthermore"], "explain": "Adding another point." },
+        { "text": "___, many wild animals are in danger.", "answers": ["However"], "explain": "Turning to a problem." },
+        { "text": "___, we must protect their habitats.", "answers": ["Therefore"], "explain": "A result or solution." },
+        { "text": "___, animals make our lives richer.", "answers": ["In conclusion"], "explain": "Starting the last paragraph." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "steps",
+    "topic": "The Importance of Trees",
+    "paragraphs": [
+      {
+        "heading": "Introduction",
+        "steps": [
+          { "ask": "What are trees? Say something simple about them.", "starter": "Trees are ", "example": "Trees are one of the most valuable gifts of nature." },
+          { "ask": "Why are trees important? Give the main idea.", "starter": "Trees are important because ", "example": "Trees are important because all living things depend on them." }
+        ]
+      },
+      {
+        "heading": "Benefits",
+        "steps": [
+          { "ask": "What is one benefit of trees?", "starter": "One benefit of trees is that ", "hint": "Think: air, oxygen, shade, food, rain.", "example": "One benefit of trees is that they give us the oxygen we breathe." },
+          { "ask": "What is another benefit?", "starter": "Another benefit is that ", "example": "Another benefit is that they give us fruit, wood and medicine." },
+          { "ask": "Give an example from your area.", "starter": "For example, ", "example": "For example, the big mango tree in our village gives fruit and shade to everyone." }
+        ]
+      },
+      {
+        "heading": "Problems",
+        "steps": [
+          { "ask": "What happens when trees are destroyed?", "starter": "However, when trees are cut down, ", "example": "However, when trees are cut down, the soil is washed away and floods and landslides happen." },
+          { "ask": "Another problem?", "starter": "Animals also ", "example": "Animals also lose their homes and the climate becomes hotter." }
+        ]
+      },
+      {
+        "heading": "What should people do?",
+        "steps": [
+          { "ask": "What should we do?", "starter": "Therefore, we should ", "example": "Therefore, we should plant more trees and stop cutting them down without reason." },
+          { "ask": "What can students do?", "starter": "As students, we can ", "example": "As students, we can plant a tree on our birthdays and take care of the trees in our school." },
+          { "ask": "End with a strong final thought.", "starter": "In conclusion, ", "example": "In conclusion, if we protect trees, trees will protect us." }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: Health and regular exercise (2023 topic)",
+      "question": "Write an essay on \"Health and regular exercise\". Use about 200 words.",
+      "answer": "Health and Regular Exercise\n\nGood health is one of the greatest gifts a person can have. A healthy person can study, work and enjoy life. One of the best ways to stay healthy is to exercise regularly.\n\nFirstly, exercise keeps our body strong. When we walk, run, swim or play games, our heart and lungs work better and our muscles become stronger. Regular exercise also helps us to control our weight and protects us from diseases such as diabetes and high blood pressure.\n\nSecondly, exercise is good for the mind. It reduces stress and makes us feel happy and relaxed. Students who exercise can concentrate better on their studies and sleep well at night.\n\nHowever, many people today do not exercise enough. They spend long hours in front of the television or their phones. Therefore, we should make exercise a part of our daily routine. We can walk to school, play a sport in the evening or do simple exercises at home for thirty minutes.\n\nIn conclusion, regular exercise is the key to a healthy body and a happy mind. It does not cost money, but it gives us a long and healthy life.",
+      "notes": ["Title, introduction, three body paragraphs, conclusion.", "Each body paragraph starts with a linking word.", "About 200 words."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write an essay on \"Village or city life\". Include: life in a village, life in a city, which you prefer and why. Use about 200 words.", "points": ["Life in a village", "Life in a city", "Which you prefer and why"], "words": 200 },
+    { "id": "p2", "question": "Write an essay on \"Respect for older people\". Include: why older people deserve respect, how we can show respect, what we learn from them. Use about 200 words.", "points": ["Why older people deserve respect", "How we can show respect", "What we learn from them"], "words": 200 },
+    { "id": "p3", "question": "Write an essay on \"Protecting our forests\". Include: the value of forests, the threats to them, what we can do. Use about 200 words.", "points": ["The value of forests", "Threats to forests", "What we can do"], "words": 200 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 5, "look": "4–5: all the points included, of the required length, an adequate and clear description of each point. 2–3: one or two points; description not adequate. 1: attempted. 0: question copied or totally irrelevant." },
+    { "name": "Language", "marks": 5, "look": "4–5: almost no errors, well connected sentences and paragraphs, good range of vocabulary, style suitable for an essay. 2–3: some errors; meaning not clear at times. 1: only a few correct sentences. 0: all incorrect." },
+    { "name": "Organisation", "marks": 2, "look": "2: well organised ideas, connected meaningful paragraphs. 1: ideas not well connected. 0: no organisation." },
+    { "name": "Mechanics", "marks": 3, "look": "3: no spelling errors, correct punctuation, clear handwriting. 2: a few errors. 1: clear handwriting but errors. 0: unintelligible." },
+    { "name": "Length rule", "marks": 0, "look": "Under 50 words: the answer cannot get more than 5 marks." }
+  ],
+  "mistakes": [
+    { "wrong": "Writing only about one of the three points.", "right": "One body paragraph for each point in the question.", "why": "Each point is part of the Content mark." },
+    { "wrong": "No paragraphs: one long block of text.", "right": "Introduction, body paragraphs, conclusion.", "why": "Organisation marks need paragraphs." },
+    { "wrong": "Learning an essay by heart and writing it for a different topic.", "right": "Plan the ideas for the topic you are given.", "why": "Irrelevant content gets very few marks." },
+    { "wrong": "Trees are very importance.", "right": "Trees are very important.", "why": "After very, use the adjective (important), not the noun." }
+  ],
+  "checklist": [
+    "A title.",
+    "An introduction of two or three sentences.",
+    "One body paragraph for each point in the question.",
+    "Linking words: Firstly, Secondly, However, Therefore.",
+    "A conclusion that sums up.",
+    "About 200 words.",
+    "I checked spelling, verb forms and full stops."
+  ]
+}

@@ -29,7 +29,7 @@ const DEFAULTS: SiteSettings = {
   contact: { whatsapp: "", message: "Hi! I would like to unlock a subject on StudyBuddy. My student code is" },
   announcement: { text: "", active: false },
   premium: DEFAULT_PACKAGE,
-  freeChapters: { "tamil-ol": 0 },
+  freeChapters: { "tamil-ol": 0, "english-ol": 1 },
   auth: { phone: false },
   panda: { audience: "admins", minSimilarity: 0.68, studentDailyLimit: 30, siteDailyLimit: 500 },
 };

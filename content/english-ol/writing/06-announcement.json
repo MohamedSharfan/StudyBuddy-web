@@ -1,0 +1,100 @@
+{
+  "number": 6,
+  "id": "announcement",
+  "title": "Announcements",
+  "where": "Paper I · Test 6",
+  "formats": ["Announcement"],
+  "intro": "An **announcement** is a message that is **read out** to people: at a railway station, a school assembly or a sports meet. Because people listen to it, it starts by getting their attention and repeats the most important fact.\n\nIn 2023, Paper I Test 6 asked for an announcement at a railway station about a delayed train to Badulla.",
+  "exam": {
+    "where": "Paper I · Test 6 (2023)",
+    "words": "About 40 to 50 words",
+    "marks": "5 marks: Content 2, Language 3",
+    "pattern": "Set once (2023: delayed train to Badulla). The Grade 11 Workbook practises the same situation. An announcement is spoken, so it begins with \"Attention please\" and ends with a thank you."
+  },
+  "structure": [
+    { "part": "Get attention", "what": "Ask people to listen.", "example": "Attention please! / Ladies and gentlemen, may I have your attention, please." },
+    { "part": "The main message", "what": "What has happened or what will happen.", "example": "The Udarata Menike train to Badulla, which was to leave at 9.45 a.m., will be delayed by one hour." },
+    { "part": "Reason and details", "what": "Why, the new time or place, what people should do.", "example": "This is due to a technical fault. It will now leave from platform 3 at 10.45 a.m." },
+    { "part": "Apology or request", "what": "If something has gone wrong, say sorry.", "example": "We regret the inconvenience caused." },
+    { "part": "Repeat and thank", "what": "Repeat the key fact; thank the listeners.", "example": "I repeat, the train to Badulla will leave at 10.45 a.m. Thank you." }
+  ],
+  "vocabulary": [
+    { "word": "delayed", "meaning": "late; happening later than planned", "example": "The flight is delayed by two hours." },
+    { "word": "due to", "meaning": "because of", "example": "Due to heavy rain, the match is cancelled." },
+    { "word": "inconvenience", "meaning": "trouble or difficulty caused to someone", "example": "We apologise for the inconvenience." },
+    { "word": "platform", "meaning": "the place at a station where you get on a train", "example": "The train will arrive at platform 2." },
+    { "word": "passengers", "meaning": "people travelling in a bus, train or plane", "example": "Passengers are requested to stay calm." },
+    { "word": "regret", "meaning": "to feel sorry about something", "example": "We regret to inform you that ..." }
+  ],
+  "patterns": [
+    { "pattern": "Attention please!", "use": "Getting attention", "example": "Attention please! This is an important announcement." },
+    { "pattern": "We regret to inform you that ___.", "use": "Giving bad news politely", "example": "We regret to inform you that the train is delayed." },
+    { "pattern": "___ due to ___.", "use": "Giving the reason", "example": "The match is postponed due to heavy rain." },
+    { "pattern": "___ are kindly requested to ___.", "use": "Asking people to do something", "example": "Passengers are kindly requested to wait at platform 3." },
+    { "pattern": "We apologise for the inconvenience caused.", "use": "Saying sorry", "example": "We apologise for the inconvenience caused." },
+    { "pattern": "I repeat, ___. Thank you.", "use": "Repeating the key fact and closing", "example": "I repeat, the bus will leave at 3 p.m. Thank you." }
+  ],
+  "guided": [
+    {
+      "id": "ws06-g1",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Put the announcement in order",
+      "instructions": "Tap the sentences in the order you would say them.",
+      "items": [
+        { "parts": ["Attention please!", "The school sports meet, which was to be held tomorrow, has been postponed.", "This is due to the heavy rain this week.", "The new date will be announced later.", "We apologise for the inconvenience caused.", "Thank you."], "explain": "Attention, main message, reason, details, apology, thanks." }
+      ]
+    },
+    {
+      "id": "ws06-g2",
+      "type": "fill",
+      "title": "Complete the station announcement",
+      "instructions": "Type one word in each gap.",
+      "items": [
+        { "text": "The train to Badulla will be ___ by one hour.", "answers": ["delayed"], "explain": "delayed = late" },
+        { "text": "This is ___ to a technical fault.", "answers": ["due"], "explain": "due to = because of" },
+        { "text": "Passengers are kindly ___ to wait at platform 3.", "answers": ["requested", "asked"], "explain": "are kindly requested to" },
+        { "text": "We apologise for the ___ caused.", "answers": ["inconvenience"], "explain": "the inconvenience caused" }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "announcement",
+    "task": "You are the station master at the Colombo Fort railway station. Write an announcement about the delay of the morning train to Badulla. Include: the train and its usual time, the reason for the delay, the new time and platform, an apology. Use about 40 to 50 words. (2023 Paper I Test 6 pattern)",
+    "fields": [
+      { "id": "opening", "label": "Get attention", "example": "Attention please! This is an announcement for passengers travelling to Badulla.", "starters": ["Attention please!", "Ladies and gentlemen, may I have your attention, please."] },
+      { "id": "body", "label": "Main message and reason", "multiline": true, "example": "The Udarata Menike train to Badulla, which was to leave at 9.45 a.m., is delayed by one hour due to a technical fault.", "starters": ["We regret to inform you that ", "due to a technical fault."] },
+      { "id": "details", "label": "New time, place, request", "multiline": true, "example": "It will now leave at 10.45 a.m. from platform 3. Passengers are kindly requested to wait at platform 3.", "starters": ["It will now leave at ", "Passengers are kindly requested to "] },
+      { "id": "closing", "label": "Apology, repeat and thanks", "multiline": true, "example": "We apologise for the inconvenience caused. I repeat, the train to Badulla will leave at 10.45 a.m. from platform 3. Thank you.", "starters": ["We apologise for the inconvenience caused.", "I repeat, ", "Thank you."] }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: a sports meet announcement",
+      "question": "Write an announcement to be made at your school sports meet asking the owner of a lost wallet to collect it.",
+      "answer": "Attention please! A brown leather wallet was found near the main pavilion a few minutes ago. It has some money and a student identity card in it. The owner is kindly requested to come to the announcement desk near the pavilion to collect it. I repeat, a brown wallet has been found and can be collected at the announcement desk. Thank you."
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write an announcement to be read at the morning assembly about the cancellation of tomorrow's school trip. Include: the trip, the reason, what students should do, an apology. Use about 40 to 50 words.", "words": 45 },
+    { "id": "p2", "question": "You are announcing at a bus station. The bus to Jaffna will leave from a different place. Write the announcement. Use about 40 to 50 words.", "words": 45 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 2, "look": "2: all the points in the question. 1: only one point. 0: question copied or irrelevant." },
+    { "name": "Language", "marks": 3, "look": "3: almost no errors, well connected sentences. 2: some errors. 1: one or two correct sentences. 0: all incorrect." }
+  ],
+  "mistakes": [
+    { "wrong": "Starting with \"Dear passengers,\" like a letter.", "right": "Attention please!", "why": "An announcement is spoken, not a letter." },
+    { "wrong": "The train is delay.", "right": "The train is delayed.", "why": "is + delayed (past participle)." },
+    { "wrong": "Sorry for the trouble.", "right": "We apologise for the inconvenience caused.", "why": "Use formal words in a public announcement." }
+  ],
+  "checklist": [
+    "I started with Attention please!",
+    "The main message is clear and exact (times, places).",
+    "I gave the reason (due to ...).",
+    "I said what people should do and apologised if needed.",
+    "I repeated the key fact and said thank you.",
+    "About 40 to 50 words."
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "number": 13,
+  "id": "table",
+  "title": "Tables",
+  "where": "Paper II · Test 14 (b)",
+  "formats": [
+    "Table"
+  ],
+  "intro": "A **table** gives information in rows and columns. To describe it, you don't read every number: you pick out the **most important facts** (the biggest, the smallest, the differences) and write them in sentences.\n\nIn 2017, Test 14 (b) was a table of the places students preferred to study after their A/Ls.",
+  "exam": {
+    "where": "Paper II · Test 14 (b) (one of two)",
+    "words": "About 100 words",
+    "marks": "10 marks: Content 3, Language 3, Organisation 2, Mechanics 2",
+    "pattern": "Set in 2017 (preferred study destinations after the A/Ls). The Grade 11 Workbook uses a table of weather data for a report. Read the title and the column headings before you read the numbers."
+  },
+  "structure": [
+    {
+      "part": "Introduction",
+      "what": "What the table shows: the title, who and when.",
+      "example": "The table shows how 200 students of our school travel to school."
+    },
+    {
+      "part": "The biggest",
+      "what": "The largest number in the table.",
+      "example": "The largest group, 80 students, come by school bus."
+    },
+    {
+      "part": "Comparisons",
+      "what": "Compare rows that are close or very different.",
+      "example": "Twice as many students come by bus as on foot."
+    },
+    {
+      "part": "The smallest",
+      "what": "The smallest number.",
+      "example": "Only 10 students come by bicycle."
+    },
+    {
+      "part": "Conclusion",
+      "what": "The overall picture.",
+      "example": "Overall, most students depend on public or school transport."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "row",
+      "meaning": "a line of information going across",
+      "example": "Read the first row."
+    },
+    {
+      "word": "column",
+      "meaning": "a line of information going down",
+      "example": "The second column shows the numbers."
+    },
+    {
+      "word": "destination",
+      "meaning": "the place where someone is going",
+      "example": "the most popular study destination"
+    },
+    {
+      "word": "whereas",
+      "meaning": "used to compare two different facts",
+      "example": "40 walk, whereas only 10 cycle."
+    },
+    {
+      "word": "compared to",
+      "meaning": "when you look at the difference with",
+      "example": "Compared to cars, buses carry more students."
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "The table shows ___.",
+      "use": "The introduction",
+      "example": "The table shows the favourite subjects of Grade 11 students."
+    },
+    {
+      "pattern": "According to the table, ___.",
+      "use": "Starting a fact",
+      "example": "According to the table, most students travel by bus."
+    },
+    {
+      "pattern": "The largest number of ___ is / are ___.",
+      "use": "The biggest",
+      "example": "The largest number of students choose state universities."
+    },
+    {
+      "pattern": "___, whereas ___.",
+      "use": "Comparing two facts",
+      "example": "Forty students walk, whereas only ten cycle."
+    },
+    {
+      "pattern": "Twice as many ___ as ___.",
+      "use": "Comparing double amounts",
+      "example": "Twice as many students come by bus as on foot."
+    },
+    {
+      "pattern": "Overall, ___.",
+      "use": "The conclusion",
+      "example": "Overall, very few students travel by car."
+    }
+  ],
+  "guided": [
+    {
+      "id": "ws13-g1",
+      "type": "choose",
+      "title": "Read the table",
+      "instructions": "Use the table in the builder below (ways of travelling to school).",
+      "items": [
+        {
+          "q": "How many students come by school bus?",
+          "options": [
+            "40",
+            "80",
+            "50"
+          ],
+          "answer": 1,
+          "explain": "School bus: 80."
+        },
+        {
+          "q": "Which sentence is correct?",
+          "options": [
+            "Twice as many students come by bus as on foot.",
+            "More students walk than come by bus.",
+            "Cycling is the most popular."
+          ],
+          "answer": 0,
+          "explain": "Bus 80, walking 40: twice as many."
+        }
+      ]
+    },
+    {
+      "id": "ws13-g2",
+      "type": "rewrite",
+      "title": "Turn a row into a sentence",
+      "instructions": "Write each row of the table as a full sentence.",
+      "items": [
+        {
+          "prompt": "Walking: 40 students",
+          "answers": [
+            "40 students walk to school",
+            "Forty students walk to school",
+            "{40|Forty} students come to school on foot"
+          ],
+          "explain": "Number + students + verb + to school."
+        },
+        {
+          "prompt": "Bicycle: 10 students",
+          "answers": [
+            "{10|Ten} students {come|go} to school by bicycle",
+            "{10|Ten} students cycle to school",
+            "Only {10|ten} students {come|go} to school by bicycle",
+            "Only {10|ten} students cycle to school"
+          ],
+          "explain": "by bicycle / cycle"
+        }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "chart",
+    "chart": {
+      "kind": "table",
+      "title": "How 200 students travel to school (StudyBuddy practice data)",
+      "unit": "students",
+      "xLabel": "Way of travelling",
+      "categories": [
+        "School bus",
+        "Walking",
+        "Public bus",
+        "Three-wheeler",
+        "Bicycle"
+      ],
+      "series": [
+        {
+          "name": "Students",
+          "values": [
+            80,
+            40,
+            50,
+            20,
+            10
+          ]
+        }
+      ],
+      "about": "how 200 students travel to school",
+      "labels": [
+        "the school bus",
+        "walking",
+        "the public bus",
+        "the three-wheeler",
+        "the bicycle"
+      ]
+    },
+    "steps": [
+      "intro",
+      "highest",
+      "second",
+      "lowest",
+      "compare",
+      "conclusion"
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: preferred study destinations (2017 pattern)",
+      "question": "The table shows where 150 students hope to study after their A/Ls. Write a description. Use about 100 words. (StudyBuddy practice data)",
+      "chart": {
+        "kind": "table",
+        "title": "Where students hope to study after the A/Ls",
+        "unit": "students",
+        "xLabel": "Destination",
+        "categories": [
+          "State universities",
+          "Private universities",
+          "Technical colleges",
+          "Universities abroad",
+          "Not decided"
+        ],
+        "series": [
+          {
+            "name": "Students",
+            "values": [
+              70,
+              25,
+              30,
+              15,
+              10
+            ]
+          }
+        ]
+      },
+      "answer": "The table shows where 150 students hope to continue their studies after the A/Level examination.\n\nAccording to the table, the largest number of students, 70, hope to enter state universities. This is almost half of the students. Technical colleges come second, with 30 students, followed by private universities with 25. Only 15 students want to study abroad, whereas 10 students have not decided yet.\n\nOverall, most students prefer to study in Sri Lanka, and state universities are clearly their first choice."
+    }
+  ],
+  "practice": [
+    {
+      "id": "p1",
+      "question": "The table shows the number of books borrowed from the school library by each grade last month. Write a description. Use about 100 words.",
+      "words": 100,
+      "chart": {
+        "kind": "table",
+        "title": "Library books borrowed last month (StudyBuddy practice data)",
+        "unit": "books",
+        "xLabel": "Grade",
+        "categories": [
+          "Grade 7",
+          "Grade 8",
+          "Grade 9",
+          "Grade 10",
+          "Grade 11"
+        ],
+        "series": [
+          {
+            "name": "Books",
+            "values": [
+              120,
+              95,
+              80,
+              60,
+              45
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "marking": [
+    {
+      "name": "Content",
+      "marks": 3,
+      "look": "Correct interpretation: the main facts and comparisons, not every number."
+    },
+    {
+      "name": "Language",
+      "marks": 3,
+      "look": "Correct, well connected sentences with comparing words."
+    },
+    {
+      "name": "Organisation",
+      "marks": 2,
+      "look": "Introduction, facts in order, conclusion."
+    },
+    {
+      "name": "Mechanics",
+      "marks": 2,
+      "look": "Spelling, punctuation, handwriting."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Copying the whole table into sentences, row by row.",
+      "right": "Pick out the biggest, the smallest and the differences.",
+      "why": "Interpretation, not copying, gets Content marks."
+    },
+    {
+      "wrong": "80 students comes by bus.",
+      "right": "80 students come by bus.",
+      "why": "students is plural: come."
+    },
+    {
+      "wrong": "Starting with \"Table shows ...\"",
+      "right": "The table shows ...",
+      "why": "Use the before table."
+    }
+  ],
+  "checklist": [
+    "I read the title and the headings first.",
+    "Introduction: what the table shows.",
+    "The biggest and smallest numbers.",
+    "Two or more comparisons (whereas, twice as many, more than).",
+    "A conclusion.",
+    "About 100 words."
+  ]
+}

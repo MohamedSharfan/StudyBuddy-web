@@ -1,0 +1,120 @@
+{
+  "number": 4,
+  "id": "notice",
+  "title": "Notices",
+  "where": "Paper I · Test 6",
+  "formats": ["Notice"],
+  "intro": "A **notice** is a short piece of writing put up on a notice board to tell many people about an event, a change or something lost or found. It must be clear and quick to read.\n\nIn Paper I Test 6 you get a situation and **four points to include**. Each point gives you Content marks, so cover all four.",
+  "exam": {
+    "where": "Paper I · Test 6 (required, no choice)",
+    "words": "About 40 to 50 words",
+    "marks": "5 marks: Content 2, Language 3",
+    "pattern": "A notice was set in 2016, 2017, 2019, 2020, 2021, 2022, 2024 and 2025 (a note in 2018 and an announcement in 2023). Topics are school events (a photography exhibition, an English workshop, a singing competition, plant distribution), community action (mosquito breeding sites), lost property and requests (donations, returning library books). In 2024 only 10% scored full marks: Language was the weak part."
+  },
+  "structure": [
+    { "part": "Name of the school or society", "what": "Who is giving the notice.", "example": "Environmental Society, Royal College, Colombo" },
+    { "part": "NOTICE", "what": "The word NOTICE in capitals, in the middle.", "example": "NOTICE" },
+    { "part": "Title", "what": "A short heading that says what it is about.", "example": "Plant Distribution on Environment Day" },
+    { "part": "Body", "what": "The four points: what, when (date and time), where, who can come, and any details.", "example": "The Environmental Society will distribute plants to all students on 5th June from 10 a.m. to 12 noon at the school pavilion." },
+    { "part": "Contact or request", "what": "What readers should do, or whom to contact.", "example": "For more details, contact the secretary." },
+    { "part": "Name, post and date", "what": "Who wrote it (name and post) and the date.", "example": "K. Perera, Secretary · 2nd June 2025" }
+  ],
+  "vocabulary": [
+    { "word": "notice board", "meaning": "a board where notices are put up", "example": "Read the notice on the school notice board." },
+    { "word": "organize", "meaning": "to plan and arrange an event", "example": "The English Club has organized a workshop." },
+    { "word": "venue", "meaning": "the place where an event happens", "example": "Venue: the main hall" },
+    { "word": "participants", "meaning": "people who take part", "example": "All participants will receive certificates." },
+    { "word": "register", "meaning": "to put your name on a list to take part", "example": "Register before 10th May." },
+    { "word": "donate", "meaning": "to give money or things to help others", "example": "Please donate books and clothes." }
+  ],
+  "patterns": [
+    { "pattern": "The ___ Club / Society has organized ___.", "use": "Starting the body: who and what", "example": "The English Literary Association has organized a singing competition." },
+    { "pattern": "It will be held on ___ at ___ in / at ___.", "use": "Giving the date, time and place", "example": "It will be held on 15th March at 9 a.m. in the school hall." },
+    { "pattern": "All students of Grades ___ are invited to ___.", "use": "Saying who can come", "example": "All students of Grades 6 to 11 are invited to take part." },
+    { "pattern": "Those who wish to participate should ___ before ___.", "use": "Giving an instruction and a deadline", "example": "Those who wish to participate should register with the class teacher before 10th March." },
+    { "pattern": "For further details, please contact ___.", "use": "Giving a contact", "example": "For further details, please contact the secretary." },
+    { "pattern": "Anyone who finds it is kindly requested to ___.", "use": "A lost-property notice", "example": "Anyone who finds it is kindly requested to hand it over to the school office." }
+  ],
+  "guided": [
+    {
+      "id": "ws04-g1",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Put the notice in order",
+      "instructions": "Tap the parts of the notice in the right order.",
+      "items": [
+        { "parts": ["English Literary Association, Hindu College, Jaffna", "NOTICE", "English Singing Competition", "The English Literary Association has organized an English singing competition for all students.", "It will be held on 20th March at 1.30 p.m. in the school hall.", "Those who wish to take part should give their names to the class teacher before 10th March.", "S. Raj, Secretary · 1st March 2025"], "explain": "Organization, NOTICE, title, what, when and where, instruction, name and date." }
+      ]
+    },
+    {
+      "id": "ws04-g2",
+      "type": "choose",
+      "title": "Which sentence fits a notice?",
+      "instructions": "A notice is clear and formal. Choose the better sentence.",
+      "items": [
+        { "q": "Giving the date and place", "options": ["It will be held on 5th June at 10 a.m. in the school pavilion.", "We are doing it some day in June, I think in the pavilion."], "answer": 0, "why": [null, "A notice must give the exact date and time, not \"some day\"."], "explain": "Exact date, time and place." },
+        { "q": "Asking people to come", "options": ["Come or else!", "All students are cordially invited."], "answer": 1, "explain": "Polite and formal: cordially invited." },
+        { "q": "Lost property", "options": ["Anyone who finds it is kindly requested to hand it over to the office.", "Give it back if you have it."], "answer": 0, "explain": "Polite and clear about what to do." }
+      ]
+    },
+    {
+      "id": "ws04-g3",
+      "type": "fill",
+      "title": "Complete the notice",
+      "instructions": "Fill in the notice about a lost pencil case (2021 topic). Type one word in each gap.",
+      "items": [
+        { "text": "A blue pencil case was ___ in the school library on Monday, 12th July.", "answers": ["lost"], "explain": "A lost-property notice: was lost." },
+        { "text": "It has a calculator and two pens ___ it.", "answers": ["in", "inside"], "explain": "in it / inside it" },
+        { "text": "Anyone who finds it is kindly ___ to hand it over to the school office.", "answers": ["requested", "asked"], "explain": "is kindly requested to ..." },
+        { "text": "A small reward will be ___.", "answers": ["given"], "explain": "will be given (passive)" }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "notice",
+    "task": "The Environmental Society of your school has organized a programme for distributing plants among the students to mark the Environment Day. Write a notice (40 to 50 words). Include: date and time, place of distribution, invitees, types of plants. (2024 Paper I Test 6)",
+    "fields": [
+      { "id": "org", "label": "Society and school", "example": "Environmental Society, Ananda Vidyalaya", "hint": "Who is giving the notice?" },
+      { "id": "heading", "label": "NOTICE", "example": "NOTICE" },
+      { "id": "title", "label": "Title", "example": "Plant Distribution on Environment Day", "hint": "A short heading, like a newspaper headline." },
+      { "id": "body", "label": "What, when, where, who", "multiline": true, "example": "The Environmental Society will distribute plants to mark the Environment Day on 5th June 2025 from 10 a.m. to 12 noon at the school pavilion. All students of Grades 6 to 11 are invited.", "starters": ["The Environmental Society will distribute plants", "on 5th June 2025 from 10 a.m.", "at the school pavilion.", "All students are invited."] },
+      { "id": "details", "label": "Details (types of plants)", "multiline": true, "example": "Fruit plants, medicinal plants and flowering plants will be given free.", "starters": ["Fruit plants, ", "medicinal plants and ", "flowering plants will be given free."] },
+      { "id": "name", "label": "Name and post", "example": "Secretary, Environmental Society" },
+      { "id": "date", "label": "Date", "example": "2nd June 2025" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: Remove mosquito breeding sites (2020 topic)",
+      "question": "Write a notice asking the people of your village to clean their surroundings to prevent dengue.",
+      "answer": "Youth Society, Kinniya\n\nNOTICE\n\nShramadana to Prevent Dengue\n\nThe Youth Society has organized a shramadana campaign to remove mosquito breeding places in our village on Sunday, 15th August from 7 a.m. to 11 a.m. All villagers are kindly requested to clean their gardens and join us at the community hall. Please bring a mammoty or a basket.\n\nM. Rizwan, Secretary\n10th August 2021",
+      "notes": ["About 50 words in the body.", "What, when, where, who and a request: all the points.", "Name, post and date at the end."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "The English Club of your school has organized an English workshop for Grade 10 and 11 students. Write a notice. Include: date and time, venue, resource person, how to register. Use about 40 to 50 words.", "words": 45 },
+    { "id": "p2", "question": "You have lost your school bag in the school bus. Write a notice for the school notice board. Include: when and where you lost it, what it looks like, what was in it, whom to contact. Use about 40 to 50 words.", "words": 45, "model": "NOTICE\n\nLost School Bag\n\nA black school bag with a red zip was lost in the school bus on Monday, 10th March. It has two Mathematics books and a blue lunch box inside. Anyone who finds it is kindly requested to hand it over to the school office or contact Nimal of Grade 10 B.\n\nN. Fernando\n11th March 2025" },
+    { "id": "p3", "question": "Your school's Social Service Society is collecting books and clothes for a children's home. Write a notice. Include: what to bring, when and where to hand them over, the date of the visit. Use about 40 to 50 words.", "words": 45 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 2, "look": "2: all the points in the question are given. 1: only one point. 0: question copied, or points copied without anything added." },
+    { "name": "Language", "marks": 3, "look": "3: almost no errors, well connected sentences, correct spelling and punctuation. 2: some errors. 1: only one or two correct sentences. 0: all sentences incorrect." },
+    { "name": "Length rule", "marks": 0, "look": "If the answer has fewer than 20 words, it cannot get more than 2 marks." }
+  ],
+  "mistakes": [
+    { "wrong": "Writing it as a letter: \"Dear students, ...\"", "right": "NOTICE, then a title and the body.", "why": "A notice has no greeting or Yours faithfully." },
+    { "wrong": "Leaving out one of the four points.", "right": "Tick each point in the question as you write it.", "why": "Every missing point loses Content marks." },
+    { "wrong": "It will held on Friday.", "right": "It will be held on Friday.", "why": "will be + past participle (held)." },
+    { "wrong": "Writing only notes: \"Date: 5th June. Place: hall.\"", "right": "It will be held on 5th June in the school hall.", "why": "Language marks are for full, correct sentences." },
+    { "wrong": "No date or name at the end.", "right": "Name, post and date at the bottom.", "why": "Part of the notice format." }
+  ],
+  "checklist": [
+    "Name of the society or school at the top.",
+    "NOTICE and a clear title.",
+    "All four points from the question.",
+    "Full sentences, mostly with will be / will.",
+    "Name, post and date at the end.",
+    "About 40 to 50 words."
+  ]
+}

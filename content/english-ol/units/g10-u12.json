@@ -1,0 +1,395 @@
+{
+  "grade": 10,
+  "unit": 12,
+  "title": "Success",
+  "book": {
+    "pupil": "Grade 10 Pupil's Book, Unit 12 (pages 121–127)",
+    "workbook": "Grade 10 Workbook, Unit 12 (pages 66–68)"
+  },
+  "skills": [
+    "reported-speech",
+    "essay",
+    "word-forms",
+    "reading-comprehension",
+    "vocab-gap"
+  ],
+  "intro": "This unit is about success and the people who inspire us. You will think about famous **sayings on success**, learn **reported (indirect) speech**, read about people who overcame challenges, read part of an essay on **Charlie Chaplin** and finish it from notes, write a short **biography** of Dr. C. W. W. Kannangara, and learn idioms and word families about success.",
+  "objectives": [
+    "Explain the meaning of sayings about success",
+    "Change direct speech into reported speech",
+    "Read a dialogue and an essay about an inspiring person",
+    "Complete an essay from notes in time order",
+    "Write a short biography from notes",
+    "Use word families: succeed, success, successful, successfully"
+  ],
+  "sections": [
+    {
+      "id": "sayings",
+      "kind": "intro",
+      "title": "Start here: sayings about success",
+      "summary": "The road to success is not made by someone else; you build it yourself.",
+      "blocks": [
+        {
+          "type": "dialogue",
+          "title": "A class discussion",
+          "lines": [
+            { "who": "Teacher", "text": "What do you think of this statement?" },
+            { "who": "Rasuni", "text": "Well, teacher, does this mean that we have to work hard?" },
+            { "who": "Teacher", "text": "Exactly. Anything else?" },
+            { "who": "Ganeshan", "text": "Teacher, it can also mean that no one will be there to create the road of success for us." },
+            { "who": "Sazi", "text": "Teacher, I think it also means that people who became successful had to work on their own and not rely on anybody else." },
+            { "who": "Teacher", "text": "Good, all valid points. Can you find some more sayings related to success?" }
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a01",
+            "type": "match",
+            "title": "What does each saying mean? (Pupil's Book Activity 02)",
+            "instructions": "Match each saying with its general meaning.",
+            "leftLabel": "Saying",
+            "rightLabel": "Meaning",
+            "pairs": [
+              { "left": "\"There are no secrets to success. It is the result of preparation, hard work, and learning from failure.\" (Colin Powell)", "right": "You have to work hard to be successful." },
+              { "left": "\"There is nothing impossible to him who will try.\" (Alexander the Great)", "right": "Anything can be done if you try your best." },
+              { "left": "\"Success is not final, failure is not fatal: it is the courage to continue that counts.\" (Winston Churchill)", "right": "You will be successful if you learn from your mistakes and keep going." },
+              { "left": "\"Our greatest weakness lies in giving up.\" (Thomas A. Edison)", "right": "You must never give up on your goal until you reach it." },
+              { "left": "\"Live as if you were to die tomorrow. Learn as if you were to live forever.\" (Mahatma Gandhi)", "right": "Never stop learning." }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sri Lankan athlete **R. Karunananda** finished the 10,000 metres at the 1964 Olympics long after the others, because \"the Olympic spirit is not to win, but to take part\". Success is not always winning: it is finishing what you started."
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "kind": "grammar",
+      "title": "Reported (indirect) speech",
+      "summary": "Telling someone what another person said.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Direct and reported speech",
+          "head": ["Direct speech", "Reported speech"],
+          "rows": [
+            ["Rasuni said, \"I **like** to work hard. I **will** become a successful scientist.\"", "Rasuni said that she **liked** to work hard and **would** become a successful scientist."],
+            ["He said, \"I **want** to become a teacher.\"", "He said that he **wanted** to become a teacher."],
+            ["They said, \"We **saw** the beauty of the area.\"", "They said that they **had seen** the beauty of the area."],
+            ["\"You **must** work hard,\" my mother said.", "My mother said that I **had to** work hard."]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "What changes",
+          "head": ["Change", "Example"],
+          "rows": [
+            ["Tense moves back", "like ➜ liked; will ➜ would; can ➜ could; saw ➜ had seen; am going ➜ was going"],
+            ["must ➜ had to", "You must work hard ➜ I had to work hard"],
+            ["Pronouns change to fit the speaker", "I ➜ he / she; we ➜ they; you ➜ I / me"],
+            ["Time and place words", "today ➜ that day; tomorrow ➜ the next day; here ➜ there; this ➜ that"],
+            ["said to me ➜ told me", "He said to me, \"You came late.\" ➜ He told me that I had come late."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Remove the quotation marks, add **that**, change the **pronoun** and move the **tense** back. Use **told** + a person (told me), but **said** without a person (said that ...)."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Ganesh said that he **wanted** to be a professor and **would** never give up his idea.", "ok": true },
+            { "text": "Sazi said that she **hoped** to become the owner of a large company and **knew** she **could** make it.", "ok": true },
+            { "text": "He said me that I was late.", "ok": false, "note": "said + me is wrong: He told me that I was late." },
+            { "text": "Ranidu said that I will look after my parents.", "ok": false, "note": "Change I ➜ he and will ➜ would: Ranidu said that he would look after his parents." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u12-a02",
+          "type": "rewrite",
+          "title": "Report it (Pupil's Book Activity 03 and Workbook Activity 04)",
+          "instructions": "Write each sentence in reported speech.",
+          "items": [
+            { "prompt": "Ganesh said, \"I want to be a professor and I will never give up my idea.\"", "answers": ["Ganesh said that he wanted to be a professor and {that he|he|} would never give up his idea", "Ganesh said he wanted to be a professor and {that he|he|} would never give up his idea"], "hint": "want ➜ wanted; will ➜ would; I ➜ he; my ➜ his", "explain": "Ganesh said that he wanted to be a professor and would never give up his idea." },
+            { "prompt": "He said, \"I will become a very useful person one day.\"", "answers": ["He said that he would become a very useful person one day", "He said he would become a very useful person one day"], "explain": "will ➜ would" },
+            { "prompt": "\"I will look after my parents well,\" Ranidu said.", "answers": ["Ranidu said that he would look after his parents well", "Ranidu said he would look after his parents well"], "explain": "I ➜ he, my ➜ his, will ➜ would" },
+            { "prompt": "They said, \"We saw the beauty of the area.\"", "answers": ["They said that they had seen the beauty of the area", "They said they had seen the beauty of the area", "They said that they saw the beauty of the area"], "explain": "saw ➜ had seen" },
+            { "prompt": "He said to me, \"You came late.\"", "answers": ["He told me that I had come late", "He told me I had come late", "He told me that I came late"], "wrong": { "He said me that I had come late": "Use told + a person: He told me ..." }, "explain": "said to me ➜ told me; you ➜ I; came ➜ had come" },
+            { "prompt": "\"You must work hard,\" my mother said.", "answers": ["My mother said that I had to work hard", "My mother said I had to work hard", "My mother told me that I had to work hard"], "explain": "must ➜ had to; you ➜ I" }
+          ]
+        }
+      ],
+      "remember": [
+        "Reported speech: said that + pronoun change + tense back.",
+        "will ➜ would, can ➜ could, must ➜ had to, past ➜ had + past participle.",
+        "said that ... / told me that ... (never said me)."
+      ]
+    },
+    {
+      "id": "inspiring",
+      "kind": "reading",
+      "title": "People who inspire us",
+      "summary": "Rasuni and Yoga choose a person for their essay.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Nick Vujicic** was born without arms and legs and became a famous motivational speaker. **Jessica Cox** was born without arms and became the first licensed pilot to fly with her feet. Both show that a physical challenge need not stop success (Pupil's Book Activities 04 and 05)."
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a03",
+            "type": "reading",
+            "title": "The person who inspired me most",
+            "instructions": "Read part of Yoga's essay (Pupil's Book Activity 07) and answer the questions.",
+            "text": [
+              "There are many famous people in this world. People can be famous for many reasons. First, a person can excel in one area and become famous. Also he or she can invent something and become famous. However, there are some practical people around us who show us that we can do many things. Moreover, they prove to us that one can become successful not only in one area but also in many different fields. Sir Charles Spencer Chaplin, commonly known as \"Charlie\", was an English actor, comedian and filmmaker who became world famous, and he has proved this very fact.",
+              "Sir Charles Spencer Chaplin was born on 16th April 1889 in Walworth, London, in the United Kingdom. His parents were singers and actors. After his father's death, his family had to face many challenges. As a result his mother struggled financially. Hence Charlie's childhood can be described as one of poverty and hardships. However, his mother earned a living by performing on stage. The situation became worse after the illness of Charlie's mother, Hannah Chaplin. He had to start work at the age of nine. Small Charlie's will power and talent made him a stage actor and comedian. At the age of 19 he moved to the United States and joined the Fred Karno Company. Charlie could win the hearts of the audience very soon. In 1913, he entered the cinema world."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 12",
+            "questions": [
+              { "kind": "choose", "q": "According to the essay, Chaplin proves that ...", "options": ["one can be successful in many different fields", "only rich people become famous", "you must invent something to be famous"], "answer": 0, "evidence": "one can become successful not only in one area but also in many different fields" },
+              { "kind": "short", "q": "Why was Chaplin's childhood difficult?", "model": "His father died, his mother struggled financially and later became ill, so the family was poor.", "keywords": [["poverty", "poor", "father", "financially", "illness", "ill"]], "evidence": "After his father's death, his family had to face many challenges." },
+              { "kind": "choose", "q": "At what age did he start work?", "options": ["nine", "nineteen", "thirteen"], "answer": 0, "evidence": "He had to start work at the age of nine." },
+              { "kind": "choose", "q": "What helped small Charlie to become a stage actor?", "options": ["his will power and talent", "his father's money", "a famous teacher"], "answer": 0, "evidence": "Small Charlie's will power and talent made him a stage actor and comedian." },
+              { "kind": "choose", "q": "Which linking word in the essay shows a result?", "options": ["As a result", "However", "Moreover"], "answer": 0, "evidence": "As a result his mother struggled financially." },
+              { "kind": "choose", "q": "\"A person can excel in one area.\" Excel means ...", "options": ["be extremely good", "fail", "work slowly"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "tip",
+          "text": "The essay uses linking words to join ideas: **First, Also, However, Moreover, As a result, Hence**. Use them in your own essays to show how ideas are connected."
+        }
+      ]
+    },
+    {
+      "id": "biography",
+      "kind": "writing",
+      "title": "Writing about a person's life",
+      "summary": "A short biography follows the order of time.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a04",
+            "type": "order",
+            "mode": "sentences",
+            "title": "Chaplin's life in order (Pupil's Book Activity 08)",
+            "instructions": "Put the events of Chaplin's life in time order.",
+            "items": [
+              {
+                "parts": [
+                  "He was born in London on 16th April 1889.",
+                  "He started work at the age of nine.",
+                  "He became a stage actor and comedian.",
+                  "At 19 he went to the United States and joined the Fred Karno Company.",
+                  "He entered the cinema world in 1913.",
+                  "In 1917 he became an independent film producer.",
+                  "He made The Kid (1921), The Gold Rush (1925) and The Circus (1928).",
+                  "He passed away on 25th December 1977 at the age of 88."
+                ],
+                "hint": "Follow the years.",
+                "explain": "A biography goes from birth to death in time order."
+              }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a05",
+            "type": "write",
+            "title": "Dr. C. W. W. Kannangara (Pupil's Book Activity 09)",
+            "instructions": "Write a short essay on Dr. C. W. W. Kannangara using the notes.",
+            "prompt": "Notes: born 13th October 1884 at Randombe, Ambalangoda / first worked as a teacher / became a lawyer in 1910 / founder member of the Ceylon National Congress, formed to win independence / Minister of Education 1931–1947 / known as the father of Free Education in Sri Lanka.",
+            "words": [120, 160],
+            "model": "Dr. C. W. W. Kannangara: The Father of Free Education\n\nDr. C. W. W. Kannangara was born on 13th October 1884 at Randombe in Ambalangoda. He was a bright student, and after his studies he first worked as a teacher.\n\nLater he studied law and became a lawyer in 1910. He was also deeply interested in the freedom of his country. He was a founder member of the Ceylon National Congress, which was formed with the aim of obtaining independence for Sri Lanka.\n\nFrom 1931 to 1947 he served as the Minister of Education. During this time he introduced free education, so that every child, rich or poor, could go to school and university without paying fees. He also helped to start central schools in rural areas.\n\nToday millions of Sri Lankans have received an education because of his vision. That is why he is known as the father of Free Education in Sri Lanka.",
+            "checklist": ["A title.", "Birth date and place.", "His career in time order.", "His greatest achievement.", "Why we remember him.", "Past tense and linking words."]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a06",
+            "type": "write",
+            "title": "How to become a successful person (Workbook Activity 02)",
+            "instructions": "Write an essay on \"How to become a successful person\".",
+            "prompt": "Introduction, three or four ways to succeed with examples, and a conclusion.",
+            "words": [150, 200],
+            "model": "How to Become a Successful Person\n\nEveryone wants to be successful, but success does not come by chance. It is the result of the choices we make every day.\n\nFirst, a successful person has a clear goal. If you know what you want to achieve, you can plan your time and work towards it step by step. Secondly, hard work and preparation are essential. As Colin Powell said, there are no secrets to success; it comes from preparation and hard work.\n\nMoreover, we must learn from our failures. Charlie Chaplin faced poverty as a child, but his will power made him one of the greatest actors in the world. Nick Vujicic was born without arms and legs, yet he became a famous speaker. They did not give up.\n\nFinally, good qualities such as honesty, patience and kindness help us to earn the trust of others.\n\nIn conclusion, anyone can become successful with a clear goal, hard work, determination and good values.",
+            "checklist": ["An introduction.", "At least three ways to succeed.", "Examples of real people.", "Linking words: First, Secondly, Moreover, Finally.", "A conclusion."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "kind": "vocabulary",
+      "title": "Idioms and word families",
+      "summary": "Workbook Activities 01 and 05.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a07",
+            "type": "match",
+            "title": "Idioms about people (Workbook Activity 01)",
+            "instructions": "Match each idiom with its meaning.",
+            "pairs": [
+              { "left": "has a heart of gold", "right": "is very kind" },
+              { "left": "stabs someone in the back", "right": "betrays someone's trust" },
+              { "left": "is as hard as a nail", "right": "has no sympathy for others" },
+              { "left": "gets on everyone's nerves", "right": "annoys everyone" },
+              { "left": "is a pain in the neck", "right": "is a nuisance" }
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "caption": "Word families (Workbook Activity 05)",
+          "head": ["Verb", "Noun", "Adjective", "Adverb"],
+          "rows": [
+            ["succeed", "success", "successful", "successfully"],
+            ["achieve", "achievement", "achievable", "-"],
+            ["fulfil", "fulfilment", "fulfilling / fulfilled", "-"],
+            ["dedicate", "dedication", "dedicated", "-"],
+            ["accomplish", "accomplishment", "accomplished", "-"],
+            ["aspire", "ambition", "ambitious", "ambitiously"],
+            ["work hard", "hard work", "hard-working", "hard"]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u12-a08",
+            "type": "fill",
+            "title": "Use the right form",
+            "instructions": "Fill in the blank with the right form of the word in brackets.",
+            "items": [
+              { "text": "Hard work is the key to ___. (succeed)", "answers": ["success"], "explain": "after the key to: a noun" },
+              { "text": "She completed the project ___. (succeed)", "answers": ["successfully"], "explain": "describes completed: an adverb" },
+              { "text": "Winning the scholarship was a great ___. (achieve)", "answers": ["achievement"], "explain": "a + adjective + noun" },
+              { "text": "He is an ___ young man who wants to become a doctor. (ambition)", "answers": ["ambitious"], "explain": "an + adjective + noun" },
+              { "text": "Our teachers are very ___ to their work. (dedicate)", "answers": ["dedicated"], "explain": "are + adjective" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "He said me that I was late.", "right": "He told me that I was late.", "why": "told + person; said without a person." },
+            { "wrong": "She said that she will come.", "right": "She said that she would come.", "why": "Move the tense back: will ➜ would." },
+            { "wrong": "My mother said that I must to work hard.", "right": "My mother said that I had to work hard.", "why": "must ➜ had to." },
+            { "wrong": "Hard work is the key to successful.", "right": "Hard work is the key to success.", "why": "A noun after the key to." },
+            { "wrong": "Chaplin entered the cinema world, then he was born in London.", "right": "Chaplin was born in London ... later he entered the cinema world.", "why": "A biography follows time order." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Success comes from preparation, hard work, learning from failure and never giving up.",
+            "Reported speech: said that / told me that; pronoun change; tense back (will ➜ would, must ➜ had to).",
+            "A biography: birth, early life, career in time order, achievements, why we remember the person.",
+            "Linking words: First, Also, However, Moreover, As a result, Hence.",
+            "succeed ➜ success ➜ successful ➜ successfully."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper II grammar: reported speech", "Changing direct speech into reported speech"],
+            ["Paper II Test 16: an essay", "The person who inspired me most; how to become successful"],
+            ["Paper II Test 9: word forms", "succeed, success, successful, successfully"],
+            ["Paper II Test 15: reading comprehension", "Reading a biography and answering why questions"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "In a reported-speech question, check three things: the **pronoun** (I ➜ he), the **tense** (will ➜ would) and the reporting verb (**told** me / **said** that)."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "Reported speech: \"I will come,\" she said.", "back": "She said that she would come." },
+    { "front": "Reported speech: \"You must work hard,\" Mother said.", "back": "Mother said that I had to work hard." },
+    { "front": "Reported speech: He said to me, \"You came late.\"", "back": "He told me that I had come late." },
+    { "front": "will ➜ in reported speech", "back": "would" },
+    { "front": "must ➜ in reported speech", "back": "had to" },
+    { "front": "saw ➜ in reported speech", "back": "had seen" },
+    { "front": "told or said? He ___ me the news.", "back": "told (told + person)" },
+    { "front": "Colin Powell's secret of success", "back": "preparation, hard work and learning from failure" },
+    { "front": "Our greatest weakness lies in ...", "back": "giving up (Thomas Edison)" },
+    { "front": "Charlie Chaplin started work at the age of ...", "back": "nine" },
+    { "front": "Chaplin entered the cinema world in ...", "back": "1913" },
+    { "front": "The father of Free Education in Sri Lanka", "back": "Dr. C. W. W. Kannangara" },
+    { "front": "Kannangara was Minister of Education from ...", "back": "1931 to 1947" },
+    { "front": "excel", "back": "be extremely good at something" },
+    { "front": "has a heart of gold", "back": "is very kind" },
+    { "front": "stabs someone in the back", "back": "betrays their trust" },
+    { "front": "a pain in the neck", "back": "a nuisance" },
+    { "front": "succeed ➜ noun / adjective / adverb", "back": "success / successful / successfully" },
+    { "front": "achieve ➜ noun", "back": "achievement" },
+    { "front": "ambition ➜ adjective", "back": "ambitious" },
+    { "front": "dedicate ➜ noun", "back": "dedication" },
+    { "front": "A biography follows ...", "back": "time order: birth, career, achievements, death" },
+    { "front": "Linking word that shows a result", "back": "As a result / Hence / Therefore" },
+    { "front": "Nick Vujicic", "back": "born without arms and legs; became a famous motivational speaker" }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "He said, \"I will help you.\" ➜ He said that he ___ help me.", "options": ["would", "will", "wills"], "answer": 0, "explain": "will ➜ would" },
+    { "level": "easy", "type": "mcq", "q": "He ___ me that I was late.", "options": ["told", "said", "spoke"], "answer": 0, "explain": "told + person" },
+    { "level": "easy", "type": "mcq", "q": "Who is known as the father of Free Education in Sri Lanka?", "options": ["Dr. C. W. W. Kannangara", "Charlie Chaplin", "R. Karunananda"], "answer": 0, "explain": "Dr. C. W. W. Kannangara" },
+    { "level": "easy", "type": "fill", "q": "Type the noun: Hard work is the key to ___. (succeed)", "answers": ["success"], "explain": "success" },
+    { "level": "easy", "type": "tf", "q": "Charlie Chaplin started work at the age of nine.", "options": ["True", "False"], "answer": 0, "explain": "He had to start work at nine." },
+    { "level": "easy", "type": "match", "q": "Match the idioms.", "pairs": [{ "left": "a heart of gold", "right": "very kind" }, { "left": "a pain in the neck", "right": "a nuisance" }, { "left": "stab in the back", "right": "betray" }], "explain": "Idioms about people" },
+    { "level": "easy", "type": "mcq", "q": "\"Our greatest weakness lies in giving up.\" This means ...", "options": ["Never give up.", "Give up early.", "Weak people win."], "answer": 0, "explain": "Never give up on your goal." },
+    { "level": "easy", "type": "mcq", "q": "In reported speech, \"must\" becomes ...", "options": ["had to", "musted", "must to"], "answer": 0, "explain": "must ➜ had to" },
+    { "level": "intermediate", "type": "rewrite", "q": "Report it: Ranidu said, \"I will look after my parents well.\"", "answers": ["Ranidu said that he would look after his parents well", "Ranidu said he would look after his parents well"], "explain": "I ➜ he, my ➜ his, will ➜ would" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: She completed the project ___. (succeed)", "answers": ["successfully"], "explain": "an adverb" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["He", "said", "me", "that", "I", "had", "come", "late."], "answer": 1, "explain": "told me" },
+    { "level": "intermediate", "type": "reading", "q": "\"After his father's death, his family had to face many challenges. As a result his mother struggled financially.\" Why did his mother struggle?", "options": ["Because the father had died.", "Because she was lazy.", "Because Charlie was ill."], "answer": 0, "explain": "As a result shows the effect of the father's death." },
+    { "level": "intermediate", "type": "order", "q": "Put Chaplin's life in order.", "words": ["born in London", "started work at nine", "joined Fred Karno Company", "entered cinema in 1913", "passed away in 1977"], "explain": "time order" },
+    { "level": "intermediate", "type": "mcq", "q": "Which linking word adds another point?", "options": ["Moreover", "However", "As a result"], "answer": 0, "explain": "Moreover = also" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: He is an ___ young man. (ambition)", "answers": ["ambitious"], "explain": "an adjective" },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: What did the coach say? B: He said that we ___ to practise every day. (must)", "answers": ["had"], "explain": "must ➜ had to" },
+    { "level": "advanced", "type": "rewrite", "q": "Report it: They said, \"We saw the beauty of the area.\"", "answers": ["They said that they had seen the beauty of the area", "They said they had seen the beauty of the area"], "explain": "saw ➜ had seen" },
+    { "level": "advanced", "type": "rewrite", "q": "Report it: Sazi said, \"I know I can make it.\"", "answers": ["Sazi said that she knew she could make it", "Sazi said she knew she could make it", "Sazi said that she knew that she could make it"], "explain": "know ➜ knew, can ➜ could, I ➜ she" },
+    { "level": "advanced", "type": "mcq", "q": "\"Success is not final, failure is not fatal: it is the courage to continue that counts.\" The main idea is ...", "options": ["Keep going whatever happens.", "Success lasts forever.", "Failure is the end."], "answer": 0, "explain": "the courage to continue" },
+    { "level": "advanced", "type": "mcq", "q": "Why did R. Karunananda finish the 10,000 metres even though he was last?", "options": ["The Olympic spirit is to take part, not only to win.", "He wanted a medal.", "He did not know he was last."], "answer": 0, "explain": "to take part and complete what he started" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: Our teachers are very ___ to their work. (dedicate)", "answers": ["dedicated"], "explain": "are + adjective" },
+    { "level": "advanced", "type": "mcq", "q": "Which sentence is correct?", "options": ["She told me that she would come the next day.", "She told me that she will come tomorrow.", "She said me that she would come."], "answer": 0, "explain": "told me, would, the next day" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["Hard", "work", "is", "the", "key", "to", "successful."], "answer": 6, "explain": "a noun: success" },
+    { "level": "advanced", "type": "mcq", "q": "What did Dr. Kannangara do as Minister of Education?", "options": ["He introduced free education.", "He built the first university abroad.", "He became a film producer."], "answer": 0, "explain": "free education for every child" }
+  ]
+}

@@ -45,6 +45,8 @@ export type SubjectSummary = {
   relatedHeading: string;
   /** Tamil (language): a common subject for every medium's students, taught only in Tamil, so no medium switch. */
   oneMedium?: boolean;
+  /** What a chapter of a grade is called ("Unit" in English, like its textbooks); "Chapter" otherwise. */
+  unitName?: string;
   /** History: has map-marking practice. */
   maps?: boolean;
   /** History: picture study — past-paper picture questions (Part II Q1 (b)) and textbook pictures per grade. */
@@ -129,9 +131,10 @@ export function gradeName(s: Pick<SubjectSummary, "grades">, grade: number) {
 }
 
 /** "Grade 10 · Chapter 3", or "Grammar · Topic 3" in a section. */
-export function chapterLabel(s: Pick<SubjectSummary, "grades">, c: { grade: number; number: number }, short = false) {
+export function chapterLabel(s: Pick<SubjectSummary, "grades" | "unitName">, c: { grade: number; number: number }, short = false) {
   const section = s.grades.find((g) => g.grade === c.grade)?.section;
   if (section) return `${section.name} · ${section.unit} ${c.number}`;
+  if (s.unitName) return `Grade ${c.grade} · ${s.unitName} ${c.number}`;
   return `Grade ${c.grade} · ${short ? "Ch" : "Chapter"} ${c.number}`;
 }
 

@@ -1,0 +1,479 @@
+{
+  "grade": 10,
+  "unit": 13,
+  "title": "Future",
+  "book": {
+    "pupil": "Grade 10 Pupil's Book, Unit 13 (pages 128–138)",
+    "workbook": "Grade 10 Workbook, Unit 13 (pages 69–71)"
+  },
+  "skills": [
+    "reading-comprehension",
+    "info-transfer",
+    "conditionals",
+    "tenses",
+    "paragraph"
+  ],
+  "intro": "This unit is about our planet's future. You will read an article about **Earth Hour**, fill in a grid, and learn the three kinds of **conditional sentences**: possible (If you give me grains, I will give you apples), imaginary (If I had a chicken, I would give it to you) and impossible past (If I had checked the bag, I would have seen the saree). You will also predict the future with the **future perfect**.",
+  "objectives": [
+    "Read an article and fill in a When / Where / By whom / For what grid",
+    "Use conditional type 1 for real possibilities",
+    "Use conditional type 2 for imaginary situations",
+    "Use conditional type 3 for past situations that can't be changed",
+    "Predict changes with the future perfect: will have changed by 2099"
+  ],
+  "sections": [
+    {
+      "id": "earth-hour",
+      "kind": "reading",
+      "title": "Start here: Earth Hour",
+      "summary": "One hour in the dark to show we care about the planet.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u13-a01",
+            "type": "reading",
+            "title": "What is Earth Hour?",
+            "instructions": "Read the article from the Pupil's Book and answer the questions (Pupil's Book Activities 01 and 02).",
+            "text": [
+              "Earth Hour is held annually to encourage individuals, communities, households and businesses to turn off their lights for one hour, from 8:30 to 9:30 p.m. on the last Saturday in March. This is done as a symbol of our commitment to the planet we live in. Hundreds of millions of people from all over the world show their support by switching off the lights for one hour on this particular day.",
+              "They engage in this activity irrespective of all the barriers such as race, religion, culture, society, generation and geography. Therefore, it is a global celebration of the planet.",
+              "Earth Hour generally aims to show the actions people, businesses and governments world-wide are taking to reduce their environmental impact. This helps to encourage others to join an interconnected global community motivated to find solutions to environmental challenges.",
+              "However, Earth Hour is not merely for saving an hour's electricity; it is a broader concept that helps us to understand that most of our actions have an effect on the world. For example, the energy we use, the food we buy and the water we drink have an impact on our planet. We all have to care for the planet not just for an hour a year, but every day.",
+              "So, when we switch on the lights again, if we stop to think about the things we can change in our daily life, it will benefit the planet in many ways. Across the world, biodiversity and natural habitats are disappearing at a greater rate than ever before. If we are not careful, we will be depleting the earth of wild animals, water, wood and other natural resources faster than they can be replenished. Things will only worsen if we continue in the same direction."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 13",
+            "questions": [
+              { "kind": "short", "q": "When is Earth Hour held?", "model": "From 8:30 to 9:30 p.m. on the last Saturday in March, every year.", "keywords": [["march"], ["saturday", "8:30", "8.30"]], "evidence": "from 8:30 to 9:30 p.m. on the last Saturday in March" },
+              { "kind": "choose", "q": "Where is it held?", "options": ["all over the world", "only in Sri Lanka", "only in big cities"], "answer": 0, "evidence": "Hundreds of millions of people from all over the world" },
+              { "kind": "choose", "q": "By whom?", "options": ["individuals, communities, households and businesses", "only governments", "only scientists"], "answer": 0, "evidence": "to encourage individuals, communities, households and businesses" },
+              { "kind": "short", "q": "How do people celebrate Earth Hour?", "model": "They switch off their lights for one hour.", "keywords": [["lights", "switch", "turn off"]], "evidence": "turn off their lights for one hour" },
+              { "kind": "short", "q": "Why is it called a global celebration?", "model": "People everywhere take part, whatever their race, religion, culture, generation or country.", "keywords": [["race", "religion", "barriers", "world", "everyone"]], "evidence": "irrespective of all the barriers such as race, religion, culture, society, generation and geography" },
+              { "kind": "choose", "q": "Which sentence says Earth Hour cannot be limited to one hour?", "options": ["We all have to care for the planet not just for an hour a year, but every day.", "Earth Hour is held annually.", "Hundreds of millions of people show their support."], "answer": 0 },
+              { "kind": "short", "q": "What will happen if we are not careful?", "model": "We will use up the earth's wild animals, water, wood and other natural resources faster than they can be replaced.", "keywords": [["resources", "depleting", "wild animals", "water", "wood"]], "evidence": "If we are not careful, we will be depleting the earth of wild animals, water, wood and other natural resources faster than they can be replenished." },
+              { "kind": "choose", "q": "\"... faster than they can be replenished.\" Replenished means ...", "options": ["filled up again", "destroyed", "sold"], "answer": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "type1",
+      "kind": "grammar",
+      "title": "Conditional type 1: possible situations",
+      "summary": "If + present simple, will + verb.",
+      "learn": [
+        {
+          "type": "dialogue",
+          "title": "At a barter market",
+          "lines": [
+            { "who": "John", "text": "**If I give** you some grains, **will you give** me some apples?" },
+            { "who": "Tom", "text": "Sure! **If you give** me a handful of grains, **I will give** you four apples in return." },
+            { "who": "Grace", "text": "Hey, **if I give** you some flour, **will you give** me that bag of rice in exchange?" },
+            { "who": "Mary", "text": "Why not, Grace? I need flour. **If you give** it, **I will exchange** this bag of rice for it." }
+          ],
+          "note": "On this imaginary island people don't use money. They use the barter system: exchanging goods for goods."
+        },
+        {
+          "type": "structure",
+          "caption": "Type 1",
+          "rows": [
+            [
+              { "label": "If + present simple (condition)", "text": "If you give me some flour," },
+              { "label": "will + verb (result)", "text": "I will give you rice." }
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Type 1 is for **real, possible** conditions. Use the **present simple** after if, never will: If they **invite** me (not If they will invite me). The if-clause can come second, without a comma: I will attend **if** they invite me."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "If we waste water, we **will not have** enough to drink in fifty years' time.", "ok": true },
+            { "text": "If you apologize to the teacher, she **will excuse** you.", "ok": true },
+            { "text": "If they will invite me, I will attend.", "ok": false, "note": "No will after if: If they invite me ..." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u13-a02",
+          "type": "fill",
+          "title": "Type 1 (Pupil's Book Activity 04)",
+          "instructions": "Fill in each blank with the right form of the verb.",
+          "items": [
+            { "text": "If they ___ me to the party, I will attend it. (invite)", "answers": ["invite"], "wrong": { "will invite": "After if, use the present simple: invite." }, "explain": "If + present simple" },
+            { "text": "If you apologize to the teacher, I am sure she ___ you. (excuse)", "answers": ["will excuse"], "explain": "will + verb" },
+            { "text": "If there is a drought, many ___ without water. (suffer)", "answers": ["will suffer"], "explain": "will suffer" },
+            { "text": "If you ___ kind to your fellowmen, that kindness will be returned to you. (be)", "answers": ["are"], "explain": "you are" },
+            { "text": "If you win first place in the contest, an air ticket ___ by the organizers. (provide)", "answers": ["will be provided"], "hint": "The ticket doesn't provide anything: passive.", "explain": "will be provided" }
+          ]
+        },
+        {
+          "id": "g10u13-a03",
+          "type": "build",
+          "title": "Results for the planet (Pupil's Book Activity 03)",
+          "instructions": "Complete each sentence with a result. Example: If we waste water, we will not have enough water to drink in fifty years' time.",
+          "steps": [
+            { "ask": "Wasting water", "starter": "If we waste water, ", "example": "If we waste water, we will not have enough water to drink in the future." },
+            { "ask": "Cutting down trees", "starter": "If we cut down trees unnecessarily, ", "example": "If we cut down trees unnecessarily, many animals will lose their homes." },
+            { "ask": "Pollution", "starter": "If we pollute the environment, ", "example": "If we pollute the environment, people will suffer from many diseases." },
+            { "ask": "Disaster management", "starter": "If we do not pay attention to disaster management, ", "example": "If we do not pay attention to disaster management, many lives will be lost in floods and landslides." }
+          ]
+        }
+      ],
+      "remember": [
+        "Type 1: If + present simple, will + verb.",
+        "No will in the if-clause.",
+        "For real possibilities: If it rains, the match will be cancelled."
+      ]
+    },
+    {
+      "id": "type2",
+      "kind": "grammar",
+      "title": "Conditional type 2: imaginary situations",
+      "summary": "If + past simple, would + verb.",
+      "learn": [
+        {
+          "type": "dialogue",
+          "title": "Luke and George",
+          "lines": [
+            { "who": "Luke", "text": "If I give you my cow, will you give me honey for the value?" },
+            { "who": "George", "text": "Oh sorry, Mr. Luke. I don't have enough honey to match the value of your cow. How about something smaller? A chicken perhaps?" },
+            { "who": "Luke", "text": "What can I do? This is all I have. **If I had** a chicken, **I would give** it to you." },
+            { "who": "George", "text": "Then there's no deal. **If I were** you, **I would give** this cow to farmer Stephan." },
+            { "who": "Luke", "text": "**If I needed** rice, **I would give** it to him. I don't need rice since I've more than enough in the cellar." }
+          ]
+        },
+        {
+          "type": "structure",
+          "caption": "Type 2",
+          "rows": [
+            [
+              { "label": "If + past simple (unreal now)", "text": "If I had a chicken," },
+              { "label": "would + verb", "text": "I would give it to you." }
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Type 2 is for **unlikely or imaginary** situations now or in the future. The past tense doesn't mean the past here: \"If I had a chicken\" means I don't have one. With be, use **were** for every subject: If I **were** you ..., If he **were** the manager ..."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "If I had a million rupees, I **would use** it to help poor people.", "ok": true },
+            { "text": "**If I were you**, I would give this cow to farmer Stephan.", "ok": true, "note": "used for advice" },
+            { "text": "If I would have a car, I would drive to school.", "ok": false, "note": "No would in the if-clause: If I had a car ..." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u13-a04",
+          "type": "fill",
+          "title": "Type 2 (Pupil's Book Activity 05)",
+          "instructions": "Fill in each blank with the right form of the verb.",
+          "items": [
+            { "text": "If I had a million rupees, I ___ it to help poor people. (use)", "answers": ["would use"], "explain": "would + verb" },
+            { "text": "If I ___ an interesting novel, I would become famous throughout the world. (write)", "answers": ["wrote"], "wrong": { "would write": "No would in the if-clause: If I wrote ..." }, "explain": "If + past simple" },
+            { "text": "If Savindu were the captain of the Sri Lankan cricket team, everyone ___ him. (know)", "answers": ["would know"], "explain": "would know" },
+            { "text": "If he ___ the manager of our company, he could increase our salaries. (be)", "answers": ["were", "was"], "explain": "were (was is also used in everyday English)" },
+            { "text": "They ___ in the town if they had money to buy a house there. (live)", "answers": ["would live"], "explain": "would live" }
+          ]
+        }
+      ],
+      "remember": [
+        "Type 2: If + past simple, would + verb.",
+        "If I were you, I would ... gives advice.",
+        "The situation is imaginary: If I had a chicken (but I don't)."
+      ]
+    },
+    {
+      "id": "type3",
+      "kind": "grammar",
+      "title": "Conditional type 3: impossible past situations",
+      "summary": "If + past perfect, would have + past participle.",
+      "learn": [
+        {
+          "type": "text",
+          "text": "After the market, Luke told his wife: \"**If I had got** something smaller, **I would have exchanged** it for honey.\" It is too late: the past can't be changed. This is **type 3**."
+        },
+        {
+          "type": "structure",
+          "caption": "Type 3",
+          "rows": [
+            [
+              { "label": "If + past perfect", "text": "If he had checked the bag," },
+              { "label": "would have + past participle", "text": "he would have seen the saree." }
+            ]
+          ]
+        },
+        {
+          "type": "passage",
+          "title": "Mr. Mumble Jumble's bad day (Pupil's Book Activity 06, shortened)",
+          "text": "Mr. Mumble Jumble went shopping to buy a new shirt for his friend's wedding. He selected a nice blue shirt and gave it to the salesman, who took it to the cashier. At home, he found that the cashier had given him a blue saree instead! Unfortunately, **he had not checked his bag** before leaving the counter.\n\nThe next day the shop was crowded, so he **walked round the shop** instead of waiting in the queue. The security officer became suspicious and asked for the bill, but the contents of the bag did not match it. He was taken to the Chief Security Officer as a shoplifter. **His answer was not clear**, so he was detained for two more hours until the manager arrived. At last he explained what had happened and went home with his new blue shirt.",
+          "source": "Grade 10 Pupil's Book, Unit 13"
+        },
+        {
+          "type": "rule",
+          "text": "Type 3 talks about the **past**: something didn't happen, so the result didn't happen. It is often used for regrets: If I **had studied** harder, I **would have passed**."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "If he **had checked** his bag, he **would have seen** the saree.", "ok": true },
+            { "text": "If he **had waited** in the queue, the security officer **would not have become** suspicious.", "ok": true },
+            { "text": "If he had checked the bag, he would see the saree.", "ok": false, "note": "Past result: would have seen." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u13-a05",
+          "type": "rewrite",
+          "title": "What could have been different? (Pupil's Book Activity 06 and Workbook Activity 05)",
+          "instructions": "Write a type 3 sentence for each situation. Example: He didn't check the bag, so he didn't see the saree. ➜ If he had checked the bag, he would have seen the saree.",
+          "items": [
+            { "prompt": "He didn't wait in the queue, so the security officer became suspicious.", "answers": ["If he had waited in the queue, the security officer would not have become suspicious", "If he had waited in the queue, the security officer wouldn't have become suspicious", "The security officer would not have become suspicious if he had waited in the queue"], "hint": "If + had + past participle, would (not) have + past participle", "explain": "If he had waited in the queue, the security officer would not have become suspicious." },
+            { "prompt": "His answer was not clear, so he was detained for two hours.", "answers": ["If his answer had been clear, he would not have been detained for two hours", "If his answer had been clear, he wouldn't have been detained for two hours", "He would not have been detained for two hours if his answer had been clear"], "explain": "If his answer had been clear, he would not have been detained." },
+            { "prompt": "Luke didn't get something smaller, so he didn't exchange it for honey.", "answers": ["If Luke had got something smaller, he would have exchanged it for honey", "If he had got something smaller, he would have exchanged it for honey"], "explain": "If Luke had got something smaller, he would have exchanged it for honey." }
+          ]
+        }
+      ],
+      "remember": [
+        "Type 3: If + had + past participle, would have + past participle.",
+        "It is about the past and can't be changed: regrets.",
+        "Compare: Type 1 possible, Type 2 imaginary now, Type 3 impossible past."
+      ]
+    },
+    {
+      "id": "conditionals-mixed",
+      "kind": "sentences",
+      "title": "Which type?",
+      "summary": "Practise all three conditionals together.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "The three types",
+          "head": ["Type", "If-clause", "Main clause", "Example"],
+          "rows": [
+            ["1: possible", "present simple", "will + verb", "If it rains, we will stay home."],
+            ["2: imaginary", "past simple", "would + verb", "If I were rich, I would travel the world."],
+            ["3: impossible past", "past perfect", "would have + past participle", "If I had known, I would have helped."]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u13-a06",
+            "type": "choose",
+            "title": "Choose the right form",
+            "instructions": "Choose the correct verb.",
+            "items": [
+              { "q": "If you work hard for the exam, you ___ well. (Workbook Activity 03)", "options": ["will do", "would have done", "did"], "answer": 0, "explain": "Type 1: possible" },
+              { "q": "If you catch an early train, you ___ on time.", "options": ["will arrive", "would arrived", "arrived"], "answer": 0, "explain": "Type 1" },
+              { "q": "If I ___ the Head Prefect, I would start a reading club.", "options": ["became", "become", "will become"], "answer": 0, "explain": "Type 2: imaginary" },
+              { "q": "If she had left earlier, she ___ the bus.", "options": ["would have caught", "will catch", "would catch"], "answer": 0, "explain": "Type 3: past" },
+              { "q": "You will be given the job if you ___ the interview.", "options": ["pass", "will pass", "passed"], "answer": 0, "explain": "Type 1: present simple after if" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u13-a07",
+            "type": "write",
+            "title": "If I became the Head Prefect (Workbook Activity 04)",
+            "instructions": "Write about 75 words on what you would do if you became the Head Prefect of your school. Begin: If I became the Head Prefect of my school, first of all I would ...",
+            "prompt": "Use would + verb in every idea.",
+            "words": [70, 90],
+            "model": "If I became the Head Prefect of my school, first of all I would make sure that every student came to school on time. I would work with the teachers to keep our classrooms and the garden clean. I would also start a reading club and an English speaking day every Friday. If a student had a problem, I would listen and try to help. Most importantly, I would be a good example to others by being honest and disciplined.",
+            "checklist": ["I began with If I became the Head Prefect ...", "would + verb for each idea.", "At least four ideas.", "About 75 words."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-perfect",
+      "kind": "grammar",
+      "title": "Predicting the future: will have done",
+      "summary": "The future perfect for changes that will be complete by a future date.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Predictions about 2099 (Pupil's Book)",
+          "head": ["Prediction"],
+          "rows": [
+            ["Climatic conditions **will have changed** by the year 2099."],
+            ["The changing climate **will have affected** the Earth by 2099."],
+            ["The high temperature **will have changed** the rainfall patterns."],
+            ["Melting glaciers and ice caps **will have caused** sea levels to rise."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Future perfect: **will have + past participle**, usually with **by + a time**. Negative: **will not have** finished. Question: **Will** the students **have completed** the report by the deadline?"
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "I think astronauts **will have landed** on Mars by the year 2030.", "ok": true },
+            { "text": "Most of the guests **will not have arrived** by 2 o'clock due to heavy rain.", "ok": true },
+            { "text": "Sanduni will have enter university by 2030.", "ok": false, "note": "will have entered" }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u13-a08",
+          "type": "dialogue",
+          "title": "By 2030 (Pupil's Book Activity 07)",
+          "instructions": "Complete the conversation with the future perfect.",
+          "lines": [
+            { "who": "Chamith", "text": "What do you think ___ by the year 2030? (change)", "answers": ["will have changed"] },
+            { "who": "Rahman", "text": "I think astronauts ___ on Mars by the year 2030. (land)", "answers": ["will have landed"] },
+            { "who": "Chamith", "text": "Do you think scientists ___ a cure for AIDS by then? (find)", "answers": ["will have found"] },
+            { "who": "Rahman", "text": "They ___ that, but I think they will have invented multi-duty robots. (not, do)", "answers": ["will not have done", "won't have done"] },
+            { "who": "Chamith", "text": "Wow! Surely by that time we ___ our education. (complete)", "answers": ["will have completed"] }
+          ],
+          "explain": "will have + past participle: something finished before 2030."
+        },
+        {
+          "id": "g10u13-a09",
+          "type": "fill",
+          "title": "Future perfect (Workbook Activity 06)",
+          "instructions": "Fill in the blanks with the future perfect.",
+          "items": [
+            { "text": "Mayuri ___ her homework by 4 o'clock, so we can go to the park. (finish)", "answers": ["will have finished"], "explain": "will have finished" },
+            { "text": "___ the students have completed the report by the deadline? (will)", "answers": ["Will"], "explain": "Question: Will + subject + have + past participle?" },
+            { "text": "Most of the guests ___ by 2 o'clock due to heavy rain. (not, arrive)", "answers": ["will not have arrived", "won't have arrived"], "explain": "will not have arrived" },
+            { "text": "Sanduni ___ university by 2030. (enter)", "answers": ["will have entered"], "explain": "will have entered" }
+          ]
+        }
+      ],
+      "remember": [
+        "will have + past participle, often with by: by 2030, by then.",
+        "Negative: will not have; question: Will ... have ...?"
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "If they will invite me, I will go.", "right": "If they invite me, I will go.", "why": "No will after if." },
+            { "wrong": "If I would have a car, I would drive.", "right": "If I had a car, I would drive.", "why": "No would after if." },
+            { "wrong": "If I was you, I would ...", "right": "If I were you, I would ...", "why": "Use were in type 2 (especially in writing)." },
+            { "wrong": "If he had checked the bag, he would see the saree.", "right": "If he had checked the bag, he would have seen the saree.", "why": "Type 3: would have + past participle." },
+            { "wrong": "Earth Hour is only to save one hour of electricity.", "right": "Earth Hour reminds us to care for the planet every day.", "why": "Read the whole article." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Earth Hour: lights off 8:30–9:30 p.m., last Saturday in March, all over the world; care for the planet every day.",
+            "Type 1: If + present, will + verb (possible).",
+            "Type 2: If + past, would + verb (imaginary). If I were you ...",
+            "Type 3: If + past perfect, would have + past participle (impossible past).",
+            "Future perfect: will have + past participle by a future time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper II Test 12: conditionals", "All three types of conditional sentences"],
+            ["Paper II Test 15: reading comprehension", "An article on the environment: when, why, what will happen"],
+            ["Paper I Test 5: transferring information", "When / Where / By whom / For what grids"],
+            ["Paper II Test 10: tenses", "Future perfect"],
+            ["Paper I Test 8: a paragraph", "If I became the Head Prefect; Earth Day"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "In a conditional question, look at the tense that is already given. If the main clause has **will**, use the present after if; **would**, use the past; **would have**, use the past perfect."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "When is Earth Hour?", "back": "8:30–9:30 p.m. on the last Saturday in March, every year" },
+    { "front": "What do people do in Earth Hour?", "back": "switch off their lights for one hour" },
+    { "front": "barter system", "back": "exchanging goods or services for other goods or services, without money" },
+    { "front": "replenish", "back": "fill up again" },
+    { "front": "deplete", "back": "use up" },
+    { "front": "irrespective of", "back": "without considering; whatever the" },
+    { "front": "Type 1 conditional: the pattern", "back": "If + present simple, will + verb" },
+    { "front": "Type 2 conditional: the pattern", "back": "If + past simple, would + verb" },
+    { "front": "Type 3 conditional: the pattern", "back": "If + past perfect, would have + past participle" },
+    { "front": "Type 1 is for ...", "back": "real, possible situations" },
+    { "front": "Type 2 is for ...", "back": "imaginary or unlikely situations" },
+    { "front": "Type 3 is for ...", "back": "past situations that can't be changed" },
+    { "front": "If they ___ me, I will attend. (invite)", "back": "invite" },
+    { "front": "If I had a million rupees, I ___ the poor. (help)", "back": "would help" },
+    { "front": "Giving advice with type 2", "back": "If I were you, I would ..." },
+    { "front": "If he had checked the bag, he ___ the saree. (see)", "back": "would have seen" },
+    { "front": "Correct: If I would have a car, ...", "back": "If I had a car, ..." },
+    { "front": "Future perfect: the pattern", "back": "will have + past participle" },
+    { "front": "Astronauts ___ on Mars by 2030. (land)", "back": "will have landed" },
+    { "front": "Negative future perfect", "back": "will not have + past participle" },
+    { "front": "If there is a drought, many ___. (suffer)", "back": "will suffer" },
+    { "front": "If you win, an air ticket ___ by the organisers. (provide)", "back": "will be provided" },
+    { "front": "Why was Mr. Mumble Jumble detained?", "back": "The bag didn't match the bill and his answer was not clear." },
+    { "front": "If I became the Head Prefect, I ...", "back": "would + verb: I would start a reading club." }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "If you give me some flour, I ___ you some rice.", "options": ["will give", "would gave", "gave"], "answer": 0, "explain": "Type 1: will + verb" },
+    { "level": "easy", "type": "mcq", "q": "If I ___ you, I would study harder.", "options": ["were", "am", "will be"], "answer": 0, "explain": "If I were you ..." },
+    { "level": "easy", "type": "mcq", "q": "Earth Hour is held on the last Saturday in ___.", "options": ["March", "May", "December"], "answer": 0, "explain": "March" },
+    { "level": "easy", "type": "fill", "q": "Type the verb: If they ___ me to the party, I will attend it. (invite)", "answers": ["invite"], "explain": "present simple after if" },
+    { "level": "easy", "type": "tf", "q": "In type 1 conditionals we use will after if.", "options": ["True", "False"], "answer": 1, "explain": "If + present simple; will is in the main clause." },
+    { "level": "easy", "type": "match", "q": "Match the types.", "pairs": [{ "left": "Type 1", "right": "possible" }, { "left": "Type 2", "right": "imaginary" }, { "left": "Type 3", "right": "impossible past" }], "explain": "The three conditionals" },
+    { "level": "easy", "type": "mcq", "q": "In Earth Hour, people ...", "options": ["switch off their lights for one hour", "plant trees all day", "stop driving for a week"], "answer": 0, "explain": "lights off for one hour" },
+    { "level": "easy", "type": "mcq", "q": "Astronauts ___ on Mars by 2030.", "options": ["will have landed", "will have land", "have landed will"], "answer": 0, "explain": "will have + past participle" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: If I ___ an interesting novel, I would become famous. (write)", "answers": ["wrote"], "explain": "Type 2: If + past simple" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: If there is a drought, many ___ without water. (suffer)", "answers": ["will suffer"], "explain": "Type 1" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["If", "I", "would", "have", "a", "chicken,", "I", "would", "give", "it", "to", "you."], "answer": 2, "explain": "No would after if: If I had a chicken." },
+    { "level": "intermediate", "type": "reading", "q": "\"Earth Hour is not merely for saving an hour's electricity.\" This means ...", "options": ["It has a bigger purpose than saving one hour's power.", "It saves no electricity.", "It saves electricity for a whole year."], "answer": 0, "explain": "merely = only" },
+    { "level": "intermediate", "type": "rewrite", "q": "Join with if (type 1): Don't waste water. We won't have enough to drink.", "answers": ["If we waste water, we will not have enough to drink", "If we waste water, we won't have enough to drink", "If you waste water, we will not have enough to drink", "If you waste water, you won't have enough to drink", "If you waste water, you will not have enough to drink"], "explain": "If + present, will + verb" },
+    { "level": "intermediate", "type": "mcq", "q": "\"If I had a chicken, I would give it to you.\" Does Luke have a chicken?", "options": ["No", "Yes", "We don't know"], "answer": 0, "explain": "Type 2 shows an imaginary situation: he doesn't have one." },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: Will scientists find a cure by 2030? B: I think they ___ found it by then.", "answers": ["will have"], "explain": "will have found" },
+    { "level": "intermediate", "type": "mcq", "q": "\"They engage in this activity irrespective of race, religion and culture.\" Irrespective of means ...", "options": ["without considering", "because of", "only for"], "answer": 0, "explain": "irrespective of = whatever the" },
+    { "level": "advanced", "type": "rewrite", "q": "Write a type 3 sentence: He didn't check his bag, so he didn't see the saree.", "answers": ["If he had checked his bag, he would have seen the saree", "If he had checked the bag, he would have seen the saree"], "explain": "If + had + pp, would have + pp" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: If you win first place, an air ticket ___ by the organizers. (provide)", "answers": ["will be provided"], "explain": "Type 1 passive" },
+    { "level": "advanced", "type": "mcq", "q": "Which sentence is correct?", "options": ["If she had left earlier, she would have caught the bus.", "If she had left earlier, she will catch the bus.", "If she left earlier, she would have catch the bus."], "answer": 0, "explain": "Type 3" },
+    { "level": "advanced", "type": "mcq", "q": "\"If we are not careful, we will be depleting the earth of natural resources.\" What is the writer's warning?", "options": ["We will use up resources faster than they can be replaced.", "We will have too much water.", "Wild animals will increase."], "answer": 0, "explain": "deplete = use up" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: Most guests ___ by 2 o'clock due to the heavy rain. (not, arrive)", "answers": ["will not have arrived", "won't have arrived"], "explain": "negative future perfect" },
+    { "level": "advanced", "type": "mcq", "q": "Which is type 2?", "options": ["If I were the captain, I would change the team.", "If it rains, I will stay home.", "If I had known, I would have come."], "answer": 0, "explain": "past simple + would" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["If", "he", "had", "waited,", "he", "would", "not", "become", "suspicious."], "answer": 7, "explain": "Type 3: would not have become." },
+    { "level": "advanced", "type": "mcq", "q": "Why did Earth Hour become a global celebration?", "options": ["People everywhere join in, whatever their race, religion or country.", "Only one country celebrates it.", "It is a religious festival."], "answer": 0, "explain": "irrespective of all barriers" }
+  ]
+}

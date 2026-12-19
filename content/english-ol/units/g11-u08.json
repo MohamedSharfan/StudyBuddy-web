@@ -1,0 +1,436 @@
+{
+  "grade": 11,
+  "unit": 8,
+  "title": "Reading Is Fun",
+  "book": {
+    "pupil": "Grade 11 Pupil's Book, Unit 8 (pages 90–101)",
+    "workbook": "Grade 11 Workbook, Unit 8 (pages 77–86)"
+  },
+  "skills": [
+    "reading-comprehension",
+    "reading-mcq",
+    "text-types",
+    "conjunctions",
+    "formal-letter",
+    "paragraph"
+  ],
+  "intro": "This unit is about the joy of reading great books. You will read extracts from **Robinson Crusoe** and **The Hound of the Baskervilles**, a true story about **Anne Frank**, guess the meaning of **phrases from context**, work with **adjectives and their opposites**, see how **stress** changes meaning, use **conjunctions**, and write a **letter to a bookshop**.",
+  "objectives": [
+    "Read classic extracts and answer true/false and short questions",
+    "Guess the meaning of phrases from context",
+    "Order the steps in a text and write a paragraph in the same way",
+    "Find adjectives in a text and give opposites",
+    "Understand how stress changes the meaning of a sentence",
+    "Join ideas with and, but, or, because, while, when, unless, until",
+    "Write a formal letter inquiring about books"
+  ],
+  "sections": [
+    {
+      "id": "crusoe",
+      "kind": "reading",
+      "title": "Start here: Robinson Crusoe",
+      "summary": "Daniel Defoe (1660–1731) wrote one of the first English novels, about a man shipwrecked on a remote island.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a01",
+            "type": "reading",
+            "title": "Robinson Crusoe chooses a home",
+            "instructions": "Read the extract and answer the questions (Pupil's Book Activity 1).",
+            "text": [
+              "My thoughts were now wholly employed about securing myself against either savages, if any should appear, or wild beasts, if any were in the island; and I had many thoughts of the method how to do this, and what kind of dwelling to make, whether I should make me a cave in the earth, or a tent upon the earth; and, in short, I resolved upon both.",
+              "I soon found the place I was in was not fit for my settlement, because it was upon a low, moorish ground, near the sea, and I believed it would not be wholesome, and more particularly because there was no fresh water near it; so I resolved to find a more healthy and more convenient spot of ground.",
+              "I consulted several things in my situation, which I found would be proper for me: first, health and fresh water, I just now mentioned; secondly, shelter from the heat of the sun; thirdly, security from ravenous creatures, whether man or beast; fourthly, a view to the sea, that if God sent any ship in sight, I might not lose any advantage for my deliverance.",
+              "In search of a place proper for this, I found a little plain on the side of a rising hill, whose front towards this little plain was steep as a house-side, so that nothing could come down upon me from the top. On the one side of the rock there was a hollow place, worn a little way in, like the entrance or door of a cave, but there was not really any cave or way into the rock at all."
+            ],
+            "source": "Daniel Defoe, Robinson Crusoe (1719), in the Grade 11 Pupil's Book",
+            "questions": [
+              { "kind": "tf", "q": "Robinson Crusoe was concerned about his security on the island.", "answer": true, "evidence": "securing myself against either savages, if any should appear, or wild beasts" },
+              { "kind": "tf", "q": "He was not sure whether there were wild animals on the island.", "answer": true, "evidence": "or wild beasts, if any were in the island" },
+              { "kind": "tf", "q": "He found the place he was already in suitable for his settlement.", "answer": false, "evidence": "the place I was in was not fit for my settlement" },
+              { "kind": "tf", "q": "He had fresh water where he already lived.", "answer": false, "evidence": "there was no fresh water near it" },
+              { "kind": "tf", "q": "He wanted a view of the sea from his new home.", "answer": true, "evidence": "fourthly, a view to the sea" },
+              { "kind": "short", "q": "What kind of dwelling did he plan to make?", "model": "Both a cave in the earth and a tent on the earth.", "keywords": [["cave"], ["tent"]], "evidence": "whether I should make me a cave in the earth, or a tent upon the earth; and, in short, I resolved upon both" },
+              { "kind": "short", "q": "Why was the first place not good for him?", "model": "It was low, marshy ground near the sea, unhealthy, and there was no fresh water.", "keywords": [["water", "low", "moorish", "wholesome"]] },
+              { "kind": "choose", "q": "Why did he want a view of the sea?", "options": ["So that he would see any ship that might rescue him.", "To enjoy the sunset.", "To catch fish."], "answer": 0, "explain": "deliverance = rescue" },
+              { "kind": "choose", "q": "Why was the steep rock behind the plain useful?", "options": ["Nothing could come down on him from the top.", "It gave him fresh water.", "It was easy to climb."], "answer": 0, "evidence": "so that nothing could come down upon me from the top" },
+              { "kind": "choose", "q": "\"ravenous creatures\" are ...", "options": ["very hungry, dangerous animals", "small birds", "friendly people"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a02",
+            "type": "order",
+            "mode": "sentences",
+            "title": "What Crusoe did (Pupil's Book Activity 1.3)",
+            "instructions": "Put Crusoe's actions in the order of the extract.",
+            "items": [
+              {
+                "parts": [
+                  "He wanted to secure himself from savages and wild animals.",
+                  "He decided on the right kind of dwelling.",
+                  "He assessed the conditions of the place he was already in.",
+                  "He resolved to find a suitable place to live.",
+                  "He decided on the conditions he needed in the new place.",
+                  "He searched for a proper place and found one."
+                ],
+                "explain": "Problem, plan, check the present place, decide to move, list conditions, find the new place."
+              }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a03",
+            "type": "build",
+            "title": "Choosing a new house (Pupil's Book Activity 1.5)",
+            "instructions": "Your family is moving. Write what you would pay attention to, in order. Begin: First, we would like to find a house closer to the city.",
+            "steps": [
+              { "ask": "First", "starter": "First, we would like to ", "example": "First, we would like to find a house closer to the city." },
+              { "ask": "Secondly", "starter": "Secondly, ", "example": "Secondly, the house should be near a good school and a hospital." },
+              { "ask": "Thirdly", "starter": "Thirdly, ", "example": "Thirdly, we need a safe area with a clean water supply." },
+              { "ask": "Finally", "starter": "Finally, ", "example": "Finally, we would like a small garden to grow vegetables." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "holmes",
+      "kind": "reading",
+      "title": "The Hound of the Baskervilles",
+      "summary": "A Sherlock Holmes story by Sir Arthur Conan Doyle, a Scottish writer and physician.",
+      "blocks": [
+        {
+          "type": "passage",
+          "title": "A cry on the moor",
+          "text": "A terrible scream, a prolonged yell of horror and anguish, burst out of the silence of the moor. That frightful cry **turned the blood to ice** in my veins.\n\n\"Oh, my God!\" I gasped. \"What is it? What does it mean?\"\n\nHolmes had sprung to his feet, and I saw his dark, athletic outline at the door of the hut, his shoulders stooping, his head thrust forward, his face peering into the darkness.\n\n\"Hush!\" he whispered. \"Hush!\"\n\n\"Where is it?\" Holmes whispered; and I knew from the thrill of his voice that he, **the man of iron**, was **shaken to the soul**. \"Where is it, Watson?\"\n\nAgain the agonized cry swept through the silent night, louder and much nearer than ever. And a new sound mingled with it, a deep, muttered rumble, musical and yet menacing, rising and falling like the low, constant murmur of the sea.\n\n\"The hound!\" cried Holmes. \"Come, Watson, come! Great heavens, if we are too late!\"\n\nFrom somewhere in front of us there came one last despairing yell, and then a dull, heavy thud. We halted and listened. Not another sound broke the heavy silence of the windless night.\n\n\"He has **beaten us**, Watson. We are too late.\"\n\nBlindly we ran through the gloom. At every rise Holmes looked eagerly round him, but the shadows were thick upon the moor, and **nothing moved upon its dreary face**.",
+          "source": "Sir Arthur Conan Doyle, The Hound of the Baskervilles (1902), shortened"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a04",
+            "type": "choose",
+            "title": "Meaning from context (Pupil's Book Activity 2)",
+            "instructions": "Choose the meaning of each phrase.",
+            "items": [
+              { "q": "turned the blood to ice", "options": ["felt very frightened", "felt very sick", "felt very cold"], "answer": 0 },
+              { "q": "the man of iron", "options": ["a strong man", "a well-built man", "a blacksmith"], "answer": 0, "explain": "Holmes is usually calm and strong in mind." },
+              { "q": "shaken to the soul", "options": ["very much shocked", "shivering with cold", "very angry"], "answer": 0 },
+              { "q": "He has beaten us.", "options": ["He has defeated us.", "He has hit us.", "He has left us."], "answer": 0 },
+              { "q": "Nothing moved upon its dreary face.", "options": ["Everything was still on the dull moor.", "There was silence on the moor.", "Something with a dreary face moved."], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a05",
+            "type": "match",
+            "title": "Adjectives in the extract (Pupil's Book Activity 3)",
+            "instructions": "Match each noun with the adjective used in the text.",
+            "pairs": [
+              { "left": "scream", "right": "terrible" },
+              { "left": "outline", "right": "dark, athletic" },
+              { "left": "rumble", "right": "deep, muttered" },
+              { "left": "murmur", "right": "low, constant" },
+              { "left": "thud", "right": "dull, heavy" },
+              { "left": "night", "right": "windless" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "kind": "vocabulary",
+      "title": "Adjectives and their opposites",
+      "summary": "Pupil's Book Activities 4 and 6.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a06",
+            "type": "match",
+            "title": "Opposites (Pupil's Book Activity 4)",
+            "instructions": "Match each adjective with its opposite.",
+            "pairs": [
+              { "left": "clean", "right": "dirty" },
+              { "left": "hard (homework)", "right": "easy" },
+              { "left": "noisy", "right": "silent" },
+              { "left": "poor", "right": "rich" },
+              { "left": "on (lights)", "right": "off" },
+              { "left": "expensive", "right": "inexpensive" },
+              { "left": "fast", "right": "slow" },
+              { "left": "wet", "right": "dry" },
+              { "left": "tall", "right": "short" },
+              { "left": "cold", "right": "hot" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a07",
+            "type": "fill",
+            "title": "Add an adjective (Pupil's Book Activity 6)",
+            "instructions": "Complete each sentence with a suitable adjective. Many answers are possible.",
+            "items": [
+              { "text": "The ___ elephant loved peanuts.", "answers": ["hungry", "big", "huge", "young", "little", "baby", "old", "playful"], "explain": "Any suitable adjective: hungry, huge ..." },
+              { "text": "The ___ sun melted the snow.", "answers": ["hot", "bright", "warm", "strong", "burning"], "explain": "hot, bright, warm" },
+              { "text": "Our neighbour has a ___ baby.", "answers": ["cute", "lovely", "beautiful", "little", "newborn", "sweet", "healthy", "tiny"], "explain": "cute, lovely, newborn" },
+              { "text": "Does ___ music hurt your ears?", "answers": ["loud", "noisy"], "explain": "loud" },
+              { "text": "A ___ wind blew from the west.", "answers": ["cold", "strong", "cool", "gentle", "warm", "chilly", "fierce"], "explain": "cold, strong, gentle" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "anne-frank",
+      "kind": "reading",
+      "title": "Anne Frank and her diary",
+      "summary": "A true story from World War II (Pupil's Book Activity 5).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a08",
+            "type": "reading",
+            "title": "Anne Frank",
+            "instructions": "Read the text and answer the questions.",
+            "text": [
+              "Anne Frank was a Jewish girl who had to go into hiding during World War II from the Nazis. Together with seven others she hid in a secret annex. After almost two years in hiding they were discovered and deported to concentration camps. Anne's father, Otto Frank, was the only one of the eight people to survive. After her death Anne became world famous because of the diary she had written while in hiding.",
+              "Anne Frank was born on 12 June 1929 in Frankfurt. The economic crisis, Hitler's rise to power and growing anti-Semitism (hatred against Jews) put an end to the family's carefree life. So, like most Jews, they decided to leave Germany to save their lives.",
+              "Anne and the others in hiding stayed very quietly; they were often afraid, and despite good and bad times, spent the time together. They were helped by office workers who arranged food, clothes and books for them.",
+              "Shortly before going into hiding Anne received a diary for her birthday. She started writing straightaway, and during her time in hiding she wrote about events in the secret annex, about herself and about humanity. Her diary was a great support and source of relief to her.",
+              "On 4th August 1944 the people in hiding were arrested and deported to Auschwitz. Immediately after the arrest, Miep Gies and Bep Voskuijl rescued Anne's diary and papers. Today, people from all over the world learn of Anne Frank's story. In 1960 the Anne Frank House became a museum."
+            ],
+            "source": "Grade 11 Pupil's Book, Unit 8",
+            "questions": [
+              { "kind": "choose", "q": "Where was Anne Frank born?", "options": ["Frankfurt", "Amsterdam", "Auschwitz"], "answer": 0, "evidence": "born on 12 June 1929 in Frankfurt" },
+              { "kind": "short", "q": "Why did Anne's family go into hiding?", "model": "To escape the Nazis, who were persecuting Jews during World War II.", "keywords": [["nazis", "jewish", "jews", "anti-semitism", "hatred"]] },
+              { "kind": "choose", "q": "Where did they hide?", "options": ["in a secret part of a building", "in a forest", "in a ship"], "answer": 0, "explain": "a secret annex: a hidden extra part of a building" },
+              { "kind": "short", "q": "What did she write in her diary?", "model": "About events in the secret annex, about herself and about humanity.", "keywords": [["annex", "herself", "humanity", "events"]] },
+              { "kind": "short", "q": "Why was she so attached to her diary?", "model": "It was a great support and a source of relief to her.", "keywords": [["support", "relief"]], "evidence": "Her diary was a great support and source of relief to her." },
+              { "kind": "choose", "q": "Why did Anne Frank become famous?", "options": ["because of the diary she wrote in hiding", "because she was a film star", "because she won the war"], "answer": 0 },
+              { "kind": "choose", "q": "Where were they sent after the arrest?", "options": ["Auschwitz", "Frankfurt", "a museum"], "answer": 0 },
+              { "kind": "choose", "q": "Who survived?", "options": ["only her father, Otto Frank", "everyone", "Anne and her sister"], "answer": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "kind": "sentences",
+      "title": "Stress changes meaning",
+      "summary": "The same sentence, five meanings (Pupil's Book Activity 9).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a09",
+            "type": "match",
+            "title": "I think we should read books.",
+            "instructions": "The CAPITAL word is stressed. Match each version with its meaning.",
+            "pairs": [
+              { "left": "I THINK we should read books.", "right": "It is my idea; I don't know what others think." },
+              { "left": "I think WE should read books.", "right": "It is us who should read, not our parents." },
+              { "left": "I think we SHOULD read books.", "right": "I strongly think it is a must to read books." },
+              { "left": "I think we should READ books.", "right": "We should read books, not write them." },
+              { "left": "I think we should read BOOKS.", "right": "We should read books, not newspapers or magazines." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conjunctions",
+      "kind": "grammar",
+      "title": "Conjunctions",
+      "summary": "Words that join words, clauses or sentences.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Common conjunctions",
+          "head": ["Conjunction", "Use", "Example"],
+          "rows": [
+            ["and", "adds", "They heard the cry, louder and nearer."],
+            ["but", "contrast", "It looked like a cave, but there was no cave."],
+            ["or", "choice", "threats from man or beast"],
+            ["because", "reason", "He didn't stay near the sea because there wasn't any fresh water."],
+            ["while / when", "time", "While they were in the hut, a scream was heard."],
+            ["unless", "if not", "You won't finish the book unless you read every day."],
+            ["until", "up to a time", "Wait until the rain stops."],
+            ["after", "later", "After he had looked around, he chose the plain."]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Crusoe considered threats from man **or** beast.", "ok": true },
+            { "text": "Holmes followed him closely **but** the shadows were thick.", "ok": true },
+            { "text": "He didn't stay because of there was no water.", "ok": false, "note": "because + clause: because there was no water (or because of the lack of water)." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u08-a10",
+          "type": "fill",
+          "title": "Choose the conjunction (Pupil's Book Activity 10)",
+          "instructions": "Fill in the blanks with but, while, and, or, because.",
+          "bank": ["or", "because", "and", "but", "While"],
+          "items": [
+            { "text": "Crusoe considered the threats that could come from man ___ beast.", "answers": ["or"], "explain": "a choice: or" },
+            { "text": "He didn't decide to stay near the sea ___ there wasn't any fresh water.", "answers": ["because"], "explain": "a reason" },
+            { "text": "They heard the cry, louder ___ nearer.", "answers": ["and"], "explain": "adds" },
+            { "text": "Holmes was after him at a close distance ___ the shadows were thick.", "answers": ["but"], "explain": "a contrast" },
+            { "text": "___ they were in the hut, a scream was heard.", "answers": ["While", "When"], "explain": "time" }
+          ]
+        }
+      ],
+      "remember": [
+        "and (add), but (contrast), or (choice), because (reason), while / when (time), unless (if not), until (up to)."
+      ]
+    },
+    {
+      "id": "letter",
+      "kind": "writing",
+      "title": "A letter to a bookshop",
+      "summary": "Pupil's Book Activity 8.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u08-a11",
+            "type": "write",
+            "title": "Inquiring about books",
+            "instructions": "As the secretary of the Young Readers' Club, write to the Manager of a bookshop asking whether the books in this unit are available, and their prices.",
+            "prompt": "Include the names of the books and writers, and ask about prices and discounts.",
+            "words": [100, 150],
+            "model": "Young Readers' Club,\nRahula College,\nMatara.\n15.06.2025\n\nThe Manager,\nSarasavi Bookshop,\nMatara.\n\nDear Sir,\n\nInquiry about Books\n\nI am the Secretary of the Young Readers' Club of our school. We are planning to buy some new books for our club library, and I would like to know whether the following books are available at your bookshop:\n\n1. Robinson Crusoe by Daniel Defoe\n2. The Hound of the Baskervilles by Sir Arthur Conan Doyle\n3. The Diary of a Young Girl by Anne Frank\n4. Jane Eyre by Charlotte Bronte\n\nI would be grateful if you could let me know the price of each book and whether you offer a discount for school libraries.\n\nThank you.\n\nYours faithfully,\n..................\nK. Dumesha\nSecretary, Young Readers' Club",
+            "checklist": ["Addresses and date.", "Dear Sir, and a subject line.", "Who I am and why I'm writing.", "The books and authors in a list.", "Questions about prices and discounts.", "Yours faithfully, signature, name and title."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "Crusoe found the first place suitable.", "right": "Crusoe found the first place was not fit for settlement.", "why": "Read the extract carefully." },
+            { "wrong": "\"Turned the blood to ice\" means he felt cold.", "right": "It means he was very frightened.", "why": "Phrases have meanings beyond the words." },
+            { "wrong": "He didn't stay because of there was no water.", "right": "He didn't stay because there was no water.", "why": "because + clause." },
+            { "wrong": "Holmes and Watson was running.", "right": "Holmes and Watson were running.", "why": "Two people: were." },
+            { "wrong": "Dear Sir, ... Yours sincerely,", "right": "Dear Sir, ... Yours faithfully,", "why": "Formal letter closing." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Robinson Crusoe needed fresh water, shade, safety and a view of the sea.",
+            "Guess meaning from context: turned the blood to ice = very frightened; man of iron = a strong man.",
+            "Adjectives make writing vivid: a dull, heavy thud; a deep, muttered rumble.",
+            "Anne Frank's diary made her world famous.",
+            "Stress changes meaning: I think WE should read books.",
+            "Conjunctions: and, but, or, because, while, when, unless, until, after."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper I Test 7: a story with MCQs", "Meaning from context in a story extract"],
+            ["Paper II Test 15: reading comprehension", "True/false, reasons, reference words"],
+            ["Paper II Test 13: text types", "Recognising a novel, a diary, a biography"],
+            ["Paper I Test 4: conjunctions", "and, but, or, because, while"],
+            ["Paper II Test 14: a formal letter", "Inquiring about books"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "For \"what does this phrase mean?\" questions, read the sentences before and after. The feeling of the scene (fear, anger, joy) usually tells you the meaning."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "Who wrote Robinson Crusoe?", "back": "Daniel Defoe" },
+    { "front": "Who created Sherlock Holmes?", "back": "Sir Arthur Conan Doyle" },
+    { "front": "Four things Crusoe needed in a home", "back": "fresh water and health, shade from the sun, safety, a view of the sea" },
+    { "front": "dwelling", "back": "a place to live" },
+    { "front": "ravenous", "back": "very hungry" },
+    { "front": "deliverance", "back": "rescue" },
+    { "front": "turned the blood to ice", "back": "made someone very frightened" },
+    { "front": "a man of iron", "back": "a very strong person" },
+    { "front": "shaken to the soul", "back": "very deeply shocked" },
+    { "front": "dreary", "back": "dull and sad" },
+    { "front": "Opposite of noisy", "back": "silent" },
+    { "front": "Opposite of expensive", "back": "inexpensive / cheap" },
+    { "front": "Where was Anne Frank born?", "back": "Frankfurt, 1929" },
+    { "front": "a secret annex", "back": "a hidden extra part of a building" },
+    { "front": "Why did Anne Frank become famous?", "back": "because of the diary she wrote in hiding" },
+    { "front": "Who survived from the secret annex?", "back": "only Anne's father, Otto Frank" },
+    { "front": "I think WE should read books.", "back": "us, not someone else" },
+    { "front": "I think we should read BOOKS.", "back": "books, not newspapers" },
+    { "front": "Conjunction for a reason", "back": "because" },
+    { "front": "Conjunction for a choice", "back": "or" },
+    { "front": "unless", "back": "if not" },
+    { "front": "Letter to a bookshop: what to ask", "back": "availability, prices, discounts" },
+    { "front": "Jane Eyre was written by ...", "back": "Charlotte Bronte" },
+    { "front": "Phrase-meaning tip", "back": "Use the feeling of the scene and the sentences around it." }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "Who wrote Robinson Crusoe?", "options": ["Daniel Defoe", "Arthur Conan Doyle", "Charles Dickens"], "answer": 0, "explain": "Daniel Defoe" },
+    { "level": "easy", "type": "mcq", "q": "The opposite of \"wet\" is ___.", "options": ["dry", "hot", "clean"], "answer": 0, "explain": "dry" },
+    { "level": "easy", "type": "mcq", "q": "\"turned the blood to ice\" means ...", "options": ["felt very frightened", "felt cold", "felt sick"], "answer": 0, "explain": "fear" },
+    { "level": "easy", "type": "fill", "q": "Type the conjunction: He didn't stay near the sea ___ there wasn't any fresh water.", "answers": ["because"], "explain": "a reason" },
+    { "level": "easy", "type": "tf", "q": "Anne Frank became famous because of her diary.", "options": ["True", "False"], "answer": 0, "explain": "True" },
+    { "level": "easy", "type": "match", "q": "Match the opposites.", "pairs": [{ "left": "noisy", "right": "silent" }, { "left": "fast", "right": "slow" }, { "left": "poor", "right": "rich" }], "explain": "Opposites" },
+    { "level": "easy", "type": "mcq", "q": "Sherlock Holmes is a ___.", "options": ["detective", "sailor", "king"], "answer": 0, "explain": "a detective" },
+    { "level": "easy", "type": "mcq", "q": "threats from man ___ beast", "options": ["or", "but", "because"], "answer": 0, "explain": "a choice" },
+    { "level": "intermediate", "type": "reading", "q": "\"I believed it would not be wholesome, and more particularly because there was no fresh water near it.\" The main reason Crusoe left was ...", "options": ["no fresh water", "too many animals", "too much sun"], "answer": 0, "explain": "no fresh water" },
+    { "level": "intermediate", "type": "mcq", "q": "Why did Crusoe want a view of the sea?", "options": ["to see a rescue ship", "to watch the waves", "to fish"], "answer": 0, "explain": "deliverance = rescue" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["Holmes", "and", "Watson", "was", "running", "across", "the", "moor."], "answer": 3, "explain": "were" },
+    { "level": "intermediate", "type": "mcq", "q": "\"I think we SHOULD read books\" (stress on should) means ...", "options": ["It is a must to read books.", "Read books, not newspapers.", "We, not our parents."], "answer": 0, "explain": "strong opinion" },
+    { "level": "intermediate", "type": "mcq", "q": "\"He has beaten us, Watson.\" Holmes means ...", "options": ["He has defeated us.", "He has hit us.", "He has run away from us."], "answer": 0, "explain": "defeated" },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: ___ they were in the hut, a scream was heard. (at the same time)", "answers": ["While", "When"], "explain": "While" },
+    { "level": "intermediate", "type": "mcq", "q": "What did Anne Frank write about?", "options": ["events in the annex, herself and humanity", "only the weather", "football matches"], "answer": 0, "explain": "annex, herself, humanity" },
+    { "level": "intermediate", "type": "wordform", "q": "Write the opposite: expensive ➜ ___", "answers": ["inexpensive", "cheap"], "explain": "inexpensive" },
+    { "level": "advanced", "type": "mcq", "q": "\"the man of iron was shaken to the soul\" shows that ...", "options": ["even calm, strong Holmes was deeply shocked", "Holmes was cold", "Holmes was angry with Watson"], "answer": 0, "explain": "contrast" },
+    { "level": "advanced", "type": "mcq", "q": "Why was a steep rock behind Crusoe's new home useful?", "options": ["Nothing could attack him from above.", "It gave shade only.", "It had fresh water."], "answer": 0, "explain": "security" },
+    { "level": "advanced", "type": "mcq", "q": "Which is the correct order of Crusoe's actions?", "options": ["think of safety ➜ check present place ➜ list conditions ➜ find new place", "find new place ➜ think of safety ➜ check present place", "list conditions ➜ build a ship ➜ leave"], "answer": 0, "explain": "problem, check, conditions, solution" },
+    { "level": "advanced", "type": "mcq", "q": "A diary is a kind of ___.", "options": ["personal record written day by day", "a novel", "a news report"], "answer": 0, "explain": "text types" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["He", "left", "because", "of", "there", "was", "no", "water."], "answer": 3, "explain": "because + clause (no of)" },
+    { "level": "advanced", "type": "mcq", "q": "\"a deep, muttered rumble, musical and yet menacing\". Menacing means ...", "options": ["threatening", "beautiful", "funny"], "answer": 0, "explain": "menacing = threatening" },
+    { "level": "advanced", "type": "mcq", "q": "You won't finish the book ___ you read every day.", "options": ["unless", "because", "and"], "answer": 0, "explain": "unless = if not" },
+    { "level": "advanced", "type": "mcq", "q": "Which closing is right for a letter to a bookshop manager beginning \"Dear Sir,\"?", "options": ["Yours faithfully,", "Love,", "Best wishes,"], "answer": 0, "explain": "formal" }
+  ]
+}

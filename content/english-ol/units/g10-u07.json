@@ -1,0 +1,765 @@
+{
+  "grade": 10,
+  "unit": 7,
+  "title": "Learning is Fun",
+  "book": {
+    "pupil": "Grade 10 Pupil's Book, Unit 7 (pages 64–80)",
+    "workbook": "Grade 10 Workbook, Unit 7 (pages 36–46)"
+  },
+  "skills": [
+    "bar-graph",
+    "reading-mcq",
+    "reading-comprehension",
+    "vocab-gap",
+    "tenses",
+    "story",
+    "text-types"
+  ],
+  "intro": "This unit is about learning through stories and having fun with English. You will learn how to **describe a bar chart**, read **fables, myths and folk tales** and find their morals, use the **present perfect continuous** (have been waiting), learn common **proverbs**, sort **adverbs** by what they tell us, and put a story in order.",
+  "objectives": [
+    "Describe a bar chart with most, many, a few, equal and the least",
+    "Read a Venn diagram and complete missing numbers",
+    "Know fables, myths and folk tales and find the moral of a fable",
+    "Use the present perfect continuous: She has been playing the piano since she was four.",
+    "Complete common proverbs: Unity is strength.",
+    "Sort adverbs: how, where, when, how often, how much, how probable",
+    "Order the events of a story and write an ending"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "Start here: learning English outside the classroom",
+      "summary": "Six students say how they improve their English.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Learning English (Pupil's Book Activity 01)",
+          "head": ["Student", "Activity", "How it helps"],
+          "rows": [
+            ["Chathura, Anuradhapura", "Reading", "expands vocabulary; teaches spelling and grammar"],
+            ["Sharon, Colombo", "Listening to English radio", "trains the ears; helps pronunciation"],
+            ["Fariz, Kalmunai", "Singing English songs", "helps pronunciation"],
+            ["Pubudu, Matara", "Writing a diary, essays, stories and poems", "practises writing"],
+            ["Bimali, Nuwara Eliya", "Speaking English with friends", "practises classroom English; builds confidence"],
+            ["Gowri, Vavuniya", "Watching cartoons, movies and dramas", "develops vocabulary, speaking and listening; shows English in real life"]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a01",
+            "type": "choose",
+            "title": "Who said it?",
+            "instructions": "Use the table. Choose the right student.",
+            "items": [
+              { "q": "Who says speaking with friends builds confidence?", "options": ["Bimali", "Sharon", "Pubudu"], "answer": 0, "explain": "Bimali speaks English with her friends." },
+              { "q": "Who keeps a diary in English?", "options": ["Pubudu", "Fariz", "Gowri"], "answer": 0, "explain": "Pubudu writes about his daily activities." },
+              { "q": "Two students say their activity helps pronunciation. Who are they?", "options": ["Sharon and Fariz", "Chathura and Gowri", "Bimali and Pubudu"], "answer": 0, "explain": "Listening to the radio (Sharon) and singing songs (Fariz)." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "charts",
+      "kind": "writing",
+      "title": "Describing a bar chart and a Venn diagram",
+      "summary": "Words for amounts help you describe data.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Words for amounts",
+          "head": ["Word", "Use it for"],
+          "rows": [
+            ["most of the students", "more than half: the biggest group"],
+            ["many students", "a large number"],
+            ["some students", "a middle number"],
+            ["a few students / only a few", "a small number"],
+            ["the least number of students", "the smallest group"],
+            ["equal / the same number", "two groups with the same value"]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a02",
+            "type": "fill",
+            "title": "Complete the description (Pupil's Book Activity 02)",
+            "instructions": "A bar chart shows the favourite English activities of 100 Grade 10 students. Reading story books is the tallest bar; listening is next; watching movies and singing songs are the same; speaking with family and friends is small; writing a diary is the smallest. Complete the description with words from the box.",
+            "bank": ["activity", "number of students", "most", "many", "equal", "a few", "least"],
+            "items": [
+              { "text": "The horizontal and the vertical axes represent the ___ and the number of students respectively.", "answers": ["activity"], "explain": "The activities are along the bottom (horizontal axis)." },
+              { "text": "The horizontal and the vertical axes represent the activity and the ___ respectively.", "answers": ["number of students"], "explain": "The numbers go up the side (vertical axis)." },
+              { "text": "Out of the 100 students, ___ of the students read English story books ...", "answers": ["most"], "explain": "The tallest bar: most." },
+              { "text": "... while ___ students listen to English radio stations.", "answers": ["many"], "explain": "The next tallest: many." },
+              { "text": "The number of students watching English movies and those singing English songs are ___.", "answers": ["equal"], "explain": "Two bars of the same height." },
+              { "text": "Only ___ students speak to their parents and friends in English.", "answers": ["a few"], "explain": "A small bar: only a few." },
+              { "text": "Writing in English for daily purposes is done by the ___ number of students.", "answers": ["least"], "explain": "The smallest bar: the least number." }
+            ]
+          }
+        },
+        {
+          "type": "chart",
+          "chart": {
+            "kind": "bar",
+            "title": "Extra-curricular activities of 50 boys and 50 girls in Grade 7 (Workbook Activity 01)",
+            "unit": "children",
+            "categories": ["Sports", "Singing or playing an instrument", "Dancing", "No extra-curricular activity"],
+            "series": [
+              { "name": "Boys", "values": [30, 10, 6, 4] },
+              { "name": "Girls", "values": [14, 13, 17, 6] }
+            ],
+            "yLabel": "Children"
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a03",
+            "type": "truefalse",
+            "title": "Read the chart",
+            "instructions": "Look at the bar chart of boys and girls. True or false?",
+            "items": [
+              { "statement": "Sports is the most popular activity among the boys.", "answer": true, "explain": "30 boys play sports." },
+              { "statement": "More boys than girls take part in dancing.", "answer": false, "explain": "Dancing: 6 boys, 17 girls." },
+              { "statement": "Dancing is the most popular activity among the girls.", "answer": true, "explain": "17 girls dance, more than 14 in sports." },
+              { "statement": "Fewer boys than girls play sports.", "answer": false, "explain": "30 boys and only 14 girls play sports." },
+              { "statement": "Ten children do no extra-curricular activity.", "answer": true, "explain": "4 boys + 6 girls = 10." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a04",
+            "type": "write",
+            "title": "Describe the chart (Workbook Activity 01)",
+            "instructions": "Write a description of the boys and girls bar chart.",
+            "prompt": "Say what the chart shows, compare boys and girls in each activity, and give a conclusion.",
+            "words": [90, 120],
+            "model": "The bar chart shows the extra-curricular activities of 50 boys and 50 girls in three parallel Grade 7 classes.\n\nSports is by far the most popular activity among the boys, with 30 boys taking part, compared with only 14 girls. On the other hand, dancing is the girls' favourite: 17 girls dance, while only 6 boys do. Singing or playing an instrument is almost equally popular, with 10 boys and 13 girls. A few children do not take part in any extra-curricular activity: 4 boys and 6 girls.\n\nOverall, boys prefer sports, while girls take part more evenly in all three activities.",
+            "checklist": [
+              "What the chart shows and who was asked.",
+              "Boys and girls compared for each activity.",
+              "Numbers copied correctly.",
+              "Comparing words: while, compared with, on the other hand.",
+              "A conclusion."
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "**A Venn diagram** (Pupil's Book Activity 03): 40 students in Sithum's class chose the kinds of story books they like: adventure stories, detective stories and folk tales. Every student likes at least one. Adventure only 2; adventure and detective only 6; folk tales and detective only 1; adventure and folk tales only 14; all three 9; detective only 3; folk tales only: ?"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a05",
+            "type": "fill",
+            "title": "Complete the Venn diagram",
+            "instructions": "Work out the missing numbers.",
+            "items": [
+              { "text": "How many students like folk tales only? ___", "answers": ["5", "five"], "hint": "Add all the other numbers and take them away from 40.", "explain": "2 + 6 + 1 + 14 + 9 + 3 = 35, and 40 − 35 = 5." },
+              { "text": "How many students like only detective stories? ___", "answers": ["3", "three"], "explain": "Detective stories only: 3." },
+              { "text": "How many students like adventure stories (alone or with others)? ___", "answers": ["31", "thirty-one"], "hint": "Add every part of the adventure circle: 2, 6, 14 and 9.", "explain": "2 + 6 + 14 + 9 = 31" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fables",
+      "kind": "reading",
+      "title": "Fables and their morals",
+      "summary": "A fable is a short story that teaches a moral. The characters are often animals that act and speak like people.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a06",
+            "type": "reading",
+            "title": "The Two Frogs (a Greek fable by Aesop)",
+            "instructions": "Read the fable and choose the moral (Pupil's Book Activity 04).",
+            "text": [
+              "Once there were two frogs living in a marsh. Unfortunately, during one hot summer the marsh dried up. One frog sorrowfully said to the other, \"We have been living in this marsh happily, but we can't live here anymore. We have to find another place to live.\" So they left the marsh to look for another place to live.",
+              "After a tiring journey they came to a deep well which contained a lot of water. One of the frogs said to the other, \"This is indeed a good place. Let us jump right in.\" But the other frog replied, \"I do not think so. How would we get out if this well dried up like the marsh?\""
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7",
+            "questions": [
+              { "kind": "choose", "q": "Why did the frogs leave the marsh?", "options": ["It dried up in a hot summer.", "A snake lived there.", "They wanted to travel."], "answer": 0, "evidence": "during one hot summer the marsh dried up" },
+              { "kind": "choose", "q": "Which is the moral of the story?", "options": ["Think before you leap.", "Appearances are deceptive.", "Things are not always what they seem."], "answer": 0, "explain": "The wise frog thought about how they would get out before jumping into the well." },
+              { "kind": "short", "q": "Why did the second frog not want to jump into the well?", "model": "If the well dried up like the marsh, they could not get out.", "keywords": [["dried", "dry", "get out"]], "evidence": "How would we get out if this well dried up like the marsh?" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a07",
+            "type": "reading",
+            "title": "Plucking up a Crop to Help it Grow (a Chinese fable)",
+            "instructions": "Read the fable and choose the moral.",
+            "text": [
+              "Once there lived a very impatient man. He did not like to wait for things to happen in their natural course. He always expected results too quickly. He went to his field every day. The growth of the crop was too slow for him.",
+              "\"I have been waiting for such a long time. My crop has not grown much,\" he thought. \"I must do something to make it grow faster.\" As a solution he pulled the plants up a little. They looked slightly taller. The man went home happily thinking he had helped the growth. But, on the following day, he saw that his entire crop had died."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7",
+            "questions": [
+              { "kind": "choose", "q": "Which is the moral of the story?", "options": ["Think before you leap.", "Quality is better than quantity.", "Patience is a virtue."], "answer": 2, "explain": "The man could not wait, and his impatience killed his crop." },
+              { "kind": "tf", "q": "Pulling the plants up made them grow faster.", "answer": false, "explain": "They only looked taller; the next day the whole crop had died.", "evidence": "his entire crop had died" },
+              { "kind": "choose", "q": "\"He did not like to wait for things to happen in their natural course.\" This shows he was ...", "options": ["impatient", "lazy", "kind"], "answer": 0, "evidence": "Once there lived a very impatient man." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a08",
+            "type": "reading",
+            "title": "Honour, Fire and Water (a French fable)",
+            "instructions": "Read the fable and choose the moral.",
+            "text": [
+              "Once, Honour, Fire and Water started on a journey to find new things and new places. After some time, they realized that they liked to see different things. \"We have been travelling together until now, but we might go in different ways. We must make plans about how to find each other,\" Fire said.",
+              "The others agreed and began to make plans. Fire said that they could always find him by his smoke. Water told them to look for signs like green vegetation and evening mist. But Honour apologetically said, \"You have to keep me with you all the time. If you lose me once, you will never be able to find me again.\""
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7",
+            "questions": [
+              { "kind": "choose", "q": "Which is the moral of the story?", "options": ["Don't be sorry for what is lost forever.", "Honesty is the best policy.", "Once you lose your good name, it is difficult to earn it again."], "answer": 2, "explain": "Honour is a good name. Once it is lost, it can't be found again." },
+              { "kind": "choose", "q": "How can the others find Water?", "options": ["by green vegetation and evening mist", "by smoke", "by keeping it with them"], "answer": 0, "evidence": "Water told them to look for signs like green vegetation and evening mist." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a09",
+            "type": "reading",
+            "title": "Education of the Young Lion (a Russian fable)",
+            "instructions": "Read the fable and answer the questions.",
+            "text": [
+              "Lion, the King of the jungle, wanted to find a teacher for his son. Fox, though clever, was a liar. Mole was methodical and careful, but he lacked foresight. Panther was a brave fighter, but he did not know anything about the law of the jungle or its politics. No animal was fit to be the teacher of the prince.",
+              "One day he found his old friend Eagle, the monarch of the birds. \"I have been trying to find a teacher for my son, but none of the animals are wise enough,\" Lion said. Then Eagle, as a favour to his friend, offered to teach him. The lion was overjoyed. His son would be learning from a king.",
+              "Time passed. The young lion finished his education and came home. \"The whole kingdom has been waiting for your return,\" said the father. \"Now tell us how your education has prepared you for kingship.\" \"Father, I know about all the needs of every bird,\" said the prince. \"I know about the seeds they eat, the eggs they lay and how they find food and water. I can even teach our animals how to build nests.\" The old king shook his head sadly. He realized that his son had not been taught what he needed most: the needs and interests of his own people."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7",
+            "questions": [
+              { "kind": "choose", "q": "Why was Fox not chosen as the teacher?", "options": ["He was a liar.", "He lacked foresight.", "He didn't know the law of the jungle."], "answer": 0, "evidence": "Fox, though clever, was a liar." },
+              { "kind": "choose", "q": "Why was the old king sad at the end?", "options": ["His son knew about birds, not about his own people.", "His son had failed his exams.", "Eagle had not taught him at all."], "answer": 0, "evidence": "his son had not been taught what he needed most: the needs and interests of his own people" },
+              { "kind": "choose", "q": "Which is the moral of the story?", "options": ["Education which does not prepare people to serve their society is fruitless.", "A hero is brave in deeds as well as words.", "Try before you trust."], "answer": 0, "explain": "The prince's education did not help him to rule his own people." },
+              { "kind": "choose", "q": "\"Mole lacked foresight.\" Foresight means ...", "options": ["the ability to plan for the future", "good eyesight", "courage"], "answer": 0, "explain": "fore = before; foresight = seeing what may happen later" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "present-perfect-continuous",
+      "kind": "grammar",
+      "title": "The present perfect continuous",
+      "summary": "An action that started in the past and is still going on, or has only just stopped.",
+      "learn": [
+        {
+          "type": "text",
+          "text": "In the fables: \"We **have been living** in this marsh happily.\" \"I **have been waiting** for such a long time.\" \"The whole kingdom **has been waiting** for your return.\" These actions started in the past and continued up to now."
+        },
+        {
+          "type": "structure",
+          "caption": "Present perfect continuous",
+          "rows": [
+            [
+              { "label": "Subject", "text": "She" },
+              { "label": "has / have", "text": "has" },
+              { "label": "been", "text": "been" },
+              { "label": "verb + -ing", "text": "playing" },
+              { "label": "for / since", "text": "the piano since she was four." }
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Positive, negative and questions",
+          "head": ["Form", "Example"],
+          "rows": [
+            ["Positive", "He has been painting the room. I have been waiting for an hour."],
+            ["Negative", "She hasn't been feeling well. They haven't been playing chess."],
+            ["Question", "Has he been living here for a long time? How long have you been playing in the mud?"]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "**for** + a length of time (for an hour, for seven years); **since** + the starting point (since she was four, since 2020, since morning)."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "I **have been learning** English **for** seven years.", "ok": true },
+            { "text": "Sumali **has been waiting** for the train **for** half an hour.", "ok": true },
+            { "text": "She has been playing the piano for she was four.", "ok": false, "note": "A starting point needs since: since she was four." },
+            { "text": "I have been wait here for an hour.", "ok": false, "note": "Use the -ing form: have been waiting." },
+            { "text": "They has been studying.", "ok": false, "note": "They ➜ have been studying." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g10u07-a10",
+          "type": "fill",
+          "title": "Have been doing (Workbook Activity 03)",
+          "instructions": "Fill in the blanks with the present perfect continuous of the verb in brackets.",
+          "items": [
+            { "text": "She ___ the piano since she was four. (play)", "answers": ["has been playing"], "explain": "has been playing" },
+            { "text": "I ___ English for seven years. (learn)", "answers": ["have been learning"], "explain": "have been learning" },
+            { "text": "You ___ TV for a long time now. (watch)", "answers": ["have been watching"], "explain": "have been watching" },
+            { "text": "Sumali ___ for the train for half an hour. (wait)", "answers": ["has been waiting"], "explain": "has been waiting" },
+            { "text": "The boys ___. They have been playing rugger. (not fight)", "answers": ["have not been fighting", "haven't been fighting"], "explain": "have not been fighting" }
+          ]
+        },
+        {
+          "id": "g10u07-a11",
+          "type": "sort",
+          "title": "Positive, negative or question? (Pupil's Book Activity 07)",
+          "instructions": "Sort the sentences.",
+          "bins": ["Positive", "Negative", "Question"],
+          "items": [
+            { "text": "She's been living there for thirty years.", "bin": 0 },
+            { "text": "I've been waiting here for the bus for over an hour.", "bin": 0 },
+            { "text": "She has been cleaning her room.", "bin": 0 },
+            { "text": "She hasn't been sleeping.", "bin": 1 },
+            { "text": "For how long has the old lady been living in that house?", "bin": 2 },
+            { "text": "How long have you been playing in the mud?", "bin": 2 },
+            { "text": "Has Himali been sleeping all this time?", "bin": 2 }
+          ]
+        },
+        {
+          "id": "g10u07-a12",
+          "type": "dialogue",
+          "title": "Why? (Pupil's Book Activity 06)",
+          "instructions": "Complete the replies with the present perfect continuous. Example: A: I saw your family at the cinema the other day. B: Yes, we have been going there every weekend.",
+          "lines": [
+            { "who": "A", "text": "Your hands are wet!" },
+            { "who": "B", "text": "I ___ the plants. (water)", "answers": ["have been watering", "'ve been watering"], "hint": "have been + water + -ing" },
+            { "who": "A", "text": "Why are your eyes red? Have you been crying?" },
+            { "who": "B", "text": "No. I ___ onions. (peel)", "answers": ["have been peeling", "'ve been peeling"] },
+            { "who": "A", "text": "Your sister looks unfit." },
+            { "who": "B", "text": "Yes, she ___ lately. (not exercise)", "answers": ["has not been exercising", "hasn't been exercising"], "hint": "she + has not been + -ing" }
+          ],
+          "explain": "The present perfect continuous explains a situation now with an action that has been going on: wet hands, red eyes."
+        }
+      ],
+      "remember": [
+        "has / have + been + verb-ing: I have been waiting for an hour.",
+        "for + a length of time; since + a starting point.",
+        "It explains what we see now: Your hands are wet. I have been watering the plants."
+      ]
+    },
+    {
+      "id": "myths",
+      "kind": "reading",
+      "title": "Myths: Bhrigu and Orpheus",
+      "summary": "A myth is an ancient story about gods, humans and supernatural events. It tries to explain the world.",
+      "blocks": [
+        {
+          "type": "passage",
+          "title": "Bhrigu and the Three Gods (an Indian myth)",
+          "text": "Once, the great sages of India held an assembly to discuss religious and philosophical matters. They asked: \"Of the three predominating gods, Brahma, Siva and Vishnu, who is the greatest and most worthy of worship?\" They could not reach a conclusion, so they chose the sage Bhrigu to meet the three gods and test them.\n\nFirst Bhrigu went to meet god Brahma and **neglected** the proper forms of **respect**. Brahma very angrily **reproached** Bhrigu, but when Bhrigu **apologized** and asked for **forgiveness**, Brahma forgave him. Next, Bhrigu went to god Siva's palace. There too he **omitted** the forms of respect. Siva became **furious** and was ready to burn him with his third eye. Bhrigu had to beg for forgiveness. At last Siva **relented** and let him go.\n\nFinally Bhrigu went to see god Vishnu. Vishnu was sleeping, and Bhrigu kicked him in the chest. Vishnu woke up immediately and asked Bhrigu if he had hurt his foot. Then he kindly massaged Bhrigu's foot. Upon this, Bhrigu **declared** Vishnu most worthy of worship because he conquered with kindness.",
+          "source": "Grade 10 Pupil's Book, Unit 7 (adapted from Weigel, Mythology)"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a13",
+            "type": "match",
+            "title": "Words from the myth (Pupil's Book Activity 09)",
+            "instructions": "Match each word with its meaning.",
+            "leftLabel": "Word",
+            "rightLabel": "Meaning",
+            "pairs": [
+              { "left": "assembly", "right": "a gathering of people for a common purpose" },
+              { "left": "neglect", "right": "fail to care for properly" },
+              { "left": "respect", "right": "due regard for the feelings and rights of others" },
+              { "left": "reproach", "right": "tell someone you are disappointed in what they did" },
+              { "left": "apologize", "right": "say you are sorry for something you did wrong" },
+              { "left": "forgiveness", "right": "stopping being angry with someone for an offence" },
+              { "left": "omit", "right": "fail or forget to do" },
+              { "left": "furious", "right": "extremely angry" },
+              { "left": "relent", "right": "become less severe" },
+              { "left": "declare", "right": "say something firmly and officially" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a14",
+            "type": "reading",
+            "title": "Orpheus and Eurydice (a Greek myth)",
+            "instructions": "Read the myth and answer the questions (Pupil's Book Activities 11 and 12).",
+            "text": [
+              "Once there was a famous musician called Orpheus. He was considered the greatest musician of the time. Apollo, the Greek god of music, admired him very much and presented him with a lyre, a musical instrument. No one could resist his music. Humans and gods alike were charmed by his music. It was said that even wild beasts used to sit and listen to him.",
+              "Meanwhile Orpheus met a wood nymph called Eurydice. They fell in love with each other and got married. One day Eurydice had the misfortune of stepping on a snake. The snake bit her and she died. Orpheus was heartbroken. He refused to accept that his wife was dead. Orpheus was a brave man. He decided to go to the land of the dead to bring his wife back. He was not afraid to take on such a perilous journey.",
+              "After travelling for a long time, he reached the shores of the River Styx, the river which separated the world of the living and the world of the dead. There, he met Charon, the boatman of the underworld. Charon refused to take Orpheus in his boat. \"No one but the dead can enter the underworld,\" he said. But clever Orpheus, playing his lyre, persuaded Charon to row him across the river. Then, he charmed Cerberus, the enormous three-headed guardian dog of the underworld, with his music. The dog let him pass.",
+              "Hades and Persephone, the king and the queen of the underworld, were amazed by the purpose of his visit. They were also enchanted by his music and felt sorry for him. \"I will give you one chance,\" Hades said. \"If you don't look back until you reach the world of the living, she will be yours. But if you break your promise, she will turn into a spirit again.\"",
+              "Orpheus agreed and began the journey. But, as he stepped from the cave of the underworld, he became impatient. He turned back to look at his wife. Sadly, Eurydice had not yet fully emerged. At once she sank back murmuring \"farewell\"."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7 (adapted from Cotterell, Classical Mythology)",
+            "questions": [
+              { "kind": "short", "q": "Why was Orpheus called a great musician?", "model": "No one could resist his music: humans, gods and even wild beasts were charmed by it.", "keywords": [["resist", "charmed", "beasts", "listen"]], "evidence": "No one could resist his music." },
+              { "kind": "choose", "q": "What happened to Eurydice?", "options": ["A snake bit her and she died.", "She went to the land of the dead to find Orpheus.", "She became a musician."], "answer": 0, "evidence": "The snake bit her and she died." },
+              { "kind": "choose", "q": "Whom did Orpheus meet on his way to the underworld?", "options": ["Charon, the boatman, and Cerberus, the three-headed dog", "Apollo and Persephone", "a wood nymph"], "answer": 0, "evidence": "he met Charon, the boatman of the underworld" },
+              { "kind": "choose", "q": "How did he convince everybody to let him take Eurydice back?", "options": ["with his music", "with money", "by fighting them"], "answer": 0, "evidence": "They were also enchanted by his music and felt sorry for him." },
+              { "kind": "short", "q": "Why was Orpheus not successful?", "model": "He became impatient and looked back at his wife before she had fully come out of the underworld, so he broke his promise.", "keywords": [["looked back", "turned back", "impatient", "promise"]], "evidence": "he became impatient. He turned back to look at his wife." },
+              { "kind": "choose", "q": "\"Orpheus undertook a perilous journey.\" Perilous means ...", "options": ["easy", "challenging", "dangerous"], "answer": 2, "explain": "perilous = full of danger (peril)" },
+              { "kind": "choose", "q": "\"Charon refused to take Orpheus in his boat.\" Refused means ...", "options": ["declined", "agreed", "promised"], "answer": 0 },
+              { "kind": "choose", "q": "\"Orpheus persuaded Charon to row him across.\" Persuaded means ...", "options": ["discouraged", "forced", "convinced"], "answer": 2 },
+              { "kind": "choose", "q": "\"Eurydice had the misfortune to step on a snake.\" Misfortune means ...", "options": ["bad luck", "ability", "fear"], "answer": 0 },
+              { "kind": "choose", "q": "\"Apollo admired Orpheus very much.\" Admired means ...", "options": ["envied", "held in high regard", "feared"], "answer": 1 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "folk-tales",
+      "kind": "reading",
+      "title": "Folk tales and proverbs",
+      "summary": "A folk tale comes from one culture and was passed on by word of mouth. Many teach a proverb.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a15",
+            "type": "reading",
+            "title": "The bundle of sticks",
+            "instructions": "Read the folk tale and answer the questions (Pupil's Book Activity 14).",
+            "text": [
+              "Once there was a man who had four sons. They were always fighting with each other. The father was worried and wanted to teach them a good lesson.",
+              "When he was very ill and lay dying in his bed, he asked his sons to come to him. When they came, the old father gave them a bundle of sticks and said, \"Can you break these sticks?\" The first son tried to break it, but failed. Then it was the turn of the second son. He thought it would be an easy task, but nothing happened. Then, the third son tried to break it, but he couldn't do anything either.",
+              "Meanwhile, the youngest son jeered at his brothers and thought they were very incompetent. He thought he was very clever and took one stick at a time and easily broke all of them.",
+              "The old father then smiled at his sons and said, \"Children, do you understand what happened? It is always easy to break the sticks one by one, but when they are bundled together, none of you could break them. In the same way, the four of you should always be together. No one will be able to hurt you then.\" The four brothers realised what their father was trying to teach them and forgot all their enmity. From that day onwards, they never fought with each other and lived together in peace and harmony."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 7",
+            "questions": [
+              { "kind": "short", "q": "List the characters in the tale.", "model": "The father and his four sons.", "keywords": [["father"], ["sons", "son", "brothers"]] },
+              { "kind": "short", "q": "Who succeeded in breaking the sticks, and how?", "model": "The youngest son. He broke them one at a time.", "keywords": [["youngest"], ["one", "each"]], "evidence": "took one stick at a time and easily broke all of them" },
+              { "kind": "choose", "q": "What does \"they\" in the last sentence refer to?", "options": ["the four brothers", "the sticks", "the father and the sons"], "answer": 0 },
+              { "kind": "choose", "q": "Which proverb goes with this story?", "options": ["Unity is strength.", "Better late than never.", "Look before you leap."], "answer": 0, "explain": "Together, the sticks (and the brothers) are strong." },
+              { "kind": "choose", "q": "\"The youngest son jeered at his brothers.\" Jeered means ...", "options": ["laughed at them rudely", "helped them", "thanked them"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a16",
+            "type": "match",
+            "title": "Complete the proverbs (Workbook Activity 02)",
+            "instructions": "Match the beginning of each proverb with its ending.",
+            "pairs": [
+              { "left": "Unity is", "right": "strength." },
+              { "left": "Birds of a feather", "right": "flock together." },
+              { "left": "Courtesy costs", "right": "nothing." },
+              { "left": "A friend in need is", "right": "a friend indeed." },
+              { "left": "Honesty is", "right": "the best policy." },
+              { "left": "Two heads are", "right": "better than one." },
+              { "left": "Knowledge is", "right": "power." },
+              { "left": "Better late", "right": "than never." },
+              { "left": "Necessity is", "right": "the mother of invention." },
+              { "left": "Prevention is", "right": "better than cure." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a17",
+            "type": "match",
+            "title": "More proverbs (Workbook Activity 02)",
+            "instructions": "Match the beginning of each proverb with its ending.",
+            "pairs": [
+              { "left": "Example is", "right": "better than precept." },
+              { "left": "A man is known", "right": "by his friends." },
+              { "left": "Time and tide", "right": "wait for no man." },
+              { "left": "All work and no play", "right": "makes Jack a dull boy." },
+              { "left": "Well begun is", "right": "half done." },
+              { "left": "Where there's a will,", "right": "there's a way." },
+              { "left": "A bad workman", "right": "always blames his tools." },
+              { "left": "Good words are", "right": "worth much and cost little." },
+              { "left": "Waste not,", "right": "want not." },
+              { "left": "Look", "right": "before you leap." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stone-mason",
+      "kind": "reading",
+      "title": "Putting a story in order: The Stone Mason",
+      "summary": "A folk tale from China (Workbook Activity 07).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a18",
+            "type": "order",
+            "mode": "sentences",
+            "title": "The Stone Mason",
+            "instructions": "Put the parts of the story in the right order. The first one is done for you.",
+            "items": [
+              {
+                "parts": [
+                  "A long time ago, there lived a stone mason who cut slabs of stone out of a huge rock and sold them.",
+                  "One day he delivered a gravestone to a wealthy man's house and wished to be rich. A mountain spirit said, \"Your wish will be granted.\"",
+                  "When he reached home, he found a grand house full of beautiful things instead of his hut.",
+                  "One day he saw a prince in a carriage with a golden umbrella, and longed to be a prince.",
+                  "The next moment, he was a prince seated in a grand carriage.",
+                  "But his golden umbrella could not keep the sun out, so he wished to be the sun.",
+                  "He was proud to be the sun and shot his rays everywhere.",
+                  "Then a cloud covered the earth, so he wished to be the cloud.",
+                  "As a cloud, he made it rain so hard that crops were destroyed and villages were flooded.",
+                  "But he could do nothing to the rock on the mountainside, so he wished to be the rock.",
+                  "Then a man broke pieces off the rock with his tools, and he wished to be a man again.",
+                  "From that time he worked as hard as before and was truly happy."
+                ],
+                "hint": "Each wish is for something stronger than before: rich man, prince, sun, cloud, rock, and back to a man.",
+                "explain": "Each time he found something mightier, until he learnt that a common man was mightier than the rock."
+              }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a19",
+            "type": "choose",
+            "title": "What is the lesson?",
+            "instructions": "Choose the best lesson of The Stone Mason.",
+            "items": [
+              { "q": "What lesson can we learn from this story?", "options": ["Be happy with who you are.", "Always wish to be a prince.", "The sun is stronger than a cloud."], "answer": 0, "explain": "He was only truly happy when he stopped wishing to be someone else." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a20",
+            "type": "write",
+            "title": "Why the Sun and the Moon Live in the Sky (Workbook Activity 08)",
+            "instructions": "Read the start of this Nigerian folk tale, then continue it with a good ending.",
+            "prompt": "Once upon a time, the sun, his wife the moon, and the water lived on the earth. They were good friends. The sun kept inviting the water to visit, but the water said, \"I have to come with all my people. Your house will not be spacious enough.\" So the sun and the moon built a huge house and invited the water to visit them. What happened next?",
+            "words": [80, 120],
+            "model": "The water came with all his people: fish, crabs, snakes and every creature of the sea. Soon the water was knee-deep in the house. \"Shall more of my people come in?\" asked the water. \"Yes, come in,\" said the sun politely. More and more water flowed in until it reached the roof. The sun and the moon had to sit on top of the roof. Still the water kept coming. At last, the sun and the moon had nowhere to go, so they jumped up into the sky. They liked it there so much that they have lived in the sky ever since, and the water has covered much of the earth.",
+            "checklist": [
+              "The story continues from where it stopped.",
+              "The events are in time order.",
+              "The ending explains why the sun and the moon live in the sky.",
+              "I used the past tense.",
+              "Speech is in quotation marks."
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a21",
+            "type": "match",
+            "title": "Types of stories (Pupil's Book Activity 16)",
+            "instructions": "Match each kind of story with its description.",
+            "pairs": [
+              { "left": "detective stories", "right": "the main character investigates crimes" },
+              { "left": "adventure stories", "right": "characters are involved in dangerous or exciting pursuits" },
+              { "left": "fairy tales", "right": "about fairies and magical creatures, usually for children" },
+              { "left": "folk tales", "right": "handed down from generation to generation by word of mouth" },
+              { "left": "science fiction", "right": "about science and technology of the future" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "adverbs",
+      "kind": "vocabulary",
+      "title": "Kinds of adverbs and opposites",
+      "summary": "Adverbs answer different questions.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a22",
+            "type": "sort",
+            "title": "What does the adverb tell us? (Workbook Activity 04)",
+            "instructions": "Sort the adverbs.",
+            "bins": ["How", "Where", "When", "How often", "How much", "How probable"],
+            "items": [
+              { "text": "slowly", "bin": 0 },
+              { "text": "bravely", "bin": 0 },
+              { "text": "beautifully", "bin": 0 },
+              { "text": "here", "bin": 1 },
+              { "text": "everywhere", "bin": 1 },
+              { "text": "nearby", "bin": 1 },
+              { "text": "today", "bin": 2 },
+              { "text": "tomorrow", "bin": 2 },
+              { "text": "immediately", "bin": 2 },
+              { "text": "sometimes", "bin": 3 },
+              { "text": "regularly", "bin": 3 },
+              { "text": "annually", "bin": 3 },
+              { "text": "very", "bin": 4 },
+              { "text": "extremely", "bin": 4 },
+              { "text": "completely", "bin": 4 },
+              { "text": "probably", "bin": 5 },
+              { "text": "definitely", "bin": 5 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a23",
+            "type": "fill",
+            "title": "Choose an adverb (Workbook Activity 05)",
+            "instructions": "Complete each sentence with a suitable adverb from the box.",
+            "bank": ["splendidly", "everywhere", "beautifully", "always", "tomorrow", "definitely"],
+            "items": [
+              { "text": "The school orchestra performed ___. (how)", "answers": ["splendidly", "beautifully", "well"], "explain": "How did they perform? splendidly" },
+              { "text": "Children looked for the lost dog ___. (where)", "answers": ["everywhere"], "explain": "Where? everywhere" },
+              { "text": "The actress dresses ___. (how)", "answers": ["beautifully", "splendidly", "nicely"], "explain": "How? beautifully" },
+              { "text": "He ___ fulfils his promises. (how often)", "answers": ["always", "regularly"], "explain": "How often? always" },
+              { "text": "Father will come home ___. (when)", "answers": ["tomorrow", "today"], "explain": "When? tomorrow" },
+              { "text": "We will ___ pay you back. (how probable)", "answers": ["definitely", "surely", "probably"], "explain": "How probable? definitely" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u07-a24",
+            "type": "match",
+            "title": "Opposites (Workbook Activity 06)",
+            "instructions": "Match each word with its opposite.",
+            "pairs": [
+              { "left": "superior", "right": "inferior" },
+              { "left": "extravagant", "right": "thrifty" },
+              { "left": "abundant", "right": "scarce" },
+              { "left": "ancestor", "right": "descendant" },
+              { "left": "appoint", "right": "dismiss" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "I have been learning English since seven years.", "right": "I have been learning English for seven years.", "why": "for + a length of time; since + a starting point." },
+            { "wrong": "She has been play the piano.", "right": "She has been playing the piano.", "why": "has been + -ing." },
+            { "wrong": "Most of the student read story books.", "right": "Most of the students read story books.", "why": "most of the + plural noun." },
+            { "wrong": "The number of boys and girls are equal in dancing.", "right": "More girls than boys take part in dancing.", "why": "Check the chart: 17 girls, 6 boys." },
+            { "wrong": "Unity is power.", "right": "Unity is strength. (Knowledge is power.)", "why": "Learn proverbs exactly." },
+            { "wrong": "The moral of the story is that the frog jumped.", "right": "The moral is: Think before you leap.", "why": "A moral is a lesson for life, not an event." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Describe a chart with most, many, some, a few, equal, the least.",
+            "Fable: a short story with a moral, often with animals. Myth: an ancient story about gods. Folk tale: passed down by word of mouth.",
+            "Present perfect continuous: has / have been + -ing; for a length of time, since a starting point.",
+            "Proverbs: Unity is strength. Prevention is better than cure. Look before you leap.",
+            "Adverbs tell how, where, when, how often, how much and how probable.",
+            "Opposites: superior / inferior, abundant / scarce, ancestor / descendant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper II Test 14 (b): a bar graph", "Describing bars with most, many, a few, equal, the least, and comparing two groups"],
+            ["Paper I Test 7: a story with multiple-choice questions", "Reading a fable or folk tale and choosing the moral or meaning"],
+            ["Paper II Test 15: reading comprehension", "Answering questions on a myth: why, how, word meanings"],
+            ["Paper II Test 10: tenses", "Present perfect continuous with for and since"],
+            ["Paper II Test 16: a story", "Ordering events and writing an ending to a folk tale"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "When the question asks for the **moral** or the **lesson**, give a general rule for life (Be happy with who you are), not a fact from the story (He became a rock)."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "A short story with a moral, often with talking animals", "back": "a fable" },
+    { "front": "An ancient story about gods that explains the world", "back": "a myth" },
+    { "front": "A story passed down by word of mouth in one culture", "back": "a folk tale" },
+    { "front": "Moral of The Two Frogs", "back": "Think before you leap." },
+    { "front": "Moral of Plucking up a Crop", "back": "Patience is a virtue." },
+    { "front": "Moral of Honour, Fire and Water", "back": "Once you lose your good name, it is difficult to earn it again." },
+    { "front": "Proverb of the bundle of sticks", "back": "Unity is strength." },
+    { "front": "Present perfect continuous: the pattern", "back": "has / have + been + verb-ing" },
+    { "front": "for or since? ___ seven years", "back": "for (a length of time)" },
+    { "front": "for or since? ___ she was four", "back": "since (a starting point)" },
+    { "front": "Your hands are wet! (water the plants)", "back": "I have been watering the plants." },
+    { "front": "perilous", "back": "dangerous" },
+    { "front": "persuade", "back": "convince someone to do something" },
+    { "front": "furious", "back": "extremely angry" },
+    { "front": "relent", "back": "become less severe; give in" },
+    { "front": "foresight", "back": "the ability to plan for the future" },
+    { "front": "Opposite of abundant", "back": "scarce" },
+    { "front": "Opposite of extravagant", "back": "thrifty" },
+    { "front": "Opposite of ancestor", "back": "descendant" },
+    { "front": "Prevention is ...", "back": "better than cure." },
+    { "front": "Where there's a will, ...", "back": "there's a way." },
+    { "front": "Time and tide ...", "back": "wait for no man." },
+    { "front": "Words for a small number in a chart", "back": "a few / only a few" },
+    { "front": "Kind of adverb: probably, definitely", "back": "how probable" },
+    { "front": "Stories about science and technology of the future", "back": "science fiction" }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "A short story that teaches a moral, often with animals, is a ___.", "options": ["fable", "myth", "biography"], "answer": 0, "explain": "fable" },
+    { "level": "easy", "type": "mcq", "q": "I have been learning English ___ seven years.", "options": ["for", "since", "from"], "answer": 0, "explain": "for + a length of time" },
+    { "level": "easy", "type": "mcq", "q": "Unity is ___.", "options": ["strength", "power", "nothing"], "answer": 0, "explain": "Unity is strength." },
+    { "level": "easy", "type": "fill", "q": "Type the missing word: She has been ___ the piano since she was four. (play)", "answers": ["playing"], "explain": "has been + -ing" },
+    { "level": "easy", "type": "tf", "q": "\"Abundant\" is the opposite of \"scarce\".", "options": ["True", "False"], "answer": 0, "explain": "abundant = plenty; scarce = very little" },
+    { "level": "easy", "type": "match", "q": "Match the story types.", "pairs": [{ "left": "detective story", "right": "investigates a crime" }, { "left": "science fiction", "right": "technology of the future" }, { "left": "fairy tale", "right": "magical creatures" }], "explain": "Each type has its own kind of story." },
+    { "level": "easy", "type": "mcq", "q": "In a bar chart, the smallest bar shows the ___ number.", "options": ["least", "most", "equal"], "answer": 0, "explain": "the least number" },
+    { "level": "easy", "type": "mcq", "q": "Which word tells HOW something is done?", "options": ["slowly", "tomorrow", "here"], "answer": 0, "explain": "slowly = how" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: Sumali ___ for the train for half an hour. (wait)", "answers": ["has been waiting"], "explain": "has been waiting" },
+    { "level": "intermediate", "type": "mcq", "q": "What is the moral of the story of the impatient farmer who pulled up his crop?", "options": ["Patience is a virtue.", "Quality is better than quantity.", "Look before you leap."], "answer": 0, "explain": "His impatience killed the crop." },
+    { "level": "intermediate", "type": "order", "q": "Put the words in order.", "words": ["How", "long", "have", "you", "been", "waiting?"], "explain": "How long + have + subject + been + -ing?" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["She", "has", "been", "living", "there", "since", "thirty", "years."], "answer": 5, "explain": "thirty years is a length of time: for." },
+    { "level": "intermediate", "type": "reading", "q": "\"Orpheus undertook a perilous journey to the underworld.\" Perilous means ...", "options": ["dangerous", "easy", "short"], "answer": 0, "explain": "perilous = full of peril (danger)" },
+    { "level": "intermediate", "type": "mcq", "q": "Prevention is ___.", "options": ["better than cure", "the mother of invention", "half done"], "answer": 0, "explain": "Prevention is better than cure." },
+    { "level": "intermediate", "type": "reading", "q": "Boys: sports 30, dancing 6. Girls: sports 14, dancing 17. Which sentence is true?", "options": ["Dancing is more popular among girls than boys.", "More girls than boys play sports.", "Boys and girls dance equally."], "answer": 0, "explain": "17 girls dance, only 6 boys." },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: Why are your eyes red? B: I have been ___ onions. (peel)", "answers": ["peeling"], "explain": "have been peeling" },
+    { "level": "advanced", "type": "rewrite", "q": "Make it negative: The boys have been fighting.", "answers": ["The boys {have not|haven't} been fighting"], "explain": "have not been + -ing" },
+    { "level": "advanced", "type": "mcq", "q": "In the Venn diagram, 35 of 40 students are in the other parts. How many like folk tales only?", "options": ["5", "35", "40"], "answer": 0, "explain": "40 − 35 = 5" },
+    { "level": "advanced", "type": "mcq", "q": "Why was Orpheus not successful?", "options": ["He became impatient and looked back.", "Charon refused to row him.", "Hades refused to give a chance."], "answer": 0, "explain": "He broke his promise not to look back." },
+    { "level": "advanced", "type": "mcq", "q": "\"The old king realized his son had not been taught the needs and interests of his own people.\" The moral is ...", "options": ["Education which does not prepare people to serve their society is fruitless.", "Try before you trust.", "A hero is brave in deeds and words."], "answer": 0, "explain": "The prince learnt about birds, not his own people." },
+    { "level": "advanced", "type": "wordform", "q": "Complete with the opposite of \"superior\": The tea was rejected because it was of ___ quality.", "answers": ["inferior"], "explain": "superior / inferior" },
+    { "level": "advanced", "type": "mcq", "q": "\"Siva became furious but at last relented.\" Relented means ...", "options": ["became less angry and gave in", "became more angry", "ran away"], "answer": 0, "explain": "relent = become less severe" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["Most", "of", "the", "student", "read", "story", "books."], "answer": 3, "explain": "most of the + plural: students" },
+    { "level": "advanced", "type": "mcq", "q": "What lesson does The Stone Mason teach?", "options": ["Be happy with who you are.", "Always try to be the strongest.", "The rock is mighty."], "answer": 0, "explain": "He was truly happy only when he stopped wishing to be someone else." }
+  ]
+}

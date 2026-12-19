@@ -1,0 +1,128 @@
+{
+  "number": 2,
+  "id": "paragraph",
+  "title": "Paragraph writing",
+  "where": "Paper I · Test 8",
+  "formats": ["Paragraph"],
+  "intro": "A paragraph is a group of sentences about **one topic**. It starts with a **topic sentence** that says what the paragraph is about, gives **three or more supporting points**, and ends with a **closing sentence**.\n\nIn Paper I Test 8 you choose one of two topics and write about 50 to 60 words. It is only 5 marks, but in 2024 almost a quarter of the candidates scored 0. Plan for one minute before you write.",
+  "exam": {
+    "where": "Paper I · Test 8 (one of two topics)",
+    "words": "About 50 to 60 words",
+    "marks": "5 marks: Content 2, Language 3",
+    "pattern": "Every year since 2016. Topics are about **people** (best friend, a helpful person, an interesting person), **places** (home area, a place to visit), **things you like** (favourite book, food, sport, a TV programme) and **school life** (sports meet, library, health habits). Content needs **at least three points** on the topic."
+  },
+  "structure": [
+    { "part": "Topic sentence", "what": "Say what the paragraph is about.", "example": "My favourite sport is cricket." },
+    { "part": "Point 1", "what": "The first idea, with a detail.", "example": "I play it with my friends every evening on the school ground." },
+    { "part": "Point 2", "what": "A second idea. Start with Also or Secondly.", "example": "Cricket keeps me fit and teaches me teamwork." },
+    { "part": "Point 3", "what": "A third idea.", "example": "I also enjoy watching the Sri Lankan team play." },
+    { "part": "Closing sentence", "what": "Finish with your feeling or a hope.", "example": "One day, I hope to play for my province." }
+  ],
+  "vocabulary": [
+    { "word": "topic sentence", "meaning": "the first sentence; it tells the main idea", "example": "Travelling has many advantages." },
+    { "word": "support", "meaning": "to give reasons or examples for an idea", "example": "Support each point with a detail." },
+    { "word": "advantage", "meaning": "a good point; something that helps", "example": "One advantage of travelling is learning about new places." },
+    { "word": "experience", "meaning": "something that happens to you", "example": "It was an unforgettable experience." },
+    { "word": "valuable", "meaning": "very useful or important", "example": "Good friends are valuable." },
+    { "word": "relaxed", "meaning": "calm, not worried", "example": "Music makes me feel relaxed." }
+  ],
+  "patterns": [
+    { "pattern": "My favourite ___ is ___.", "use": "A topic sentence about something you like", "example": "My favourite food is string hoppers." },
+    { "pattern": "___ has many advantages.", "use": "A topic sentence about benefits", "example": "Using a library has many advantages." },
+    { "pattern": "First, ... / Firstly, ...", "use": "Introducing the first point", "example": "First, it helps us to relax." },
+    { "pattern": "Also, ... / Secondly, ...", "use": "Adding the next point", "example": "Also, we can make new friends." },
+    { "pattern": "For example, ...", "use": "Giving an example", "example": "For example, she helps old people to cross the road." },
+    { "pattern": "Therefore, ...", "use": "Showing a result or conclusion", "example": "Therefore, everyone should read books." },
+    { "pattern": "I will never forget ...", "use": "Closing a paragraph about a memory", "example": "I will never forget that day." }
+  ],
+  "guided": [
+    {
+      "id": "ws02-g1",
+      "type": "choose",
+      "title": "Which is the topic sentence?",
+      "instructions": "Choose the best first sentence for each paragraph.",
+      "items": [
+        { "q": "A paragraph about \"The value of friends\"", "options": ["Friends are very valuable in our lives.", "My friend has a red bicycle.", "Yesterday I went to school."], "answer": 0, "why": [null, "This is a small detail, not the main idea.", "This is not about friends at all."], "explain": "A topic sentence states the main idea of the whole paragraph." },
+        { "q": "A paragraph about \"A place to visit\"", "options": ["There are many buses in Kandy.", "Sigiriya is a wonderful place to visit.", "I like rice and curry."], "answer": 1, "explain": "It names the place and says why it is worth visiting." },
+        { "q": "A paragraph about \"My favourite book\"", "options": ["Books have many pages.", "I read every day.", "My favourite book is \"Madol Doova\" by Martin Wickramasinghe."], "answer": 2, "explain": "It names the book: that is the topic." }
+      ]
+    },
+    {
+      "id": "ws02-g2",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Put the paragraph in order",
+      "instructions": "Tap the sentences in the right order: topic sentence, three points, closing.",
+      "items": [
+        { "parts": ["Using a library has many advantages.", "First, we can borrow books free of charge.", "Also, it is a quiet place to study.", "We can read newspapers and find information for our projects, too.", "Therefore, every student should use the library regularly."], "explain": "Topic sentence, First, Also, too, Therefore." }
+      ]
+    },
+    {
+      "id": "ws02-g3",
+      "type": "fill",
+      "title": "Linking words",
+      "instructions": "Choose the linking word for each gap.",
+      "bank": ["First", "Also", "For example", "Therefore"],
+      "items": [
+        { "text": "Exercise is good for us. ___, it keeps our body fit.", "answers": ["First"], "explain": "First introduces the first point." },
+        { "text": "___, it makes our mind fresh.", "answers": ["Also"], "explain": "Also adds another point." },
+        { "text": "There are many easy exercises. ___, we can walk or ride a bicycle.", "answers": ["For example"], "explain": "For example introduces an example." },
+        { "text": "___, we should exercise every day.", "answers": ["Therefore"], "explain": "Therefore gives the conclusion." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "steps",
+    "topic": "A helpful person (Paper I Test 8, 2020)",
+    "paragraphs": [
+      {
+        "heading": "Your paragraph",
+        "steps": [
+          { "ask": "Who is the helpful person? (topic sentence)", "starter": "The most helpful person I know is ", "example": "The most helpful person I know is our neighbour, Mrs. Silva." },
+          { "ask": "Who is this person? Give one detail.", "starter": "She ", "hint": "Use she or he and is / has / works.", "example": "She is a retired teacher who lives next to our house." },
+          { "ask": "Point 1: how does this person help?", "starter": "First, ", "example": "First, she helps the children in our lane with their studies." },
+          { "ask": "Point 2: another way this person helps.", "starter": "Also, ", "example": "Also, she visits sick people and takes food for them." },
+          { "ask": "Point 3: an example of a time this person helped.", "starter": "For example, ", "example": "For example, she took my grandmother to the hospital when she fell ill." },
+          { "ask": "Closing: how do you feel about this person?", "starter": "I ", "example": "I really admire her kindness." }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: The value of friends (2016 topic)",
+      "question": "Write a paragraph on \"The value of friends\". Use about 50 words.",
+      "answer": "Friends are very valuable in our lives. First, they help us when we are in trouble. For example, my friend Kavindu helped me when I was sick by bringing me the class notes. Also, friends share our happy and sad moments. They make school life more enjoyable. Therefore, we should choose good friends and be good friends to them.",
+      "notes": ["Topic sentence first.", "Three points: help, share moments, school life.", "An example makes the first point stronger.", "60 words: the right length."]
+    },
+    {
+      "title": "Model: My home area (2019 topic)",
+      "question": "Write a paragraph on \"My home area\". Use about 50 to 60 words.",
+      "answer": "I live in Akurana, a small town in the Kandy District. It is surrounded by green hills and paddy fields. The people of my area are friendly and they help each other. There is a beautiful old mosque and a busy market in the town. In the evenings, I walk with my friends along the stream. I am proud of my home area."
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write a paragraph on \"An unforgettable day\". Use about 50 to 60 words.", "words": 55, "model": "The day I won the inter-school English speech contest was unforgettable. I had practised for weeks with my teacher. When my name was announced, I was very nervous, but I spoke confidently. The audience clapped loudly at the end. When the results came, I had won first place. My parents were very proud. I will never forget that day." },
+    { "id": "p2", "question": "Write a paragraph on \"My favourite food\". Use about 50 to 60 words.", "words": 55 },
+    { "id": "p3", "question": "Write a paragraph on \"Using a library\". Use about 50 to 60 words.", "words": 55 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 2, "look": "2: a meaningful paragraph of the required length with **at least three points** on the topic. 1: at least one point. 0: question copied, not attempted or irrelevant." },
+    { "name": "Language", "marks": 3, "look": "3: almost no errors, well connected sentences, correct spelling and punctuation. 2: some errors. 1: only one or two correct sentences. 0: all sentences incorrect." },
+    { "name": "Length rule", "marks": 0, "look": "If Content is 0, no Language marks. If Language is 0, full Content marks are not given. Under 20 words: the answer cannot get more than 2 marks." }
+  ],
+  "mistakes": [
+    { "wrong": "Writing a list: \"Travelling. Happy. New places. Friends.\"", "right": "Travelling makes us happy. We can see new places and make new friends.", "why": "A paragraph needs full sentences, not words." },
+    { "wrong": "Writing about two topics.", "right": "Choose only one topic and write only about it.", "why": "Test 8 asks for one paragraph on one topic." },
+    { "wrong": "Copying the question as your first line.", "right": "Write your own topic sentence.", "why": "Copied words get no marks." },
+    { "wrong": "Writing 25 words.", "right": "Write about 50 to 60 words.", "why": "Too short means too few points for the Content marks." }
+  ],
+  "checklist": [
+    "My first sentence tells the topic.",
+    "I have at least three points with details.",
+    "I used linking words: First, Also, For example, Therefore.",
+    "I have a closing sentence.",
+    "I wrote about 50 to 60 words.",
+    "Every sentence has a capital letter, a verb and a full stop."
+  ]
+}

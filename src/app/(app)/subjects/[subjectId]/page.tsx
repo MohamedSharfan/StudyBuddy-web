@@ -1,10 +1,11 @@
 import Link from "@/components/ui/Link";
 import { notFound, redirect } from "next/navigation";
-import { BookOpen, ChevronRight, Images, Languages, Lock, MapPinned, PenLine, Sigma } from "lucide-react";
+import { BookOpen, ChevronRight, Images, Languages, Lock, MapPinned, PenLine, ScrollText, Sigma } from "lucide-react";
 import { AskTeacher } from "@/components/AskTeacher";
 import { ChapterList } from "@/components/ChapterList";
 import { PaperMenu } from "@/components/tamil/PaperMenu";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
+import { ENGLISH_SUBJECT } from "@/lib/english";
 import { ExamWishes } from "@/components/ExamWishes";
 import { FreeOffer } from "@/components/FreeOffer";
 import { PathwaySwitch } from "@/components/PathwaySwitch";
@@ -57,7 +58,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   // Tamil: Grammar and Writing cover both grades and are listed after the grades.
   const sections = subjectSections(subject);
   const section = sections.find((x) => x.grade === grade);
-  const unit = section ? `${section.unit.toLowerCase()}s` : "chapters";
+  const unit = section ? `${section.unit.toLowerCase()}s` : subject.unitName ? `${subject.unitName.toLowerCase()}s` : "chapters";
 
   // The same subject in the other medium(s), for the Tamil / English switch.
   const versions = subjectVersions(subject);
@@ -111,7 +112,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
           )}
         </div>
 
-        <div className={`grid ${schoolGrades(subject).length ? "grid-cols-2" : "grid-cols-3"} gap-2 mt-5`} role="tablist" aria-label={schoolGrades(subject).length ? "Grade" : "Section"}>
+        <div className={`grid ${schoolGrades(subject).length + sections.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-2 mt-5`} role="tablist" aria-label={schoolGrades(subject).length ? "Grade" : "Section"}>
           {schoolGrades(subject).map((g) => (
             <Link
               key={g}
@@ -134,9 +135,9 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
                 className={`min-w-0 min-h-16 flex flex-col items-center justify-center gap-1 text-center py-2.5 px-1.5 rounded-xl font-bold border ${x.grade === grade ? "bg-gold border-gold text-bg" : "bg-card border-line-strong text-gold hover:border-gold"}`}
               >
                 <span className="flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 leading-6 min-w-0">
-                  <I size={18} className="shrink-0" aria-hidden /><span lang="ta" className="text-sm sm:text-base [overflow-wrap:anywhere]">{x.nameLocal}</span>
+                  <I size={18} className="shrink-0" aria-hidden /><span lang={x.nameLocal ? "ta" : undefined} className="text-sm sm:text-base [overflow-wrap:anywhere]">{x.nameLocal || x.name}</span>
                 </span>
-                <span className={`text-xs font-semibold ${x.grade === grade ? "text-bg" : "text-muted"}`}>{x.name}</span>
+                <span className={`text-xs font-semibold ${x.grade === grade ? "text-bg" : "text-muted"}`}>{x.nameLocal ? x.name : "Grade 10 & 11"}</span>
               </Link>
             );
           })}
@@ -145,10 +146,12 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         {section && (
           <div className="glass p-4 mt-4">
             <p className="font-bold">
-              {section.nameLocal} · {section.name}
+              {section.nameLocal ? `${section.nameLocal} · ${section.name}` : `${section.name} · Grade 10 & 11`}
             </p>
             <p className="text-sm text-muted mt-1">
-              {section.id === "writing"
+              {subject.id === ENGLISH_SUBJECT
+                ? `${section.count} writing formats from Paper I and Paper II, from building a sentence to essays, letters and chart descriptions. Each module teaches the structure and useful phrases, builds an answer with you step by step, and gives model answers and practice with a self-check.`
+                : section.id === "writing"
                 ? `${section.count} writing skills (Paper II): essays, speeches, summaries, letters, reports and more, each with a page layout, model answers and practice.`
                 : section.id === "literature"
                 ? `All ${section.count} lessons of the literature anthology (Paper III), Grade 10 and 11: poems with meanings, stories as scenes, characters, quotations and past-paper questions.`
@@ -168,6 +171,19 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
             <p className="text-sm text-muted mb-3">Notes, flashcards, quizzes and past-paper solutions follow the pathway you choose. You can change it any time.</p>
             <PathwaySwitch pathways={subject.pathways} current={pathway.id} full />
           </section>
+        )}
+
+        {subject.id === ENGLISH_SUBJECT && (
+          <Link href={`/subjects/${subject.id}/papers`} className="glass glass-hover !border-gold/60 flex items-center gap-3.5 p-4 mt-4">
+            <span className="grid place-items-center w-11 h-11 rounded-xl flex-none bg-gold text-bg">
+              <ScrollText size={22} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-bold">Past papers by year and by skill</span>
+              <span className="block text-sm text-muted">Official O/L English papers with marking-scheme answers · every test, Papers I and II</span>
+            </span>
+            <ChevronRight size={20} className="text-gold flex-none" />
+          </Link>
         )}
 
         {subject.formulas && (
@@ -221,9 +237,9 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
         )}
 
         <p className="text-muted mt-4 mb-3 text-sm">
-          {tracked ? `${gradeDone} of ${items.length} ${unit} done` : `${items.length} ${unit} · tap ${section ? `a ${section.unit.toLowerCase()}` : "a chapter"} to start`}
+          {tracked ? `${gradeDone} of ${items.length} ${unit} done` : `${items.length} ${items.length === 1 ? unit.replace(/s$/, "") : unit} · tap ${section ? `a ${section.unit.toLowerCase()}` : subject.unitName ? `a ${subject.unitName.toLowerCase()}` : "a chapter"} to start`}
         </p>
-        <ChapterList items={items} showProgress={tracked} unit={section?.unit} />
+        <ChapterList items={items} showProgress={tracked} unit={section?.unit ?? subject.unitName} />
         {subject.id === TAMIL_SUBJECT && (
           <PaperMenu locked={!subject.grades.some((g) => g.chapters.some((c) => isChapterOpen(c, access)))} />
         )}

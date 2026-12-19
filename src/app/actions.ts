@@ -8,6 +8,7 @@ import { cookies } from "next/headers";
 import { parseChapterId } from "@/lib/catalog";
 import { loadChapter } from "@/lib/content";
 import { isRightAnswer } from "@/lib/maths-check";
+import { checkPaperItem, checkQuiz } from "@/lib/english";
 import { PROVINCES, type CompletionKind } from "@/lib/gamification";
 import { getStream, gradesFor, isLevel, type Level } from "@/lib/levels";
 import { AL_ENABLED, MEDIUM_COOKIE, mediumFromCode } from "@/lib/config";
@@ -49,7 +50,16 @@ export async function awardActivity(kind: CompletionKind, itemId: string, answer
   if (kind === "quiz" || kind === "pastpaper") {
     const chapter = await loadChapter(parsed.subjectId, parsed.grade, parsed.number);
     if (!chapter) return { ok: false, error: "Unknown chapter" };
-    if (chapter.maths?.paperMcq?.length && kind === "pastpaper") {
+    if (chapter.english) {
+      // English: every question type, marked with the same checker as the browser (src/lib/english.ts).
+      if (kind === "quiz") {
+        total = chapter.english.quiz.length;
+        correct = chapter.english.quiz.filter((q, i) => checkQuiz(q, answers?.[i])).length;
+      } else {
+        total = chapter.english.paperItems.length;
+        correct = chapter.english.paperItems.filter((item, i) => checkPaperItem(item, answers?.[i])).length;
+      }
+    } else if (chapter.maths?.paperMcq?.length && kind === "pastpaper") {
       // Science: Paper I practice, marked by the question's place in the chapter's MCQ list.
       const list = chapter.maths.paperMcq;
       total = list.length;

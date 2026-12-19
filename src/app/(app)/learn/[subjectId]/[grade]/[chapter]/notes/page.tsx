@@ -4,6 +4,8 @@ import { MathsNotes, conceptId } from "@/components/MathsNotes";
 import { NoteReader } from "@/components/NoteReader";
 import { PaperLinks } from "@/components/tamil/PaperMenu";
 import { TamilLesson, lessonHeadings } from "@/components/tamil/TamilLesson";
+import { EnglishLesson, lessonHeadings as englishHeadings } from "@/components/english/EnglishLesson";
+import { WritingModule, moduleHeadings } from "@/components/english/WritingModule";
 import { TAMIL_SUBJECT } from "@/lib/tamil-papers";
 import { chapterHref } from "@/lib/catalog";
 import { resolveChapter, type ChapterParams } from "@/lib/chapter";
@@ -54,6 +56,22 @@ export default async function NotesPage({ params }: { params: ChapterParams }) {
 
   const notes = content.notes;
   if (!notes) return <p className="text-muted">Notes for this chapter are coming soon.</p>;
+
+  // English: an interactive lesson (a textbook unit) or a Writing Skills module.
+  if (content.english?.lesson) {
+    return (
+      <NoteReader itemId={c.id} headings={englishHeadings(content.english.lesson)} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
+        <EnglishLesson lesson={content.english.lesson} chapterId={c.id} />
+      </NoteReader>
+    );
+  }
+  if (content.english?.writing) {
+    return (
+      <NoteReader itemId={c.id} headings={moduleHeadings(content.english.writing)} done={steps[0]} nextHref={chapterHref(subject.id, c.grade, c.number, "flashcards")}>
+        <WritingModule module={content.english.writing} />
+      </NoteReader>
+    );
+  }
 
   // Tamil: a structured, visual lesson (Grammar, Literature, Writing).
   if (content.tamil) {

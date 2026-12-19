@@ -1,0 +1,101 @@
+{
+  "number": 7,
+  "id": "invitation",
+  "title": "Invitations",
+  "where": "Paper I · Test 6 and Paper II · Test 14 (a)",
+  "formats": [],
+  "intro": "An **invitation** asks someone to come to an event. A **formal invitation** (a school prize-giving, an inauguration) is printed like a card. An **informal invitation** (a birthday party) can be a note or a letter.\n\nEvery invitation must answer five questions: **who** is inviting, **what** the event is, **when**, **where**, and **how to reply**.",
+  "exam": {
+    "where": "Paper I · Test 6, and invitation letters in Paper II · Test 14 (a)",
+    "words": "40 to 50 words (card); about 100 words (letter)",
+    "marks": "5 marks (Test 6) or 10 marks (Test 14)",
+    "pattern": "Invitations come inside other tasks: a note inviting a friend (2018), a letter asking a school to send a debating team (2024), a letter of invitation to a past pupil (2024 Test 13 extract). Learn the polite phrases and the five facts."
+  },
+  "structure": [
+    { "part": "Who is inviting", "what": "The host: a person, a club or a school.", "example": "The Principal, Staff and Students of Mahinda College" },
+    { "part": "Invitation phrase", "what": "Request the pleasure of your company / cordially invite you.", "example": "request the pleasure of your company at" },
+    { "part": "The event", "what": "What is happening.", "example": "the Annual Prize-giving" },
+    { "part": "Date, time and venue", "what": "Exact details.", "example": "on Friday, 12th September 2025 at 2.30 p.m. in the school main hall" },
+    { "part": "Chief guest or programme", "what": "Optional extra detail.", "example": "Chief Guest: Dr. K. Silva" },
+    { "part": "Reply", "what": "How and by when to reply (RSVP).", "example": "RSVP: 0912234567 before 5th September" }
+  ],
+  "vocabulary": [
+    { "word": "cordially", "meaning": "in a warm and friendly way", "example": "You are cordially invited to our wedding." },
+    { "word": "the pleasure of your company", "meaning": "a formal way to say \"your presence\"", "example": "We request the pleasure of your company." },
+    { "word": "chief guest", "meaning": "the most important guest at an event", "example": "The chief guest will give away the prizes." },
+    { "word": "RSVP", "meaning": "please reply (to say if you are coming)", "example": "RSVP by 10th May." },
+    { "word": "inauguration", "meaning": "the official opening of something new", "example": "the inauguration of the new library" }
+  ],
+  "patterns": [
+    { "pattern": "___ request the pleasure of your company at ___.", "use": "A formal invitation card", "example": "The Principal and Staff request the pleasure of your company at the Annual Prize-giving." },
+    { "pattern": "You are cordially invited to ___.", "use": "A formal invitation", "example": "You are cordially invited to the inauguration of our new library." },
+    { "pattern": "I would like to invite you to ___.", "use": "An informal invitation", "example": "I would like to invite you to my birthday party." },
+    { "pattern": "Your presence is highly valued.", "use": "Showing that the guest is important", "example": "Your presence at the event is highly valued." },
+    { "pattern": "Please let us know whether you can come by ___.", "use": "Asking for a reply", "example": "Please let us know whether you can come by Friday." }
+  ],
+  "guided": [
+    {
+      "id": "ws07-g1",
+      "type": "choose",
+      "title": "Formal or informal?",
+      "instructions": "Choose the phrase that suits each invitation.",
+      "items": [
+        { "q": "An invitation to the school prize-giving", "options": ["Hey, come to our prize thing!", "You are cordially invited to the Annual Prize-giving."], "answer": 1, "explain": "A school event needs formal language." },
+        { "q": "A note to your best friend for your birthday", "options": ["I'd love you to come to my birthday party on Saturday!", "The pleasure of your company is requested."], "answer": 0, "explain": "A friend gets a friendly, informal invitation." }
+      ]
+    },
+    {
+      "id": "ws07-g2",
+      "type": "match",
+      "title": "The five facts",
+      "instructions": "Match each question with the part of the invitation that answers it.",
+      "pairs": [
+        { "left": "Who?", "right": "The English Literary Association" },
+        { "left": "What?", "right": "English Day Celebration" },
+        { "left": "When?", "right": "Friday, 20th June at 9 a.m." },
+        { "left": "Where?", "right": "the school main hall" },
+        { "left": "How to reply?", "right": "RSVP: the secretary, before 15th June" }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "invitation",
+    "task": "Your school's English Literary Association is holding an English Day. Write a formal invitation card to parents. Include: the event, date, time, venue and the chief guest.",
+    "fields": [
+      { "id": "host", "label": "Who is inviting", "example": "The English Literary Association of Zahira College, Matale" },
+      { "id": "heading", "label": "Invitation phrase", "example": "cordially invites you to" },
+      { "id": "body", "label": "The event", "example": "the English Day Celebration 2025" },
+      { "id": "details", "label": "Date, time, venue, chief guest", "multiline": true, "example": "on Friday, 20th June 2025 at 9.00 a.m.\nin the school main hall\nChief Guest: Mrs. N. Rajapaksha, Director of Education (English)" },
+      { "id": "contact", "label": "Reply", "example": "RSVP: The Secretary, 0662234567, before 15th June" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: an informal invitation",
+      "question": "Write a short note inviting your friend to your sister's birthday party.",
+      "answer": "Dear Chamari,\n\nMy little sister Nethmi will be ten next Saturday, 14th June. We are having a small party at our house from 4 p.m. to 7 p.m. I would love you to come! There will be games and, of course, cake. Please let me know by Thursday if you can come.\n\nSee you soon,\nHiruni"
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write a formal invitation card inviting parents to the opening of your school's new computer laboratory. Include: who invites, the event, date, time, venue, chief guest, RSVP.", "words": 45 },
+    { "id": "p2", "question": "Write a note inviting your friend to join you on a trip to Sigiriya during the holidays. Use about 40 to 50 words.", "words": 45 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 2, "look": "Who, what, when, where and how to reply: each missing fact loses content." },
+    { "name": "Language", "marks": 3, "look": "Correct, polite sentences; the right level of formality." }
+  ],
+  "mistakes": [
+    { "wrong": "You are invited to come to attend our function.", "right": "You are cordially invited to our function.", "why": "Don't repeat: invited to come to attend." },
+    { "wrong": "Leaving out the time.", "right": "on Friday, 20th June at 9.00 a.m.", "why": "Date and time are both needed." },
+    { "wrong": "Hey sir, come to our prize-giving.", "right": "You are cordially invited to our Annual Prize-giving.", "why": "Use formal language for formal events." }
+  ],
+  "checklist": [
+    "Who is inviting.",
+    "What the event is.",
+    "Date and time.",
+    "Venue.",
+    "How and by when to reply.",
+    "Formal for school events, friendly for friends."
+  ]
+}

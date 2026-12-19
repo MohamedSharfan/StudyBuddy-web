@@ -9,8 +9,13 @@ import { isChapterOpen } from "@/lib/progress";
 import { canSeeSubject, getViewer, subjectAccess } from "@/lib/session";
 import { GRAMMAR, LITERATURE, matchesUnit, ownsQuestions, paperBase, paperQuestions, papers, paperYears, TAMIL_SUBJECT, WRITING } from "@/lib/tamil-papers";
 import { paperUnits } from "@/lib/tamil-paper-notes";
+import { PaperBrowser } from "@/components/english/PaperBrowser";
+import { ENGLISH_SUBJECT } from "@/lib/english";
 
-export const metadata = { title: "Tamil O/L · Paper revision", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ subjectId: string }> }) {
+  const { subjectId } = await params;
+  return { title: subjectId === ENGLISH_SUBJECT ? "O/L English past papers" : "Tamil O/L · Paper revision", robots: { index: false } };
+}
 
 const sectionNames: Record<number, string> = { [GRAMMAR]: "இலக்கணம்", [LITERATURE]: "இலக்கியம்", [WRITING]: "எழுத்துத் திறன்" };
 
@@ -21,6 +26,8 @@ type Props = {
 
 export default async function TamilPaperPage({ params, searchParams }: Props) {
   const { subjectId, paper: key } = await params;
+  // English: one year's exam, or one skill across the years.
+  if (subjectId === ENGLISH_SUBJECT) return <PaperBrowser subjectId={subjectId} pick={key} />;
   const paper = papers.find((p) => p.id === key);
   const subject = getSubject(subjectId);
   if (subjectId !== TAMIL_SUBJECT || !paper || !subject) notFound();

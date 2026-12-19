@@ -21,6 +21,7 @@ import { stepWorkings } from "./maths-steps.mjs";
 import { mergeScienceNotes } from "./science-merge.mjs";
 import { addScienceWidgets } from "./science-widgets.mjs";
 import { tamilReading } from "./tamil-reading.mjs";
+import { ENGLISH_SECTION, ENGLISH_WRITING, englishGrades, englishPackage, readEnglishGrade, writeEnglishPapers } from "./english-content.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content");
@@ -28,6 +29,7 @@ const OUT_CHAPTERS = path.join(ROOT, "generated", "chapters");
 const OUT_CATALOG = path.join(ROOT, "src", "generated", "catalog.json");
 const OUT_GUIDES = path.join(ROOT, "generated", "map-guides");
 const OUT_PICTURES = path.join(ROOT, "generated", "pictures");
+const OUT_ENGLISH_PAPERS = path.join(ROOT, "generated", "english", "papers.json");
 
 // Subjects the site knows about. Add a new folder in /content and an entry here.
 // level is "O/L" or "A/L". For A/L subjects, `streams` limits who sees it
@@ -203,6 +205,29 @@ const SUBJECTS = [
     pastPaperNote:
       "Questions are from the Sri Lankan O/L Tamil Language and Literature papers I, II and III from 2016–2025 (2020 and 2021 are not included). Only the 2022 answers come from the official marking scheme; the other answers are StudyBuddy suggested answers and are labelled that way.",
     relatedHeading: "தொடர்புடைய பிற வினாக்கள்",
+  },
+  // English language: JSON in content/english-ol (units, Writing Skills modules, papers), see scripts/english-content.mjs.
+  // Grade 10 and 11 follow the textbook units; Writing Skills (21) covers both grades. Written in English and taken by
+  // students of every medium, so it has no medium switch (oneMedium).
+  {
+    id: "english-ol",
+    dir: "english-ol",
+    layout: "english-json",
+    name: "English",
+    nameLocal: "",
+    level: "O/L",
+    streams: [],
+    icon: "english",
+    medium: "English",
+    tagline: "Grade 10 & 11 · for all mediums",
+    color: "#8B5CF6",
+    freeChapters: 1,
+    lang: "en",
+    oneMedium: true,
+    unitName: "Unit",
+    pastPaperNote:
+      "Questions are from the official G.C.E. O/L English Language papers (Department of Examinations, Sri Lanka), with answers from the official marking schemes. Model answers and explanations are written by StudyBuddy and are labelled that way.",
+    relatedHeading: "Related questions in other chapters",
   },
 ];
 
@@ -2605,8 +2630,12 @@ function build() {
     const science = layout === "science-json";
     const tamil = layout === "tamil-json";
     const tamilPkg = tamil ? tamilPackage(dir) : null;
+    const english = layout === "english-json";
+    const enPkg = english ? englishPackage(dir) : null;
     const sciImages = science ? scienceImages({ ...subject, dir: dirName }) : null;
-    const grades = tamil
+    const grades = english
+      ? englishGrades(enPkg).map(String)
+      : tamil
       ? TAMIL_SECTION_ORDER
       : science
       ? scienceGrades({ ...subject, dir: dirName }).map(String)
@@ -2636,7 +2665,9 @@ function build() {
       const grade = Number(g.match(/\d+/)[0]);
       const chapters = [];
       let units;
-      if (tamil) {
+      if (english) {
+        units = readEnglishGrade(enPkg, grade);
+      } else if (tamil) {
         units = readTamilGrade(tamilPkg, grade);
       } else if (science) {
         units = readScienceGrade({ ...subject, dir: dirName }, grade, sciImages);
@@ -2668,10 +2699,10 @@ function build() {
             };
           });
       }
-      for (const { number, notes, flashcards, quiz, pastPapers, pictures = [], paperPictures = 0, maths, tamil: lesson, group, ...extra } of units) {
+      for (const { number, notes, flashcards, quiz, pastPapers, pictures = [], paperPictures = 0, maths, tamil: lesson, english: enContent, englishCounts, group, ...extra } of units) {
         const id = `${subject.id}-${grade}-${String(number).padStart(2, "0")}`;
         const title = notes?.title || `Chapter ${number}`;
-        const payload = { id, subjectId: subject.id, grade, number, title, notes, flashcards, quiz, pastPapers, ...(maths ? { maths } : {}), ...(lesson ? { tamil: lesson } : {}) };
+        const payload = { id, subjectId: subject.id, grade, number, title, notes, flashcards, quiz, pastPapers, ...(maths ? { maths } : {}), ...(lesson ? { tamil: lesson } : {}), ...(enContent ? { english: enContent } : {}) };
         fs.writeFileSync(path.join(OUT_CHAPTERS, `${id}.json`), JSON.stringify(payload));
 
         chapters.push({
@@ -2689,6 +2720,8 @@ function build() {
                 structured: maths.papers.length,
                 formulas: extra.formulas,
               }
+            : englishCounts
+            ? { flashcards: flashcards.length, ...englishCounts }
             : {
                 flashcards: flashcards.length,
                 quiz: quiz.length,
@@ -2709,9 +2742,11 @@ function build() {
         totals.mcq += counts.mcq;
         totals.structured += counts.structured;
       }
-      subjectEntry.grades.push({ grade, chapters, ...(tamil && TAMIL_SECTIONS[grade] ? { section: TAMIL_SECTIONS[grade] } : {}) });
+      const section = tamil ? TAMIL_SECTIONS[grade] : english && grade === ENGLISH_WRITING ? ENGLISH_SECTION : null;
+      subjectEntry.grades.push({ grade, chapters, ...(section ? { section } : {}) });
     }
     catalog.subjects.push(subjectEntry);
+    if (english) writeEnglishPapers(enPkg, OUT_ENGLISH_PAPERS);
     if (Object.keys(guides).length) fs.writeFileSync(path.join(OUT_GUIDES, `${subject.id}.json`), JSON.stringify(guides));
     if (pictureBook.papers.length || Object.keys(pictureBook.textbook).length) {
       pictureBook.papers.sort((a, b) => a.year - b.year || a.part.localeCompare(b.part));

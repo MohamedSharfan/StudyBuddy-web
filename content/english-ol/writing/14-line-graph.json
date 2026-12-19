@@ -1,0 +1,324 @@
+{
+  "number": 14,
+  "id": "line-graph",
+  "title": "Line graphs",
+  "where": "Paper II · Test 14 (b) practice",
+  "formats": [],
+  "intro": "A **line graph** shows how something **changes over time**: years, months or days. Your description tells the reader about the **trend**: did it go up, go down, or stay the same? When was it highest and lowest?\n\nLine graphs have not been set in Test 14 (b) from 2016 to 2025, but they are in the syllabus and use the same skills as bar graphs. Learn the words for change: **increase, decrease, rise, fall, remain steady**.",
+  "exam": {
+    "where": "Paper II · Test 14 (b) (practice for a possible chart)",
+    "words": "About 100 words",
+    "marks": "10 marks: Content 3, Language 3, Organisation 2, Mechanics 2",
+    "pattern": "Not set from 2016 to 2025; bar graphs, pie charts and a table were. Practise it so that no chart surprises you."
+  },
+  "structure": [
+    {
+      "part": "Introduction",
+      "what": "What changes, and over which period.",
+      "example": "The line graph shows the number of tourists who visited Ella from 2019 to 2024."
+    },
+    {
+      "part": "The overall trend",
+      "what": "Up, down or up and down?",
+      "example": "Overall, the number of tourists increased over the period."
+    },
+    {
+      "part": "The main changes",
+      "what": "Describe the big rises and falls with years and numbers.",
+      "example": "It fell sharply from 1,500 in 2020 to 400 in 2021."
+    },
+    {
+      "part": "Highest and lowest",
+      "what": "The peak and the lowest point.",
+      "example": "It reached a peak of 2,100 in 2024."
+    },
+    {
+      "part": "Conclusion",
+      "what": "Sum up the change.",
+      "example": "Overall, tourism recovered strongly after 2021."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "increase / rise",
+      "meaning": "to go up",
+      "example": "The number increased from 400 to 700."
+    },
+    {
+      "word": "decrease / fall / drop",
+      "meaning": "to go down",
+      "example": "Sales fell in 2021."
+    },
+    {
+      "word": "remain steady",
+      "meaning": "to stay the same",
+      "example": "The price remained steady for two years."
+    },
+    {
+      "word": "sharply",
+      "meaning": "suddenly and by a large amount",
+      "example": "It rose sharply in 2023."
+    },
+    {
+      "word": "gradually",
+      "meaning": "slowly, little by little",
+      "example": "The temperature gradually decreased."
+    },
+    {
+      "word": "peak",
+      "meaning": "the highest point",
+      "example": "It reached a peak in 2024."
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "The line graph shows ___ from ___ to ___.",
+      "use": "The introduction",
+      "example": "The line graph shows rainfall in Kandy from January to June."
+    },
+    {
+      "pattern": "The number increased from ___ in ___ to ___ in ___.",
+      "use": "Describing a rise",
+      "example": "The number increased from 400 in 2021 to 700 in 2022."
+    },
+    {
+      "pattern": "There was a sharp fall in ___.",
+      "use": "Describing a big drop",
+      "example": "There was a sharp fall in 2021."
+    },
+    {
+      "pattern": "It reached a peak of ___ in ___.",
+      "use": "The highest point",
+      "example": "It reached a peak of 2,100 in 2024."
+    },
+    {
+      "pattern": "It remained steady between ___ and ___.",
+      "use": "No change",
+      "example": "It remained steady between March and May."
+    },
+    {
+      "pattern": "Overall, ___ increased / decreased over the period.",
+      "use": "The trend",
+      "example": "Overall, the number of visitors increased over the period."
+    }
+  ],
+  "guided": [
+    {
+      "id": "ws14-g1",
+      "type": "match",
+      "title": "Words for change",
+      "instructions": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "left": "increase",
+          "right": "go up"
+        },
+        {
+          "left": "decrease",
+          "right": "go down"
+        },
+        {
+          "left": "remain steady",
+          "right": "stay the same"
+        },
+        {
+          "left": "peak",
+          "right": "the highest point"
+        },
+        {
+          "left": "sharply",
+          "right": "quickly, by a lot"
+        },
+        {
+          "left": "gradually",
+          "right": "slowly, little by little"
+        }
+      ]
+    },
+    {
+      "id": "ws14-g2",
+      "type": "fill",
+      "title": "Describe the changes",
+      "instructions": "Use the graph in the builder below. Type one word.",
+      "items": [
+        {
+          "text": "The number of tourists ___ sharply from 1,500 in 2020 to 400 in 2021.",
+          "answers": [
+            "fell",
+            "decreased",
+            "dropped"
+          ],
+          "explain": "It went down: fell / decreased / dropped."
+        },
+        {
+          "text": "From 2021 to 2024, the number ___ every year.",
+          "answers": [
+            "increased",
+            "rose",
+            "grew"
+          ],
+          "explain": "It went up each year."
+        },
+        {
+          "text": "It reached a ___ of 2,100 in 2024.",
+          "answers": [
+            "peak"
+          ],
+          "explain": "The highest point is the peak."
+        }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "chart",
+    "chart": {
+      "kind": "line",
+      "title": "Tourists visiting Ella each year (StudyBuddy practice data)",
+      "unit": "tourists",
+      "categories": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "series": [
+        {
+          "name": "Tourists",
+          "values": [
+            1200,
+            1500,
+            400,
+            700,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "yLabel": "Tourists",
+      "about": "the number of tourists who visited Ella each year from 2019 to 2024"
+    },
+    "steps": [
+      "intro",
+      "trend",
+      "highest",
+      "lowest",
+      "conclusion"
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: tourists in Ella",
+      "question": "The line graph shows the number of tourists who visited Ella from 2019 to 2024. Write a description. Use about 100 words. (StudyBuddy practice data)",
+      "chart": {
+        "kind": "line",
+        "title": "Tourists visiting Ella each year",
+        "categories": [
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": "Tourists",
+            "values": [
+              1200,
+              1500,
+              400,
+              700,
+              1600,
+              2100
+            ]
+          }
+        ],
+        "unit": "tourists",
+        "yLabel": "Tourists"
+      },
+      "answer": "The line graph shows the number of tourists who visited Ella each year from 2019 to 2024.\n\nIn 2019, about 1,200 tourists visited Ella, and this rose to 1,500 in 2020. However, there was a sharp fall in 2021, when only 400 tourists came. This was the lowest point. After that, the number increased every year. It went up to 700 in 2022 and to 1,600 in 2023. It reached a peak of 2,100 in 2024.\n\nOverall, although tourism dropped sharply in 2021, the number of visitors increased over the whole period."
+    }
+  ],
+  "practice": [
+    {
+      "id": "p1",
+      "question": "The line graph shows the average monthly rainfall in a town from January to June. Write a description. Use about 100 words.",
+      "words": 100,
+      "chart": {
+        "kind": "line",
+        "title": "Average rainfall in mm (StudyBuddy practice data)",
+        "unit": "mm",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "series": [
+          {
+            "name": "Rainfall",
+            "values": [
+              80,
+              60,
+              60,
+              150,
+              220,
+              180
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "marking": [
+    {
+      "name": "Content",
+      "marks": 3,
+      "look": "The trend, the main changes and the highest and lowest points, all matching the graph."
+    },
+    {
+      "name": "Language",
+      "marks": 3,
+      "look": "Correct past tenses and words for change."
+    },
+    {
+      "name": "Organisation",
+      "marks": 2,
+      "look": "Introduction, changes in time order, conclusion."
+    },
+    {
+      "name": "Mechanics",
+      "marks": 2,
+      "look": "Spelling, punctuation, handwriting."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The number increase in 2022.",
+      "right": "The number increased in 2022.",
+      "why": "Past years: past tense."
+    },
+    {
+      "wrong": "It fell down from 15 to 4.",
+      "right": "It fell from 15 to 4.",
+      "why": "fell already means went down."
+    },
+    {
+      "wrong": "Describing only one year.",
+      "right": "Describe the trend over the whole period.",
+      "why": "A line graph is about change over time."
+    }
+  ],
+  "checklist": [
+    "Introduction with the time period.",
+    "The overall trend.",
+    "The biggest rise and fall with years and numbers.",
+    "The peak and the lowest point.",
+    "Past tense for past years.",
+    "About 100 words."
+  ]
+}

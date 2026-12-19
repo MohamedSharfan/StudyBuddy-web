@@ -1,0 +1,344 @@
+{
+  "number": 12,
+  "id": "pie-chart",
+  "title": "Pie charts",
+  "where": "Paper II · Test 14 (b)",
+  "formats": [
+    "Pie chart"
+  ],
+  "intro": "A **pie chart** is a circle cut into slices. The whole circle is 100% and each slice is a **part** of the whole. Your description says what the whole is (100 students, a family's spending) and compares the slices.\n\nUse percentage words: **almost half** (45%), **a quarter** (25%), **a third** (about 33%), **the majority** (more than 50%).",
+  "exam": {
+    "where": "Paper II · Test 14 (b) (one of two)",
+    "words": "About 100 words",
+    "marks": "10 marks: Content 3, Language 3, Organisation 2, Mechanics 2",
+    "pattern": "Set in 2019 (household spending in July), 2021 (Grade 11 leisure activities) and 2024 (future plans of 100 Grade 11 students). The 2024 question also gave helping words: most / many / more than / equal / less than / least."
+  },
+  "structure": [
+    {
+      "part": "Introduction",
+      "what": "What the whole pie is.",
+      "example": "The pie chart shows the future plans of 100 Grade 11 students of King's College, Kalutara."
+    },
+    {
+      "part": "The biggest slice",
+      "what": "With its percentage and a fraction word.",
+      "example": "Most of the students, 45%, hope to enter state universities. This is almost half."
+    },
+    {
+      "part": "The middle slices",
+      "what": "Compare them; mention equal slices.",
+      "example": "23% plan to enter private institutions, and an equal number, 13% each, want to follow vocational courses or start self-employment."
+    },
+    {
+      "part": "The smallest slice",
+      "what": "The least popular.",
+      "example": "The least popular plan is going abroad for employment (6%)."
+    },
+    {
+      "part": "Conclusion",
+      "what": "The overall picture.",
+      "example": "Overall, more than two thirds of the students want to continue their education."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "percentage",
+      "meaning": "a part of 100, written with %",
+      "example": "A large percentage of students walk to school."
+    },
+    {
+      "word": "proportion",
+      "meaning": "a part of the whole",
+      "example": "A small proportion spend money on books."
+    },
+    {
+      "word": "almost half",
+      "meaning": "a little less than 50%",
+      "example": "Almost half (45%) chose state universities."
+    },
+    {
+      "word": "a quarter",
+      "meaning": "25%, one of four equal parts",
+      "example": "A quarter of the money is spent on food."
+    },
+    {
+      "word": "the remaining",
+      "meaning": "the rest; what is left",
+      "example": "The remaining 6% plan to go abroad."
+    },
+    {
+      "word": "household",
+      "meaning": "all the people who live in one house",
+      "example": "household spending"
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "The pie chart shows ___.",
+      "use": "The introduction",
+      "example": "The pie chart shows how a family spent its money in July."
+    },
+    {
+      "pattern": "Most of ___, ___%, ___.",
+      "use": "The biggest slice",
+      "example": "Most of the money, 40%, was spent on food."
+    },
+    {
+      "pattern": "This is almost half / about a quarter of ___.",
+      "use": "Explaining a percentage with a fraction",
+      "example": "This is almost half of the students."
+    },
+    {
+      "pattern": "An equal number, ___% each, ___.",
+      "use": "Two equal slices",
+      "example": "An equal number, 13% each, chose vocational courses and self-employment."
+    },
+    {
+      "pattern": "The least popular ___ is ___, with only ___%.",
+      "use": "The smallest slice",
+      "example": "The least popular plan is going abroad, with only 6%."
+    },
+    {
+      "pattern": "Overall, more than ___ / less than ___.",
+      "use": "The conclusion",
+      "example": "Overall, more than two thirds want to study further."
+    }
+  ],
+  "guided": [
+    {
+      "id": "ws12-g1",
+      "type": "match",
+      "title": "Percentages and fraction words",
+      "instructions": "Match each percentage with the words you can use for it.",
+      "pairs": [
+        {
+          "left": "50%",
+          "right": "half"
+        },
+        {
+          "left": "45%",
+          "right": "almost half"
+        },
+        {
+          "left": "25%",
+          "right": "a quarter"
+        },
+        {
+          "left": "75%",
+          "right": "three quarters"
+        },
+        {
+          "left": "about 33%",
+          "right": "a third"
+        },
+        {
+          "left": "70%",
+          "right": "the majority"
+        }
+      ]
+    },
+    {
+      "id": "ws12-g2",
+      "type": "truefalse",
+      "title": "Check against the chart (2024)",
+      "instructions": "Look at the 2024 pie chart in the builder below. Is each sentence true or false?",
+      "items": [
+        {
+          "statement": "Going abroad for employment is the least popular plan.",
+          "answer": true,
+          "explain": "6% is the smallest slice."
+        },
+        {
+          "statement": "More students want private institutions than state universities.",
+          "answer": false,
+          "explain": "State universities 45%, private institutions 23%."
+        },
+        {
+          "statement": "Vocational courses and self-employment have the same percentage.",
+          "answer": true,
+          "explain": "13% each."
+        },
+        {
+          "statement": "More than half the students want to enter state universities.",
+          "answer": false,
+          "explain": "45% is almost half, not more than half."
+        }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "chart",
+    "chart": {
+      "kind": "pie",
+      "title": "Future Plans of Grade 11 Students (2024 O/L Paper II, Test 14 (b))",
+      "unit": "%",
+      "categories": [
+        "Entering state universities",
+        "Entering private institutions",
+        "Following vocational courses",
+        "Engaging in self-employment",
+        "Going abroad for employment"
+      ],
+      "series": [
+        {
+          "name": "Students",
+          "values": [
+            45,
+            23,
+            13,
+            13,
+            6
+          ]
+        }
+      ],
+      "about": "the future plans of 100 Grade 11 students of King's College, Kalutara"
+    },
+    "steps": [
+      "intro",
+      "highest",
+      "second",
+      "same",
+      "lowest",
+      "conclusion"
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: household spending (2019 pattern)",
+      "question": "The pie chart shows how a family spent its money in July. Write a description. Use about 100 words. (StudyBuddy practice data)",
+      "chart": {
+        "kind": "pie",
+        "title": "Household spending in July",
+        "unit": "%",
+        "categories": [
+          "Food",
+          "Education",
+          "Transport",
+          "Electricity and water",
+          "Savings"
+        ],
+        "series": [
+          {
+            "name": "Spending",
+            "values": [
+              40,
+              25,
+              15,
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "answer": "The pie chart shows how a family spent its money in the month of July.\n\nThe largest share, 40%, was spent on food. This is almost half of the family's income. Education was the second biggest item, with a quarter (25%) of the money. Transport took 15%. The family spent an equal amount, 10% each, on electricity and water and on savings.\n\nOverall, food and education together took almost two thirds of the money, while only a tenth was saved."
+    }
+  ],
+  "practice": [
+    {
+      "id": "p1",
+      "question": "The pie chart shows how 100 Grade 11 students spend their free time. Write a description. Use about 100 words.",
+      "words": 100,
+      "chart": {
+        "kind": "pie",
+        "title": "Leisure activities of Grade 11 students (StudyBuddy practice data)",
+        "unit": "%",
+        "categories": [
+          "Using the phone",
+          "Playing sports",
+          "Reading",
+          "Gardening",
+          "Helping at home"
+        ],
+        "series": [
+          {
+            "name": "Students",
+            "values": [
+              35,
+              25,
+              15,
+              10,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "question": "Describe the 2024 pie chart (Future Plans of Grade 11 Students) in about 100 words. Use: most, many, more than, equal, less than, least.",
+      "words": 100,
+      "chart": {
+        "kind": "pie",
+        "title": "Future Plans of Grade 11 Students",
+        "unit": "%",
+        "categories": [
+          "Entering state universities",
+          "Entering private institutions",
+          "Following vocational courses",
+          "Engaging in self-employment",
+          "Going abroad for employment"
+        ],
+        "series": [
+          {
+            "name": "Students",
+            "values": [
+              45,
+              23,
+              13,
+              13,
+              6
+            ]
+          }
+        ]
+      },
+      "model": "The pie chart shows the future plans of 100 Grade 11 students of King's College, Kalutara.\n\nMost of the students, 45%, hope to enter state universities. This is almost half of the students. The second largest group, 23%, plan to enter private institutions. An equal number of students, 13% each, want to follow vocational courses or engage in self-employment. The least popular plan is going abroad for employment, which only 6% of the students have chosen.\n\nOverall, more than two thirds of the students want to continue their higher education, while less than a quarter plan to start working soon."
+    }
+  ],
+  "marking": [
+    {
+      "name": "Content",
+      "marks": 3,
+      "look": "3: correct interpretation of the pie chart. 2: most of the information with the correct interpretation. 1: some inadequate information; interpretation not sufficient. 0: question copied, points copied."
+    },
+    {
+      "name": "Language",
+      "marks": 3,
+      "look": "3: almost no errors, well connected sentences in paragraphs, good vocabulary. 2: some errors. 1: a few correct sentences. 0: all incorrect."
+    },
+    {
+      "name": "Organisation",
+      "marks": 2,
+      "look": "Introduction, slices in order, conclusion, in paragraphs."
+    },
+    {
+      "name": "Mechanics",
+      "marks": 2,
+      "look": "Spelling, punctuation, clear handwriting."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "More than half the students want state universities (45%).",
+      "right": "Almost half the students want state universities (45%).",
+      "why": "45% is less than 50%."
+    },
+    {
+      "wrong": "13% students want vocational courses.",
+      "right": "13% of the students want to follow vocational courses.",
+      "why": "Say 13% of the students."
+    },
+    {
+      "wrong": "Writing the legend as a list.",
+      "right": "Compare the slices in sentences.",
+      "why": "Content marks are for interpretation."
+    }
+  ],
+  "checklist": [
+    "The introduction says what the whole circle is.",
+    "The biggest and smallest slices, with percentages.",
+    "Equal slices are mentioned.",
+    "I used fraction words correctly (almost half, a quarter).",
+    "A conclusion about the whole chart.",
+    "About 100 words."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "number": 5,
+  "id": "note",
+  "title": "Notes and messages",
+  "where": "Paper I · Test 6",
+  "formats": ["Note"],
+  "intro": "A **note** (or message) is a short, friendly piece of writing to **one person**: a friend, a parent or a classmate. You write it to invite, inform, ask, thank or apologise.\n\nIt is more personal than a notice: it starts with the person's name and ends with your name. In 2018, Paper I Test 6 was a note inviting a friend to discuss an English camp.",
+  "exam": {
+    "where": "Paper I · Test 6 (some years)",
+    "words": "About 40 to 50 words",
+    "marks": "5 marks: Content 2, Language 3",
+    "pattern": "Set in 2018 (invite a friend to discuss an English camp). The Grade 11 Pupil's Book also practises a note to inform a friend about auditions. Test 6 changes between notice, note and announcement, so learn all three."
+  },
+  "structure": [
+    { "part": "Date and time", "what": "On the top right: when you wrote it.", "example": "Monday, 4.30 p.m." },
+    { "part": "Greeting", "what": "The person's name.", "example": "Dear Kamal, / Kamal," },
+    { "part": "Purpose", "what": "Why you are writing, in the first sentence.", "example": "I'd like to invite you to my house to talk about the English camp." },
+    { "part": "Details", "what": "When, where, what to bring: the points in the question.", "example": "Can you come on Saturday at 10 a.m.? Please bring the camp form." },
+    { "part": "Closing and name", "what": "A short friendly ending and your name.", "example": "See you then! · Nimal" }
+  ],
+  "vocabulary": [
+    { "word": "message", "meaning": "a short piece of information for someone", "example": "I left a message for my mother." },
+    { "word": "discuss", "meaning": "to talk about something to decide", "example": "Let's discuss our project." },
+    { "word": "audition", "meaning": "a short performance to choose actors or singers", "example": "The drama auditions are on Friday." },
+    { "word": "remind", "meaning": "to help someone remember", "example": "Remind me to bring the book." },
+    { "word": "inform", "meaning": "to tell someone a fact", "example": "I want to inform you that the class is cancelled." }
+  ],
+  "patterns": [
+    { "pattern": "I'd like to invite you to ___.", "use": "Inviting", "example": "I'd like to invite you to my birthday party." },
+    { "pattern": "Can you come to ___ on ___ at ___?", "use": "Asking someone to come", "example": "Can you come to my house on Saturday at 10 a.m.?" },
+    { "pattern": "I'm writing to let you know that ___.", "use": "Informing", "example": "I'm writing to let you know that the auditions are tomorrow." },
+    { "pattern": "Please bring ___.", "use": "Asking someone to bring something", "example": "Please bring your camp form." },
+    { "pattern": "Sorry, I can't ___ because ___.", "use": "Apologising", "example": "Sorry, I can't come because I have a class." },
+    { "pattern": "See you then! / Thanks a lot!", "use": "A friendly ending", "example": "See you on Saturday!" }
+  ],
+  "guided": [
+    {
+      "id": "ws05-g1",
+      "type": "choose",
+      "title": "Note or notice?",
+      "instructions": "Decide: is each one for a note to a friend or a notice for everyone?",
+      "items": [
+        { "q": "\"Dear Amali, can you lend me your Science book until Monday?\"", "options": ["a note", "a notice"], "answer": 0, "explain": "It is to one person (Amali): a note." },
+        { "q": "\"All students are invited to the English Day celebration on 12th May.\"", "options": ["a note", "a notice"], "answer": 1, "explain": "It is for all students: a notice." },
+        { "q": "\"Amma, I've gone to Nimal's house to study. I'll be back by 6.\"", "options": ["a note", "a notice"], "answer": 0, "explain": "A message to one person (Amma): a note." }
+      ]
+    },
+    {
+      "id": "ws05-g2",
+      "type": "fill",
+      "title": "Complete the note",
+      "instructions": "Choose the expression for each gap.",
+      "bank": ["I'd like to invite you", "Can you come", "Please bring", "See you then"],
+      "items": [
+        { "text": "Dear Kamal, ___ to my house to discuss the English camp.", "answers": ["I'd like to invite you"], "explain": "The purpose comes first." },
+        { "text": "___ on Saturday at 10 a.m.?", "answers": ["Can you come"], "explain": "Asking him to come at a time." },
+        { "text": "___ the camp form and a pen.", "answers": ["Please bring"], "explain": "What to bring." },
+        { "text": "___! Nimal", "answers": ["See you then"], "explain": "A friendly ending." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "note",
+    "task": "Write a note to your friend inviting him or her to your house to discuss the English camp your school is organizing. Include: the purpose, the day and time, what to bring. Use about 40 to 50 words. (2018 Paper I Test 6 pattern)",
+    "fields": [
+      { "id": "date", "label": "Day and time", "example": "Friday, 4.00 p.m." },
+      { "id": "greeting", "label": "Greeting", "example": "Dear Kamal," },
+      { "id": "body", "label": "Purpose and details", "multiline": true, "example": "Our school is organizing an English camp next month. I'd like to invite you to my house to discuss it. Can you come on Saturday at 10 a.m.? Please bring the camp form and your English notes. My mother will make us lunch!", "starters": ["I'd like to invite you to my house to discuss the English camp.", "Can you come on Saturday at 10 a.m.?", "Please bring "] },
+      { "id": "closing", "label": "Closing", "example": "See you then!" },
+      { "id": "name", "label": "Your name", "example": "Nimal" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: a note to inform a friend about auditions",
+      "question": "Write a note to inform your friend about the auditions for the school drama.",
+      "answer": "Thursday, 2.00 p.m.\n\nDear Sanjana,\n\nI'm writing to let you know that the auditions for the school English drama will be held tomorrow at 1.30 p.m. in the main hall. You are a great actor, so please take part! Bring a short poem to recite. I will meet you at the hall door.\n\nSee you there!\nDilini"
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Your friend was absent from school today. Write a note to give him or her the homework and to remind him or her about tomorrow's test. Use about 40 to 50 words.", "words": 45 },
+    { "id": "p2", "question": "Write a note to your mother. Tell her where you have gone, why, and when you will come back. Use about 40 to 50 words.", "words": 45, "model": "Saturday, 3.00 p.m.\n\nAmma,\n\nI have gone to Kavindi's house to finish our Science project. We have to hand it over on Monday. Her father will drop me home by 6.30 p.m. I have finished my lunch and washed the plates. Please don't worry.\n\nLove,\nNethmi" }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 2, "look": "2: all the points in the question. 1: only one point. 0: question copied or irrelevant." },
+    { "name": "Language", "marks": 3, "look": "3: almost no errors, well connected sentences. 2: some errors. 1: one or two correct sentences. 0: all incorrect." }
+  ],
+  "mistakes": [
+    { "wrong": "Writing NOTICE at the top of a note.", "right": "Start with the date or time and Dear + name.", "why": "A note is to one person, not a notice for everyone." },
+    { "wrong": "Yours faithfully, Nimal", "right": "See you then! Nimal", "why": "A note to a friend has a friendly, short ending." },
+    { "wrong": "Can you come to my house on Saturday at 10 a.m.", "right": "Can you come to my house on Saturday at 10 a.m.?", "why": "A question ends with a question mark." }
+  ],
+  "checklist": [
+    "Day or date and time at the top.",
+    "Dear + name.",
+    "The purpose in the first sentence.",
+    "All the points in the question.",
+    "A friendly ending and my name.",
+    "About 40 to 50 words."
+  ]
+}

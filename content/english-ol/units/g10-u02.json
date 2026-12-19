@@ -1,0 +1,510 @@
+{
+  "grade": 10,
+  "unit": 2,
+  "title": "On Your Way",
+  "book": { "pupil": "Grade 10 Pupil's Book, Unit 2 (pages 13–20)", "workbook": "Grade 10 Workbook, Unit 2 (pages 7–9)" },
+  "skills": ["directions", "prepositions", "picture-vocab", "collective-nouns", "email", "info-transfer", "reading-short", "describing-places"],
+  "intro": "This unit is about finding your way and describing places. You will learn how to ask for and give directions, the prepositions that tell us where things are, collective nouns like **a herd of cattle**, how to read a presentation and fill in a data sheet, and how to write a short email.",
+  "objectives": [
+    "Ask for directions politely and give clear directions",
+    "Use prepositions of place: next to, between, opposite, behind, in front of",
+    "Read a map and describe where places are",
+    "Use collective nouns: a herd of cattle, a bunch of flowers",
+    "Read a presentation and complete a data sheet",
+    "Write a short email and describe your village"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "Start here: asking the way",
+      "summary": "Arjun is looking for a place to have a cup of tea. Read how Bhanuka helps him.",
+      "blocks": [
+        {
+          "type": "dialogue",
+          "title": "Where is Leaf Cafe?",
+          "lines": [
+            { "who": "Arjun", "text": "**Excuse me.**" },
+            { "who": "Bhanuka", "text": "Yes, **what can I do for you?**" },
+            { "who": "Arjun", "text": "**Can you please tell me where** I can have a cup of tea?" },
+            { "who": "Bhanuka", "text": "Sure, you can try Leaf Cafe." },
+            { "who": "Arjun", "text": "Leaf Cafe? Where is it?" },
+            { "who": "Bhanuka", "text": "It is **on** First Cross Street." },
+            { "who": "Arjun", "text": "OK, **how do I get there?**" },
+            { "who": "Bhanuka", "text": "This is Main Street. **Walk along** this street, **turn left** to First Cross Street. Leaf Cafe is **the second building on your left**. The first building is the pharmacy." },
+            { "who": "Arjun", "text": "Are there any other **landmarks**?" },
+            { "who": "Bhanuka", "text": "Well, when you walk along this street, you will **pass** the National Bank and the theatre **on your right**. Then, there is a communication centre **next to** the cafe." },
+            { "who": "Arjun", "text": "Did you say that I will pass the National Bank and the theatre on my right and the cafe is **between** the pharmacy and the communication centre?" },
+            { "who": "Bhanuka", "text": "That's right. **You have got it.**" },
+            { "who": "Arjun", "text": "Thank you very much." },
+            { "who": "Bhanuka", "text": "**My pleasure.**" }
+          ],
+          "note": "Pupil's Book, Unit 2 role play"
+        },
+        { "type": "image", "image": { "src": "/english/units/g10-u02/map.svg", "alt": "A street map. Main Street runs from left to right. Arjun starts at the left end. On the south side of Main Street are the National Bank, the Theatre and the Post Office. First Cross Street goes up from Main Street. On its left side are the Pharmacy, Leaf Cafe and the Communication Centre, from the bottom. On its right side are a Bookshop and a Park. A Bus Stop is on the north side of Main Street near Arjun.", "w": 640, "h": 420, "caption": "A map of Arjun's way to Leaf Cafe (drawn by StudyBuddy)" } },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a01",
+            "type": "choose",
+            "title": "Follow the way on the map",
+            "instructions": "Use the conversation and the map. Choose the right answer.",
+            "items": [
+              { "q": "Which street does Arjun walk along first?", "options": ["First Cross Street", "Main Street", "Park Street"], "answer": 1, "why": ["He turns into First Cross Street later.", null, "There is no Park Street in the directions."], "explain": "\"This is Main Street. Walk along this street.\"" },
+              { "q": "Which way does he turn into First Cross Street?", "options": ["left", "right", "He doesn't turn."], "answer": 0, "explain": "\"turn left to First Cross Street\"" },
+              { "q": "What does he pass on his right on Main Street?", "options": ["the pharmacy and the cafe", "the National Bank and the theatre", "the park and the bookshop"], "answer": 1, "explain": "\"you will pass the National Bank and the theatre on your right\"" },
+              { "q": "Leaf Cafe is between ...", "options": ["the bank and the theatre", "the pharmacy and the communication centre", "the park and the bookshop"], "answer": 1, "explain": "The pharmacy is the first building and the communication centre is next to the cafe, so the cafe is between them." },
+              { "q": "What is opposite Leaf Cafe on the map?", "options": ["the park", "the bus stop", "the theatre"], "answer": 0, "hint": "Opposite means on the other side of the street, facing it.", "explain": "The park is on the other side of First Cross Street, facing the cafe." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "kind": "expressions",
+      "title": "Asking for and giving directions",
+      "summary": "Polite questions to ask the way, and clear phrases to show someone the way.",
+      "blocks": [
+        { "type": "table", "caption": "Asking and answering", "head": ["Ask the way", "Give directions"], "rows": [
+          ["Excuse me. Can you please tell me where the post office is?", "Walk along / Go straight down this street."],
+          ["Excuse me. How do I get to the bus station?", "Turn left / Turn right at the junction."],
+          ["Is there a pharmacy near here?", "Take the second turn on the left."],
+          ["Could you show me the way to the library?", "It's the second building on your left."],
+          ["Is it far from here?", "It's next to / opposite / between ..."],
+          ["Thank you very much.", "My pleasure. / You're welcome."]
+        ] },
+        {
+          "type": "expressions",
+          "items": [
+            { "phrase": "Excuse me.", "use": "Getting a stranger's attention politely", "example": "Excuse me. Is this the way to the station?" },
+            { "phrase": "Can you please tell me where ... is?", "use": "Asking politely where a place is. After where, put the subject before the verb.", "example": "Can you please tell me where the bank is?" },
+            { "phrase": "How do I get there?", "use": "Asking for the way", "example": "The museum? How do I get there?" },
+            { "phrase": "Walk along this street.", "use": "Telling someone to keep going on the same road", "example": "Walk along this street for two minutes." },
+            { "phrase": "Turn left / right into ...", "use": "Telling someone where to change direction", "example": "Turn right into Temple Road." },
+            { "phrase": "It's on your left / right.", "use": "Telling which side the place is on", "example": "The library is on your right." },
+            { "phrase": "You can't miss it.", "use": "Saying the place is easy to see", "example": "It's a big yellow building. You can't miss it." },
+            { "phrase": "My pleasure.", "use": "A polite reply to thank you", "example": "Thanks for your help! / My pleasure." }
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a02",
+            "type": "order",
+            "mode": "words",
+            "title": "Make a polite question",
+            "instructions": "Put the words in order to make a polite question.",
+            "items": [
+              { "parts": ["Can", "you", "please", "tell", "me", "where", "the", "bank", "is?"], "hint": "In a polite question, after where the order is: the bank is.", "explain": "Not \"where is the bank\": in this kind of question the subject (the bank) comes before the verb (is)." },
+              { "parts": ["How", "do", "I", "get", "to", "the", "library?"], "explain": "How do I get to + place?" },
+              { "parts": ["Is", "there", "a", "pharmacy", "near", "here?"], "explain": "Is there + a + place + near here?" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a03",
+            "type": "dialogue",
+            "title": "Help a tourist",
+            "instructions": "A tourist asks you the way to the post office. Look at the map above and complete the conversation.",
+            "bank": ["Excuse me", "walk along", "on your right", "My pleasure", "how do I get"],
+            "lines": [
+              { "who": "Tourist", "text": "___. Is there a post office near here?", "answers": ["Excuse me"] },
+              { "who": "You", "text": "Yes, there is. It's on Main Street." },
+              { "who": "Tourist", "text": "OK, ___ there?", "answers": ["how do I get"] },
+              { "who": "You", "text": "Just ___ Main Street. Don't turn into First Cross Street.", "answers": ["walk along"] },
+              { "who": "You", "text": "After the theatre, the post office is ___.", "answers": ["on your right"] },
+              { "who": "Tourist", "text": "Thank you very much!" },
+              { "who": "You", "text": "___.", "answers": ["My pleasure"] }
+            ],
+            "explain": "Polite start, a clear instruction, the side, and a polite ending."
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepositions",
+      "kind": "grammar",
+      "title": "Prepositions of place",
+      "summary": "Small words that tell us exactly where something is.",
+      "learn": [
+        { "type": "text", "text": "A **preposition of place** shows where something is compared with something else. It comes before a noun: next to **the cafe**, between **the bank and the theatre**." },
+        { "type": "table", "caption": "Prepositions of place", "head": ["Preposition", "Meaning", "Example"], "rows": [
+          ["in", "inside something", "The ball is in the box."],
+          ["on", "touching the top of something; on a street", "The book is on the table. The cafe is on First Cross Street."],
+          ["behind", "at the back of", "There are many trees behind the cinema."],
+          ["in front of", "at the front of", "There is a bus stop in front of the bank."],
+          ["next to / beside", "very close, at the side", "The pharmacy is next to the cafe."],
+          ["between", "with one thing on each side", "The cafe is between the pharmacy and the communication centre."],
+          ["opposite", "on the other side, facing", "The park is opposite the cafe."],
+          ["near", "not far from", "Is there a bank near here?"],
+          ["on the left / on the right", "on that side", "The hotel is on the right-hand side of the car park."]
+        ] },
+        { "type": "rule", "text": "**between** needs two things: between A **and** B. **opposite** means facing each other across a road or room." }
+      ],
+      "examples": [
+        { "type": "examples", "items": [
+          { "text": "The cafe is **between** the pharmacy **and** the communication centre.", "ok": true },
+          { "text": "The cafe is **next to** the communication centre.", "ok": true },
+          { "text": "The park is **opposite** the cafe.", "ok": true },
+          { "text": "The cafe is between the pharmacy.", "ok": false, "note": "between needs two things: between the pharmacy and the communication centre." },
+          { "text": "The cafe is in First Cross Street.", "ok": false, "note": "In Sri Lankan exam English we say on a street: on First Cross Street." }
+        ] }
+      ],
+      "practice": [
+        {
+          "id": "g10u02-a04",
+          "type": "fill",
+          "title": "Where is it?",
+          "instructions": "Look at the map at the top of the lesson. Choose the right preposition.",
+          "bank": ["between", "opposite", "next to", "on", "in front of", "behind"],
+          "items": [
+            { "text": "The pharmacy is ___ the corner of Main Street and First Cross Street.", "answers": ["on"], "explain": "on the corner" },
+            { "text": "Leaf Cafe is ___ the pharmacy and the communication centre.", "answers": ["between"], "wrong": { "next to": "next to is true, but there are two buildings, one on each side: between." }, "explain": "between + two places, joined with and" },
+            { "text": "The park is ___ Leaf Cafe, on the other side of the street.", "answers": ["opposite"], "explain": "On the other side, facing it: opposite." },
+            { "text": "The bookshop is ___ the park.", "answers": ["next to"], "wrong": { "opposite": "The bookshop and the park are on the same side of the street, side by side." }, "explain": "Side by side: next to." },
+            { "text": "Arjun waits ___ the bus stop before he starts walking.", "answers": ["in front of", "next to"], "explain": "He stands in front of (or next to) the bus stop." }
+          ]
+        },
+        {
+          "id": "g10u02-a05",
+          "type": "truefalse",
+          "title": "True or false? (Pupil's Book Activity 03)",
+          "instructions": "Read each sentence about our map. Is it true or false?",
+          "items": [
+            { "statement": "The theatre is next to the National Bank.", "answer": true, "explain": "They are side by side on Main Street." },
+            { "statement": "The communication centre is behind the park.", "answer": false, "explain": "It is next to Leaf Cafe, on the other side of First Cross Street from the park." },
+            { "statement": "Leaf Cafe is on First Cross Street.", "answer": true, "explain": "\"It is on First Cross Street.\"" },
+            { "statement": "The post office is between the bank and the theatre.", "answer": false, "explain": "The theatre is between the bank and the post office." }
+          ]
+        }
+      ],
+      "remember": ["between A and B: always two things.", "opposite: facing, on the other side.", "on a street, in a building, at a place (at the bus stop)."]
+    },
+    {
+      "id": "data-sheet",
+      "kind": "reading",
+      "title": "Reading a presentation: China",
+      "summary": "Two students present their country. Find the facts and put them in a data sheet. (Paper I Test 5 practice.)",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a06",
+            "type": "reading",
+            "title": "The People's Republic of China",
+            "instructions": "Read the presentation from the International Students' Conference. Then answer the questions.",
+            "text": [
+              "Ni Hao! Hello, friends. I'm Ming and this is my friend Yong. We are from the People's Republic of China, a country with an ancient civilization and a great history. Our traditional greeting is something like this: cupped hands, left over right at chest height, but now we would mostly bow or shake hands.",
+              "The people of our country are called the Chinese and our inventions such as the compass, gunpowder, the art of paper-making and block printing have contributed immensely to the progress of mankind. China is the country with the largest population in the world. It is also the second largest country in the world with a land area of 9,706,961 square kilometres. Beijing is the capital city of China.",
+              "This is the national flag of our country which has five stars in a red background. Mandarin Chinese is the official language of China. Renminbi is the currency of China. We have a fast growing economy as we export, import and manufacture many goods. Confucianism, Taoism and Buddhism are the major religions practised in our country.",
+              "If you come to China, there are many things for you to see, learn and enjoy. This is the Great Wall of China. This is the Forbidden City, a world heritage site that you can see in Beijing. You may have seen pictures of these lovely animals. They are the giant Pandas, which are a threatened species."
+            ],
+            "source": "Adapted from the Grade 10 Pupil's Book, Unit 2, Activity 05",
+            "questions": [
+              { "kind": "choose", "q": "What is the currency of China?", "options": ["Mandarin", "Renminbi", "Beijing"], "answer": 1, "why": ["Mandarin is the language.", null, "Beijing is the capital city."], "evidence": "Renminbi is the currency of China." },
+              { "kind": "tf", "q": "China is the largest country in the world.", "answer": false, "explain": "It has the largest population, but it is the second largest country by land area.", "evidence": "It is also the second largest country in the world" },
+              { "kind": "short", "q": "Name two Chinese inventions.", "model": "The compass and gunpowder (also paper-making, block printing).", "keywords": [["compass", "gunpowder", "paper", "printing"]], "evidence": "the compass, gunpowder, the art of paper-making and block printing" },
+              { "kind": "choose", "q": "What does \"a threatened species\" mean?", "options": ["animals that are dangerous to people", "animals that may soon disappear", "animals that live in cities"], "answer": 1, "explain": "A threatened species is in danger of dying out.", "evidence": "They are the giant Pandas, which are a threatened species." },
+              { "kind": "short", "q": "How do people in China greet each other now?", "model": "They mostly bow or shake hands.", "keywords": [["bow", "shake"]], "evidence": "now we would mostly bow or shake hands" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a07",
+            "type": "fill",
+            "title": "Complete the data sheet",
+            "instructions": "Use facts from the presentation. Type one or two words.",
+            "items": [
+              { "text": "Capital city: ___", "answers": ["Beijing"], "explain": "\"Beijing is the capital city of China.\"" },
+              { "text": "Official language: ___", "answers": ["Mandarin [Chinese]"], "explain": "\"Mandarin Chinese is the official language\"" },
+              { "text": "Nationality: ___", "answers": ["{the|} Chinese"], "explain": "\"The people of our country are called the Chinese\"" },
+              { "text": "National flag: five stars on a ___ background", "answers": ["red"], "explain": "\"five stars in a red background\"" },
+              { "text": "One tourist attraction: ___", "answers": ["{the|} Great Wall [of China]", "{the|} Forbidden City", "{the|} giant pandas"], "explain": "The Great Wall of China or the Forbidden City." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a08",
+            "type": "write",
+            "title": "Your turn: a data sheet about Sri Lanka",
+            "instructions": "Prepare a data sheet about Sri Lanka (Pupil's Book Activity 06). Then turn it into four or five sentences for a presentation.",
+            "prompt": "Name of the country · Area · Population · Nationality · Religions · Languages · Greeting style · National flag · Tourist attractions · Currency · Economy",
+            "words": [50, 80],
+            "model": "Ayubowan, Vanakkam and Assalamu Alaikum! We are from Sri Lanka, an island in the Indian Ocean with a land area of about 65,600 square kilometres and a population of about 22 million. Our official languages are Sinhala and Tamil, and many people also speak English. Our currency is the Sri Lankan rupee. Visitors love Sigiriya, the Temple of the Tooth and our beautiful beaches. We greet people with palms together, saying Ayubowan or Vanakkam.",
+            "checklist": ["I gave at least five facts.", "I used is / are / has correctly.", "I started with a greeting, like a presentation."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "collective-nouns",
+      "kind": "grammar",
+      "title": "Collective nouns",
+      "summary": "One word for a group: a herd of cattle, a bunch of bananas.",
+      "learn": [
+        { "type": "text", "text": "A **collective noun** is a word for a group of people, animals or things. We usually say **a ___ of + plural noun**: a herd **of** cattle, a fleet **of** ships." },
+        { "type": "passage", "title": "From the farm diary (Pupil's Book Activity 09)", "text": "On arrival at the farm, we saw **a herd of cattle** grazing in the field. My uncle came out to greet us and took all of us to the farm. There was **a bunch of ducks** swimming in the stream which flows behind the farmhouse. We saw **a brood of chickens** and **a herd of goats** in the backyard. There was **a drove of pigs** in the pigsty. **A kit of pigeons** flew into the compound and we fed them. We saw **a swarm of bees** flying into the beehive and we ran into the house for safety." },
+        { "type": "table", "caption": "Useful collective nouns", "head": ["Animals", "People", "Things"], "rows": [
+          ["a herd of cattle / elephants / goats", "a crowd of people", "a bunch of flowers / bananas / keys"],
+          ["a flock of birds / sheep", "a team of players", "a fleet of ships"],
+          ["a swarm of bees", "a crew of sailors", "a chain of islands"],
+          ["a pack of wolves / dogs", "a company of actors", "a set of tools"],
+          ["a brood of chickens", "a panel of experts", "a galaxy of stars"],
+          ["a school of fish", "the staff (of an office)", "a box of matches"]
+        ] }
+      ],
+      "examples": [
+        { "type": "examples", "items": [
+          { "text": "There is **a crowd of people** at the bus stop.", "ok": true, "note": "Rewritten from: a large number of people" },
+          { "text": "**The crew** worked hard to rescue the ship.", "ok": true, "note": "Rewritten from: the workers on the ship" },
+          { "text": "I took **a bunch of flowers** to my aunt.", "ok": true },
+          { "text": "A herd of bees flew into the hive.", "ok": false, "note": "Bees fly in a swarm: a swarm of bees." }
+        ] }
+      ],
+      "practice": [
+        {
+          "id": "g10u02-a09",
+          "type": "match",
+          "title": "Match the groups (Workbook Activity 05)",
+          "instructions": "Match each collective noun with the right noun.",
+          "leftLabel": "Collective noun",
+          "rightLabel": "Noun",
+          "pairs": [
+            { "left": "a herd of", "right": "elephants" },
+            { "left": "a company of", "right": "actors" },
+            { "left": "a pack of", "right": "wolves" },
+            { "left": "a set of", "right": "tools" },
+            { "left": "a clump of", "right": "trees" },
+            { "left": "a box of", "right": "matches" },
+            { "left": "a bunch of", "right": "flowers" }
+          ]
+        },
+        {
+          "id": "g10u02-a10",
+          "type": "rewrite",
+          "title": "Use a collective noun (Workbook Activity 06)",
+          "instructions": "Rewrite each sentence. Use a collective noun for the words in brackets.",
+          "items": [
+            { "prompt": "There is (a large number of people) at the bus stop.", "answers": ["There is a crowd of people at the bus stop"], "hint": "A big group of people in one place: a ___ of people.", "explain": "a crowd of people" },
+            { "prompt": "I took (five flowers) to my aunt.", "answers": ["I took a bunch of flowers to my aunt"], "explain": "a bunch of flowers" },
+            { "prompt": "(Nine cows) are eating grass in the field.", "answers": ["A herd of {cows|cattle} {is|are} eating grass in the field"], "explain": "a herd of cows (or cattle)" },
+            { "prompt": "(The workers on the ship) worked hard to rescue it.", "answers": ["The crew worked hard to rescue it", "The crew of the ship worked hard to rescue it"], "explain": "The people who work on a ship are the crew." },
+            { "prompt": "(The people who work there) in the office are very honest.", "answers": ["The staff in the office {are|is} very honest", "The office staff {are|is} very honest"], "explain": "The people who work in an office are the staff." }
+          ]
+        }
+      ],
+      "remember": ["a herd of cattle, a flock of birds, a swarm of bees, a pack of wolves", "a crowd of people, a team of players, a crew of sailors, the staff", "a bunch of flowers, a fleet of ships, a set of tools, a box of matches"]
+    },
+    {
+      "id": "diary",
+      "kind": "reading",
+      "title": "Reading a diary: a trip to a farm",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a11",
+            "type": "reading",
+            "title": "A trip to Bandarawela",
+            "instructions": "Read the diary from the Pupil's Book and answer the questions.",
+            "text": [
+              "During the school vacation, I went on a trip with three of my friends to my uncle's farm in Bandarawela. This is what I wrote in my diary about what we saw on the farm.",
+              "It was a fine morning when we arrived in Round Hill Park. The surroundings of the farm were beautiful. I took many photos with my new camera.",
+              "On arrival at the farm, we saw a herd of cattle grazing in the field. My uncle came out to greet us and took all of us to the farm. There was a bunch of ducks swimming in the stream which flows behind the farmhouse. We sat in the garden and enjoyed a cup of tea.",
+              "There were different types of animals on the farm. We saw a brood of chickens and a herd of goats in the backyard. There was a drove of pigs in the pigsty. A kit of pigeons flew into the compound and we fed them. My uncle told us to be careful as there was a beehive nearby. We saw a swarm of bees flying into the beehive and we ran into the house for safety.",
+              "We had a wonderful lunch that had been prepared by my aunt. In the evening, we returned to the hotel."
+            ],
+            "source": "Grade 10 Pupil's Book, Unit 2, Activity 09",
+            "questions": [
+              { "kind": "short", "q": "Who went on the trip?", "model": "The writer and three of his or her friends.", "keywords": [["friends"]], "evidence": "I went on a trip with three of my friends" },
+              { "kind": "choose", "q": "What was the weather like that day?", "options": ["rainy", "fine", "cold and windy"], "answer": 1, "evidence": "It was a fine morning" },
+              { "kind": "choose", "q": "How many different types of animals were on the farm?", "options": ["five", "six", "seven"], "answer": 2, "hint": "Count: cattle, ducks, chickens ...", "explain": "Cattle, ducks, chickens, goats, pigs, pigeons and bees: seven.", "evidence": "There were different types of animals on the farm." },
+              { "kind": "short", "q": "Why did the uncle tell the children to be careful?", "model": "Because there was a beehive nearby, and the bees could sting them.", "keywords": [["beehive", "bees", "bee"]], "evidence": "My uncle told us to be careful as there was a beehive nearby." },
+              { "kind": "tf", "q": "The children had lunch at the hotel.", "answer": false, "explain": "Their aunt prepared lunch at the farm; they returned to the hotel in the evening.", "evidence": "We had a wonderful lunch that had been prepared by my aunt." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "kind": "writing",
+      "title": "Writing a short email",
+      "summary": "Yoga writes home from Moscow. Learn the parts of a friendly email and write a reply.",
+      "blocks": [
+        { "type": "passage", "title": "Yoga's email (Pupil's Book Activity 08)", "text": "To: mom@mail.com\nSubject: Hi!\n\nDear Mother and Father,\n\nI hope you are keeping fine. We arrived in Russia safely and now we're in Moscow, a very big city. This is a very clean city with lots of buildings. It's a little cold here. We've already met lots of friends from different countries. The people here are very nice and the food is delicious, too. So don't worry about me. I'm sure this is going to be a very pleasant experience.\n\nLove,\nYoga" },
+        { "type": "table", "caption": "The parts of a friendly email", "head": ["Part", "In Yoga's email"], "rows": [
+          ["To and Subject", "mom@mail.com · Hi!"],
+          ["Greeting", "Dear Mother and Father,"],
+          ["Friendly opening", "I hope you are keeping fine."],
+          ["News", "We arrived safely ... clean city ... a little cold ... new friends ... delicious food"],
+          ["Closing", "So don't worry about me. I'm sure this is going to be a very pleasant experience."],
+          ["Sign-off and name", "Love, Yoga"]
+        ] },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a12",
+            "type": "order",
+            "mode": "sentences",
+            "title": "Put the email in order",
+            "instructions": "Tap the parts of this reply in the right order.",
+            "items": [
+              { "parts": ["Dear Yoga,", "We were so happy to read your email.", "We are glad that you arrived safely and that you like Moscow.", "Wear warm clothes because it is cold there.", "Take care of yourself and enjoy the conference.", "Love,\nAmma"], "explain": "Greeting, opening, reply to her news, advice, closing, sign-off." }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a13",
+            "type": "write",
+            "title": "Reply to Yoga",
+            "instructions": "Imagine you are Yoga's father or mother. Write a reply to Yoga (Pupil's Book Activity 08). Write 50 to 70 words.",
+            "prompt": "Answer her news, give some advice, and say how you feel.",
+            "words": [50, 70],
+            "model": "Dear Yoga,\n\nWe were very happy to get your email. It is good to know that you arrived in Moscow safely and that you have made new friends. Please wear warm clothes because it is cold there. Don't forget to take photos of the city for us. We are proud of you for representing Sri Lanka. Do your best at the presentation.\n\nLove,\nAmma and Thaththa",
+            "checklist": ["Greeting: Dear Yoga,", "I answered her news.", "I gave at least one piece of advice.", "A friendly closing and sign-off: Love, ..."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "kind": "workbook",
+      "title": "Workbook task: describe your village",
+      "summary": "Use a model description and write about your own village or town.",
+      "blocks": [
+        { "type": "passage", "title": "My village (Workbook Activity 03)", "text": "My village is Siyothgama. It is situated in the Ranminigama area. It takes four hours to reach Colombo from Siyothgama. There had been lots of birds in this village and that is how it got its name. The village is quite big and the people live there peacefully. The majority of them do farming while some are engaged in the brass industry. There are beautiful paddy fields, small woody areas, water springs all of which make me enjoy its natural surroundings. Ramyarama Vihara with cave paintings is a place with a historical value. The Methmini Ayurvedic doctors are very famous for their treatments and for their generosity. People help each other and we all live in the Siyothgama family. I love my village a lot." },
+        { "type": "table", "caption": "Describing a place", "head": ["What to say", "Useful words"], "rows": [
+          ["Where it is", "It is situated in / near ... · It takes ... hours to reach ..."],
+          ["Size and feeling", "quite big, small, peaceful, calm, quiet, busy, noisy, tranquil, pleasant"],
+          ["People and work", "The majority of the people do farming / fishing ... · Some are engaged in ..."],
+          ["Nature", "paddy fields, woody areas, water springs, a stream, hills"],
+          ["Special places", "an old temple / church / mosque / kovil with historical value"],
+          ["Your feeling", "I love my village a lot. · I am proud of my village."]
+        ] },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g10u02-a14",
+            "type": "build",
+            "title": "Build your description",
+            "instructions": "Complete each sentence about your village or town. Your sentences become a paragraph.",
+            "steps": [
+              { "ask": "What is the name of your village or town?", "starter": "My village is ", "example": "My village is Kinniya." },
+              { "ask": "Where is it?", "starter": "It is situated ", "example": "It is situated in the Trincomalee District, near the sea." },
+              { "ask": "What is it like? Use two adjectives.", "starter": "It is a ", "hint": "peaceful, small, busy, pleasant, green", "example": "It is a peaceful and pleasant place." },
+              { "ask": "What do most people do?", "starter": "The majority of the people ", "example": "The majority of the people do fishing and farming." },
+              { "ask": "What is a special place there?", "starter": "There is ", "example": "There is a beautiful old mosque near the bridge." },
+              { "ask": "How do you feel about it?", "starter": "I ", "example": "I love my village a lot." }
+            ],
+            "model": "My village is Kinniya. It is situated in the Trincomalee District, near the sea. It is a peaceful and pleasant place with green paddy fields. The majority of the people do fishing and farming. There is a beautiful old mosque near the bridge. People help each other in difficult times. I love my village a lot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        { "type": "mistakes", "items": [
+          { "wrong": "Can you tell me where is the bank?", "right": "Can you tell me where the bank is?", "why": "In a polite question, put the subject before the verb after where." },
+          { "wrong": "The cafe is between the pharmacy.", "right": "The cafe is between the pharmacy and the communication centre.", "why": "between needs two things." },
+          { "wrong": "The park is opposite to the cafe.", "right": "The park is opposite the cafe.", "why": "Don't add to after opposite." },
+          { "wrong": "a herd of bees", "right": "a swarm of bees", "why": "Bees fly in a swarm; cattle live in a herd." },
+          { "wrong": "Thank you. / Welcome.", "right": "Thank you. / You're welcome. or My pleasure.", "why": "Use a full polite reply." }
+        ] }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        { "type": "remember", "items": [
+          "Ask politely: Excuse me. Can you please tell me where the bank is?",
+          "Give directions: walk along, turn left / right, it's on your left, the second building.",
+          "Prepositions of place: in, on, behind, in front of, next to, between ... and ..., opposite, near.",
+          "Collective nouns: a herd of cattle, a swarm of bees, a crowd of people, a bunch of flowers.",
+          "A friendly email: greeting, friendly opening, news, closing, Love + name."
+        ] }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        { "type": "table", "head": ["Exam task", "What you use from this unit"], "rows": [
+          ["Paper I Test 3: picture description", "Prepositions of place (behind, between, in front of) and place words"],
+          ["Paper I Test 5: transferring information", "Reading a presentation and filling a data sheet"],
+          ["Paper I Test 4 / Paper II Test 9: grammar and vocabulary", "Prepositions were tested in 2016 Test 2"],
+          ["Paper I Test 6: a note or message", "A short friendly message to a friend or parent"],
+          ["Paper I Test 8: a paragraph", "My home area (2019), a place to visit (2020)"]
+        ] },
+        { "type": "tip", "text": "In the picture test (Paper I Test 3), read the words around each blank: \"behind the oil lamp\", \"between the podium and the lamp\". Prepositions tell you exactly where to look in the picture." }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "A polite way to start asking a stranger", "back": "Excuse me." },
+    { "front": "Correct: Can you tell me where is the bank?", "back": "Can you tell me where the bank is?" },
+    { "front": "Ask for the way to the library", "back": "How do I get to the library?" },
+    { "front": "Reply to \"Thank you very much\"", "back": "My pleasure. / You're welcome." },
+    { "front": "What does \"landmark\" mean?", "back": "A building or place that is easy to see and helps you find your way." },
+    { "front": "between ... ?", "back": "between A and B (two things): The cafe is between the pharmacy and the communication centre." },
+    { "front": "What does \"opposite\" mean?", "back": "On the other side, facing: The park is opposite the cafe." },
+    { "front": "Correct: The park is opposite to the cafe.", "back": "The park is opposite the cafe." },
+    { "front": "in, on or at: the cafe is ___ First Cross Street", "back": "on (on a street)" },
+    { "front": "at the back of = ?", "back": "behind" },
+    { "front": "A group of cattle", "back": "a herd of cattle" },
+    { "front": "A group of bees", "back": "a swarm of bees" },
+    { "front": "A group of wolves", "back": "a pack of wolves" },
+    { "front": "A group of ships", "back": "a fleet of ships" },
+    { "front": "A group of people in one place", "back": "a crowd of people" },
+    { "front": "The people who work on a ship", "back": "the crew" },
+    { "front": "The people who work in an office", "back": "the staff" },
+    { "front": "a bunch of ...", "back": "flowers, bananas, keys" },
+    { "front": "a set of ...", "back": "tools" },
+    { "front": "What does \"a threatened species\" mean?", "back": "Animals that are in danger of dying out." },
+    { "front": "Parts of a friendly email", "back": "To / Subject, greeting, friendly opening, news, closing, sign-off (Love,) and name." },
+    { "front": "A friendly opening for an email or letter", "back": "I hope you are keeping fine." },
+    { "front": "What does \"situated\" mean?", "back": "In a particular place: The village is situated near the sea." },
+    { "front": "What does \"tranquil\" mean?", "back": "Calm and quiet." }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "The cafe is ___ the pharmacy and the communication centre.", "options": ["between", "opposite", "behind"], "answer": 0, "explain": "between + two places joined with and." },
+    { "level": "easy", "type": "mcq", "q": "A group of bees is a ...", "options": ["herd", "swarm", "pack"], "answer": 1, "why": ["Cattle and elephants live in a herd.", null, "Wolves and dogs hunt in a pack."], "explain": "a swarm of bees" },
+    { "level": "easy", "type": "mcq", "q": "Choose the polite reply to \"Thank you very much.\"", "options": ["My pleasure.", "Welcome.", "OK."], "answer": 0, "explain": "My pleasure or You're welcome." },
+    { "level": "easy", "type": "picture", "q": "Look at the map. What is opposite Leaf Cafe?", "image": { "src": "/english/units/g10-u02/map.svg", "alt": "The street map of Arjun's way to Leaf Cafe", "w": 640, "h": 420 }, "options": ["the park", "the pharmacy", "the National Bank"], "answer": 0, "explain": "The park is on the other side of First Cross Street, facing the cafe." },
+    { "level": "easy", "type": "fill", "q": "Type the missing word: a ___ of flowers (a group tied together)", "answers": ["bunch"], "explain": "a bunch of flowers" },
+    { "level": "easy", "type": "tf", "q": "\"Opposite\" means \"next to\".", "options": ["True", "False"], "answer": 1, "explain": "Opposite means facing, on the other side. Next to means beside." },
+    { "level": "easy", "type": "match", "q": "Match the groups.", "pairs": [{ "left": "a herd of", "right": "cattle" }, { "left": "a fleet of", "right": "ships" }, { "left": "a pack of", "right": "wolves" }, { "left": "a crowd of", "right": "people" }], "explain": "These are common collective nouns." },
+    { "level": "easy", "type": "mcq", "q": "Which of these is a greeting in an email to your parents?", "options": ["Dear Mother and Father,", "Yours faithfully,", "Subject: Hi"], "answer": 0, "explain": "Dear + name is the greeting; Yours faithfully is for formal letters." },
+    { "level": "intermediate", "type": "order", "q": "Put the words in order to make a polite question.", "words": ["Can", "you", "please", "tell", "me", "where", "the", "station", "is?"], "explain": "After where, the subject (the station) comes before the verb (is)." },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["The", "park", "is", "opposite", "to", "the", "cafe."], "answer": 4, "explain": "Don't use to after opposite: opposite the cafe." },
+    { "level": "intermediate", "type": "rewrite", "q": "Rewrite with a collective noun: The workers on the ship were very brave.", "answers": ["The crew {was|were} very brave", "The ship's crew {was|were} very brave", "The crew of the ship {was|were} very brave"], "explain": "The people who work on a ship are the crew." },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: Excuse me. How do I ___ to the library? B: Turn left and walk along Temple Road.", "answers": ["get"], "explain": "How do I get to + place?" },
+    { "level": "intermediate", "type": "mcq", "q": "\"Walk along this street, turn left. It's the second building on your left.\" How many buildings do you pass on the left before you reach it?", "options": ["none", "one", "two"], "answer": 1, "explain": "The second building means you pass one building first." },
+    { "level": "intermediate", "type": "reading", "q": "\"China is the country with the largest population in the world. It is also the second largest country in the world.\" Which is true?", "options": ["China is the biggest country by land.", "More people live in China than in any other country.", "China is the second biggest country by population."], "answer": 1, "explain": "Largest population = more people than any other country." },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: It was a ___ morning. (fine weather, not rainy) Choose: fine / finely", "answers": ["fine"], "explain": "Before a noun (morning) we use the adjective fine." },
+    { "level": "intermediate", "type": "mcq", "q": "Pigs are kept in a ...", "options": ["pigsty", "hive", "stable"], "answer": 0, "explain": "A pigsty is a home for pigs; a hive is for bees; a stable is for horses." },
+    { "level": "advanced", "type": "rewrite", "q": "Correct the question: Could you show me where is the museum?", "answers": ["Could you show me where the museum is"], "explain": "In a polite question, after where: the museum is." },
+    { "level": "advanced", "type": "rewrite", "q": "Rewrite with a collective noun: There were many birds flying over the paddy field.", "answers": ["There was a flock of birds flying over the paddy field", "A flock of birds was flying over the paddy field", "A flock of birds {were|was} flying over the paddy field"], "explain": "a flock of birds" },
+    { "level": "advanced", "type": "mcq", "q": "Which sentence is correct?", "options": ["The bookshop is between the park.", "The bookshop is next to the park.", "The bookshop is next the park."], "answer": 1, "explain": "next to + place; between needs two places." },
+    { "level": "advanced", "type": "order", "q": "Put the email in order.", "words": ["Dear Kasun,", "I hope you are keeping fine.", "We moved to our new house in Kandy last week.", "Come and visit us in the holidays.", "Love,\nNimal"], "explain": "Greeting, friendly opening, news, invitation, sign-off." },
+    { "level": "advanced", "type": "reading", "q": "\"My uncle told us to be careful as there was a beehive nearby.\" Here \"as\" means ...", "options": ["because", "when", "like"], "answer": 0, "explain": "as gives a reason here: because there was a beehive nearby." },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["A", "herd", "of", "bees", "flew", "into", "the", "hive."], "answer": 1, "explain": "Bees: a swarm, not a herd." },
+    { "level": "advanced", "type": "mcq", "q": "\"The village is tranquil.\" Tranquil means ...", "options": ["calm and quiet", "busy and noisy", "very old"], "answer": 0, "explain": "Tranquil means calm and peaceful." },
+    { "level": "advanced", "type": "fill", "q": "Complete the direction: Go straight on and take the second turn ___ the left.", "answers": ["on"], "explain": "on the left / on the right" }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "grade": 11,
+  "unit": 9,
+  "title": "Enigma",
+  "book": {
+    "pupil": "Grade 11 Pupil's Book, Unit 9 (pages 102–113)",
+    "workbook": "Grade 11 Workbook, Unit 9 (pages 100–108)"
+  },
+  "skills": [
+    "reading-comprehension",
+    "word-forms",
+    "vocab-gap",
+    "article",
+    "story",
+    "dialogue"
+  ],
+  "intro": "An enigma is a mystery: something nobody can fully explain. In this unit you will enjoy a **telephone joke** built on names, read about **crop circles** and the **Bermuda Triangle**, build **word families**, learn **spelling rules** for -s, -ed, -ing, -er and -ly, irregular **plurals** (leaves, geese), names of **young animals**, and the modals **will, would, may, might, could** for possibility.",
+  "objectives": [
+    "Understand jokes that play on the sound of words",
+    "Read a text about a mystery and find synonyms",
+    "Write a description from notes (the Bermuda Triangle)",
+    "Build word families: mystery, mystify, mysterious, mysteriously",
+    "Apply spelling rules: babies, studied, easier, lying",
+    "Form plurals of nouns ending in -f / -fe",
+    "Use will, would, may, might and could for possibility and requests"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "Start here: who's calling?",
+      "summary": "A telephone call where every name sounds like an ordinary word.",
+      "blocks": [
+        {
+          "type": "dialogue",
+          "title": "Sam Wun calls",
+          "lines": [
+            { "who": "Caller", "text": "Hello, can I speak to Annie Wun?" },
+            { "who": "Operator", "text": "Yes, you can speak to me." },
+            { "who": "Caller", "text": "No, I want to speak to Annie Wun!" },
+            { "who": "Operator", "text": "Yes, I understand you want to speak to anyone. You can speak to me. Who is this?" },
+            { "who": "Caller", "text": "I'm Sam Wun. And I need to talk to Annie Wun! It's urgent." },
+            { "who": "Operator", "text": "I know you are someone and you want to talk to anyone! But what's this urgent matter about?" },
+            { "who": "Caller", "text": "Well... just tell my sister Annie Wun that our brother Noe Wun was involved in an accident. Noe Wun was injured and now Noe Wun is being sent to the hospital. Right now, my father, Avery Wun, is on his way to the hospital." },
+            { "who": "Operator", "text": "Look, if no one was injured and no one was sent to the hospital, then the accident isn't an urgent matter! You may find this hilarious but I don't have time for this!" },
+            { "who": "Caller", "text": "You are so rude! Who are you?" },
+            { "who": "Operator", "text": "I'm Saw Ree." },
+            { "who": "Caller", "text": "Yes! You should be sorry. Now give me your name!" },
+            { "who": "Operator", "text": "That's what I said. I'm Saw Ree." }
+          ],
+          "note": "Pupil's Book, Grade 11 Unit 9 Activity 1"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a01",
+            "type": "match",
+            "title": "What did the operator hear? (Pupil's Book Activity 2)",
+            "instructions": "Match each name with the word it sounds like.",
+            "pairs": [
+              { "left": "Annie Wun (the sister)", "right": "anyone" },
+              { "left": "Sam Wun (the caller)", "right": "someone" },
+              { "left": "Noe Wun (the brother)", "right": "no one" },
+              { "left": "Avery Wun (the father)", "right": "everyone" },
+              { "left": "Saw Ree (the operator)", "right": "sorry" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a02",
+            "type": "choose",
+            "title": "What happened?",
+            "instructions": "Choose the best answer.",
+            "items": [
+              { "q": "Why did the operator think the call was not urgent?", "options": ["She heard \"no one was injured\" instead of \"Noe Wun was injured\".", "She didn't like the caller.", "The hospital was closed."], "answer": 0 },
+              { "q": "Why did the caller think the operator was saying sorry?", "options": ["Her name, Saw Ree, sounds like \"sorry\".", "She apologized.", "She was crying."], "answer": 0 },
+              { "q": "\"You may find this hilarious\" means ...", "options": ["You may think this is very funny.", "You may think this is sad.", "You may find this boring."], "answer": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crop-circles",
+      "kind": "reading",
+      "title": "Crop circles",
+      "summary": "Strange patterns that appear overnight in farmers' fields (Pupil's Book Activity 3).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a03",
+            "type": "reading",
+            "title": "Crop Circles",
+            "instructions": "Read the text and answer the questions.",
+            "text": [
+              "Strange circles and patterns are seen on farming areas. These patterns are called \"crop circles\". The circles are mostly found in the United Kingdom, but have spread to dozens of countries around the world during the past decades. It is said that crop circles appear every week somewhere around the world.",
+              "These circles are considered mysterious, since the strange circles and patterns appear mysteriously overnight in farmers' fields, provoking puzzlement. These patterns almost always involve circles, rarely triangles, rectangles or squares, though some designs contain straight or curved lines.",
+              "Nobody knows how they are made or who brought them to the farming fields. Some believe that they can be the creation of hoaxers. But, mysteriously, this nocturnal act is reported to be insensitive to cameras. Besides, hoaxers who devote their time and effort to designing and creating crop circles are unlikely to carelessly leave obvious signs of their activities. Some believe that these patterns are made by aliens.",
+              "In 1966 a farmer said he saw a flying saucer rise up from a swampy area and fly away. Later he saw a roughly circular area of flattened reeds and grass. He assumed that it had been made by the alien spacecraft. However, this was refused by the investigators, who stated that it could have been caused by a natural phenomenon.",
+              "Those who claim that aliens make the patterns also suggest that they do it using invisible energy beams from space. Still others believe that it is purely a human act. However, the cause behind crop circles remains a mystery until today."
+            ],
+            "source": "Grade 11 Pupil's Book, Unit 9 (adapted from B. Radford, Live Science, 2013)",
+            "questions": [
+              { "kind": "tf", "q": "Crop circles are found everywhere in the world.", "answer": false, "explain": "They are mostly in the UK and have spread to dozens of countries, not everywhere.", "evidence": "mostly found in the United Kingdom, but have spread to dozens of countries" },
+              { "kind": "tf", "q": "Crop circles are made by farmers.", "answer": false, "explain": "Nobody knows who makes them.", "evidence": "Nobody knows how they are made" },
+              { "kind": "tf", "q": "Crop circles are created at night.", "answer": true, "evidence": "appear mysteriously overnight" },
+              { "kind": "short", "q": "What are crop circles?", "model": "Strange circles and patterns that appear in farmers' fields.", "keywords": [["patterns", "circles"], ["fields", "farming", "crops"]] },
+              { "kind": "choose", "q": "Why don't the investigators believe the 1966 farmer?", "options": ["They said a natural phenomenon could have caused it.", "They saw the aliens themselves.", "The farmer was a hoaxer."], "answer": 0 },
+              { "kind": "choose", "q": "Which word in the text means \"active during the night\"?", "options": ["nocturnal", "mysterious", "obvious"], "answer": 0 },
+              { "kind": "choose", "q": "Which word means \"arousing\" (causing a feeling)?", "options": ["provoking", "devote", "assumed"], "answer": 0 },
+              { "kind": "choose", "q": "Which word means \"a practical joker who tricks people\"?", "options": ["hoaxer", "investigator", "farmer"], "answer": 0 },
+              { "kind": "choose", "q": "Which word means \"muddy and wet\"?", "options": ["swampy", "circular", "curved"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "caption": "Word families (Pupil's Book Activity 3.4)",
+          "head": ["Noun", "Verb", "Adjective", "Adverb"],
+          "rows": [
+            ["mystery", "mystify", "mysterious", "mysteriously"],
+            ["puzzle / puzzlement", "puzzle", "puzzling", "puzzlingly"],
+            ["care", "care", "careful / careless", "carefully / carelessly"],
+            ["creation", "create", "creative", "creatively"],
+            ["sense / sensitivity", "sense", "sensitive / insensitive", "sensitively"],
+            ["nature", "-", "natural", "naturally"]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a04",
+            "type": "fill",
+            "title": "Use the right form",
+            "instructions": "Fill in the blank with the right form of the word in brackets.",
+            "items": [
+              { "text": "Crop circles appear ___ overnight. (mystery)", "answers": ["mysteriously"], "explain": "adverb" },
+              { "text": "The strange patterns ___ scientists. (mystery)", "answers": ["mystify"], "explain": "verb: mystify" },
+              { "text": "Hoaxers are unlikely to ___ leave signs. (care)", "answers": ["carelessly"], "explain": "adverb" },
+              { "text": "It could have been caused by a ___ phenomenon. (nature)", "answers": ["natural"], "explain": "adjective" },
+              { "text": "Designing a crop circle needs a lot of ___. (create)", "answers": ["creativity", "creation"], "explain": "noun" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bermuda",
+      "kind": "writing",
+      "title": "The Bermuda Triangle",
+      "summary": "Write a description from notes (Pupil's Book Activity 6).",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Notes",
+          "head": ["Topic", "Facts"],
+          "rows": [
+            ["Location", "the Atlantic Ocean, between Bermuda, Puerto Rico and Florida"],
+            ["Why famous", "a number of mysterious plane and boat incidents; stories since about 1950"],
+            ["Explanations", "bad weather and human error (most likely); also magnetic anomalies, hurricanes, huge waves, gas deposits, pirates; unproved: UFOs, Atlantis"],
+            ["Busy area", "a regular shipping lane; private and commercial planes fly through it"],
+            ["Famous incidents", "USS Cyclops with 309 crew lost in 1918; TBM Avenger bombers lost in 1945; a DC-3 with 32 people lost in 1958; a yacht found without its crew in 1955"]
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a05",
+            "type": "write",
+            "title": "Describe the Bermuda Triangle",
+            "instructions": "Use the notes to write a description.",
+            "prompt": "Paragraph 1: where it is and why it is famous. Paragraph 2: famous incidents. Paragraph 3: explanations and your conclusion.",
+            "words": [150, 200],
+            "model": "The Bermuda Triangle is an area in the Atlantic Ocean between Bermuda, Puerto Rico and Florida. Since about 1950, it has become famous for the mysterious disappearance of planes and ships.\n\nSeveral incidents are well known. In 1918, the USS Cyclops and its crew of 309 went missing after leaving Barbados. In 1945, a group of TBM Avenger bombers disappeared during a training flight, and in 1958 a DC-3 aircraft with 32 people vanished without a trace. In 1955, a yacht was found that had survived three hurricanes, but all its crew were missing.\n\nMany explanations have been suggested, from UFOs and the lost continent of Atlantis to magnetic anomalies, gas deposits and pirates. However, most investigations show that bad weather, huge waves and human error are the more likely causes. In fact, the Bermuda Triangle is a busy shipping lane, and planes fly through it every day. Perhaps it is not as mysterious as people think.",
+            "checklist": ["Location.", "Why it is famous.", "At least two incidents with dates.", "Explanations.", "A conclusion with my view.", "Past tense for incidents, present tense for facts."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spelling",
+      "kind": "grammar",
+      "title": "Spelling rules",
+      "summary": "What happens when we add -s, -ed, -ing, -er, -est or -ly.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Spelling changes",
+          "head": ["Rule", "Examples"],
+          "rows": [
+            ["-es after s, ss, sh, ch, x, and some -o words", "buses, misses, washes, matches, boxes, potatoes, goes"],
+            ["consonant + y: y ➜ ie before -s", "baby ➜ babies, study ➜ studies, try ➜ tries"],
+            ["consonant + y: y ➜ i before -ed, -er, -est, -ly", "studied, easier, heaviest, easily"],
+            ["y stays before -ing", "studying, hurrying, trying"],
+            ["vowel + y: no change", "plays, enjoyed, monkeys (but day ➜ daily; pay ➜ paid; say ➜ said)"],
+            ["-ie ➜ y before -ing", "lie ➜ lying, die ➜ dying, tie ➜ tying"],
+            ["-f / -fe ➜ -ves (many words)", "leaf ➜ leaves, shelf ➜ shelves, knife ➜ knives, loaf ➜ loaves"]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "She **studied** hard and passed **easily**.", "ok": true },
+            { "text": "The dog is **lying** on the mat.", "ok": true },
+            { "text": "The babys are sleeping.", "ok": false, "note": "baby ➜ babies" },
+            { "text": "He studyed all night.", "ok": false, "note": "studied" }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u09-a06",
+          "type": "fill",
+          "title": "Add the ending",
+          "instructions": "Write the word with the ending.",
+          "items": [
+            { "text": "study + ed ➜ ___", "answers": ["studied"], "explain": "y ➜ i" },
+            { "text": "study + ing ➜ ___", "answers": ["studying"], "explain": "y stays before -ing" },
+            { "text": "heavy + est ➜ ___", "answers": ["heaviest"], "explain": "y ➜ i" },
+            { "text": "enjoy + ed ➜ ___", "answers": ["enjoyed"], "explain": "vowel + y: no change" },
+            { "text": "lie + ing ➜ ___", "answers": ["lying"], "explain": "ie ➜ y" },
+            { "text": "match + s ➜ ___", "answers": ["matches"], "explain": "-es after ch" },
+            { "text": "temporary + ly ➜ ___", "answers": ["temporarily"], "explain": "y ➜ i" },
+            { "text": "say + ed ➜ ___", "answers": ["said"], "explain": "irregular: said" }
+          ]
+        },
+        {
+          "id": "g11u09-a07",
+          "type": "fill",
+          "title": "Plurals (Pupil's Book Activity 9)",
+          "instructions": "Write the plural of the noun in brackets.",
+          "items": [
+            { "text": "Now that it is autumn, all the ___ are falling. (leaf)", "answers": ["leaves"], "explain": "leaf ➜ leaves" },
+            { "text": "Santa Claus waited for the ___ to finish making the last toys. (elf)", "answers": ["elves"], "explain": "elf ➜ elves" },
+            { "text": "I've just bought two ___ of bread. (loaf)", "answers": ["loaves"], "explain": "loaf ➜ loaves" },
+            { "text": "All the books fit nicely on my four new ___. (shelf)", "answers": ["shelves"], "explain": "shelf ➜ shelves" },
+            { "text": "A cow gave birth to two baby ___. (calf)", "answers": ["calves"], "explain": "calf ➜ calves" },
+            { "text": "My grandmother enjoys knitting ___ for friends. (scarf)", "answers": ["scarves", "scarfs"], "explain": "scarves (scarfs is also used)" },
+            { "text": "There are many ___ at the bus stop. (child)", "answers": ["children"], "explain": "child ➜ children" },
+            { "text": "Many ___ fell on the floor. (box)", "answers": ["boxes"], "explain": "-es after x" },
+            { "text": "There are a lot of ___ on my uncle's farm. (goose)", "answers": ["geese"], "explain": "goose ➜ geese" },
+            { "text": "My father is working in the garden wearing a pair of ___. (glove)", "answers": ["gloves"], "explain": "glove ➜ gloves" }
+          ]
+        }
+      ],
+      "remember": [
+        "consonant + y ➜ ies / ied / ier / ily, but -ing keeps the y.",
+        "-es after s, sh, ch, x; leaf ➜ leaves, knife ➜ knives.",
+        "ie ➜ y before -ing: lying, dying, tying."
+      ]
+    },
+    {
+      "id": "young-animals",
+      "kind": "vocabulary",
+      "title": "Adult animals and their young",
+      "summary": "Revision point.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a08",
+            "type": "match",
+            "title": "Adults and young",
+            "instructions": "Match each animal with its young.",
+            "pairs": [
+              { "left": "dog", "right": "puppy" },
+              { "left": "cat", "right": "kitten" },
+              { "left": "cow", "right": "calf" },
+              { "left": "horse", "right": "foal" },
+              { "left": "sheep", "right": "lamb" },
+              { "left": "goat", "right": "kid" },
+              { "left": "pig", "right": "piglet" },
+              { "left": "duck", "right": "duckling" },
+              { "left": "goose", "right": "gosling" },
+              { "left": "hen", "right": "chick" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "modals",
+      "kind": "grammar",
+      "title": "Possibility: will, would, may, might, could",
+      "summary": "How sure are you?",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Modals of possibility",
+          "head": ["Modal", "Meaning", "Example"],
+          "rows": [
+            ["will", "certain (future)", "He **will** be here soon. Dinner **will** be ready at six."],
+            ["would", "imaginary; polite requests", "He **would** be here now if he wasn't ill. **Would** you mind closing the window?"],
+            ["may", "possible; polite permission", "He **may** be here now. **May** I borrow your pen?"],
+            ["might", "less sure", "He **might** be here now. I'm not sure."],
+            ["could", "possible; ability in the past; requests", "**Could** it be a UFO? No one **could** solve the puzzle."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Base verb after all of them: may **be**, could **solve**. After **I wish**, use **could** for ability: I wish I **could** speak English better."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Look at that object in the sky. **Could** it be a UFO?", "ok": true },
+            { "text": "I **may** not have time to do it today.", "ok": true },
+            { "text": "I wish I can speak English better.", "ok": false, "note": "After I wish: could." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u09-a09",
+          "type": "fill",
+          "title": "Choose the modal (Pupil's Book Activity 11)",
+          "instructions": "Fill in the blanks with will, would, may, might or could.",
+          "bank": ["May", "could", "will", "would", "might"],
+          "items": [
+            { "text": "___ I borrow your pen?", "answers": ["May", "Could", "Can"], "explain": "polite permission" },
+            { "text": "I wish I ___ speak English better.", "answers": ["could"], "explain": "I wish + could" },
+            { "text": "I'm cold here. ___ you mind closing the window?", "answers": ["Would"], "explain": "Would you mind ...?" },
+            { "text": "No one ___ solve the puzzle.", "answers": ["could"], "explain": "past ability" },
+            { "text": "Dinner ___ be ready at six o'clock.", "answers": ["will"], "explain": "certain" },
+            { "text": "I ___ not have time to do it today.", "answers": ["may", "might"], "explain": "possible" },
+            { "text": "Look at that object in the sky. ___ it be a UFO?", "answers": ["Could"], "explain": "a guess" }
+          ]
+        }
+      ],
+      "remember": [
+        "will = certain; may / might / could = possible (might is less sure).",
+        "Polite: May I ...? Would you mind ...? Could you ...?",
+        "I wish I could ..."
+      ]
+    },
+    {
+      "id": "beanstalk",
+      "kind": "writing",
+      "title": "Continue a fairy tale",
+      "summary": "Jack and the Beanstalk (Pupil's Book Activity 10).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u09-a10",
+            "type": "write",
+            "title": "Jack and the Beanstalk",
+            "instructions": "Continue the story from where it stops.",
+            "prompt": "Once upon a time there lived a poor widow and her son Jack. One day, Jack's mother told him to sell their only cow. On the way to the market he met a man who said, \"I will give you five magic beans!\" Jack took the magic beans and gave the man the cow. But when he reached home ...",
+            "words": [150, 200],
+            "model": "But when he reached home, his mother was furious. \"You foolish boy! You gave away our only cow for a handful of beans!\" she cried, and she threw the beans out of the window. That night they went to bed hungry.\n\nThe next morning, Jack could not believe his eyes. A huge beanstalk had grown up into the clouds. Jack climbed and climbed until he reached a castle in the sky. Inside lived a giant who had a hen that laid golden eggs.\n\nWhile the giant was sleeping, Jack quietly took the hen and climbed down. Suddenly the giant woke up and roared, \"Fee-fi-fo-fum!\" He chased Jack down the beanstalk. As soon as Jack reached the ground, he shouted, \"Mother, bring the axe!\" He chopped down the beanstalk, and the giant fell and was never seen again.\n\nFrom that day on, the hen laid a golden egg every morning, and Jack and his mother never went hungry again.",
+            "checklist": ["Continues from \"But when he reached home ...\".", "Events in time order.", "Past tenses.", "Some dialogue in quotation marks.", "A clear ending."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "babys, studyed, easyer", "right": "babies, studied, easier", "why": "consonant + y ➜ i." },
+            { "wrong": "lieing, dieing", "right": "lying, dying", "why": "ie ➜ y before -ing." },
+            { "wrong": "two loafs of bread", "right": "two loaves of bread", "why": "loaf ➜ loaves." },
+            { "wrong": "I wish I can swim.", "right": "I wish I could swim.", "why": "I wish + could." },
+            { "wrong": "Crop circles are made by farmers.", "right": "Nobody knows who makes crop circles.", "why": "Don't add facts the text doesn't give." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "enigma = mystery; hoaxer = a practical joker; nocturnal = active at night.",
+            "Crop circles and the Bermuda Triangle are still unexplained; scientists suggest natural causes.",
+            "mystery ➜ mystify ➜ mysterious ➜ mysteriously.",
+            "Spelling: babies, studied, easier, studying, lying, leaves, geese.",
+            "Young animals: puppy, kitten, calf, foal, lamb, kid, piglet, duckling, gosling, chick.",
+            "will (certain), may / might / could (possible), would (imaginary, polite)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper II Test 15: reading comprehension", "Mystery texts: true/false, synonyms, opinions with reasons"],
+            ["Paper II Test 9: word forms", "mystery, mystify, mysterious, mysteriously"],
+            ["Paper I Test 2: vocabulary", "Spelling and plurals"],
+            ["Paper II Test 16: an article or a story", "The Bermuda Triangle; continuing a fairy tale"],
+            ["Paper II Test 16: a dialogue", "Telephone conversations"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "In a true/false question, \"found everywhere\" or \"always\" is often false: check whether the text uses softer words like \"mostly\" or \"dozens of countries\"."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "enigma", "back": "a mystery; something hard to explain" },
+    { "front": "hilarious", "back": "extremely funny" },
+    { "front": "Annie Wun sounds like ...", "back": "anyone" },
+    { "front": "Saw Ree sounds like ...", "back": "sorry" },
+    { "front": "crop circles", "back": "strange patterns that appear overnight in farmers' fields" },
+    { "front": "nocturnal", "back": "active during the night" },
+    { "front": "hoaxer", "back": "a person who tricks people with a practical joke" },
+    { "front": "swampy", "back": "wet and muddy" },
+    { "front": "provoking", "back": "causing (a feeling or reaction)" },
+    { "front": "mystery ➜ verb / adjective / adverb", "back": "mystify / mysterious / mysteriously" },
+    { "front": "Where is the Bermuda Triangle?", "back": "in the Atlantic Ocean, between Bermuda, Puerto Rico and Florida" },
+    { "front": "Most likely causes of Bermuda Triangle incidents", "back": "bad weather and human error" },
+    { "front": "study + ed", "back": "studied" },
+    { "front": "lie + ing", "back": "lying" },
+    { "front": "easy + ly", "back": "easily" },
+    { "front": "leaf ➜ plural", "back": "leaves" },
+    { "front": "goose ➜ plural", "back": "geese" },
+    { "front": "Young of a horse", "back": "foal" },
+    { "front": "Young of a goat", "back": "kid" },
+    { "front": "Young of a goose", "back": "gosling" },
+    { "front": "Most certain: will, may or might?", "back": "will" },
+    { "front": "Least sure: may or might?", "back": "might" },
+    { "front": "I wish I ___ speak English better.", "back": "could" },
+    { "front": "Polite request: ___ you mind closing the window?", "back": "Would" }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "An enigma is a ___.", "options": ["mystery", "joke", "machine"], "answer": 0, "explain": "mystery" },
+    { "level": "easy", "type": "mcq", "q": "The plural of \"leaf\" is ___.", "options": ["leaves", "leafs", "leafes"], "answer": 0, "explain": "f ➜ ves" },
+    { "level": "easy", "type": "mcq", "q": "The young of a cow is a ___.", "options": ["calf", "foal", "kid"], "answer": 0, "explain": "calf" },
+    { "level": "easy", "type": "fill", "q": "Type the word: study + ed ➜ ___", "answers": ["studied"], "explain": "studied" },
+    { "level": "easy", "type": "tf", "q": "Crop circles appear overnight.", "options": ["True", "False"], "answer": 0, "explain": "overnight" },
+    { "level": "easy", "type": "match", "q": "Match the young animals.", "pairs": [{ "left": "cat", "right": "kitten" }, { "left": "sheep", "right": "lamb" }, { "left": "duck", "right": "duckling" }], "explain": "Young animals" },
+    { "level": "easy", "type": "mcq", "q": "Dinner ___ be ready at six o'clock. (certain)", "options": ["will", "might", "could"], "answer": 0, "explain": "certain" },
+    { "level": "easy", "type": "mcq", "q": "\"Noe Wun was injured\" sounded like ...", "options": ["No one was injured.", "Someone was injured.", "Everyone was injured."], "answer": 0, "explain": "no one" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: The patterns appear ___. (mystery)", "answers": ["mysteriously"], "explain": "adverb" },
+    { "level": "intermediate", "type": "wordform", "q": "Write the plural: shelf ➜ ___", "answers": ["shelves"], "explain": "shelves" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["The", "dog", "is", "lieing", "on", "the", "mat."], "answer": 3, "explain": "lying" },
+    { "level": "intermediate", "type": "reading", "q": "\"This nocturnal act is reported to be insensitive to cameras.\" This means ...", "options": ["Cameras have not recorded how it happens at night.", "Cameras break at night.", "The act happens in the day."], "answer": 0, "explain": "no camera has caught it" },
+    { "level": "intermediate", "type": "mcq", "q": "I wish I ___ speak English better.", "options": ["could", "can", "will"], "answer": 0, "explain": "I wish + could" },
+    { "level": "intermediate", "type": "mcq", "q": "Which word means \"a practical joker\"?", "options": ["hoaxer", "investigator", "operator"], "answer": 0, "explain": "hoaxer" },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: I'm cold. ___ you mind closing the window? B: Not at all.", "answers": ["Would"], "explain": "Would you mind ...?" },
+    { "level": "intermediate", "type": "mcq", "q": "Where is the Bermuda Triangle?", "options": ["the Atlantic Ocean", "the Indian Ocean", "the Pacific Ocean"], "answer": 0, "explain": "Atlantic" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: The strange patterns ___ even scientists. (mystery)", "answers": ["mystify"], "explain": "verb" },
+    { "level": "advanced", "type": "mcq", "q": "Why are hoaxers unlikely to be the makers, according to the text?", "options": ["Hoaxers who work so hard would not carelessly leave signs, yet none are found.", "Hoaxers only work in the day.", "Hoaxers are aliens."], "answer": 0, "explain": "no obvious signs" },
+    { "level": "advanced", "type": "mcq", "q": "What do most investigations say about the Bermuda Triangle?", "options": ["Bad weather and human error are the likely causes.", "Aliens cause the accidents.", "It is the lost continent of Atlantis."], "answer": 0, "explain": "bad weather, human error" },
+    { "level": "advanced", "type": "mcq", "q": "Which is spelt correctly?", "options": ["temporarily", "temporaryly", "temporarilly"], "answer": 0, "explain": "y ➜ i + ly" },
+    { "level": "advanced", "type": "wordform", "q": "Write the plural: knife ➜ ___", "answers": ["knives"], "explain": "knives" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["Many", "babys", "were", "born", "in", "the", "hospital."], "answer": 1, "explain": "babies" },
+    { "level": "advanced", "type": "mcq", "q": "\"Look at that object in the sky. Could it be a UFO?\" The speaker is ...", "options": ["guessing", "certain", "asking for permission"], "answer": 0, "explain": "a guess" },
+    { "level": "advanced", "type": "mcq", "q": "Which sentence is true according to the text?", "options": ["The cause of crop circles is still a mystery.", "Aliens definitely make crop circles.", "Only triangles appear in fields."], "answer": 0, "explain": "remains a mystery" }
+  ]
+}

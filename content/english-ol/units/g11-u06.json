@@ -1,0 +1,589 @@
+{
+  "grade": 11,
+  "unit": 6,
+  "title": "A Moment Of Fun",
+  "book": {
+    "pupil": "Grade 11 Pupil's Book, Unit 6 (pages 59–72)",
+    "workbook": "Grade 11 Workbook, Unit 6 (pages 59–66)"
+  },
+  "skills": [
+    "reading-comprehension",
+    "reading-mcq",
+    "tenses",
+    "notice",
+    "vocab-gap",
+    "dialogue"
+  ],
+  "intro": "This unit is about entertainment: dramas, films, music, dance and poetry. You will learn about **determiners** (a, the, some, much, every), revise the **present tenses**, read a **notice** about auditions and write a **note**, read about **forms of entertainment**, enjoy the poem **\"Leisure\"** by W. H. Davies, book cinema tickets on the **telephone**, and learn **masculine and feminine nouns**.",
+  "objectives": [
+    "Use determiners: a, an, the, this, some, much, many, a little, a few",
+    "Choose the right present tense: simple, continuous, perfect, perfect continuous",
+    "Take information from a notice and write a note to a friend",
+    "Read an article and define words from it",
+    "Read a poem: images, rhyme, simile and repetition",
+    "Make and answer telephone calls: book, take a message",
+    "Know masculine, feminine and gender-neutral nouns"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "Start here: the drama competition",
+      "summary": "Rizna is carrying costumes for the Inter-House Drama Competition.",
+      "blocks": [
+        {
+          "type": "dialogue",
+          "title": "Let's Watch a Drama",
+          "lines": [
+            { "who": "Minuri", "text": "Hi! Where are you going? What's in **that** box you are carrying?" },
+            { "who": "Rizna", "text": "We **are preparing** for **the** drama competition. I**'m taking some** costumes for **the** actors." },
+            { "who": "Minuri", "text": "What drama competition? Is **your** class organizing one?" },
+            { "who": "Rizna", "text": "No, not **our** class. It's **the** annual Inter-House Drama Competition. The English Literary Association is organizing it. They **conduct** it **every** year." },
+            { "who": "Minuri", "text": "Of course. Will there be **many** dramas?" },
+            { "who": "Rizna", "text": "There will be **four** dramas, one from **each** house." },
+            { "who": "Minuri", "text": "What's the drama your house is performing?" },
+            { "who": "Rizna", "text": "\"The Caucasian Chalk Circle\" by the German playwright Bertolt Brecht. One house is doing \"A Christmas Carol\", another \"The Merchant of Venice\". I think your house is performing \"Everyman\"." },
+            { "who": "Minuri", "text": "I **have read** that play. Are you also acting?" },
+            { "who": "Rizna", "text": "Yes, of course. I'm Grusha, one of the main characters. All the students are invited. Don't forget to come." },
+            { "who": "Minuri", "text": "Definitely. I'd love to see it." },
+            { "who": "Rizna", "text": "Well, I have to go. The others **have been practising** since 8 o'clock." }
+          ],
+          "note": "Pupil's Book, Grade 11 Unit 6 Activity 1 (shortened)"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a01",
+            "type": "choose",
+            "title": "About the conversation (Pupil's Book Activity 2)",
+            "instructions": "Choose the right answer.",
+            "items": [
+              { "q": "Who organizes the drama competition?", "options": ["the English Literary Association", "Rizna's class", "the principal"], "answer": 0 },
+              { "q": "How many dramas will there be?", "options": ["four, one from each house", "two", "one"], "answer": 0 },
+              { "q": "Who wrote \"The Caucasian Chalk Circle\"?", "options": ["Bertolt Brecht", "William Shakespeare", "Charles Dickens"], "answer": 0 },
+              { "q": "Which character does Rizna play?", "options": ["Grusha", "Everyman", "Shylock"], "answer": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "determiners",
+      "kind": "grammar",
+      "title": "Determiners",
+      "summary": "Small words before a noun that tell us which one or how much.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Kinds of determiners",
+          "head": ["Kind", "Examples"],
+          "rows": [
+            ["Articles", "a, an, the"],
+            ["Demonstratives", "this, that, these, those"],
+            ["Possessives", "my, our, your, his, her, its, their"],
+            ["Numbers", "one, two, first, second"],
+            ["Question words", "which, what, whose"],
+            ["Quantifiers", "some, any, few, a few, a little, much, many, more, most, several, all, half"],
+            ["Distributives", "each, every"]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "**much / a little** go with nouns you can't count (much traffic, a little money). **many / a few** go with plural nouns (many dramas, a few songs). Use **an** before a vowel sound (an apple) and **the** for something specific or the only one (the moon)."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "There is not **much** traffic on Sundays.", "ok": true },
+            { "text": "**An** apple a day keeps the doctor away.", "ok": true },
+            { "text": "I have only a few money.", "ok": false, "note": "money is uncountable: a little money." },
+            { "text": "Will there be much dramas?", "ok": false, "note": "dramas is plural: many dramas." }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u06-a02",
+          "type": "fill",
+          "title": "Choose the determiner (Workbook Activity 01)",
+          "instructions": "Fill in the blanks with an, a little, the, a, much, all, this.",
+          "bank": ["a", "a little", "much", "the", "An", "all"],
+          "items": [
+            { "text": "We saw ___ herd of wild elephants in the wildlife park.", "answers": ["a"], "explain": "a herd" },
+            { "text": "I have only ___ money in my bank account.", "answers": ["a little"], "explain": "uncountable: a little money" },
+            { "text": "There is not ___ traffic on Sundays.", "answers": ["much"], "explain": "uncountable: much traffic" },
+            { "text": "Please return ___ books you borrowed from the library.", "answers": ["the", "all the"], "explain": "specific books: the books" },
+            { "text": "___ apple a day keeps the doctor away.", "answers": ["An"], "explain": "an + vowel sound" },
+            { "text": "Of ___ my song albums, this is the one I like most.", "answers": ["all"], "explain": "all my song albums" },
+            { "text": "My sister says that she saw ___ shooting star last night.", "answers": ["a"], "explain": "a shooting star" }
+          ]
+        },
+        {
+          "id": "g11u06-a03",
+          "type": "fill",
+          "title": "The two kings (Workbook Activity 02)",
+          "instructions": "Complete the story with determiners.",
+          "bank": ["a", "the", "some", "much", "two", "his", "that", "their"],
+          "items": [
+            { "text": "Once, ___ king sent a message to the king of a neighbouring country.", "answers": ["a"], "explain": "a king (first mention)" },
+            { "text": "The second king, seeing ___ message, replied, \"We don't have such a diamond, and if we had ...\"", "answers": ["the", "that", "this"], "explain": "the message (already mentioned)" },
+            { "text": "The first king got angry and declared war on ___ neighbour.", "answers": ["his"], "explain": "his neighbour" },
+            { "text": "The fighting continued for ___ time and caused much damage.", "answers": ["some"], "explain": "some time" },
+            { "text": "Then a third king arranged a meeting between the ___ rulers.", "answers": ["two"], "explain": "the two rulers" },
+            { "text": "The two kings realized ___ mistake and agreed to write more clearly.", "answers": ["their"], "explain": "their mistake" }
+          ]
+        }
+      ],
+      "remember": [
+        "Determiners come before a noun: a, the, this, my, some, much, many, each.",
+        "much / a little + uncountable; many / a few + plural.",
+        "a for first mention; the for something already mentioned or specific."
+      ]
+    },
+    {
+      "id": "present-tenses",
+      "kind": "grammar",
+      "title": "The present tenses",
+      "summary": "Four present tenses from the drama conversation.",
+      "learn": [
+        {
+          "type": "table",
+          "caption": "Present tenses",
+          "head": ["Tense", "Use", "Example"],
+          "rows": [
+            ["Present simple", "habits, facts", "They **conduct** the competition every year. Water **boils** at 100 °C."],
+            ["Present continuous", "happening now; or around now", "I'**m taking** some costumes. We **are preparing** for the competition these days."],
+            ["Present perfect", "past action, connected to now; no exact time", "I **have read** that play."],
+            ["Present perfect continuous", "began in the past and is still going on", "The others **have been practising** since 8 o'clock."]
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Clues: **usually, every, always** ➜ simple; **now, at the moment, these days** ➜ continuous; **ever, never, already, just** ➜ perfect; **since, for, how long** with an ongoing action ➜ perfect continuous."
+        }
+      ],
+      "examples": [
+        {
+          "type": "examples",
+          "items": [
+            { "text": "It **is raining** now. It began an hour ago, so it **has been raining** for an hour.", "ok": true },
+            { "text": "I have known her since childhood.", "ok": true, "note": "know is not used in the continuous" },
+            { "text": "I am knowing her since childhood.", "ok": false, "note": "have known" }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "g11u06-a04",
+          "type": "fill",
+          "title": "Which present tense? (Pupil's Book Activity 5 and Workbook Activity 05)",
+          "instructions": "Fill in the blank with the right form of the verb.",
+          "items": [
+            { "text": "A: Have you been to Trincomalee? B: No, I ___.", "answers": ["haven't", "have not"], "explain": "short answer: haven't" },
+            { "text": "You ___ since early morning. Please take a rest. (study)", "answers": ["have been studying"], "explain": "since + still going on" },
+            { "text": "Thisuri is a good friend of mine. I ___ her since childhood. (know)", "answers": ["have known"], "explain": "know: present perfect, not continuous" },
+            { "text": "I ___ to the library. Would you like to come with me? (go)", "answers": ["am going"], "explain": "now" },
+            { "text": "The southwest monsoon usually ___ a lot of rain. (bring)", "answers": ["brings"], "explain": "usually: present simple" },
+            { "text": "My brother ___ hard for an examination these days. (study)", "answers": ["is studying"], "explain": "these days: continuous" },
+            { "text": "Water ___ at 100 degrees Celsius. (boil)", "answers": ["boils"], "explain": "a fact" },
+            { "text": "\"Where have you been? I ___ for you since 2 o'clock.\" (look)", "answers": ["have been looking"], "explain": "since + ongoing" },
+            { "text": "This is the most beautiful painting I ___. (ever, see)", "answers": ["have ever seen"], "explain": "ever: present perfect" }
+          ]
+        }
+      ],
+      "remember": [
+        "usually / every ➜ present simple; now / these days ➜ present continuous.",
+        "ever / never / already ➜ present perfect; since / for (still going on) ➜ present perfect continuous.",
+        "know, like, want are not used in the continuous: I have known her for years."
+      ]
+    },
+    {
+      "id": "auditions",
+      "kind": "writing",
+      "title": "A notice and a note",
+      "summary": "Jerome sees a notice about auditions (Pupil's Book Activities 6 and 7).",
+      "blocks": [
+        {
+          "type": "passage",
+          "title": "AUDITIONS",
+          "text": "**AUDITIONS**\n\nWould you like to take part in the Inter-house Drama Competition? Then, come join us!\n\nWe are casting for: Everyman, The Caucasian Chalk Circle, The Merchant of Venice, A Christmas Carol\n\nAuditions will be held on **Friday 20th September** at **2 p.m.** at the school **Main Hall**.\n\nSecretary\nEnglish Literary Association",
+          "source": "Grade 11 Pupil's Book, Unit 6"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a05",
+            "type": "fill",
+            "title": "Information sheet (Pupil's Book Activity 6)",
+            "instructions": "Complete the information sheet from the notice.",
+            "items": [
+              { "text": "This notice is about: ___ for the Inter-house Drama Competition", "answers": ["auditions"], "explain": "auditions = tests for actors" },
+              { "text": "Date: Friday ___ September", "answers": ["20th", "20"], "explain": "20th September" },
+              { "text": "Time: ___", "answers": ["2 p.m.", "2 pm", "2.00 p.m."], "explain": "2 p.m." },
+              { "text": "Place: the school ___", "answers": ["Main Hall"], "explain": "Main Hall" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a06",
+            "type": "write",
+            "title": "A note to Faruk (Pupil's Book Activity 7)",
+            "instructions": "Your friend Faruk likes acting but is absent today. Write a note telling him about the auditions.",
+            "prompt": "What, when, where, which plays, and encourage him to come.",
+            "words": [40, 60],
+            "model": "Dear Faruk,\n\nYou were absent today, so I'm writing to tell you about the auditions for the Inter-house Drama Competition. They will be held this Friday, 20th September, at 2 p.m. in the Main Hall. They are casting for four plays, including The Merchant of Venice. You're a great actor, so don't miss it! I'll meet you at the hall.\n\nJerome",
+            "checklist": ["Dear + name.", "Why I'm writing.", "Date, time, place.", "Encouragement.", "My name."]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a07",
+            "type": "write",
+            "title": "Thank you, but ... (Workbook Activity 09)",
+            "instructions": "A friend has invited you to a birthday party. Write a note thanking them, saying you can't attend, and giving a reason.",
+            "prompt": "Thank, regret, reason, good wishes.",
+            "words": [40, 60],
+            "model": "Dear Shanika,\n\nThank you very much for inviting me to your birthday party on Saturday. I'm really sorry, but I won't be able to come because we are going to my grandmother's house in Matara for her eightieth birthday. I hope you have a wonderful party. Happy birthday in advance!\n\nWith love,\nIshara",
+            "checklist": ["Thanks for the invitation.", "Regret: I'm sorry, but ...", "A reason.", "Good wishes."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "kind": "reading",
+      "title": "Forms of entertainment",
+      "summary": "Drama, film, music, dance and opera (Pupil's Book Activity 9).",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a08",
+            "type": "reading",
+            "title": "Forms of Entertainment",
+            "instructions": "Read the article and answer the questions.",
+            "text": [
+              "Entertainment is a performance or an activity that provides enjoyment to an audience. There are many forms of entertainment. Among them, films, dramas, music, dancing and opera are the most popular. All of these are art forms in which the medium of expression is different.",
+              "A drama is a piece of writing that tells a story and is meant for performance. Originally, dramas were meant to be acted on stage before a live audience. Radio and television dramas were later developments. A film is a similar art form, where a series of images creates the illusion of continuous movement on a screen. Both dramas and films provide an audio-visual realistic experience to spectators, who often tend to identify themselves with the characters.",
+              "Music is another popular form of entertainment. Music is considered \"the universal language of mankind\". That is because a piece of music has the ability to appeal to listeners who are not even familiar with its language or the culture. The rhythmic movement of the body and feet to music is called dancing. Dancing exists in all cultures in different forms and styles. Opera is an art form in which music, singing, drama, poetry and dancing are all combined together. Opera can be defined as musical drama.",
+              "People need to engage in enjoyable activities in order to balance their busy lives. Entertainment helps people to become relaxed. At the same time, it is not good to spend too much time on entertainment. We may become addicted to it and neglect important things such as education or work. Maintaining a proper balance between work and pleasure will help us to lead a productive life."
+            ],
+            "source": "Grade 11 Pupil's Book, Unit 6",
+            "questions": [
+              { "kind": "choose", "q": "What is entertainment?", "options": ["a performance or activity that gives enjoyment to an audience", "a type of music", "a place to watch films"], "answer": 0 },
+              { "kind": "choose", "q": "Why is music called \"the universal language of mankind\"?", "options": ["It appeals even to people who don't know its language or culture.", "Everyone can sing.", "It is taught in all schools."], "answer": 0, "evidence": "a piece of music has the ability to appeal to listeners who are not even familiar with its language or the culture" },
+              { "kind": "choose", "q": "Which art form combines music, singing, drama, poetry and dancing?", "options": ["opera", "film", "dance"], "answer": 0 },
+              { "kind": "choose", "q": "What is a drama?", "options": ["a piece of writing that tells a story and is meant for performance", "a series of moving images", "rhythmic movement to music"], "answer": 0 },
+              { "kind": "short", "q": "What is the danger of too much entertainment?", "model": "We may become addicted to it and neglect education or work.", "keywords": [["addicted", "neglect"]], "evidence": "We may become addicted to it and neglect important things such as education or work." },
+              { "kind": "choose", "q": "\"creates the illusion of continuous movement\": illusion means ...", "options": ["something that seems real but is not", "a long story", "a loud sound"], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a09",
+            "type": "sort",
+            "title": "-sion, -ssion, -tion or -cian? (Pupil's Book Activity 10)",
+            "instructions": "Sort the words by their ending.",
+            "bins": ["-sion", "-ssion", "-tion", "-cian"],
+            "items": [
+              { "text": "decision", "bin": 0 },
+              { "text": "occasion", "bin": 0 },
+              { "text": "illusion", "bin": 0 },
+              { "text": "expression", "bin": 1 },
+              { "text": "profession", "bin": 1 },
+              { "text": "permission", "bin": 1 },
+              { "text": "nation", "bin": 2 },
+              { "text": "election", "bin": 2 },
+              { "text": "accommodation", "bin": 2 },
+              { "text": "electrician", "bin": 3 },
+              { "text": "beautician", "bin": 3 },
+              { "text": "mathematician", "bin": 3 }
+            ]
+          }
+        },
+        {
+          "type": "tip",
+          "text": "**-cian** is usually a person with a skill (musician, magician, technician, politician). **-tion / -sion / -ssion** are usually nouns for an action or idea (education, decision, permission)."
+        }
+      ]
+    },
+    {
+      "id": "poem",
+      "kind": "reading",
+      "title": "A poem: Leisure",
+      "summary": "W. H. Davies asks what life is worth if we have no time to stand and stare.",
+      "blocks": [
+        {
+          "type": "passage",
+          "title": "Leisure, by W. H. Davies",
+          "text": "What is this life if, full of care,\nWe have no time to stand and stare?\n\nNo time to stand beneath the boughs\nAnd stare as long as sheep or cows.\n\nNo time to see, when woods we pass,\nWhere squirrels hide their nuts in grass.\n\nNo time to see, in broad daylight,\nStreams full of stars, like skies at night.\n\nNo time to turn at Beauty's glance,\nAnd watch her feet, how they can dance.\n\nNo time to wait till her mouth can\nEnrich that smile her eyes began.\n\nA poor life this if, full of care,\nWe have no time to stand and stare.",
+          "source": "W. H. Davies (1871–1940), in the Grade 11 Pupil's Book"
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a10",
+            "type": "choose",
+            "title": "Understanding the poem (Pupil's Book Activity 11)",
+            "instructions": "Choose the best answer.",
+            "items": [
+              { "q": "\"Stand and stare\" means ...", "options": ["relax and look around us", "do nothing", "stand in one place", "stare rudely at something"], "answer": 0 },
+              { "q": "According to the poet, why can't we see where squirrels hide nuts?", "options": ["We are too busy to stop and enjoy nature.", "They run away when they see us.", "We dislike animals.", "There are no squirrels in the woods."], "answer": 0 },
+              { "q": "\"Streams full of stars, like skies at night\" means ...", "options": ["in sunlight, the water sparkles like stars in the sky", "stars are reflected at midnight", "stones are shaped like stars", "shooting stars fall into streams"], "answer": 0, "explain": "It is broad daylight: the sun sparkles on the water." },
+              { "q": "Which is NOT a theme of the poem?", "options": ["idling and wasting time", "the importance of leisure", "appreciating nature", "the beauty of nature"], "answer": 0, "explain": "The poet values leisure, not laziness." },
+              { "q": "How many stanzas are there?", "options": ["seven", "fourteen", "two"], "answer": 0, "explain": "Seven two-line stanzas (couplets)." },
+              { "q": "Which is a simile?", "options": ["like skies at night", "full of care", "No time to see"], "answer": 0, "explain": "A simile compares with like or as." },
+              { "q": "Which words are repeated to draw attention to the idea?", "options": ["No time", "sheep or cows", "her feet"], "answer": 0, "explain": "Repetition: No time ..." }
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "caption": "Poetry terms",
+          "head": ["Term", "Meaning", "In the poem"],
+          "rows": [
+            ["stanza", "a group of lines forming a unit", "seven stanzas of two lines (couplets)"],
+            ["rhyme", "words that end with the same sound", "care / stare, boughs / cows, pass / grass"],
+            ["simile", "a comparison with like or as", "Streams full of stars, like skies at night"],
+            ["repetition", "repeating words to stress an idea", "No time ... No time ..."],
+            ["personification", "giving a thing human qualities", "Beauty's glance, her feet, her smile"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telephone",
+      "kind": "expressions",
+      "title": "On the telephone",
+      "summary": "Booking cinema tickets and taking a message.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a11",
+            "type": "reading",
+            "title": "Booking tickets (Pupil's Book Activity 12)",
+            "instructions": "Read the telephone conversation and answer.",
+            "text": [
+              "Ticket Clerk: Good evening, Star Theatre. Mrs. Ganeshan: Good evening. Can I reserve some tickets for the 2.30 show of \"The Mountain Adventures\" on the 10th? Ticket Clerk: I'm sorry, madam. They are all sold out.",
+              "Mrs. Ganeshan: Is that so? Do you have any tickets available for the other shows? Ticket Clerk: Yes, madam. There are tickets available for the 4.30 and 6.30 shows. Mrs. Ganeshan: Could you tell me the prices, please? Ticket Clerk: Certainly. Balcony tickets are 300 rupees. The others are priced at 150 and 250 rupees.",
+              "Mrs. Ganeshan: Is there a booking fee? Ticket Clerk: No, madam. Mrs. Ganeshan: I'd like to book four 250 rupee tickets. Ticket Clerk: May I know your name, please? Mrs. Ganeshan: Ganeshan. G-A-N-E-S-H-A-N.",
+              "Ticket Clerk: How would you like to pay? In cash or by credit card? Mrs. Ganeshan: In cash. Can I pay when I collect the tickets? Ticket Clerk: Yes, madam. Please purchase your tickets before 5.30 p.m., otherwise this booking will be cancelled."
+            ],
+            "source": "Grade 11 Pupil's Book, Unit 6",
+            "questions": [
+              { "kind": "tf", "q": "Tickets for the 2.30 show were sold out.", "answer": true, "evidence": "They are all sold out." },
+              { "kind": "tf", "q": "Balcony tickets cost 250 rupees.", "answer": false, "explain": "Balcony tickets are 300 rupees.", "evidence": "Balcony tickets are 300 rupees." },
+              { "kind": "tf", "q": "There is a booking fee.", "answer": false, "evidence": "No, madam." },
+              { "kind": "choose", "q": "How much will Mrs. Ganeshan pay in total?", "options": ["1000 rupees", "1200 rupees", "600 rupees"], "answer": 0, "explain": "4 × 250 = 1000" },
+              { "kind": "choose", "q": "What happens if she doesn't buy the tickets before 5.30 p.m.?", "options": ["The booking will be cancelled.", "She will pay more.", "Nothing."], "answer": 0 }
+            ]
+          }
+        },
+        {
+          "type": "expressions",
+          "items": [
+            { "phrase": "Good morning, Smart Apparels. How may I help you?", "use": "Answering the phone at work", "example": "Good evening, Star Theatre. How may I help you?" },
+            { "phrase": "May I speak to ..., please?", "use": "Asking for someone", "example": "May I speak to Mr. Fernando, please?" },
+            { "phrase": "Hold on, please. / Could you hold the line?", "use": "Asking the caller to wait", "example": "Hold on, I'll go and get her." },
+            { "phrase": "I'm sorry, he's not in at the moment.", "use": "The person is not available", "example": "I'm sorry, sir. He's in a meeting." },
+            { "phrase": "May I take a message?", "use": "Offering to pass on a message", "example": "May I take a message for him?" },
+            { "phrase": "Could you ask him to call me back?", "use": "Asking for a return call", "example": "My number is 2354876." }
+          ]
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a12",
+            "type": "dialogue",
+            "title": "Taking a message (Workbook Activity 07)",
+            "instructions": "Complete the receptionist's lines.",
+            "bank": ["Could you hold on, please?", "He is in a meeting at the moment.", "I'll give him the message.", "Have a nice day!", "Yes, please."],
+            "lines": [
+              { "who": "Receptionist", "text": "Good morning! Smart Apparels Ltd." },
+              { "who": "Mr. Senaratne", "text": "May I speak to the Production Manager, Mr. Fernando, please?" },
+              { "who": "Receptionist", "text": "___", "answers": ["Could you hold on, please?"] },
+              { "who": "Mr. Senaratne", "text": "Sure." },
+              { "who": "Receptionist", "text": "I'm sorry, sir. ___ May I take a message?", "answers": ["He is in a meeting at the moment."] },
+              { "who": "Mr. Senaratne", "text": "___ I'm Senaratne from Asian Travels. My number is 2354876.", "answers": ["Yes, please."] },
+              { "who": "Receptionist", "text": "Certainly. ___", "answers": ["I'll give him the message."] },
+              { "who": "Mr. Senaratne", "text": "Thank you." },
+              { "who": "Receptionist", "text": "___", "answers": ["Have a nice day!"] }
+            ],
+            "explain": "Polite phone language: ask the caller to hold, explain, offer to take a message, confirm, end politely."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "kind": "vocabulary",
+      "title": "Masculine and feminine nouns",
+      "summary": "Words for males, females and either.",
+      "blocks": [
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a13",
+            "type": "match",
+            "title": "Pairs (Pupil's Book Activity 15 and Workbook Activity 11)",
+            "instructions": "Match each masculine noun with its feminine form.",
+            "leftLabel": "Masculine",
+            "rightLabel": "Feminine",
+            "pairs": [
+              { "left": "god", "right": "goddess" },
+              { "left": "lad", "right": "lass" },
+              { "left": "emperor", "right": "empress" },
+              { "left": "duke", "right": "duchess" },
+              { "left": "stallion", "right": "mare" },
+              { "left": "ram", "right": "ewe" },
+              { "left": "wizard", "right": "witch" },
+              { "left": "landlord", "right": "landlady" },
+              { "left": "steward", "right": "stewardess" },
+              { "left": "heir", "right": "heiress" }
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "activity": {
+            "id": "g11u06-a14",
+            "type": "fill",
+            "title": "Feminine forms (Workbook Activity 11)",
+            "instructions": "Write the missing form.",
+            "items": [
+              { "text": "master ➜ ___", "answers": ["mistress"], "explain": "master / mistress" },
+              { "text": "uncle ➜ ___", "answers": ["aunt", "aunty", "auntie"], "explain": "uncle / aunt" },
+              { "text": "___ ➜ niece", "answers": ["nephew"], "explain": "nephew / niece" },
+              { "text": "___ ➜ lioness", "answers": ["lion"], "explain": "lion / lioness" },
+              { "text": "tiger ➜ ___", "answers": ["tigress"], "explain": "tiger / tigress" },
+              { "text": "___ ➜ actress", "answers": ["actor"], "explain": "actor / actress" }
+            ]
+          }
+        },
+        {
+          "type": "tip",
+          "text": "Some nouns are **gender neutral**: grandchild, toddler, teacher, student, parent, cousin. Today many people use one word for both: an **actor**, a **flight attendant**, a **chairperson**."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "mistakes",
+          "items": [
+            { "wrong": "I have only a few money.", "right": "I have only a little money.", "why": "money is uncountable." },
+            { "wrong": "I am knowing her since childhood.", "right": "I have known her since childhood.", "why": "know is not used in the continuous; since ➜ present perfect." },
+            { "wrong": "Water is boiling at 100 degrees.", "right": "Water boils at 100 degrees.", "why": "A fact: present simple." },
+            { "wrong": "musican, electrition", "right": "musician, electrician", "why": "People with skills end in -cian." },
+            { "wrong": "Leisure is about wasting time.", "right": "Leisure is about taking time to enjoy life and nature.", "why": "Understand the poem's theme." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "title": "Key takeaways",
+      "blocks": [
+        {
+          "type": "remember",
+          "items": [
+            "Determiners: a, an, the, this, my, some, much, many, a few, a little, each, every.",
+            "Present simple (habits, facts), continuous (now, these days), perfect (ever, already), perfect continuous (since, for: still going on).",
+            "A notice gives what, when, where; a note to a friend passes it on.",
+            "Entertainment: drama, film, music (the universal language), dance, opera; keep a balance.",
+            "Poetry: stanza, rhyme, simile, repetition, personification.",
+            "Phone: How may I help you? Hold on, please. May I take a message?",
+            "god / goddess, duke / duchess, ram / ewe, stallion / mare, heir / heiress."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "kind": "exam",
+      "title": "How this unit helps in the exam",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["Exam task", "What you use from this unit"],
+          "rows": [
+            ["Paper I Test 6: a note or notice", "Passing on information from a notice"],
+            ["Paper II Test 10: tenses", "The four present tenses"],
+            ["Paper II Test 11: cloze", "Determiners in a story"],
+            ["Paper II Test 15: reading comprehension", "Definitions from a text"],
+            ["Paper I Test 7 / Test 15: a poem", "Meaning, theme, simile, repetition"],
+            ["Paper II Test 16: a dialogue", "Telephone conversations"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "In a poem question, the theme is the poet's main idea about life. Ask: what does the poet want us to do or feel? For \"Leisure\": slow down and enjoy the world around us."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "What is a determiner?", "back": "a word before a noun that tells which one or how much: a, the, this, some, many" },
+    { "front": "much or many? ___ traffic", "back": "much (uncountable)" },
+    { "front": "a few or a little? ___ money", "back": "a little" },
+    { "front": "a or an? ___ apple", "back": "an" },
+    { "front": "Present simple: use", "back": "habits and facts: Water boils at 100 °C." },
+    { "front": "Present continuous: use", "back": "now or around now: We are preparing these days." },
+    { "front": "Present perfect: use", "back": "past action connected to now: I have read that play." },
+    { "front": "Present perfect continuous: use", "back": "began in the past, still going on: have been practising since 8" },
+    { "front": "I ___ her since childhood. (know)", "back": "have known" },
+    { "front": "auditions", "back": "tests to choose actors or performers" },
+    { "front": "entertainment", "back": "a performance or activity that gives enjoyment to an audience" },
+    { "front": "the universal language of mankind", "back": "music" },
+    { "front": "opera", "back": "musical drama: music, singing, drama, poetry and dance together" },
+    { "front": "illusion", "back": "something that seems real but is not" },
+    { "front": "Who wrote \"Leisure\"?", "back": "W. H. Davies" },
+    { "front": "\"stand and stare\"", "back": "relax and look around us" },
+    { "front": "simile", "back": "a comparison with like or as" },
+    { "front": "stanza", "back": "a group of lines in a poem" },
+    { "front": "Phone: offering to pass on a message", "back": "May I take a message?" },
+    { "front": "duke ➜ feminine", "back": "duchess" },
+    { "front": "ram ➜ feminine", "back": "ewe" },
+    { "front": "stallion ➜ feminine", "back": "mare" },
+    { "front": "heir ➜ feminine", "back": "heiress" },
+    { "front": "-cian words are usually ...", "back": "people with a skill: musician, technician" }
+  ],
+  "quiz": [
+    { "level": "easy", "type": "mcq", "q": "There is not ___ traffic on Sundays.", "options": ["much", "many", "a few"], "answer": 0, "explain": "uncountable" },
+    { "level": "easy", "type": "mcq", "q": "Water ___ at 100 degrees Celsius.", "options": ["boils", "is boiling", "has boiled"], "answer": 0, "explain": "a fact" },
+    { "level": "easy", "type": "mcq", "q": "The feminine of \"duke\" is ___.", "options": ["duchess", "dukess", "lady"], "answer": 0, "explain": "duchess" },
+    { "level": "easy", "type": "fill", "q": "Type the determiner: ___ apple a day keeps the doctor away.", "answers": ["An"], "explain": "an + vowel sound" },
+    { "level": "easy", "type": "tf", "q": "Music is called the universal language because it appeals even to people who don't know its language.", "options": ["True", "False"], "answer": 0, "explain": "True" },
+    { "level": "easy", "type": "match", "q": "Match the nouns.", "pairs": [{ "left": "ram", "right": "ewe" }, { "left": "stallion", "right": "mare" }, { "left": "wizard", "right": "witch" }], "explain": "Masculine and feminine" },
+    { "level": "easy", "type": "mcq", "q": "On the phone, how do you offer to pass on information?", "options": ["May I take a message?", "Who are you?", "Call later."], "answer": 0, "explain": "polite" },
+    { "level": "easy", "type": "mcq", "q": "\"Streams full of stars, like skies at night\" is a ___.", "options": ["simile", "rhyme", "stanza"], "answer": 0, "explain": "comparison with like" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: I ___ for you since 2 o'clock. (look)", "answers": ["have been looking"], "explain": "since + ongoing" },
+    { "level": "intermediate", "type": "wordform", "q": "Complete: My brother ___ hard for an examination these days. (study)", "answers": ["is studying"], "explain": "these days" },
+    { "level": "intermediate", "type": "error", "q": "Tap the wrong word.", "words": ["I", "have", "only", "a", "few", "money."], "answer": 4, "explain": "a little money" },
+    { "level": "intermediate", "type": "reading", "q": "\"No time to see, when woods we pass, / Where squirrels hide their nuts in grass.\" The poet means ...", "options": ["We are too busy to notice nature.", "Squirrels are hard to find.", "Woods are dangerous."], "answer": 0, "explain": "too busy" },
+    { "level": "intermediate", "type": "mcq", "q": "What is the theme of \"Leisure\"?", "options": ["the importance of taking time to enjoy life", "the value of hard work", "how to grow crops"], "answer": 0, "explain": "leisure" },
+    { "level": "intermediate", "type": "mcq", "q": "Four 250-rupee tickets cost ___.", "options": ["1000 rupees", "1200 rupees", "250 rupees"], "answer": 0, "explain": "4 × 250" },
+    { "level": "intermediate", "type": "dialogue", "q": "Complete: A: Have you ever been to India? B: No, I ___.", "answers": ["haven't", "have not"], "explain": "short answer" },
+    { "level": "intermediate", "type": "mcq", "q": "Which word ends in -cian?", "options": ["technician", "permission", "decision"], "answer": 0, "explain": "a person with a skill" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: This is the most beautiful painting I ___. (ever, see)", "answers": ["have ever seen"], "explain": "present perfect with ever" },
+    { "level": "advanced", "type": "rewrite", "q": "Correct: I am knowing her since childhood.", "answers": ["I have known her since childhood"], "explain": "have known" },
+    { "level": "advanced", "type": "mcq", "q": "\"It is raining now. It began an hour ago.\" Which sentence is correct?", "options": ["It has been raining for an hour.", "It rains for an hour.", "It is raining since an hour."], "answer": 0, "explain": "present perfect continuous + for" },
+    { "level": "advanced", "type": "mcq", "q": "What does the article warn about entertainment?", "options": ["Too much can make us neglect education or work.", "It is always harmful.", "Only adults should enjoy it."], "answer": 0, "explain": "balance" },
+    { "level": "advanced", "type": "mcq", "q": "\"Beauty's glance ... her feet, how they can dance\" gives Beauty human qualities. This is ___.", "options": ["personification", "a simile", "rhyme"], "answer": 0, "explain": "personification" },
+    { "level": "advanced", "type": "error", "q": "Tap the wrong word.", "words": ["Will", "there", "be", "much", "dramas", "this", "year?"], "answer": 3, "explain": "plural: many dramas" },
+    { "level": "advanced", "type": "wordform", "q": "Complete: The southwest monsoon usually ___ a lot of rain. (bring)", "answers": ["brings"], "explain": "usually: present simple" },
+    { "level": "advanced", "type": "mcq", "q": "Which pair is gender neutral?", "options": ["grandchild, toddler", "duke, duchess", "ram, ewe"], "answer": 0, "explain": "either male or female" }
+  ]
+}

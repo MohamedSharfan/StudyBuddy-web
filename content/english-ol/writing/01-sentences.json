@@ -1,0 +1,161 @@
+{
+  "number": 1,
+  "id": "sentences",
+  "title": "Building sentences",
+  "where": "Every writing task",
+  "formats": [],
+  "intro": "Every piece of writing in the exam is made of sentences. A good English sentence has a **subject** (who or what), a **verb** (the action) and usually an **object** (what the action is done to): I play cricket.\n\nStart with this short sentence. Then make it grow, one piece at a time: with whom, when, where and why. When you can build one good sentence, you can build a paragraph.",
+  "exam": {
+    "where": "All writing tests: Paper I Test 6 and 8, Paper II Test 14 and 16",
+    "words": "Short, correct sentences",
+    "marks": "Language marks in every writing test (3 of 5, 3 of 10, 5 of 15)",
+    "pattern": "Examiners give **Language** marks for correct, well connected sentences. The 2024 report says most marks were lost on **sentence construction, grammar, spelling and punctuation**. Short correct sentences score better than long sentences with mistakes."
+  },
+  "structure": [
+    { "part": "Subject", "what": "Who or what the sentence is about.", "example": "I · She · My brother · The children" },
+    { "part": "Verb", "what": "The action or state. It must agree with the subject: she plays, they play.", "example": "play · plays · played · is playing" },
+    { "part": "Object", "what": "Who or what receives the action.", "example": "cricket · books · the bus" },
+    { "part": "More information", "what": "Add one piece at a time: with whom, where, when, why.", "example": "with my friends · on the school ground · every evening · because it keeps me fit" },
+    { "part": "Capital letter and full stop", "what": "Begin with a capital letter. End with a full stop (or ? or !).", "example": "I play cricket with my friends every evening." }
+  ],
+  "vocabulary": [
+    { "word": "subject", "meaning": "the person or thing that does the action", "example": "In \"Nimal reads books\", Nimal is the subject." },
+    { "word": "verb", "meaning": "a word for an action or a state", "example": "run, eat, is, have" },
+    { "word": "object", "meaning": "the person or thing that the action is done to", "example": "In \"Nimal reads books\", books is the object." },
+    { "word": "connector", "meaning": "a word that joins two ideas", "example": "and, but, because, so, when" },
+    { "word": "agree", "meaning": "(of a verb) to have the right form for its subject", "example": "He plays (not he play)." }
+  ],
+  "patterns": [
+    { "pattern": "Subject + verb + object.", "use": "The basic sentence", "example": "She reads books." },
+    { "pattern": "... with + person.", "use": "Saying who you do it with", "example": "I play cricket with my friends." },
+    { "pattern": "... every day / every evening / on Sundays.", "use": "Saying how often or when (put it at the end)", "example": "We go to the temple on Sundays." },
+    { "pattern": "... at / in / on + place.", "use": "Saying where", "example": "We study in the library." },
+    { "pattern": "... because + reason.", "use": "Giving a reason", "example": "I drink water because it keeps me healthy." },
+    { "pattern": "..., so + result.", "use": "Showing a result", "example": "It was raining, so we stayed at home." },
+    { "pattern": "..., but + different idea.", "use": "Showing a contrast", "example": "He is small, but he is very strong." }
+  ],
+  "guided": [
+    {
+      "id": "ws01-g1",
+      "type": "fill",
+      "title": "Make the verb agree",
+      "instructions": "Choose the right form of the verb.",
+      "items": [
+        { "text": "My sister ___ to school by bus.", "options": ["go", "goes"], "answers": ["goes"], "wrong": { "go": "My sister is one person (she), so add -es: goes." }, "explain": "he / she / it / one person + verb-s" },
+        { "text": "The students ___ English every day.", "options": ["learn", "learns"], "answers": ["learn"], "wrong": { "learns": "The students is plural (they): no -s." }, "explain": "they / plural + verb with no -s" },
+        { "text": "He ___ his homework every evening.", "options": ["do", "does"], "answers": ["does"], "wrong": { "do": "With he, use does." }, "explain": "do ➜ does with he, she, it" },
+        { "text": "I ___ cricket with my friends.", "options": ["play", "plays"], "answers": ["play"], "wrong": { "plays": "With I, the verb has no -s." }, "explain": "I + verb with no -s" }
+      ]
+    },
+    {
+      "id": "ws01-g2",
+      "type": "order",
+      "mode": "words",
+      "title": "Put the sentence in order",
+      "instructions": "Tap the words in the right order. Subject first, then the verb.",
+      "items": [
+        { "parts": ["My", "father", "reads", "the", "newspaper."], "explain": "Subject (My father) + verb (reads) + object (the newspaper)." },
+        { "parts": ["We", "play", "football", "on", "the", "school", "ground."], "explain": "Then where: on the school ground." },
+        { "parts": ["She", "drinks", "milk", "every", "morning", "because", "it", "is", "good", "for", "her."], "explain": "Subject, verb, object, when, why." }
+      ]
+    },
+    {
+      "id": "ws01-g3",
+      "type": "error",
+      "title": "Find the mistake",
+      "instructions": "Each sentence has one mistake. Tap the wrong word.",
+      "items": [
+        { "words": ["She", "like", "to", "read", "stories."], "wrong": 1, "fix": "She likes to read stories.", "explain": "she + likes" },
+        { "words": ["We", "was", "very", "happy", "yesterday."], "wrong": 1, "fix": "We were very happy yesterday.", "explain": "we + were" },
+        { "words": ["I", "goed", "to", "the", "market."], "wrong": 1, "fix": "I went to the market.", "explain": "The past of go is went." }
+      ]
+    },
+    {
+      "id": "ws01-g4",
+      "type": "rewrite",
+      "title": "Join two sentences",
+      "instructions": "Join the two sentences with the word in brackets.",
+      "items": [
+        { "prompt": "I was tired. I went to bed early. (so)", "answers": ["I was tired, so I went to bed early", "I was tired so I went to bed early"], "explain": "so shows the result." },
+        { "prompt": "He is poor. He is always happy. (but)", "answers": ["He is poor, but he is always happy", "He is poor but he is always happy", "He is poor, but always happy"], "explain": "but shows a contrast." },
+        { "prompt": "We eat vegetables. They keep us healthy. (because)", "answers": ["We eat vegetables because they keep us healthy"], "explain": "because gives the reason." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "sentence",
+    "levels": [
+      {
+        "title": "Subject + Verb + Object",
+        "text": "Choose a **subject**, a **verb** and an **object**. Check that the verb agrees: I play, she plays.",
+        "slots": [
+          { "label": "Subject", "options": [{ "text": "I", "n": "pl" }, { "text": "She", "n": "s3" }, { "text": "My brother", "n": "s3" }, { "text": "We", "n": "pl" }, { "text": "The children", "n": "pl" }], "free": true },
+          { "label": "Verb", "options": [{ "text": "play", "n": "pl" }, { "text": "plays", "n": "s3" }, { "text": "read", "n": "pl" }, { "text": "reads", "n": "s3" }, { "text": "help", "n": "pl" }, { "text": "helps", "n": "s3" }] },
+          { "label": "Object", "options": [{ "text": "cricket" }, { "text": "books" }, { "text": "our neighbours" }, { "text": "the drums" }], "free": true }
+        ]
+      },
+      {
+        "title": "+ With whom",
+        "text": "Add who you do it with.",
+        "slots": [
+          { "label": "Subject", "options": [{ "text": "I", "n": "pl" }, { "text": "She", "n": "s3" }, { "text": "My brother", "n": "s3" }, { "text": "We", "n": "pl" }], "free": true },
+          { "label": "Verb", "options": [{ "text": "play", "n": "pl" }, { "text": "plays", "n": "s3" }, { "text": "read", "n": "pl" }, { "text": "reads", "n": "s3" }] },
+          { "label": "Object", "options": [{ "text": "cricket" }, { "text": "books" }, { "text": "carrom" }], "free": true },
+          { "label": "With whom", "options": [{ "text": "with my friends" }, { "text": "with her sister" }, { "text": "with our cousins" }], "free": true }
+        ]
+      },
+      {
+        "title": "+ When",
+        "text": "Add when or how often. It usually goes at the end.",
+        "slots": [
+          { "label": "Subject", "options": [{ "text": "I", "n": "pl" }, { "text": "She", "n": "s3" }, { "text": "My brother", "n": "s3" }, { "text": "We", "n": "pl" }], "free": true },
+          { "label": "Verb", "options": [{ "text": "play", "n": "pl" }, { "text": "plays", "n": "s3" }, { "text": "read", "n": "pl" }, { "text": "reads", "n": "s3" }] },
+          { "label": "Object", "options": [{ "text": "cricket" }, { "text": "books" }, { "text": "carrom" }], "free": true },
+          { "label": "With whom", "options": [{ "text": "with my friends" }, { "text": "with her sister" }, { "text": "with our cousins" }], "free": true },
+          { "label": "When", "options": [{ "text": "every evening" }, { "text": "on Saturdays" }, { "text": "after school" }], "free": true }
+        ]
+      },
+      {
+        "title": "+ Why",
+        "text": "Add a reason with **because**. Now it is a long, clear sentence.",
+        "slots": [
+          { "label": "Subject", "options": [{ "text": "I", "n": "pl" }, { "text": "She", "n": "s3" }, { "text": "My brother", "n": "s3" }, { "text": "We", "n": "pl" }], "free": true },
+          { "label": "Verb", "options": [{ "text": "play", "n": "pl" }, { "text": "plays", "n": "s3" }, { "text": "read", "n": "pl" }, { "text": "reads", "n": "s3" }] },
+          { "label": "Object", "options": [{ "text": "cricket" }, { "text": "books" }, { "text": "carrom" }], "free": true },
+          { "label": "With whom", "options": [{ "text": "with my friends" }, { "text": "with her sister" }, { "text": "with our cousins" }], "free": true },
+          { "label": "When", "options": [{ "text": "every evening" }, { "text": "on Saturdays" }, { "text": "after school" }], "free": true },
+          { "label": "Why", "options": [{ "text": "because it helps me stay healthy" }, { "text": "because it is fun" }, { "text": "because it improves our English" }], "free": true }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "title": "From one sentence to a paragraph",
+      "question": "Grow the sentence \"I play cricket\" and then join the sentences into a paragraph.",
+      "answer": "I play cricket.\nI play cricket with my friends.\nI play cricket with my friends every evening.\nI play cricket with my friends every evening because it helps me stay healthy.\n\nParagraph: **I play cricket with my friends every evening because it helps me stay healthy. We play on the school ground near my house. My best friend Nimal is a very good bowler, but I am better at batting. After the game, we feel tired but happy.**",
+      "notes": ["Each line adds one new piece of information.", "The paragraph joins four sentences with and, but and because."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Write four sentences about what you do after school. Each sentence must have a subject, a verb and at least one more piece of information (with whom, where, when or why).", "words": 40, "model": "After school, I have lunch with my family. Then I do my homework in my room. In the evening, I play badminton with my sister because it is fun. Before I go to bed, I read a story book." },
+    { "id": "p2", "question": "Write five sentences about your best friend. Use is, has, likes and because.", "words": 50 }
+  ],
+  "marking": [
+    { "name": "Language", "marks": 3, "look": "Examiners check grammar (verb agreement, tenses), spelling, punctuation and sentence structure. \"Almost no errors, well connected sentences\" gets full marks." },
+    { "name": "Mechanics", "marks": 2, "look": "In Paper II: spelling, punctuation (capital letters, full stops) and clear handwriting." }
+  ],
+  "mistakes": [
+    { "wrong": "She go to school.", "right": "She goes to school.", "why": "he / she / it + verb-s" },
+    { "wrong": "i play cricket", "right": "I play cricket.", "why": "I is always a capital letter; end with a full stop." },
+    { "wrong": "Because it is raining.", "right": "We stayed at home because it was raining.", "why": "A because part can't stand alone: join it to a main sentence." },
+    { "wrong": "Me and my friends play cricket.", "right": "My friends and I play cricket.", "why": "Use I (not me) for the subject; put yourself last." }
+  ],
+  "checklist": [
+    "Every sentence has a subject and a verb.",
+    "The verb agrees: he plays, they play.",
+    "Every sentence starts with a capital letter and ends with a full stop.",
+    "I joined some sentences with and, but, so or because.",
+    "I read my sentences once more for spelling."
+  ]
+}

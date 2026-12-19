@@ -1,0 +1,126 @@
+{
+  "number": 9,
+  "id": "informal-letter",
+  "title": "Informal letters",
+  "where": "Paper II · Test 14 (a)",
+  "formats": ["Informal letter"],
+  "intro": "An **informal letter** is a letter to someone you know well: a friend, a cousin, a parent or an uncle. You can write in a warm, friendly way, but your sentences must still be correct.\n\nIn Paper II Test 14 you choose between a letter and a chart description. The letter question gives you **points to include**: every point is part of the Content mark.",
+  "exam": {
+    "where": "Paper II · Test 14 (a) (one of two)",
+    "words": "About 100 words",
+    "marks": "10 marks: Content 3, Language 3, Organisation 2, Mechanics 2",
+    "pattern": "Set in 2017 (visit an uncle after the exam), 2019 (Teachers' Day celebrations), 2020 (further education plans), 2021 (encourage a friend to start studying again) and 2023 (cancel a lunch and suggest a new plan). In the other years, 14 (a) was a formal letter. Under 40 words: the answer can't get more than 4 marks."
+  },
+  "structure": [
+    { "part": "Your address", "what": "Top right: your address (no name).", "example": "45, Lake Road,\nKurunegala." },
+    { "part": "Date", "what": "Under the address.", "example": "15th March 2025" },
+    { "part": "Greeting", "what": "Dear + name, with a comma.", "example": "Dear Kamal," },
+    { "part": "Opening paragraph", "what": "Ask about the person and say why you are writing.", "example": "I hope you are keeping fine. I am writing to tell you about our Teachers' Day celebration." },
+    { "part": "Body", "what": "One paragraph for each point in the question.", "example": "We decorated the hall with flowers ..." },
+    { "part": "Closing paragraph", "what": "Finish warmly: best wishes, ask them to write.", "example": "Please write to me soon. Convey my regards to your parents." },
+    { "part": "Sign-off and name", "what": "Yours lovingly, / With love, / Your friend, + first name.", "example": "Your loving friend,\nNimal" }
+  ],
+  "vocabulary": [
+    { "word": "convey", "meaning": "to pass on (greetings)", "example": "Convey my regards to your parents." },
+    { "word": "regards", "meaning": "good wishes", "example": "Give my regards to everyone at home." },
+    { "word": "look forward to", "meaning": "to wait happily for something", "example": "I am looking forward to meeting you." },
+    { "word": "unfortunately", "meaning": "sadly; used to give bad news", "example": "Unfortunately, I can't come for lunch on Sunday." },
+    { "word": "encourage", "meaning": "to give someone confidence to do something", "example": "I want to encourage you to study again." },
+    { "word": "celebration", "meaning": "a special event for a happy occasion", "example": "The Teachers' Day celebration was wonderful." }
+  ],
+  "patterns": [
+    { "pattern": "I hope you are keeping fine.", "use": "A friendly opening", "example": "I hope you and your family are keeping fine." },
+    { "pattern": "I am writing to tell you about ___.", "use": "Saying why you are writing", "example": "I am writing to tell you about our school trip." },
+    { "pattern": "It has been a long time since ___.", "use": "Opening when you haven't written for a while", "example": "It has been a long time since I heard from you." },
+    { "pattern": "I would love to ___.", "use": "Saying what you want to do", "example": "I would love to visit you after the exam." },
+    { "pattern": "I am sorry to tell you that ___.", "use": "Giving bad news", "example": "I am sorry to tell you that I can't come for the lunch." },
+    { "pattern": "Why don't we ___?", "use": "Suggesting a new plan", "example": "Why don't we meet next Saturday instead?" },
+    { "pattern": "Please convey my regards to ___.", "use": "Closing", "example": "Please convey my regards to your parents." },
+    { "pattern": "I am looking forward to ___.", "use": "Closing", "example": "I am looking forward to hearing from you." }
+  ],
+  "guided": [
+    {
+      "id": "ws09-g1",
+      "type": "order",
+      "mode": "sentences",
+      "title": "Put the letter in order",
+      "instructions": "Tap the parts of the letter in the right order.",
+      "items": [
+        { "parts": ["12, Temple Road,\nMatara.", "20th December 2025", "Dear Uncle Siri,", "I hope you are keeping fine. I am writing to tell you that my O/L exam is over.", "I would love to visit you in Badulla during the holidays and see your tea estate.", "Please let me know if I can come next week.", "Your loving nephew,\nKasun"], "explain": "Address, date, greeting, opening, body, closing, sign-off." }
+      ]
+    },
+    {
+      "id": "ws09-g2",
+      "type": "choose",
+      "title": "Informal or formal?",
+      "instructions": "Choose the phrase that suits a letter to a friend.",
+      "items": [
+        { "q": "Greeting", "options": ["Dear Sir,", "Dear Amal,"], "answer": 1, "explain": "A friend: Dear + first name." },
+        { "q": "Opening", "options": ["I hope you are keeping fine.", "I wish to bring to your kind notice that ..."], "answer": 0, "explain": "Friendly and warm." },
+        { "q": "Sign-off", "options": ["Yours faithfully,", "Your loving friend,"], "answer": 1, "explain": "Yours faithfully is for formal letters." }
+      ]
+    },
+    {
+      "id": "ws09-g3",
+      "type": "build",
+      "title": "Write the opening paragraph",
+      "instructions": "Complete the sentences for a letter to a friend who has stopped studying (2021 topic).",
+      "steps": [
+        { "ask": "Ask about your friend.", "starter": "I hope ", "example": "I hope you are keeping fine." },
+        { "ask": "Say why you are writing.", "starter": "I am writing to ", "example": "I am writing to encourage you to start studying again." },
+        { "ask": "Say how you feel.", "starter": "I was sad to hear that ", "example": "I was sad to hear that you have stopped going to classes." }
+      ],
+      "model": "I hope you are keeping fine. I am writing to encourage you to start studying again. I was sad to hear that you have stopped going to classes."
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "informal-letter",
+    "task": "You had planned to have lunch with your friend on Sunday, but now you can't. Write a letter to your friend. Include: why you can't come, an apology, a new plan. Use about 100 words. (2023 Paper II Test 14 (a) pattern)",
+    "fields": [
+      { "id": "from", "label": "Your address", "multiline": true, "example": "23, Station Road,\nAnuradhapura." },
+      { "id": "date", "label": "Date", "example": "10th May 2025" },
+      { "id": "greeting", "label": "Greeting", "example": "Dear Shalini," },
+      { "id": "opening", "label": "Opening paragraph", "multiline": true, "example": "I hope you are keeping fine. I am writing about our lunch plan for this Sunday.", "starters": ["I hope you are keeping fine.", "I am writing about "] },
+      { "id": "body", "label": "Body: reason, apology, new plan", "multiline": true, "example": "I am sorry to tell you that I can't come on Sunday. My grandmother is ill and we have to visit her in Kandy. I know you were looking forward to it, and I am really sorry.\n\nWhy don't we meet next Saturday instead? We can have lunch at the new restaurant near the lake and then go to the library together.", "starters": ["I am sorry to tell you that ", "I am really sorry.", "Why don't we "] },
+      { "id": "closing", "label": "Closing paragraph", "multiline": true, "example": "Please let me know if Saturday is fine for you. Convey my regards to your parents.", "starters": ["Please let me know ", "Convey my regards to your parents."] },
+      { "id": "signoff", "label": "Sign-off", "example": "Your loving friend," },
+      { "id": "name", "label": "Your name", "example": "Dilshani" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: Teachers' Day celebrations (2019 topic)",
+      "question": "Write a letter to your friend telling him or her about the Teachers' Day celebration at your school. Use about 100 words.",
+      "answer": "56, Kandy Road,\nKegalle.\n10th October 2019\n\nDear Ruwan,\n\nI hope you are keeping fine. I am writing to tell you about the Teachers' Day celebration we had at our school last week.\n\nOur class decorated the main hall with flowers and balloons. In the morning, we welcomed our teachers with a garland and sang a song for them. The Grade 11 students performed a funny drama, and the teachers also joined in a musical chairs game. Finally, we gave each teacher a small gift and a card.\n\nAll the teachers were very happy. How did you celebrate Teachers' Day at your school? Please write to me soon.\n\nYour loving friend,\nSajith",
+      "notes": ["Address and date at the top right.", "Each paragraph has one job: opening, what happened, closing.", "About 110 words."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Your O/L exam is over. Write a letter to your uncle asking if you can visit him during the holidays. Include: when the exam ended, why you want to visit, what you would like to do there, a request for a reply. Use about 100 words.", "words": 100 },
+    { "id": "p2", "question": "Your friend has decided to stop studying after the O/L. Write a letter encouraging him or her to continue. Include: how you heard the news, why education is important, your suggestions. Use about 100 words.", "words": 100 },
+    { "id": "p3", "question": "Write a letter to your cousin about your plans for further education after the O/L. Use about 100 words.", "words": 100 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 3, "look": "3: all the points with enough facts. 2: only two points. 1: only one point. 0: question copied or irrelevant." },
+    { "name": "Language", "marks": 3, "look": "3: almost no errors, well connected sentences in paragraphs, good vocabulary. 2: some errors. 1: only a few correct sentences. 0: all incorrect." },
+    { "name": "Organisation", "marks": 2, "look": "2: appropriate format (address, date, greeting, sign-off), well organised, connected paragraphs. 1: ideas not well connected or errors in format. 0: no organisation." },
+    { "name": "Mechanics", "marks": 2, "look": "2: no spelling errors, correct punctuation, clear handwriting. 1: clear handwriting but errors in spelling and punctuation." },
+    { "name": "Length rule", "marks": 0, "look": "Under 40 words: the answer cannot get more than 4 marks." }
+  ],
+  "mistakes": [
+    { "wrong": "Yours faithfully, (in a letter to a friend)", "right": "Your loving friend, / With love,", "why": "Yours faithfully is only for formal letters." },
+    { "wrong": "Writing your name at the top with the address.", "right": "Write only the address at the top; your name goes at the end.", "why": "That is the letter format." },
+    { "wrong": "One long paragraph.", "right": "Opening, body (one paragraph per point) and closing.", "why": "Organisation marks need paragraphs." },
+    { "wrong": "I am writing this letter to inform you that ...", "right": "I am writing to tell you that ...", "why": "Too formal for a friend; keep it natural." }
+  ],
+  "checklist": [
+    "My address and the date at the top right.",
+    "Dear + name, with a comma.",
+    "A friendly opening paragraph.",
+    "Every point in the question, in its own paragraph.",
+    "A warm closing paragraph.",
+    "An informal sign-off and my first name.",
+    "About 100 words."
+  ]
+}

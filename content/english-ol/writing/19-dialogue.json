@@ -1,0 +1,111 @@
+{
+  "number": 19,
+  "id": "dialogue",
+  "title": "Dialogues",
+  "where": "Paper II · Test 16",
+  "formats": ["Dialogue"],
+  "intro": "A **dialogue** is a conversation between two (or more) people, written like a play: each line starts with the speaker's name and a colon. It must sound natural, with greetings, questions, answers and a polite ending.\n\nIn Test 16 you get a situation and points to discuss. Make both speakers talk about every point, and let the conversation move forward.",
+  "exam": {
+    "where": "Paper II · Test 16 (one of four)",
+    "words": "About 200 words",
+    "marks": "15 marks: Content 5, Language 5, Organisation 2, Mechanics 3",
+    "pattern": "Set in 2016 (places of interest in Sri Lanka), 2018 (plans after the O/L), 2020 (holiday activities) and 2021 (school friends meet at a book fair). In 2022 the marking scheme also accepted a dialogue for the incident question."
+  },
+  "structure": [
+    { "part": "Setting (optional)", "what": "One line in brackets: who, where.", "example": "(Kamal meets his friend Nimal at the book fair.)" },
+    { "part": "Greetings", "what": "The speakers greet each other.", "example": "Kamal: Hi Nimal! What a surprise to see you here!" },
+    { "part": "Discussion", "what": "Questions and answers about each point in the task.", "example": "Nimal: What kind of books are you looking for?" },
+    { "part": "Reactions", "what": "Short natural replies: Really? That's a good idea. I agree.", "example": "Kamal: That's a great idea!" },
+    { "part": "Closing", "what": "A plan, thanks and goodbye.", "example": "Nimal: See you on Monday. Bye!" }
+  ],
+  "vocabulary": [
+    { "word": "suggest", "meaning": "to give an idea for someone to think about", "example": "I suggest we visit Sigiriya." },
+    { "word": "agree", "meaning": "to have the same opinion", "example": "I agree with you." },
+    { "word": "plan", "meaning": "something you have decided to do", "example": "What are your plans after the O/L?" },
+    { "word": "recommend", "meaning": "to say that something is good", "example": "I recommend this book." },
+    { "word": "by the way", "meaning": "used to add a new topic", "example": "By the way, how is your sister?" }
+  ],
+  "patterns": [
+    { "pattern": "Hi ___! What a surprise to see you here!", "use": "A friendly greeting", "example": "Hi Amali! What a surprise to see you here!" },
+    { "pattern": "What are your plans for ___?", "use": "Asking about plans", "example": "What are your plans for the holidays?" },
+    { "pattern": "I'm thinking of ___.", "use": "Talking about a plan", "example": "I'm thinking of following an IT course." },
+    { "pattern": "Why don't we ___?", "use": "Making a suggestion", "example": "Why don't we visit Ella together?" },
+    { "pattern": "That's a great idea! / I agree.", "use": "Agreeing", "example": "That's a great idea! Let's do it." },
+    { "pattern": "I'm not sure about that, because ___.", "use": "Disagreeing politely", "example": "I'm not sure about that, because it's very far." },
+    { "pattern": "It was nice talking to you. See you soon!", "use": "Closing", "example": "It was nice talking to you. See you soon!" }
+  ],
+  "guided": [
+    {
+      "id": "ws19-g1",
+      "type": "dialogue",
+      "title": "Complete the conversation",
+      "instructions": "Two friends talk about their plans after the O/L (2018 topic). Choose the expressions.",
+      "bank": ["What are your plans", "I'm thinking of", "Why don't we", "That's a great idea", "See you soon"],
+      "lines": [
+        { "who": "Ruwan", "text": "Hi Sahan! The exam is over at last. ___ now?", "answers": ["What are your plans"] },
+        { "who": "Sahan", "text": "___ following a computer course in Kandy.", "answers": ["I'm thinking of"] },
+        { "who": "Ruwan", "text": "I want to learn computers too. ___ join the same course?", "answers": ["Why don't we"] },
+        { "who": "Sahan", "text": "___! We can travel together.", "answers": ["That's a great idea"] },
+        { "who": "Ruwan", "text": "I'll ask my father tonight. ___!", "answers": ["See you soon"] }
+      ],
+      "explain": "Question, plan, suggestion, agreement, closing."
+    },
+    {
+      "id": "ws19-g2",
+      "type": "error",
+      "title": "Find the mistake",
+      "instructions": "Tap the wrong word in each line.",
+      "items": [
+        { "words": ["Kamal:", "What", "you", "are", "doing", "here?"], "wrong": 2, "fix": "Kamal: What are you doing here?", "explain": "In a question, are comes before you." },
+        { "words": ["Nimal:", "I", "am", "agree", "with", "you."], "wrong": 2, "fix": "Nimal: I agree with you.", "explain": "agree is a verb: I agree (not I am agree)." }
+      ]
+    }
+  ],
+  "builder": {
+    "kind": "template",
+    "layout": "dialogue",
+    "task": "Two school friends meet at a book fair. Write their dialogue. Include: greetings, the books they are looking for, a book they recommend, a plan to meet again. (2021 Paper II Test 16 (d) pattern)",
+    "fields": [
+      { "id": "l1", "label": "Kamal (greets)", "example": "Hi Nimal! What a surprise to see you here!" },
+      { "id": "l2", "label": "Nimal (greets back, asks)", "example": "Hello Kamal! I came to buy some English story books. What about you?" },
+      { "id": "l3", "label": "Kamal (what he wants)", "example": "I'm looking for a book about Sri Lankan history for my project." },
+      { "id": "l4", "label": "Nimal (recommends)", "example": "You should read \"The Story of Lanka\". It's easy to read and has lovely pictures." },
+      { "id": "l5", "label": "Kamal (reacts, asks)", "example": "Thanks! That sounds perfect. Which story books did you find?" },
+      { "id": "l6", "label": "Nimal (answers)", "example": "I found two Sherlock Holmes books at a discount. I love mystery stories." },
+      { "id": "l7", "label": "Kamal (suggests a plan)", "example": "Why don't we exchange books after we finish them?" },
+      { "id": "l8", "label": "Nimal (agrees, closes)", "example": "That's a great idea! See you at school on Monday. Bye!" }
+    ]
+  },
+  "models": [
+    {
+      "title": "Model: plans after the O/L (2018 topic)",
+      "question": "Two friends are discussing their plans after the O/L examination. Write the dialogue. Use about 200 words.",
+      "answer": "(Hiruni and Dilshani meet at the bus stop after the last O/L paper.)\n\nHiruni: Hi Dilshani! At last, the exam is over. How was the last paper?\nDilshani: It was quite easy, thank God. What are your plans now?\nHiruni: I'm thinking of following an English course and a computer course while we wait for the results.\nDilshani: That's a good idea. English and computer skills are useful for any job.\nHiruni: Exactly. What about you? Do you have any plans?\nDilshani: I want to help my mother in her sewing business. I'd also like to learn some new designs.\nHiruni: That's wonderful. You are very good at drawing. Maybe you can become a fashion designer!\nDilshani: I hope so. Which subjects are you going to choose for your A/Ls?\nHiruni: I want to do the Science stream. I hope to become a doctor one day.\nDilshani: I'm sure you will. I'm thinking of the Arts stream.\nHiruni: Why don't we join the English course together? It's on weekends in the town.\nDilshani: That's a great idea! I'll ask my parents tonight.\nHiruni: Great. Here comes my bus. It was nice talking to you!\nDilshani: You too. See you soon. Bye!",
+      "notes": ["Every line starts with the name and a colon.", "Both speakers ask and answer.", "A natural beginning and a clear ending."]
+    }
+  ],
+  "practice": [
+    { "id": "p1", "question": "Two friends are talking about places of interest in Sri Lanka that they would like to visit in the holidays. Write their dialogue. Use about 200 words.", "words": 200 },
+    { "id": "p2", "question": "Write a dialogue between you and your friend about the activities you plan to do during the school holidays. Use about 200 words.", "words": 200 }
+  ],
+  "marking": [
+    { "name": "Content", "marks": 5, "look": "All the points in the situation discussed by both speakers, with enough detail and of the required length." },
+    { "name": "Language", "marks": 5, "look": "Correct questions and answers; natural, well connected exchanges; good vocabulary." },
+    { "name": "Organisation", "marks": 2, "look": "Dialogue format (names and colons), an appropriate beginning and ending, ideas in order." },
+    { "name": "Mechanics", "marks": 3, "look": "Spelling, punctuation (question marks), clear handwriting." }
+  ],
+  "mistakes": [
+    { "wrong": "Kamal said that he was looking for a book.", "right": "Kamal: I'm looking for a book.", "why": "In a dialogue, write the exact words after the name, not reported speech." },
+    { "wrong": "Using quotation marks for every line.", "right": "Name, colon, then the words.", "why": "Dialogue format doesn't need quotation marks." },
+    { "wrong": "One speaker does all the talking.", "right": "Both speakers ask, answer and react.", "why": "A dialogue is an exchange." },
+    { "wrong": "Where you are going?", "right": "Where are you going?", "why": "Question word order: question word + are + subject." }
+  ],
+  "checklist": [
+    "Every line starts with the speaker's name and a colon.",
+    "Greetings at the start.",
+    "Every point in the task is discussed.",
+    "Questions have the right word order and question marks.",
+    "A natural ending (plan, thanks, goodbye).",
+    "About 200 words."
+  ]
+}

@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { chapterId } from "./catalog";
+import type { EnglishContent } from "./english";
 
 export type QuizOption = { key: string; text: string };
 export type QuizQuestion = { prompt: string; options: QuizOption[]; answer: string; explanation: string; difficulty: string };
@@ -338,6 +339,8 @@ export type ChapterContent = {
   maths?: MathsContent;
   /** Tamil: the structured lesson the notes page draws. */
   tamil?: TamilLesson;
+  /** English: the interactive lesson or writing module, the quiz and the past-paper tests of the chapter. */
+  english?: EnglishContent;
 };
 
 const cache = new Map<string, ChapterContent>();
