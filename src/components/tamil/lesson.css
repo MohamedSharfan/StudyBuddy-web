@@ -12,6 +12,14 @@
   --t-bad: var(--ink-rose);
   --tl-radius: 16px;
 }
+/* Let lesson cards, answer choices and corrections shrink within their grid.
+   Comparison tables keep their own horizontal scrolling area. */
+.prose-sb.tl {
+  overflow-wrap: anywhere;
+}
+.tl .tl-table-wrap {
+  overflow-wrap: normal;
+}
 .note-reader[data-theme="paper"] .tl {
   --t-e: #0369a1;
   --t-ok: #b45309;
@@ -460,6 +468,10 @@
   background: var(--electric);
 }
 .tl .tl-opts button > .key.pos { background: var(--gold); color: #21143d; }
+@media (max-width: 420px) {
+  .tl .tl-opts button { padding-inline: 0.5rem; gap: 0.45rem; }
+  .tl .tl-opts button > .key { font-size: min(0.85em, 1rem); }
+}
 .tl .tl-words button:hover:not(:disabled), .tl .tl-opts button:hover:not(:disabled), .tl .tl-bins button:hover:not(:disabled) { border-color: var(--neon); }
 .tl .tl-words button[aria-pressed="true"] { border-color: var(--p-accent); background: var(--card-2); }
 .tl .tl-words button:focus-visible, .tl .tl-opts button:focus-visible, .tl .tl-bins button:focus-visible, .tl .tl-btn:focus-visible {

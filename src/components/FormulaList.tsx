@@ -31,8 +31,8 @@ export function FormulaList({ entries, pathway }: { entries: MathsFormula[]; pat
   return (
     <ol className="grid gap-3 sm:gap-4 xl:grid-cols-2 items-start">
       {list.map((e, i) => (
-        <li key={i} className="glass p-4 sm:p-5 math-text min-w-0">
-          <div className="flex items-start justify-between gap-3">
+        <li key={i} className="glass p-4 sm:p-5 math-text min-w-0 [overflow-wrap:anywhere]">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
             <h3 className="font-bold text-base sm:text-lg leading-snug min-w-0">
               <MathText text={e.name} />
             </h3>

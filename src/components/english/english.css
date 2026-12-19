@@ -61,7 +61,7 @@
 .en .en-examples li.is-no > svg { color: var(--t-bad); }
 .en .en-examples li.is-no .en-ex { text-decoration: line-through; text-decoration-color: var(--t-bad); text-decoration-thickness: 1.5px; }
 .en .en-note { display: block; font-size: 0.88em; color: var(--muted); }
-.en .en-mistakes li { margin: 0; padding: 0.7em 0.9em; border-radius: 12px; background: var(--p-box); border: 1px solid var(--line-strong); }
+.en .en-mistakes li { min-width: 0; margin: 0; padding: 0.7em 0.9em; border-radius: 12px; background: var(--p-box); border: 1px solid var(--line-strong); }
 .en .en-mistakes p { display: flex; gap: 0.5em; align-items: flex-start; margin: 0.15em 0; }
 .en .en-mistakes p svg { flex: none; margin-top: 0.4em; }
 .en .en-mistakes .no { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--t-bad); }
@@ -74,12 +74,12 @@
 .en .en-tip p { margin: 0; }
 
 /* Tables scroll on small screens instead of squeezing */
-.en .en-tablewrap { overflow-x: auto; margin: 0.9em 0; border-radius: 12px; border: 1px solid var(--line-strong); }
+.en .en-tablewrap { overflow-x: auto; overflow-wrap: normal; margin: 0.9em 0; border-radius: 12px; border: 1px solid var(--line-strong); }
 .en .en-tablewrap table { margin: 0; min-width: 100%; border-collapse: collapse; font-size: 0.92em; }
 .en .en-tablewrap caption { caption-side: top; text-align: left; font-weight: 800; color: var(--p-accent); font-size: 0.85em; padding: 0.5em 0.8em; background: var(--p-box); }
 .en .en-tablewrap th, .en .en-tablewrap td { padding: 0.5em 0.75em; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
 .en .en-tablewrap thead th { background: var(--card); color: var(--p-head); font-weight: 800; border-top: none; }
-.en .en-tablewrap td { background: var(--p-box); }
+.en .en-tablewrap td { min-width: 6em; background: var(--p-box); }
 
 /* Dialogue, passage */
 .en .en-dialogue p { margin: 0.3em 0; line-height: 1.85; }
@@ -184,7 +184,7 @@
 /* Reading */
 .en .en-reading { max-height: none; }
 .en .en-questions { list-style: none; padding: 0; margin: 0.6em 0 0; display: grid; gap: 0.9rem; }
-.en .en-questions > li { margin: 0; padding-top: 0.6em; border-top: 1px solid var(--line); }
+.en .en-questions > li { min-width: 0; margin: 0; padding-top: 0.6em; border-top: 1px solid var(--line); }
 .en .en-qn { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 7px; font-size: 0.8em; background: var(--card); border: 1px solid var(--line-strong); color: var(--p-accent); margin-right: 0.2em; }
 .en .en-model { font-size: 0.93em; }
 

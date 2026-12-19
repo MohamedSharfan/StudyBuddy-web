@@ -362,16 +362,21 @@ export function MathsQuizRunner({
               )}
             </div>
             {showNumericKeyboard && q.type === "numeric" && !picked && (
-              <div className="grid grid-cols-6 gap-2 mt-3" aria-label="Math keyboard">
+              <div className="grid grid-cols-6 gap-1 min-[26rem]:gap-2 mt-3" aria-label="Math keyboard">
                 {["7", "8", "9", "÷", "×", "⌫", "4", "5", "6", "(", ")", "Clear", "1", "2", "3", ".", "−", "+", "0", "/", "^", "%", "√", "π", "x", "="].map((key) => (
                   <button
                     key={key}
                     type="button"
                     aria-label={key === "⌫" ? "Delete previous character" : key === "Clear" ? "Clear answer" : key}
                     onClick={() => key === "Clear" ? setInput("") : key === "⌫" ? eraseInputText() : insertInputText(key)}
-                    className="min-h-11 rounded-xl border border-line bg-card-2 px-2 font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-electric/40"
+                    className="min-h-11 rounded-xl border border-line bg-card-2 font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-electric/40"
                   >
-                    {key}
+                    {key === "Clear" ? (
+                      <>
+                        <span className="min-[26rem]:hidden">AC</span>
+                        <span className="hidden min-[26rem]:inline">Clear</span>
+                      </>
+                    ) : key}
                   </button>
                 ))}
               </div>

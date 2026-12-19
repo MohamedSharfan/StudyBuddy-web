@@ -1083,6 +1083,14 @@ ol.m-steps {
     padding: 0.85rem 0.95rem;
     border-radius: 14px;
   }
+  /* The step number already takes up space beside nested worked examples. */
+  .prose-sb .m-step-body blockquote {
+    padding-inline: 0.55rem;
+  }
+  .prose-sb .m-step-body blockquote p:has(.katex) {
+    overflow-x: auto;
+    padding-block: 0.2em;
+  }
   .prose-sb hr {
     margin: 1.9em 0 1.2em;
   }
@@ -1106,10 +1114,24 @@ ol.m-steps {
   }
 }
 
+/* Long prompts and references must fit inside nested exercise cards.
+   Keep the single-line tabs in their own horizontal scrollers. */
+.chapter-content,
 .maths-revision,
 .flip-face p,
 .quiz-choice {
   overflow-wrap: anywhere;
+}
+.chapter-content .flex-wrap > .chip:not(.truncate) {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* A narrow column can turn longer words into vertical strips of text. */
+@container note-table (max-width: 26rem) {
+  .prose-sb .table-wrap table:not([data-stack]) :is(th, td) {
+    min-width: clamp(4.5rem, 45cqi, 6em);
+  }
 }
 
 @container note-table (max-width: 38rem) {
@@ -1666,7 +1688,7 @@ html.focus-mode .panda-launcher {
 .m-graph-sliders {
   display: grid;
   gap: 0.7rem 1.2rem;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   margin: 0.4rem auto 0.8rem;
   max-width: 440px;
 }

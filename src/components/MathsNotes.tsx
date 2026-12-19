@@ -65,7 +65,7 @@ const BOX: Record<string, { icon: typeof Lightbulb; label: string; strong?: bool
 function NoteTable({ rows, head, caption }: { rows: string[][]; head?: string[]; caption?: string }) {
   return (
     <div className="table-wrap">
-      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})} {...(isNumberColumn(head?.[0]) ? { "data-num": "" } : {})}>
+      <table {...(head && head.length >= 3 ? { "data-stack": "" } : {})} {...(isNumberColumn(head?.[0], rows.map((row) => row[0] ?? "")) ? { "data-num": "" } : {})}>
         {caption && <caption className="m-table-caption">{caption}</caption>}
         {head && (
           <thead>
@@ -327,7 +327,7 @@ export function MathsNotes({ notes, chapter }: { notes: Notes; chapter: number }
       {notes.concepts.map((c, i) => (
         <section key={i}>
           {(i > 0 || (notes.before?.length ?? 0) > 0) && <hr />}
-          <h2 id={conceptId(c.title)}>
+          <h2 id={conceptId(c.title)} className={c.number?.includes(" ") ? "flex-wrap" : undefined}>
             <span className="h-num">{c.number ?? `${chapter}.${i + 1}`}</span>
             <span>{c.title}</span>
           </h2>

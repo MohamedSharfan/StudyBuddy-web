@@ -250,6 +250,8 @@
 @keyframes sp-fade { from { opacity: 0; } to { opacity: 1; } }
 .sp-bar {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.4rem;
   padding: 0.5em 0.7em;
@@ -276,6 +278,13 @@
 .sp-play { padding: 0 0.9em; background: var(--p-accent, var(--gold)) !important; color: var(--bg) !important; border: none !important; }
 .note-reader[data-theme="paper"] .sp-play { color: #fff !important; }
 .sp-dots { flex: 1; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; min-width: 0; }
+@media (max-width: 639px) {
+  .sp-dots { order: 1; flex-basis: 100%; }
+  .sp-play { padding-inline: 0.5em; }
+}
+@media (max-width: 359px) {
+  .sp-play span { display: none; }
+}
 .sp-dots button {
   width: 0.7rem;
   height: 0.7rem;

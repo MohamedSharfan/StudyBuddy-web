@@ -159,7 +159,7 @@ function Gallery({ pictures, en }: { pictures: StudyPicture[]; en: boolean }) {
                     </span>
                     <span className="p-2.5 flex-1">
                       {p.fig && <span className="block text-[11px] font-bold text-gold">{p.fig}</span>}
-                      <span className={`block font-semibold ${en ? "text-[13px] leading-snug line-clamp-3" : "chapter-title text-[15px]"}`}>{p.title}</span>
+                      <span className={`block font-semibold [overflow-wrap:anywhere] ${en ? "text-[13px] leading-snug" : "chapter-title text-[15px]"}`}>{p.title}</span>
                     </span>
                   </button>
                 </li>

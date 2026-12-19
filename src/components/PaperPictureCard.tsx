@@ -23,7 +23,7 @@ export function PaperPictureCard({ q, lang, chapterHref }: { q: PaperPicture; la
   const mark = (i: number, ok: boolean) => setMarks((m) => m.map((v, k) => (k === i ? (v === ok ? null : ok) : v)));
 
   return (
-    <article className="glass p-4 sm:p-6">
+    <article className="glass p-4 sm:p-6 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="chip !text-gold !border-gold/40">
           <CalendarDays size={14} /> {q.year}
@@ -73,10 +73,10 @@ export function PaperPictureCard({ q, lang, chapterHref }: { q: PaperPicture; la
               <p className="flex-1 min-w-0 font-semibold leading-relaxed pt-0.5">{text}</p>
             </div>
             {q.answers.length > 0 && (
-              <div className="mt-2.5 pl-10">
+              <div className="mt-2.5 min-[23rem]:pl-10">
                 {shown[i] ? (
                   <div className="flex flex-wrap items-center gap-2 pop">
-                    <p className="flex-1 min-w-[12rem] rounded-xl border border-gold/50 bg-card-2 px-3 py-2 text-[0.95rem]">
+                    <p className="flex-1 min-w-[min(12rem,100%)] rounded-xl border border-gold/50 bg-card-2 px-3 py-2 text-[0.95rem]">
                       <span className="text-gold font-bold">{en ? "Answer: " : "விடை: "}</span>
                       {q.answers[i]}
                     </p>

@@ -119,7 +119,9 @@ function rehypeTableLabels() {
       );
       if (labels.length >= 3 || longestWords.reduce((a, b) => a + b, 0) > 24) table.properties = { ...table.properties, dataStack: "" };
       // A "No." column becomes a small number badge on each card.
-      if (isNumberColumn(labels[0])) table.properties = { ...table.properties, dataNum: "" };
+      if (isNumberColumn(labels[0], rows.slice(1).map((row) => textOf(cellsOf(row)[0])))) {
+        table.properties = { ...table.properties, dataNum: "" };
+      }
       for (const row of rows.slice(1))
         cellsOf(row).forEach((cell, i) => {
           if (labels[i]) cell.properties = { ...cell.properties, dataLabel: labels[i] };

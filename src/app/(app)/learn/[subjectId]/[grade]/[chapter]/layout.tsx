@@ -37,7 +37,7 @@ export default async function ChapterLayout({ params, children }: { params: Chap
   const formulas = Boolean(subject.formulas) && !subject.revisionIncludesBank && (n.formulas ?? 0) > 0;
 
   return (
-    <div lang={subject.lang} className={pathway ? "maths-subject" : undefined}>
+    <div lang={subject.lang} className={pathway ? "chapter-content maths-subject" : "chapter-content"}>
       <div className="flex items-center justify-between gap-3 text-sm">
         <Link href={`/subjects/${subject.id}?grade=${c.grade}`} className="flex items-center gap-1 text-muted hover:text-white font-semibold">
           <ChevronLeft size={16} /> {subject.name} · {gradeName(subject, c.grade)}
