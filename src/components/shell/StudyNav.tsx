@@ -59,7 +59,7 @@ export function StudyBottomNav({ studyHref }: { studyHref: string }) {
             <span className={`text-[11px] font-semibold ${active ? "text-white" : "text-muted"}`}>{label}</span>
           </>
         );
-        const cls = "flex flex-col items-center gap-0.5 px-2 py-1.5 min-w-[68px] min-h-[52px] justify-center";
+        const cls = "flex flex-1 min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 min-h-[52px] justify-center text-center";
         return external ? (
           <a key={label} href={href} target="_blank" rel="noreferrer" className={cls}>
             {inner}

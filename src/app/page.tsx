@@ -52,7 +52,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
         <Logo href="/?change=1" size={36} />
         <div className="flex items-center gap-2">
           <a href={teacherWhatsAppLink()} target="_blank" rel="noreferrer" className="btn btn-tutor btn-sm">
-            <MessageCircle size={16} /> Ask a tutor
+            <MessageCircle size={16} /> <span className="max-[23rem]:sr-only">Ask a tutor</span>
           </a>
           {premium && (
             <Link href="/login" className="btn btn-sm" aria-label="Sign in">
@@ -112,7 +112,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
 
         <section className="mt-10">
           <h2 className="text-sm font-semibold text-muted">O/L subjects</h2>
-          <div className="grid grid-cols-3 gap-2.5 mt-3">
+          <div className="grid grid-cols-2 min-[26rem]:grid-cols-3 gap-2.5 mt-3">
             {LIVE.map((s) => (
               <div key={s.name} className="rounded-xl border border-gold p-3">
                 <Icon name={s.icon} size={18} className="text-gold" />
@@ -133,9 +133,9 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
         <ReviewsSection data={reviews} className="mt-10" />
 
         {LIVE.map((subject) => (
-          <section key={subject.name} className="mt-6 glass p-5 sm:p-6">
+          <section key={subject.name} className="mt-6 glass p-5 sm:p-6 [&_.chip]:!whitespace-normal [&_.chip]:text-center">
             <h2 className="display text-xl font-bold">Browse O/L {subject.name} by {subject.versions.some((v) => schoolGrades(v).length) ? "grade and medium" : "section"}</h2>
-            <div className="grid grid-cols-2 gap-2 mt-4">
+            <div className="grid min-[26rem]:grid-cols-2 gap-2 mt-4">
               {[10, 11].flatMap((grade) =>
                 subject.versions.filter((v) => schoolGrades(v).includes(grade)).map((v) => (
                   <Link key={`${grade}-${v.id}`} href={`/subjects/${v.id}?grade=${grade}`} className="chip justify-center hover:!text-white">
@@ -145,7 +145,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
               )}
             </div>
             {subject.versions.some((v) => subjectSections(v).length) && (
-              <div className="grid grid-cols-2 gap-2 mt-2">
+              <div className="grid min-[26rem]:grid-cols-2 gap-2 mt-2">
                 {subject.versions.flatMap((v) =>
                   subjectSections(v).map((sec) => (
                     <Link key={`${v.id}-${sec.id}`} href={`/subjects/${v.id}?grade=${sec.grade}`} className="chip justify-center !text-gold !border-gold/40 hover:!text-white">
@@ -156,7 +156,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
               </div>
             )}
             {subject.maps && (
-              <div className="grid grid-cols-2 gap-2 mt-2">
+              <div className="grid min-[26rem]:grid-cols-2 gap-2 mt-2">
                 {subject.versions.map((v) => (
                   <Link key={v.id} href={`/subjects/${v.id}/maps`} className="chip justify-center !text-gold !border-gold/40 hover:!text-white">
                     <MapPinned size={14} /> Map practice · {v.medium}

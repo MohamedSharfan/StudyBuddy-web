@@ -359,6 +359,7 @@ select.input {
 }
 .prose-sb h2 {
   font-family: var(--font-display);
+  overflow-wrap: anywhere;
   font-size: 1.45em;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -514,6 +515,29 @@ select.input {
 }
 .note-reader .nr-btn:hover {
   background: var(--line);
+}
+.nr-toolbar {
+  top: calc(var(--nr-top) + 8px);
+}
+/* Keep a solid strip below the header so lines can't peek out beside the controls. */
+@media (max-width: 1023px) {
+  .nr-toolbar {
+    top: var(--nr-top);
+    margin-inline: -1rem;
+    padding: 0.4rem 1rem;
+    background: var(--card);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nr-toolbar {
+    margin-inline: -2.5rem;
+    padding-inline: 2.5rem;
+  }
+}
+.nr-menu {
+  max-width: calc(100vw - 5rem);
+  max-height: min(60dvh, 100dvh - var(--nr-top) - 9rem - env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
 }
 /* Dusk: a warm, softer dark page for long evening reading */
 .note-reader[data-theme="dusk"] {
@@ -766,6 +790,7 @@ select.input {
 .m-label {
   display: flex;
   align-items: center;
+  overflow-wrap: anywhere;
   margin: 0 0 0.3em !important;
   font-weight: 800;
   color: var(--p-head, #fff);
@@ -906,6 +931,10 @@ ol.m-steps {
   overflow: hidden;
 }
 .prose-sb .table-wrap {
+  /* Sidebars and nested exercises can be narrower than the viewport. */
+  container: note-table / inline-size;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   margin: 1.2em 0;
 }
@@ -1069,15 +1098,20 @@ ol.m-steps {
   .note-reader .nr-body {
     font-size: calc(var(--nr-size, 1.06) * 0.95rem);
   }
-  .prose-sb .table-wrap {
-    container: note-table / inline-size;
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }
 
-/* Sidebars and nested exercises can leave less space than the viewport suggests. */
-.prose-sb:lang(ta) .table-wrap {
-  container: note-table / inline-size;
+.maths-revision,
+.flip-face p,
+.quiz-choice {
+  overflow-wrap: anywhere;
 }
+
 @container note-table (max-width: 38rem) {
   .prose-sb table[data-stack] {
     display: block;
@@ -1089,11 +1123,20 @@ ol.m-steps {
   .prose-sb table[data-stack] thead {
     display: none;
   }
+  /* A table-caption inside a block table otherwise gets a shrink-to-fit
+     anonymous table and can wrap one character per line. */
+  .prose-sb table[data-stack] > caption,
   .prose-sb table[data-stack] tbody,
   .prose-sb table[data-stack] tr,
   .prose-sb table[data-stack] td {
     display: block;
     width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .prose-sb table[data-stack] > caption {
+    padding-inline: 0;
+    text-align: start;
+    line-height: 1.75;
   }
   .prose-sb table[data-stack] tr {
     border-radius: 14px;

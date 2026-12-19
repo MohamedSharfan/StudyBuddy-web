@@ -13,7 +13,7 @@ export function ExamRadar({ years, compact = false }: { years: Record<string, nu
         <h3 className="font-bold">How often it&apos;s asked</h3>
         <span className={`text-xs font-bold ${verdict.c}`}>{verdict.t}</span>
       </div>
-      <div className={`flex items-end gap-1.5 ${compact ? "h-20" : "h-32"} mt-4`}>
+      <div className={`flex items-end gap-0.5 min-[22rem]:gap-1.5 ${compact ? "h-20" : "h-32"} mt-4`}>
         {YEARS.map((y) => {
           const n = years[String(y)] ?? 0;
           return (

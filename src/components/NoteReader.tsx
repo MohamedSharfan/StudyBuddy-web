@@ -44,7 +44,7 @@ export function NoteReader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [minutes, setMinutes] = useState(0);
   // The toolbar floats just under the site header (its height changes with the announcement bar).
-  const [barTop, setBarTop] = useState(64);
+  const [barTop, setBarTop] = useState(56);
   const menuRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
   const { result, pending, claim, clear } = useAward("lesson", itemId);
@@ -72,7 +72,7 @@ export function NoteReader({
   useEffect(() => {
     const header = document.querySelector("header");
     if (!header) return;
-    const measure = () => setBarTop(header.getBoundingClientRect().height + 8);
+    const measure = () => setBarTop(header.getBoundingClientRect().height);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(header);
@@ -167,12 +167,12 @@ export function NoteReader({
           className={`note-reader glass p-4 sm:p-10 ${focus ? "max-w-[820px] mx-auto w-full" : ""}`}
         >
           {/* Floats under the site header while reading, on phones too (smaller there). */}
-          <div className="flex items-center justify-end gap-2 -mt-1 mb-2 sticky z-20" style={{ top: barTop }}>
-            <div className="relative" ref={menuRef}>
+          <div className="nr-toolbar flex items-center justify-end -mt-1 mb-2 sticky z-20" style={{ "--nr-top": `${barTop}px` } as React.CSSProperties}>
+            <div className="relative max-w-full" ref={menuRef}>
               <div className="nr-bar glass !rounded-full flex items-center p-0.5 sm:p-1 shadow-lg">
                 {minutes > 0 && (
                   <>
-                    <span className="h-7 sm:h-8 pl-2 sm:pl-2.5 pr-1 sm:pr-2 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-muted whitespace-nowrap" title="Reading time">
+                    <span className="min-w-0 min-h-7 sm:h-8 pl-2 sm:pl-2.5 pr-1 sm:pr-2 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-muted leading-tight sm:whitespace-nowrap" title="Reading time">
                       <Clock size={13} />
                       {progress > 0.02 && left < minutes ? (left > 0 ? `${left} min left` : "Almost done") : `${minutes} min`}
                     </span>
@@ -216,7 +216,7 @@ export function NoteReader({
               </div>
 
               {tocOpen && (
-                <nav aria-label="Contents" className="xl:hidden glass absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2.5rem))] max-h-[60dvh] overflow-y-auto p-2 shadow-2xl !rounded-2xl text-sm">
+                <nav aria-label="Contents" className="nr-menu xl:hidden glass absolute right-0 top-full mt-2 w-72 overflow-y-auto p-2 shadow-2xl !rounded-2xl text-sm">
                   {toc.map((h) => (
                     <a
                       key={h.id}
@@ -231,7 +231,7 @@ export function NoteReader({
               )}
 
               {menuOpen && (
-                <div role="dialog" aria-label="Reading settings" className="glass absolute right-0 top-full mt-2 w-64 p-4 shadow-2xl !rounded-2xl">
+                <div role="dialog" aria-label="Reading settings" className="nr-menu glass absolute right-0 top-full mt-2 w-64 overflow-y-auto p-4 shadow-2xl !rounded-2xl">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Text size</p>
                   <div className="mt-2 flex items-center justify-between rounded-full bg-[var(--card-2)] p-1">
                     <button onClick={() => changeSize(-0.06)} className="nr-btn w-9 h-9 grid place-items-center rounded-full" aria-label="Smaller text">
